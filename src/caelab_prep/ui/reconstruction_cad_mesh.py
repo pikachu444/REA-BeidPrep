@@ -5,7 +5,7 @@ from pathlib import Path
 import threading
 from uuid import uuid4
 import numpy as np
-from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Signal
+from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Qt, Signal
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (QCheckBox,QComboBox,QDialog,QDoubleSpinBox,QFileDialog,QFormLayout,
     QHBoxLayout,QLabel,QLineEdit,QPushButton,QSpinBox,QSplitter,QTableWidget,
@@ -21,9 +21,13 @@ class _Signals(QObject):
 
 class _MeshTask(QRunnable):
     def __init__(self, source, options, cancel):
-        super().__init__();self.source=source;self.options=options;self.cancel=cancel;self.signals=_Signals();self.completed=threading.Event()
+        super().__init__();self.source=source;self.options=options;self.cancel=cancel;self.signals=_Signals();self.completed=threading.Event();self.quality_summary=None
     def run(self):
-        try:self.signals.finished.emit(mesh_cad(self.source,cancel=self.cancel,**self.options),None)
+        try:
+            result=mesh_cad(self.source,cancel=self.cancel,**self.options)
+            from ..reconstruction.cad_mesh_quality import inspect_cad_surface_quality
+            self.quality_summary=inspect_cad_surface_quality(result,cancel=self.cancel)
+            self.signals.finished.emit(result,None)
         except Exception as exc:self.signals.finished.emit(None,str(exc))
         finally:self.completed.set()
 
@@ -35,7 +39,7 @@ class CadMeshingDialog(NativeDialog):
     generation_state_changed = Signal()
 
     def __init__(self,host,*,source=None,enable_preview=True,cad_metadata=None,cad_uid=None):
-        super().__init__(host);self.host=host;self.session=host.session;self.mesh=None;self.task=None;self.cancel_event=threading.Event();self._closing=False
+        super().__init__(host);self.host=host;self.session=host.session;self.mesh=None;self.quality_summary=None;self.task=None;self.cancel_event=threading.Event();self._closing=False
         self._pending_replacement=None;self._replacement_parts={}
         self.generation_id=0;self.generation_state='idle';self._generation_invalidated=False
         from copy import deepcopy
@@ -93,6 +97,10 @@ class CadMeshingDialog(NativeDialog):
         self.regions=QTableWidget(0,5);self.regions.setHorizontalHeaderLabels(['Region','Elements','Material','Property','Existing PART']);layout.addWidget(self.regions,1)
         self.adopt_button=QPushButton('Adopt all regions');self.save_button=QPushButton('Save mesh and source…');row=QHBoxLayout();row.addWidget(self.adopt_button);row.addWidget(self.save_button);layout.addLayout(row)
         self.adopt_button.clicked.connect(self.adopt);self.save_button.clicked.connect(self.save)
+        self.quality_warning=QLabel();self.quality_warning.setObjectName('cad.mesh.quality_summary')
+        self.quality_warning.setWordWrap(True);self.quality_warning.setTextFormat(Qt.PlainText)
+        self.quality_warning.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        outer.addWidget(self.quality_warning);self.quality_warning.hide()
         self.status=QLabel('Choose CAD geometry and element size. Surface and solid identities are retained.');self.status.setWordWrap(True);outer.addWidget(self.status)
         self.grouping.currentIndexChanged.connect(self._populate)
         self.operation.currentIndexChanged.connect(self._operation_changed)
@@ -168,7 +176,7 @@ class CadMeshingDialog(NativeDialog):
         active=self.generation_state in {'awaiting_review','running','candidate'}
         if self.task is not None:self.cancel_event.set();self._generation_invalidated=True
         self._pending_replacement=None;self._replacement_parts={};self.replacement_bar.hide()
-        self.mesh=None;self.regions.setRowCount(0);self._buttons()
+        self.mesh=None;self.quality_summary=None;self.quality_warning.clear();self.quality_warning.hide();self.regions.setRowCount(0);self._buttons()
         if active and self.task is None:
             self.status.setText('Mesh controls changed. Generate a new preview before adoption.')
             self._set_generation_state('stale')
@@ -297,6 +305,7 @@ class CadMeshingDialog(NativeDialog):
         try:
             if self.task is not None:return
             if confirmed is None:
+                self.quality_summary=None;self._show_quality()
                 self.generation_id+=1;self._generation_invalidated=False
                 self._pending_replacement=None;self.replacement_bar.hide()
             if getattr(self.host,'_busy',False) or self.host.file_edits.has_draft() or self.host.modeling.active:
@@ -320,7 +329,7 @@ class CadMeshingDialog(NativeDialog):
                 self.grouping.setCurrentIndex(self.grouping.findData('existing'))
             worker_options=dict(options)
             if review and review['boundary'] is not None:worker_options['locked_boundary']=review['boundary']
-            self.mesh=None;self.stamp=self._stamp();self.cancel_event.clear();self.task=_MeshTask(self.source.text(),worker_options,self.cancel_event)
+            self.mesh=None;self.quality_summary=None;self.quality_warning.clear();self.quality_warning.hide();self.stamp=self._stamp();self.cancel_event.clear();self.task=_MeshTask(self.source.text(),worker_options,self.cancel_event)
             task=self.task;task.signals.finished.connect(lambda result,error,task=task:self._finished(result,error,task))
             QThreadPool.globalInstance().start(task)
             self.status.setText('Generating a CAD-conforming analysis mesh…');self._buttons();self._set_generation_state('running')
@@ -341,10 +350,20 @@ class CadMeshingDialog(NativeDialog):
         if self._stamp()!=self.stamp:
             self.status.setText('The model changed during meshing. Generate again before adoption.');self._buttons();self._set_generation_state('stale');return
         self.mesh=result
+        self.quality_summary=getattr(task,'quality_summary',None)
+        self._show_quality()
         try:self._populate();self._display()
         except Exception as exc:
-            self.mesh=None;self.status.setText(str(exc));self._buttons();self._set_generation_state('failed');return
+            self.mesh=None;self.quality_summary=None;self._show_quality();self.status.setText(str(exc));self._buttons();self._set_generation_state('failed');return
         self._buttons();self._set_generation_state('candidate')
+
+    def _show_quality(self):
+        summary=self.quality_summary
+        self.quality_warning.setVisible(summary is not None)
+        if summary is None:
+            self.quality_warning.clear();self.quality_warning.setToolTip('');return
+        self.quality_warning.setText(summary.text())
+        self.quality_warning.setToolTip(summary.text(max_faces=None))
 
     def _populate(self,*_):
         if self.mesh is None:return
