@@ -2676,16 +2676,20 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
         raise PrepError("include_output_collision", "The exported INCLUDE graph does not match the document.")
 
     @staticmethod
-    def _write_output_batch(outputs):
+    def _write_output_batch(outputs, *, check_cancelled=None):
         staged = []; backups = {}
         try:
             for destination, payload in outputs:
+                if check_cancelled: check_cancelled()
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 backups[destination] = destination.read_bytes() if destination.exists() else None
                 fd, temporary = tempfile.mkstemp(prefix=".rad-", dir=destination.parent)
                 with os.fdopen(fd, "wb") as stream:
                     stream.write(payload); stream.flush(); os.fsync(stream.fileno())
                 staged.append((destination, temporary))
+            if check_cancelled: check_cancelled()
+            # Publication is indivisible with respect to cancellation. Once
+            # replacement begins, finish the batch or roll back a write error.
             committed = []
             try:
                 for destination, temporary in staged:
@@ -2696,6 +2700,8 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                     if previous is None: destination.unlink(missing_ok=True)
                     else: destination.write_bytes(previous)
                 raise
+        except InterruptedError:
+            raise
         except OSError as exc:
             raise PrepError("export_write_error", "솔버 입력을 내보내지 못했습니다.", {"reason": str(exc)}) from exc
         finally:

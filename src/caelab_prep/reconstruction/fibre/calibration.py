@@ -171,7 +171,7 @@ class CalibratedMaterial:
             source=self.request.curve_source + " 0/45/90 curves",
         )
 
-    def element_properties(self, tensors, *, cap_alignment=True):
+    def element_properties(self, tensors, *, cap_alignment=True, check_cancelled=None, progress=None):
         a = np.array(tensors, float, copy=True)
         axes = principal_axes(a)
         if not axes.valid.all():
@@ -200,6 +200,10 @@ class CalibratedMaterial:
             )
 
         for i, lam in enumerate(axes.values):
+            if check_cancelled:
+                check_cancelled()
+            if progress and i % 64 == 0:
+                progress(i, len(axes.values))
             if cap_alignment and lam[0] > self.alignment_cap:
                 cap_scale = (self.alignment_cap - 1 / 3) / (lam[0] - 1 / 3)
                 lam = 1 / 3 + cap_scale * (lam - 1 / 3)
@@ -213,6 +217,10 @@ class CalibratedMaterial:
             hill, anisot = yield_for(material, lam)
             anisotropy_weights.append(anisot)
             hills.append(hill)
+        if progress:
+            progress(len(axes.values), len(axes.values))
+        if check_cancelled:
+            check_cancelled()
         if self.request.profile:
             # Layer fractions and all three supplied eigenvalues define this
             # reference. The fitted-profile thickness parameter must not replace

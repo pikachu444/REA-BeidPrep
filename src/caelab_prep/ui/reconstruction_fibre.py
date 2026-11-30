@@ -1,10 +1,12 @@
 """Fibre calibration, spatial mapping, preview and separate solver-copy export."""
 
 from pathlib import Path
+from copy import deepcopy
+from threading import Event
 import json
 import tempfile
 import numpy as np
-from PySide6.QtCore import QObject, QRunnable, QThreadPool, Qt, Signal, QAbstractTableModel, QModelIndex
+from PySide6.QtCore import QObject, QRunnable, QThreadPool, Qt, Signal, QAbstractTableModel, QModelIndex, QTimer
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -93,20 +95,24 @@ def _number(value, minimum, maximum, decimals=3):
 class _Signals(QObject):
     done = Signal(int, str, object)
     failed = Signal(int, str)
+    progress = Signal(int, object)
 
 
 class _Work(QRunnable):
-    def __init__(self, tag, kind, function):
+    def __init__(self, tag, kind, function, *, with_job=False):
         super().__init__()
         self.tag = tag
         self.kind = kind
         self.function = function
+        self.with_job = with_job
+        self.cancelled = Event()
         self.signals = _Signals()
-        self.completed = __import__("threading").Event()
+        self.completed = Event()
 
     def run(self):
         try:
-            self.signals.done.emit(self.tag, self.kind, self.function())
+            result = self.function(self) if self.with_job else self.function()
+            self.signals.done.emit(self.tag, self.kind, result)
         except Exception as e:
             self.signals.failed.emit(self.tag, str(e))
         finally:
@@ -291,7 +297,7 @@ class FibreDialog(NativeDialog):
         self.previous = QPushButton("Previous")
         self.next = QPushButton("Next")
         self.save_button = QPushButton("Save workflow in project")
-        self.cancel_button = QPushButton("Cancel calculation")
+        self.cancel_button = QPushButton("Cancel operation")
         self.close_button = QPushButton("Close")
         for b in (
             self.previous,
@@ -642,6 +648,10 @@ class FibreDialog(NativeDialog):
     def _gates(self):
         if not hasattr(self, "tabs"):
             return
+        exporting = any(j.kind == "export" for j in self._jobs)
+        self.tabs.setEnabled(not exporting)
+        self.previous.setEnabled(not exporting)
+        self.next.setEnabled(not exporting)
         for i, enabled in enumerate(
             (
                 True,
@@ -654,10 +664,10 @@ class FibreDialog(NativeDialog):
             self.tabs.setTabEnabled(i, enabled)
         if hasattr(self, "export_button"):
             self.export_button.setEnabled(
-                self.mapping is not None and self.material is not None
+                self.mapping is not None and self.material is not None and not exporting
             )
         if hasattr(self, "save_button"):
-            self.save_button.setEnabled(self.mesh is not None)
+            self.save_button.setEnabled(self.mesh is not None and not exporting)
 
     def invalidate_mapping(self, *_):
         self._tag += 1
@@ -763,21 +773,26 @@ class FibreDialog(NativeDialog):
             self.fit_matrix.isChecked(),
         )
 
-    def _launch(self, kind, function):
+    def _launch(self, kind, function, *, with_job=False):
         self._ready()
         self._tag += 1
-        job = _Work(self._tag, kind, function)
+        job = _Work(self._tag, kind, function, with_job=with_job)
         self._jobs.append(job)
         job.signals.done.connect(self._done)
         job.signals.failed.connect(self._failed)
+        job.signals.progress.connect(self._export_progress)
         self.status.setText(
             "Calibrating material…"
             if kind == "material"
             else (
-                "Mapping orientation…" if kind == "mapping" else "Running design check…"
+                "Mapping orientation…" if kind == "mapping"
+                else "Preparing fibre export…" if kind == "export"
+                else "Running design check…"
             )
         )
+        self._gates()
         QThreadPool.globalInstance().start(job)
+        return job
 
     def calibrate_async(self):
         try:
@@ -968,7 +983,14 @@ class FibreDialog(NativeDialog):
         )
 
     def _done(self, tag, kind, result):
+        # Queued signals can arrive before QRunnable.run() reaches its finally.
+        # Keep the owner alive until that worker tail has acknowledged completion.
+        if any(j.tag == tag and not j.completed.is_set() for j in self._jobs):
+            QTimer.singleShot(0, lambda: self._done(tag, kind, result))
+            return
         self._jobs = [j for j in self._jobs if j.tag != tag]
+        if not getattr(self, "_native_close_requested", False):
+            self._gates()
         if tag != self._tag:
             return
         try:
@@ -976,6 +998,11 @@ class FibreDialog(NativeDialog):
                 self.set_material(result)
             elif kind == "mapping":
                 self._accept_mapping(result)
+            elif kind == "export":
+                self._show_export_report(result)
+                self.status.setText(
+                    f"Exported {result['elements']:,} fibre elements. Lowest material confidence: {result['lowest_confidence']}."
+                )
             elif kind == "external":
                 self.check_result = result
                 self.check_summary.setText(
@@ -995,11 +1022,22 @@ class FibreDialog(NativeDialog):
             self.status.setText(str(e))
 
     def _failed(self, tag, message):
+        if any(j.tag == tag and not j.completed.is_set() for j in self._jobs):
+            QTimer.singleShot(0, lambda: self._failed(tag, message))
+            return
         self._jobs = [j for j in self._jobs if j.tag != tag]
+        if not getattr(self, "_native_close_requested", False):
+            self._gates()
         if tag == self._tag:
             self.status.setText(message)
 
     def cancel(self):
+        exports = [j for j in self._jobs if j.kind == "export"]
+        for job in self._jobs:
+            job.cancelled.set()
+        if exports:
+            self.status.setText("Cancelling fibre export… Waiting for the worker to finish.")
+            return
         self._tag += 1
         self.status.setText(
             "Calculation cancelled. Any late result will be discarded. The model is unchanged."
@@ -1177,7 +1215,7 @@ class FibreDialog(NativeDialog):
             data["step"] if self.tabs.isTabEnabled(data["step"]) else 0
         )
 
-    def export_to(self, path):
+    def _export_arguments(self):
         self._ready()
         if self.material is None or self.mapping is None:
             raise ValueError("calibration and mapping must be ready")
@@ -1187,13 +1225,52 @@ class FibreDialog(NativeDialog):
                 self.status.setText(
                     "Library material changed. Export uses the explicit material snapshot saved in this project."
                 )
-        report = export_fibre_model(
-            self.session,
-            path,
-            {self.part.currentData(): (self.material, self.mapping)},
-            expected_stamp=self._stamp,
-            group_tolerance=self.group_tolerance.value() / 100,
+        return ({self.part.currentData(): (self.material, self.mapping)},
+                self._stamp, self.group_tolerance.value() / 100)
+
+    def export_to(self, path):
+        assignments, stamp, tolerance = self._export_arguments()
+        report = export_fibre_model(self.session, path, assignments,
+                                    expected_stamp=stamp, group_tolerance=tolerance)
+        self._show_export_report(report)
+        return report
+
+    def export_async(self, path):
+        assignments, stamp, tolerance = self._export_arguments()
+        if self._jobs:
+            raise ValueError("Finish or cancel the active fibre calculation first.")
+        # Own the exact selected material/mapping. The worker never reads widgets.
+        assignments = deepcopy(assignments)
+        session = self.session
+        self.export_report = None
+        return self._launch(
+            "export",
+            lambda job: export_fibre_model(
+                session, path, assignments, expected_stamp=stamp,
+                group_tolerance=tolerance, cancelled=job.cancelled.is_set,
+                progress=lambda value: job.signals.progress.emit(job.tag, value),
+            ),
+            with_job=True,
         )
+
+    def _export_progress(self, tag, value):
+        if tag != self._tag or any(j.tag == tag and j.cancelled.is_set() for j in self._jobs):
+            return
+        phase = value["phase"]
+        text = {
+            "snapshot": "Capturing native model inputs…",
+            "orientations": "Writing element orientation rows…",
+            "publishing": "Publishing the complete native file set…",
+        }.get(phase)
+        if phase in ("materials", "groups"):
+            unit = "elements" if phase == "materials" else "material groups"
+            text = f"PART {value['part_id']}: {value['completed']:,} / {value['total']:,} {unit} prepared…"
+        elif phase == "native_files":
+            text = f"Preparing native file {value['file']}…"
+        self.status.setText(text or "Exporting fibre model…")
+
+    def _show_export_report(self, report):
+        self.export_report = report
         lines = [f"{report['elements']:,} elements; {len(report['files'])} native files written."]
         for part in report['parts']:
             lines.append(f"PART {part['part_id']}: {part['groups']} material groups; "
@@ -1202,7 +1279,6 @@ class FibreDialog(NativeDialog):
             lines.append('Reference eigenvalues: ' + ', '.join(f'{v:.6g}' for v in part['failure_reference_spectrum']))
         lines.extend(report['files'])
         self.export_summary.setPlainText('\n'.join(lines))
-        return report
 
     def export_dialog(self):
         path, _ = QFileDialog.getSaveFileName(
@@ -1213,10 +1289,7 @@ class FibreDialog(NativeDialog):
         )
         if path:
             try:
-                report = self.export_to(path)
-                self.status.setText(
-                    f"Exported {report['elements']:,} fibre elements. Lowest material confidence: {report['lowest_confidence']}."
-                )
+                self.export_async(path)
             except Exception as e:
                 self.status.setText(str(e))
 
@@ -1369,6 +1442,8 @@ class FibreDialog(NativeDialog):
                              anisotropy_weights=props['anisotropy_weights'] if law is not None else None)
 
     def _ready(self):
+        if any(j.kind == "export" for j in self._jobs):
+            raise ValueError("Wait for the current fibre export to finish or cancel it.")
         if self.session.document.id != self._document_id:
             raise ValueError(
                 "The open model changed. Reopen the fibre workflow for the current model."

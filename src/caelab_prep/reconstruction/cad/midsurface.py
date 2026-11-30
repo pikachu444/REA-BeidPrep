@@ -285,6 +285,13 @@ def _group(skins,config):
         sources=[i for i in members if np.dot(skins[i].normal,n)>.5]
         others=[i for i in members if i not in sources]
         if not others:continue
+        # Choose complete skins, including all their fragments. Tiny area
+        # roundoff must not change the orientation of a symmetric wall.
+        def side_rank(indices):
+            return (round(math.fsum(skins[i].area for i in indices),3),-len(indices),-min(indices))
+        if side_rank(others)>side_rank(sources):sources,others=others,sources
+        largest=max(sources,key=lambda i:(round(skins[i].area,3),-i))
+        n=skins[largest].normal
         t=float(np.median([skins[i].thickness for i in members]))
         kinds={skins[i].kind for i in members}
         wall=_Wall(len(walls),members,sources,t,'unsupported')
@@ -358,6 +365,34 @@ def _adjacent_walls(edge,wall,skins,walls,edges,owners):
     return [walls[i] for i in sorted(found)]
 
 
+def _linear_cylinder_point(point,a,b,cylinder):
+    """Intersect a rank-two affine constraint line with an exact cylinder."""
+    _,singular,right=np.linalg.svd(a,full_matrices=True)
+    rank=int(np.count_nonzero(singular>1e-10))
+    if rank!=2:return None
+    base=point+np.linalg.lstsq(a,b-a@point,rcond=None)[0]
+    if np.linalg.norm(a@base-b)>1e-7:return None
+    direction=right[-1]
+    axis=_point(cylinder.Axis().Direction());origin=_point(cylinder.Location())
+    radial=base-origin;radial-=axis*np.dot(radial,axis)
+    drift=direction-axis*np.dot(direction,axis)
+    aa=float(np.dot(drift,drift));radius=cylinder.Radius()
+    if aa<1e-14:return base if abs(np.linalg.norm(radial)-radius)<1e-12 else None
+    # Measure the closest point on the line before solving for the two radial
+    # offsets. A quadratic discriminant loses the radius when the input point
+    # is far along the same line, even though the intersection is well posed.
+    along=-float(np.dot(radial,drift))/aa
+    closest=base+along*direction
+    closest_radial=radial+along*drift
+    squared=float(np.dot(closest_radial,closest_radial))
+    remaining=radius*radius-squared
+    error=128*np.finfo(float).eps*max(radius*radius,squared)
+    if abs(remaining)<=error:remaining=0.
+    if remaining<0:return None
+    offset=math.sqrt(remaining/aa)
+    return closest+(offset if along<0 else -offset)*direction
+
+
 def _plane_face(skin,wall,skins,walls,edges,owners,junctions):
     from OCC.Core.BRep import BRep_Tool
     from OCC.Core.BRepTools import breptools,BRepTools_WireExplorer
@@ -408,6 +443,9 @@ def _plane_face(skin,wall,skins,walls,edges,owners,junctions):
                 cylinder_targets={w.index:w for w in targets[i-1]+targets[i] if w.kind=='cylinder' and w.cylinder is not None}
                 for cylinder_wall in cylinder_targets.values():
                     cyl=cylinder_wall.cylinder;axis=_point(cyl.Axis().Direction());origin=_point(cyl.Location())
+                    exact=_linear_cylinder_point(point,a,b,cyl)
+                    if exact is not None:
+                        point=exact;continue
                     for _ in range(12):
                         radial=point-origin;radial-=axis*np.dot(radial,axis);radius=np.linalg.norm(radial)
                         if radius<1e-12:break

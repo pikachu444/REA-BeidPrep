@@ -161,7 +161,7 @@ def test_native_window_render_and_mouse_pick(user_model, profile, size):
             selection = session.selection()
             assert selection["kind"] == "element" and selection["ids"] == [identifier], selection
             assert selection["document_id"] == before["document_id"]
-            assert selection["refs"] == [{"resource_id": geometry_resource, "entity_kind": "element", "local_id": identifier}]
+            assert selection["refs"] == [{"resource_id": geometry_resource, "entity_kind": "element", "local_id": identifier, "formulation": "SHELL"}]
             assert view._highlight.GetVisibility(), "The approved selection did not reach the renderer"
             view._highlight.GetMapper().Update()
             assert view._highlight.GetMapper().GetInput().GetNumberOfCells() == 1

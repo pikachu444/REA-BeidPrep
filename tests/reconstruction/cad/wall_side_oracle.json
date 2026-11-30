@@ -1,0 +1,390 @@
+{
+  "provenance": "Authored numeric area inputs passed to unchanged original callable; no vendor code or geometry included.",
+  "cases": [
+    {
+      "side_a_areas": [
+        0.001
+      ],
+      "side_b_areas": [
+        0.0011
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        0.001
+      ],
+      "side_b_areas": [
+        0.0013
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        0.001
+      ],
+      "side_b_areas": [
+        0.00149
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        0.001
+      ],
+      "side_b_areas": [
+        0.0015
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        0.001
+      ],
+      "side_b_areas": [
+        0.00151
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        0.001
+      ],
+      "side_b_areas": [
+        0.0019
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        0.001
+      ],
+      "side_b_areas": [
+        0.002
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0
+      ],
+      "side_b_areas": [
+        1.0001
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0
+      ],
+      "side_b_areas": [
+        1.0003
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0
+      ],
+      "side_b_areas": [
+        1.00049
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0
+      ],
+      "side_b_areas": [
+        1.0005
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0
+      ],
+      "side_b_areas": [
+        1.00051
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0
+      ],
+      "side_b_areas": [
+        1.0009
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0
+      ],
+      "side_b_areas": [
+        1.001
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0004
+      ],
+      "side_b_areas": [
+        1.0005
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0004
+      ],
+      "side_b_areas": [
+        1.0007
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0004
+      ],
+      "side_b_areas": [
+        1.00089
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0004
+      ],
+      "side_b_areas": [
+        1.0009
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0004
+      ],
+      "side_b_areas": [
+        1.00091
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0004
+      ],
+      "side_b_areas": [
+        1.0012999999999999
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0004
+      ],
+      "side_b_areas": [
+        1.0013999999999998
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0006
+      ],
+      "side_b_areas": [
+        1.0007
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0006
+      ],
+      "side_b_areas": [
+        1.0009
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0006
+      ],
+      "side_b_areas": [
+        1.00109
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0006
+      ],
+      "side_b_areas": [
+        1.0010999999999999
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0006
+      ],
+      "side_b_areas": [
+        1.00111
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0006
+      ],
+      "side_b_areas": [
+        1.0014999999999998
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        1.0006
+      ],
+      "side_b_areas": [
+        1.0015999999999998
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        100.0
+      ],
+      "side_b_areas": [
+        100.0001
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        100.0
+      ],
+      "side_b_areas": [
+        100.0003
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        100.0
+      ],
+      "side_b_areas": [
+        100.00049
+      ],
+      "selected": [
+        0
+      ]
+    },
+    {
+      "side_a_areas": [
+        100.0
+      ],
+      "side_b_areas": [
+        100.0005
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        100.0
+      ],
+      "side_b_areas": [
+        100.00051
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        100.0
+      ],
+      "side_b_areas": [
+        100.0009
+      ],
+      "selected": [
+        1
+      ]
+    },
+    {
+      "side_a_areas": [
+        100.0
+      ],
+      "side_b_areas": [
+        100.001
+      ],
+      "selected": [
+        1
+      ]
+    }
+  ]
+}

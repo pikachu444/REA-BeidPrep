@@ -125,6 +125,23 @@ then classifies intersections against the original trims. Coincident or incomple
 support intersections remain errors. Source-face diagnostics count the recovered
 kernel calls; successful recovery does not establish source-wall coverage.
 
+Wall orientation selects the whole skin by total area, then fragment count and
+stable source order when rounded areas tie. A floating-point area difference
+between otherwise symmetric skins no longer reverses the output. Planar corners
+constrained to a cylindrical junction use the exact line/cylinder intersection
+when the linear constraints have rank two. The calculation starts from the line's
+closest point to the cylinder axis, retaining distinct intersections even when
+the input point is far along that line. Other constraint ranks retain the existing
+iterative path.
+
+Authored comparisons cover area-tie selection, fragmented skins, tangent and
+near-tangent intersections, distant line anchors, and rigidly transformed bent
+walls with shared seams and unchanged thickness. Five small previously differing
+original-reference cases pass the final geometry, edge and sampled-normal checks.
+This does not certify continuous normals, all original geometry, or performance.
+Short tangent flange recovery and mixed plane/cylinder skins with bend bridges
+remain confirmed geometry gaps under investigation.
+
 The geometry audit requires interior samples on every face. Narrow trimmed faces
 use denser UV grids, classified inward boundary offsets, then copied tessellation
 UV locations if needed. Distances still target exact BREP geometry. This closes a
