@@ -58,19 +58,28 @@ def command_result(result):
     return json.loads(result.stdout)
 
 
-def acknowledge_product_notice(application):
-    """Exercise only this application's first-start notice through its UI."""
+def application_dialog(application, title):
+    """Find this process's visible Qt/native dialog, including owned windows."""
+    titles = {title, title + ' - BeidPrep Replica'}
     for window in application.windows():
         candidates = [window, *window.descendants(control_type='Window')]
         for candidate in candidates:
-            if not candidate.window_text().startswith('BeidPrep Replica — product notice') or not candidate.is_visible():
-                continue
-            button = next((item for item in candidate.descendants(control_type='Button')
-                           if item.window_text() == 'Acknowledge and continue'), None)
-            if button is not None and button.is_enabled():
-                candidate.set_focus()
-                button.click_input()
-                return True
+            if (candidate.element_info.process_id == application.process
+                    and candidate.window_text() in titles and candidate.is_visible()):
+                return candidate
+    return None
+
+
+def acknowledge_product_notice(application):
+    """Exercise only this application's first-start notice through its UI."""
+    notice = application_dialog(application, 'BeidPrep Replica — product notice')
+    if notice is not None:
+        button = next((item for item in notice.descendants(control_type='Button')
+                       if item.window_text() == 'Acknowledge and continue'), None)
+        if button is not None and button.is_enabled():
+            notice.set_focus()
+            button.click_input()
+            return True
     return False
 
 
@@ -195,8 +204,7 @@ def main():
             return application, request
         application, request = launch(deck, 'public-deck')
         window.menu_select('Tools->CAD and meshing runtime setup…')
-        setup = wait_for(lambda: next((item for item in application.windows()
-                                      if item.window_text() == 'CAD and meshing runtime setup'), None))
+        setup = wait_for(lambda: application_dialog(application, 'CAD and meshing runtime setup'))
         assert any(item.window_text() == 'Download and install selected runtime'
                    for item in setup.descendants(control_type='Button'))
         ImageGrab.grab(all_screens=True).save(out / 'runtime-setup-desktop.png', optimize=True)
@@ -204,16 +212,14 @@ def main():
                                             'external_cad_netgen_installation_exercised':False}
         setup.close()
         window.set_focus(); window.menu_select('Help->Capabilities and runtime status…')
-        capabilities = wait_for(lambda: next((item for item in application.windows()
-                                              if 'capabilities and runtimes' in item.window_text()), None))
+        capabilities = wait_for(lambda: application_dialog(application, 'BeidPrep Replica — capabilities and runtimes'))
         ImageGrab.grab(all_screens=True).save(out / 'capabilities-desktop.png', optimize=True)
         report['steps']['capabilities_dialog'] = {'opened_from_help':True}
         capabilities.close()
         # Save through the actual native file dialog; IPC remains read-only.
         window.set_focus()
         window.type_keys('^+s')
-        dialog = wait_for(lambda: next((item for item in application.windows()
-                                       if item.handle != window.handle and item.is_visible()), None))
+        dialog = wait_for(lambda: application_dialog(application, 'Save BeidPrep Replica project'))
         dialog.set_focus(); dialog.type_keys('%n')
         from pywinauto.keyboard import send_keys
         send_keys('^a'); send_keys(str(project), with_spaces=True, pause=.01); send_keys('{ENTER}')

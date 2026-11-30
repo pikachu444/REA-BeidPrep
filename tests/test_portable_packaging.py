@@ -55,6 +55,7 @@ def test_windows_bundle_notice_uses_visible_exact_application_dialog(monkeypatch
     class Window:
         def __init__(self, title, visible=True, children=()):
             self.title, self.visible, self.children = title, visible, children
+            self.element_info = types.SimpleNamespace(process_id=123)
         def window_text(self): return self.title
         def is_visible(self): return self.visible
         def set_focus(self): clicked.append('focused')
@@ -63,7 +64,7 @@ def test_windows_bundle_notice_uses_visible_exact_application_dialog(monkeypatch
 
     notice = Window('BeidPrep Replica — product notice - BeidPrep Replica')
     main = Window('BeidPrep Replica', children=[notice])
-    application = types.SimpleNamespace(windows=lambda: [main])
+    application = types.SimpleNamespace(process=123, windows=lambda: [main])
     assert workflow['acknowledge_product_notice'](application)
     assert clicked == ['focused', 'acknowledged']
     clicked.clear(); notice.visible = False
@@ -71,6 +72,33 @@ def test_windows_bundle_notice_uses_visible_exact_application_dialog(monkeypatch
     notice.visible = True; notice.title = 'Unrelated product notice'
     assert not workflow['acknowledge_product_notice'](application)
     assert clicked == []
+
+
+@pytest.mark.parametrize('title', ['CAD and meshing runtime setup',
+                                  'BeidPrep Replica — capabilities and runtimes',
+                                  'Save BeidPrep Replica project'])
+@pytest.mark.parametrize('suffix', ['', ' - BeidPrep Replica'])
+def test_windows_bundle_finds_only_the_named_visible_owned_dialog(monkeypatch, title, suffix):
+    monkeypatch.setattr(sys, 'path', list(sys.path))
+    workflow = runpy.run_path(str(Path(__file__).parents[1] / 'scripts/packaging/windows_bundle_workflow.py'))
+    class Window:
+        def __init__(self, name, visible=True, children=(), process_id=123):
+            self.name, self.visible, self.children = name, visible, children
+            self.element_info = types.SimpleNamespace(process_id=process_id)
+        def window_text(self): return self.name
+        def is_visible(self): return self.visible
+        def descendants(self, *, control_type):
+            assert control_type == 'Window'
+            return list(self.children)
+    stale = Window(title, visible=False)
+    unrelated = Window(title + ' - Other application')
+    foreign_process = Window(title + suffix, process_id=456)
+    dialog = Window(title + suffix)
+    main = Window('BeidPrep Replica', children=[stale, unrelated, foreign_process, dialog])
+    application = types.SimpleNamespace(process=123, windows=lambda: [main])
+    assert workflow['application_dialog'](application, title) is dialog
+    dialog.visible = False
+    assert workflow['application_dialog'](application, title) is None
 
 
 def test_windows_bundle_hides_real_qualified_parts_across_pages(monkeypatch):
