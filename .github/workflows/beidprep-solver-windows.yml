@@ -10,6 +10,9 @@ on:
       - 'src/caelab_prep/reconstruction/runtime_install.py'
       - 'src/caelab_prep/reconstruction/runner/_windows.py'
       - 'src/caelab_prep/reconstruction/runner/service.py'
+      - 'src/caelab_prep/reconstruction/results/animation_cache.py'
+      - 'src/caelab_prep/reconstruction/results/cache_worker.py'
+      - 'src/caelab_prep/reconstruction/results/live_feed.py'
 
 permissions:
   contents: read

@@ -334,7 +334,8 @@ class ResultsAutomation:
             else:
                 plotted=self._history_plot({"curve_ids":p["curve_ids"]})
                 temporary.write_bytes(base64.b64decode(plotted["data"]))
-            with temporary.open("rb") as stream:os.fsync(stream.fileno())
+            # FlushFileBuffers on Windows rejects a read-only file handle.
+            with temporary.open("r+b") as stream:os.fsync(stream.fileno())
             os.replace(temporary,output)
         finally:temporary.unlink(missing_ok=True)
         return {"output":p["output"],"curve_ids":p["curve_ids"],"bytes":output.stat().st_size}

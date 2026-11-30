@@ -110,7 +110,8 @@ class PresentationAutomation:
                 if bad:raise PrepError('invalid_presentation','Generated presentation contains a corrupt part.')
             verified=Presentation(name)
             if len(verified.slides)!=initial+len(slides):raise PrepError('invalid_presentation','Slide verification failed.')
-            with open(name,'rb') as stream:os.fsync(stream.fileno())
+            # Windows requires write access when flushing the completed package.
+            with open(name,'r+b') as stream:os.fsync(stream.fileno())
             os.replace(name,target)
         finally:
             if os.path.exists(name):os.unlink(name)

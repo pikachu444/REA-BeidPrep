@@ -32,6 +32,47 @@ def test_windows_bundle_launch_uses_copied_uppercase_system_root(tmp_path, monke
     assert 'foreign' not in environment['PATH'] and 'PYTHONPATH' not in environment
 
 
+def test_windows_bundle_retains_stdout_json_failure(monkeypatch):
+    monkeypatch.setattr(sys, 'path', list(sys.path))
+    workflow = runpy.run_path(str(Path(__file__).parents[1] / 'scripts/packaging/windows_bundle_workflow.py'))
+    result = subprocess.CompletedProcess([], 1, '{"error":{"code":"owner_busy","message":"Close the modal dialog."}}', '')
+    with pytest.raises(RuntimeError, match='owner_busy.*Close the modal dialog'):
+        workflow['command_result'](result)
+    result = subprocess.CompletedProcess([], 0, '{"ready":true}', '')
+    assert workflow['command_result'](result) == {'ready': True}
+
+
+def test_windows_bundle_notice_uses_visible_exact_application_dialog(monkeypatch):
+    monkeypatch.setattr(sys, 'path', list(sys.path))
+    workflow = runpy.run_path(str(Path(__file__).parents[1] / 'scripts/packaging/windows_bundle_workflow.py'))
+    clicked = []
+
+    class Button:
+        def window_text(self): return 'Acknowledge and continue'
+        def is_enabled(self): return True
+        def click_input(self): clicked.append('acknowledged')
+
+    class Window:
+        def __init__(self, title, visible=True, children=()):
+            self.title, self.visible, self.children = title, visible, children
+        def window_text(self): return self.title
+        def is_visible(self): return self.visible
+        def set_focus(self): clicked.append('focused')
+        def descendants(self, *, control_type):
+            return list(self.children) if control_type == 'Window' else [Button()]
+
+    notice = Window('BeidPrep Replica — product notice - BeidPrep Replica')
+    main = Window('BeidPrep Replica', children=[notice])
+    application = types.SimpleNamespace(windows=lambda: [main])
+    assert workflow['acknowledge_product_notice'](application)
+    assert clicked == ['focused', 'acknowledged']
+    clicked.clear(); notice.visible = False
+    assert not workflow['acknowledge_product_notice'](application)
+    notice.visible = True; notice.title = 'Unrelated product notice'
+    assert not workflow['acknowledge_product_notice'](application)
+    assert clicked == []
+
+
 def test_committed_snapshot_contains_frozen_geometry_installer_assets(tmp_path):
     import io
     import tarfile

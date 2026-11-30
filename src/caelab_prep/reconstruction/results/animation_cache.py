@@ -232,7 +232,9 @@ def update_animation_cache(paths,target,*,units=None,check_cancelled=lambda:None
                         for key in list(handle[name].attrs):del handle[name].attrs[key]
                         for key,value in attrs.items():handle[name].attrs[key]=value
                     handle.flush();consistent=True;raise
-            with work.open('rb') as stream:os.fsync(stream.fileno())
+            # Windows FlushFileBuffers requires a writable handle. The HDF5
+            # writer is closed here; reopen without truncation before publishing.
+            with work.open('r+b') as stream:os.fsync(stream.fileno())
             consistent=True
             if temporary is not None:os.replace(temporary,target);_journal(target).unlink(missing_ok=True)
             return {'files':len(paths),'path':str(target),'appended':len(paths)-len(manifest),'rebuilt':not append}

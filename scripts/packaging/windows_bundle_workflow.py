@@ -50,6 +50,30 @@ def isolated_environment(executable, mesa):
     return env
 
 
+def command_result(result):
+    """Keep CLI error JSON: application errors are written to stdout."""
+    if result.returncode:
+        detail = '\n'.join(value[-5000:] for value in (result.stdout, result.stderr) if value.strip())
+        raise RuntimeError(f'Bundled command failed ({result.returncode}): {detail or "no diagnostic output"}')
+    return json.loads(result.stdout)
+
+
+def acknowledge_product_notice(application):
+    """Exercise only this application's first-start notice through its UI."""
+    for window in application.windows():
+        candidates = [window, *window.descendants(control_type='Window')]
+        for candidate in candidates:
+            if not candidate.window_text().startswith('BeidPrep Replica — product notice') or not candidate.is_visible():
+                continue
+            button = next((item for item in candidate.descendants(control_type='Button')
+                           if item.window_text() == 'Acknowledge and continue'), None)
+            if button is not None and button.is_enabled():
+                candidate.set_focus()
+                button.click_input()
+                return True
+    return False
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive', required=True, type=Path)
@@ -91,9 +115,7 @@ def main():
         def command(*arguments, timeout=90):
             result = subprocess.run([str(executable), *arguments], env=env, cwd=work,
                                     text=True, encoding='utf8', errors='replace', capture_output=True, timeout=timeout)
-            if result.returncode:
-                raise RuntimeError(f'Bundled command failed ({result.returncode}): {result.stderr[-5000:]}')
-            return json.loads(result.stdout)
+            return command_result(result)
         probes = {}
         for backend in ('native', 'numerics', 'gmsh', 'vtk', 'hdf5', 'nastran', 'animation', 'spreadsheet'):
             probes[backend] = command('capability-probe', backend)
@@ -118,6 +140,7 @@ def main():
             wait_for(ready)
             application = Application(backend='uia').connect(process=process.pid)
             def main_window():
+                acknowledge_product_notice(application)
                 for candidate in application.windows():
                     for combo in candidate.descendants(control_type='ComboBox'):
                         if combo.selected_text() == 'Keep local':
@@ -128,7 +151,12 @@ def main():
             def request(method, params=None):
                 return command('live', '--connection', str(connection), '--method', method,
                                '--params', json.dumps(params or {}))
-            description = wait_for(lambda: (value if 'document' in (value := request('document.describe')) else None))
+            def document_ready():
+                acknowledge_product_notice(application)
+                value = request('document.describe')
+                owner = value.get('owner', {})
+                return value if 'document' in value and not owner.get('modal') and not owner.get('busy') else None
+            description = wait_for(document_ready)
             assert description['document']['element_count'] == 6080, description
             assert description['document']['node_count'] > 6000, description
             handle = description['handle']
@@ -155,7 +183,8 @@ def main():
         window.menu_select('Tools->CAD and meshing runtime setup…')
         setup = wait_for(lambda: next((item for item in application.windows()
                                       if item.window_text() == 'CAD and meshing runtime setup'), None))
-        assert setup.child_window(title='Download and install selected runtime', control_type='Button').exists()
+        assert any(item.window_text() == 'Download and install selected runtime'
+                   for item in setup.descendants(control_type='Button'))
         ImageGrab.grab(all_screens=True).save(out / 'runtime-setup-desktop.png', optimize=True)
         report['steps']['runtime_setup'] = {'opened_from_tools':True, 'installer_button_present':True,
                                             'external_cad_netgen_installation_exercised':False}

@@ -43,6 +43,21 @@ def test_incremental_cache_reuses_existing_frames_and_vtk_reads_every_step(tmp_p
     update_animation_cache(paths,target,reader=reader);assert reads==paths
 
 
+def test_cache_build_and_append_flush_through_writable_descriptor(tmp_path,monkeypatch):
+    """Exercise Windows' write-access requirement on every platform."""
+    paths,frames,reads,reader=setup(tmp_path);target=tmp_path/'own.vtkhdf'
+    original=os.fsync
+    def require_write_access(fd):
+        os.write(fd,b'')  # A read-only descriptor raises EBADF without altering data.
+        original(fd)
+    monkeypatch.setattr(os,'fsync',require_write_access)
+    update_animation_cache(paths[:1],target,reader=reader)
+    update_animation_cache(paths,target,reader=reader)
+    source=AnimationCacheSource(target)
+    assert len(source)==3 and reads==paths
+    for index,path in enumerate(paths):same(source.frame(index),frames[path])
+
+
 def test_failed_append_rolls_back_exact_existing_dataset_and_source_rewrite_rebuilds(tmp_path):
     paths,frames,reads,reader=setup(tmp_path);target=tmp_path/'own.vtkhdf';update_animation_cache(paths[:1],target,reader=reader);before=cache_manifest(target)
     def bad(path,units=None):
