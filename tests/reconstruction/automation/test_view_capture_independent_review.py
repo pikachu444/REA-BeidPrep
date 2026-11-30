@@ -24,11 +24,12 @@ def test_capture_preserves_native_geometry_secondary_renderer_and_visible_text(q
     viewport._renderer.AddActor(cube); viewport._renderer.ResetCamera()
     hub = object.__new__(AutomationHub)
     hub.host = SimpleNamespace(viewport=viewport); hub.policy = AutomationPolicy()
+    hub.policy.configure(read_level='full')
     hub.actions = {'view.capture': {}}; hub.schemas = {'view.capture': {}}; hub.adapters = {}
 
     def capture():
-        reply = hub.dispatch('view.capture', {})
-        image = QImage.fromData(base64.b64decode(reply['data'])).convertToFormat(QImage.Format.Format_RGB888)
+        reply = hub.policy.redact(hub.dispatch('view.capture', {}))
+        image = QImage.fromData(base64.b64decode(reply['data'],validate=True)).convertToFormat(QImage.Format.Format_RGB888)
         pixels = np.asarray(image.constBits()).reshape(image.height(), image.bytesPerLine())[:, :image.width()*3]
         pixels = pixels.reshape(image.height(), image.width(), 3).copy()
         return reply, pixels

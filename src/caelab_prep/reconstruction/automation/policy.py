@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import dataclass
 from hashlib import sha256
+import base64
 import json
 import re
 from pathlib import Path, PureWindowsPath
@@ -137,7 +138,19 @@ class AutomationPolicy:
     def redact(self,value):
         """Remove machine paths and trace/code fields at every read level."""
         hidden={'path','source_path','project_path','shape_path','descriptor_path','runtime','traceback','trace','code','command','argv','cwd'}
-        if isinstance(value,dict):return {k:self.redact(v) for k,v in value.items() if k not in hidden and not k.endswith('_path')}
+        if isinstance(value,dict):
+            # A PNG's base64 can contain slash sequences that look like paths.
+            # Preserve only an exact image already owned by this connection;
+            # a caller's arbitrary "data" key must not bypass path redaction.
+            identity=value.get('capture_id')
+            artifact=self.artifacts.get(identity) if isinstance(identity,str) else None
+            encoded=(base64.b64encode(artifact['bytes']).decode('ascii')
+                     if self.read_level=='full' and artifact and
+                     artifact.get('mime_type')=='image/png' and
+                     value.get('mime_type')=='image/png' and
+                     isinstance(artifact.get('bytes'),bytes) else None)
+            return {k:v if k=='data' and encoded is not None and v==encoded else self.redact(v)
+                    for k,v in value.items() if k not in hidden and not k.endswith('_path')}
         if isinstance(value,(list,tuple)):return [self.redact(v) for v in value]
         if isinstance(value,Path):return value.name
         if isinstance(value,str):

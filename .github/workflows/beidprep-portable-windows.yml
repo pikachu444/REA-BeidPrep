@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/beidprep-portable-windows.yml'
       - 'scripts/packaging/**'
+      - 'src/caelab_prep/reconstruction/automation/policy.py'
 
 permissions:
   contents: read
