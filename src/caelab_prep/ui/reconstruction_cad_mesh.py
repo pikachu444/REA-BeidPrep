@@ -32,10 +32,12 @@ from .native_lifecycle import NativeDialog
 
 class CadMeshingDialog(NativeDialog):
     adopted = Signal(object)
+    generation_state_changed = Signal()
 
     def __init__(self,host,*,source=None,enable_preview=True,cad_metadata=None,cad_uid=None):
         super().__init__(host);self.host=host;self.session=host.session;self.mesh=None;self.task=None;self.cancel_event=threading.Event();self._closing=False
         self._pending_replacement=None;self._replacement_parts={}
+        self.generation_id=0;self.generation_state='idle';self._generation_invalidated=False
         from copy import deepcopy
         self.cad_metadata=deepcopy(cad_metadata or {})
         self.cad_uid=cad_uid
@@ -119,10 +121,17 @@ class CadMeshingDialog(NativeDialog):
             (self.mesh.report.get('thickness_mapping') or {}).get('adoptable',True))
         self.save_button.setEnabled(self.mesh is not None and self.task is None)
 
+    def _set_generation_state(self,state):
+        self.generation_state=state;self.generation_state_changed.emit()
+
     def _invalidate(self,*_):
-        if self.task is not None:self.cancel_event.set()
+        active=self.generation_state in {'awaiting_review','running','candidate'}
+        if self.task is not None:self.cancel_event.set();self._generation_invalidated=True
         self._pending_replacement=None;self._replacement_parts={};self.replacement_bar.hide()
         self.mesh=None;self.regions.setRowCount(0);self._buttons()
+        if active and self.task is None:
+            self.status.setText('Mesh controls changed. Generate a new preview before adoption.')
+            self._set_generation_state('stale')
 
     def browse(self):
         path=QFileDialog.getOpenFileName(self,'CAD input',self.source.text(),'CAD (*.step *.stp *.iges *.igs *.brep *.brp)')[0]
@@ -232,7 +241,9 @@ class CadMeshingDialog(NativeDialog):
 
     def _cancel_replacement(self):
         self._pending_replacement=None;self._replacement_parts={};self.replacement_bar.hide()
+        self.cancel_event.set()
         self.status.setText('Replacement cancelled. The current mesh and source model are unchanged.')
+        self._set_generation_state('cancelled')
 
     def _confirm_replacement(self):
         review=self._pending_replacement
@@ -243,6 +254,9 @@ class CadMeshingDialog(NativeDialog):
     def start(self, *, confirmed=None):
         try:
             if self.task is not None:return
+            if confirmed is None:
+                self.generation_id+=1;self._generation_invalidated=False
+                self._pending_replacement=None;self.replacement_bar.hide()
             if getattr(self.host,'_busy',False) or self.host.file_edits.has_draft() or self.host.modeling.active:
                 raise ValueError('Finish the active model operation before CAD meshing.')
             options=self._options();review=self._existing_replacement(options)
@@ -254,7 +268,8 @@ class CadMeshingDialog(NativeDialog):
                     +', '.join(f"PART {pid} / faces {faces}" for pid,faces in review['parts'].items())
                     +('. Mesh these exact faces?' if restoring else '. Replace these exact faces?')
                     +' Other native faces and their references are retained.'+review['boundary_note'])
-                self.replacement_bar.show();self.status.setText('Choose Replace or Cancel before generating a replacement preview.');self._buttons();return
+                self.replacement_bar.show();self.status.setText('Choose Replace or Cancel before generating a replacement preview.');self._buttons()
+                self._set_generation_state('awaiting_review');return
             if confirmed is not None and review is None:raise ValueError('The reviewed existing mesh changed. Generate a fresh preview.')
             self._replacement_parts=review['parts'] if review else {}
             if review and self.operation.currentData()!='fill':
@@ -266,8 +281,9 @@ class CadMeshingDialog(NativeDialog):
             self.mesh=None;self.stamp=self._stamp();self.cancel_event.clear();self.task=_MeshTask(self.source.text(),worker_options,self.cancel_event)
             task=self.task;task.signals.finished.connect(lambda result,error,task=task:self._finished(result,error,task))
             QThreadPool.globalInstance().start(task)
-            self.status.setText('Generating a CAD-conforming analysis mesh…');self._buttons()
-        except Exception as exc:self.task=None;self.status.setText(str(exc));self._buttons()
+            self.status.setText('Generating a CAD-conforming analysis mesh…');self._buttons();self._set_generation_state('running')
+        except Exception as exc:
+            self.task=None;self.status.setText(str(exc));self._buttons();self._set_generation_state('failed')
 
     def _finished(self,result,error,task=None):
         task=task or self.task
@@ -275,11 +291,18 @@ class CadMeshingDialog(NativeDialog):
             QTimer.singleShot(0,lambda:self._finished(result,error,task));return
         if task is not self.task:return
         self.task=None
-        if self._closing:super().reject();return
-        if self.cancel_event.is_set():self.status.setText('CAD meshing cancelled.');self._buttons();return
-        if error:self.status.setText(error);self._buttons();return
-        if self._stamp()!=self.stamp:self.status.setText('The model changed during meshing. Generate again before adoption.');self._buttons();return
-        self.mesh=result;self._populate();self._display();self._buttons()
+        if self._closing:self._set_generation_state('cancelled');super().reject();return
+        if self.cancel_event.is_set():
+            self.status.setText('Mesh controls changed during generation. Generate a new preview.' if self._generation_invalidated else 'CAD meshing cancelled.');self._buttons()
+            self._set_generation_state('stale' if self._generation_invalidated else 'cancelled');return
+        if error:self.status.setText(error);self._buttons();self._set_generation_state('failed');return
+        if self._stamp()!=self.stamp:
+            self.status.setText('The model changed during meshing. Generate again before adoption.');self._buttons();self._set_generation_state('stale');return
+        self.mesh=result
+        try:self._populate();self._display()
+        except Exception as exc:
+            self.mesh=None;self.status.setText(str(exc));self._buttons();self._set_generation_state('failed');return
+        self._buttons();self._set_generation_state('candidate')
 
     def _populate(self,*_):
         if self.mesh is None:return

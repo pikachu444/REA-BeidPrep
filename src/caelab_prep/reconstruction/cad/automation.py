@@ -86,15 +86,29 @@ class CADAutomation:
             if process is not None:
                 process.finished.connect(observer.settled);process.errorOccurred.connect(observer.settled)
         else:
-            if dialog.task is not None:dialog.task.signals.finished.connect(observer.settled)
-        return {'job_id':identity,'cancel_token':token,'state':'running','asynchronous':True}
+            self.jobs[identity]['generation_id']=dialog.generation_id
+            dialog.generation_state_changed.connect(observer.settled)
+        status=self._mesh_live_status(identity,dialog) if kind=='mesh' else {'job_id':identity,'state':'running'}
+        return dict(status,cancel_token=token,asynchronous=True)
+
+    def _mesh_live_status(self,identity,dialog):
+        review=dialog._pending_replacement
+        if dialog.generation_state=='awaiting_review' and review is not None:
+            return {'job_id':identity,'state':'awaiting_review','operator_review_required':True,
+                'review':{'parts':[{'part_id':pid,'face_ids':list(faces)} for pid,faces in sorted(review['parts'].items())],
+                    'existing_element_count':review['check']['element_count'],
+                    'deleted_element_count':review['check']['deleted_element_count'],
+                    'source_sha256':review['signature'][2]},
+                'message':'Choose Replace or Cancel in the native CAD mesh dialog. Adoption remains a separate operation.',
+                'adopted':False}
+        return {'job_id':identity,'state':'running'}
 
     def listen(self,identity,callback):
         self.jobs[identity]['listeners'].append(weakref.WeakMethod(callback))
 
     def release_outputs(self,identity):
         job=self.jobs[identity]
-        if job.get('receipt',{}).get('state')=='running':return False
+        if 'receipt' not in job:return False
         job['retain_output']=False
         folder=job.get('folder')
         try:
@@ -121,13 +135,20 @@ class CADAutomation:
             if receipt['state']=='running':return
             job['folder']=native['folder']
         else:
-            if dialog.task is not None:return
+            state=dialog.generation_state
+            if job['generation_id']!=dialog.generation_id:state='stale'
+            elif dialog.task is not None:return
+            elif closed and state=='awaiting_review':state='cancelled'
+            elif state=='awaiting_review' and dialog._pending_replacement is not None:return
             mesh=dialog.mesh
-            receipt={'job_id':identity,'state':'cancelled' if dialog.cancel_event.is_set() else 'candidate' if mesh is not None else 'failed',
+            if state not in {'candidate','cancelled','stale','failed'}:state='failed'
+            if state!='candidate':mesh=None
+            receipt={'job_id':identity,'state':state,
                 'node_count':len(mesh.points) if mesh is not None else None,'triangle_count':len(mesh.triangles) if mesh is not None else None,
                 'quad_count':len(mesh.quads) if mesh is not None else None,'tetrahedron_count':len(mesh.tetrahedra) if mesh is not None else None,
                 'surface_mode':dialog.surface_mode.currentData(),'selected_face_ids':mesh.report.get('selected_face_ids') if mesh is not None else None,
                 'adopted':False,'adoption_requires_region_material_and_property':True}
+            if state in {'failed','stale'}:receipt['message']=dialog.status.text()
             # This is the completed generation's receipt, not whichever mesh a
             # later manual Generate/Adopt operation displays in this dialog.
             receipt['generation_receipt']=True
@@ -165,14 +186,21 @@ class CADAutomation:
                     validate(value,{'type':'number'},'params.face_sizes.'+identity)
                     if value<=0:raise ResultError('PARAMS','Local face size must be positive')
         existing=getattr(self.host,'reconstruction_cad_mesh_dialog',None)
-        if existing is not None and existing.task is not None:raise ResultError('BUSY','A CAD mesh is already running')
+        if existing is not None and (existing.task is not None or existing._pending_replacement is not None):
+            raise ResultError('BUSY','A CAD mesh is running or awaiting replacement review')
         if 'body_uid' in p:dialog=self._dialog().mesh_body(p['body_uid'])
         elif 'body_uids' in p:dialog=self._dialog().mesh_bodies(p['body_uids'])
         else:
             from ...ui.reconstruction_cad_mesh import CadMeshingDialog
             source=self.policy.resolve_file(p['file'])
             if not source.is_file():raise ResultError('PATH','CAD input does not exist')
-            dialog=CadMeshingDialog(self.host,source=source);self.host.reconstruction_cad_mesh_dialog=dialog;dialog.show()
+            dialog=CadMeshingDialog(self.host,source=source);self.host.reconstruction_cad_mesh_dialog=dialog
+            owner_ref,dialog_ref=weakref.ref(self.host),weakref.ref(dialog)
+            def release_view():
+                owner,current=owner_ref(),dialog_ref()
+                if owner is not None and getattr(owner,'reconstruction_cad_mesh_dialog',None) is current:
+                    owner.reconstruction_cad_mesh_dialog=None
+            dialog.finished.connect(release_view);dialog.finished.connect(dialog.deleteLater);dialog.show()
         if 'brep_unit' in p and dialog.unit.isEnabled():dialog.unit.setCurrentText(p['brep_unit'])
         dialog.size.setValue(p['size']);dialog.dimension.setCurrentIndex(dialog.dimension.findData(p.get('dimension',2)));dialog.grading.setValue(p.get('grading',.3));dialog.threads.setValue(p.get('threads',1))
         dialog.surface_mode.setCurrentIndex(dialog.surface_mode.findData(p.get('surface_mode','tri-only')))
@@ -182,7 +210,7 @@ class CADAutomation:
         dialog.curvature.setValue(p.get('curvature_safety',2));dialog.segments.setValue(p.get('segments_per_edge',1))
         dialog.local_sizes.setText(', '.join(f'{face}:{size}' for face,size in p.get('face_sizes',{}).items()))
         dialog.start()
-        if dialog.task is None:raise ResultError('CAD_MESH','Native CAD meshing did not start')
+        if dialog.task is None and dialog._pending_replacement is None:raise ResultError('CAD_MESH','Native CAD meshing did not start')
         return self._record('mesh',dialog)
     def _status(self,p):
         identity=p.get('job_id',self.latest)
@@ -191,16 +219,22 @@ class CADAutomation:
         if job is None:raise ResultError('JOB','Unknown CAD job')
         self._observe(identity)
         if 'receipt' in job:return self.policy.redact(deepcopy(job['receipt']))
+        if job['kind']=='mesh':
+            dialog=job.get('dialog') or job['dialog_ref']()
+            if dialog is not None:return self.policy.redact(self._mesh_live_status(identity,dialog))
         return {'job_id':identity,'state':'running'}
     def _cancel(self,p):
         job=self.jobs.get(p['job_id'])
         if job is None or not secrets.compare_digest(job['token'],p['cancel_token']):raise ResultError('JOB','Unknown CAD job or invalid cancellation token')
+        self._observe(p['job_id'])
         if 'receipt' in job:return {'job_id':p['job_id'],'cancellation_requested':False}
         dialog=job.get('dialog') or job['dialog_ref']()
         if job['kind']=='import':
             accepted=dialog is not None and dialog.latest_job==job['native_id'] and dialog.job_status(job['native_id'])['state']=='running'
             if accepted:accepted=dialog.cancel()
         else:
-            accepted=dialog is not None and dialog.task is not None
-            if accepted:dialog.cancel_event.set()
+            accepted=dialog is not None and job['generation_id']==dialog.generation_id and (dialog.task is not None or dialog._pending_replacement is not None)
+            if accepted:
+                if dialog.task is not None:dialog.cancel_event.set()
+                else:dialog._cancel_replacement()
         return {'job_id':p['job_id'],'cancellation_requested':bool(accepted)}
