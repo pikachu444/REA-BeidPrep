@@ -1,6 +1,7 @@
 """Typed application actions dispatched on the owning GUI thread."""
 from __future__ import annotations
 import base64
+from hashlib import sha256
 from importlib import import_module
 from uuid import uuid4
 import numpy as np
@@ -136,10 +137,37 @@ class AutomationHub:
             else:raise PrepError('invalid_request','Choose show, hide, only or all.')
             viewport.render();return {'applied':True}
         if action=='view.capture':
-            from PySide6.QtCore import QBuffer,QIODevice
-            viewport.render();picture=viewport.grab();buffer=QBuffer();buffer.open(QIODevice.OpenModeFlag.WriteOnly)
+            from PySide6.QtCore import QBuffer,QIODevice,QPoint
+            from PySide6.QtGui import QImage,QPainter,QGuiApplication
+            from vtkmodules.util.numpy_support import vtk_to_numpy
+            viewport.render()
+            # QWidget.grab omits the native OpenGL child on Windows. Read the
+            # complete render window, including VTK annotation/axes renderers.
+            render=viewport._widget.GetRenderWindow()
+            capture=viewport.vtk.vtkWindowToImageFilter();capture.SetInput(render)
+            capture.SetInputBufferTypeToRGB();capture.ReadFrontBufferOff();capture.Update()
+            data=capture.GetOutput();width,height,_=data.GetDimensions()
+            scalars=data.GetPointData().GetScalars()
+            if scalars is None or width<1 or height<1:
+                raise PrepError('render_failed','The application could not capture its 3D view.')
+            pixels=np.flipud(vtk_to_numpy(scalars).reshape(height,width,3)).copy()
+            picture=QImage(pixels.data,width,height,width*3,QImage.Format.Format_RGB888).copy()
+            # The viewport's visible empty/error hint is a Qt overlay. Preserve
+            # it in the same viewport scope; this is not a desktop screenshot.
+            overlay=viewport._hint.isVisible()
+            if overlay:
+                painter=QPainter(picture)
+                painter.scale(width/max(1,viewport.width()),height/max(1,viewport.height()))
+                viewport._hint.render(painter,viewport._hint.mapTo(viewport,QPoint(0,0)))
+                painter.end()
+            buffer=QBuffer();buffer.open(QIODevice.OpenModeFlag.WriteOnly)
             if not picture.save(buffer,'PNG'):raise PrepError('render_failed','The application could not encode its 3D view.')
             raw=bytes(buffer.data());identity=uuid4().hex
             self.policy.artifacts[identity]={'bytes':raw,'mime_type':'image/png','source':'view.capture'}
-            return {'capture_id':identity,'mime_type':'image/png','data':base64.b64encode(raw).decode(),'width':picture.width(),'height':picture.height()}
+            return {'capture_id':identity,'mime_type':'image/png','data':base64.b64encode(raw).decode(),'width':picture.width(),'height':picture.height(),
+                    'capture_scope':'viewport','capture_method':'vtk_framebuffer_with_qt_overlay' if overlay else 'vtk_framebuffer',
+                    'renderer':render.GetClassName(),'qt_platform':QGuiApplication.platformName(),
+                    'render_capabilities':render.ReportCapabilities(),
+                    'framebuffer_rgb_sha256':sha256(pixels.tobytes()).hexdigest(),
+                    'framebuffer_range':list(data.GetScalarRange())}
         raise PrepError('method_not_found','Unknown application action.')

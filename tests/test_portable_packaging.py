@@ -18,6 +18,27 @@ spec = importlib.util.spec_from_file_location(
 builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
 
+
+def test_committed_snapshot_contains_frozen_geometry_installer_assets(tmp_path):
+    import io
+    import tarfile
+    root = tmp_path / 'repo'; root.mkdir()
+    files = ['src/package.py', 'native/reconstruction/kernel.c', 'scripts/reconstruction/build_native.py',
+             'pyproject.toml', 'THIRD_PARTY.md']
+    assets = ['build.py', 'fetch_sources.py', 'requirements.txt', 'source-lock.json',
+              '0009-public-occt-edge-parameters.patch', 'LICENSE.LGPL-2.1']
+    files += ['scripts/reconstruction/netgen-edge-parameters/' + name for name in assets]
+    for name in files:
+        path = root / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_text('committed input')
+    subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+    subprocess.run(['git', 'add', '.'], cwd=root, check=True)
+    subprocess.run(['git', '-c', 'user.name=Packaging test', '-c', 'user.email=test@example.invalid',
+                    'commit', '-qm', 'input snapshot'], cwd=root, check=True)
+    (root / files[-1]).write_text('uncommitted alteration')
+    with tarfile.open(fileobj=io.BytesIO(builder.source_archive(root, 'HEAD'))) as archive:
+        for name in files:
+            assert archive.extractfile(name).read() == b'committed input'
+
 @pytest.fixture
 def native_runtime(tmp_path, monkeypatch):
     dependencies, tools, base, windows = (tmp_path / name for name in ("selected", "tools", "python", "windows"))
@@ -101,7 +122,9 @@ def test_spec_applies_native_origin_guard_before_recording_or_building(native_ru
             runpy.run_path(str(spec_path), init_globals=globals_)
         assert not inputs.exists()
     else:
-        runpy.run_path(str(spec_path), init_globals=globals_)
+        result = runpy.run_path(str(spec_path), init_globals=globals_)
+        assert (str(source / 'src/caelab_prep/reconstruction/support/capability_reference.json'),
+                'caelab_prep/reconstruction/support') in result['support_resources']
         assert json.loads(inputs.read_text())[0]["sha256"] == builder.digest(native)
 
 

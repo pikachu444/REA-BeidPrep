@@ -1,0 +1,71 @@
+name: Full public solver Windows workflow
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/beidprep-solver-windows.yml'
+      - 'scripts/evaluation/solver_windows_workflow.py'
+      - 'scripts/evaluation/solver_tutorial12_linux.json'
+      - 'src/caelab_prep/reconstruction/runtime_install.py'
+      - 'src/caelab_prep/reconstruction/runner/_windows.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: solver-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  solver:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONFAULTHANDLER: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      QT_QPA_PLATFORM: windows
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Supply verified application-local Mesa
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'mesa3d-24.3.4-release-msvc.7z'
+          $mesaRoot = Join-Path $env:RUNNER_TEMP 'mesa3d-24.3.4'
+          Invoke-WebRequest 'https://github.com/pal1000/mesa-dist-win/releases/download/24.3.4/mesa3d-24.3.4-release-msvc.7z' -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne '7ebc711ad1896ac88ab21e142f1017f8ff035f0f342bdb72fbb5e2eb881ba363') { throw 'Mesa archive SHA-256 mismatch' }
+          & 7z x $archive "-o$mesaRoot" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Mesa extraction failed' }
+          $opengl = Get-ChildItem $mesaRoot -Recurse -File -Filter 'opengl32.dll' |
+            Where-Object { $_.FullName -match '[\\/]x64[\\/]' } | Select-Object -First 1
+          if (-not $opengl) { throw 'Mesa x64 OpenGL driver not found' }
+          "BEIDPREP_MESA_DIR=$($opengl.Directory.FullName)" | Out-File $env:GITHUB_ENV -Encoding utf8 -Append
+          "QT_OPENGL_DLL=$($opengl.FullName)" | Out-File $env:GITHUB_ENV -Encoding utf8 -Append
+          'QT_OPENGL=software' | Out-File $env:GITHUB_ENV -Encoding utf8 -Append
+          'GALLIUM_DRIVER=llvmpipe' | Out-File $env:GITHUB_ENV -Encoding utf8 -Append
+          $opengl.Directory.FullName | Out-File $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Install the normal isolated application and native kernels
+        shell: pwsh
+        run: |
+          & .\scripts\install_and_run_prep.ps1 -InstallOnly
+          if ($LASTEXITCODE -ne 0) { throw 'Replica installation failed' }
+          Get-ChildItem $env:BEIDPREP_MESA_DIR -File -Filter '*.dll' |
+            Copy-Item -Destination .\.venv-beidprep-replica\Scripts
+      - name: Install public solver and complete the full native Tutorial12 workflow
+        timeout-minutes: 45
+        run: .\.venv-beidprep-replica\Scripts\python.exe scripts/evaluation/solver_windows_workflow.py --output evaluation-output/solver
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beidprep-solver-windows-${{ github.run_attempt }}
+          path: evaluation-output/solver/
+          if-no-files-found: warn
+          retention-days: 1
+          compression-level: 9

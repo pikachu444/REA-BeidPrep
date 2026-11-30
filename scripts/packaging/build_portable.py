@@ -20,6 +20,15 @@ import sysconfig
 import tarfile
 
 
+SOURCE_PATHS = ('src', 'native/reconstruction', 'scripts/reconstruction/build_native.py',
+                'scripts/reconstruction/netgen-edge-parameters', 'pyproject.toml', 'THIRD_PARTY.md')
+
+
+def source_archive(root, ref):
+    # The frozen runtime installer must work without a source checkout.
+    return subprocess.check_output(['git', 'archive', ref, *SOURCE_PATHS], cwd=root)
+
+
 def digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -59,7 +68,7 @@ def dependency_inventory(dependencies):
 import importlib.metadata as m, importlib.util, json, sys, sysconfig
 if any(m.distributions(name='caelab-prep')) or any(not str(d.metadata.get('Name','')).strip() for d in m.distributions()):
     raise RuntimeError('Dependency environment has a legacy or unidentifiable distribution; preserved without building')
-names = ('PySide6', 'shiboken6', 'vtkmodules', 'gmsh', 'numpy', 'scipy', 'meshioplusplus', 'filelock', 'matplotlib', 'pptx', 'openpyxl', 'xlrd')
+names = ('PySide6', 'shiboken6', 'vtkmodules', 'gmsh', 'numpy', 'scipy', 'meshioplusplus', 'filelock', 'matplotlib', 'pptx', 'openpyxl', 'xlrd', 'h5py', 'ijson', 'pyNastran', 'ziglang')
 print(json.dumps({
     'python': sys.version, 'base_prefix': sys.base_prefix,
     'abi': sysconfig.get_config_var('SOABI'),
@@ -152,7 +161,7 @@ def main():
     if subprocess.check_output(["git", "status", "--porcelain", "--", "scripts/packaging"], cwd=root, text=True).strip():
         parser.error("Commit packaging changes before building so tooling inputs have an exact SHA")
     sha = subprocess.check_output(["git", "rev-parse", f"{args.ref}^{{commit}}"], cwd=root, text=True).strip()
-    archive = subprocess.check_output(["git", "archive", sha, "src", "native/reconstruction", "scripts/reconstruction/build_native.py", "pyproject.toml", "THIRD_PARTY.md"], cwd=root)
+    archive = source_archive(root, sha)
     output.mkdir(parents=True)
     source = output / "source"
     source.mkdir()

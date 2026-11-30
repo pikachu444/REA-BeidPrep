@@ -88,6 +88,7 @@ def snapshot(name, main=None):
                 entry['controls'].append({'name': child.window_text(), 'type': child.element_info.control_type,
                     'class': child.class_name(), 'visible': child.is_visible(), 'enabled': child.is_enabled(),
                     'automation_id': getattr(child.element_info, 'automation_id', ''),
+                    'runtime_id': child.element_info.runtime_id,
                     'rectangle': str(child.rectangle()), 'parent_name': child.parent().window_text()[:160]})
         observations.append(entry)
     write_json(OUT / (name + '-controls.json'), observations)
@@ -104,11 +105,15 @@ def snapshot(name, main=None):
 
 
 def controls(kind=None, scope=None):
-    found = []
+    found = {}
     for window in ([scope] if scope is not None else owned_windows()):
         with contextlib.suppress(Exception):
-            found.extend(c for c in window.descendants(control_type=kind) if c.is_visible() and c.is_enabled())
-    return found
+            for control in window.descendants(control_type=kind):
+                if control.is_visible() and control.is_enabled():
+                    # Qt popup children appear both under Desktop and under the
+                    # application tree. They are one native UIA element.
+                    found[tuple(control.element_info.runtime_id)] = control
+    return list(found.values())
 
 
 def click_observed(pattern, kind='Button', *, required=True, scope=None):

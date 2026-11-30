@@ -1,0 +1,92 @@
+name: BeidPrep Windows development bundle
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/beidprep-portable-windows.yml'
+      - 'scripts/packaging/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-portable-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  bundle:
+    runs-on: windows-2022
+    timeout-minutes: 50
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      QT_QPA_PLATFORM: windows
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Create separate application and packaging environments
+        run: |
+          python -m venv "$env:RUNNER_TEMP\bundle-dependencies"
+          python -m venv "$env:RUNNER_TEMP\bundle-tools"
+          & "$env:RUNNER_TEMP\bundle-dependencies\Scripts\python.exe" -m pip install '.[gui,cad,reconstruction,native-build,nastran]'
+          if ($LASTEXITCODE -ne 0) { throw 'Isolated application dependency installation failed' }
+          & "$env:RUNNER_TEMP\bundle-tools\Scripts\python.exe" -m pip install 'PyInstaller>=6.15,<7' requests pillow pywinauto
+          if ($LASTEXITCODE -ne 0) { throw 'Packaging tool installation failed' }
+      - name: Build the committed source and independent native kernel
+        timeout-minutes: 25
+        run: |
+          & "$env:RUNNER_TEMP\bundle-tools\Scripts\python.exe" scripts/packaging/build_portable.py --ref $env:GITHUB_SHA --dependencies "$env:RUNNER_TEMP\bundle-dependencies" --output "$env:RUNNER_TEMP\bundle-build"
+          if ($LASTEXITCODE -ne 0) { throw 'Portable build failed' }
+      - name: Verify and compress the bundle locally
+        run: |
+          & "$env:RUNNER_TEMP\bundle-tools\Scripts\python.exe" scripts/packaging/archive_portable.py --candidate "$env:RUNNER_TEMP\bundle-build\dist\BeidPrep-Replica" --output "$env:RUNNER_TEMP\bundle-archive"
+          if ($LASTEXITCODE -ne 0) { throw 'Portable archive integrity check failed' }
+          $zip = Get-ChildItem "$env:RUNNER_TEMP\bundle-archive" -Filter '*.zip' | Select-Object -First 1
+          New-Item -ItemType Directory -Force 'evaluation-output/portable' | Out-Null
+          @{ source_commit=$env:GITHUB_SHA; compressed_bytes=$zip.Length; sha256=(Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLowerInvariant(); uploaded_binary=$false } | ConvertTo-Json | Set-Content 'evaluation-output/portable/archive.json'
+          "BUNDLE_ARCHIVE=$($zip.FullName)" | Out-File $env:GITHUB_ENV -Encoding utf8 -Append
+          "Development ZIP: $($zip.Length) bytes. ZIP/EXE are not uploaded." | Out-File $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append
+      - name: Supply verified Mesa for the disposable native desktop check
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'mesa3d-24.3.4-release-msvc.7z'
+          $mesaRoot = Join-Path $env:RUNNER_TEMP 'mesa3d-24.3.4'
+          Invoke-WebRequest 'https://github.com/pal1000/mesa-dist-win/releases/download/24.3.4/mesa3d-24.3.4-release-msvc.7z' -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne '7ebc711ad1896ac88ab21e142f1017f8ff035f0f342bdb72fbb5e2eb881ba363') { throw 'Mesa SHA-256 mismatch' }
+          & 7z x $archive "-o$mesaRoot" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Mesa extraction failed' }
+          $opengl = Get-ChildItem $mesaRoot -Recurse -File -Filter 'opengl32.dll' | Where-Object { $_.FullName -match '[\\/]x64[\\/]' } | Select-Object -First 1
+          if (-not $opengl) { throw 'Mesa x64 OpenGL driver not found' }
+          "BEIDPREP_MESA_DIR=$($opengl.Directory.FullName)" | Out-File $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Launch the relocated EXE on the public 6080-element model and reopen its saved project
+        timeout-minutes: 12
+        run: |
+          & "$env:RUNNER_TEMP\bundle-tools\Scripts\python.exe" scripts/packaging/windows_bundle_workflow.py --archive $env:BUNDLE_ARCHIVE --output evaluation-output/portable
+          if ($LASTEXITCODE -ne 0) { throw 'Real frozen desktop workflow failed' }
+      - name: Retain a small build log tail
+        if: always()
+        run: |
+          New-Item -ItemType Directory -Force 'evaluation-output/portable' | Out-Null
+          if (Test-Path "$env:RUNNER_TEMP\bundle-build\build.log") {
+            Get-Content "$env:RUNNER_TEMP\bundle-build\build.log" -Tail 250 | Set-Content 'evaluation-output/portable/build-tail.log'
+          }
+      - name: Upload only small logs and actual desktop images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: beidprep-portable-observations-${{ github.run_attempt }}
+          path: |
+            evaluation-output/portable/*.json
+            evaluation-output/portable/*.log
+            evaluation-output/portable/*.png
+          if-no-files-found: warn
+          retention-days: 1
+          compression-level: 9
