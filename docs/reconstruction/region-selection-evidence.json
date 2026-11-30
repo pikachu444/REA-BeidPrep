@@ -1,0 +1,68 @@
+{
+  "scope": "Independent native mesh selection and public bundled manual contract; original Windows GUI not executed.",
+  "manual": {
+    "file": "BeidPrep_2.0_User_Manual.pdf",
+    "sha256": "c3ce8165c9cece54dd3fda058361816d6faf75d4acfe99f4b5b1557fb975e02f",
+    "section": "R3.4 (printed pages 141\u2013142)",
+    "observed_contract": [
+      "Rectangle, circle and lasso regions",
+      "A click can expand to a smooth connected face with default35 degrees and range0..89",
+      "Part selection and neighbour growth"
+    ]
+  },
+  "changes": [
+    "Direct native element/node click in region modes; direct Pick by Face and By Part; Ctrl/Shift/Alt selection operations",
+    "World-space centroid is projected before region inclusion, preserving perspective geometry",
+    "Any-intersection and entire-inside tests use actual displayed boundary faces with ProjectionCellIndex identities, including volume meshes",
+    "Near/far clipping for partially visible projected faces",
+    "Entire-inside checks intervals along edges against concave lasso boundaries",
+    "Region setting changes, disabling and hiding cancel active gestures without publishing",
+    "Qualified part provenance, native selection revision checks and hidden/sliced visibility remain enforced",
+    "Shared viewport gesture registry prevents Region/Morph/Equivalence/scope/measurement conflicts independent of event-filter installation order."
+  ],
+  "validation": {
+    "environment": "clean Python3.12, PySide6.12, VTK9.7, offscreen+OSMesa",
+    "command": "pytest -q tests/reconstruction/test_region_selection.py tests/reconstruction/test_region_selection_review.py tests/reconstruction/test_native_lifecycle.py",
+    "passed": 32,
+    "seconds": null,
+    "cases": [
+      "Actual Qt direct face selection:300 connected cells; disconnected coincident cell excluded",
+      "Actual Qt By Part:301 cells, Shift adds other100, Alt removes first301",
+      "Actual Qt single node/element picking and Control toggle",
+      "Six actual Qt interrupted gestures: disable,shape,kind,criterion,mode,hide",
+      "Actual Qt stale document revision rejects release",
+      "Actual Qt Tet intersection via displayed boundary face; small region rejected for entire-inside, full view accepted; hidden part excluded",
+      "Perspective centre, near/far clipping, concave lasso and invalid input numerical tests",
+      "Existing twelve native lifecycle tests",
+      "Six real Qt reciprocal conflict cases: Morph, Equivalence drag and Equivalence scope in both event-filter installation orders."
+    ],
+    "additional_validation": {
+      "command": "pytest tests/reconstruction/test_region_selection.py tests/reconstruction/test_region_selection_review.py tests/reconstruction/test_morph_interactive.py tests/reconstruction/equivalence/test_equivalence_ui.py tests/reconstruction/test_selection_clipboard.py tests/reconstruction/cad/test_face_selection.py tests/reconstruction/cad/test_gui.py tests/reconstruction/measurement -q",
+      "passed": 107,
+      "skipped": 1,
+      "seconds": 26.95,
+      "skip_reason": "Existing CAD automation mesh integration requires CAELAB_NETGEN_ROOT."
+    },
+    "final_integrated_validation": {
+      "passed": 138,
+      "skipped": 1,
+      "seconds": 29.6,
+      "evidence": "selection-filters-clipboard-evidence.json"
+    }
+  },
+  "limits": [
+    "Original Windows UI/occlusion/modifier numeric equivalence is not claimed.",
+    "Regions operate through depth on displayed parts; clicks use the visible picked surface.",
+    "CAD-specific face/edge/body picking belongs to the separate CAD tools and is not implemented by this mesh dialog.",
+    "Neighbour growth retains the existing same-part and normal-angle policy; public manual alone does not establish every original tie or boundary rule."
+  ],
+  "files": {
+    "src/caelab_prep/reconstruction/selection.py": "fb4c85608119f395da86e9a59e69c841a669a7865665c7bc27b93bb64e77c3d6",
+    "src/caelab_prep/ui/reconstruction_selection.py": "6890e111a5d49326a55489a1cd84cef8c6bccb4de6f17c2b3d03544a5718f673",
+    "tests/reconstruction/test_region_selection.py": "888269a8f07b98b0197d003cfae05ef9773662fdd8fa227908a8436395867009",
+    "tests/reconstruction/test_region_selection_review.py": "41f04a919bf34e95f11d93c6f99caef90ffc6d81c2acf678c3d1329c1a40c134",
+    "src/caelab_prep/ui/reconstruction_morph.py": "54a14bd1d3fd9a8732b879a761391b901689ff8541fc1f0841b1e35f8396cd53",
+    "src/caelab_prep/ui/reconstruction_equivalence.py": "2af088233f3e4b7a49b8b53bbd3597c35b689012cb1d2896b367ef2a9a14b3c0",
+    "src/caelab_prep/ui/viewport_gestures.py": "1abaad7fb12916f4943e14025381cb5c53aafaaceaa15ac2ad2fc2c9952cf282"
+  }
+}

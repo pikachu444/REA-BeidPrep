@@ -1,0 +1,422 @@
+{
+  "generated_at_utc": "2026-11-30T05:42:04.638665+00:00",
+  "rea_package": "rea-agents@7.0.0",
+  "new_rea_commands_executed": 9,
+  "target_execution_performed": false,
+  "protection_bypass_performed": false,
+  "original_source_or_protected_payload_included": false,
+  "inventory": {
+    "pyc_total": 3721,
+    "pyc_top_level": 523,
+    "includes_stdlib_and_third_party": true,
+    "package_counts": {
+      "mesher": 40,
+      "ribmid2": 15,
+      "ribmid2_beid": 11,
+      "results": 44,
+      "th_tool": 13,
+      "beid_fibre": 6,
+      "moldflow": 16,
+      "fibre_material": 23,
+      "fibre_export": 9,
+      "report_deck": 5
+    }
+  },
+  "pyc_observations": [
+    {
+      "module": "cad_midsurface",
+      "evidence": "evidence/cad_midsurface-rea.json",
+      "sha256": "bfaed641df1e8570848b0c17b7269746e17069fc2961d90fe46402b0d8077c22",
+      "file_bytes": 73549,
+      "python_version": "3.10",
+      "code_objects": 1,
+      "module_names": [
+        "__file__",
+        "__name__",
+        "__pyarmor__",
+        "pyarmor_runtime_015536"
+      ],
+      "visible_bytecode_bytes": 28,
+      "nested_code_objects": 0,
+      "pyarmor_wrapper_observed": true,
+      "parser_coverage": "complete",
+      "algorithm_recovered": false
+    },
+    {
+      "module": "editing_panel_washer",
+      "evidence": "evidence/editing_panel_washer-rea.json",
+      "sha256": "e3e96183b1daac43c3a88d6c3a9ee6cd1eb984b0ffda6f718928cc946398d38f",
+      "file_bytes": 16406,
+      "python_version": "3.10",
+      "code_objects": 1,
+      "module_names": [
+        "__file__",
+        "__name__",
+        "__pyarmor__",
+        "pyarmor_runtime_015536"
+      ],
+      "visible_bytecode_bytes": 28,
+      "nested_code_objects": 0,
+      "pyarmor_wrapper_observed": true,
+      "parser_coverage": "complete",
+      "algorithm_recovered": false
+    },
+    {
+      "module": "editing_panel_washer_batch",
+      "evidence": "evidence/editing_panel_washer_batch-rea.json",
+      "sha256": "9fb99cf8a969a37212f29d0b718d9d611741fe8296bc8a32168a31f2c652385d",
+      "file_bytes": 16718,
+      "python_version": "3.10",
+      "code_objects": 1,
+      "module_names": [
+        "__file__",
+        "__name__",
+        "__pyarmor__",
+        "pyarmor_runtime_015536"
+      ],
+      "visible_bytecode_bytes": 28,
+      "nested_code_objects": 0,
+      "pyarmor_wrapper_observed": true,
+      "parser_coverage": "complete",
+      "algorithm_recovered": false
+    },
+    {
+      "module": "mesh_quality_check",
+      "evidence": "evidence/mesh_quality_check-rea.json",
+      "sha256": "5eb931fc0cad70facc86eff2c3f2ddc1673fb4b5786916250955a66193403b4b",
+      "file_bytes": 13321,
+      "python_version": "3.10",
+      "code_objects": 1,
+      "module_names": [
+        "__file__",
+        "__name__",
+        "__pyarmor__",
+        "pyarmor_runtime_015536"
+      ],
+      "visible_bytecode_bytes": 28,
+      "nested_code_objects": 0,
+      "pyarmor_wrapper_observed": true,
+      "parser_coverage": "complete",
+      "algorithm_recovered": false
+    },
+    {
+      "module": "tetra_fastfill_ui",
+      "evidence": "evidence/tetra_fastfill_ui-rea.json",
+      "sha256": "a0b028049d711fb43c21221cbf224dc31e25afa3c55fb5b6a4f5cea679e7c95a",
+      "file_bytes": 8267,
+      "python_version": "3.10",
+      "code_objects": 1,
+      "module_names": [
+        "__file__",
+        "__name__",
+        "__pyarmor__",
+        "pyarmor_runtime_015536"
+      ],
+      "visible_bytecode_bytes": 28,
+      "nested_code_objects": 0,
+      "pyarmor_wrapper_observed": true,
+      "parser_coverage": "complete",
+      "algorithm_recovered": false
+    },
+    {
+      "module": "mesh_morph_field",
+      "evidence": "evidence/mesh-morph-field-rea.json",
+      "sha256": "8605c95f74238bca607a5a0657b18385a8ec81d4eb7de17fd7aadfe06bbc4d3c",
+      "file_bytes": 17160,
+      "python_version": "3.10",
+      "code_objects": 1,
+      "module_names": [
+        "__file__",
+        "__name__",
+        "__pyarmor__",
+        "pyarmor_runtime_015536"
+      ],
+      "visible_bytecode_bytes": 28,
+      "nested_code_objects": 0,
+      "pyarmor_wrapper_observed": true,
+      "parser_coverage": "complete",
+      "algorithm_recovered": false
+    }
+  ],
+  "native_observations": [
+    {
+      "module": "_ownmesh",
+      "sha256": "3629567a93ecbf7306ef04ff9bd64efa4473a48e4cc753507a5f4d5802ad5b7f",
+      "file_bytes": 410624,
+      "architecture": "amd64",
+      "exports": [
+        "PyInit__ownmesh"
+      ],
+      "imports": [
+        {
+          "dll": "python310.dll",
+          "function_count": 114
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "function_count": 15
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "function_count": 21
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "function_count": 1
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "function_count": 18
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "function_count": 12
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "function_count": 3
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "function_count": 3
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "function_count": 12
+        }
+      ],
+      "import_coverage": {
+        "status": "complete",
+        "reason": null,
+        "examined_dlls": 9,
+        "imports": 199,
+        "delay_imports": 0
+      },
+      "export_coverage": {
+        "status": "complete",
+        "reason": null,
+        "examined_entries": 1,
+        "exports": 1
+      },
+      "evidence": [
+        "evidence/_ownmesh-exports-rea.json",
+        "evidence/_ownmesh-imports-rea.json"
+      ],
+      "algorithm_recovered": false
+    },
+    {
+      "module": "_fastfill",
+      "sha256": "5bdad47cbe00eca561080ceed2f1bcddd0a1ecaa190674a9c78b5d1c3e84d72e",
+      "file_bytes": 355840,
+      "architecture": "amd64",
+      "exports": [
+        "PyInit__fastfill"
+      ],
+      "imports": [
+        {
+          "dll": "python310.dll",
+          "function_count": 115
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "function_count": 17
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "function_count": 21
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "function_count": 1
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "function_count": 18
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "function_count": 12
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "function_count": 3
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "function_count": 5
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "function_count": 1
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "function_count": 3
+        }
+      ],
+      "import_coverage": {
+        "status": "complete",
+        "reason": null,
+        "examined_dlls": 10,
+        "imports": 196,
+        "delay_imports": 0
+      },
+      "export_coverage": {
+        "status": "complete",
+        "reason": null,
+        "examined_entries": 1,
+        "exports": 1
+      },
+      "evidence": [
+        "evidence/_fastfill-exports-rea.json",
+        "evidence/_fastfill-imports-rea.json"
+      ],
+      "algorithm_recovered": false
+    }
+  ],
+  "feature_map": [
+    {
+      "id": "model_deck_solver",
+      "priority": "P0",
+      "name": "모델·카드·해석 실행",
+      "modules": [
+        "beid_model.pyc",
+        "radedit_core.pyc",
+        "card_roundtrip.pyc",
+        "solver_run.pyc",
+        "solver_control.pyc"
+      ],
+      "observed": "이름에 해당하는 배포 모듈 존재; 기능 구현은 미열람",
+      "unknown": "카드별 실제 직렬화·참조 무결성·버전 처리·실행 상태기계",
+      "alternative": "공개 OpenCourant reader·예제와 자체 solver-neutral model/command 계층",
+      "tests": "node/element/card ID 보존, 무편집 round-trip, Starter 필드 readback, 짧은 Engine 실행",
+      "modules_exist": true
+    },
+    {
+      "id": "mesh_edit_morph",
+      "priority": "P0",
+      "name": "메시 편집·모핑",
+      "modules": [
+        "editing_panel_node_move.pyc",
+        "editing_panel_split.pyc",
+        "editing_panel_combine.pyc",
+        "mesh_morph_field.pyc",
+        "mesh_edit_commands.pyc"
+      ],
+      "observed": "모핑 pyc의 PyArmor wrapper 관찰; 나머지는 모듈 존재 확인",
+      "unknown": "원본 영향 반경·감쇠식·이웃 선정·품질 거부 규칙·undo 세부 계약",
+      "alternative": "공개 UI 명세 기반 영향장과 독립 mesh command/undo 구현",
+      "tests": "선택점 이동, 경계 고정, 거리/인접-ring 영향, 부품 간 전파 금지, inversion·undo·ID 보존",
+      "modules_exist": true
+    },
+    {
+      "id": "mesh_quality",
+      "priority": "P0",
+      "name": "메시 품질·연결 검사",
+      "modules": [
+        "mesh_quality_check.pyc",
+        "mesh_connectivity_check.pyc",
+        "mesh_free_edges.pyc",
+        "quality_timestep.pyc"
+      ],
+      "observed": "quality pyc의 PyArmor wrapper 관찰; 품질·연결 관련 파일 존재",
+      "unknown": "각 품질 지표의 수식·좌표계·임계값·시간간격 추정식",
+      "alternative": "VTK/Verdict 지표 + 별도 edge incidence/연결 검사; 지표 정의를 명시",
+      "tests": "정사각형·정삼각형·뒤틀림·퇴화·역전 요소 손계산, 경계·비다양체 edge·중복·미연결 집합",
+      "modules_exist": true
+    },
+    {
+      "id": "cad_midsurface",
+      "priority": "P1/P2",
+      "name": "CAD 처리·중립면·두께",
+      "modules": [
+        "cad_controller.pyc",
+        "cad_midsurface.pyc",
+        "cad_midsurface_offset.pyc",
+        "ribmid2/build.pyc",
+        "ribmid2_beid/thickness.pyc"
+      ],
+      "observed": "cad_midsurface의 PyArmor wrapper 관찰; ribmid2/ribmid2_beid 패키지 존재",
+      "unknown": "면 pairing·rib/boss 교차 연결·가변 두께 및 실패부 판정 알고리즘",
+      "alternative": "OCCT 기본 기하연산 기반 독립 구현; 평판/일정 두께부터 확대; 범용 자동 중립면은 별도 개발",
+      "tests": "coverage·두께오차·junction·gap·STEP round-trip, rib/boss/fillet·가변두께 holdout CAD",
+      "modules_exist": true
+    },
+    {
+      "id": "shell_mesh",
+      "priority": "P1",
+      "name": "표면·quad·structured 메시",
+      "modules": [
+        "mesher/beid_netgen_engine.pyc",
+        "mesher/ownquad.pyc",
+        "mesher/structured.pyc",
+        "mesher/qmorph.pyc",
+        "mesher/seeds.pyc"
+      ],
+      "observed": "메셔 패키지 40 pyc; _ownmesh는 AMD64 Python extension이며 export 1개 확인",
+      "unknown": "독자 quad 생성·분할 선택·seam 처리·실패 fallback; export 표로 알고리즘을 알 수 없음",
+      "alternative": "확보한 공개 Netgen+8 patches로 baseline 구성; 독립 structured/quad 생성과 patch 0004 결합",
+      "tests": "face coverage, quad 비율, seam node 공유, seed 반영, quality·시간·메모리·실패 face 보고",
+      "modules_exist": true
+    },
+    {
+      "id": "washer_connectors",
+      "priority": "P1",
+      "name": "와셔·구멍·볼트·리벳",
+      "modules": [
+        "editing_panel_washer.pyc",
+        "editing_panel_washer_batch.pyc",
+        "cad_washer_ops.pyc",
+        "connector_generator.pyc",
+        "rbe2_create.pyc"
+      ],
+      "observed": "와셔 단일/배치 panel pyc 2개 모두 PyArmor wrapper 관찰; connector 모듈 존재",
+      "unknown": "구멍 분류·ring 폭/분할·짝짓기·connector 생성 및 실패 처리 규칙",
+      "alternative": "OCCT 원/edge 분석 + 독립 annular structured mesh + 공개 solver의 rigid/connector 카드",
+      "tests": "단일/다수 구멍, 가까운 구멍, chamfer·slot·원통, 부품 오연결 방지, ID/질량/카드 검증",
+      "modules_exist": true
+    },
+    {
+      "id": "tetra",
+      "priority": "P2",
+      "name": "Tetra 생성·수리",
+      "modules": [
+        "tetra_core.pyc",
+        "tetra_fastfill_ui.pyc",
+        "tetra_quality.pyc",
+        "tetra_shells.pyc",
+        "tetra_fix.pyc"
+      ],
+      "observed": "tetra UI wrapper 관찰; _fastfill AMD64 Python extension export 1개 확인",
+      "unknown": "fill 알고리즘·내부 growth·shell repair·품질/성공 판정",
+      "alternative": "공개 Netgen tetra + 폐곡면/자기교차 입력 검사 + 독립 품질 검증",
+      "tests": "폐곡면·hole·self-intersection, 체적/재료영역 보존, signed volume·sliver·최소 길이·성장률",
+      "modules_exist": true
+    },
+    {
+      "id": "post_automation_special",
+      "priority": "P1/P2",
+      "name": "후처리·자동화·SPH/Fibre",
+      "modules": [
+        "results/results_controller.pyc",
+        "th_tool/th_maths.pyc",
+        "claude_bridge.pyc",
+        "sph_gen_core.pyc",
+        "beid_fibre/tensor_field.pyc",
+        "fibre_material/calibration/calibrate.pyc"
+      ],
+      "observed": "results 44·th_tool 13 pyc 및 Claude/SPH/Fibre 관련 패키지 존재; 실행/수식은 미검증",
+      "unknown": "결과 보간·필드 의미·곡선 처리·agent API·SPH 파라미터·섬유 재료 보정식",
+      "alternative": "OpenCourant 공개 결과 변환기+VTK/PyVista; 자체 command API; 공개 물성식·실험으로 별도 모델 교정",
+      "tests": "컨투어/peak·노드요소 매핑·시간축 일치, API와 GUI 동등성·undo, SPH 질량·충격력, 방향별 인장 곡선",
+      "modules_exist": true
+    }
+  ],
+  "limitations": [
+    "Module names suggest feature organization; they do not prove behavior.",
+    "Complete pyc parser coverage describes visible wrapper marshal data only.",
+    "Native imports/exports do not expose Python method registration or mesh algorithms.",
+    "Selected observations cannot establish protection status for all 3721 pycs.",
+    "Independent alternatives are proposals, not demonstrated BeidPrep equivalence."
+  ]
+}

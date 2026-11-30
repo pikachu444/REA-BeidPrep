@@ -1,0 +1,1587 @@
+{
+  "program_name": "_ownmesh.cp310-win_amd64.pyd",
+  "program_sha256": "3629567a93ecbf7306ef04ff9bd64efa4473a48e4cc753507a5f4d5802ad5b7f",
+  "language": "x86:LE:64:default",
+  "image_base": "180000000",
+  "target_executed": false,
+  "pseudocode_or_instructions_included": false,
+  "identifier_strings": [
+    {
+      "name": "pybind11_function_record_capsule",
+      "address": "180056130",
+      "references": [
+        {
+          "from": "180003e7e",
+          "type": "READ",
+          "function": "FUN_180003920",
+          "entry": "180003920"
+        },
+        {
+          "from": "1800573a8",
+          "type": "DATA"
+        },
+        {
+          "from": "1800573b0",
+          "type": "DATA"
+        },
+        {
+          "from": "1800573b8",
+          "type": "DATA"
+        },
+        {
+          "from": "1800573c0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "name": "__pybind11_internals_v5_msvc_mscver1944__",
+      "address": "1800561d8",
+      "references": [
+        {
+          "from": "18000327f",
+          "type": "DATA",
+          "function": "FUN_1800031a0",
+          "entry": "1800031a0"
+        },
+        {
+          "from": "1800033fb",
+          "type": "DATA",
+          "function": "FUN_1800031a0",
+          "entry": "1800031a0"
+        }
+      ]
+    },
+    {
+      "name": "_pybind11_conduit_v1_",
+      "address": "1800562f8",
+      "references": [
+        {
+          "from": "18000812a",
+          "type": "DATA",
+          "function": "FUN_1800070b0",
+          "entry": "1800070b0"
+        },
+        {
+          "from": "1800081ad",
+          "type": "DATA",
+          "function": "FUN_1800070b0",
+          "entry": "1800070b0"
+        }
+      ]
+    },
+    {
+      "name": "pybind11_static_property",
+      "address": "180056610",
+      "references": [
+        {
+          "from": "18000349a",
+          "type": "DATA",
+          "function": "FUN_1800031a0",
+          "entry": "1800031a0"
+        },
+        {
+          "from": "1800034a1",
+          "type": "PARAM",
+          "function": "FUN_1800031a0",
+          "entry": "1800031a0"
+        },
+        {
+          "from": "1800034f1",
+          "type": "DATA",
+          "function": "FUN_1800031a0",
+          "entry": "1800031a0"
+        }
+      ]
+    },
+    {
+      "name": "pybind11_builtins",
+      "address": "1800566a0",
+      "references": [
+        {
+          "from": "1800069c2",
+          "type": "DATA",
+          "function": "FUN_1800068e0",
+          "entry": "1800068e0"
+        },
+        {
+          "from": "18000353e",
+          "type": "DATA",
+          "function": "FUN_1800031a0",
+          "entry": "1800031a0"
+        },
+        {
+          "from": "180003671",
+          "type": "DATA",
+          "function": "FUN_1800031a0",
+          "entry": "1800031a0"
+        }
+      ]
+    },
+    {
+      "name": "pybind11_type",
+      "address": "1800566f8",
+      "references": [
+        {
+          "from": "1800035b4",
+          "type": "DATA",
+          "function": "FUN_1800031a0",
+          "entry": "1800031a0"
+        },
+        {
+          "from": "1800035bb",
+          "type": "PARAM",
+          "function": "FUN_1800031a0",
+          "entry": "1800031a0"
+        },
+        {
+          "from": "18000360b",
+          "type": "DATA",
+          "function": "FUN_1800031a0",
+          "entry": "1800031a0"
+        }
+      ]
+    },
+    {
+      "name": "pybind11_object",
+      "address": "180056838",
+      "references": [
+        {
+          "from": "180006904",
+          "type": "DATA",
+          "function": "FUN_1800068e0",
+          "entry": "1800068e0"
+        },
+        {
+          "from": "18000690b",
+          "type": "PARAM",
+          "function": "FUN_1800068e0",
+          "entry": "1800068e0"
+        },
+        {
+          "from": "180006958",
+          "type": "DATA",
+          "function": "FUN_1800068e0",
+          "entry": "1800068e0"
+        }
+      ]
+    },
+    {
+      "name": "tri_min_angle",
+      "address": "180056ed8",
+      "references": [
+        {
+          "from": "18000eff5",
+          "type": "DATA",
+          "function": "FUN_18000e430",
+          "entry": "18000e430"
+        }
+      ]
+    },
+    {
+      "name": "tri_max_angle",
+      "address": "180056ee8",
+      "references": [
+        {
+          "from": "18000f084",
+          "type": "DATA",
+          "function": "FUN_18000e430",
+          "entry": "18000e430"
+        }
+      ]
+    },
+    {
+      "name": "quad_min_angle",
+      "address": "180056ef8",
+      "references": [
+        {
+          "from": "18000f109",
+          "type": "DATA",
+          "function": "FUN_18000e430",
+          "entry": "18000e430"
+        }
+      ]
+    },
+    {
+      "name": "quad_max_angle",
+      "address": "180056f08",
+      "references": [
+        {
+          "from": "18000f18e",
+          "type": "DATA",
+          "function": "FUN_18000e430",
+          "entry": "18000e430"
+        }
+      ]
+    },
+    {
+      "name": "quads",
+      "address": "180056fa4",
+      "references": [
+        {
+          "from": "180030501",
+          "type": "DATA",
+          "function": "FUN_18002fce0",
+          "entry": "18002fce0"
+        },
+        {
+          "from": "180030508",
+          "type": "DATA",
+          "function": "FUN_18002fce0",
+          "entry": "18002fce0"
+        }
+      ]
+    },
+    {
+      "name": "relax_edges",
+      "address": "180056fb8",
+      "references": [
+        {
+          "from": "180012780",
+          "type": "DATA",
+          "function": "FUN_180012750",
+          "entry": "180012750"
+        },
+        {
+          "from": "180012800",
+          "type": "DATA",
+          "function": "FUN_180012750",
+          "entry": "180012750"
+        },
+        {
+          "from": "180012807",
+          "type": "DATA",
+          "function": "FUN_180012750",
+          "entry": "180012750"
+        },
+        {
+          "from": "18001295a",
+          "type": "DATA",
+          "function": "FUN_180012750",
+          "entry": "180012750"
+        }
+      ]
+    },
+    {
+      "name": "seed_loops",
+      "address": "1800575b8",
+      "references": [
+        {
+          "from": "18001cfa5",
+          "type": "DATA",
+          "function": "FUN_18001cee0",
+          "entry": "18001cee0"
+        },
+        {
+          "from": "18001cfac",
+          "type": "DATA",
+          "function": "FUN_18001cee0",
+          "entry": "18001cee0"
+        }
+      ]
+    },
+    {
+      "name": "loops",
+      "address": "1800575dc",
+      "references": [
+        {
+          "from": "18001d114",
+          "type": "DATA",
+          "function": "FUN_18001cee0",
+          "entry": "18001cee0"
+        },
+        {
+          "from": "18001d11b",
+          "type": "DATA",
+          "function": "FUN_18001cee0",
+          "entry": "18001cee0"
+        },
+        {
+          "from": "18001d236",
+          "type": "DATA",
+          "function": "FUN_18001cee0",
+          "entry": "18001cee0"
+        }
+      ]
+    },
+    {
+      "name": "lattice_points",
+      "address": "1800575e8",
+      "references": [
+        {
+          "from": "18001d410",
+          "type": "DATA",
+          "function": "FUN_18001d3e0",
+          "entry": "18001d3e0"
+        },
+        {
+          "from": "18001d490",
+          "type": "DATA",
+          "function": "FUN_18001d3e0",
+          "entry": "18001d3e0"
+        },
+        {
+          "from": "18001d497",
+          "type": "DATA",
+          "function": "FUN_18001d3e0",
+          "entry": "18001d3e0"
+        },
+        {
+          "from": "18001d5ab",
+          "type": "DATA",
+          "function": "FUN_18001d3e0",
+          "entry": "18001d3e0"
+        }
+      ]
+    },
+    {
+      "name": "lattice_inside",
+      "address": "180057648",
+      "references": [
+        {
+          "from": "18001d620",
+          "type": "DATA",
+          "function": "FUN_18001d5f0",
+          "entry": "18001d5f0"
+        },
+        {
+          "from": "18001d6a0",
+          "type": "DATA",
+          "function": "FUN_18001d5f0",
+          "entry": "18001d5f0"
+        },
+        {
+          "from": "18001d6a7",
+          "type": "DATA",
+          "function": "FUN_18001d5f0",
+          "entry": "18001d5f0"
+        },
+        {
+          "from": "18001d76b",
+          "type": "DATA",
+          "function": "FUN_18001d5f0",
+          "entry": "18001d5f0"
+        }
+      ]
+    },
+    {
+      "name": "_ownmesh",
+      "address": "1800578f0",
+      "references": [
+        {
+          "from": "18002fbd8",
+          "type": "DATA",
+          "function": "PyInit__ownmesh",
+          "entry": "18002fb70"
+        }
+      ]
+    },
+    {
+      "name": "recut_smooth",
+      "address": "180057a30",
+      "references": [
+        {
+          "from": "18002fd68",
+          "type": "DATA",
+          "function": "FUN_18002fce0",
+          "entry": "18002fce0"
+        },
+        {
+          "from": "18002fd6f",
+          "type": "DATA",
+          "function": "FUN_18002fce0",
+          "entry": "18002fce0"
+        }
+      ]
+    },
+    {
+      "name": "relax_floor",
+      "address": "180057a60",
+      "references": [
+        {
+          "from": "18002fea5",
+          "type": "DATA",
+          "function": "FUN_18002fce0",
+          "entry": "18002fce0"
+        },
+        {
+          "from": "18002feac",
+          "type": "DATA",
+          "function": "FUN_18002fce0",
+          "entry": "18002fce0"
+        }
+      ]
+    },
+    {
+      "name": "make_quads",
+      "address": "180057a90",
+      "references": [
+        {
+          "from": "18002ff9d",
+          "type": "DATA",
+          "function": "FUN_18002fce0",
+          "entry": "18002fce0"
+        },
+        {
+          "from": "18002ffa4",
+          "type": "DATA",
+          "function": "FUN_18002fce0",
+          "entry": "18002fce0"
+        }
+      ]
+    },
+    {
+      "name": "smooth_iters",
+      "address": "180057ad0",
+      "references": [
+        {
+          "from": "180030120",
+          "type": "DATA",
+          "function": "FUN_18002fce0",
+          "entry": "18002fce0"
+        },
+        {
+          "from": "180030127",
+          "type": "DATA",
+          "function": "FUN_18002fce0",
+          "entry": "18002fce0"
+        }
+      ]
+    },
+    {
+      "name": "quad_face",
+      "address": "180057b08",
+      "references": [
+        {
+          "from": "180030770",
+          "type": "DATA",
+          "function": "FUN_180030740",
+          "entry": "180030740"
+        },
+        {
+          "from": "1800307f0",
+          "type": "DATA",
+          "function": "FUN_180030740",
+          "entry": "180030740"
+        },
+        {
+          "from": "1800307f7",
+          "type": "DATA",
+          "function": "FUN_180030740",
+          "entry": "180030740"
+        },
+        {
+          "from": "18003098b",
+          "type": "DATA",
+          "function": "FUN_180030740",
+          "entry": "180030740"
+        }
+      ]
+    },
+    {
+      "name": "trias",
+      "address": "180057c5c",
+      "references": [
+        {
+          "from": "18003e93a",
+          "type": "DATA",
+          "function": "FUN_18003e8d0",
+          "entry": "18003e8d0"
+        },
+        {
+          "from": "18003e941",
+          "type": "DATA",
+          "function": "FUN_18003e8d0",
+          "entry": "18003e8d0"
+        }
+      ]
+    },
+    {
+      "name": "tet_face_check",
+      "address": "180057c68",
+      "references": [
+        {
+          "from": "180042940",
+          "type": "DATA",
+          "function": "FUN_180042910",
+          "entry": "180042910"
+        },
+        {
+          "from": "1800429c0",
+          "type": "DATA",
+          "function": "FUN_180042910",
+          "entry": "180042910"
+        },
+        {
+          "from": "1800429c7",
+          "type": "DATA",
+          "function": "FUN_180042910",
+          "entry": "180042910"
+        },
+        {
+          "from": "180042a7b",
+          "type": "DATA",
+          "function": "FUN_180042910",
+          "entry": "180042910"
+        }
+      ]
+    },
+    {
+      "name": "tri_area2",
+      "address": "180057cb0",
+      "references": [
+        {
+          "from": "180042af0",
+          "type": "DATA",
+          "function": "FUN_180042ac0",
+          "entry": "180042ac0"
+        },
+        {
+          "from": "180042b70",
+          "type": "DATA",
+          "function": "FUN_180042ac0",
+          "entry": "180042ac0"
+        },
+        {
+          "from": "180042b77",
+          "type": "DATA",
+          "function": "FUN_180042ac0",
+          "entry": "180042ac0"
+        },
+        {
+          "from": "180042c2b",
+          "type": "DATA",
+          "function": "FUN_180042ac0",
+          "entry": "180042ac0"
+        }
+      ]
+    },
+    {
+      "name": "tri_vol6",
+      "address": "180057d18",
+      "references": [
+        {
+          "from": "180042ca0",
+          "type": "DATA",
+          "function": "FUN_180042c70",
+          "entry": "180042c70"
+        },
+        {
+          "from": "180042d20",
+          "type": "DATA",
+          "function": "FUN_180042c70",
+          "entry": "180042c70"
+        },
+        {
+          "from": "180042d27",
+          "type": "DATA",
+          "function": "FUN_180042c70",
+          "entry": "180042c70"
+        },
+        {
+          "from": "180042deb",
+          "type": "DATA",
+          "function": "FUN_180042c70",
+          "entry": "180042c70"
+        }
+      ]
+    },
+    {
+      "name": "strict",
+      "address": "180057e0c",
+      "references": [
+        {
+          "from": "18003ea94",
+          "type": "DATA",
+          "function": "FUN_18003e8d0",
+          "entry": "18003e8d0"
+        },
+        {
+          "from": "18003ea9b",
+          "type": "DATA",
+          "function": "FUN_18003e8d0",
+          "entry": "18003e8d0"
+        }
+      ]
+    },
+    {
+      "name": "tri_pairs",
+      "address": "180057e18",
+      "references": [
+        {
+          "from": "180042e60",
+          "type": "DATA",
+          "function": "FUN_180042e30",
+          "entry": "180042e30"
+        },
+        {
+          "from": "180042ee0",
+          "type": "DATA",
+          "function": "FUN_180042e30",
+          "entry": "180042e30"
+        },
+        {
+          "from": "180042ee7",
+          "type": "DATA",
+          "function": "FUN_180042e30",
+          "entry": "180042e30"
+        },
+        {
+          "from": "180042fdb",
+          "type": "DATA",
+          "function": "FUN_180042e30",
+          "entry": "180042e30"
+        }
+      ]
+    },
+    {
+      "name": "PyInit__ownmesh",
+      "address": "18005fc7f",
+      "references": [
+        {
+          "from": "18005fc5c",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "name": "PyUnicode_AsEncodedString",
+      "address": "1800603f0",
+      "references": []
+    },
+    {
+      "name": "PyBytes_AsString",
+      "address": "1800604a2",
+      "references": []
+    },
+    {
+      "name": "PyObject_SetAttrString",
+      "address": "180060546",
+      "references": []
+    },
+    {
+      "name": "PyBytes_AsStringAndSize",
+      "address": "180060616",
+      "references": []
+    },
+    {
+      "name": "PyByteArray_AsString",
+      "address": "180060688",
+      "references": []
+    },
+    {
+      "name": "PyErr_SetString",
+      "address": "1800606a0",
+      "references": []
+    },
+    {
+      "name": "PyObject_GetAttrString",
+      "address": "18006081e",
+      "references": []
+    },
+    {
+      "name": "PyObject_HasAttrString",
+      "address": "18006097e",
+      "references": []
+    },
+    {
+      "name": "PyUnicode_AsUTF8String",
+      "address": "180060aae",
+      "references": []
+    },
+    {
+      "name": "PyDict_DelItemString",
+      "address": "180060b72",
+      "references": []
+    },
+    {
+      "name": "PyUnicode_FromString",
+      "address": "180060b8a",
+      "references": []
+    }
+  ],
+  "function_count": 922,
+  "initializer_call_graph_depth_2": [
+    {
+      "name": "PyInit__ownmesh",
+      "entry": "18002fb70",
+      "depth": 0,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "FUN_18002fce0",
+          "entry": "18002fce0",
+          "external": false
+        },
+        {
+          "name": "FUN_1800015e0",
+          "entry": "1800015e0",
+          "external": false
+        },
+        {
+          "name": "PyModule_Create2",
+          "entry": "EXTERNAL:0000000f",
+          "external": true
+        },
+        {
+          "name": "_Py_Dealloc",
+          "entry": "EXTERNAL:00000045",
+          "external": true
+        },
+        {
+          "name": "FUN_1800031a0",
+          "entry": "1800031a0",
+          "external": false
+        },
+        {
+          "name": "Py_GetVersion",
+          "entry": "EXTERNAL:0000000d",
+          "external": true
+        },
+        {
+          "name": "strncmp",
+          "entry": "EXTERNAL:000000b7",
+          "external": true
+        },
+        {
+          "name": "PyErr_Occurred",
+          "entry": "EXTERNAL:00000066",
+          "external": true
+        },
+        {
+          "name": "PyErr_Format",
+          "entry": "EXTERNAL:0000004c",
+          "external": true
+        },
+        {
+          "name": "FUN_1800028a0",
+          "entry": "1800028a0",
+          "external": false
+        },
+        {
+          "name": "_CxxThrowException",
+          "entry": "18004fcd0",
+          "external": false
+        }
+      ]
+    },
+    {
+      "name": "FUN_18002fce0",
+      "entry": "18002fce0",
+      "depth": 1,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "PyLong_FromSsize_t",
+          "entry": "EXTERNAL:00000071",
+          "external": true
+        },
+        {
+          "name": "FUN_180030740",
+          "entry": "180030740",
+          "external": false
+        },
+        {
+          "name": "PyErr_Occurred",
+          "entry": "EXTERNAL:00000066",
+          "external": true
+        },
+        {
+          "name": "FUN_180032820",
+          "entry": "180032820",
+          "external": false
+        },
+        {
+          "name": "PyFloat_FromDouble",
+          "entry": "EXTERNAL:0000000b",
+          "external": true
+        },
+        {
+          "name": "FUN_18003e8d0",
+          "entry": "18003e8d0",
+          "external": false
+        },
+        {
+          "name": "FUN_18001cee0",
+          "entry": "18001cee0",
+          "external": false
+        },
+        {
+          "name": "_Py_Dealloc",
+          "entry": "EXTERNAL:00000045",
+          "external": true
+        },
+        {
+          "name": "FUN_180012750",
+          "entry": "180012750",
+          "external": false
+        },
+        {
+          "name": "PyObject_SetAttrString",
+          "entry": "EXTERNAL:00000060",
+          "external": true
+        },
+        {
+          "name": "PyErr_Clear",
+          "entry": "EXTERNAL:0000003b",
+          "external": true
+        },
+        {
+          "name": "FUN_1800028a0",
+          "entry": "1800028a0",
+          "external": false
+        },
+        {
+          "name": "_CxxThrowException",
+          "entry": "18004fcd0",
+          "external": false
+        }
+      ]
+    },
+    {
+      "name": "FUN_1800015e0",
+      "entry": "1800015e0",
+      "depth": 1,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "FUN_180001380",
+          "entry": "180001380",
+          "external": false
+        },
+        {
+          "name": "_CxxThrowException",
+          "entry": "18004fcd0",
+          "external": false
+        }
+      ]
+    },
+    {
+      "name": "FUN_1800031a0",
+      "entry": "1800031a0",
+      "depth": 1,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "PyGILState_Release",
+          "entry": "EXTERNAL:00000058",
+          "external": true
+        },
+        {
+          "name": "FUN_1800015e0",
+          "entry": "1800015e0",
+          "external": false
+        },
+        {
+          "name": "PyInterpreterState_Get",
+          "entry": "EXTERNAL:00000013",
+          "external": true
+        },
+        {
+          "name": "PyErr_Restore",
+          "entry": "EXTERNAL:00000047",
+          "external": true
+        },
+        {
+          "name": "PyType_Ready",
+          "entry": "EXTERNAL:0000003d",
+          "external": true
+        },
+        {
+          "name": "PyErr_Fetch",
+          "entry": "EXTERNAL:00000041",
+          "external": true
+        },
+        {
+          "name": "PyThread_tss_create",
+          "entry": "EXTERNAL:00000072",
+          "external": true
+        },
+        {
+          "name": "PyCapsule_New",
+          "entry": "EXTERNAL:00000037",
+          "external": true
+        },
+        {
+          "name": "PyThreadState_Get",
+          "entry": "EXTERNAL:0000006a",
+          "external": true
+        },
+        {
+          "name": "_Py_Dealloc",
+          "entry": "EXTERNAL:00000045",
+          "external": true
+        },
+        {
+          "name": "PyGILState_Ensure",
+          "entry": "EXTERNAL:00000025",
+          "external": true
+        },
+        {
+          "name": "memset",
+          "entry": "18004fcb2",
+          "external": false
+        },
+        {
+          "name": "FUN_180003920",
+          "entry": "180003920",
+          "external": false
+        },
+        {
+          "name": "_CxxThrowException",
+          "entry": "18004fcd0",
+          "external": false
+        },
+        {
+          "name": "FUN_180002af0",
+          "entry": "180002af0",
+          "external": false
+        },
+        {
+          "name": "PyThread_tss_set",
+          "entry": "EXTERNAL:0000002d",
+          "external": true
+        },
+        {
+          "name": "PyCapsule_GetPointer",
+          "entry": "EXTERNAL:00000043",
+          "external": true
+        },
+        {
+          "name": "PyUnicode_FromString",
+          "entry": "EXTERNAL:0000000a",
+          "external": true
+        },
+        {
+          "name": "PyObject_SetItem",
+          "entry": "EXTERNAL:00000015",
+          "external": true
+        },
+        {
+          "name": "PyErr_Occurred",
+          "entry": "EXTERNAL:00000066",
+          "external": true
+        },
+        {
+          "name": "FUN_18004eb80",
+          "entry": "18004eb80",
+          "external": false
+        },
+        {
+          "name": "PyInterpreterState_GetDict",
+          "entry": "EXTERNAL:0000006f",
+          "external": true
+        },
+        {
+          "name": "PyObject_CallFunctionObjArgs",
+          "entry": "EXTERNAL:00000040",
+          "external": true
+        },
+        {
+          "name": "PyObject_SetAttrString",
+          "entry": "EXTERNAL:00000060",
+          "external": true
+        },
+        {
+          "name": "FUN_1800068e0",
+          "entry": "1800068e0",
+          "external": false
+        },
+        {
+          "name": "FUN_180002c60",
+          "entry": "180002c60",
+          "external": false
+        },
+        {
+          "name": "FUN_1800028a0",
+          "entry": "1800028a0",
+          "external": false
+        }
+      ]
+    },
+    {
+      "name": "FUN_1800028a0",
+      "entry": "1800028a0",
+      "depth": 1,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "FUN_1800017d0",
+          "entry": "1800017d0",
+          "external": false
+        },
+        {
+          "name": "FUN_18004eb80",
+          "entry": "18004eb80",
+          "external": false
+        }
+      ]
+    },
+    {
+      "name": "_CxxThrowException",
+      "entry": "18004fcd0",
+      "depth": 1,
+      "external": false,
+      "called_functions": []
+    },
+    {
+      "name": "FUN_180030740",
+      "entry": "180030740",
+      "depth": 2,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "FUN_180006f90",
+          "entry": "180006f90",
+          "external": false
+        },
+        {
+          "name": "PyObject_GetAttrString",
+          "entry": "EXTERNAL:0000003c",
+          "external": true
+        },
+        {
+          "name": "FUN_18000b830",
+          "entry": "18000b830",
+          "external": false
+        },
+        {
+          "name": "FUN_180018db0",
+          "entry": "180018db0",
+          "external": false
+        },
+        {
+          "name": "_Py_Dealloc",
+          "entry": "EXTERNAL:00000045",
+          "external": true
+        },
+        {
+          "name": "FUN_1800070b0",
+          "entry": "1800070b0",
+          "external": false
+        },
+        {
+          "name": "PyErr_Clear",
+          "entry": "EXTERNAL:0000003b",
+          "external": true
+        },
+        {
+          "name": "FUN_180012f70",
+          "entry": "180012f70",
+          "external": false
+        },
+        {
+          "name": "FUN_180005500",
+          "entry": "180005500",
+          "external": false
+        }
+      ]
+    },
+    {
+      "name": "FUN_180032820",
+      "entry": "180032820",
+      "depth": 2,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "free",
+          "entry": "18004ec84",
+          "external": false
+        },
+        {
+          "name": "_invoke_watson",
+          "entry": "EXTERNAL:000000aa",
+          "external": true
+        },
+        {
+          "name": "__security_check_cookie",
+          "entry": "18004ea20",
+          "external": false
+        },
+        {
+          "name": "PyUnicode_DecodeUTF8",
+          "entry": "EXTERNAL:0000000c",
+          "external": true
+        },
+        {
+          "name": "FUN_1800028a0",
+          "entry": "1800028a0",
+          "external": false
+        },
+        {
+          "name": "FUN_180013f00",
+          "entry": "180013f00",
+          "external": false
+        },
+        {
+          "name": "_CxxThrowException",
+          "entry": "18004fcd0",
+          "external": false
+        }
+      ]
+    },
+    {
+      "name": "FUN_18003e8d0",
+      "entry": "18003e8d0",
+      "depth": 2,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "FUN_180042ac0",
+          "entry": "180042ac0",
+          "external": false
+        },
+        {
+          "name": "_Py_Dealloc",
+          "entry": "EXTERNAL:00000045",
+          "external": true
+        },
+        {
+          "name": "PyLong_FromSsize_t",
+          "entry": "EXTERNAL:00000071",
+          "external": true
+        },
+        {
+          "name": "FUN_1800431e0",
+          "entry": "1800431e0",
+          "external": false
+        },
+        {
+          "name": "FUN_180043020",
+          "entry": "180043020",
+          "external": false
+        },
+        {
+          "name": "FUN_180042910",
+          "entry": "180042910",
+          "external": false
+        },
+        {
+          "name": "PyErr_Occurred",
+          "entry": "EXTERNAL:00000066",
+          "external": true
+        },
+        {
+          "name": "FUN_180042e30",
+          "entry": "180042e30",
+          "external": false
+        },
+        {
+          "name": "FUN_180042c70",
+          "entry": "180042c70",
+          "external": false
+        },
+        {
+          "name": "FUN_180042760",
+          "entry": "180042760",
+          "external": false
+        },
+        {
+          "name": "PyErr_Clear",
+          "entry": "EXTERNAL:0000003b",
+          "external": true
+        }
+      ]
+    },
+    {
+      "name": "FUN_18001cee0",
+      "entry": "18001cee0",
+      "depth": 2,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "FUN_18001d3e0",
+          "entry": "18001d3e0",
+          "external": false
+        },
+        {
+          "name": "_Py_Dealloc",
+          "entry": "EXTERNAL:00000045",
+          "external": true
+        },
+        {
+          "name": "PyLong_FromSsize_t",
+          "entry": "EXTERNAL:00000071",
+          "external": true
+        },
+        {
+          "name": "PyErr_Occurred",
+          "entry": "EXTERNAL:00000066",
+          "external": true
+        },
+        {
+          "name": "PyErr_Clear",
+          "entry": "EXTERNAL:0000003b",
+          "external": true
+        },
+        {
+          "name": "PyFloat_FromDouble",
+          "entry": "EXTERNAL:0000000b",
+          "external": true
+        },
+        {
+          "name": "FUN_18001d5f0",
+          "entry": "18001d5f0",
+          "external": false
+        }
+      ]
+    },
+    {
+      "name": "FUN_180012750",
+      "entry": "180012750",
+      "depth": 2,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "FUN_180006f90",
+          "entry": "180006f90",
+          "external": false
+        },
+        {
+          "name": "PyObject_GetAttrString",
+          "entry": "EXTERNAL:0000003c",
+          "external": true
+        },
+        {
+          "name": "FUN_18000b830",
+          "entry": "18000b830",
+          "external": false
+        },
+        {
+          "name": "_Py_Dealloc",
+          "entry": "EXTERNAL:00000045",
+          "external": true
+        },
+        {
+          "name": "FUN_1800070b0",
+          "entry": "1800070b0",
+          "external": false
+        },
+        {
+          "name": "PyErr_Clear",
+          "entry": "EXTERNAL:0000003b",
+          "external": true
+        },
+        {
+          "name": "FUN_180012f70",
+          "entry": "180012f70",
+          "external": false
+        },
+        {
+          "name": "FUN_180005500",
+          "entry": "180005500",
+          "external": false
+        }
+      ]
+    },
+    {
+      "name": "FUN_180001380",
+      "entry": "180001380",
+      "depth": 2,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "__std_exception_copy",
+          "entry": "EXTERNAL:000000a4",
+          "external": true
+        }
+      ]
+    },
+    {
+      "name": "memset",
+      "entry": "18004fcb2",
+      "depth": 2,
+      "external": false,
+      "called_functions": []
+    },
+    {
+      "name": "FUN_180003920",
+      "entry": "180003920",
+      "depth": 2,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "FUN_1800163e0",
+          "entry": "1800163e0",
+          "external": false
+        },
+        {
+          "name": "FUN_180017550",
+          "entry": "180017550",
+          "external": false
+        },
+        {
+          "name": "FUN_180013810",
+          "entry": "180013810",
+          "external": false
+        },
+        {
+          "name": "FUN_18004eb80",
+          "entry": "18004eb80",
+          "external": false
+        }
+      ]
+    },
+    {
+      "name": "FUN_180002af0",
+      "entry": "180002af0",
+      "depth": 2,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "PyException_SetContext",
+          "entry": "EXTERNAL:00000033",
+          "external": true
+        },
+        {
+          "name": "PyErr_Restore",
+          "entry": "EXTERNAL:00000047",
+          "external": true
+        },
+        {
+          "name": "_Py_Dealloc",
+          "entry": "EXTERNAL:00000045",
+          "external": true
+        },
+        {
+          "name": "PyException_SetCause",
+          "entry": "EXTERNAL:00000014",
+          "external": true
+        },
+        {
+          "name": "PyErr_NormalizeException",
+          "entry": "EXTERNAL:00000067",
+          "external": true
+        },
+        {
+          "name": "PyException_SetTraceback",
+          "entry": "EXTERNAL:00000038",
+          "external": true
+        },
+        {
+          "name": "PyErr_SetString",
+          "entry": "EXTERNAL:00000050",
+          "external": true
+        },
+        {
+          "name": "PyErr_Fetch",
+          "entry": "EXTERNAL:00000041",
+          "external": true
+        }
+      ]
+    },
+    {
+      "name": "FUN_18004eb80",
+      "entry": "18004eb80",
+      "depth": 2,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "FUN_1800011b0",
+          "entry": "1800011b0",
+          "external": false
+        },
+        {
+          "name": "malloc",
+          "entry": "18004fce8",
+          "external": false
+        },
+        {
+          "name": "FUN_18004f668",
+          "entry": "18004f668",
+          "external": false
+        },
+        {
+          "name": "_callnewh",
+          "entry": "18004fce2",
+          "external": false
+        }
+      ]
+    },
+    {
+      "name": "FUN_1800068e0",
+      "entry": "1800068e0",
+      "depth": 2,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "FUN_1800015e0",
+          "entry": "1800015e0",
+          "external": false
+        },
+        {
+          "name": "FUN_180001610",
+          "entry": "180001610",
+          "external": false
+        },
+        {
+          "name": "__security_check_cookie",
+          "entry": "18004ea20",
+          "external": false
+        },
+        {
+          "name": "PyUnicode_FromString",
+          "entry": "EXTERNAL:0000000a",
+          "external": true
+        },
+        {
+          "name": "_Py_Dealloc",
+          "entry": "EXTERNAL:00000045",
+          "external": true
+        },
+        {
+          "name": "FUN_180011cf0",
+          "entry": "180011cf0",
+          "external": false
+        },
+        {
+          "name": "PyType_Ready",
+          "entry": "EXTERNAL:0000003d",
+          "external": true
+        },
+        {
+          "name": "PyErr_Occurred",
+          "entry": "EXTERNAL:00000066",
+          "external": true
+        },
+        {
+          "name": "PyObject_SetAttrString",
+          "entry": "EXTERNAL:00000060",
+          "external": true
+        },
+        {
+          "name": "FUN_1800028a0",
+          "entry": "1800028a0",
+          "external": false
+        },
+        {
+          "name": "FUN_180002790",
+          "entry": "180002790",
+          "external": false
+        },
+        {
+          "name": "_CxxThrowException",
+          "entry": "18004fcd0",
+          "external": false
+        }
+      ]
+    },
+    {
+      "name": "FUN_180002c60",
+      "entry": "180002c60",
+      "depth": 2,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "PyUnicode_FromString",
+          "entry": "EXTERNAL:0000000a",
+          "external": true
+        },
+        {
+          "name": "_Py_Dealloc",
+          "entry": "EXTERNAL:00000045",
+          "external": true
+        },
+        {
+          "name": "PyErr_Occurred",
+          "entry": "EXTERNAL:00000066",
+          "external": true
+        },
+        {
+          "name": "PyDict_GetItemWithError",
+          "entry": "EXTERNAL:0000005c",
+          "external": true
+        },
+        {
+          "name": "FUN_1800028a0",
+          "entry": "1800028a0",
+          "external": false
+        },
+        {
+          "name": "_CxxThrowException",
+          "entry": "18004fcd0",
+          "external": false
+        }
+      ]
+    },
+    {
+      "name": "FUN_1800017d0",
+      "entry": "1800017d0",
+      "depth": 2,
+      "external": false,
+      "called_functions": [
+        {
+          "name": "FUN_180013a00",
+          "entry": "180013a00",
+          "external": false
+        },
+        {
+          "name": "FUN_180001610",
+          "entry": "180001610",
+          "external": false
+        },
+        {
+          "name": "FUN_180011cf0",
+          "entry": "180011cf0",
+          "external": false
+        },
+        {
+          "name": "FUN_1800139c0",
+          "entry": "1800139c0",
+          "external": false
+        },
+        {
+          "name": "PyErr_NormalizeException",
+          "entry": "EXTERNAL:00000067",
+          "external": true
+        },
+        {
+          "name": "memcmp",
+          "entry": "18004fca6",
+          "external": false
+        },
+        {
+          "name": "FUN_180013bf0",
+          "entry": "180013bf0",
+          "external": false
+        },
+        {
+          "name": "PyErr_Fetch",
+          "entry": "EXTERNAL:00000041",
+          "external": true
+        },
+        {
+          "name": "thunk_FUN_180014b90",
+          "entry": "180013b40",
+          "external": false
+        },
+        {
+          "name": "__security_check_cookie",
+          "entry": "18004ea20",
+          "external": false
+        },
+        {
+          "name": "FUN_180001ab0",
+          "entry": "180001ab0",
+          "external": false
+        },
+        {
+          "name": "FUN_1800139e0",
+          "entry": "1800139e0",
+          "external": false
+        },
+        {
+          "name": "FUN_180011dd0",
+          "entry": "180011dd0",
+          "external": false
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Identifiers and static references are candidate method boundaries, not proven Python-callable APIs.",
+    "Indirect runtime registration and calls may remain unresolved.",
+    "No target function was executed and no mesh algorithm was reconstructed.",
+    "Standard Ghidra analysis generated names and call edges; they are analysis observations."
+  ]
+}

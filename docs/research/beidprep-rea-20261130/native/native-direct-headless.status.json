@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/workspace/scratch/643b46e1af33/beidprep-reconstruction/analysis/native-tools/ghidra_12.2_PUBLIC/support/analyzeHeadless",
+    "/workspace/scratch/643b46e1af33/beidprep-reconstruction/analysis/native-ghidra-direct",
+    "ownmesh-static",
+    "-import",
+    "/workspace/scratch/643b46e1af33/beidprep-reconstruction/extracted/app/_internal/mesher/_ownmesh.cp310-win_amd64.pyd",
+    "-readOnly",
+    "-scriptPath",
+    "/workspace/scratch/643b46e1af33/beidprep-reconstruction/analysis/native-scripts",
+    "-postScript",
+    "NativeBoundaryInventory.java",
+    "/workspace/scratch/643b46e1af33/beidprep-reconstruction/evidence/native-ownmesh-boundary.json",
+    "-deleteProject"
+  ],
+  "returncode": 0,
+  "seconds": 33.384020012000065,
+  "metadata_exists": true,
+  "target_sha256": "3629567a93ecbf7306ef04ff9bd64efa4473a48e4cc753507a5f4d5802ad5b7f",
+  "target_executed": false
+}

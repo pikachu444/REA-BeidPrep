@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "scope": "Full public Tutorial12 PA6 GF50 two-gate plate and tensile bar",
+  "reference_kind": "reference_software; not a physical tensile-bar test",
+  "equivalence_verified": false,
+  "sources": {
+    "tutorials": "https://beidersim.com/download/tutorials",
+    "reference_results": "https://pub-3d346e5fed0845b883a9ed3f431dd593.r2.dev/BeidPrep_tutorial_results_2.0b.zip"
+  },
+  "input_hashes": {
+    "PAT": {
+      "name": "plate_mesh.pat",
+      "bytes": 67443499,
+      "sha256": "fab11d887f880be8a32cc56c879e9f3667da93217513a13d79ef27a0ad64254c"
+    },
+    "engine": {
+      "name": "test_bar_0001.rad",
+      "bytes": 183,
+      "sha256": "5aa001ed0cd6d6de951f505f332eae2f62d5cc2ed590382694d16bd4b93438c1"
+    },
+    "material_inputs": {
+      "name": "product-material.json",
+      "bytes": 66496,
+      "sha256": "16b68767eb089329f93356df3464388ca3dfb5a1c4aa849d5514169b0188092c"
+    },
+    "orientation": {
+      "name": "orientation_4009.xml",
+      "bytes": 59664211,
+      "sha256": "9885495db0be28ad7878f18fa6662f36c6e2964c1271019644b6436719afa18b"
+    },
+    "starter": {
+      "name": "test_bar_0000.rad",
+      "bytes": 1185129,
+      "sha256": "eb162a4b26ec0e1df935e62c850e7ee3bec26a8a9fdbdc416ce3d1faef7c6c2e"
+    },
+    "weld": {
+      "name": "weld_lines_1722.nod",
+      "bytes": 4610,
+      "sha256": "df26d3a23190d736f479250a979a5df60ac54425e999f553c8750d2069cb7ba0"
+    }
+  },
+  "mapping": {
+    "matched_element_ids": 6080,
+    "original_status_counts": {
+      "0": 6080
+    },
+    "product_status_counts": {
+      "accepted": 6080
+    },
+    "maximum_tensor_difference": 2.9792785682936085e-08,
+    "elements_different_above_1e_12": 6080,
+    "mean_tensor_max_difference": 1.5869894173612504e-08,
+    "original_tensor_dtype": "float64",
+    "product_tensor_dtype": "float64",
+    "maximum_difference_after_reference_float32_rounding": 0.0
+  },
+  "project_and_cli": {
+    "state": "completed",
+    "inputs_unchanged": true,
+    "elapsed_s": 28.904089726001985,
+    "project": {
+      "bytes": 14319334,
+      "elapsed_from_start_s": 17.333889097000792,
+      "one_undo_redo": true,
+      "reopened_mapping_exact": true
+    },
+    "output_decks_match_executed_solver_input": true
+  },
+  "native_cards": {
+    "/MAT/LAW93/": {
+      "reference_count": 69,
+      "product_count": 69,
+      "max_relative_field_difference": 2.1255350258495797e-05
+    },
+    "/FAIL/ORTHBIQUAD/": {
+      "reference_count": 69,
+      "product_count": 69,
+      "max_relative_field_difference": 0.2938202061289223
+    }
+  },
+  "solver": {
+    "state": "completed",
+    "wall_seconds": 273.59820684700026,
+    "peak_rss_kib": 179808,
+    "threads": 1,
+    "end_time_s": 0.02,
+    "stages": [
+      {
+        "name": "starter",
+        "returncode": 0,
+        "warning": false,
+        "user_break": false
+      },
+      {
+        "name": "engine",
+        "returncode": 0,
+        "warning": false,
+        "user_break": false
+      }
+    ]
+  },
+  "history_basis": "Public reference software result, not a physical tensile-bar test. Gauge 50 mm, area 40 mm2; rigid-body impulses differentiated without smoothing. First 3 ms includes peak/failure transient.",
+  "history_comparisons": {
+    "1": {
+      "reference_kind": "reference_software",
+      "measure": "engineering",
+      "metrics": {
+        "modulus_MPa": {
+          "status": "compared",
+          "observed": 11086.265981102079,
+          "reference": 11086.296021179856,
+          "difference": -0.030040077777812257,
+          "relative_difference_percent": -0.0002709658638053871
+        },
+        "peak_stress_MPa": {
+          "status": "compared",
+          "observed": 77.70062874935866,
+          "reference": 76.61788099654295,
+          "difference": 1.0827477528157061,
+          "relative_difference_percent": 1.4131789325582633
+        },
+        "failure_strain": {
+          "status": "not_comparable",
+          "observed": null,
+          "reference": null
+        }
+      },
+      "common_time_force_comparison": {
+        "samples": 150,
+        "RMSE_N": 1047.218779057968,
+        "max_abs_N": 2859.7577363993933,
+        "normalized_RMSE_percent_of_reference_peak": 34.17018212449713,
+        "interpolation": "linear on reference sample times, no extrapolation or time-shift"
+      }
+    },
+    "2": {
+      "reference_kind": "reference_software",
+      "measure": "engineering",
+      "metrics": {
+        "modulus_MPa": {
+          "status": "compared",
+          "observed": 11068.877443827914,
+          "reference": 11068.89792066934,
+          "difference": -0.020476841425988823,
+          "relative_difference_percent": -0.0001849944011838044
+        },
+        "peak_stress_MPa": {
+          "status": "compared",
+          "observed": 77.74042960196839,
+          "reference": 76.6387665850898,
+          "difference": 1.1016630168785895,
+          "relative_difference_percent": 1.4374748785334965
+        },
+        "failure_strain": {
+          "status": "not_comparable",
+          "observed": null,
+          "reference": null
+        }
+      },
+      "common_time_force_comparison": {
+        "samples": 150,
+        "RMSE_N": 971.7563480941317,
+        "max_abs_N": 2584.935168168242,
+        "normalized_RMSE_percent_of_reference_peak": 31.699242804723994,
+        "interpolation": "linear on reference sample times, no extrapolation or time-shift"
+      }
+    }
+  },
+  "qt": {
+    "actual_widgets": "PySide6 FibreDialog with VTK renderer, Linux offscreen",
+    "rows": 6080,
+    "last_row_native_id": "103412",
+    "preview_actors": 2,
+    "source_PAT_and_XML_restored": true,
+    "weld_loaded": true,
+    "save_one_undo_redo_model_unchanged": true,
+    "export_elements": 6080,
+    "export_groups": 69,
+    "screenshot": "tutorial-qt-preview.png",
+    "max_rss_kib": 1014344,
+    "Windows_GUI_equivalence": false
+  },
+  "limitations": [
+    "Failure-reference default specimen profile is unavailable. Current unprovided-profile case uses an explicit fitted-state assumption, not the original protected table.",
+    "Reference and independent first deleted frame A007 are near2.000ms, previous frame near1.667ms;54versus60deletedHexes. Event time is interval-bounded, not exact.",
+    "Close elasticity/peak does not resolve the34.17%first3msforce-trace normalizedRMSE or29.38%FAIL-card difference.",
+    "Original Windows GUI, full performance equivalence, one-gate/six-bar demonstration and physical measurement validation remain open."
+  ],
+  "working_review_fixes": [
+    "Explicit specimen profiles retain all three weighted orientation eigenvalues, including isotropic and weakly aligned profiles. Fitted thickness never overwrites supplied profile data.",
+    "Existing native NODE/RBODY histories and rigid/group bytes are retained while splitting fibre PARTs.",
+    "Actual Qt review lists all6080 rows; prior fixed2000row and10000materialgroup caps removed.",
+    "Native export groups alignment eigenvalues, averages stiffness/Hill forms and uses elementE1/masterE scaling; native hardening differs from invertible internal secant preparation."
+  ]
+}

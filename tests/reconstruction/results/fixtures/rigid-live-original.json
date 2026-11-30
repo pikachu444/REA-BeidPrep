@@ -1,0 +1,797 @@
+{
+  "kind": "Own inputs observed with unchanged original function code bytes; protection-call constant instrumentation only. Fake VTK mapper/clock/file stats isolate dispatch semantics; no original UI/process/cache execution.",
+  "fixtures": [
+    {
+      "operation": "frame_displacement",
+      "current": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "fallback": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0
+        ]
+      ],
+      "points": 3,
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dtype": "float32"
+    },
+    {
+      "operation": "frame_displacement",
+      "current": [
+        [
+          2.0,
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "fallback": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0
+        ]
+      ],
+      "points": 3,
+      "values": [
+        [
+          2.0,
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "dtype": "float32"
+    },
+    {
+      "operation": "frame_displacement",
+      "current": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "fallback": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0
+        ]
+      ],
+      "points": 3,
+      "values": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0
+        ]
+      ],
+      "dtype": "float32"
+    },
+    {
+      "operation": "frame_displacement",
+      "current": [
+        [
+          2.0,
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "fallback": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0
+        ]
+      ],
+      "points": 3,
+      "values": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0
+        ]
+      ],
+      "dtype": "float32"
+    },
+    {
+      "operation": "frame_displacement",
+      "current": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "fallback": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0
+        ]
+      ],
+      "points": 3,
+      "values": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0
+        ]
+      ],
+      "dtype": "float32"
+    },
+    {
+      "operation": "frame_displacement",
+      "current": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "fallback": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0
+        ]
+      ],
+      "points": 3,
+      "values": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0
+        ]
+      ],
+      "dtype": "float32"
+    },
+    {
+      "operation": "frame_displacement",
+      "current": null,
+      "fallback": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0
+        ]
+      ],
+      "points": 3,
+      "values": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0
+        ]
+      ],
+      "dtype": "float32"
+    },
+    {
+      "operation": "frame_displacement",
+      "current": null,
+      "fallback": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0
+        ]
+      ],
+      "points": 3,
+      "values": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0
+        ]
+      ],
+      "dtype": "float32"
+    },
+    {
+      "operation": "swap",
+      "input": {},
+      "calls": []
+    },
+    {
+      "operation": "swap",
+      "input": {
+        "disp": null
+      },
+      "calls": []
+    },
+    {
+      "operation": "swap",
+      "input": {
+        "disp": [
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "calls": [
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          1.0
+        ]
+      ]
+    },
+    {
+      "operation": "swap",
+      "input": {
+        "disp": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "factor": 2.5
+      },
+      "calls": [
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          2.5
+        ]
+      ]
+    },
+    {
+      "operation": "put",
+      "mode": "same",
+      "writes": [
+        {
+          "target": "stored",
+          "points": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7,
+              8
+            ]
+          ]
+        }
+      ],
+      "rebuild_frames": []
+    },
+    {
+      "operation": "put",
+      "mode": "copy",
+      "writes": [
+        {
+          "target": "stored",
+          "points": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7,
+              8
+            ]
+          ]
+        },
+        {
+          "target": "mapper",
+          "points": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7,
+              8
+            ]
+          ]
+        }
+      ],
+      "rebuild_frames": []
+    },
+    {
+      "operation": "put",
+      "mode": "different_size",
+      "writes": [
+        {
+          "target": "stored",
+          "points": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7,
+              8
+            ]
+          ]
+        }
+      ],
+      "rebuild_frames": [
+        7
+      ]
+    },
+    {
+      "operation": "put",
+      "mode": "no_actor",
+      "writes": [
+        {
+          "target": "stored",
+          "points": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7,
+              8
+            ]
+          ]
+        }
+      ],
+      "rebuild_frames": []
+    },
+    {
+      "operation": "live_poll",
+      "scenario": "one",
+      "builds": [
+        {
+          "time": 6.0,
+          "files": [
+            [
+              1,
+              "caseA001",
+              100,
+              1
+            ]
+          ],
+          "final": false
+        },
+        {
+          "time": 18.0,
+          "files": [
+            [
+              1,
+              "caseA001",
+              100,
+              1
+            ]
+          ],
+          "final": true
+        }
+      ],
+      "state": {
+        "state": "ready",
+        "files": 0,
+        "vtkhdf": null,
+        "message": ""
+      }
+    },
+    {
+      "operation": "live_poll",
+      "scenario": "growing",
+      "builds": [
+        {
+          "time": 12.0,
+          "files": [
+            [
+              1,
+              "caseA001",
+              100,
+              1
+            ]
+          ],
+          "final": false
+        },
+        {
+          "time": 18.0,
+          "files": [
+            [
+              1,
+              "caseA001",
+              100,
+              1
+            ]
+          ],
+          "final": true
+        }
+      ],
+      "state": {
+        "state": "ready",
+        "files": 0,
+        "vtkhdf": null,
+        "message": ""
+      }
+    },
+    {
+      "operation": "live_poll",
+      "scenario": "append",
+      "builds": [
+        {
+          "time": 6.0,
+          "files": [
+            [
+              1,
+              "caseA001",
+              100,
+              1
+            ]
+          ],
+          "final": false
+        },
+        {
+          "time": 14.0,
+          "files": [
+            [
+              1,
+              "caseA001",
+              100,
+              1
+            ],
+            [
+              2,
+              "caseA002",
+              300,
+              3
+            ]
+          ],
+          "final": false
+        },
+        {
+          "time": 18.0,
+          "files": [
+            [
+              1,
+              "caseA001",
+              100,
+              1
+            ],
+            [
+              2,
+              "caseA002",
+              300,
+              3
+            ]
+          ],
+          "final": true
+        }
+      ],
+      "state": {
+        "state": "ready",
+        "files": 0,
+        "vtkhdf": null,
+        "message": ""
+      }
+    },
+    {
+      "operation": "live_poll",
+      "scenario": "changing_first",
+      "builds": [
+        {
+          "time": 6.0,
+          "files": [
+            [
+              1,
+              "caseA001",
+              100,
+              1
+            ]
+          ],
+          "final": false
+        },
+        {
+          "time": 18.0,
+          "files": [
+            [
+              1,
+              "caseA001",
+              200,
+              2
+            ]
+          ],
+          "final": true
+        }
+      ],
+      "state": {
+        "state": "ready",
+        "files": 0,
+        "vtkhdf": null,
+        "message": ""
+      }
+    },
+    {
+      "operation": "live_poll",
+      "scenario": "no_files",
+      "builds": [],
+      "state": {
+        "state": "waiting",
+        "files": 0,
+        "vtkhdf": null,
+        "message": "The run wrote no animation file."
+      }
+    },
+    {
+      "operation": "live_poll",
+      "scenario": "cancelled",
+      "builds": [],
+      "state": {
+        "state": "failed",
+        "files": 0,
+        "vtkhdf": null,
+        "message": "The run wrote no animation file."
+      }
+    },
+    {
+      "operation": "live_poll",
+      "scenario": "preexisting",
+      "builds": [],
+      "state": {
+        "state": "waiting",
+        "files": 0,
+        "vtkhdf": null,
+        "message": "The run wrote no animation file."
+      }
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+[
+  {
+    "case": "worker-mixed-field",
+    "mode": "tri-only",
+    "seconds": 1.0726904520015523,
+    "triangles": 2253,
+    "quads": 0,
+    "minimum": 1.8674852972534004,
+    "maximum": 6.0,
+    "nan_count": 0,
+    "mapping": {
+      "method": "piecewise-linear-in-exact-surface-parameters",
+      "evaluation": "element-centroid",
+      "extrapolation": false,
+      "adoptable": true,
+      "source_coverage_verified": false,
+      "faces": {
+        "0": {
+          "sample_count": 1127,
+          "element_count": 1504,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 1.8674852972534004,
+          "maximum": 5.471330245869069
+        },
+        "1": {
+          "sample_count": 371,
+          "element_count": 199,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 5.404054000723835,
+          "maximum": 5.475492103363363
+        },
+        "2": {
+          "sample_count": 0,
+          "element_count": 63,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 6.0,
+          "maximum": 6.0,
+          "value_kind": "constant",
+          "value_method": "exact parallel plane support spacing"
+        },
+        "3": {
+          "sample_count": 0,
+          "element_count": 487,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 6.0,
+          "maximum": 6.0,
+          "value_kind": "constant",
+          "value_method": "exact parallel plane support spacing"
+        }
+      }
+    }
+  },
+  {
+    "case": "worker-mixed-field",
+    "mode": "quad-dom",
+    "seconds": 0.8674674309986585,
+    "triangles": 0,
+    "quads": 900,
+    "minimum": 1.8807109861715237,
+    "maximum": 6.0,
+    "nan_count": 0,
+    "mapping": {
+      "method": "piecewise-linear-in-exact-surface-parameters",
+      "evaluation": "element-centroid",
+      "extrapolation": false,
+      "adoptable": true,
+      "source_coverage_verified": false,
+      "faces": {
+        "0": {
+          "sample_count": 1127,
+          "element_count": 620,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 1.8807109861715237,
+          "maximum": 5.470888996819499
+        },
+        "1": {
+          "sample_count": 371,
+          "element_count": 60,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 5.416828198425781,
+          "maximum": 5.4752010504548405
+        },
+        "2": {
+          "sample_count": 0,
+          "element_count": 20,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 6.0,
+          "maximum": 6.0,
+          "value_kind": "constant",
+          "value_method": "exact parallel plane support spacing"
+        },
+        "3": {
+          "sample_count": 0,
+          "element_count": 200,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 6.0,
+          "maximum": 6.0,
+          "value_kind": "constant",
+          "value_method": "exact parallel plane support spacing"
+        }
+      }
+    }
+  },
+  {
+    "case": "worker-field-variable_plate",
+    "mode": "tri-only",
+    "seconds": 0.7115501289990789,
+    "triangles": 2790,
+    "quads": 0,
+    "minimum": 2.012015508177211,
+    "maximum": 3.98704872418496,
+    "nan_count": 0,
+    "mapping": {
+      "method": "piecewise-linear-in-exact-surface-parameters",
+      "evaluation": "element-centroid",
+      "extrapolation": false,
+      "adoptable": true,
+      "source_coverage_verified": false,
+      "faces": {
+        "0": {
+          "sample_count": 145,
+          "element_count": 2790,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 2.012015508177211,
+          "maximum": 3.98704872418496
+        }
+      }
+    },
+    "exact_formula_max_error": 8.095746295566641e-13
+  },
+  {
+    "case": "worker-field-variable_plate",
+    "mode": "quad-dom",
+    "seconds": 0.7571691900011501,
+    "triangles": 0,
+    "quads": 1200,
+    "minimum": 2.0246836925881464,
+    "maximum": 3.9743791002662125,
+    "nan_count": 0,
+    "mapping": {
+      "method": "piecewise-linear-in-exact-surface-parameters",
+      "evaluation": "element-centroid",
+      "extrapolation": false,
+      "adoptable": true,
+      "source_coverage_verified": false,
+      "faces": {
+        "0": {
+          "sample_count": 145,
+          "element_count": 1200,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 2.0246836925881464,
+          "maximum": 3.9743791002662125
+        }
+      }
+    },
+    "exact_formula_max_error": 7.704947790898586e-13
+  },
+  {
+    "case": "worker-field-drafted_rib",
+    "mode": "tri-only",
+    "seconds": 0.7592996849998599,
+    "triangles": 3420,
+    "quads": 0,
+    "minimum": 1.2178451682705465,
+    "maximum": 3.0,
+    "nan_count": 0,
+    "mapping": {
+      "method": "piecewise-linear-in-exact-surface-parameters",
+      "evaluation": "element-centroid",
+      "extrapolation": false,
+      "adoptable": true,
+      "source_coverage_verified": false,
+      "faces": {
+        "0": {
+          "sample_count": 0,
+          "element_count": 1362,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 3.0,
+          "maximum": 3.0,
+          "value_kind": "constant",
+          "value_method": "exact parallel plane support spacing"
+        },
+        "1": {
+          "sample_count": 0,
+          "element_count": 1326,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 3.0,
+          "maximum": 3.0,
+          "value_kind": "constant",
+          "value_method": "exact parallel plane support spacing"
+        },
+        "2": {
+          "sample_count": 145,
+          "element_count": 732,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 1.2178451682705465,
+          "maximum": 2.0411947998364077
+        }
+      }
+    }
+  },
+  {
+    "case": "worker-field-drafted_rib",
+    "mode": "quad-dom",
+    "seconds": 0.8118168369983323,
+    "triangles": 0,
+    "quads": 1530,
+    "minimum": 1.2388431652294916,
+    "maximum": 3.0,
+    "nan_count": 0,
+    "mapping": {
+      "method": "piecewise-linear-in-exact-surface-parameters",
+      "evaluation": "element-centroid",
+      "extrapolation": false,
+      "adoptable": true,
+      "source_coverage_verified": false,
+      "faces": {
+        "0": {
+          "sample_count": 0,
+          "element_count": 600,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 3.0,
+          "maximum": 3.0,
+          "value_kind": "constant",
+          "value_method": "exact parallel plane support spacing"
+        },
+        "1": {
+          "sample_count": 0,
+          "element_count": 600,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 3.0,
+          "maximum": 3.0,
+          "value_kind": "constant",
+          "value_method": "exact parallel plane support spacing"
+        },
+        "2": {
+          "sample_count": 145,
+          "element_count": 330,
+          "missing_elements": 0,
+          "adoptable": true,
+          "minimum": 1.2388431652294916,
+          "maximum": 2.0205050303053342
+        }
+      }
+    }
+  }
+]

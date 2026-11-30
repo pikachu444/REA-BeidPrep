@@ -1,0 +1,603 @@
+{
+  "scope": "Public solver accepts these synthetic edits of a pinned public fixture. No claim of all registry/legacy/physics equivalence.",
+  "input_sources": [
+    {
+      "name": "column_0000.rad",
+      "source_url": "https://raw.githubusercontent.com/loumalouomega/meshioplusplus/513c889ced573fc08ce8a1a6835120f99a501a48/tests/python/meshes/radioss_th/column/column_0000.rad",
+      "git_blob_sha1": "edf576d2ec2f923ff58dcbb0d09166fd24f6276e",
+      "sha256": "69267917141a2a187d871bcaf9180048b3ff31bb3f66108f17428d8dce041749",
+      "size": 2472
+    },
+    {
+      "name": "column_0001.rad",
+      "source_url": "https://raw.githubusercontent.com/loumalouomega/meshioplusplus/513c889ced573fc08ce8a1a6835120f99a501a48/tests/python/meshes/radioss_th/column/column_0001.rad",
+      "git_blob_sha1": "bb7f7d6ed9ce693c5b338ee5e8e6e6b98fe2a7d5",
+      "sha256": "53af1aa6a61de96044a46f9ef549f6371f4ccf9e6c45e17d3071d3c56a1f0f68",
+      "size": 171
+    }
+  ],
+  "binary_sha256": {
+    "starter_linux64_gf": "0bbea37273656b270bea53cf756b115bcd5d9a8875a3c41283922a3b927719d1",
+    "engine_linux64_gf": "54cc9fc2a7cea6f1215afb6da9109d368650ff1fa7985625cb111f47d7e92be4"
+  },
+  "cases": [
+    {
+      "case": "baseline",
+      "changes": [],
+      "inputs": {
+        "column_0000.rad": "69267917141a2a187d871bcaf9180048b3ff31bb3f66108f17428d8dce041749",
+        "column_0001.rad": "53af1aa6a61de96044a46f9ef549f6371f4ccf9e6c45e17d3071d3c56a1f0f68"
+      },
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": 0,
+          "log_sha256": "5a5a249393571e403dc41f7ef41378a5d0eee40944436a5eca7668126f9d2b1e"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": null,
+          "log_sha256": "6ccd30af0e95b27b2f18b48e6f5a2ee4a0a750d517e1fd8b15fee93ac479bdcf"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "material_modulus",
+      "changes": [
+        {
+          "keyword": "/MAT/LAW1/1",
+          "field": "r002[0].E",
+          "before": 210.0,
+          "after": 220.0
+        }
+      ],
+      "inputs": {
+        "column_0000.rad": "ba1e61714d083e83f5705a8daa177a9e0e165b754c0e7f829348ac137a88694b",
+        "column_0001.rad": "53af1aa6a61de96044a46f9ef549f6371f4ccf9e6c45e17d3071d3c56a1f0f68"
+      },
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": 0,
+          "log_sha256": "c1cbe58f72abb3bc8a8018fc355de26a7dfc72d503d854a13b51e39a7460370a"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": null,
+          "log_sha256": "53a78b1af6dca1fdca0040b1300433faa24516196fdc9ad60b8f55f5897668eb"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "node_coordinate",
+      "changes": [
+        {
+          "keyword": "/NODE",
+          "field": "r000[0].Xc",
+          "before": 0.0,
+          "after": -0.05
+        }
+      ],
+      "inputs": {
+        "column_0000.rad": "14c245fbf2ca10ff6facf34a063858e7aecc9211a862f559560b49ff145fd6dd",
+        "column_0001.rad": "53af1aa6a61de96044a46f9ef549f6371f4ccf9e6c45e17d3071d3c56a1f0f68"
+      },
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": 0,
+          "log_sha256": "ae530a59d6dfe23410578f5e8cb829718f71bc8660e9902a099d1451f71fe8f1"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": null,
+          "log_sha256": "9d52f72dd83003e596d369dcc7bc76cb3131c26fe6e5efcf3098855883afbddf"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "solid_property",
+      "changes": [
+        {
+          "keyword": "/PROP/SOLID/1",
+          "field": "r001[0].Ismstr",
+          "before": 0,
+          "after": 1
+        }
+      ],
+      "inputs": {
+        "column_0000.rad": "8a82e342f282358f2e434b76df58d9f2af0d27f12658904f5efee0abf92420b8",
+        "column_0001.rad": "53af1aa6a61de96044a46f9ef549f6371f4ccf9e6c45e17d3071d3c56a1f0f68"
+      },
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": 0,
+          "log_sha256": "373f29d9dc278fa765b2674a136c5f14a92b2eb801cc6a527a418b2ecde35ab9"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": null,
+          "log_sha256": "50d1bc19699cdfb666403b5c2d6dece818b991e7c3f4cd01f0b01e00af275b51"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "node_group_array",
+      "changes": [
+        {
+          "keyword": "/GRNOD/NODE/2",
+          "field": "r001[0].item_ID4",
+          "before": 12,
+          "after": 8
+        }
+      ],
+      "inputs": {
+        "column_0000.rad": "afee65cc1ec7b68913f2a6d8bf2be84d5a117604019600ce9b93d2226a7b7a95",
+        "column_0001.rad": "53af1aa6a61de96044a46f9ef549f6371f4ccf9e6c45e17d3071d3c56a1f0f68"
+      },
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": 0,
+          "log_sha256": "6cb490301e3493f13af37e5a4f3cbb4c1e0cc6f078eca6c4b30cc6a1d04c47ad"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": null,
+          "log_sha256": "b6b735eb1f6afbf3ae349fb745794fdcaf7d9f29accdf34fe7579a5c8675172d"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "bcs_dofs",
+      "changes": [
+        {
+          "keyword": "/BCS/1",
+          "field": "r001[0].Trarot",
+          "before": "111000",
+          "after": "111111"
+        }
+      ],
+      "inputs": {
+        "column_0000.rad": "d095d7d7de730821c0688c772355012abe2d4dc5ab04e801a8ad559a52505c12",
+        "column_0001.rad": "53af1aa6a61de96044a46f9ef549f6371f4ccf9e6c45e17d3071d3c56a1f0f68"
+      },
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": 0,
+          "log_sha256": "cf0764a6d610de1428e803a47e897b947eca591ff9eb1cb8686db593eca1dd03"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": null,
+          "log_sha256": "bf82dbbae94912e0b3ad9008d68ad23738e9b65a882c6c2a19340cd1cc599d87"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "deck_version_2024",
+      "changes": [
+        {
+          "keyword": "/BEGIN",
+          "field": "r001[0].Invers",
+          "before": 2017,
+          "after": 2024
+        }
+      ],
+      "inputs": {
+        "column_0000.rad": "190a31d1ddd829a39b6e3ee7e891cc585f84ff0c555a19ce59dbda5b879fa649",
+        "column_0001.rad": "53af1aa6a61de96044a46f9ef549f6371f4ccf9e6c45e17d3071d3c56a1f0f68"
+      },
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": 0,
+          "log_sha256": "33b24488fbafe040cfadf16ca2e3abc68a9a906e943a285c657a0a8c5c0d2548"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": null,
+          "log_sha256": "61c8b05cd2981d64da3a175f16c4e4b6a8445da67c906393636af19843c4454f"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "engine_free_dt",
+      "changes": [
+        {
+          "keyword": "/DT",
+          "field": "r000[0].Tscale",
+          "before": 0.5,
+          "after": 0.45
+        }
+      ],
+      "inputs": {
+        "column_0000.rad": "69267917141a2a187d871bcaf9180048b3ff31bb3f66108f17428d8dce041749",
+        "column_0001.rad": "670c297e2420e169af384f597be50688b6e42a70e30376bfb8f81bbaa91aa13f"
+      },
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": 0,
+          "log_sha256": "4806b1cd3b8b7890105040d9c7dd5947a7377ef17822d07d94868cff3d551e35"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": null,
+          "log_sha256": "0844d561f772a1f7fced4809482cbb89a33f52e27db81e8d55e60ca3ece14912"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "engine_animation_interval",
+      "changes": [
+        {
+          "keyword": "/ANIM/DT",
+          "field": "r000[0].Tfreq",
+          "before": 0.002,
+          "after": 0.001
+        }
+      ],
+      "inputs": {
+        "column_0000.rad": "69267917141a2a187d871bcaf9180048b3ff31bb3f66108f17428d8dce041749",
+        "column_0001.rad": "b40f67f128b7e55423c2fb0f4fe78bcec0019400572a58838d564628bddf1fe8"
+      },
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": 0,
+          "log_sha256": "c5c130b8af4fff1f566627fdb83f026ea7c902bcb84af76593d4ec252c9e386f"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": null,
+          "log_sha256": "63cf41a021fa74ad367db32184063038d8ab55558daf570ae19dcca26ddf5080"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "function_3_points",
+      "changes": [
+        {
+          "keyword": "/FUNCT/17",
+          "values": {
+            "header.fct_ID": 17,
+            "r000[0].fct_title": "Validation curve",
+            "r001[0].X": 0.0,
+            "r001[0].Y": 0.0,
+            "r001[1].X": 0.002,
+            "r001[1].Y": 1.0,
+            "r001[2].X": 0.004,
+            "r001[2].Y": 0.0
+          }
+        }
+      ],
+      "inputs": {
+        "column_0000.rad": "051523d1a93bcd4c371b852916e266d1d7901ee199415a6c4b2abbeb00dbd8b0",
+        "column_0001.rad": "53af1aa6a61de96044a46f9ef549f6371f4ccf9e6c45e17d3071d3c56a1f0f68"
+      },
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": 0,
+          "log_sha256": "6fc7faf78f313f3b96d1d2262f552f4c82a112ab627985c3f0e9d7c054077a44"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": null,
+          "log_sha256": "cb83430c79a049cbe36aae707a75f49ba05d64945fe8a4c1bd9130d8b061af4a"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "function_4_points",
+      "changes": [
+        {
+          "keyword": "/FUNCT/17",
+          "values": {
+            "header.fct_ID": 17,
+            "r000[0].fct_title": "Validation curve",
+            "r001[0].X": 0.0,
+            "r001[0].Y": 0.0,
+            "r001[1].X": 0.002,
+            "r001[1].Y": 1.0,
+            "r001[2].X": 0.004,
+            "r001[2].Y": 0.0,
+            "r001[3].X": 0.006,
+            "r001[3].Y": 0.0
+          }
+        }
+      ],
+      "inputs": {
+        "column_0000.rad": "7bf355d8fe82568e83696ee0d9707d81870fed8b4542fc61b6e39f0b325bbff3",
+        "column_0001.rad": "53af1aa6a61de96044a46f9ef549f6371f4ccf9e6c45e17d3071d3c56a1f0f68"
+      },
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": 0,
+          "log_sha256": "6fc7faf78f313f3b96d1d2262f552f4c82a112ab627985c3f0e9d7c054077a44"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": null,
+          "log_sha256": "b847a57580894b074616665ef9a7b8ff4d16b249186702ea06cd453a36b7b148"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "law2_conditional_0",
+      "changes": [
+        {
+          "keyword": "/MAT/LAW2/1",
+          "values": {
+            "header.mat_ID": 1,
+            "r000[0].mat_title": "Conditional validation",
+            "r001[0].rho_i": 7.8e-06,
+            "r001[0].Refer_Rho": null,
+            "r002[0].E": 210.0,
+            "r002[0].nu": 0.3,
+            "r002[0].Iflag": 0,
+            "r003[0].a": 0.3,
+            "r003[0].b": 0.1,
+            "r003[0].n": 0.2,
+            "r003[0].ep_max": null,
+            "r003[0].sigma_max0": null,
+            "r005[0].c": null,
+            "r005[0].e_dot_0": 0.001,
+            "r005[0].ICC": null,
+            "r005[0].Fsmooth": null,
+            "r005[0].Fcut": null,
+            "r005[0].Chard": null,
+            "r006[0].m": 1.0,
+            "r006[0].Tmelt": 1000.0,
+            "r006[0].rho_Cp": 0.5,
+            "r006[0].Tr": 293.0
+          }
+        }
+      ],
+      "inputs": {
+        "column_0000.rad": "6e0051f08de818f4be0daa252f4716e7294a2a41b22dffe08b2bb171881560df",
+        "column_0001.rad": "53af1aa6a61de96044a46f9ef549f6371f4ccf9e6c45e17d3071d3c56a1f0f68"
+      },
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": 0,
+          "log_sha256": "d87e9d5f44692d89f0ee6ce8e71c99198bede5cb5e40c16731c584ccd7a0ab0c"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": null,
+          "log_sha256": "9922b190d32187f452ab9cb449e6a3e262e837e77ee833b2af815e53aa5b6ea4"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "law2_conditional_1",
+      "changes": [
+        {
+          "keyword": "/MAT/LAW2/1",
+          "values": {
+            "header.mat_ID": 1,
+            "r000[0].mat_title": "Conditional validation",
+            "r001[0].rho_i": 7.8e-06,
+            "r001[0].Refer_Rho": null,
+            "r002[0].E": 210.0,
+            "r002[0].nu": 0.3,
+            "r002[0].Iflag": 1,
+            "r004[0].sigma_y": 0.3,
+            "r004[0].UTS": 0.4,
+            "r004[0].e_UTS": 0.2,
+            "r004[0].ep_max": null,
+            "r004[0].sigma_max0": null,
+            "r005[0].c": null,
+            "r005[0].e_dot_0": 0.001,
+            "r005[0].ICC": null,
+            "r005[0].Fsmooth": null,
+            "r005[0].Fcut": null,
+            "r005[0].Chard": null,
+            "r006[0].m": 1.0,
+            "r006[0].Tmelt": 1000.0,
+            "r006[0].rho_Cp": 0.5,
+            "r006[0].Tr": 293.0
+          }
+        }
+      ],
+      "inputs": {
+        "column_0000.rad": "72a3ec5012ae707c5c971afa46ccc0adbdb8b0ddff437fc931ad076334b13c85",
+        "column_0001.rad": "53af1aa6a61de96044a46f9ef549f6371f4ccf9e6c45e17d3071d3c56a1f0f68"
+      },
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": 0,
+          "log_sha256": "f2a482afb6077e753b1d3d955b188ff886ae962713863edf0d05884aec50b9fc"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "errors": null,
+          "log_sha256": "87464da8ad0ae3fc02b68223bfa18266997e351321c8c5292d04f38899e0d326"
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "original_fixture_unchanged": true,
+  "counts": {
+    "passed": 13,
+    "failed": 0,
+    "setup_failed": 0
+  },
+  "solver_readback_assertions": [
+    {
+      "case": "material_modulus",
+      "field": "YOUNG'S MODULUS",
+      "expected": 220.0,
+      "solver_echo": 220.0
+    },
+    {
+      "case": "law2_conditional_0",
+      "field": "YIELD COEFFICIENT A",
+      "expected": 0.3,
+      "solver_echo": 0.3
+    },
+    {
+      "case": "law2_conditional_1",
+      "field": "YIELD STRESS",
+      "expected": 0.3,
+      "solver_echo": 0.3
+    },
+    {
+      "case": "deck_version_2024",
+      "field": "INVERS: MANUAL VERSION",
+      "expected": 2024,
+      "solver_echo": 2024.0
+    },
+    {
+      "case": "engine_free_dt",
+      "field": "TIME STEP SCALE FACTOR",
+      "expected": 0.45,
+      "solver_echo": 0.45
+    },
+    {
+      "case": "function_3_points",
+      "field": "FUNCT 17 points",
+      "expected": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.002,
+          1.0
+        ],
+        [
+          0.004,
+          0.0
+        ]
+      ],
+      "solver_echo": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.002,
+          1.0
+        ],
+        [
+          0.004,
+          0.0
+        ]
+      ]
+    },
+    {
+      "case": "function_4_points",
+      "field": "FUNCT 17 points",
+      "expected": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.002,
+          1.0
+        ],
+        [
+          0.004,
+          0.0
+        ],
+        [
+          0.006,
+          0.0
+        ]
+      ],
+      "solver_echo": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.002,
+          1.0
+        ],
+        [
+          0.004,
+          0.0
+        ],
+        [
+          0.006,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "solver_readback_passed": 7
+}

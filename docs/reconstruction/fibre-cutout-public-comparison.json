@@ -1,0 +1,21 @@
+{
+  "scope": "Independent array comparison of actual public tutorial mapping; reference software, not physical measurements. Source geometry and tensor files are external inputs.",
+  "native_element_ids": 6080,
+  "identities_unique": true,
+  "missing_id_count": 0,
+  "extra_id_count": 0,
+  "accepted_reference": 6080,
+  "accepted_product": 6080,
+  "filled_reference": 0,
+  "filled_product": 0,
+  "max_difference_binary64": 2.9792785682936085e-08,
+  "binary32_rounded_product_equals_reference_every_component": true,
+  "components_compared": 54720,
+  "nan_or_infinite_component_count": 0,
+  "files": {
+    "mapping.npz": "a924b7b958acffb820eb8290e5f66bbc1a72ed3c4fb82650b37484c4906b41a7",
+    "original-mapping-solid_ids.npy": "804a5999b2cf98e79f8f36adacad47213620f84533862da1ced4c8547d222364",
+    "original-mapping-solid_status.npy": "6239fe4c42ec92c801ed10ef5f04944ff060a77a415ee193ae3e7b7aad09be86",
+    "original-mapping-solid_a2.npy": "2d1e3ddcf548c148d2e2ad34873cbb26ea9e896a248e5418ffe54d13a99cd45c"
+  }
+}

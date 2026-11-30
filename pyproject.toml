@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beidprep-replica"
+version = "0.1.0"
+description = "Independent BeidPrep feature reconstruction in an isolated desktop application"
+requires-python = ">=3.11"
+dependencies = ["ijson>=3.3,<4", "numpy>=1.26"]
+
+[project.optional-dependencies]
+widgets = ["PySide6>=6.6,<6.12; python_version < '3.12'", "PySide6>=6.6,<6.13; python_version >= '3.12'"]
+gui = ["PySide6>=6.6,<6.12; python_version < '3.12'", "PySide6>=6.6,<6.13; python_version >= '3.12'", "vtk>=9.4,<10", "numpy>=1.26", "scipy>=1.12", "meshioplusplus>=20.0.0", "filelock>=3.13", "matplotlib>=3.8", "python-pptx>=1.0.2", "openpyxl>=3.1", "xlrd>=2.0.1", "h5py>=3.12"]
+reconstruction = ["numpy>=1.26", "scipy>=1.12", "meshioplusplus>=20.0.0", "filelock>=3.13", "matplotlib>=3.8", "python-pptx>=1.0.2", "openpyxl>=3.1", "xlrd>=2.0.1", "h5py>=3.12"]
+native-build = ["ziglang==0.15.2"]
+nastran = ["pyNastran @ git+https://github.com/SteveDoyle2/pyNastran.git@bcc47891a4eb2b426b1db1808cc970762d91ee33"]
+cad = ["gmsh==4.15.2", "numpy>=1.26"]
+mcp = ["mcp>=2.3,<3"]
+dev = ["pytest>=8", "jsonschema>=4.18,<5"]
+
+[project.scripts]
+beidprep-replica = "beidprep_replica_bootstrap:entrypoint"
+
+[tool.setuptools]
+py-modules = ["beidprep_replica_bootstrap"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"caelab_prep.reconstruction.cards" = ["*.json"]
+"caelab_prep.reconstruction.native" = ["*.dll", "*.so", "*.dylib"]
+"caelab_prep.reconstruction.support" = ["*.json", "*.md", "*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,207 @@
+{
+  "scope": "Two synthetic STEP fixtures, baseline PyPI wheel versus locally built exact upstream plus eight public patches",
+  "artifact_integrity": {
+    "baseline": true,
+    "patched_threads_1": true,
+    "patched_threads_2": true
+  },
+  "all_run_geometry_checks_passed": true,
+  "fixtures": [
+    {
+      "name": "plate_with_hole",
+      "input_step_sha256": {
+        "baseline": "db9c00a781de9a107cd326ae7e61ee12bb9f502054be8299d142f54826da06f6",
+        "patched_threads_1": "db9c00a781de9a107cd326ae7e61ee12bb9f502054be8299d142f54826da06f6",
+        "patched_threads_2": "db9c00a781de9a107cd326ae7e61ee12bb9f502054be8299d142f54826da06f6"
+      },
+      "all_inputs_identical": true,
+      "mesh_json_sha256": {
+        "baseline": "7a32d7593f953d4b29d75612a66c3183eeacff689d60e48e7e05e6b3be46a236",
+        "patched_threads_1": "1be4ac47c9ed5a4fec914523ca2bdb9f8ce7261007222bb5300124686d2bf09b",
+        "patched_threads_2": "1be4ac47c9ed5a4fec914523ca2bdb9f8ce7261007222bb5300124686d2bf09b"
+      },
+      "baseline_vs_patched_byte_identical": false,
+      "patched_threads_1_vs_2_byte_identical": true,
+      "statistics": {
+        "baseline": {
+          "name": "plate_with_hole",
+          "geometry_mm": {
+            "width": 40,
+            "height": 30,
+            "hole_radius": 5
+          },
+          "nodes": 351,
+          "triangles": 616,
+          "minimum_area": 1.2636392296196526,
+          "total_area": 1123.46331352814,
+          "exact_cad_area": 1121.460183660255,
+          "boundary_loops": 2,
+          "boundary_edges": 86,
+          "seconds": 0.08983684000008907,
+          "checks": {
+            "positive_triangle_areas": true,
+            "planar": true,
+            "manifold_edges": true,
+            "two_closed_boundary_loops": true,
+            "euler_characteristic_zero": true,
+            "no_node_inside_hole": true,
+            "area_relative_error_below_0_5_percent": true
+          }
+        },
+        "patched_threads_1": {
+          "name": "plate_with_hole",
+          "geometry_mm": {
+            "width": 40,
+            "height": 30,
+            "hole_radius": 5
+          },
+          "nodes": 350,
+          "triangles": 614,
+          "minimum_area": 1.1994284704667053,
+          "total_area": 1123.46331352814,
+          "exact_cad_area": 1121.460183660255,
+          "boundary_loops": 2,
+          "boundary_edges": 86,
+          "seconds": 0.06706574800000453,
+          "checks": {
+            "positive_triangle_areas": true,
+            "planar": true,
+            "manifold_edges": true,
+            "two_closed_boundary_loops": true,
+            "euler_characteristic_zero": true,
+            "no_node_inside_hole": true,
+            "area_relative_error_below_0_5_percent": true
+          }
+        },
+        "patched_threads_2": {
+          "name": "plate_with_hole",
+          "geometry_mm": {
+            "width": 40,
+            "height": 30,
+            "hole_radius": 5
+          },
+          "nodes": 350,
+          "triangles": 614,
+          "minimum_area": 1.1994284704667053,
+          "total_area": 1123.46331352814,
+          "exact_cad_area": 1121.460183660255,
+          "boundary_loops": 2,
+          "boundary_edges": 86,
+          "seconds": 0.051889728000105606,
+          "checks": {
+            "positive_triangle_areas": true,
+            "planar": true,
+            "manifold_edges": true,
+            "two_closed_boundary_loops": true,
+            "euler_characteristic_zero": true,
+            "no_node_inside_hole": true,
+            "area_relative_error_below_0_5_percent": true
+          }
+        }
+      }
+    },
+    {
+      "name": "box",
+      "input_step_sha256": {
+        "baseline": "aa1834f57878fd1795396dc4668c8afa815066ad1871b99ae90378fc31ecbb82",
+        "patched_threads_1": "aa1834f57878fd1795396dc4668c8afa815066ad1871b99ae90378fc31ecbb82",
+        "patched_threads_2": "aa1834f57878fd1795396dc4668c8afa815066ad1871b99ae90378fc31ecbb82"
+      },
+      "all_inputs_identical": true,
+      "mesh_json_sha256": {
+        "baseline": "d5a3d4c4db87c5c371a34fc723b105f8a8486c677f457df6549498621e826cea",
+        "patched_threads_1": "5eede7ec11c960e4a3f54a2873de7f7b3aeb41fc6dbc683cba3a8dd69229ff1d",
+        "patched_threads_2": "5eede7ec11c960e4a3f54a2873de7f7b3aeb41fc6dbc683cba3a8dd69229ff1d"
+      },
+      "baseline_vs_patched_byte_identical": false,
+      "patched_threads_1_vs_2_byte_identical": true,
+      "statistics": {
+        "baseline": {
+          "name": "box",
+          "geometry_mm": [
+            20,
+            10,
+            5
+          ],
+          "nodes": 261,
+          "tetrahedra": 824,
+          "minimum_native_signed_volume": -3.389877286240711,
+          "maximum_native_signed_volume": -0.5985377832983444,
+          "minimum_normalized_volume": 0.5985377832983444,
+          "total_volume": 1000.0,
+          "exact_cad_volume": 1000,
+          "boundary_faces": 414,
+          "seconds": 1.0333724570000413,
+          "checks": {
+            "native_orientation_consistently_negative": true,
+            "positive_tet_volumes_after_declared_order_conversion": true,
+            "volume_relative_error_below_1e_10": true,
+            "manifold_faces": true,
+            "surface_matches_tet_boundary": true,
+            "all_nodes_in_box": true
+          }
+        },
+        "patched_threads_1": {
+          "name": "box",
+          "geometry_mm": [
+            20,
+            10,
+            5
+          ],
+          "nodes": 242,
+          "tetrahedra": 714,
+          "minimum_native_signed_volume": -4.880572070550735,
+          "maximum_native_signed_volume": -0.5587889031432823,
+          "minimum_normalized_volume": 0.5587889031432823,
+          "total_volume": 1000.0,
+          "exact_cad_volume": 1000,
+          "boundary_faces": 410,
+          "seconds": 0.059995264999997744,
+          "checks": {
+            "native_orientation_consistently_negative": true,
+            "positive_tet_volumes_after_declared_order_conversion": true,
+            "volume_relative_error_below_1e_10": true,
+            "manifold_faces": true,
+            "surface_matches_tet_boundary": true,
+            "all_nodes_in_box": true
+          }
+        },
+        "patched_threads_2": {
+          "name": "box",
+          "geometry_mm": [
+            20,
+            10,
+            5
+          ],
+          "nodes": 242,
+          "tetrahedra": 714,
+          "minimum_native_signed_volume": -4.880572070550735,
+          "maximum_native_signed_volume": -0.5587889031432823,
+          "minimum_normalized_volume": 0.5587889031432823,
+          "total_volume": 1000.0,
+          "exact_cad_volume": 1000,
+          "boundary_faces": 410,
+          "seconds": 0.051616838999962056,
+          "checks": {
+            "native_orientation_consistently_negative": true,
+            "positive_tet_volumes_after_declared_order_conversion": true,
+            "volume_relative_error_below_1e_10": true,
+            "manifold_faces": true,
+            "surface_matches_tet_boundary": true,
+            "all_nodes_in_box": true
+          }
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Tested OCC 7.8.1, whereas public patch README specifies 7.7.2.",
+    "The wheel and local build differ in build settings; this does not isolate the effect of patches.",
+    "Thread-count invariance is measured only for these two inputs at facethreads=1 and 2.",
+    "facetimeout=10 was accepted; timeout cleanup was not triggered or validated.",
+    "PyOCC wrapper conversion and complex CAD robustness were not tested.",
+    "No application adapter, GUI integration, or BeidPrep equivalence is claimed.",
+    "Reported single-run timing is diagnostic, not a performance benchmark."
+  ],
+  "comparison_checks_passed": true
+}

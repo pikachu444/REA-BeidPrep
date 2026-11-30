@@ -1,0 +1,48 @@
+{
+  "revision": "bcc47891a4eb2b426b1db1808cc970762d91ee33",
+  "files": [
+    {
+      "path": "random_test_bar_plus_tri.bdf",
+      "url": "https://raw.githubusercontent.com/SteveDoyle2/pyNastran/bcc47891a4eb2b426b1db1808cc970762d91ee33/models/random/random_test_bar_plus_tri.bdf",
+      "bytes": 2413,
+      "sha256": "e90793fddbe48757e8a5353a05dec38114314b2005da110e785fb26639578afe"
+    },
+    {
+      "path": "random_test_bar_plus_tri.op2",
+      "url": "https://raw.githubusercontent.com/SteveDoyle2/pyNastran/bcc47891a4eb2b426b1db1808cc970762d91ee33/models/random/random_test_bar_plus_tri.op2",
+      "bytes": 1541708,
+      "sha256": "1859e5d2dd62ee6cbe9372714c24b2a635f710d567fbbb3e795c2f66c61cb60d"
+    },
+    {
+      "path": "rms_tri_oesrmx1.bdf",
+      "url": "https://raw.githubusercontent.com/SteveDoyle2/pyNastran/bcc47891a4eb2b426b1db1808cc970762d91ee33/models/random/rms_tri_oesrmx1.bdf",
+      "bytes": 3333,
+      "sha256": "55a7e92090b248368b99a2f9889c27a38bfd42c58ebe8f544a733cd4ad6f3855"
+    },
+    {
+      "path": "rms_tri_oesrmx1.op2",
+      "url": "https://raw.githubusercontent.com/SteveDoyle2/pyNastran/bcc47891a4eb2b426b1db1808cc970762d91ee33/models/random/rms_tri_oesrmx1.op2",
+      "bytes": 106948,
+      "sha256": "bed920a7b12a1c561ad755161bdbbe44785ee60e493532ac2cc25bdc82ae0364"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SteveDoyle2/pyNastran/bcc47891a4eb2b426b1db1808cc970762d91ee33/models/elements/freq_random_elements.bdf",
+      "sha256": "7f6b2dd2a02fb2326017d60ad7509b255b43bb6326a11e09716d1565cb5ebee3",
+      "bytes": 3911,
+      "path": "freq_random_elements.bdf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SteveDoyle2/pyNastran/bcc47891a4eb2b426b1db1808cc970762d91ee33/models/elements/freq_random_elements.op2",
+      "sha256": "5db19466ef32193bf9ace9c1257ae6b78d461d7dafef51583cf718c38417fdba",
+      "bytes": 411736,
+      "path": "freq_random_elements.op2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SteveDoyle2/pyNastran/bcc47891a4eb2b426b1db1808cc970762d91ee33/models/elements/geom.inc",
+      "sha256": "81334eaa6c1da4ac48a00f93792a99a8afbe04c854a1d7fca32388d569a805ee",
+      "bytes": 6173,
+      "path": "geom.inc"
+    }
+  ],
+  "note": "Tests read these public files externally; fixture binaries and protected source bodies are not redistributed here."
+}

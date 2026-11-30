@@ -1,0 +1,74 @@
+{
+  "scope": "synthetic CAD->mesh benchmark; not BeidPrep equivalence",
+  "label": "unpatched PyPI baseline",
+  "netgen_version": "v6.2.2608-0-g96e5682f",
+  "netgen_module": "/workspace/scratch/643b46e1af33/beidprep-reconstruction/netgen-lab/.venv/lib/python3.12/site-packages/netgen/__init__.py",
+  "netgen_occt_distribution": "7.8.1",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "face_threads": null,
+  "cad_input": "exported STEP files re-imported",
+  "fixtures": [
+    {
+      "name": "plate_with_hole",
+      "geometry_mm": {
+        "width": 40,
+        "height": 30,
+        "hole_radius": 5
+      },
+      "nodes": 351,
+      "triangles": 616,
+      "minimum_area": 1.2636392296196526,
+      "total_area": 1123.46331352814,
+      "exact_cad_area": 1121.460183660255,
+      "boundary_loops": 2,
+      "boundary_edges": 86,
+      "seconds": 0.08983684000008907,
+      "checks": {
+        "positive_triangle_areas": true,
+        "planar": true,
+        "manifold_edges": true,
+        "two_closed_boundary_loops": true,
+        "euler_characteristic_zero": true,
+        "no_node_inside_hole": true,
+        "area_relative_error_below_0_5_percent": true
+      }
+    },
+    {
+      "name": "box",
+      "geometry_mm": [
+        20,
+        10,
+        5
+      ],
+      "nodes": 261,
+      "tetrahedra": 824,
+      "minimum_native_signed_volume": -3.389877286240711,
+      "maximum_native_signed_volume": -0.5985377832983444,
+      "minimum_normalized_volume": 0.5985377832983444,
+      "total_volume": 1000.0,
+      "exact_cad_volume": 1000,
+      "boundary_faces": 414,
+      "seconds": 1.0333724570000413,
+      "checks": {
+        "native_orientation_consistently_negative": true,
+        "positive_tet_volumes_after_declared_order_conversion": true,
+        "volume_relative_error_below_1e_10": true,
+        "manifold_faces": true,
+        "surface_matches_tet_boundary": true,
+        "all_nodes_in_box": true
+      }
+    }
+  ],
+  "all_checks_passed": true,
+  "artifacts": {
+    "box.mesh.json": "d5a3d4c4db87c5c371a34fc723b105f8a8486c677f457df6549498621e826cea",
+    "plate_with_hole.mesh.json": "7a32d7593f953d4b29d75612a66c3183eeacff689d60e48e7e05e6b3be46a236",
+    "box.vtk": "226147f3bd155c5f1a4e80dd93aeb6199da46000cf1d9a4736d8763c528933eb",
+    "plate_with_hole.vtk": "6fd50c311ca9b2bc9acfeb6ed4a4269a079523c68d0c2751ccb1bcdb3ded55b3",
+    "box.step": "aa1834f57878fd1795396dc4668c8afa815066ad1871b99ae90378fc31ecbb82",
+    "plate_with_hole.step": "db9c00a781de9a107cd326ae7e61ee12bb9f502054be8299d142f54826da06f6",
+    "box.vol": "025d3c776175a723a7b272762dc46f3195cab4e32b160eba59a187ffbd88e132",
+    "plate_with_hole.vol": "3ef4342d7555102840f79af4c78deab037c570bbf88e9dfdfeb92e52d2778601"
+  }
+}

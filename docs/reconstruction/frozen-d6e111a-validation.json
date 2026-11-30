@@ -1,0 +1,80 @@
+{
+  "source_commit": "d6e111aa919038b85d550139ab430fb8fd085750",
+  "frozen_worktree": true,
+  "native_library_built_from_this_source": true,
+  "whole_product_complete": false,
+  "scope_reduced": false,
+  "clean_primary_environment": true,
+  "environment": {
+    "python": "3.12.14",
+    "PySide6": "6.12.0",
+    "VTK": "9.7.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "OCP_fixture_only": "cadquery-ocp-novtk7.8.1.1.post1",
+    "MCP_server": "2.3.0",
+    "FastMCP_client_separate_environment": "3.4.11 / MCP1.30.0",
+    "solver": "OpenCourant latest-20261011 Linux64",
+    "source": "Fresh venv; no inherited original repository site-packages .pth. Source tested using PYTHONPATH=src from the frozen worktree."
+  },
+  "test_runs": [
+    {
+      "junit_file": "checkpoint-d6e111a-full-tests.xml",
+      "sha256": "a0acd7c6d6598b5291e7ada173e2eb640122f0f6af92f02e59854a24e7ad17bb",
+      "cases": 5138,
+      "passed": 5119,
+      "failed": 4,
+      "skipped": 15,
+      "failures": [
+        "tests.test_live_gui::test_actual_mesh_worker_job_cancellation_ownership_and_completion",
+        "tests.test_mcp_client::test_published_client_edits_same_gui_undo_save_reopen_and_disconnect[fastmcp]",
+        "tests.test_mcp_client::test_published_client_preserves_drafts_and_rejects_stale_handles[fastmcp]",
+        "tests.test_mcp_client::test_published_client_owns_and_cancels_real_gmsh_worker[fastmcp]"
+      ],
+      "skip_reasons": {
+        "collection skipped": 7,
+        "SURF/PART requires an actual shell candidate": 2,
+        "Actual X11 file dialogs are checked in the native GUI environment": 1,
+        "CalculiX executable unavailable": 1,
+        "Windows PowerShell launcher": 1,
+        "VTK Qt construction on this Linux build requires X11; native preview is checked in the X11 job": 2,
+        "Opt-in EGL rendering, separate from dataset tests": 1
+      },
+      "seconds": 622.583,
+      "reconstruction_subset": {
+        "cases": 2000,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "junit_file": "checkpoint-d6e111a-cad-tests.xml",
+      "sha256": "bcf1c871cf193fc52fe131a70836f9ca0ec44c6b96b512c233b661209ecbf73d",
+      "cases": 88,
+      "passed": 88,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skip_reasons": {},
+      "seconds": 15.598
+    },
+    {
+      "junit_file": "checkpoint-d6e111a-cad-gui-tests.xml",
+      "sha256": "c481c8f1a39a86d6946b9de688fbc203ec411d2dd1b50af564f2748873015629",
+      "cases": 44,
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skip_reasons": {},
+      "seconds": 11.959
+    }
+  ],
+  "limitations": [
+    "The20 previous frozen full-suite regressions were corrected. Four newly exercised legacy integration tests fail in this frozen source:3published MCP tests omit explicit permission grants,1live-client test expects machine paths that the owner intentionally redacts. Working-tree test corrections retain current permission and privacy behavior.",
+    "All2000 reconstruction-subset cases passed. Separate exact PythonOCC88 and native Qt CAD/archive44 passed; these are scoped contracts, not full program equivalence.",
+    "15skips are explicitly enumerated. Native Windows and complete original same-platform GUI/throughput remain unverified.",
+    "Installer, executable and settings identities are being isolated from the original application in the working tree; same-environment coexistence is not yet established in this snapshot.",
+    "All347 complete acceptance records remain OPEN."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "Independent synthetic native document; no OCC mesher or original performance comparison. Same 10000 elements with 2 versus 100 extraction-time parts.",
+  "cases": [
+    {
+      "parts": 2,
+      "nodes": 10201,
+      "quads": 10000,
+      "seconds": {
+        "snapshot": 0.00021281799854477867,
+        "prepare": 0.5904841920018953,
+        "commit": 0.12441880900223623
+      },
+      "actual_parts": 2
+    },
+    {
+      "parts": 100,
+      "nodes": 10201,
+      "quads": 10000,
+      "seconds": {
+        "snapshot": 0.0016398789994127583,
+        "prepare": 0.7378555269970093,
+        "commit": 0.13897644000098808
+      },
+      "actual_parts": 100
+    }
+  ]
+}

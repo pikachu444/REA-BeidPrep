@@ -1,0 +1,375 @@
+"""Native CAD-to-analysis-mesh workflow with explicit region adoption."""
+from __future__ import annotations
+import json
+from pathlib import Path
+import threading
+from uuid import uuid4
+import numpy as np
+from PySide6.QtCore import QObject, QRunnable, QThreadPool, Signal
+from PySide6.QtGui import QAction
+from PySide6.QtWidgets import (QCheckBox,QComboBox,QDialog,QDoubleSpinBox,QFileDialog,QFormLayout,
+    QHBoxLayout,QLabel,QLineEdit,QPushButton,QSpinBox,QSplitter,QTableWidget,
+    QTableWidgetItem,QVBoxLayout,QWidget)
+from ..reconstruction.cad_meshing import mesh_cad
+from ..reconstruction.adoption import adopt_generated_parts, PROPERTY_FAMILIES_BY_DIMENSION
+from .viewport import MeshViewport
+
+
+class _Signals(QObject):
+    finished = Signal(object, object)
+
+
+class _MeshTask(QRunnable):
+    def __init__(self, source, options, cancel):
+        super().__init__();self.source=source;self.options=options;self.cancel=cancel;self.signals=_Signals();self.completed=threading.Event()
+    def run(self):
+        try:self.signals.finished.emit(mesh_cad(self.source,cancel=self.cancel,**self.options),None)
+        except Exception as exc:self.signals.finished.emit(None,str(exc))
+        finally:self.completed.set()
+
+
+from .native_lifecycle import NativeDialog
+
+class CadMeshingDialog(NativeDialog):
+    adopted = Signal(object)
+
+    def __init__(self,host,*,source=None,enable_preview=True,cad_metadata=None,cad_uid=None):
+        super().__init__(host);self.host=host;self.session=host.session;self.mesh=None;self.task=None;self.cancel_event=threading.Event();self._closing=False
+        from copy import deepcopy
+        self.cad_metadata=deepcopy(cad_metadata or {})
+        self.cad_uid=cad_uid
+        self.setWindowTitle('CAD analysis mesh');self.resize(1160,780)
+        outer=QVBoxLayout(self);split=QSplitter();outer.addWidget(split,1)
+        self.viewport=MeshViewport(self) if enable_preview else None
+        if self.viewport:split.addWidget(self.viewport)
+        panel=QWidget();layout=QVBoxLayout(panel);split.addWidget(panel);form=QFormLayout();layout.addLayout(form)
+        self.source=QLineEdit(str(source or ''));row=QHBoxLayout();row.addWidget(self.source);browse=QPushButton('Browse…');row.addWidget(browse);form.addRow('CAD file',row);browse.clicked.connect(self.browse)
+        self.dimension=QComboBox();self.dimension.addItem('Surface mesh',2);self.dimension.addItem('Solid tetrahedra',3);form.addRow('Analysis mesh',self.dimension)
+        self.surface_mode=QComboBox()
+        for label,value in [('Tri-Only','tri-only'),('Quad-Dom','quad-dom'),('Quad-Only (remaining triangles reported)','quad-only')]:self.surface_mode.addItem(label,value)
+        form.addRow('Surface elements',self.surface_mode)
+        self.structured=QCheckBox('Map compatible CAD faces to structured quads');self.structured.setChecked(True);form.addRow(self.structured)
+        self.faces=QLineEdit();self.faces.setPlaceholderText('Blank = all; e.g. 0, 2, 7');form.addRow('CAD face IDs (zero-based)',self.faces)
+        self.seeds=QLineEdit();self.seeds.setPlaceholderText('edge : node count : adjacent bias, e.g. 0:11:1.05');form.addRow('Exact edge seeds',self.seeds)
+        self.recipes=QComboBox();self.recipes.addItem('Saved mesh recipes…',None)
+        from ..application.feature_archives import load_feature
+        archive=load_feature(self.session,'cad-mesh-sources')
+        for identity,recipe in (archive or {}).get('data',{}).get('recipes',{}).items():
+            self.recipes.addItem(f"{recipe.get('name','CAD mesh')} · parts {recipe.get('part_ids',[])}",recipe)
+        form.addRow('Restore mesh controls',self.recipes);self.recipes.currentIndexChanged.connect(self._restore_recipe)
+        self.size=QDoubleSpinBox();self.size.setDecimals(8);self.size.setRange(1e-8,1e12);self.size.setValue(2);form.addRow('Maximum element size',self.size)
+        self.grading=QDoubleSpinBox();self.grading.setDecimals(4);self.grading.setRange(.0001,1);self.grading.setValue(.3);form.addRow('Mesh grading',self.grading)
+        self.curvature=QDoubleSpinBox();self.curvature.setRange(.01,1e6);self.curvature.setValue(2);form.addRow('Curvature safety',self.curvature)
+        self.segments=QDoubleSpinBox();self.segments.setRange(.01,1e6);self.segments.setValue(1);form.addRow('Segments per edge',self.segments)
+        self.threads=QSpinBox();self.threads.setRange(1,1024);form.addRow('Face threads',self.threads)
+        self.local_sizes=QLineEdit();self.local_sizes.setPlaceholderText('0: 0.5, 2: 1.0');form.addRow('Local face sizes (zero-based)',self.local_sizes)
+        self.unit=QComboBox();self.unit.addItems(['mm','m','cm','um','in']);units=self.session._model_resource(None).unit_context().get('global') or {}
+        self.unit.setCurrentText('mm');form.addRow('Imported geometry unit',self.unit)
+        self.model_unit=units.get('length')
+        self.source.textChanged.connect(self._source_unit)
+        self._source_unit()
+        self.grouping=QComboBox();self.grouping.addItem('One shell part per CAD body','body');self.grouping.addItem('One shell part for all faces','all');self.grouping.addItem('One shell part per face','face');form.addRow('Surface parts',self.grouping)
+        self.operation=QComboBox();self.operation.addItem('Create new analysis parts','append');self.operation.addItem('Replace existing CAD meshes','replace');form.addRow('Adoption',self.operation)
+        if cad_uid is not None and self.cad_metadata.get('face_part_ids'):
+            self.grouping.insertItem(0,'Use assigned CAD thickness parts','assigned');self.grouping.setCurrentIndex(0)
+            self.operation.insertItem(0,'Fill / remesh assigned CAD parts','fill');self.operation.setCurrentIndex(0)
+        self.generate=QPushButton('Generate analysis mesh');self.cancel=QPushButton('Cancel');self.cancel.setEnabled(False)
+        row=QHBoxLayout();row.addWidget(self.generate);row.addWidget(self.cancel);layout.addLayout(row)
+        self.generate.clicked.connect(self.start);self.cancel.clicked.connect(self.cancel_event.set)
+        self.regions=QTableWidget(0,5);self.regions.setHorizontalHeaderLabels(['Region','Elements','Material','Property','Existing PART']);layout.addWidget(self.regions,1)
+        self.adopt_button=QPushButton('Adopt all regions');self.save_button=QPushButton('Save mesh and source…');row=QHBoxLayout();row.addWidget(self.adopt_button);row.addWidget(self.save_button);layout.addLayout(row)
+        self.adopt_button.clicked.connect(self.adopt);self.save_button.clicked.connect(self.save)
+        self.status=QLabel('Choose CAD geometry and element size. Surface and solid identities are retained.');self.status.setWordWrap(True);outer.addWidget(self.status)
+        self.grouping.currentIndexChanged.connect(self._populate)
+        self.operation.currentIndexChanged.connect(self._operation_changed)
+        for control in (self.source,self.dimension,self.surface_mode,self.structured,self.faces,self.seeds,self.size,self.grading,self.curvature,self.segments,self.threads,self.local_sizes,self.unit):
+            signal=control.textChanged if isinstance(control,QLineEdit) else control.currentIndexChanged if isinstance(control,QComboBox) else control.toggled if isinstance(control,QCheckBox) else control.valueChanged
+            signal.connect(self._invalidate)
+        self._buttons()
+        self._operation_changed()
+
+    def _operation_changed(self,*_):
+        filling=self.operation.currentData()=='fill';self.grouping.setEnabled(not filling)
+        if filling and self.grouping.findData('assigned')>=0:self.grouping.setCurrentIndex(self.grouping.findData('assigned'))
+        elif self.grouping.currentData()=='assigned':self.grouping.setCurrentIndex(self.grouping.findData('body'))
+        self._populate()
+
+    def _stamp(self):
+        d=self.session.describe();return d['document_id'],d['document_epoch'],d['revision']
+
+    def _source_unit(self,*_):
+        unitless=Path(self.source.text()).suffix.lower() in {'.brep','.brp'}
+        self.unit.setEnabled(unitless)
+        if not unitless:self.unit.setCurrentText('mm')
+        self.unit.setToolTip('BREP coordinates need an explicit unit.' if unitless else
+                            'The STEP/IGES reader converts file units to millimetres.')
+
+    def _buttons(self):
+        self.generate.setEnabled(self.task is None);self.cancel.setEnabled(self.task is not None)
+        self.adopt_button.setEnabled(self.mesh is not None and self.task is None and self._stamp()==self.stamp and
+            (self.mesh.report.get('thickness_mapping') or {}).get('adoptable',True))
+        self.save_button.setEnabled(self.mesh is not None and self.task is None)
+
+    def _invalidate(self,*_):
+        if self.task is not None:self.cancel_event.set()
+        self.mesh=None;self.regions.setRowCount(0);self._buttons()
+
+    def browse(self):
+        path=QFileDialog.getOpenFileName(self,'CAD input',self.source.text(),'CAD (*.step *.stp *.iges *.igs *.brep *.brp)')[0]
+        if path:self.source.setText(path)
+
+    def _options(self):
+        sizes={}
+        if self.local_sizes.text().strip():
+            for record in self.local_sizes.text().split(','):
+                face,value=record.split(':');sizes[int(face.strip())]=float(value)
+        seeds={}
+        for record in self.seeds.text().split(','):
+            if not record.strip():continue
+            fields=record.split(':')
+            if len(fields) not in (2,3):raise ValueError('Edge seeds use edge : node count : adjacent bias.')
+            edge=int(fields[0]);count=int(fields[1]);bias=float(fields[2]) if len(fields)==3 else 1.
+            if edge in seeds:raise ValueError('An edge can have only one seed.')
+            seeds[edge]={'n_nodes':count,'bias':bias}
+        faces=[int(value.strip()) for value in self.faces.text().split(',') if value.strip()] or None
+        return dict(size=self.size.value(),dimension=self.dimension.currentData(),grading=self.grading.value(),
+                    curvature_safety=self.curvature.value(),segments_per_edge=self.segments.value(),
+                    threads=self.threads.value(),face_sizes=sizes,brep_unit=self.unit.currentText(),
+                    face_ids=faces,edge_seeds=seeds,surface_mode=self.surface_mode.currentData(),structured=self.structured.isChecked(),
+                    thickness_field=self.cad_metadata.get('thickness_field'))
+
+    def _restore_recipe(self,*_):
+        recipe=self.recipes.currentData()
+        if recipe is None:return
+        from ..reconstruction.cad_bindings import model_bindings
+        binding=next((b for b in model_bindings(self.session) if b['shape_sha256']==recipe['source_sha256']),None)
+        if binding is None:self.status.setText('The saved recipe has no current CAD source binding.');return
+        options=recipe['options'];self.source.setText(binding['shape_path'])
+        if recipe.get('cad_uid'):
+            from ..reconstruction.cad.archive import load_document
+            body=next((body for body in load_document(self.session)['data']['bodies'] if body['uid']==recipe['cad_uid']),None)
+            if body is None:self.status.setText('The saved recipe references a missing CAD document body.');return
+            self.cad_uid=body['uid'];self.cad_metadata=body.get('metadata',{}).copy()
+            if self.operation.findData('fill')<0:self.operation.addItem('Fill / remesh assigned CAD parts','fill')
+            if self.grouping.findData('assigned')<0:self.grouping.addItem('Use assigned CAD thickness parts','assigned')
+        for control,key in ((self.size,'size'),(self.grading,'grading'),(self.curvature,'curvature_safety'),(self.segments,'segments_per_edge'),(self.threads,'threads')):control.setValue(options[key])
+        self.dimension.setCurrentIndex(self.dimension.findData(options['dimension']))
+        self.surface_mode.setCurrentIndex(self.surface_mode.findData(options.get('surface_mode','tri-only')))
+        self.structured.setChecked(options.get('structured',True))
+        self.unit.setCurrentText(options['brep_unit'])
+        self.grouping.setCurrentIndex(self.grouping.findData(recipe.get('grouping','all')))
+        self.faces.setText(', '.join(map(str,options.get('face_ids') or [])))
+        self.seeds.setText(', '.join(f"{edge}:{value['n_nodes']}:{value['bias']}" for edge,value in options.get('edge_seeds',{}).items()))
+        self.local_sizes.setText(', '.join(f'{face}:{size}' for face,size in options['face_sizes'].items()))
+        if not recipe.get('cad_uid'):self.cad_metadata['thickness_field']=options.get('thickness_field')
+        self.operation.setCurrentIndex(self.operation.findData('fill' if recipe.get('cad_uid') else 'replace'))
+        self.status.setText('Restored mesh controls. Generate a preview before adoption.')
+
+    def start(self):
+        try:
+            if self.task is not None:return
+            if getattr(self.host,'_busy',False) or self.host.file_edits.has_draft() or self.host.modeling.active:
+                raise ValueError('Finish the active model operation before CAD meshing.')
+            self.mesh=None;self.stamp=self._stamp();self.cancel_event.clear();self.task=_MeshTask(self.source.text(),self._options(),self.cancel_event)
+            self.task.signals.finished.connect(self._finished);QThreadPool.globalInstance().start(self.task)
+            self.status.setText('Generating a CAD-conforming analysis mesh…');self._buttons()
+        except Exception as exc:self.task=None;self.status.setText(str(exc));self._buttons()
+
+    def _finished(self,result,error):
+        self.task=None
+        if self._closing:super().reject();return
+        if self.cancel_event.is_set():self.status.setText('CAD meshing cancelled.');self._buttons();return
+        if error:self.status.setText(error);self._buttons();return
+        if self._stamp()!=self.stamp:self.status.setText('The model changed during meshing. Generate again before adoption.');self._buttons();return
+        self.mesh=result;self._populate();self._display();self._buttons()
+
+    def _populate(self,*_):
+        if self.mesh is None:return
+        mesh=self.mesh;self._parts=[]
+        if mesh.dimension==3:
+            for body in sorted(set(mesh.body_ids)):
+                identity=f'solid:{int(body)}'
+                self._parts.append((f'Solid {int(body)}',{'tetra':mesh.tetrahedra[mesh.body_ids==body]},identity,mesh.report['cad_bodies'][identity]['face_ids']))
+        elif self.operation.currentData()=='fill':
+            groups={};mapping=self.cad_metadata.get('face_part_ids',{})
+            for face in mesh.report['selected_face_ids']:groups.setdefault(mapping.get(str(face)),[]).append(face)
+            self._fill_parts=[]
+            for pid,faces in groups.items():
+                owners=sorted({body for face in faces for body in mesh.report['cad_face_bodies'][face]})
+                self._parts.append((f'CAD PART {pid}' if pid is not None else 'Unassigned faces',
+                    {'triangle':mesh.triangles[np.isin(mesh.face_ids,faces)],'quad':mesh.quads[np.isin(mesh.quad_face_ids,faces)]},
+                    owners[0] if len(owners)==1 else 'multiple',faces))
+                self._fill_parts.append(pid)
+        elif self.grouping.currentData()=='face':
+            for face in sorted(set(np.r_[mesh.face_ids,mesh.quad_face_ids])):
+                owners=mesh.report['cad_face_bodies'][int(face)]
+                self._parts.append((f'Face {int(face)}',{'triangle':mesh.triangles[mesh.face_ids==face],'quad':mesh.quads[mesh.quad_face_ids==face]},owners[0] if len(owners)==1 else 'multiple',[int(face)]))
+        elif self.grouping.currentData()=='body':
+            groups={}
+            for face in mesh.report['selected_face_ids']:
+                # A non-manifold shared face stays one region, with all owners
+                # recorded, instead of duplicating coincident elements.
+                owners=tuple(mesh.report['cad_face_bodies'][face]);groups.setdefault(owners,[]).append(face)
+            for owners,faces in groups.items():
+                self._parts.append((' / '.join(owners),{'triangle':mesh.triangles[np.isin(mesh.face_ids,faces)],'quad':mesh.quads[np.isin(mesh.quad_face_ids,faces)]},owners[0] if len(owners)==1 else 'multiple',faces))
+        else:
+            faces=mesh.report['selected_face_ids'];owners=sorted({body for face in faces for body in mesh.report['cad_face_bodies'][face]})
+            self._parts=[('Selected faces',mesh.blocks(),owners[0] if len(owners)==1 else 'multiple',faces)]
+        references={'MAT':[],'PROP':[]}
+        for card in self.session.list_cards():
+            tokens=card['keyword'].strip('/').split('/')
+            if tokens[0]=='MAT' or (tokens[0]=='PROP' and len(tokens)>1 and tokens[1] in PROPERTY_FAMILIES_BY_DIMENSION[mesh.dimension]):
+                references[tokens[0]].append((f"{card['title']} [{card['keyword']}]",card['id']))
+        self.regions.setRowCount(len(self._parts))
+        replacing=self.operation.currentData()=='replace';filling=self.operation.currentData()=='fill'
+        from ..reconstruction.cad_bindings import model_bindings
+        existing=model_bindings(self.session)
+        self.regions.setColumnHidden(4,not (replacing or filling))
+        self.adopt_button.setText('Fill assigned CAD parts' if filling else 'Replace selected meshes' if replacing else 'Adopt all regions')
+        assignments={};native_refs={'MAT':{},'PROP':{}}
+        for card in self.session.list_cards():
+            tokens=card['keyword'].strip('/').split('/')
+            if tokens[0] in native_refs and len(tokens)>2 and tokens[2].isdigit():native_refs[tokens[0]].setdefault(int(tokens[2]),[]).append(card['id'])
+        if filling:
+            for resource in self.session._deck_resources():
+                lines=resource.render().decode('latin1').splitlines()
+                for card in resource.cards:
+                    if card.keyword.upper().startswith('/PART/') and len(card.data)>1:
+                        values=lines[card.data[1]]
+                        try:assignments[int(card.keyword.split('/')[2])]=(int(values[10:20].strip() or 0),int(values[:10].strip() or 0))
+                        except ValueError:continue
+        for row,(label,blocks,body,faces) in enumerate(self._parts):
+            self.regions.setItem(row,0,QTableWidgetItem(label));self.regions.setItem(row,1,QTableWidgetItem(str(sum(map(len,blocks.values())))))
+            for column,key in ((2,'MAT'),(3,'PROP')):
+                combo=QComboBox()
+                if filling:combo.addItem('Choose material…' if key=='MAT' else 'Missing assigned property',None)
+                for label,identity in references[key]:combo.addItem(label,identity)
+                if filling:
+                    ids=assignments.get(self._fill_parts[row],(0,0));matches=native_refs[key].get(ids[0 if key=='MAT' else 1],[])
+                    if len(matches)==1:combo.setCurrentIndex(combo.findData(matches[0]))
+                combo.setEnabled(not replacing and not (filling and key=='PROP'))
+                self.regions.setCellWidget(row,column,combo)
+            part_combo=QComboBox();part_combo.addItem('Choose existing PART…',None)
+            for binding in existing:
+                part_combo.addItem(f"PART {binding['native_part_id']} · {binding['body_id']}",binding['native_part_id'])
+            matching=[binding['native_part_id'] for binding in existing if binding['shape_sha256']==mesh.report['source_sha256'] and
+                binding['body_id']==body and set(binding.get('face_ids',[]))==set(faces or [])]
+            if len(matching)==1:part_combo.setCurrentIndex(part_combo.findData(matching[0]))
+            if filling:
+                pid=self._fill_parts[row]
+                if pid is not None:
+                    part_combo.clear();part_combo.addItem(f'Assigned PART {pid}',pid);part_combo.setEnabled(False)
+                else:
+                    for pid in sorted(assignments):
+                        if part_combo.findData(pid)<0:part_combo.addItem(f'Fallback PART {pid}',pid)
+            self.regions.setCellWidget(row,4,part_combo)
+        cad_measure=sum(mesh.report['cad_body_volumes'] if mesh.dimension==3 else (mesh.report['cad_face_areas'][i] for i in mesh.report['selected_face_ids']))
+        actual=mesh.report['mesh_volume'] if mesh.dimension==3 else mesh.report['mesh_area']
+        error=abs(actual/cad_measure-1) if cad_measure else float('nan')
+        self.status.setText(f'{len(mesh.points):,} nodes · {len(mesh.triangles):,} triangles · {len(mesh.quads):,} quads · {len(mesh.tetrahedra):,} tetrahedra. '
+                           f'CAD measure {cad_measure:.8g}; mesh measure {actual:.8g}; relative difference {error:.4%}. '
+                           'Assign a material and property to every region.')
+        mapping=mesh.report.get('thickness_mapping')
+        if mapping:
+            message='Measured CAD thickness is mapped to every element centre.' if mapping['adoptable'] else 'Thickness coverage is incomplete; adoption is blocked: '+ '; '.join(f"face {face}: {value.get('reason','uncovered')}" for face,value in mapping['faces'].items() if not value['adoptable'])
+            self.status.setText(self.status.text()+' '+message)
+
+    def _display(self):
+        if self.viewport is None:return
+        mesh=self.mesh;volume=mesh.dimension==3;identity=uuid4().hex
+        rows=[(c,'tetra',tag) for c,tag in zip(mesh.tetrahedra,mesh.body_ids)] if volume else [*( (c,'triangle',tag) for c,tag in zip(mesh.triangles,mesh.face_ids)),*( (c,'quad',tag) for c,tag in zip(mesh.quads,mesh.quad_face_ids))]
+        projection={'document_id':identity,'document_epoch':identity,'revision':0,'projection_revision':0,
+                    'node_ids':list(range(1,len(mesh.points)+1)),'points':mesh.points.tolist(),'node_resources':{},'resource_revisions':{'cad':0},
+                    'cells':[{'id':i+1,'type':kind,'nodes':(c+1).tolist(),'part_id':int(tag)+1,'resource_id':'cad'} for i,(c,kind,tag) in enumerate(rows)]}
+        self.viewport.set_mesh(projection)
+
+    def adopt(self):
+        try:
+            if self.mesh is None or self._stamp()!=self.stamp:raise ValueError('Generate a current mesh before adoption.')
+            if not (self.mesh.report.get('thickness_mapping') or {}).get('adoptable',True):raise ValueError('Complete the CAD thickness sample coverage before adopting this analysis mesh.')
+            if getattr(self.host,'_busy',False) or self.host.file_edits.has_draft() or self.host.modeling.active:raise ValueError('Finish the active model operation first.')
+            from ..reconstruction.cad_meshing import _digest
+            if _digest(self.mesh.report['source_path'])!=self.mesh.report['source_sha256']:
+                raise ValueError('The CAD source changed since generation. Generate a new mesh.')
+            factors={'m':1.,'mm':.001,'cm':.01,'um':1e-6,'in':.0254}
+            source_unit=self.mesh.report['coordinate_unit']
+            model_unit=(self.session._model_resource(None).unit_context().get('global') or {}).get('length')
+            if model_unit not in factors:raise ValueError('Declare a supported model length unit before adoption.')
+            points=self.mesh.points*(factors[source_unit]/factors[model_unit])
+            parts=[]
+            for row,(name,blocks,body,faces) in enumerate(self._parts):
+                binding={'body_id':body,'shape_path':self.mesh.report['source_path'],'shape_sha256':self.mesh.report['source_sha256'],'length_unit':source_unit}
+                if self.cad_uid is not None:
+                    binding['cad_uid'] = self.cad_uid
+                if faces is not None:
+                    binding.update(face_ids=faces,body_ids=sorted({owner for face in faces for owner in self.mesh.report['cad_face_bodies'][face]}),
+                        face_body_ids={str(face):self.mesh.report['cad_face_bodies'][face] for face in faces},ownership='occt-topology')
+                parts.append({'name':name,'blocks':blocks,'material_id':self.regions.cellWidget(row,2).currentData(),
+                              'property_id':self.regions.cellWidget(row,3).currentData(),'cad_binding':binding})
+                if self.mesh.dimension == 2:
+                    parts[-1]['cad_face_ids'] = {kind: values[np.isin(values, faces)]
+                        for kind, values in (('triangle', self.mesh.face_ids), ('quad', self.mesh.quad_face_ids))
+                        if kind in blocks and len(blocks[kind])}
+                if self.mesh.report.get('thickness_mapping'):
+                    factor=factors[source_unit]/factors[model_unit]
+                    parts[-1]['thickness']={'triangle':self.mesh.triangle_thickness[np.isin(self.mesh.face_ids,faces)]*factor,
+                        'quad':self.mesh.quad_thickness[np.isin(self.mesh.quad_face_ids,faces)]*factor}
+                    parts[-1]['thickness']={kind:values for kind,values in parts[-1]['thickness'].items() if len(values)}
+            recipe={'name':Path(self.source.text()).stem,'options':self._options(),'grouping':self.grouping.currentData(),'cad_uid':self.cad_uid}
+            if self.operation.currentData()=='fill':
+                from ..reconstruction.cad_part_fill import CadPartFill
+                blocks={kind:values for kind,values in self.mesh.blocks().items() if len(values)}
+                faces={kind:(self.mesh.face_ids if kind=='triangle' else self.mesh.quad_face_ids) for kind in blocks}
+                material_by_part={};own_part=None
+                for row in range(len(self._parts)):
+                    pid=self.regions.cellWidget(row,4).currentData();mat=self.regions.cellWidget(row,2).currentData()
+                    if pid is None:raise ValueError('Select a fallback PART for every unassigned face region.')
+                    if mat is not None:material_by_part[pid]=mat
+                    if self._fill_parts[row] is None:own_part=pid
+                thickness=None
+                if self.mesh.report.get('thickness_mapping'):
+                    thickness={kind:(self.mesh.triangle_thickness if kind=='triangle' else self.mesh.quad_thickness)*factors[source_unit]/factors[model_unit] for kind in blocks}
+                service=CadPartFill(self.session,self.cad_uid,self.mesh.report['source_sha256'],self.cad_metadata.get('geometry_revision',0))
+                candidate=service.prepare(points,blocks,faces,ownership=self.mesh.report,source_path=self.mesh.report['source_path'],length_unit=model_unit,
+                    material_by_part=material_by_part,own_part_id=own_part,recipe=recipe,thickness=thickness)
+                if not candidate.admissible:raise ValueError('CAD part fill blocked: '+ '; '.join(item['reason'] for item in candidate.blocked))
+                result=service.commit(candidate)
+            elif self.operation.currentData()=='replace':
+                from ..reconstruction.surface_session import SurfaceRemesh
+                for row,part in enumerate(parts):part['part_id']=self.regions.cellWidget(row,4).currentData()
+                service=SurfaceRemesh(self.session);candidate=service.prepare(points,parts,length_unit=model_unit,recipe=recipe)
+                if not candidate.admissible:
+                    raise ValueError('Replacement blocked: '+ '; '.join(item['reason'] for item in candidate.blocked))
+                result=service.commit(candidate)
+            else:
+                result=adopt_generated_parts(self.session,points,parts,length_unit=model_unit,expected_revision=self.stamp[2],recipe=recipe)
+            self.mesh=None;self._buttons();self.host.refresh_document(rebuild_viewport=True)
+            self.status.setText(f"Adopted {len(result['parts'])} parts and shared interface nodes in one Undo operation.");self.adopted.emit(result);return result
+        except Exception as exc:self.status.setText(str(exc));return None
+
+    def save(self):
+        if self.mesh is None:return
+        folder=QFileDialog.getExistingDirectory(self,'Save CAD mesh package')
+        if not folder:return
+        try:
+            import shutil
+            from ..reconstruction.cad_meshing import _digest
+            source=Path(self.mesh.report['source_path'])
+            if _digest(source)!=self.mesh.report['source_sha256']:raise ValueError('The CAD source changed since generation.')
+            out=Path(folder)/('cad-mesh-'+uuid4().hex[:12]);out.mkdir()
+            np.savez_compressed(out/'mesh.npz',**{k:getattr(self.mesh,k) for k in ('points','triangles','face_ids','quads','quad_face_ids','tetrahedra','body_ids','boundary_edges','boundary_edge_ids','triangle_thickness','quad_thickness')})
+            shutil.copyfile(source,out/('source'+source.suffix.lower()))
+            (out/'report.json').write_text(json.dumps(self.mesh.report,indent=2),encoding='utf8');self.status.setText(str(out))
+        except Exception as exc:self.status.setText(str(exc))
+
+
+
+def install_cad_meshing_action(host):
+    host.reconstruction_cad_mesh_dialog=None
+    def show():
+        if host.reconstruction_cad_mesh_dialog is None:
+            dialog=CadMeshingDialog(host);host.reconstruction_cad_mesh_dialog=dialog
+            dialog.finished.connect(lambda:setattr(host,'reconstruction_cad_mesh_dialog',None));dialog.finished.connect(dialog.deleteLater)
+        host.reconstruction_cad_mesh_dialog.show();host.reconstruction_cad_mesh_dialog.raise_()
+    action=QAction('CAD analysis mesh · surface / solid…',host);action.triggered.connect(show)
+    host.command_menus['Mesh'].addAction(action);host.reconstruction_cad_meshing_action=action

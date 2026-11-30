@@ -1,0 +1,44 @@
+{
+  "scope": "Independent authored-input numeric and actual Linux Qt/VTK review. No original Windows GUI execution claim.",
+  "validation": {
+    "command": "pytest tests/reconstruction/results/test_strengths_independent_review.py -q",
+    "passed": 17,
+    "seconds": 4.25,
+    "environment": "clean Python 3.12, PySide6 6.12, VTK 9.7, offscreen OSMesa"
+  },
+  "confirmed_fixed": [
+    {
+      "issue": "Blank matching stress/allowable units previously admitted a safety-factor contour.",
+      "fix": "Known, nonempty, non-whitespace matching units are required."
+    },
+    {
+      "issue": "An explicitly known sigma-xx scalar could be re-labelled as an unknown von Mises scalar.",
+      "fix": "The declaration cannot override a known non-von-Mises scalar component."
+    },
+    {
+      "issue": "An isotropic sidecar could claim Hill as its criterion.",
+      "fix": "Core calculation and sidecar loading validate the criterion against the material model."
+    }
+  ],
+  "validated": [
+    "Native PID 7 and native MID 7 select distinct element sets.",
+    "Missing stress rows and unassigned elements remain uncovered and NaN.",
+    "Cross-kind overlapping scopes fail before work submission.",
+    "Material memberships, property IDs, coordinates, length units and dependency changes invalidate saved profiles before changing widgets.",
+    "A later profile unit failure preserves previous frame, source fields, contour selection, result cache and calculation record.",
+    "A malformed later loaded profile preserves all draft widgets and stored profiles.",
+    "Unknown/local stress bases cannot be overridden by declaring a uniform global fibre axis.",
+    "Individually matched MPa and Pa profiles merge as dimensionless safety factors without implicit unit conversion.",
+    "Multi-MID material scope is rejected; an explicit property assignment remains available."
+  ],
+  "limits": [
+    "Source arrays and declared units are authored test inputs. This does not establish a result reader original-format parity claim.",
+    "Known OP2 scalar component preservation is owned and verified separately by the OP2 reader agent.",
+    "Existing deliberate numerical differences and original whole-workflow/performance gaps remain in RESULT_STRENGTHS.md."
+  ],
+  "files": {
+    "src/caelab_prep/reconstruction/results/strengths.py": "6f85b66cd3e341a78d1a276dcb516ea34f2527fdd24a8c16ea1856dd8d9cbe1c",
+    "src/caelab_prep/ui/reconstruction_results_strengths.py": "ec5166e4737cd907c8e5e521cecfb628e2ef982dda058ec090d0c18e08b43abd",
+    "tests/reconstruction/results/test_strengths_independent_review.py": "02a8385f01da73a79d7c4afb213c2fcb2e2ce84a322027d612c22877e175adbd"
+  }
+}

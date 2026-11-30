@@ -1,0 +1,21 @@
+{
+  "script": "reproduce.sh",
+  "syntax_check_passed": true,
+  "fresh_output_directory": "portable-replay",
+  "fresh_venv_dependency_install_completed": true,
+  "fixed_source_fetch_and_patch_hash_checks_completed": true,
+  "fresh_baseline_step_meshing_all_checks_passed": true,
+  "fresh_cmake_configure_completed": true,
+  "fresh_wrapper_build_completed": false,
+  "wrapper_end_to_end_completed": false,
+  "stop_reason": "Stopped duplicate compilation after prior independently executed full build, install and patched fixture checks had already passed.",
+  "stop_exit_code": 130,
+  "prior_successful_build": "build-manifest.json",
+  "prior_successful_patched_comparison": "comparison.json",
+  "scripts_sha256": {
+    "reproduce.sh": "200e74094ced11b3ee4f2da5773c5d4467597d87797f58f2a914cc045d3f10f4",
+    "fetch_sources.py": "7352fa47b786038fc0d48977349b1051bc4b89753d77057e68bf7e23f122aace",
+    "run_baseline.py": "c660bc19e22887384896fdcbc9c95122d34fe729a9c0d41a3bafba6facedd307",
+    "compare_results.py": "3f1b351c068e6c6051d0c39753588f2cceba130dae60bdfe1824daf0c6253eab"
+  }
+}

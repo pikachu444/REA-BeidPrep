@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "component": "exact closed-surface admission",
+  "recorded_date": "2026-11-30",
+  "implementation": {
+    "broadphase": "balanced AABB tree; inclusive overlap; unique pair stream; O(facet count) storage",
+    "batch_pairs": 4096,
+    "rejection_filter": "native exact dyadic orientation signs; only proved non-intersections rejected",
+    "unresolved_pairs": "unchanged Python Fraction intersection predicate",
+    "default_size_budgets": null,
+    "optional_deployment_budgets": true
+  },
+  "validation": {
+    "tests_passed": 109,
+    "paths": [
+      "tests/test_surface_pair_bvh.py",
+      "tests/reconstruction/native/test_surface_exact_filter.py",
+      "tests/test_surface_tet.py",
+      "tests/test_surface_tet_backend.py"
+    ],
+    "native_fraction_oracle_pairs": 540,
+    "scales": [
+      "2^-400",
+      "1",
+      "2^400"
+    ],
+    "false_intersection_rejections": 0,
+    "dense_pair_stream": {
+      "pairs": 258840,
+      "tracemalloc_peak_less_than_bytes": 8388608
+    }
+  },
+  "measured_cube": {
+    "nodes": 1178,
+    "triangles": 2352,
+    "old_sweep_comparisons": 493024,
+    "bvh_candidate_pairs": 19944,
+    "signed_volume": 2744.0,
+    "fraction_only_seconds": 12.485438207999323,
+    "native_filter_seconds": 3.0167571180008963,
+    "runs_per_mode": 1,
+    "source_unchanged": true
+  },
+  "replay": "python scripts/reconstruction/benchmark_surface_admission.py --subdivisions 14 --output /tmp/surface-admission.json",
+  "limitations": [
+    "Shared-host timings for one generated cube; not overall application performance.",
+    "No original Windows application or commercial solver was executed.",
+    "Worst-case geometrically overlapping candidates can remain quadratic, but are never materialized as one pair array."
+  ],
+  "source_sha256": {
+    "src/caelab_prep/application/surface_tet.py": "88686ec1d23373467f7c893360bf3dc549ea5ca016212cf8a9667e4ded2616e5",
+    "native/reconstruction/surface_predicates.cpp": "fd05b1e2c6b439239a689ea3c1e49f59d2b9b0279f4d8acf4d1cd504e1d3d7b6",
+    "src/caelab_prep/reconstruction/native/surface.py": "4168f00f8beebd7f86fc769c9a21ecc3e3ed13ea914a2e45dd3af13c8a0f8101"
+  }
+}

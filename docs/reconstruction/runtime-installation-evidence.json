@@ -1,0 +1,21 @@
+{
+  "source": "official public release",
+  "whole_product_complete": false,
+  "state": "installed",
+  "file_count": 2547,
+  "expanded_bytes": 229098638,
+  "sha256": "6cb419677ca36d73acb96218cc0cf5e4f7d50494d9c7812ba27935e3c0f8ec94",
+  "seconds": 21.93615375599984,
+  "official_download_page": "https://opencourant.org/downloads/",
+  "checked": "2026-11-30",
+  "backend_ui_tests": {
+    "passed": 25,
+    "failed": 0,
+    "scope": "Offline and actual full Linux ZIP, simulated transfer failures, path/link/hash/disk rejection, native selector/settings, cancellation and late worker delivery"
+  },
+  "platform_execution": {
+    "linux64": "Existing pinned solver separately exercised in runner/quality/thickness tests; installer exact full payload hashes retained.",
+    "win64": "Binary header and ZIP-layout synthetic tests only; Windows runtime not executed.",
+    "linuxa64": "Binary header and ZIP-layout synthetic tests only; ARM runtime not executed."
+  }
+}

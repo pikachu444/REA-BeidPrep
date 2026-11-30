@@ -1,0 +1,202 @@
+{
+  "scope": "One independently authored warped Hex8, unchanged original numerical bytecode.",
+  "points": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.7
+    ],
+    [
+      0.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "normals": [
+    [
+      -0.0,
+      -0.0,
+      -1.0
+    ],
+    [
+      -0.31367750046375464,
+      -0.31367750046375453,
+      0.8962214298964415
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "areas": [
+    1.0,
+    1.11579568022107,
+    1.0,
+    1.35,
+    1.35,
+    1.0
+  ],
+  "sample_centres": [
+    [
+      0.5,
+      0.5,
+      0.0
+    ],
+    [
+      0.5,
+      0.5,
+      1.175
+    ],
+    [
+      0.5,
+      0.0,
+      0.5
+    ],
+    [
+      1.0,
+      0.5,
+      0.675
+    ],
+    [
+      0.5,
+      1.0,
+      0.675
+    ],
+    [
+      0.0,
+      0.5,
+      0.5
+    ]
+  ],
+  "face_vertices": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5,
+      6,
+      7
+    ],
+    [
+      0,
+      1,
+      5,
+      4
+    ],
+    [
+      1,
+      2,
+      6,
+      5
+    ],
+    [
+      2,
+      3,
+      7,
+      6
+    ],
+    [
+      3,
+      0,
+      4,
+      7
+    ]
+  ],
+  "mean_edge": 1.0951092602622283,
+  "modules": {
+    "moldflow.map_mesh": {
+      "co_code_sha256": "64114f83bb9da69e34348954912726210249361fc781d37cfbde05674c7c61ad",
+      "instrumentation_constants": 22
+    },
+    "moldflow.map_checks": {
+      "co_code_sha256": "6cd2e85240a575c78fd7a83635e645ab86865d0f8635d204a4f6abb686cb17ce",
+      "instrumentation_constants": 22
+    },
+    "moldflow.map_rule": {
+      "co_code_sha256": "3acfd510e1f6993a7641eddc33d31f3d0b1ac2d2359d4636317f612ca6a853f0",
+      "instrumentation_constants": 16
+    },
+    "moldflow.layered_reader": {
+      "co_code_sha256": "bd032d2cf88f5366782db22b7e0eabc3ed989eb07d020ec0d314d64ca5d8bc22",
+      "instrumentation_constants": 20
+    },
+    "moldflow.layered_mapping": {
+      "co_code_sha256": "c2169bec2ce13041e116e853f0b94c3b7a6c2108273700115775b642df3b9f9b",
+      "instrumentation_constants": 18
+    },
+    "moldflow.map_shells": {
+      "co_code_sha256": "0f9836174d0a34ec23b171e74c196b31928076f7a91956ca9d6be8c899db64c4",
+      "instrumentation_constants": 12
+    },
+    "moldflow.pat_reader": {
+      "co_code_sha256": "f6cc0871877b757e8788a1b2ef525534d4f3633c6086a7c37f1bcacce7b91d03",
+      "instrumentation_constants": 34
+    },
+    "moldflow.map_part": {
+      "co_code_sha256": "fb49bef3f4a3a639428832428988ba56843c123b074b1a935ea914ef4c499c96",
+      "instrumentation_constants": 18
+    },
+    "moldflow.xml_common": {
+      "co_code_sha256": "4e058b7eeef6a76715f446e60a8c66dc49b72ba90fc3d896a38bfa983fd01f85",
+      "instrumentation_constants": 18
+    },
+    "moldflow.xml_scan": {
+      "co_code_sha256": "e19f1c3c304b8b600119c0ea896306188d87a14d756074b20b66c01a1af336af",
+      "instrumentation_constants": 12
+    },
+    "moldflow.xml_reader": {
+      "co_code_sha256": "e23087b18c8afef7d1acddd2a2ccbeb754fba9d19224e62b9a1b8b64b6fa9273",
+      "instrumentation_constants": 20
+    }
+  }
+}

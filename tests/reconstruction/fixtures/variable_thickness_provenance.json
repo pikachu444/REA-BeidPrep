@@ -1,0 +1,8 @@
+{
+  "geometry": "Own synthetic variable_curved_plate fixture, tests/reconstruction/cad/fixture_geometry.py",
+  "algorithm": "Independent midsurface extraction and exact paired source-support thickness sampling",
+  "brep_sha256": "63abbe5444948bfa8572b3b13a90b1bfcad34348179a494043702ab8e3595487",
+  "sample_count": 966,
+  "vendor_geometry_or_source_copied": false,
+  "field_is_sampled_approximation": true
+}

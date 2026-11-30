@@ -1,0 +1,13 @@
+{
+  "input_hashes": {
+    "before.caeprep": "4fe6bd1d6abfc88e50784a3ad645e25dbfa811bada91f1f23badcd300d41be0f",
+    "after-reviewed.caeprep": "c49c4d2feef8d1dfa4e47b9c5e9eccaf8eb915e758960a2a0b752781d1407de1"
+  },
+  "nodes": 445,
+  "elements": 401,
+  "moved_nodes": 81,
+  "max_displacement_mm": 1.0,
+  "node_ids_connectivity_parts_preserved": true,
+  "plot_z_exaggeration": 40.0,
+  "source": "reopened project coordinates"
+}

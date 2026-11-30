@@ -1,0 +1,113 @@
+{
+  "scope": "Independent product functionality and authored-input actual public solver/OCCT/Qt tests. Original Windows application was not executed.",
+  "clipboard": {
+    "contracts": [
+      "faces > elements > nodes > parts",
+      "ascending numeric IDs, deduplicated",
+      "face winding and repeated or zero fourth field preserved",
+      "no trailing newline",
+      "source ambiguity rejected, empty selection preserves clipboard"
+    ],
+    "starter_commit": "cb760c206e346eff12161a2268b134ef9d48a4ef",
+    "starter_sha256": "0bbea37273656b270bea53cf756b115bcd5d9a8875a3c41283922a3b927719d1",
+    "actual_observations": [
+      {
+        "kind": "node",
+        "exit": 2,
+        "errors": 2,
+        "payload": "/GRNOD/1\nSelected nodes\n         1\n         2\n         4",
+        "sha256": "bec94f79c340ac6f59a48121040ed01857f4eaa4b4c4560ab4bc7a7c54395b04"
+      },
+      {
+        "kind": "part",
+        "exit": 0,
+        "errors": 0,
+        "payload": "/GRPART/1\nSelected parts\n         1",
+        "sha256": "f3f7318446967c4ff3dc8d8bc09bfe6cbdcda341abe2c6fc62688fa67d5b1ea7"
+      },
+      {
+        "kind": "face",
+        "exit": 0,
+        "errors": 0,
+        "payload": "/SURF/SEG/1\nSelected face segments\n        17         1         2         3         3",
+        "sha256": "4034b27dacffe00b99eedca1d4545859640f539c1a641a6c0f806dba2f267a8f"
+      },
+      {
+        "kind": "node-canonical",
+        "exit": 0,
+        "errors": 0,
+        "payload": "/GRNOD/NODE/1\nSelected nodes\n         1\n         2\n         4",
+        "input_sha256": "c13a0ffcebe220bf74449edcda136fc1fc6cac48e6290dd739fe97b2977de37f"
+      }
+    ],
+    "reproduction": "pytest tests/reconstruction/test_selection_clipboard_starter.py -q",
+    "reproduction_result": {
+      "passed": 4,
+      "seconds": 1.35
+    }
+  },
+  "cad_filters": {
+    "tests": "tests/reconstruction/cad/test_face_selection.py",
+    "authored_cases": [
+      "Annulus ring/hole ratio 4 equality and 4-1e-7 exclusion",
+      "Ring ratio 16 excluded at 12 and included at 20",
+      "Diameter 30 equality and 30.002 exclusion",
+      "Square hole exact minimum radius 2 and maximum sqrt(8)",
+      "Ellipse radial circularity 0.3 boundary and 0.29975 exclusion",
+      "Actual asynchronous OCCT worker filtering 7-face box with through-hole to 2 ring faces",
+      "Empty-filter preservation and stale selection rejection",
+      "Qt rectangle selecting all 7 exact faces through depth",
+      "Current tagged preview and stale preview classification",
+      "Geometry/document replacement clears IDs and highlight",
+      "Actual CAD body adoption: two elements on one face and one on another in the same PART; partial deletion then all face elements removed; PART existence cannot imply meshed state",
+      "Undo/Redo plus native project save/reopen after deleting materialized source BREP preserve face ancestry",
+      "Unknown changed connectivity preserves the entire selected subset",
+      "Hidden CAD body removes selection highlight; showing restores it; same-row metadata refresh now updates actual display exactly once"
+    ],
+    "remaining": [
+      "Original multi-hole exemption is unverified; independent predicate applies area criterion to every hole.",
+      "Generic farthest radius is sampled, not a certified extremum.",
+      "Original Windows workflow and same-input throughput equivalence are unverified."
+    ],
+    "ancestry_contract": {
+      "module": "reconstruction.cad_mesh_ancestry.face_mesh_status",
+      "meshed": [
+        "complete",
+        "partial"
+      ],
+      "unmeshed": [
+        "absent"
+      ],
+      "unknown": "Reject filter without changing any selected faces.",
+      "meaning": "All original recorded elements surviving is provenance, not a geometric coverage certificate.",
+      "source_control": "Adopted mesh is the default; current mesh preview is an explicit separate choice."
+    }
+  },
+  "files": {
+    "src/caelab_prep/reconstruction/selection_clipboard.py": "79d16c7d6eee89279a44d19481b305a8e3dcd11b15a805d0771edecd3756f0db",
+    "tests/reconstruction/test_selection_clipboard.py": "e0e094f567a1d1d408b048b405890887decefc9ca6a5957b295ef38e7dbb0d80",
+    "tests/reconstruction/test_selection_clipboard_starter.py": "1ed9e8190792e69a3ac2d7eea798eb88d25b1303119d157dcff0792af3afcee3",
+    "tests/reconstruction/fixtures/clipboard_base.rad": "21934f5fe3347a8e50de85f576efa24be7bdf24b498bbf7481b349824f173aa5",
+    "src/caelab_prep/reconstruction/cad/face_metrics.py": "9abfe6d0f3082edd40da1c5bc0c888055a1b0db812edcf3c34298df720423f91",
+    "src/caelab_prep/ui/cad_face_selection.py": "ea8d898309f2bcd61c293404ca88d8d26be4b78f4373585f185434967f66cdd2",
+    "tests/reconstruction/cad/test_face_selection.py": "5624a6f32e44d4e295a26d3171a3764dddc46a921521f3d0a9424c5222930cfd",
+    "src/caelab_prep/ui/reconstruction_cad_document.py": "fe2265adfb27878427d5e27204738ca05f7e7d94c136e874a5c68239aed4bed0",
+    "src/caelab_prep/reconstruction/cad/operation_worker.py": "7d0a6d8094ff3ed76a9a135dfd5a4ab94b8152d5e5e8f8735c1aaa2f1a1ca6e0",
+    "src/caelab_prep/reconstruction/cad_mesh_ancestry.py": "0a9c85dd2b72d8b9d2fc691341b89930ad97a9d0d6080408baf0df9def5b1ce4",
+    "tests/reconstruction/test_cad_mesh_ancestry.py": "51794fa6270360cf515c3452b0109a443169048aca77d9b8581bba8c0e760b99"
+  },
+  "validation": {
+    "environment": "clean Python 3.12 / PySide6 6.12 / VTK 9.7 with OSMesa, isolated OCCT and actual OpenCourant",
+    "passed": 138,
+    "skipped": 1,
+    "seconds": 29.6,
+    "command": "pytest tests/reconstruction/test_region_selection.py tests/reconstruction/test_region_selection_review.py tests/reconstruction/test_morph_interactive.py tests/reconstruction/equivalence/test_equivalence_ui.py tests/reconstruction/test_selection_clipboard.py tests/reconstruction/test_selection_clipboard_starter.py tests/reconstruction/cad/test_face_selection.py tests/reconstruction/test_cad_mesh_ancestry.py tests/reconstruction/cad/test_gui.py tests/reconstruction/measurement -q",
+    "skip": "Existing CAD automation mesh integration requires CAELAB_NETGEN_ROOT.",
+    "followup_after_same_row_refresh_fix": {
+      "passed": 66,
+      "skipped": 1,
+      "seconds": 26.04,
+      "command": "pytest tests/reconstruction/cad/test_face_selection.py tests/reconstruction/cad/test_gui.py tests/reconstruction/measurement -q"
+    }
+  }
+}

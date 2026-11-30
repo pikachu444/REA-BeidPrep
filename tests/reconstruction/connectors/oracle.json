@@ -1,0 +1,1039 @@
+{
+  "scope": "Original numerical and card-format bytecode with unchanged opcodes; instrumentation constants only. No GUI/license/app entry.",
+  "hashes": {
+    "connector_cards": "a9393891ddad1d6d33792e0c92ed0f02cc957e34aeef03b38f22c222fe9a98ad",
+    "elem1d_cards": "d1d90e01186305f39fbc6c5c4c948900fb30cea73db7c2fc77610aa0c7ea5f07",
+    "cad_connector_discovery": "22d45a122e2a2c036a80fcbdcbf517ead92bf1bc9e03b27d58a8dd0832ef0dd5"
+  },
+  "rows": [
+    {
+      "module": "connector_cards",
+      "function": "trarot_field",
+      "args": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "kwargs": {},
+      "output": "   111 111"
+    },
+    {
+      "module": "connector_cards",
+      "function": "trarot_field",
+      "args": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "kwargs": {},
+      "output": "   101 010"
+    },
+    {
+      "module": "connector_cards",
+      "function": "trarot_field",
+      "args": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "kwargs": {},
+      "output": "   000 111"
+    },
+    {
+      "module": "connector_cards",
+      "function": "rbe2_lines",
+      "args": [
+        17,
+        21,
+        "   101 010",
+        "Fixture"
+      ],
+      "kwargs": {},
+      "output": [
+        "Fixture                                                                         ",
+        "        17   101 010         0        21         0                              "
+      ]
+    },
+    {
+      "module": "connector_cards",
+      "function": "rbe3_lines",
+      "args": [
+        17,
+        21,
+        0.25,
+        "   111 000",
+        "   111 111",
+        "Fixture"
+      ],
+      "kwargs": {},
+      "output": [
+        "Fixture                                                                         ",
+        "        17   111 000         1         0                                        ",
+        "                0.25   111 111         0        21                              "
+      ]
+    },
+    {
+      "module": "elem1d_cards",
+      "function": "prop_lines",
+      "args": [
+        2,
+        "Fixture",
+        {
+          "area": "2.5"
+        }
+      ],
+      "kwargs": {},
+      "output": [
+        "Fixture",
+        "                 2.5                   0"
+      ]
+    },
+    {
+      "module": "elem1d_cards",
+      "function": "prop_lines",
+      "args": [
+        3,
+        "Fixture",
+        {
+          "area": "3.5",
+          "iyy": "4.5",
+          "izz": "5.5",
+          "ixx": "6.5"
+        }
+      ],
+      "kwargs": {},
+      "output": [
+        "Fixture",
+        "                   0",
+        "                   0                   0",
+        "                 3.5                 4.5                 5.5                 6.5",
+        "   000 000         0"
+      ]
+    },
+    {
+      "module": "elem1d_cards",
+      "function": "prop_lines",
+      "args": [
+        4,
+        "Fixture",
+        {
+          "mass": ".1",
+          "k": "1200"
+        }
+      ],
+      "kwargs": {},
+      "output": [
+        "Fixture",
+        "                  .1                                       0         0         0",
+        "                1200                   0                   0                   0                   0",
+        "         0         0         0         0         0                             0                   0",
+        "                   0                   0                   0                   0"
+      ]
+    },
+    {
+      "module": "elem1d_cards",
+      "function": "prop_lines",
+      "args": [
+        13,
+        "Fixture",
+        {
+          "mass": ".2",
+          "inertia": ".3",
+          "k_tens": "10",
+          "k_shy": "20",
+          "k_shz": "30",
+          "k_tors": "40",
+          "k_beny": "50",
+          "k_benz": "60"
+        }
+      ],
+      "kwargs": {},
+      "output": [
+        "Fixture",
+        "                  .2                  .3         0         0         0         0         0         0",
+        "                  10                   0                   0                   0                   0",
+        "         0         0         0         0         0                             0                   0",
+        "                   0                   0                   0                   0",
+        "                  20                   0                   0                   0                   0",
+        "         0         0         0         0         0                             0                   0",
+        "                   0                   0                   0                   0",
+        "                  30                   0                   0                   0                   0",
+        "         0         0         0         0         0                             0                   0",
+        "                   0                   0                   0                   0",
+        "                  40                   0                   0                   0                   0",
+        "         0         0         0         0         0                             0                   0",
+        "                   0                   0                   0                   0",
+        "                  50                   0                   0                   0                   0",
+        "         0         0         0         0         0                             0                   0",
+        "                   0                   0                   0                   0",
+        "                  60                   0                   0                   0                   0",
+        "         0         0         0         0         0                             0                   0",
+        "                   0                   0                   0                   0",
+        "                   0                   0                   0         0",
+        "                   0                   0                   0                   0",
+        "                   0                   0                   0                   0",
+        "                   0                   0                   0                   0",
+        "                   0                   0                   0                   0",
+        "                   0                   0                   0                   0",
+        "                   0                   0                   0                   0"
+      ]
+    },
+    {
+      "module": "elem1d_cards",
+      "function": "elem_line",
+      "args": [
+        "/BEAM",
+        23,
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "kwargs": {},
+      "output": "        23         4         5         6"
+    },
+    {
+      "module": "elem1d_cards",
+      "function": "elem_line",
+      "args": [
+        "/TRUSS",
+        23,
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "kwargs": {},
+      "output": "        23         4         5"
+    },
+    {
+      "module": "elem1d_cards",
+      "function": "elem_line",
+      "args": [
+        "/SPRING",
+        23,
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "kwargs": {},
+      "output": "        23         4         5"
+    },
+    {
+      "module": "cad_connector_discovery",
+      "function": "group_concentric",
+      "name": "aligned",
+      "args": [
+        [
+          {
+            "body_uid": "A",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              0
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          },
+          {
+            "body_uid": "B",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              10
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          }
+        ]
+      ],
+      "output": [
+        {
+          "holes": [
+            {
+              "body_uid": "A",
+              "face_id": 1,
+              "centroid": [
+                0,
+                0,
+                0
+              ],
+              "axis_unit": [
+                0,
+                0,
+                1
+              ],
+              "inscribed_radius_mm": 3.0,
+              "circumscribed_radius_mm": 3.0,
+              "nominal_bin": "M6",
+              "is_meshed": true
+            },
+            {
+              "body_uid": "B",
+              "face_id": 1,
+              "centroid": [
+                0,
+                0,
+                10
+              ],
+              "axis_unit": [
+                0,
+                0,
+                1
+              ],
+              "inscribed_radius_mm": 3.0,
+              "circumscribed_radius_mm": 3.0,
+              "nominal_bin": "M6",
+              "is_meshed": true
+            }
+          ],
+          "axis_unit": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "bin": "M6",
+          "span_mm": 10.0,
+          "suppressed": false
+        }
+      ]
+    },
+    {
+      "module": "cad_connector_discovery",
+      "function": "group_concentric",
+      "name": "anti_axis",
+      "args": [
+        [
+          {
+            "body_uid": "A",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              0
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          },
+          {
+            "body_uid": "B",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              10
+            ],
+            "axis_unit": [
+              0,
+              0,
+              -1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          }
+        ]
+      ],
+      "output": [
+        {
+          "holes": [
+            {
+              "body_uid": "A",
+              "face_id": 1,
+              "centroid": [
+                0,
+                0,
+                0
+              ],
+              "axis_unit": [
+                0,
+                0,
+                1
+              ],
+              "inscribed_radius_mm": 3.0,
+              "circumscribed_radius_mm": 3.0,
+              "nominal_bin": "M6",
+              "is_meshed": true
+            },
+            {
+              "body_uid": "B",
+              "face_id": 1,
+              "centroid": [
+                0,
+                0,
+                10
+              ],
+              "axis_unit": [
+                0,
+                0,
+                -1
+              ],
+              "inscribed_radius_mm": 3.0,
+              "circumscribed_radius_mm": 3.0,
+              "nominal_bin": "M6",
+              "is_meshed": true
+            }
+          ],
+          "axis_unit": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "bin": "M6",
+          "span_mm": 10.0,
+          "suppressed": false
+        }
+      ]
+    },
+    {
+      "module": "cad_connector_discovery",
+      "function": "group_concentric",
+      "name": "same_body",
+      "args": [
+        [
+          {
+            "body_uid": "A",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              0
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          },
+          {
+            "body_uid": "A",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              10
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          }
+        ]
+      ],
+      "output": []
+    },
+    {
+      "module": "cad_connector_discovery",
+      "function": "group_concentric",
+      "name": "lateral_within_radius",
+      "args": [
+        [
+          {
+            "body_uid": "A",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              0
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          },
+          {
+            "body_uid": "B",
+            "face_id": 1,
+            "centroid": [
+              2.9,
+              0,
+              10
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          }
+        ]
+      ],
+      "output": [
+        {
+          "holes": [
+            {
+              "body_uid": "A",
+              "face_id": 1,
+              "centroid": [
+                0,
+                0,
+                0
+              ],
+              "axis_unit": [
+                0,
+                0,
+                1
+              ],
+              "inscribed_radius_mm": 3.0,
+              "circumscribed_radius_mm": 3.0,
+              "nominal_bin": "M6",
+              "is_meshed": true
+            },
+            {
+              "body_uid": "B",
+              "face_id": 1,
+              "centroid": [
+                2.9,
+                0,
+                10
+              ],
+              "axis_unit": [
+                0,
+                0,
+                1
+              ],
+              "inscribed_radius_mm": 3.0,
+              "circumscribed_radius_mm": 3.0,
+              "nominal_bin": "M6",
+              "is_meshed": true
+            }
+          ],
+          "axis_unit": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "bin": "M6",
+          "span_mm": 10.0,
+          "suppressed": false
+        }
+      ]
+    },
+    {
+      "module": "cad_connector_discovery",
+      "function": "group_concentric",
+      "name": "lateral_outside_radius",
+      "args": [
+        [
+          {
+            "body_uid": "A",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              0
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          },
+          {
+            "body_uid": "B",
+            "face_id": 1,
+            "centroid": [
+              3.1,
+              0,
+              10
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          }
+        ]
+      ],
+      "output": []
+    },
+    {
+      "module": "cad_connector_discovery",
+      "function": "group_concentric",
+      "name": "span20",
+      "args": [
+        [
+          {
+            "body_uid": "A",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              0
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          },
+          {
+            "body_uid": "B",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              20
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          }
+        ]
+      ],
+      "output": [
+        {
+          "holes": [
+            {
+              "body_uid": "A",
+              "face_id": 1,
+              "centroid": [
+                0,
+                0,
+                0
+              ],
+              "axis_unit": [
+                0,
+                0,
+                1
+              ],
+              "inscribed_radius_mm": 3.0,
+              "circumscribed_radius_mm": 3.0,
+              "nominal_bin": "M6",
+              "is_meshed": true
+            },
+            {
+              "body_uid": "B",
+              "face_id": 1,
+              "centroid": [
+                0,
+                0,
+                20
+              ],
+              "axis_unit": [
+                0,
+                0,
+                1
+              ],
+              "inscribed_radius_mm": 3.0,
+              "circumscribed_radius_mm": 3.0,
+              "nominal_bin": "M6",
+              "is_meshed": true
+            }
+          ],
+          "axis_unit": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "bin": "M6",
+          "span_mm": 20.0,
+          "suppressed": false
+        }
+      ]
+    },
+    {
+      "module": "cad_connector_discovery",
+      "function": "group_concentric",
+      "name": "span20over",
+      "args": [
+        [
+          {
+            "body_uid": "A",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              0
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          },
+          {
+            "body_uid": "B",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              20.1
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          }
+        ]
+      ],
+      "output": []
+    },
+    {
+      "module": "cad_connector_discovery",
+      "function": "group_concentric",
+      "name": "diameter_ratio2",
+      "args": [
+        [
+          {
+            "body_uid": "A",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              0
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          },
+          {
+            "body_uid": "B",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              10
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 6.0,
+            "circumscribed_radius_mm": 6.0,
+            "nominal_bin": "M12",
+            "is_meshed": true
+          }
+        ]
+      ],
+      "output": [
+        {
+          "holes": [
+            {
+              "body_uid": "A",
+              "face_id": 1,
+              "centroid": [
+                0,
+                0,
+                0
+              ],
+              "axis_unit": [
+                0,
+                0,
+                1
+              ],
+              "inscribed_radius_mm": 3.0,
+              "circumscribed_radius_mm": 3.0,
+              "nominal_bin": "M6",
+              "is_meshed": true
+            },
+            {
+              "body_uid": "B",
+              "face_id": 1,
+              "centroid": [
+                0,
+                0,
+                10
+              ],
+              "axis_unit": [
+                0,
+                0,
+                1
+              ],
+              "inscribed_radius_mm": 6.0,
+              "circumscribed_radius_mm": 6.0,
+              "nominal_bin": "M12",
+              "is_meshed": true
+            }
+          ],
+          "axis_unit": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "bin": "M12",
+          "span_mm": 10.0,
+          "suppressed": false
+        }
+      ]
+    },
+    {
+      "module": "cad_connector_discovery",
+      "function": "group_concentric",
+      "name": "diameter_ratio3",
+      "args": [
+        [
+          {
+            "body_uid": "A",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              0
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          },
+          {
+            "body_uid": "B",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              10
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 9.0,
+            "circumscribed_radius_mm": 9.0,
+            "nominal_bin": "M18",
+            "is_meshed": true
+          }
+        ]
+      ],
+      "output": [
+        {
+          "holes": [
+            {
+              "body_uid": "A",
+              "face_id": 1,
+              "centroid": [
+                0,
+                0,
+                0
+              ],
+              "axis_unit": [
+                0,
+                0,
+                1
+              ],
+              "inscribed_radius_mm": 3.0,
+              "circumscribed_radius_mm": 3.0,
+              "nominal_bin": "M6",
+              "is_meshed": true
+            },
+            {
+              "body_uid": "B",
+              "face_id": 1,
+              "centroid": [
+                0,
+                0,
+                10
+              ],
+              "axis_unit": [
+                0,
+                0,
+                1
+              ],
+              "inscribed_radius_mm": 9.0,
+              "circumscribed_radius_mm": 9.0,
+              "nominal_bin": "M18",
+              "is_meshed": true
+            }
+          ],
+          "axis_unit": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "bin": "M18",
+          "span_mm": 10.0,
+          "suppressed": false
+        }
+      ]
+    },
+    {
+      "module": "cad_connector_discovery",
+      "function": "group_concentric",
+      "name": "unmeshed",
+      "args": [
+        [
+          {
+            "body_uid": "A",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              0
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": true
+          },
+          {
+            "body_uid": "B",
+            "face_id": 1,
+            "centroid": [
+              0,
+              0,
+              10
+            ],
+            "axis_unit": [
+              0,
+              0,
+              1
+            ],
+            "inscribed_radius_mm": 3.0,
+            "circumscribed_radius_mm": 3.0,
+            "nominal_bin": "M6",
+            "is_meshed": false
+          }
+        ]
+      ],
+      "output": [
+        {
+          "holes": [
+            {
+              "body_uid": "A",
+              "face_id": 1,
+              "centroid": [
+                0,
+                0,
+                0
+              ],
+              "axis_unit": [
+                0,
+                0,
+                1
+              ],
+              "inscribed_radius_mm": 3.0,
+              "circumscribed_radius_mm": 3.0,
+              "nominal_bin": "M6",
+              "is_meshed": true
+            },
+            {
+              "body_uid": "B",
+              "face_id": 1,
+              "centroid": [
+                0,
+                0,
+                10
+              ],
+              "axis_unit": [
+                0,
+                0,
+                1
+              ],
+              "inscribed_radius_mm": 3.0,
+              "circumscribed_radius_mm": 3.0,
+              "nominal_bin": "M6",
+              "is_meshed": false
+            }
+          ],
+          "axis_unit": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "bin": "M6",
+          "span_mm": 10.0,
+          "suppressed": false
+        }
+      ]
+    }
+  ]
+}

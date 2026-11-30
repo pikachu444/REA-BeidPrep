@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "full_scope_sha256": "001bb92cbeaeb64d3eb5edc2676248aa9eac662e05a478626b6cd13edf850cb1",
+  "scope_items": 22,
+  "scope_reduced": false,
+  "complete": false,
+  "release_gate": "All original CAD workflows, geometric outputs, units, topology, persistent identity, cancellation and performance must be validated; local tests alone do not satisfy original equivalence.",
+  "original_execution_limits": [
+    "Three dataset models still blocked after original 1800s single-worker attempts; native ShapeUpgrade.Build stall observed.",
+    "Windows full runtime blocked by AF_UNIX EPERM; no alternate bypass attempted.",
+    "Official vendor eight synthetic CAD inputs are not publicly available; authored fixtures are explicitly separate."
+  ],
+  "verification": {
+    "occt_version": "7.7.2",
+    "dataset_records": 436,
+    "sampled_geometry_agrees": 186,
+    "sampled_geometry_disagrees": 208,
+    "original_geometry_absent": 39,
+    "independent_outer_timeouts_420s": 2,
+    "sampling_is_not_continuous_hausdorff_certificate": true,
+    "performance_equivalence_verified": false,
+    "independent_worker_terminated_signal_9": 1,
+    "explicit_inner_300s_timeouts_overlapping_categories": 3,
+    "frozen_source": "frozen_v9/cad",
+    "all_prior_145_agreements_retained": true,
+    "new_sampling_audit_only_agreements": 14,
+    "new_extraction_agreements": 27,
+    "latest_full_run_predates_projector_reuse": false,
+    "all_prior_159_agreements_retained": true,
+    "new_extraction_source_file_groups": 7,
+    "normal_orientation_sample_pass": 124,
+    "normal_orientation_sample_disagreements": 62,
+    "full_boundary_equivalence_verified": false,
+    "resource_preflight_and_sample_grid_ui_not_in_frozen_run": true,
+    "direct_trim_curve_new_geometry_agreements": {
+      "tested": 27,
+      "passed": 23,
+      "differed": 4,
+      "samples_per_edge": 11,
+      "tolerance_mm": 1e-06
+    }
+  },
+  "items": [
+    {
+      "id": "CAD-001",
+      "title_ko": "STEP·IGES 다중 import",
+      "manual_pdf_pages": [
+        49,
+        147
+      ],
+      "original_input": "여러 STEP/IGES files",
+      "original_output_documented": "body/item·CAD tessellation",
+      "api_and_ui": "importer.import_many / CAD bodies > Import",
+      "local_state": "local_flow_implemented",
+      "implementation_notes": "STEP/IGES names, body colors, face colors, repeated assembly transforms, mm/inch units and mixed-file failure tests pass. Stable source-derived body UID; arbitrary edit history does not preserve original face identity.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Pro",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-002",
+      "title_ko": "Import Sewing·tolerance",
+      "manual_pdf_pages": [
+        49,
+        147
+      ],
+      "original_input": "loosefaces·sew on/off",
+      "original_output_documented": "연결shell·한body 유지",
+      "api_and_ui": "operations.sew / import sewing",
+      "local_state": "local_flow_implemented",
+      "implementation_notes": "Native graduated sewing, closed-shell promotion, one body per file. Authored loose-box faces close to one solid; complex vendor sewing behavior and tolerances not compared.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Free (고급 옵션은 개별 control 기준)",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-003",
+      "title_ko": "Import General Fuse imprint",
+      "manual_pdf_pages": [
+        49,
+        147
+      ],
+      "original_input": "서로접촉body",
+      "original_output_documented": "공유경계 imprint geometry",
+      "api_and_ui": "operations.imprint / General Fuse import",
+      "local_state": "partial",
+      "implementation_notes": "Touching solids retain two bodies and one actual shared face; combined BREP is embedded. End-to-end identical mesh-node adoption across arbitrary assemblies still needs broader tests.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Free (고급 옵션은 개별 control 기준)",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-004",
+      "title_ko": "Viewport quality CAD tessellation",
+      "manual_pdf_pages": [
+        147
+      ],
+      "original_input": "Fast/Balanced/Fine",
+      "original_output_documented": "0.5/0.2/0.05mm 표시정밀도",
+      "api_and_ui": "preview.write_preview / Apply quality",
+      "local_state": "local_flow_implemented",
+      "implementation_notes": "Fast .5, Balanced .2 and Fine .05 mm; independent display copy, exact source BREP retained. Sphere triangle density and immutable source tested.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Free (고급 옵션은 개별 control 기준)",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-005",
+      "title_ko": "Midsurface 평판·절곡·rib/boss",
+      "manual_pdf_pages": [
+        50,
+        156
+      ],
+      "original_input": "thin-wall solid",
+      "original_output_documented": "shell용 mid geometry",
+      "api_and_ui": "midsurface.extract_midsurface / Geometry > Midsurface",
+      "local_state": "partial",
+      "implementation_notes": "Automatic nonperiodic two-skin fitting, exact planar bisectors and generic offset-to-BSpline supports are integrated. Frozen v9: 186 sampled geometry agreements, 208 differences/extraction errors, 39 originals without geometry, 2 outer timeouts and 1 killed worker. All previous 159 agreements remain; 27 new agreements include 21 repeated turbine instances. Separate normal audit passes 124/186; 62 reversals and trim-boundary differences remain. Periodic/multi-skin fitting, curved junctions and full performance equivalence stay open.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Pro",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-006",
+      "title_ko": "Midsurface background·Stop",
+      "manual_pdf_pages": [
+        156
+      ],
+      "original_input": "body·Extract/Stop",
+      "original_output_documented": "진행상태·result 또는중단",
+      "api_and_ui": "operation_worker / QProcess job / Stop",
+      "local_state": "local_flow_implemented",
+      "implementation_notes": "All source solids are enumerated. Stop terminates the isolated process without adopting its output; document epoch/revision rejects stale jobs. Optional deadlines and explicit no-deadline operation are supported. The sample grid has no fixed upper bound; actual 53x53 rays were tested. Initial n² ray records and adaptive (2n−1)² records are admitted against current available memory before grid allocation; this is not a fixed size ceiling.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Pro",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-007",
+      "title_ko": "Midsurface new/replace·undo",
+      "manual_pdf_pages": [
+        156
+      ],
+      "original_input": "생성mode·sourcebody",
+      "original_output_documented": "새item 또는source대체",
+      "api_and_ui": "archive.store_worker_result / new or replace",
+      "local_state": "local_flow_implemented",
+      "implementation_notes": "Body geometry and all binary assets participate in one native project undo transaction. Original preview opacity .05..50 and exact source BREP are retained. Portable reopen and undo tested.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Pro",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-008",
+      "title_ko": "두께 측정·그룹·PART/PROP",
+      "manual_pdf_pages": [
+        50,
+        156
+      ],
+      "original_input": "wall thickness·step",
+      "original_output_documented": "rounded median별PART+shellPROP·bodySUBSET",
+      "api_and_ui": "archive.store_worker_result / thickness groups",
+      "local_state": "local_flow_implemented",
+      "implementation_notes": "Rounded .1 nominal groups, native /PROP/SHELL and /PART, CAD subset and units are one undo transaction. Exact-BREP-bound sampled fields and analytically proved constant faces survive portable reopen; editing marks fields stale. Actual tri/quad analysis-mesh mapping applies spatial thickness and rejects missing coverage; field generation failure remains partial/unavailable. Periodic/fragmented variable supports and arbitrary constant offsets remain unverified or explicitly blocked.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Pro",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-009",
+      "title_ko": "중립면 미생성/미연결 region 보고",
+      "manual_pdf_pages": [
+        156
+      ],
+      "original_input": "partial/invalid extraction",
+      "original_output_documented": "leftout orange·notjoined magenta·name/reason/area/location",
+      "api_and_ui": "regions.write_region_previews / Regions to review",
+      "local_state": "partial",
+      "implementation_notes": "Orange exact source faces for reported omissions; magenta shared-edge disconnected components; reason/area/location, show switches and camera focus. Disconnect classification is a review heuristic, not verified vendor semantics or full coverage detection.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Pro",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-010",
+      "title_ko": "Trim plane 정의",
+      "manual_pdf_pages": [
+        52,
+        157
+      ],
+      "original_input": "origin/normal 또는3HUDpoints",
+      "original_output_documented": "절단plane·trimmedbody",
+      "api_and_ui": "operations.trim / Geometry > Trim",
+      "local_state": "local_flow_implemented",
+      "implementation_notes": "Origin/normal or three points; zero normal/collinear rejection; positive/negative/both; all selected bodies processed transactionally. Authored volume/solid-count tests pass.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Free (고급 옵션은 개별 control 기준)",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-011",
+      "title_ko": "Trim flat face 정의",
+      "manual_pdf_pages": [
+        52,
+        157
+      ],
+      "original_input": "picked planarface",
+      "original_output_documented": "faceplane과cut",
+      "api_and_ui": "operations.plane_from_face / viewport face pick",
+      "local_state": "local_flow_implemented",
+      "implementation_notes": "Display triangle picks map to exact source face index; flat support accepted, curved support rejected; work is adopted only after completion. Dedicated plane preview/cancel interaction still differs from original.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Free (고급 옵션은 개별 control 기준)",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-012",
+      "title_ko": "Heal face-soup verdict",
+      "manual_pdf_pages": [
+        53,
+        158
+      ],
+      "original_input": "imported topology",
+      "original_output_documented": "adjustedfreeedge비율·gate·log",
+      "api_and_ui": "operations.topology_report and heal",
+      "local_state": "partial",
+      "implementation_notes": "Seam and degenerate edges excluded from free-edge ratio; .01..50 gate default .10; already-healed and midsurface skip. Exact original adjusted-ratio heuristic has not been reproduced.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Free (고급 옵션은 개별 control 기준)",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-013",
+      "title_ko": "Graduated sewing·overlap fragment",
+      "manual_pdf_pages": [
+        158
+      ],
+      "original_input": "loosefaces·advancedoptions",
+      "original_output_documented": "치유body 또는failurelog",
+      "api_and_ui": "operations.heal / Geometry > Heal",
+      "local_state": "local_flow_implemented",
+      "implementation_notes": "Fine-to-coarse sewing, native overlap fragmentation, attempt report and process cancel. Real soup-to-solid test passes; complex tolerance/performance behavior unverified.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Free (고급 옵션은 개별 control 기준)",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-014",
+      "title_ko": "Chamfer projected hole repair",
+      "manual_pdf_pages": [
+        158
+      ],
+      "original_input": "mid의거친holeoutline",
+      "original_output_documented": "정확한circle hole",
+      "api_and_ui": "holes.repair_projected_holes / Geometry > Repair",
+      "local_state": "partial",
+      "implementation_notes": "Rough planar loop is rebuilt from a matching exact reference CAD bore, not an asserted exact fitted radius. Authored polygon-to-reference-circle test passes; oblique/curved-surface and complex chamfer/fillet variants remain unsupported.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Free (고급 옵션은 개별 control 기준)",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-015",
+      "title_ko": "Hole fragment consolidation",
+      "manual_pdf_pages": [
+        158
+      ],
+      "original_input": "hole주변fragmentfaces",
+      "original_output_documented": "hole크기유지·smallface정리",
+      "api_and_ui": "holes.consolidate_holes / Geometry > Consolidate",
+      "local_state": "partial",
+      "implementation_notes": "Native same-domain face/edge unification; known exact circle radii checked before/after. The isolated worker supports cancellation and optional deadlines. Arbitrary small-face/fragment behavior is not fully equivalent.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Free (고급 옵션은 개별 control 기준)",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-016",
+      "title_ko": "CAD properties·promote",
+      "manual_pdf_pages": [
+        160
+      ],
+      "original_input": "ID/name/color/visibility/style",
+      "original_output_documented": "body설정·/PART 연계",
+      "api_and_ui": "archive.update_properties/promote_body / Properties",
+      "local_state": "local_flow_implemented",
+      "implementation_notes": "Read-only UID, name/color/visibility/style/opacity, existing part reuse and undo tested. Promote creates a native /PART and CAD archive metadata in the same undo transaction; no duplicate on repeat.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Free (고급 옵션은 개별 control 기준)",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-017",
+      "title_ko": "Washer 단일",
+      "manual_pdf_pages": [
+        180
+      ],
+      "original_input": "holeedgeclick·offset",
+      "original_output_documented": "annularface partition",
+      "api_and_ui": "holes.make_washers / Holes / exact CAD rim pick",
+      "local_state": "local_flow_implemented",
+      "implementation_notes": "Real annular face partition, width .01..500, exact area preserved. Native curve display segments retain source edge IDs; viewport edge pick maps to the corresponding scanned circular hole. Full mouse-interaction equivalence remains unverified.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Free (고급 옵션은 개별 control 기준)",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-018",
+      "title_ko": "Washer 다중 scan·exclude·apply",
+      "manual_pdf_pages": [
+        180
+      ],
+      "original_input": "body·diameter4..10·padding3",
+      "original_output_documented": "hole목록·선택적annularfaces",
+      "api_and_ui": "holes.scan_holes/make_washers / Holes",
+      "local_state": "local_flow_implemented",
+      "implementation_notes": "Diameter scan, inclusion/exclusion, annulus containment and ring collision rejection; exact BREP fingerprint invalidates old scan. Separate surface and solid loops tested; arbitrary fragmented noncircular loops are reported unsupported.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Pro",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-019",
+      "title_ko": "Defeature 단일 hole",
+      "manual_pdf_pages": [
+        180
+      ],
+      "original_input": "body·diameterrange·onehole",
+      "original_output_documented": "hole없는재구성face",
+      "api_and_ui": "holes.remove_holes(single=True)",
+      "local_state": "local_flow_implemented",
+      "implementation_notes": "Exactly one selected loop required; solid bore connected faces defeatured or sheet inner wire removed; outside boundary and remaining hole preserved in authored tests; one undo.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Free (고급 옵션은 개별 control 기준)",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CAD-020",
+      "title_ko": "Defeature diameter 배치",
+      "manual_pdf_pages": [
+        180
+      ],
+      "original_input": "body·range0.5..12·excludedholes",
+      "original_output_documented": "선택hole제거",
+      "api_and_ui": "holes.remove_holes / diameter batch",
+      "local_state": "local_flow_implemented",
+      "implementation_notes": "Diameter limits/exclusions; selection, range or geometry revision invalidates scan; batch operation does not mutate input. General toroidal/filleted solid bores still need coverage.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "Pro",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CANDIDATE-021",
+      "title_ko": "Midsurface offset 방식",
+      "manual_pdf_pages": [],
+      "original_input": "solid·offset parameters",
+      "original_output_documented": "offset-mid 경로 후보",
+      "api_and_ui": "operations.offset and freeform.fit_medial_surface",
+      "local_state": "partial",
+      "implementation_notes": "Signed exact offsets, explicit medial face-pair fitting and guarded automatic variable-wall fitting are implemented independently. Public OCCT offset-to-BSpline conversion was integrated after a complete 436-record geometry comparison with all 159 previous agreements retained; own analytic normal-offset fixture and BREP roundtrip are tested. Sampled geometry does not establish normal, boundary or complete feature equivalence. Separate original menu exposure remains unconfirmed.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "미확정: 정상 원본 UI/API에서 확인",
+      "included_in_full_replica_scope": true
+    },
+    {
+      "id": "CANDIDATE-022",
+      "title_ko": "CAD Boolean·face rebuild 별도흐름",
+      "manual_pdf_pages": [],
+      "original_input": "body/faces",
+      "original_output_documented": "boolean/rebuilt shape 후보",
+      "api_and_ui": "operations.boolean/fillet/chamfer and hole face rebuild",
+      "local_state": "partial",
+      "implementation_notes": "Native union/difference/intersection, offset, fillet, chamfer and bounded planar face rebuild tested. General interactive face-rebuild workflow remains incomplete; original menu exposure was a module-derived candidate.",
+      "vendor_workflow_equivalence": "unverified",
+      "original_edition_scope": "미확정: 정상 원본 UI/API에서 확인",
+      "included_in_full_replica_scope": true
+    }
+  ]
+}

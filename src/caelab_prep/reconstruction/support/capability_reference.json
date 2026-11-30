@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "reference_product": "BeidPrep 2.0.1-beta",
+  "basis": "Packaged manual and static UI wrapper audit; original runtime was not executed.",
+  "applies_to_replica": false,
+  "rows": [
+    {
+      "feature": "deck_open_edit_write",
+      "original_editions": {
+        "Free": "enabled",
+        "Pro": "enabled",
+        "Pro+": "enabled"
+      },
+      "manual_section": "1.3",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "cad_import_cleanup",
+      "original_editions": {
+        "Free": "enabled",
+        "Pro": "enabled",
+        "Pro+": "enabled"
+      },
+      "manual_section": "1.3",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "mesh_basic_quality",
+      "original_editions": {
+        "Free": "enabled",
+        "Pro": "enabled",
+        "Pro+": "enabled"
+      },
+      "manual_section": "1.3",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "single_item_edits_and_node_projection",
+      "original_editions": {
+        "Free": "enabled",
+        "Pro": "enabled",
+        "Pro+": "enabled"
+      },
+      "manual_section": "1.3",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "rigid_bodies_and_1d_elements",
+      "original_editions": {
+        "Free": "enabled",
+        "Pro": "enabled",
+        "Pro+": "enabled"
+      },
+      "manual_section": "1.3",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "solver_results_history",
+      "original_editions": {
+        "Free": "enabled",
+        "Pro": "enabled",
+        "Pro+": "enabled"
+      },
+      "manual_section": "1.3",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "midsurface",
+      "original_editions": {
+        "Free": "visible_disabled_badge",
+        "Pro": "enabled_badge",
+        "Pro+": "enabled_badge"
+      },
+      "manual_section": "1.3",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "bolted_rivet",
+      "original_editions": {
+        "Free": "visible_disabled_badge",
+        "Pro": "enabled_badge",
+        "Pro+": "enabled_badge"
+      },
+      "manual_section": "1.3",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "results_material_strengths",
+      "original_editions": {
+        "Free": "visible_disabled_badge",
+        "Pro": "enabled_badge",
+        "Pro+": "enabled_badge"
+      },
+      "manual_section": "1.3",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "mesh_2d_advanced",
+      "original_editions": {
+        "Free": "section_readable_controls_disabled_badge",
+        "Pro": "enabled_badge",
+        "Pro+": "enabled_badge"
+      },
+      "manual_section": "5 / 1.3",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "equivalence_remove_collapsed_cascade",
+      "original_editions": {
+        "Free": "visible_disabled_badge",
+        "Pro": "enabled_badge",
+        "Pro+": "enabled_badge"
+      },
+      "manual_section": "1.3",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "node_move_morph",
+      "original_editions": {
+        "Free": "visible_disabled_badge",
+        "Pro": "enabled_badge",
+        "Pro+": "enabled_badge"
+      },
+      "manual_section": "1.3",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "multiple_hole_washers",
+      "original_editions": {
+        "Free": "visible_disabled_badge",
+        "Pro": "enabled_badge",
+        "Pro+": "enabled_badge"
+      },
+      "manual_section": "1.3",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "small_hole_bulk_removal",
+      "original_editions": {
+        "Free": "visible_disabled_badge",
+        "Pro": "enabled_badge",
+        "Pro+": "enabled_badge"
+      },
+      "manual_section": "1.3",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "sph_standard_geometry",
+      "original_editions": {
+        "Free": "enabled",
+        "Pro": "enabled",
+        "Pro+": "enabled"
+      },
+      "manual_section": "19.1",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "sph_mass_material_velocity",
+      "original_editions": {
+        "Free": "rows_hidden",
+        "Pro": "enabled",
+        "Pro+": "enabled"
+      },
+      "manual_section": "1.3 / 19.1",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "sph_closed_shape_fill",
+      "original_editions": {
+        "Free": "tab_visible_create_disabled_badge",
+        "Pro": "enabled",
+        "Pro+": "enabled"
+      },
+      "manual_section": "19.1",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "sph_bird",
+      "original_editions": {
+        "Free": "tab_visible_create_disabled_badge",
+        "Pro": "tab_visible_create_disabled_badge",
+        "Pro+": "enabled"
+      },
+      "manual_section": "19.1",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "sph_contact",
+      "original_editions": {
+        "Free": "rows_hidden",
+        "Pro": "rows_hidden",
+        "Pro+": "enabled"
+      },
+      "manual_section": "19.5",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "fibre_panel_inspection",
+      "original_editions": {
+        "Free": "open_inspect_badge",
+        "Pro": "open_inspect_badge",
+        "Pro+": "open_inspect_no_tier_badge"
+      },
+      "manual_section": "14",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "fibre_calibrate_map_write",
+      "original_editions": {
+        "Free": "action_locked_explanation",
+        "Pro": "action_locked_explanation",
+        "Pro+": "enabled"
+      },
+      "manual_section": "14",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "claude_connection",
+      "original_editions": {
+        "Free": "dialog_visible_controls_disabled_badge",
+        "Pro": "dialog_visible_controls_disabled_badge",
+        "Pro+": "enabled_badge"
+      },
+      "manual_section": "16 / R16",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "claude_may_run_and_presentation",
+      "original_editions": {
+        "Free": "visible_disabled_badge",
+        "Pro": "visible_disabled_badge",
+        "Pro+": "enabled_badge"
+      },
+      "manual_section": "1.3 / 18",
+      "original_runtime_verified": false
+    },
+    {
+      "feature": "existing_advanced_model_open_run_export",
+      "original_editions": {
+        "Free": "preserved",
+        "Pro": "preserved",
+        "Pro+": "preserved"
+      },
+      "manual_section": "15.1",
+      "original_runtime_verified": false
+    }
+  ]
+}

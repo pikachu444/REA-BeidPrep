@@ -1,0 +1,28 @@
+/BEGIN
+Shell morph validation
+      2024         0
+                  Mg                  mm                   s
+                  Mg                  mm                   s
+/MAT/LAW1/41
+Elastic shell
+             7.8e-09
+            210000.0                 0.3
+/PROP/SHELL/21
+Shell
+        24         4         2         2                                     1.0                    
+                 0.0                 0.0                 0.0                 0.0               0.015
+         0                           1.0  0.8333333333333334                   2         0
+/PART/1
+Panel 1
+        21        41         0
+/PART/2
+Panel 2
+        21        41         0
+#include mesh.inc
+/GRNOD/NODE/1
+Mount to review after morph
+       221       222
+/BCS/1
+Mount translations
+   111 000         0         1
+/END

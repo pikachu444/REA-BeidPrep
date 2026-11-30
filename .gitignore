@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+evaluation-output/
+beidprep-trial/
+*.exe
+*.dll
+*.so
+*.dylib
+*.7z
+*.zip
+.test-tmp/
+.pytest_cache/
+.review/
+
+# Generated solver-reference views; JSON/CSV inputs are canonical.
+/docs/solver-input-assets/2026-10-30/index.html
+/docs/solver-input-assets/2026-10-30/summary.json
+/docs/solver-input-assets/2026-10-30/catalogues/radioss.jsonl
+/docs/solver-input-assets/2026-10-30/catalogues/calculix.jsonl
+
+.venv-beidprep-replica/

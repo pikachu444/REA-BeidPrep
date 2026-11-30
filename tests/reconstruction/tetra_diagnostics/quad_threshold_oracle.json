@@ -1,0 +1,195 @@
+{
+  "provenance": "Authored numeric rectangles observed through original pure Python quad split, unchanged instruction bytes. No source or payload included.",
+  "source_module_sha256": "b2c6866751b85b5a9c50d60e9637dbdc12ea8f957bb8f4548e3a1901d0d98192",
+  "cases": [
+    {
+      "nominal_angle_degrees": 9.99999,
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.1763268007491065,
+          0.0
+        ],
+        [
+          0.0,
+          0.1763268007491065,
+          0.0
+        ]
+      ],
+      "poor_quad": true,
+      "observed_min_angle": 9.999990000000002
+    },
+    {
+      "nominal_angle_degrees": 9.9999999,
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.17632697890887133,
+          0.0
+        ],
+        [
+          0.0,
+          0.17632697890887133,
+          0.0
+        ]
+      ],
+      "poor_quad": true,
+      "observed_min_angle": 9.999999900000017
+    },
+    {
+      "nominal_angle_degrees": 9.999999999,
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.17632698069046904,
+          0.0
+        ],
+        [
+          0.0,
+          0.17632698069046904,
+          0.0
+        ]
+      ],
+      "poor_quad": true,
+      "observed_min_angle": 9.999999999000028
+    },
+    {
+      "nominal_angle_degrees": 10.0,
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.17632698070846498,
+          0.0
+        ],
+        [
+          0.0,
+          0.17632698070846498,
+          0.0
+        ]
+      ],
+      "poor_quad": true,
+      "observed_min_angle": 9.999999999999977
+    },
+    {
+      "nominal_angle_degrees": 10.000000001,
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.17632698072646089,
+          0.0
+        ],
+        [
+          0.0,
+          0.17632698072646089,
+          0.0
+        ]
+      ],
+      "poor_quad": false,
+      "observed_min_angle": 10.000000000999998
+    },
+    {
+      "nominal_angle_degrees": 10.0000001,
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.1763269825080586,
+          0.0
+        ],
+        [
+          0.0,
+          0.1763269825080586,
+          0.0
+        ]
+      ],
+      "poor_quad": false,
+      "observed_min_angle": 10.000000100000008
+    },
+    {
+      "nominal_angle_degrees": 10.00001,
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.1763271606678345,
+          0.0
+        ],
+        [
+          0.0,
+          0.1763271606678345,
+          0.0
+        ]
+      ],
+      "poor_quad": false,
+      "observed_min_angle": 10.000010000000017
+    }
+  ]
+}

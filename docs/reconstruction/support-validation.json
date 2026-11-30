@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "parent_checkpoint": "00ad24c4a0be0d2782a95c331ba2b5c6acf50a8f",
+  "scope": [
+    "PLATFORM-003",
+    "PLATFORM-004",
+    "PLATFORM-010",
+    "PLATFORM-012",
+    "PLATFORM-013"
+  ],
+  "implementation": {
+    "manual": "independently authored HTML, local Qt-generated PDF, same Help/Info/F1 route",
+    "tutorials": "explicit streaming HTTPS download or offline import, checksum receipt, exclusive publication, owned cancellation",
+    "notice": "own product text; standalone auto startup; exact hash/version acknowledgement, rejection and missing-data gate",
+    "issues": "55 rewritten factual upstream references with IDs/pages and explicit not-inferred Replica status",
+    "report": "local preview/copy/save and OS mailto draft only; no send API"
+  },
+  "tests": [
+    {
+      "kind": "working source actual Qt plus core",
+      "command": "env PYTHONPATH=src QT_QPA_PLATFORM=offscreen /workspace/scratch/643b46e1af33/beidprep-identity-env/bin/python -m pytest -q tests/reconstruction/support",
+      "passed": 178,
+      "seconds": 2.61,
+      "exit_code": 0,
+      "includes": "actual 8-profile main-window installer actions, F1, PDF, ZIP/PDF install, cancellation/close, note acceptance/reject, report clipboard/save/URI"
+    },
+    {
+      "kind": "isolated installed wheel without Qt or source path",
+      "command": "/workspace/scratch/643b46e1af33/beidprep-identity-wheel-env/bin/python -I -m pytest -q tests/reconstruction/support/test_assets.py tests/reconstruction/support/test_issues.py tests/reconstruction/support/test_notices_reports.py tests/reconstruction/support/test_packaging.py",
+      "passed": 158,
+      "seconds": 0.17,
+      "exit_code": 0
+    },
+    {
+      "kind": "existing presentation, portable-packaging and Notes regression",
+      "passed": 54,
+      "seconds": 2.55,
+      "exit_code": 0
+    },
+    {
+      "kind": "independent private actual Qt scenarios",
+      "passed": 7,
+      "seconds": 0.37,
+      "exit_code": 0
+    }
+  ],
+  "counts_overlap": true,
+  "public_transfer": {
+    "url": "https://beidersim.com/download/tutorials",
+    "bytes": 96773470,
+    "sha256": "ab675218286f77b2a7de10581b26bc08baeadb4cb3e0cb48f272d2206d10a055",
+    "files": 59,
+    "expanded_bytes": 236562988,
+    "checks": "ZIP CRC and per-file SHA-256; native support action resolves the existing inner directory; external file-manager URL was captured, not launched",
+    "checksum_basis": "observed HTTPS download, not a publisher-published checksum",
+    "vendor_assets_bundled": false
+  },
+  "deletion_lifetime": {
+    "previous_reproducer": "test_close_cancels_and_retains_receiver_until_actual_worker_settles initially passed body then SIGSEGV during deferred deletion",
+    "resolution": "shared native_lifecycle.deferred_delete retains the owner cycle through deferred destruction until the next event; no sleep or skipped test",
+    "first_notice": "plain QDialog uses the same shared helper"
+  },
+  "wheel": {
+    "sha256": "d226fcb87e72360de460f25b7e0c8c45581847bc55702148e82b8689a41e0ff7",
+    "base_only_validation": true,
+    "resources": [
+      "manual.html",
+      "notice.md",
+      "known_issues.json"
+    ]
+  },
+  "screenshots": [
+    "references-opened.png",
+    "known-issues.png",
+    "first-start-notice.png"
+  ],
+  "original_repository": {
+    "head": "8529bc2123289808a2729d63bc791ce7f6be3aea",
+    "working_tree": "clean; not modified"
+  },
+  "remaining": [
+    "Actual Windows standalone first launch and PDF/file-manager/mail-client associations have not been run.",
+    "OS external handlers were captured for reproducible UI assertions; no email was sent.",
+    "The original full application UI and every tutorial model workflow are not claimed equivalent by these support tests."
+  ],
+  "source_sha256": {
+    "src/caelab_prep/reconstruction/support/__init__.py": "6e0dd3f7c9a5991682783e80eb54706a4d84c577677af29ad729ed489ff3d6f2",
+    "src/caelab_prep/reconstruction/support/assets.py": "62530bd1a0a2e1c53a414413e92e92ea52dd8d978a3b280fcf3c4a823c0cc3e5",
+    "src/caelab_prep/reconstruction/support/issues.py": "3d0a61f633c084ab566158520900152301c8ba3753c9814fc9f62b8d056f3190",
+    "src/caelab_prep/reconstruction/support/known_issues.json": "cbf6bfd71e9fa79bdff4f57133091fd734ab8a96828bfd65419e320eb26d7614",
+    "src/caelab_prep/reconstruction/support/manual.html": "d7970ac96214b13d786fc32c0e08e8adb8b6bd5b8336f5e48986d7a97a692ce3",
+    "src/caelab_prep/reconstruction/support/notice.md": "21f25af84a14c2fe57f9002b743e9733802490a22aaa28a262363e8ef1a8d965",
+    "src/caelab_prep/reconstruction/support/notices.py": "271c197d5693d290d027b0dd99433e9a949266537deeef034ca1653985166b6b",
+    "src/caelab_prep/reconstruction/support/reports.py": "a364858fe2a1407509ee169c0956edaae91643940dadeaf32fd4448c5b296e1d",
+    "src/caelab_prep/ui/reconstruction_support.py": "371c4a64aed42fcfbf914921aa8a0bc34eb264d022fd9f6fdbcb98b794e57385"
+  }
+}

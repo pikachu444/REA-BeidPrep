@@ -1,0 +1,44 @@
+{
+  "main": "6e4f9e995f374434c05f73304019d7ffeec5488c",
+  "ours": "8529bc2123289808a2729d63bc791ce7f6be3aea",
+  "ours_parent": "6e4f9e995f374434c05f73304019d7ffeec5488c",
+  "files": 79,
+  "branches": [
+    {
+      "branch": "feature/prep-d28-vertex-fork",
+      "tip": "3e7b52fe28b6c61fc2e04e2403d92a835fbbb44d",
+      "overlap_files": [
+        "CURRENT_STATE.md"
+      ],
+      "baseline_main_merge_exit": 1,
+      "merge_tree_exit": 1,
+      "baseline_conflict_files": [
+        "CURRENT_STATE.md",
+        "src/caelab_prep/ui/design/__init__.py",
+        "src/caelab_prep/ui/design/appearance.py",
+        "src/caelab_prep/ui/design/tokens.py",
+        "src/caelab_prep/ui/main_window.py",
+        "src/caelab_prep/ui/mesh_workflow.py",
+        "src/caelab_prep/ui/prep_workspace.py",
+        "src/caelab_prep/ui/viewport.py"
+      ],
+      "additional_conflict_files": [],
+      "hunks_before": 53,
+      "hunks_after": 53,
+      "source_conflicts_identical_after_label_normalization": true
+    },
+    {
+      "branch": "feature/prep-mesher-next",
+      "tip": "08c934584de3bb35eecad05f045d55e694de3a47",
+      "overlap_files": [
+        "CURRENT_STATE.md",
+        "README.md",
+        "docs/usage.md"
+      ],
+      "baseline_main_merge_exit": 0,
+      "merge_tree_exit": 0,
+      "baseline_conflict_files": [],
+      "additional_conflict_files": []
+    }
+  ]
+}

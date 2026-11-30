@@ -1,0 +1,5543 @@
+{
+  "scope": "semantic mapping evaluated by original recovered bytecode; enter/exit instrumentation constants substituted only; no original Windows application execution",
+  "source_sha256": "55b331aa9bd98186f7a229de33aee4bbc3dde70ef21a5b77df91e08bc3a7b402",
+  "tables": {
+    "node": [
+      {
+        "variable_number": 1,
+        "variable": "DX",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 2,
+        "variable": "DY",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 3,
+        "variable": "DZ",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 4,
+        "variable": "VX",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1,
+          "T": -1
+        }
+      },
+      {
+        "variable_number": 5,
+        "variable": "VY",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1,
+          "T": -1
+        }
+      },
+      {
+        "variable_number": 6,
+        "variable": "VZ",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1,
+          "T": -1
+        }
+      },
+      {
+        "variable_number": 7,
+        "variable": "AX",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1,
+          "T": -2
+        }
+      },
+      {
+        "variable_number": 8,
+        "variable": "AY",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1,
+          "T": -2
+        }
+      },
+      {
+        "variable_number": 9,
+        "variable": "AZ",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1,
+          "T": -2
+        }
+      },
+      {
+        "variable_number": 10,
+        "variable": "VRX",
+        "is_impulse": false,
+        "dimensions": {
+          "A": 1,
+          "T": -1
+        }
+      },
+      {
+        "variable_number": 11,
+        "variable": "VRY",
+        "is_impulse": false,
+        "dimensions": {
+          "A": 1,
+          "T": -1
+        }
+      },
+      {
+        "variable_number": 12,
+        "variable": "VRZ",
+        "is_impulse": false,
+        "dimensions": {
+          "A": 1,
+          "T": -1
+        }
+      },
+      {
+        "variable_number": 13,
+        "variable": "ARX",
+        "is_impulse": false,
+        "dimensions": {
+          "A": 1,
+          "T": -2
+        }
+      },
+      {
+        "variable_number": 14,
+        "variable": "ARY",
+        "is_impulse": false,
+        "dimensions": {
+          "A": 1,
+          "T": -2
+        }
+      },
+      {
+        "variable_number": 15,
+        "variable": "ARZ",
+        "is_impulse": false,
+        "dimensions": {
+          "A": 1,
+          "T": -2
+        }
+      },
+      {
+        "variable_number": 16,
+        "variable": "X",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 17,
+        "variable": "Y",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 18,
+        "variable": "Z",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 19,
+        "variable": "TEMP",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 20,
+        "variable": "DX_001",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 21,
+        "variable": "DY_001",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 22,
+        "variable": "DZ_001",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 23,
+        "variable": "DX_002",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 24,
+        "variable": "DY_002",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 25,
+        "variable": "DZ_002",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 26,
+        "variable": "DX_003",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 27,
+        "variable": "DY_003",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 28,
+        "variable": "DZ_003",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 29,
+        "variable": "DX_004",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 30,
+        "variable": "DY_004",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 31,
+        "variable": "DZ_004",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 32,
+        "variable": "DX_005",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 33,
+        "variable": "DY_005",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 34,
+        "variable": "DZ_005",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 35,
+        "variable": "DX_006",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 36,
+        "variable": "DY_006",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 37,
+        "variable": "DZ_006",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 38,
+        "variable": "DX_007",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 39,
+        "variable": "DY_007",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 40,
+        "variable": "DZ_007",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 41,
+        "variable": "DX_008",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 42,
+        "variable": "DY_008",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 43,
+        "variable": "DZ_008",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 44,
+        "variable": "DX_009",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 45,
+        "variable": "DY_009",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 46,
+        "variable": "DZ_009",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 47,
+        "variable": "DX_010",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 48,
+        "variable": "DY_010",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 49,
+        "variable": "DZ_010",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 50,
+        "variable": "DX_011",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 51,
+        "variable": "DY_011",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 52,
+        "variable": "DZ_011",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 53,
+        "variable": "DX_012",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 54,
+        "variable": "DY_012",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 55,
+        "variable": "DZ_012",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 56,
+        "variable": "DX_013",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 57,
+        "variable": "DY_013",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 58,
+        "variable": "DZ_013",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 59,
+        "variable": "DX_014",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 60,
+        "variable": "DY_014",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 61,
+        "variable": "DZ_014",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 62,
+        "variable": "DX_015",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 63,
+        "variable": "DY_015",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 64,
+        "variable": "DZ_015",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 65,
+        "variable": "DX_016",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 66,
+        "variable": "DY_016",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 67,
+        "variable": "DZ_016",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 68,
+        "variable": "DX_017",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 69,
+        "variable": "DY_017",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 70,
+        "variable": "DZ_017",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 71,
+        "variable": "DX_018",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 72,
+        "variable": "DY_018",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 73,
+        "variable": "DZ_018",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 74,
+        "variable": "DX_019",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 75,
+        "variable": "DY_019",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 76,
+        "variable": "DZ_019",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 77,
+        "variable": "DX_020",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 78,
+        "variable": "DY_020",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 79,
+        "variable": "DZ_020",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 80,
+        "variable": "DX_021",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 81,
+        "variable": "DY_021",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 82,
+        "variable": "DZ_021",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 83,
+        "variable": "DX_022",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 84,
+        "variable": "DY_022",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 85,
+        "variable": "DZ_022",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 86,
+        "variable": "DX_023",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 87,
+        "variable": "DY_023",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 88,
+        "variable": "DZ_023",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 89,
+        "variable": "DX_024",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 90,
+        "variable": "DY_024",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 91,
+        "variable": "DZ_024",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 92,
+        "variable": "DX_025",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 93,
+        "variable": "DY_025",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 94,
+        "variable": "DZ_025",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 95,
+        "variable": "DX_026",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 96,
+        "variable": "DY_026",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 97,
+        "variable": "DZ_026",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 98,
+        "variable": "DX_027",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 99,
+        "variable": "DY_027",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 100,
+        "variable": "DZ_027",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 101,
+        "variable": "DX_028",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 102,
+        "variable": "DY_028",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 103,
+        "variable": "DZ_028",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 104,
+        "variable": "DX_029",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 105,
+        "variable": "DY_029",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 106,
+        "variable": "DZ_029",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 107,
+        "variable": "DX_030",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 108,
+        "variable": "DY_030",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 109,
+        "variable": "DZ_030",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 110,
+        "variable": "DX_031",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 111,
+        "variable": "DY_031",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 112,
+        "variable": "DZ_031",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 113,
+        "variable": "DX_032",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 114,
+        "variable": "DY_032",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 115,
+        "variable": "DZ_032",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 116,
+        "variable": "DX_033",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 117,
+        "variable": "DY_033",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 118,
+        "variable": "DZ_033",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 119,
+        "variable": "DX_034",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 120,
+        "variable": "DY_034",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 121,
+        "variable": "DZ_034",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 122,
+        "variable": "DX_035",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 123,
+        "variable": "DY_035",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 124,
+        "variable": "DZ_035",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 125,
+        "variable": "DX_036",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 126,
+        "variable": "DY_036",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 127,
+        "variable": "DZ_036",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 128,
+        "variable": "DX_037",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 129,
+        "variable": "DY_037",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 130,
+        "variable": "DZ_037",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 131,
+        "variable": "DX_038",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 132,
+        "variable": "DY_038",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 133,
+        "variable": "DZ_038",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 134,
+        "variable": "DX_039",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 135,
+        "variable": "DY_039",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 136,
+        "variable": "DZ_039",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 137,
+        "variable": "DX_040",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 138,
+        "variable": "DY_040",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 139,
+        "variable": "DZ_040",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 140,
+        "variable": "DX_041",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 141,
+        "variable": "DY_041",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 142,
+        "variable": "DZ_041",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 143,
+        "variable": "DX_042",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 144,
+        "variable": "DY_042",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 145,
+        "variable": "DZ_042",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 146,
+        "variable": "DX_043",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 147,
+        "variable": "DY_043",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 148,
+        "variable": "DZ_043",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 149,
+        "variable": "DX_044",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 150,
+        "variable": "DY_044",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 151,
+        "variable": "DZ_044",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 152,
+        "variable": "DX_045",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 153,
+        "variable": "DY_045",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 154,
+        "variable": "DZ_045",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 155,
+        "variable": "DX_046",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 156,
+        "variable": "DY_046",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 157,
+        "variable": "DZ_046",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 158,
+        "variable": "DX_047",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 159,
+        "variable": "DY_047",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 160,
+        "variable": "DZ_047",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 161,
+        "variable": "DX_048",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 162,
+        "variable": "DY_048",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 163,
+        "variable": "DZ_048",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 164,
+        "variable": "DX_049",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 165,
+        "variable": "DY_049",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 166,
+        "variable": "DZ_049",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 167,
+        "variable": "DX_050",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 168,
+        "variable": "DY_050",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 169,
+        "variable": "DZ_050",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 170,
+        "variable": "DX_051",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 171,
+        "variable": "DY_051",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 172,
+        "variable": "DZ_051",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 173,
+        "variable": "DX_052",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 174,
+        "variable": "DY_052",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 175,
+        "variable": "DZ_052",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 176,
+        "variable": "DX_053",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 177,
+        "variable": "DY_053",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 178,
+        "variable": "DZ_053",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 179,
+        "variable": "DX_054",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 180,
+        "variable": "DY_054",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 181,
+        "variable": "DZ_054",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 182,
+        "variable": "DX_055",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 183,
+        "variable": "DY_055",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 184,
+        "variable": "DZ_055",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 185,
+        "variable": "DX_056",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 186,
+        "variable": "DY_056",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 187,
+        "variable": "DZ_056",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 188,
+        "variable": "DX_057",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 189,
+        "variable": "DY_057",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 190,
+        "variable": "DZ_057",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 191,
+        "variable": "DX_058",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 192,
+        "variable": "DY_058",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 193,
+        "variable": "DZ_058",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 194,
+        "variable": "DX_059",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 195,
+        "variable": "DY_059",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 196,
+        "variable": "DZ_059",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 197,
+        "variable": "DX_060",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 198,
+        "variable": "DY_060",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 199,
+        "variable": "DZ_060",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 200,
+        "variable": "DX_061",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 201,
+        "variable": "DY_061",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 202,
+        "variable": "DZ_061",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 203,
+        "variable": "DX_062",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 204,
+        "variable": "DY_062",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 205,
+        "variable": "DZ_062",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 206,
+        "variable": "DX_063",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 207,
+        "variable": "DY_063",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 208,
+        "variable": "DZ_063",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 209,
+        "variable": "DX_064",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 210,
+        "variable": "DY_064",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 211,
+        "variable": "DZ_064",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 212,
+        "variable": "DX_065",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 213,
+        "variable": "DY_065",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 214,
+        "variable": "DZ_065",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 215,
+        "variable": "DX_066",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 216,
+        "variable": "DY_066",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 217,
+        "variable": "DZ_066",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 218,
+        "variable": "DX_067",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 219,
+        "variable": "DY_067",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 220,
+        "variable": "DZ_067",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 221,
+        "variable": "DX_068",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 222,
+        "variable": "DY_068",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 223,
+        "variable": "DZ_068",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 224,
+        "variable": "DX_069",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 225,
+        "variable": "DY_069",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 226,
+        "variable": "DZ_069",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 227,
+        "variable": "DX_070",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 228,
+        "variable": "DY_070",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 229,
+        "variable": "DZ_070",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 230,
+        "variable": "DX_071",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 231,
+        "variable": "DY_071",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 232,
+        "variable": "DZ_071",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 233,
+        "variable": "DX_072",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 234,
+        "variable": "DY_072",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 235,
+        "variable": "DZ_072",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 236,
+        "variable": "DX_073",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 237,
+        "variable": "DY_073",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 238,
+        "variable": "DZ_073",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 239,
+        "variable": "DX_074",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 240,
+        "variable": "DY_074",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 241,
+        "variable": "DZ_074",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 242,
+        "variable": "DX_075",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 243,
+        "variable": "DY_075",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 244,
+        "variable": "DZ_075",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 245,
+        "variable": "DX_076",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 246,
+        "variable": "DY_076",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 247,
+        "variable": "DZ_076",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 248,
+        "variable": "DX_077",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 249,
+        "variable": "DY_077",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 250,
+        "variable": "DZ_077",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 251,
+        "variable": "DX_078",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 252,
+        "variable": "DY_078",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 253,
+        "variable": "DZ_078",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 254,
+        "variable": "DX_079",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 255,
+        "variable": "DY_079",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 256,
+        "variable": "DZ_079",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 257,
+        "variable": "DX_080",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 258,
+        "variable": "DY_080",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 259,
+        "variable": "DZ_080",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 260,
+        "variable": "DX_081",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 261,
+        "variable": "DY_081",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 262,
+        "variable": "DZ_081",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 263,
+        "variable": "DX_082",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 264,
+        "variable": "DY_082",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 265,
+        "variable": "DZ_082",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 266,
+        "variable": "DX_083",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 267,
+        "variable": "DY_083",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 268,
+        "variable": "DZ_083",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 269,
+        "variable": "DX_084",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 270,
+        "variable": "DY_084",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 271,
+        "variable": "DZ_084",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 272,
+        "variable": "DX_085",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 273,
+        "variable": "DY_085",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 274,
+        "variable": "DZ_085",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 275,
+        "variable": "DX_086",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 276,
+        "variable": "DY_086",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 277,
+        "variable": "DZ_086",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 278,
+        "variable": "DX_087",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 279,
+        "variable": "DY_087",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 280,
+        "variable": "DZ_087",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 281,
+        "variable": "DX_088",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 282,
+        "variable": "DY_088",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 283,
+        "variable": "DZ_088",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 284,
+        "variable": "DX_089",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 285,
+        "variable": "DY_089",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 286,
+        "variable": "DZ_089",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 287,
+        "variable": "DX_090",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 288,
+        "variable": "DY_090",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 289,
+        "variable": "DZ_090",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 290,
+        "variable": "DX_091",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 291,
+        "variable": "DY_091",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 292,
+        "variable": "DZ_091",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 293,
+        "variable": "DX_092",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 294,
+        "variable": "DY_092",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 295,
+        "variable": "DZ_092",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 296,
+        "variable": "DX_093",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 297,
+        "variable": "DY_093",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 298,
+        "variable": "DZ_093",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 299,
+        "variable": "DX_094",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 300,
+        "variable": "DY_094",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 301,
+        "variable": "DZ_094",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 302,
+        "variable": "DX_095",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 303,
+        "variable": "DY_095",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 304,
+        "variable": "DZ_095",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 305,
+        "variable": "DX_096",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 306,
+        "variable": "DY_096",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 307,
+        "variable": "DZ_096",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 308,
+        "variable": "DX_097",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 309,
+        "variable": "DY_097",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 310,
+        "variable": "DZ_097",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 311,
+        "variable": "DX_098",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 312,
+        "variable": "DY_098",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 313,
+        "variable": "DZ_098",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 314,
+        "variable": "DX_099",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 315,
+        "variable": "DY_099",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 316,
+        "variable": "DZ_099",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 317,
+        "variable": "DX_100",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 318,
+        "variable": "DY_100",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 319,
+        "variable": "DZ_100",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 320,
+        "variable": "DX_101",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 321,
+        "variable": "DY_101",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 322,
+        "variable": "DZ_101",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 323,
+        "variable": "DX_102",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 324,
+        "variable": "DY_102",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 325,
+        "variable": "DZ_102",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 326,
+        "variable": "DX_103",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 327,
+        "variable": "DY_103",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 328,
+        "variable": "DZ_103",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 329,
+        "variable": "DX_104",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 330,
+        "variable": "DY_104",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 331,
+        "variable": "DZ_104",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 332,
+        "variable": "DX_105",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 333,
+        "variable": "DY_105",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 334,
+        "variable": "DZ_105",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 335,
+        "variable": "DX_106",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 336,
+        "variable": "DY_106",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 337,
+        "variable": "DZ_106",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 338,
+        "variable": "DX_107",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 339,
+        "variable": "DY_107",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 340,
+        "variable": "DZ_107",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 341,
+        "variable": "DX_108",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 342,
+        "variable": "DY_108",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 343,
+        "variable": "DZ_108",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 344,
+        "variable": "DX_109",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 345,
+        "variable": "DY_109",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 346,
+        "variable": "DZ_109",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 347,
+        "variable": "DX_110",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 348,
+        "variable": "DY_110",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 349,
+        "variable": "DZ_110",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 350,
+        "variable": "DX_111",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 351,
+        "variable": "DY_111",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 352,
+        "variable": "DZ_111",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 353,
+        "variable": "DX_112",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 354,
+        "variable": "DY_112",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 355,
+        "variable": "DZ_112",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 356,
+        "variable": "DX_113",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 357,
+        "variable": "DY_113",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 358,
+        "variable": "DZ_113",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 359,
+        "variable": "DX_114",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 360,
+        "variable": "DY_114",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 361,
+        "variable": "DZ_114",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 362,
+        "variable": "DX_115",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 363,
+        "variable": "DY_115",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 364,
+        "variable": "DZ_115",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 365,
+        "variable": "DX_116",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 366,
+        "variable": "DY_116",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 367,
+        "variable": "DZ_116",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 368,
+        "variable": "DX_117",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 369,
+        "variable": "DY_117",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 370,
+        "variable": "DZ_117",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 371,
+        "variable": "DX_118",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 372,
+        "variable": "DY_118",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 373,
+        "variable": "DZ_118",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 374,
+        "variable": "DX_119",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 375,
+        "variable": "DY_119",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 376,
+        "variable": "DZ_119",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 377,
+        "variable": "DX_120",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 378,
+        "variable": "DY_120",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 379,
+        "variable": "DZ_120",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 380,
+        "variable": "DX_121",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 381,
+        "variable": "DY_121",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 382,
+        "variable": "DZ_121",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 383,
+        "variable": "DX_122",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 384,
+        "variable": "DY_122",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 385,
+        "variable": "DZ_122",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 386,
+        "variable": "DX_123",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 387,
+        "variable": "DY_123",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 388,
+        "variable": "DZ_123",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 389,
+        "variable": "DX_124",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 390,
+        "variable": "DY_124",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 391,
+        "variable": "DZ_124",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 392,
+        "variable": "DX_125",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 393,
+        "variable": "DY_125",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 394,
+        "variable": "DZ_125",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 395,
+        "variable": "DX_126",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 396,
+        "variable": "DY_126",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 397,
+        "variable": "DZ_126",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 398,
+        "variable": "DX_127",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 399,
+        "variable": "DY_127",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 400,
+        "variable": "DZ_127",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 401,
+        "variable": "DX_128",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 402,
+        "variable": "DY_128",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 403,
+        "variable": "DZ_128",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 404,
+        "variable": "DX_129",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 405,
+        "variable": "DY_129",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 406,
+        "variable": "DZ_129",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 407,
+        "variable": "DX_130",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 408,
+        "variable": "DY_130",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 409,
+        "variable": "DZ_130",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 410,
+        "variable": "DX_131",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 411,
+        "variable": "DY_131",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 412,
+        "variable": "DZ_131",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 413,
+        "variable": "DX_132",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 414,
+        "variable": "DY_132",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 415,
+        "variable": "DZ_132",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 416,
+        "variable": "DX_133",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 417,
+        "variable": "DY_133",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 418,
+        "variable": "DZ_133",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 419,
+        "variable": "DX_134",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 420,
+        "variable": "DY_134",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 421,
+        "variable": "DZ_134",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 422,
+        "variable": "DX_135",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 423,
+        "variable": "DY_135",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 424,
+        "variable": "DZ_135",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 425,
+        "variable": "DX_136",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 426,
+        "variable": "DY_136",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 427,
+        "variable": "DZ_136",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 428,
+        "variable": "DX_137",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 429,
+        "variable": "DY_137",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 430,
+        "variable": "DZ_137",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 431,
+        "variable": "DX_138",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 432,
+        "variable": "DY_138",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 433,
+        "variable": "DZ_138",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 434,
+        "variable": "DX_139",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 435,
+        "variable": "DY_139",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 436,
+        "variable": "DZ_139",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 437,
+        "variable": "DX_140",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 438,
+        "variable": "DY_140",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 439,
+        "variable": "DZ_140",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 440,
+        "variable": "DX_141",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 441,
+        "variable": "DY_141",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 442,
+        "variable": "DZ_141",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 443,
+        "variable": "DX_142",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 444,
+        "variable": "DY_142",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 445,
+        "variable": "DZ_142",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 446,
+        "variable": "DX_143",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 447,
+        "variable": "DY_143",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 448,
+        "variable": "DZ_143",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 449,
+        "variable": "DX_144",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 450,
+        "variable": "DY_144",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 451,
+        "variable": "DZ_144",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 452,
+        "variable": "DX_145",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 453,
+        "variable": "DY_145",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 454,
+        "variable": "DZ_145",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 455,
+        "variable": "DX_146",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 456,
+        "variable": "DY_146",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 457,
+        "variable": "DZ_146",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 458,
+        "variable": "DX_147",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 459,
+        "variable": "DY_147",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 460,
+        "variable": "DZ_147",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 461,
+        "variable": "DX_148",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 462,
+        "variable": "DY_148",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 463,
+        "variable": "DZ_148",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 464,
+        "variable": "DX_149",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 465,
+        "variable": "DY_149",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 466,
+        "variable": "DZ_149",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 467,
+        "variable": "DX_150",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 468,
+        "variable": "DY_150",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 469,
+        "variable": "DZ_150",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 470,
+        "variable": "DX_151",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 471,
+        "variable": "DY_151",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 472,
+        "variable": "DZ_151",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 473,
+        "variable": "DX_152",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 474,
+        "variable": "DY_152",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 475,
+        "variable": "DZ_152",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 476,
+        "variable": "DX_153",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 477,
+        "variable": "DY_153",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 478,
+        "variable": "DZ_153",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 479,
+        "variable": "DX_154",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 480,
+        "variable": "DY_154",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 481,
+        "variable": "DZ_154",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 482,
+        "variable": "DX_155",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 483,
+        "variable": "DY_155",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 484,
+        "variable": "DZ_155",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 485,
+        "variable": "DX_156",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 486,
+        "variable": "DY_156",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 487,
+        "variable": "DZ_156",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 488,
+        "variable": "DX_157",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 489,
+        "variable": "DY_157",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 490,
+        "variable": "DZ_157",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 491,
+        "variable": "DX_158",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 492,
+        "variable": "DY_158",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 493,
+        "variable": "DZ_158",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 494,
+        "variable": "DX_159",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 495,
+        "variable": "DY_159",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 496,
+        "variable": "DZ_159",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 497,
+        "variable": "DX_160",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 498,
+        "variable": "DY_160",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 499,
+        "variable": "DZ_160",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 500,
+        "variable": "DX_161",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 501,
+        "variable": "DY_161",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 502,
+        "variable": "DZ_161",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 503,
+        "variable": "DX_162",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 504,
+        "variable": "DY_162",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 505,
+        "variable": "DZ_162",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 506,
+        "variable": "DX_163",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 507,
+        "variable": "DY_163",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 508,
+        "variable": "DZ_163",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 509,
+        "variable": "DX_164",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 510,
+        "variable": "DY_164",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 511,
+        "variable": "DZ_164",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 512,
+        "variable": "DX_165",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 513,
+        "variable": "DY_165",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 514,
+        "variable": "DZ_165",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 515,
+        "variable": "DX_166",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 516,
+        "variable": "DY_166",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 517,
+        "variable": "DZ_166",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 518,
+        "variable": "DX_167",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 519,
+        "variable": "DY_167",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 520,
+        "variable": "DZ_167",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 521,
+        "variable": "DX_168",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 522,
+        "variable": "DY_168",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 523,
+        "variable": "DZ_168",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 524,
+        "variable": "DX_169",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 525,
+        "variable": "DY_169",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 526,
+        "variable": "DZ_169",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 527,
+        "variable": "DX_170",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 528,
+        "variable": "DY_170",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 529,
+        "variable": "DZ_170",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 530,
+        "variable": "DX_171",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 531,
+        "variable": "DY_171",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 532,
+        "variable": "DZ_171",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 533,
+        "variable": "DX_172",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 534,
+        "variable": "DY_172",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 535,
+        "variable": "DZ_172",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 536,
+        "variable": "DX_173",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 537,
+        "variable": "DY_173",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 538,
+        "variable": "DZ_173",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 539,
+        "variable": "DX_174",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 540,
+        "variable": "DY_174",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 541,
+        "variable": "DZ_174",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 542,
+        "variable": "DX_175",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 543,
+        "variable": "DY_175",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 544,
+        "variable": "DZ_175",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 545,
+        "variable": "DX_176",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 546,
+        "variable": "DY_176",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 547,
+        "variable": "DZ_176",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 548,
+        "variable": "DX_177",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 549,
+        "variable": "DY_177",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 550,
+        "variable": "DZ_177",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 551,
+        "variable": "DX_178",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 552,
+        "variable": "DY_178",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 553,
+        "variable": "DZ_178",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 554,
+        "variable": "DX_179",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 555,
+        "variable": "DY_179",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 556,
+        "variable": "DZ_179",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 557,
+        "variable": "DX_180",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 558,
+        "variable": "DY_180",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 559,
+        "variable": "DZ_180",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 560,
+        "variable": "DX_181",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 561,
+        "variable": "DY_181",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 562,
+        "variable": "DZ_181",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 563,
+        "variable": "DX_182",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 564,
+        "variable": "DY_182",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 565,
+        "variable": "DZ_182",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 566,
+        "variable": "DX_183",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 567,
+        "variable": "DY_183",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 568,
+        "variable": "DZ_183",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 569,
+        "variable": "DX_184",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 570,
+        "variable": "DY_184",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 571,
+        "variable": "DZ_184",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 572,
+        "variable": "DX_185",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 573,
+        "variable": "DY_185",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 574,
+        "variable": "DZ_185",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 575,
+        "variable": "DX_186",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 576,
+        "variable": "DY_186",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 577,
+        "variable": "DZ_186",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 578,
+        "variable": "DX_187",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 579,
+        "variable": "DY_187",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 580,
+        "variable": "DZ_187",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 581,
+        "variable": "DX_188",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 582,
+        "variable": "DY_188",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 583,
+        "variable": "DZ_188",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 584,
+        "variable": "DX_189",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 585,
+        "variable": "DY_189",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 586,
+        "variable": "DZ_189",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 587,
+        "variable": "DX_190",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 588,
+        "variable": "DY_190",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 589,
+        "variable": "DZ_190",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 590,
+        "variable": "DX_191",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 591,
+        "variable": "DY_191",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 592,
+        "variable": "DZ_191",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 593,
+        "variable": "DX_192",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 594,
+        "variable": "DY_192",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 595,
+        "variable": "DZ_192",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 596,
+        "variable": "DX_193",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 597,
+        "variable": "DY_193",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 598,
+        "variable": "DZ_193",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 599,
+        "variable": "DX_194",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 600,
+        "variable": "DY_194",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 601,
+        "variable": "DZ_194",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 602,
+        "variable": "DX_195",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 603,
+        "variable": "DY_195",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 604,
+        "variable": "DZ_195",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 605,
+        "variable": "DX_196",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 606,
+        "variable": "DY_196",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 607,
+        "variable": "DZ_196",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 608,
+        "variable": "DX_197",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 609,
+        "variable": "DY_197",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 610,
+        "variable": "DZ_197",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 611,
+        "variable": "DX_198",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 612,
+        "variable": "DY_198",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 613,
+        "variable": "DZ_198",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 614,
+        "variable": "DX_199",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 615,
+        "variable": "DY_199",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 616,
+        "variable": "DZ_199",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 617,
+        "variable": "DX_200",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 618,
+        "variable": "DY_200",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 619,
+        "variable": "DZ_200",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 620,
+        "variable": "REACX",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 621,
+        "variable": "REACY",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 622,
+        "variable": "REACZ",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 623,
+        "variable": "REACXX",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 624,
+        "variable": "REACYY",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 625,
+        "variable": "REACZZ",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 626,
+        "variable": "DRX",
+        "is_impulse": false,
+        "dimensions": {
+          "A": 1
+        }
+      },
+      {
+        "variable_number": 627,
+        "variable": "DRY",
+        "is_impulse": false,
+        "dimensions": {
+          "A": 1
+        }
+      },
+      {
+        "variable_number": 628,
+        "variable": "DRZ",
+        "is_impulse": false,
+        "dimensions": {
+          "A": 1
+        }
+      },
+      {
+        "variable_number": 629,
+        "variable": "PEXT",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 630,
+        "variable": "APINCHX",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1,
+          "T": -2
+        }
+      },
+      {
+        "variable_number": 631,
+        "variable": "APINCHY",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1,
+          "T": -2
+        }
+      },
+      {
+        "variable_number": 632,
+        "variable": "APINCHZ",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1,
+          "T": -2
+        }
+      },
+      {
+        "variable_number": 633,
+        "variable": "VPINCHX",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1,
+          "T": -1
+        }
+      },
+      {
+        "variable_number": 634,
+        "variable": "VPINCHY",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1,
+          "T": -1
+        }
+      },
+      {
+        "variable_number": 635,
+        "variable": "VPINCHZ",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1,
+          "T": -1
+        }
+      },
+      {
+        "variable_number": 636,
+        "variable": "DPINCHX",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 637,
+        "variable": "DPINCHY",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 638,
+        "variable": "DPINCHZ",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      }
+    ],
+    "rbody": [
+      {
+        "variable_number": 1,
+        "variable": "FX",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 2,
+        "variable": "FY",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 3,
+        "variable": "FZ",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 4,
+        "variable": "MX",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 5,
+        "variable": "MY",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 6,
+        "variable": "MZ",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 7,
+        "variable": "RX",
+        "is_impulse": false,
+        "dimensions": {
+          "A": 1
+        }
+      },
+      {
+        "variable_number": 8,
+        "variable": "RY",
+        "is_impulse": false,
+        "dimensions": {
+          "A": 1
+        }
+      },
+      {
+        "variable_number": 9,
+        "variable": "RZ",
+        "is_impulse": false,
+        "dimensions": {
+          "A": 1
+        }
+      },
+      {
+        "variable_number": 10,
+        "variable": "FXI",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 11,
+        "variable": "FYI",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 12,
+        "variable": "FZI",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 13,
+        "variable": "MXI",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 14,
+        "variable": "MYI",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 15,
+        "variable": "MZI",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      }
+    ],
+    "section": [
+      {
+        "variable_number": 1,
+        "variable": "FNX",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 2,
+        "variable": "FNY",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 3,
+        "variable": "FNZ",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 4,
+        "variable": "FTX",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 5,
+        "variable": "FTY",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 6,
+        "variable": "FTZ",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 7,
+        "variable": "M1",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 8,
+        "variable": "M2",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 9,
+        "variable": "M3",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 10,
+        "variable": "WORK",
+        "is_impulse": false,
+        "dimensions": {
+          "E": 1
+        }
+      },
+      {
+        "variable_number": 11,
+        "variable": "DFX",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 12,
+        "variable": "DFY",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 13,
+        "variable": "DFZ",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 14,
+        "variable": "DF2",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 15,
+        "variable": "WORKR",
+        "is_impulse": false,
+        "dimensions": {
+          "E": 1
+        }
+      },
+      {
+        "variable_number": 16,
+        "variable": "DMX",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 17,
+        "variable": "DMY",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 18,
+        "variable": "DMZ",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 19,
+        "variable": "DM2",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 20,
+        "variable": "KIN",
+        "is_impulse": false,
+        "dimensions": {
+          "E": 1
+        }
+      },
+      {
+        "variable_number": 21,
+        "variable": "KINR",
+        "is_impulse": false,
+        "dimensions": {
+          "E": 1
+        }
+      },
+      {
+        "variable_number": 22,
+        "variable": "DMVX",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 23,
+        "variable": "DMVY",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 24,
+        "variable": "DMVZ",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 25,
+        "variable": "DKIN",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 26,
+        "variable": "DMVRX",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 27,
+        "variable": "DMVRY",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 28,
+        "variable": "DMVRZ",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 29,
+        "variable": "DKINR",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 30,
+        "variable": "TFEXT",
+        "is_impulse": false,
+        "dimensions": null
+      },
+      {
+        "variable_number": 31,
+        "variable": "MX",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 32,
+        "variable": "MY",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 33,
+        "variable": "MZ",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1,
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 34,
+        "variable": "F1",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 35,
+        "variable": "F2",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 36,
+        "variable": "F3",
+        "is_impulse": true,
+        "dimensions": {
+          "F": 1
+        }
+      },
+      {
+        "variable_number": 37,
+        "variable": "CX",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 38,
+        "variable": "CY",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      },
+      {
+        "variable_number": 39,
+        "variable": "CZ",
+        "is_impulse": false,
+        "dimensions": {
+          "L": 1
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1029 @@
+{
+  "bytecode_modified": false,
+  "original_windows_app_executed": false,
+  "cases": [
+    {
+      "name": "mapped_2_cascade_False",
+      "coords": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          0.005,
+          0.0,
+          0.0
+        ]
+      },
+      "elements": {
+        "8": [
+          1,
+          2
+        ]
+      },
+      "tolerance": 0.01,
+      "short_threshold": 0.1,
+      "thin_wall": false,
+      "cascade": false,
+      "expected": {
+        "remap": {
+          "2": 1
+        },
+        "positions": {
+          "1": [
+            0.0025,
+            0.0,
+            0.0
+          ]
+        },
+        "clusters": [
+          [
+            1,
+            2
+          ]
+        ],
+        "collapsed": [],
+        "thin_refused": 0,
+        "thinnest_wall": null,
+        "refusal_present": false
+      }
+    },
+    {
+      "name": "mapped_3_cascade_False",
+      "coords": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          0.005,
+          0.0,
+          0.0
+        ],
+        "3": [
+          0.08,
+          0.0,
+          0.0
+        ]
+      },
+      "elements": {
+        "8": [
+          1,
+          2,
+          3
+        ]
+      },
+      "tolerance": 0.01,
+      "short_threshold": 0.1,
+      "thin_wall": false,
+      "cascade": false,
+      "expected": {
+        "remap": {
+          "2": 1,
+          "3": 1
+        },
+        "positions": {
+          "1": [
+            0.04125,
+            0.0,
+            0.0
+          ]
+        },
+        "clusters": [
+          [
+            1,
+            2
+          ]
+        ],
+        "collapsed": [
+          [
+            1,
+            3
+          ]
+        ],
+        "thin_refused": 0,
+        "thinnest_wall": null,
+        "refusal_present": false
+      }
+    },
+    {
+      "name": "mapped_4_cascade_False",
+      "coords": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          0.005,
+          0.0,
+          0.0
+        ],
+        "3": [
+          0.08,
+          0.0,
+          0.0
+        ],
+        "4": [
+          0.14,
+          1.0,
+          0.0
+        ]
+      },
+      "elements": {
+        "8": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "tolerance": 0.01,
+      "short_threshold": 0.1,
+      "thin_wall": false,
+      "cascade": false,
+      "expected": {
+        "remap": {
+          "2": 1,
+          "3": 1
+        },
+        "positions": {
+          "1": [
+            0.04125,
+            0.0,
+            0.0
+          ]
+        },
+        "clusters": [
+          [
+            1,
+            2
+          ]
+        ],
+        "collapsed": [
+          [
+            1,
+            3
+          ]
+        ],
+        "thin_refused": 0,
+        "thinnest_wall": null,
+        "refusal_present": false
+      }
+    },
+    {
+      "name": "mapped_8_cascade_False",
+      "coords": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          0.005,
+          0.0,
+          0.0
+        ],
+        "3": [
+          0.08,
+          0.0,
+          0.0
+        ],
+        "4": [
+          0.14,
+          1.0,
+          0.0
+        ],
+        "5": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "6": [
+          1.0,
+          2.0,
+          0.0
+        ],
+        "7": [
+          2.0,
+          2.0,
+          0.0
+        ],
+        "8": [
+          2.0,
+          3.0,
+          0.0
+        ]
+      },
+      "elements": {
+        "8": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "tolerance": 0.01,
+      "short_threshold": 0.1,
+      "thin_wall": false,
+      "cascade": false,
+      "expected": {
+        "remap": {
+          "2": 1,
+          "3": 1
+        },
+        "positions": {
+          "1": [
+            0.04125,
+            0.0,
+            0.0
+          ]
+        },
+        "clusters": [
+          [
+            1,
+            2
+          ]
+        ],
+        "collapsed": [
+          [
+            1,
+            3
+          ]
+        ],
+        "thin_refused": 0,
+        "thinnest_wall": null,
+        "refusal_present": false
+      }
+    },
+    {
+      "name": "mapped_2_cascade_True",
+      "coords": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          0.005,
+          0.0,
+          0.0
+        ]
+      },
+      "elements": {
+        "8": [
+          1,
+          2
+        ]
+      },
+      "tolerance": 0.01,
+      "short_threshold": 0.1,
+      "thin_wall": false,
+      "cascade": true,
+      "expected": {
+        "remap": {
+          "2": 1
+        },
+        "positions": {
+          "1": [
+            0.0025,
+            0.0,
+            0.0
+          ]
+        },
+        "clusters": [
+          [
+            1,
+            2
+          ]
+        ],
+        "collapsed": [],
+        "thin_refused": 0,
+        "thinnest_wall": null,
+        "refusal_present": false
+      }
+    },
+    {
+      "name": "mapped_3_cascade_True",
+      "coords": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          0.005,
+          0.0,
+          0.0
+        ],
+        "3": [
+          0.08,
+          0.0,
+          0.0
+        ]
+      },
+      "elements": {
+        "8": [
+          1,
+          2,
+          3
+        ]
+      },
+      "tolerance": 0.01,
+      "short_threshold": 0.1,
+      "thin_wall": false,
+      "cascade": true,
+      "expected": {
+        "remap": {
+          "2": 1,
+          "3": 1
+        },
+        "positions": {
+          "1": [
+            0.04125,
+            0.0,
+            0.0
+          ]
+        },
+        "clusters": [
+          [
+            1,
+            2
+          ]
+        ],
+        "collapsed": [
+          [
+            1,
+            3
+          ]
+        ],
+        "thin_refused": 0,
+        "thinnest_wall": null,
+        "refusal_present": false
+      }
+    },
+    {
+      "name": "mapped_4_cascade_True",
+      "coords": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          0.005,
+          0.0,
+          0.0
+        ],
+        "3": [
+          0.08,
+          0.0,
+          0.0
+        ],
+        "4": [
+          0.14,
+          1.0,
+          0.0
+        ]
+      },
+      "elements": {
+        "8": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "tolerance": 0.01,
+      "short_threshold": 0.1,
+      "thin_wall": false,
+      "cascade": true,
+      "expected": {
+        "remap": {
+          "2": 1,
+          "3": 1
+        },
+        "positions": {
+          "1": [
+            0.04125,
+            0.0,
+            0.0
+          ]
+        },
+        "clusters": [
+          [
+            1,
+            2
+          ]
+        ],
+        "collapsed": [
+          [
+            1,
+            3
+          ]
+        ],
+        "thin_refused": 0,
+        "thinnest_wall": null,
+        "refusal_present": false
+      }
+    },
+    {
+      "name": "mapped_8_cascade_True",
+      "coords": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          0.005,
+          0.0,
+          0.0
+        ],
+        "3": [
+          0.08,
+          0.0,
+          0.0
+        ],
+        "4": [
+          0.14,
+          1.0,
+          0.0
+        ],
+        "5": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "6": [
+          1.0,
+          2.0,
+          0.0
+        ],
+        "7": [
+          2.0,
+          2.0,
+          0.0
+        ],
+        "8": [
+          2.0,
+          3.0,
+          0.0
+        ]
+      },
+      "elements": {
+        "8": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "tolerance": 0.01,
+      "short_threshold": 0.1,
+      "thin_wall": false,
+      "cascade": true,
+      "expected": {
+        "remap": {
+          "2": 1,
+          "3": 1
+        },
+        "positions": {
+          "1": [
+            0.04125,
+            0.0,
+            0.0
+          ]
+        },
+        "clusters": [
+          [
+            1,
+            2
+          ]
+        ],
+        "collapsed": [
+          [
+            1,
+            3
+          ]
+        ],
+        "thin_refused": 0,
+        "thinnest_wall": null,
+        "refusal_present": false
+      }
+    },
+    {
+      "name": "wall_0.049_False",
+      "coords": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "3": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "4": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "5": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "6": [
+          1.0,
+          0.0,
+          0.05
+        ],
+        "7": [
+          1.0,
+          1.0,
+          0.05
+        ],
+        "8": [
+          0.0,
+          1.0,
+          0.05
+        ]
+      },
+      "elements": {
+        "1": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "2": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "3": [
+          1,
+          5
+        ],
+        "4": [
+          2,
+          6
+        ]
+      },
+      "tolerance": 0.01,
+      "short_threshold": 0.049,
+      "thin_wall": false,
+      "cascade": false,
+      "expected": {
+        "remap": {},
+        "positions": {},
+        "clusters": [],
+        "collapsed": [],
+        "thin_refused": 0,
+        "thinnest_wall": null,
+        "refusal_present": false
+      }
+    },
+    {
+      "name": "wall_0.049_True",
+      "coords": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "3": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "4": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "5": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "6": [
+          1.0,
+          0.0,
+          0.05
+        ],
+        "7": [
+          1.0,
+          1.0,
+          0.05
+        ],
+        "8": [
+          0.0,
+          1.0,
+          0.05
+        ]
+      },
+      "elements": {
+        "1": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "2": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "3": [
+          1,
+          5
+        ],
+        "4": [
+          2,
+          6
+        ]
+      },
+      "tolerance": 0.01,
+      "short_threshold": 0.049,
+      "thin_wall": true,
+      "cascade": false,
+      "expected": {
+        "remap": {},
+        "positions": {},
+        "clusters": [],
+        "collapsed": [],
+        "thin_refused": 0,
+        "thinnest_wall": 0.05,
+        "refusal_present": false
+      }
+    },
+    {
+      "name": "wall_0.05_False",
+      "coords": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "3": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "4": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "5": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "6": [
+          1.0,
+          0.0,
+          0.05
+        ],
+        "7": [
+          1.0,
+          1.0,
+          0.05
+        ],
+        "8": [
+          0.0,
+          1.0,
+          0.05
+        ]
+      },
+      "elements": {
+        "1": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "2": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "3": [
+          1,
+          5
+        ],
+        "4": [
+          2,
+          6
+        ]
+      },
+      "tolerance": 0.01,
+      "short_threshold": 0.05,
+      "thin_wall": false,
+      "cascade": false,
+      "expected": {
+        "remap": {},
+        "positions": {},
+        "clusters": [],
+        "collapsed": [],
+        "thin_refused": 0,
+        "thinnest_wall": null,
+        "refusal_present": false
+      }
+    },
+    {
+      "name": "wall_0.05_True",
+      "coords": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "3": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "4": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "5": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "6": [
+          1.0,
+          0.0,
+          0.05
+        ],
+        "7": [
+          1.0,
+          1.0,
+          0.05
+        ],
+        "8": [
+          0.0,
+          1.0,
+          0.05
+        ]
+      },
+      "elements": {
+        "1": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "2": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "3": [
+          1,
+          5
+        ],
+        "4": [
+          2,
+          6
+        ]
+      },
+      "tolerance": 0.01,
+      "short_threshold": 0.05,
+      "thin_wall": true,
+      "cascade": false,
+      "expected": {
+        "remap": {},
+        "positions": {},
+        "clusters": [],
+        "collapsed": [],
+        "thin_refused": 0,
+        "thinnest_wall": 0.05,
+        "refusal_present": false
+      }
+    },
+    {
+      "name": "wall_0.051_False",
+      "coords": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "3": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "4": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "5": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "6": [
+          1.0,
+          0.0,
+          0.05
+        ],
+        "7": [
+          1.0,
+          1.0,
+          0.05
+        ],
+        "8": [
+          0.0,
+          1.0,
+          0.05
+        ]
+      },
+      "elements": {
+        "1": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "2": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "3": [
+          1,
+          5
+        ],
+        "4": [
+          2,
+          6
+        ]
+      },
+      "tolerance": 0.01,
+      "short_threshold": 0.051,
+      "thin_wall": false,
+      "cascade": false,
+      "expected": {
+        "remap": {
+          "5": 1,
+          "6": 2
+        },
+        "positions": {
+          "1": [
+            0.0,
+            0.0,
+            0.025
+          ],
+          "2": [
+            1.0,
+            0.0,
+            0.025
+          ]
+        },
+        "clusters": [],
+        "collapsed": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "thin_refused": 0,
+        "thinnest_wall": null,
+        "refusal_present": false
+      }
+    },
+    {
+      "name": "wall_0.051_True",
+      "coords": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "3": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "4": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "5": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "6": [
+          1.0,
+          0.0,
+          0.05
+        ],
+        "7": [
+          1.0,
+          1.0,
+          0.05
+        ],
+        "8": [
+          0.0,
+          1.0,
+          0.05
+        ]
+      },
+      "elements": {
+        "1": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "2": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "3": [
+          1,
+          5
+        ],
+        "4": [
+          2,
+          6
+        ]
+      },
+      "tolerance": 0.01,
+      "short_threshold": 0.051,
+      "thin_wall": true,
+      "cascade": false,
+      "expected": {
+        "remap": {},
+        "positions": {},
+        "clusters": [],
+        "collapsed": [],
+        "thin_refused": 0,
+        "thinnest_wall": 0.05,
+        "refusal_present": true
+      }
+    }
+  ]
+}

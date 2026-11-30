@@ -1,0 +1,133 @@
+{
+  "scope": "Isolated original function bytecode with explicit selection/file-owner test doubles; not GUI execution",
+  "mathematical_bytecode_unchanged": true,
+  "protection_marker_substitutions": 6,
+  "drag_selection": [
+    {
+      "selected": [],
+      "pressed": 1,
+      "existing_nodes": [
+        1,
+        2
+      ],
+      "output_seeds": [
+        1
+      ]
+    },
+    {
+      "selected": [
+        1
+      ],
+      "pressed": 1,
+      "existing_nodes": [
+        1,
+        2
+      ],
+      "output_seeds": [
+        1
+      ]
+    },
+    {
+      "selected": [
+        1,
+        2
+      ],
+      "pressed": 1,
+      "existing_nodes": [
+        1,
+        2
+      ],
+      "output_seeds": [
+        1,
+        2
+      ]
+    },
+    {
+      "selected": [
+        1,
+        2
+      ],
+      "pressed": 3,
+      "existing_nodes": [
+        1,
+        2,
+        3
+      ],
+      "output_seeds": [
+        3
+      ]
+    },
+    {
+      "selected": [
+        2,
+        1,
+        99
+      ],
+      "pressed": 1,
+      "existing_nodes": [
+        1,
+        2
+      ],
+      "output_seeds": [
+        1,
+        2
+      ]
+    },
+    {
+      "selected": [
+        2,
+        1,
+        99
+      ],
+      "pressed": 99,
+      "existing_nodes": [
+        1,
+        2
+      ],
+      "output_seeds": [
+        1,
+        2
+      ]
+    }
+  ],
+  "protected_file_refusal": [
+    {
+      "held_file_labels": [],
+      "passed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "result": "",
+      "forwarded_calls": [
+        {
+          "nodes": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "held_file_labels": [
+        "initial-state"
+      ],
+      "passed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "result": "REFUSED:initial-state ()",
+      "forwarded_calls": [
+        {
+          "nodes": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "Independent synthetic document pipeline; no original performance comparison or CAD mesher timing.",
+  "nodes": 10201,
+  "old_quads": 10000,
+  "replaced_quads": 5000,
+  "locked_seam_nodes": 101,
+  "seconds": {
+    "initial_adoption": 0.14307932699739467,
+    "snapshot": 0.041208620998077095,
+    "prepare": 0.4843078310004785,
+    "commit": 0.0709149799986335
+  },
+  "checks": {
+    "admissible": true,
+    "seam_ids_preserved": true,
+    "final_cells": 10000
+  }
+}

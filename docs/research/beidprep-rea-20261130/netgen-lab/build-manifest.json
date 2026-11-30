@@ -1,0 +1,58 @@
+{
+  "date_utc": "2026-11-30",
+  "build_success": true,
+  "install_success": true,
+  "upstream_commit": "96e5682f6ea43ba77ba3bb2ae4bb4bd1791f506e",
+  "patch_commit": "eedfacf1d8981c9c757e88e3d114807c34d997bc",
+  "source_patch_count": 8,
+  "exact_patch_diff_sha256": "cf14ed8d996c6812c9ddd07c9da74aab1d2ead7d30897b86beca1ed5513e80b1",
+  "fetched_replay_diff_matches_compiled_sources": true,
+  "source_git_status": [
+    " M libsrc/meshing/basegeom.cpp",
+    " M libsrc/meshing/basegeom.hpp",
+    " M libsrc/meshing/global.cpp",
+    " M libsrc/meshing/improve2gen.cpp",
+    " M libsrc/meshing/meshclass.hpp",
+    " M libsrc/meshing/meshing2.cpp",
+    " M libsrc/meshing/meshtype.hpp",
+    " M libsrc/meshing/python_mesh.hpp",
+    " M libsrc/meshing/ruler2.cpp",
+    " M libsrc/meshing/smoothing2.cpp",
+    " M libsrc/occ/occ_face.cpp",
+    " M libsrc/occ/occ_face.hpp",
+    " M libsrc/occ/occgenmesh.cpp",
+    " M libsrc/occ/occgeom.cpp",
+    " M libsrc/occ/python_occ_shapes.cpp",
+    "?? netgen_mesher-py3.egg-info"
+  ],
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "python": "3.12.14",
+  "packages": {
+    "netgen-mesher": "6.2.2608",
+    "netgen-occt": "7.8.1",
+    "netgen-occt-devel": "7.8.1",
+    "numpy": "2.5.5",
+    "cmake": "4.4.5",
+    "ninja": "1.13.2"
+  },
+  "cmake_flags": {
+    "CMAKE_BUILD_TYPE": "Release",
+    "USE_SUPERBUILD": "ON",
+    "USE_GUI": "OFF",
+    "USE_PYTHON": "ON",
+    "USE_OCC": "ON",
+    "USE_NATIVE_ARCH": "OFF",
+    "BUILD_STUB_FILES": "OFF",
+    "USE_MPI": "OFF"
+  },
+  "successful_build_parallel_level": 2,
+  "initial_build_note": "First build lacked inner superbuild parallel limit and one cc1plus process was killed. Retried with CMAKE_BUILD_PARALLEL_LEVEL=2 and completed successfully.",
+  "runtime_python_library_path_note": "This relocated Python reports stale sysconfig LIBDIR=/install/lib; runtime LD_LIBRARY_PATH uses sys.base_prefix/lib.",
+  "binaries_sha256": {
+    "patched-install/lib/libnglib.so": "c6201760094f09453672efbb5cc81eacaf42b841bd1cb58d2a6a305e0f906188",
+    "patched-install/lib/libngcore.so": "8f79415d86fd458f986707ff9ad76dc747f88372ed945c28905d2adf224f5813"
+  },
+  "checks_result": "comparison.json",
+  "integration": "Standalone benchmark only; application adapter not implemented",
+  "occ_difference": "Tested7.8.1 vs BeidPrep public patch README7.7.2"
+}

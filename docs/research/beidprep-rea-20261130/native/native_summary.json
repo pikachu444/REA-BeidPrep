@@ -1,0 +1,273 @@
+{
+  "rea_version": "7.0.0",
+  "ghidra_version": "12.2",
+  "jdk_version": "25.0.5.1+2",
+  "doctor_selected_provider_healthy": true,
+  "rea_native_query_succeeded": false,
+  "rea_failure": {
+    "code": "execution_failure",
+    "operation": "search_strings",
+    "cause": "java.net.SocketException: Operation not permitted creating Unix-domain socket",
+    "ghidra_auto_analysis_completed_before_bridge_failure": true,
+    "elapsed_seconds": 39.584660774999975
+  },
+  "direct_ghidra_static_metadata_succeeded": true,
+  "direct_elapsed_seconds": 33.384020012000065,
+  "target_sha256": "3629567a93ecbf7306ef04ff9bd64efa4473a48e4cc753507a5f4d5802ad5b7f",
+  "target_unchanged": true,
+  "target_executed": false,
+  "protection_bypass_performed": false,
+  "pseudocode_or_instructions_in_report": false,
+  "observed_function_count": 922,
+  "regex_filtered_identifier_count": 41,
+  "candidate_boundaries": [
+    {
+      "name": "relax_edges",
+      "address": "180056fb8",
+      "references": [
+        {
+          "from": "180012780",
+          "type": "DATA",
+          "function": "FUN_180012750",
+          "entry": "180012750"
+        },
+        {
+          "from": "180012800",
+          "type": "DATA",
+          "function": "FUN_180012750",
+          "entry": "180012750"
+        },
+        {
+          "from": "180012807",
+          "type": "DATA",
+          "function": "FUN_180012750",
+          "entry": "180012750"
+        },
+        {
+          "from": "18001295a",
+          "type": "DATA",
+          "function": "FUN_180012750",
+          "entry": "180012750"
+        }
+      ]
+    },
+    {
+      "name": "lattice_points",
+      "address": "1800575e8",
+      "references": [
+        {
+          "from": "18001d410",
+          "type": "DATA",
+          "function": "FUN_18001d3e0",
+          "entry": "18001d3e0"
+        },
+        {
+          "from": "18001d490",
+          "type": "DATA",
+          "function": "FUN_18001d3e0",
+          "entry": "18001d3e0"
+        },
+        {
+          "from": "18001d497",
+          "type": "DATA",
+          "function": "FUN_18001d3e0",
+          "entry": "18001d3e0"
+        },
+        {
+          "from": "18001d5ab",
+          "type": "DATA",
+          "function": "FUN_18001d3e0",
+          "entry": "18001d3e0"
+        }
+      ]
+    },
+    {
+      "name": "lattice_inside",
+      "address": "180057648",
+      "references": [
+        {
+          "from": "18001d620",
+          "type": "DATA",
+          "function": "FUN_18001d5f0",
+          "entry": "18001d5f0"
+        },
+        {
+          "from": "18001d6a0",
+          "type": "DATA",
+          "function": "FUN_18001d5f0",
+          "entry": "18001d5f0"
+        },
+        {
+          "from": "18001d6a7",
+          "type": "DATA",
+          "function": "FUN_18001d5f0",
+          "entry": "18001d5f0"
+        },
+        {
+          "from": "18001d76b",
+          "type": "DATA",
+          "function": "FUN_18001d5f0",
+          "entry": "18001d5f0"
+        }
+      ]
+    },
+    {
+      "name": "quad_face",
+      "address": "180057b08",
+      "references": [
+        {
+          "from": "180030770",
+          "type": "DATA",
+          "function": "FUN_180030740",
+          "entry": "180030740"
+        },
+        {
+          "from": "1800307f0",
+          "type": "DATA",
+          "function": "FUN_180030740",
+          "entry": "180030740"
+        },
+        {
+          "from": "1800307f7",
+          "type": "DATA",
+          "function": "FUN_180030740",
+          "entry": "180030740"
+        },
+        {
+          "from": "18003098b",
+          "type": "DATA",
+          "function": "FUN_180030740",
+          "entry": "180030740"
+        }
+      ]
+    },
+    {
+      "name": "tet_face_check",
+      "address": "180057c68",
+      "references": [
+        {
+          "from": "180042940",
+          "type": "DATA",
+          "function": "FUN_180042910",
+          "entry": "180042910"
+        },
+        {
+          "from": "1800429c0",
+          "type": "DATA",
+          "function": "FUN_180042910",
+          "entry": "180042910"
+        },
+        {
+          "from": "1800429c7",
+          "type": "DATA",
+          "function": "FUN_180042910",
+          "entry": "180042910"
+        },
+        {
+          "from": "180042a7b",
+          "type": "DATA",
+          "function": "FUN_180042910",
+          "entry": "180042910"
+        }
+      ]
+    },
+    {
+      "name": "tri_area2",
+      "address": "180057cb0",
+      "references": [
+        {
+          "from": "180042af0",
+          "type": "DATA",
+          "function": "FUN_180042ac0",
+          "entry": "180042ac0"
+        },
+        {
+          "from": "180042b70",
+          "type": "DATA",
+          "function": "FUN_180042ac0",
+          "entry": "180042ac0"
+        },
+        {
+          "from": "180042b77",
+          "type": "DATA",
+          "function": "FUN_180042ac0",
+          "entry": "180042ac0"
+        },
+        {
+          "from": "180042c2b",
+          "type": "DATA",
+          "function": "FUN_180042ac0",
+          "entry": "180042ac0"
+        }
+      ]
+    },
+    {
+      "name": "tri_vol6",
+      "address": "180057d18",
+      "references": [
+        {
+          "from": "180042ca0",
+          "type": "DATA",
+          "function": "FUN_180042c70",
+          "entry": "180042c70"
+        },
+        {
+          "from": "180042d20",
+          "type": "DATA",
+          "function": "FUN_180042c70",
+          "entry": "180042c70"
+        },
+        {
+          "from": "180042d27",
+          "type": "DATA",
+          "function": "FUN_180042c70",
+          "entry": "180042c70"
+        },
+        {
+          "from": "180042deb",
+          "type": "DATA",
+          "function": "FUN_180042c70",
+          "entry": "180042c70"
+        }
+      ]
+    },
+    {
+      "name": "tri_pairs",
+      "address": "180057e18",
+      "references": [
+        {
+          "from": "180042e60",
+          "type": "DATA",
+          "function": "FUN_180042e30",
+          "entry": "180042e30"
+        },
+        {
+          "from": "180042ee0",
+          "type": "DATA",
+          "function": "FUN_180042e30",
+          "entry": "180042e30"
+        },
+        {
+          "from": "180042ee7",
+          "type": "DATA",
+          "function": "FUN_180042e30",
+          "entry": "180042e30"
+        },
+        {
+          "from": "180042fdb",
+          "type": "DATA",
+          "function": "FUN_180042e30",
+          "entry": "180042e30"
+        }
+      ]
+    }
+  ],
+  "initializer_entry": "0x18002fb70",
+  "initializer_helper_entry": "0x18002fce0",
+  "limitations": [
+    "Candidate names are string/ref observations, not verified Python API signatures.",
+    "The detected function count includes runtime/binding helpers.",
+    "No numerical meshing algorithm or behavior equivalence was recovered.",
+    "REA bridge remains unusable in this host; direct headless fallback succeeded."
+  ]
+}

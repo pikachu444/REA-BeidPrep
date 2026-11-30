@@ -1,0 +1,42 @@
+[
+  {
+    "patch": "0001-From_PyOCC-accept-TopoDS-subtypes.patch",
+    "check": 0,
+    "apply": 0
+  },
+  {
+    "patch": "0002-GenericImprove-walk-face-elements-only.patch",
+    "check": 0,
+    "apply": 0
+  },
+  {
+    "patch": "0003-skip-curvature-sizing-when-off.patch",
+    "check": 0,
+    "apply": 0
+  },
+  {
+    "patch": "0004-keep-caller-meshed-faces.patch",
+    "check": 0,
+    "apply": 0
+  },
+  {
+    "patch": "0005-per-face-time-limit.patch",
+    "check": 0,
+    "apply": 0
+  },
+  {
+    "patch": "0006-illegal-triangle-table-once.patch",
+    "check": 0,
+    "apply": 0
+  },
+  {
+    "patch": "0007-face-properties-on-first-use.patch",
+    "check": 0,
+    "apply": 0
+  },
+  {
+    "patch": "0008-faces-meshed-on-own-copies.patch",
+    "check": 0,
+    "apply": 0
+  }
+]

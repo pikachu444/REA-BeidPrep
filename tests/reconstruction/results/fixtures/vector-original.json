@@ -1,0 +1,1103 @@
+{
+  "kind": "original unchanged numeric methods with independently supplied geometry/state; no full original GUI",
+  "constants": {
+    "_VEC_PCTL": 99,
+    "_VEC_TARGET_FRAC": 0.03
+  },
+  "code_sha256": {
+    "_vec_reference_mag": "b3faa5d0e2330e63f4fdb464e4b3ef28649599feec0bf1d2d059d7fe2ea45306",
+    "_vec_auto_scale": "a4928444effb43703c52fa3addaf91ed6ae49d4a4fc436b85cdf531d8a93d5e0"
+  },
+  "fixtures": [
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "visible": null,
+      "factor": 0.02258545706302178,
+      "reference": 4.97
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "visible": [
+        true,
+        false
+      ],
+      "factor": 0.022449944320643647,
+      "reference": 5.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "visible": [
+        false,
+        true
+      ],
+      "factor": 0.05612486080160912,
+      "reference": 2.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "visible": [
+        false,
+        false
+      ],
+      "factor": 0.022449944320643647,
+      "reference": 5.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1000,
+          0,
+          0
+        ]
+      ],
+      "visible": null,
+      "factor": 0.00011224972160321823,
+      "reference": 1000.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1000,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        true,
+        false
+      ],
+      "factor": 0.00011224972160321823,
+      "reference": 1000.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1000,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        true
+      ],
+      "factor": 0.00011224972160321823,
+      "reference": 1000.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1000,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        false
+      ],
+      "factor": 0.00011224972160321823,
+      "reference": 1000.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "visible": null,
+      "factor": 0.11224972160321824,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        true,
+        false
+      ],
+      "factor": 0.11224972160321824,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        true
+      ],
+      "factor": 0.11224972160321824,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        false
+      ],
+      "factor": 0.11224972160321824,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "visible": null,
+      "factor": 0.11224972160321824,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        true,
+        false
+      ],
+      "factor": 0.11224972160321824,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        true
+      ],
+      "factor": 0.11224972160321824,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        false
+      ],
+      "factor": 0.11224972160321824,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          null,
+          0,
+          0
+        ]
+      ],
+      "visible": null,
+      "factor": 0.11224972160321824,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          null,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        true,
+        false
+      ],
+      "factor": 0.11224972160321824,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          null,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        true
+      ],
+      "factor": 0.11224972160321824,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          null,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        false
+      ],
+      "factor": 0.11224972160321824,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "visible": null,
+      "factor": 0.006036217303822938,
+      "reference": 4.97
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "visible": [
+        true,
+        false
+      ],
+      "factor": 0.006,
+      "reference": 5.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "visible": [
+        false,
+        true
+      ],
+      "factor": 0.015,
+      "reference": 2.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "visible": [
+        false,
+        false
+      ],
+      "factor": 0.006,
+      "reference": 5.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1000,
+          0,
+          0
+        ]
+      ],
+      "visible": null,
+      "factor": 2.9999999999999997e-05,
+      "reference": 1000.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1000,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        true,
+        false
+      ],
+      "factor": 2.9999999999999997e-05,
+      "reference": 1000.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1000,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        true
+      ],
+      "factor": 2.9999999999999997e-05,
+      "reference": 1000.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1000,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        false
+      ],
+      "factor": 2.9999999999999997e-05,
+      "reference": 1000.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "visible": null,
+      "factor": 0.03,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        true,
+        false
+      ],
+      "factor": 0.03,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        true
+      ],
+      "factor": 0.03,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        false
+      ],
+      "factor": 0.03,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "visible": null,
+      "factor": 0.03,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        true,
+        false
+      ],
+      "factor": 0.03,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        true
+      ],
+      "factor": 0.03,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        false
+      ],
+      "factor": 0.03,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          null,
+          0,
+          0
+        ]
+      ],
+      "visible": null,
+      "factor": 0.03,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          null,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        true,
+        false
+      ],
+      "factor": 0.03,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          null,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        true
+      ],
+      "factor": 0.03,
+      "reference": 1.0
+    },
+    {
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          null,
+          0,
+          0
+        ]
+      ],
+      "visible": [
+        false,
+        false
+      ],
+      "factor": 0.03,
+      "reference": 1.0
+    }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "date": "2026-11-30",
+  "target": "BeidPrep 2.0.1-beta",
+  "source_page": "https://beidersim.com/beidprep.html",
+  "official_download": "https://beidersim.com/download",
+  "installer_sha256": "dcb5b195b1b789f277701d454d5d1799128e322288de6875e17ebb89b5e0916f",
+  "installer_bytes": 219332568,
+  "official_sha256_matched": true,
+  "rea_version": "7.0.0",
+  "node_version": "24.22.3",
+  "extractor_version": "innoextract 1.13.0",
+  "installation_extracted_files": 1759,
+  "application_sha256": "d5bc241f5e11d7eebf67036d48b46627d9cb964c6eb9d2602d254a90304b283d",
+  "inventory_evidence_id": "ev_87e2022d4e6d212da975da7aea9f8dfe2d260755cdb2abe45ffde9fe029ee32a",
+  "format": "pyinstaller",
+  "format_metadata": {
+    "kind": "pyinstaller",
+    "layout_version": "2.1",
+    "archive_start": 493568,
+    "archive_size": 32836619,
+    "cookie_offset": 33330099,
+    "toc_offset": 32835603,
+    "toc_size": 928,
+    "entry_count": 20,
+    "runtime_option_count": 1,
+    "external_dependency_count": 0,
+    "python_version_raw": 310,
+    "python_major": 3,
+    "python_minor": 10,
+    "python_library": "python310.dll",
+    "encryption_marker_present": false
+  },
+  "inventory_hash_status": {
+    "verified": 3740,
+    "mismatched": 0,
+    "unavailable": 0,
+    "not-hashed": 0
+  },
+  "inventory_counts": {
+    "nodes": 3741,
+    "occurrences": 3749,
+    "edges": 3740,
+    "integrity_contradictions": 0
+  },
+  "extraction_evidence_id": "ev_fc1cf652f9f890f266be07bb859a9856711a298913dc5d149bcc5934593ea107",
+  "extraction_counts": {
+    "artifacts": 3739,
+    "created": 3739,
+    "bytes_written": 73248967,
+    "integrity_contradictions": 0
+  },
+  "runtime_executed": false,
+  "source_recovered": false,
+  "probes": {
+    "editing_panel_washer_batch.pyc": {
+      "evidence_id": "ev_df6039f230398d5a3cf84b3d94bf018e30a157de34d9c2aff1a8a3068e34c404",
+      "sha256": "9fb99cf8a969a37212f29d0b718d9d611741fe8296bc8a32168a31f2c652385d",
+      "code_object_count": 1,
+      "names": [
+        "pyarmor_runtime_015536",
+        "__pyarmor__",
+        "__name__",
+        "__file__"
+      ],
+      "visible_bytecode_bytes": 28,
+      "nested_code_count": 0
+    },
+    "editing_panel_washer.pyc": {
+      "evidence_id": "ev_1ef529983508b58c7b8af55b19c7d7bfd11fedef084cc90a0ffcdb4461fe44c2",
+      "sha256": "e3e96183b1daac43c3a88d6c3a9ee6cd1eb984b0ffda6f718928cc946398d38f",
+      "code_object_count": 1,
+      "names": [
+        "pyarmor_runtime_015536",
+        "__pyarmor__",
+        "__name__",
+        "__file__"
+      ],
+      "visible_bytecode_bytes": 28,
+      "nested_code_count": 0
+    },
+    "cad_midsurface.pyc": {
+      "evidence_id": "ev_e2cd14ce752751073b08841f10d445cdcc7d1f2a6b9849803c6a0fe9670e0c0a",
+      "sha256": "bfaed641df1e8570848b0c17b7269746e17069fc2961d90fe46402b0d8077c22",
+      "code_object_count": 1,
+      "names": [
+        "pyarmor_runtime_015536",
+        "__pyarmor__",
+        "__name__",
+        "__file__"
+      ],
+      "visible_bytecode_bytes": 28,
+      "nested_code_count": 0
+    },
+    "tetra_fastfill_ui.pyc": {
+      "evidence_id": "ev_01fef84d9a471dbe382c7d14203aa4e9d6892ef4863d7db4dd09d46b9c8e4361",
+      "sha256": "a0b028049d711fb43c21221cbf224dc31e25afa3c55fb5b6a4f5cea679e7c95a",
+      "code_object_count": 1,
+      "names": [
+        "pyarmor_runtime_015536",
+        "__pyarmor__",
+        "__name__",
+        "__file__"
+      ],
+      "visible_bytecode_bytes": 28,
+      "nested_code_count": 0
+    },
+    "mesh_quality_check.pyc": {
+      "evidence_id": "ev_57d0111342fd94730f430484a73b4bf60d0502c24187cf7f7f293b18e6e4b452",
+      "sha256": "5eb931fc0cad70facc86eff2c3f2ddc1673fb4b5786916250955a66193403b4b",
+      "code_object_count": 1,
+      "names": [
+        "pyarmor_runtime_015536",
+        "__pyarmor__",
+        "__name__",
+        "__file__"
+      ],
+      "visible_bytecode_bytes": 28,
+      "nested_code_count": 0
+    },
+    "mesh_morph_field.pyc": {
+      "evidence_id": "ev_13620821617f8da7d4ad19429dda3c7848795bbe557267e23086e04c645433ea",
+      "sha256": "8605c95f74238bca607a5a0657b18385a8ec81d4eb7de17fd7aadfe06bbc4d3c",
+      "code_object_count": 1,
+      "names": [
+        "pyarmor_runtime_015536",
+        "__pyarmor__",
+        "__name__",
+        "__file__"
+      ],
+      "visible_bytecode_bytes": 28,
+      "nested_code_count": 0
+    }
+  },
+  "replay": {
+    "script": "scripts/research/inspect_beidprep.py",
+    "stage": "bounded-investigation-complete",
+    "installer_sha256": "dcb5b195b1b789f277701d454d5d1799128e322288de6875e17ebb89b5e0916f",
+    "application_sha256": "d5bc241f5e11d7eebf67036d48b46627d9cb964c6eb9d2602d254a90304b283d",
+    "hash_status": {
+      "verified": 3740,
+      "mismatched": 0,
+      "unavailable": 0,
+      "not-hashed": 0
+    },
+    "inventory_evidence_id": "ev_5364c8863281e496393b63b1d8d0824912942d9de98d9cfb6e2c56c1a5dccb5a",
+    "pyc_probes": 6,
+    "all_probes_match_initial_sha256": true
+  },
+  "public_netgen": {
+    "upstream_commit": "96e5682f6ea43ba77ba3bb2ae4bb4bd1791f506e",
+    "patches": 8,
+    "sequential_apply_checks_passed": true,
+    "changed_files": 15,
+    "insertions": 357,
+    "deletions": 21,
+    "build_success": true,
+    "install_success": true,
+    "same_step_geometry_checks_passed": true,
+    "tested_occ": "7.8.1",
+    "reference_occ": "7.7.2",
+    "application_adapter_implemented": false,
+    "evidence": "netgen-lab/comparison.json",
+    "source_lock": "netgen-lab/source-lock.json"
+  },
+  "implementation": {
+    "feature": "shell node morph, numeric Qt preview/apply",
+    "base_commit": "6e4f9e995f374434c05f73304019d7ffeec5488c",
+    "tests": {
+      "command": "python -m pytest tests/test_morph_field.py tests/test_morph_quad_quality.py tests/test_node_morph.py tests/test_node_morph_ui.py tests/test_mesh_edit_candidates.py tests/test_node_moves.py tests/test_node_moves_ui.py -q",
+      "passed": 109,
+      "failed": 0,
+      "independent_reviewer_rerun_passed": 109,
+      "runs_are_not_additive": true
+    },
+    "product_file_sha256": {
+      "src/caelab_prep/cae_core/morph.py": "5c371ada6c8573e1133ac549cc2add92fa98e15335fb49859f824009db6d7d26",
+      "src/caelab_prep/application/mesh_edit_candidates.py": "382cd0278b1968a9d4a59e20f8616337556ddfec5ceffbc23431bdeca593db02",
+      "src/caelab_prep/application/node_moves.py": "cec774e23b4ea5a9c1918cd0c1a14a68f70177e62a0ee6508e3fb289bae73a8d",
+      "src/caelab_prep/ui/node_moves.py": "88a80c6537559dae193f68763b5d5b0c5bf5ab4e6dd90366762bba9c25d8bd48",
+      "src/caelab_prep/ui/prep_controller.py": "9861eeb962512df05fc927d7ac764ef205add412f0d9cfb8d6275ccd08e88afb"
+    },
+    "evidence": "morph-demo/result.compact.json",
+    "original_algorithm_equivalence_verified": false,
+    "windows_drag_verified": false,
+    "independent_review": "no blocker within stated morph scope"
+  },
+  "native_static_metadata": {
+    "rea_version": "7.0.0",
+    "ghidra_version": "12.2",
+    "jdk_version": "25.0.5.1+2",
+    "doctor_selected_provider_healthy": true,
+    "rea_native_query_succeeded": false,
+    "rea_failure": {
+      "code": "execution_failure",
+      "operation": "search_strings",
+      "cause": "java.net.SocketException: Operation not permitted creating Unix-domain socket",
+      "ghidra_auto_analysis_completed_before_bridge_failure": true,
+      "elapsed_seconds": 39.584660774999975
+    },
+    "direct_ghidra_static_metadata_succeeded": true,
+    "direct_elapsed_seconds": 33.384020012000065,
+    "target_sha256": "3629567a93ecbf7306ef04ff9bd64efa4473a48e4cc753507a5f4d5802ad5b7f",
+    "target_unchanged": true,
+    "target_executed": false,
+    "protection_bypass_performed": false,
+    "pseudocode_or_instructions_in_report": false,
+    "observed_function_count": 922,
+    "regex_filtered_identifier_count": 41,
+    "candidate_boundaries": [
+      {
+        "name": "relax_edges",
+        "address": "180056fb8",
+        "references": [
+          {
+            "from": "180012780",
+            "type": "DATA",
+            "function": "FUN_180012750",
+            "entry": "180012750"
+          },
+          {
+            "from": "180012800",
+            "type": "DATA",
+            "function": "FUN_180012750",
+            "entry": "180012750"
+          },
+          {
+            "from": "180012807",
+            "type": "DATA",
+            "function": "FUN_180012750",
+            "entry": "180012750"
+          },
+          {
+            "from": "18001295a",
+            "type": "DATA",
+            "function": "FUN_180012750",
+            "entry": "180012750"
+          }
+        ]
+      },
+      {
+        "name": "lattice_points",
+        "address": "1800575e8",
+        "references": [
+          {
+            "from": "18001d410",
+            "type": "DATA",
+            "function": "FUN_18001d3e0",
+            "entry": "18001d3e0"
+          },
+          {
+            "from": "18001d490",
+            "type": "DATA",
+            "function": "FUN_18001d3e0",
+            "entry": "18001d3e0"
+          },
+          {
+            "from": "18001d497",
+            "type": "DATA",
+            "function": "FUN_18001d3e0",
+            "entry": "18001d3e0"
+          },
+          {
+            "from": "18001d5ab",
+            "type": "DATA",
+            "function": "FUN_18001d3e0",
+            "entry": "18001d3e0"
+          }
+        ]
+      },
+      {
+        "name": "lattice_inside",
+        "address": "180057648",
+        "references": [
+          {
+            "from": "18001d620",
+            "type": "DATA",
+            "function": "FUN_18001d5f0",
+            "entry": "18001d5f0"
+          },
+          {
+            "from": "18001d6a0",
+            "type": "DATA",
+            "function": "FUN_18001d5f0",
+            "entry": "18001d5f0"
+          },
+          {
+            "from": "18001d6a7",
+            "type": "DATA",
+            "function": "FUN_18001d5f0",
+            "entry": "18001d5f0"
+          },
+          {
+            "from": "18001d76b",
+            "type": "DATA",
+            "function": "FUN_18001d5f0",
+            "entry": "18001d5f0"
+          }
+        ]
+      },
+      {
+        "name": "quad_face",
+        "address": "180057b08",
+        "references": [
+          {
+            "from": "180030770",
+            "type": "DATA",
+            "function": "FUN_180030740",
+            "entry": "180030740"
+          },
+          {
+            "from": "1800307f0",
+            "type": "DATA",
+            "function": "FUN_180030740",
+            "entry": "180030740"
+          },
+          {
+            "from": "1800307f7",
+            "type": "DATA",
+            "function": "FUN_180030740",
+            "entry": "180030740"
+          },
+          {
+            "from": "18003098b",
+            "type": "DATA",
+            "function": "FUN_180030740",
+            "entry": "180030740"
+          }
+        ]
+      },
+      {
+        "name": "tet_face_check",
+        "address": "180057c68",
+        "references": [
+          {
+            "from": "180042940",
+            "type": "DATA",
+            "function": "FUN_180042910",
+            "entry": "180042910"
+          },
+          {
+            "from": "1800429c0",
+            "type": "DATA",
+            "function": "FUN_180042910",
+            "entry": "180042910"
+          },
+          {
+            "from": "1800429c7",
+            "type": "DATA",
+            "function": "FUN_180042910",
+            "entry": "180042910"
+          },
+          {
+            "from": "180042a7b",
+            "type": "DATA",
+            "function": "FUN_180042910",
+            "entry": "180042910"
+          }
+        ]
+      },
+      {
+        "name": "tri_area2",
+        "address": "180057cb0",
+        "references": [
+          {
+            "from": "180042af0",
+            "type": "DATA",
+            "function": "FUN_180042ac0",
+            "entry": "180042ac0"
+          },
+          {
+            "from": "180042b70",
+            "type": "DATA",
+            "function": "FUN_180042ac0",
+            "entry": "180042ac0"
+          },
+          {
+            "from": "180042b77",
+            "type": "DATA",
+            "function": "FUN_180042ac0",
+            "entry": "180042ac0"
+          },
+          {
+            "from": "180042c2b",
+            "type": "DATA",
+            "function": "FUN_180042ac0",
+            "entry": "180042ac0"
+          }
+        ]
+      },
+      {
+        "name": "tri_vol6",
+        "address": "180057d18",
+        "references": [
+          {
+            "from": "180042ca0",
+            "type": "DATA",
+            "function": "FUN_180042c70",
+            "entry": "180042c70"
+          },
+          {
+            "from": "180042d20",
+            "type": "DATA",
+            "function": "FUN_180042c70",
+            "entry": "180042c70"
+          },
+          {
+            "from": "180042d27",
+            "type": "DATA",
+            "function": "FUN_180042c70",
+            "entry": "180042c70"
+          },
+          {
+            "from": "180042deb",
+            "type": "DATA",
+            "function": "FUN_180042c70",
+            "entry": "180042c70"
+          }
+        ]
+      },
+      {
+        "name": "tri_pairs",
+        "address": "180057e18",
+        "references": [
+          {
+            "from": "180042e60",
+            "type": "DATA",
+            "function": "FUN_180042e30",
+            "entry": "180042e30"
+          },
+          {
+            "from": "180042ee0",
+            "type": "DATA",
+            "function": "FUN_180042e30",
+            "entry": "180042e30"
+          },
+          {
+            "from": "180042ee7",
+            "type": "DATA",
+            "function": "FUN_180042e30",
+            "entry": "180042e30"
+          },
+          {
+            "from": "180042fdb",
+            "type": "DATA",
+            "function": "FUN_180042e30",
+            "entry": "180042e30"
+          }
+        ]
+      }
+    ],
+    "initializer_entry": "0x18002fb70",
+    "initializer_helper_entry": "0x18002fce0",
+    "limitations": [
+      "Candidate names are string/ref observations, not verified Python API signatures.",
+      "The detected function count includes runtime/binding helpers.",
+      "No numerical meshing algorithm or behavior equivalence was recovered.",
+      "REA bridge remains unusable in this host; direct headless fallback succeeded."
+    ]
+  }
+}

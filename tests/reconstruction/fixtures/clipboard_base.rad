@@ -1,0 +1,26 @@
+#RADIOSS STARTER
+/BEGIN
+clipboard
+      2024         0
+                  Mg                  mm                   s
+                  Mg                  mm                   s
+/NODE
+         1                 0.0                 0.0                 0.0
+         2                 1.0                 0.0                 0.0
+         3                 1.0                 1.0                 0.0
+         4                 0.0                 1.0                 0.0
+/MAT/LAW1/1
+Own elastic material
+            7.85e-09
+            210000.0                 0.3
+/PROP/SHELL/1
+Own single shell
+        24         4         2         2                                     1.0
+                 0.0                 0.0                 0.0                 0.0               0.015
+         3                           0.1  0.8333333333333334                   2         0
+/PART/1
+Own element
+         1         1         0
+/SHELL/1
+       101         1         2         3         4
+/END

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-11-30",
+  "component": "SPHCEL node equivalence reference contract",
+  "original_numeric_observation": {
+    "name": "two_particles",
+    "family": "/SPHCEL",
+    "before": [
+      "         4\n",
+      "         1\n"
+    ],
+    "after": [
+      "         1\n",
+      "         1\n"
+    ],
+    "restored": [
+      "         4\n",
+      "         1\n"
+    ],
+    "edits": 1,
+    "kills": 0,
+    "collapses": []
+  },
+  "observation_scope": {
+    "original_module": "mesh_merge_refs plan_ref_rewrites/apply_plan/restore",
+    "original_bytecode_modified": false,
+    "original_windows_gui_executed": false,
+    "explicit_native_schema_fixture": true
+  },
+  "product_behavior": [
+    "Every SPHCEL row is retained when its node reference changes. Repeated node IDs are preserved, including per-row optional Type/Mass values.",
+    "TH/SPHCEL node references follow the same remap.",
+    "Preview identifies repeated particle rows. Commit is one undo transaction; source bytes remain unchanged.",
+    "Moving a particle node without merging does not change its identity or physical fields."
+  ],
+  "validation": {
+    "tests": 124,
+    "paths": [
+      "tests/reconstruction/equivalence/test_equivalence_session.py",
+      "tests/reconstruction/equivalence/test_equivalence_ui.py"
+    ],
+    "versions": [
+      2022,
+      2026
+    ],
+    "tested_optional_overrides": true
+  },
+  "limitations": [
+    "This reproduces reference rewriting, not physical particle coalescence or mass redistribution.",
+    "Commercial solver acceptance of repeated SPHCEL rows has not been tested."
+  ],
+  "source_sha256": "5bebb4307bc3f1ad85536ba0e4c65661e708f9094d2f37cd268321750e645cce"
+}

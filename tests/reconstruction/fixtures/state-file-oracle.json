@@ -1,0 +1,61 @@
+{
+  "scope": "isolated recovered bytecode, instrumentation marker constants only substituted",
+  "fixtures": [
+    {
+      "path": "model.sta",
+      "first_line": "",
+      "output": [
+        true,
+        "file name ends in .sta"
+      ]
+    },
+    {
+      "path": "MODEL.STA",
+      "first_line": "",
+      "output": [
+        true,
+        "file name ends in .sta"
+      ]
+    },
+    {
+      "path": "model.rad",
+      "first_line": "#RADIOSS STATE FILE 2026",
+      "output": [
+        true,
+        "first line is '#RADIOSS STATE FILE'"
+      ]
+    },
+    {
+      "path": "model.rad",
+      "first_line": " #RADIOSS STATE FILE",
+      "output": [
+        false,
+        ""
+      ]
+    },
+    {
+      "path": "model.rad",
+      "first_line": "#radioss state file",
+      "output": [
+        false,
+        ""
+      ]
+    },
+    {
+      "path": "model.rad",
+      "first_line": "\ufeff#RADIOSS STATE FILE",
+      "output": [
+        false,
+        ""
+      ]
+    },
+    {
+      "path": "model.rad",
+      "first_line": "#RADIOSS STARTER",
+      "output": [
+        false,
+        ""
+      ]
+    }
+  ]
+}

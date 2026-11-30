@@ -1,0 +1,267 @@
+{
+  "scope": "Own generated arrays, unchanged original numerical bytecode observations; no original source body or vendor material curves",
+  "modules": {
+    "fibre_material.calibration.curves": {
+      "co_code_sha256": "90f8a8f9a3f1bb0c1a37a2c889696997f3f273697b831127067fbb1226857336",
+      "instrumentation_constants": 26
+    }
+  },
+  "cases": [
+    {
+      "name": "elastic",
+      "strain": [
+        0,
+        0.001,
+        0.002,
+        0.004
+      ],
+      "stress": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "modulus": 1000,
+      "ok": true,
+      "corrected": false,
+      "n_above": 0,
+      "first_slope": 1000.0,
+      "worst_excess": 0.0,
+      "elastic_limit": null,
+      "prepared_strain": [
+        0.0,
+        0.001,
+        0.002,
+        0.004
+      ],
+      "prepared_stress": [
+        0.0,
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "name": "within_scatter",
+      "strain": [
+        0,
+        0.001,
+        0.002,
+        0.004
+      ],
+      "stress": [
+        0,
+        1.019,
+        2.02,
+        3
+      ],
+      "modulus": 1000,
+      "ok": true,
+      "corrected": false,
+      "n_above": 0,
+      "first_slope": 1018.9999999999999,
+      "worst_excess": 0.018999999999999906,
+      "elastic_limit": null,
+      "prepared_strain": [
+        0.0,
+        0.001,
+        0.002,
+        0.004
+      ],
+      "prepared_stress": [
+        0.0,
+        1.019,
+        2.02,
+        3.0
+      ]
+    },
+    {
+      "name": "initial_overshoot",
+      "strain": [
+        0,
+        0.001,
+        0.002,
+        0.004,
+        0.006
+      ],
+      "stress": [
+        0,
+        1.5,
+        2.8,
+        3.5,
+        4.5
+      ],
+      "modulus": 1000,
+      "ok": false,
+      "corrected": true,
+      "n_above": 2,
+      "first_slope": 1500.0,
+      "worst_excess": 0.5,
+      "elastic_limit": [
+        0.00323076923076923,
+        3.2307692307692304
+      ],
+      "prepared_strain": [
+        0.0,
+        0.00323076923076923,
+        0.004,
+        0.006
+      ],
+      "prepared_stress": [
+        0.0,
+        3.2307692307692304,
+        3.5,
+        4.5
+      ]
+    },
+    {
+      "name": "later_overshoot",
+      "strain": [
+        0,
+        0.001,
+        0.002,
+        0.004,
+        0.006
+      ],
+      "stress": [
+        0,
+        0.8,
+        2.8,
+        3.5,
+        4.5
+      ],
+      "modulus": 1000,
+      "ok": false,
+      "corrected": true,
+      "n_above": 1,
+      "first_slope": 800.0,
+      "worst_excess": 0.3999999999999999,
+      "elastic_limit": [
+        0.00323076923076923,
+        3.2307692307692304
+      ],
+      "prepared_strain": [
+        0.0,
+        0.00323076923076923,
+        0.004,
+        0.006
+      ],
+      "prepared_stress": [
+        0.0,
+        3.2307692307692304,
+        3.5,
+        4.5
+      ]
+    },
+    {
+      "name": "exact_endpoint",
+      "strain": [
+        0,
+        0.001,
+        0.002,
+        0.004
+      ],
+      "stress": [
+        0,
+        1.5,
+        2,
+        3
+      ],
+      "modulus": 1000,
+      "ok": false,
+      "corrected": true,
+      "n_above": 1,
+      "first_slope": 1500.0,
+      "worst_excess": 0.5,
+      "elastic_limit": [
+        0.002,
+        2.0
+      ],
+      "prepared_strain": [
+        0.0,
+        0.002,
+        0.004
+      ],
+      "prepared_stress": [
+        0.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "name": "final_above",
+      "strain": [
+        0,
+        0.001,
+        0.002,
+        0.004
+      ],
+      "stress": [
+        0,
+        1.5,
+        2.8,
+        5
+      ],
+      "modulus": 1000,
+      "ok": false,
+      "corrected": false,
+      "n_above": 3,
+      "first_slope": 1500.0,
+      "worst_excess": 0.5,
+      "elastic_limit": null,
+      "prepared_strain": [
+        0.0,
+        0.001,
+        0.002,
+        0.004
+      ],
+      "prepared_stress": [
+        0.0,
+        1.5,
+        2.8,
+        5.0
+      ]
+    },
+    {
+      "name": "multiple_above",
+      "strain": [
+        0,
+        0.001,
+        0.002,
+        0.003,
+        0.004,
+        0.006
+      ],
+      "stress": [
+        0,
+        1.5,
+        1.8,
+        3.5,
+        3.9,
+        5
+      ],
+      "modulus": 1000,
+      "ok": false,
+      "corrected": true,
+      "n_above": 2,
+      "first_slope": 1500.0,
+      "worst_excess": 0.5,
+      "elastic_limit": [
+        0.003833333333333333,
+        3.833333333333333
+      ],
+      "prepared_strain": [
+        0.0,
+        0.003833333333333333,
+        0.004,
+        0.006
+      ],
+      "prepared_stress": [
+        0.0,
+        3.833333333333333,
+        3.9,
+        5.0
+      ]
+    }
+  ]
+}

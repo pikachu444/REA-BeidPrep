@@ -1,0 +1,189 @@
+{
+  "scope": "Own independent finite arrays, unchanged numerical instruction observations; no vendor measurements or code.",
+  "modules": {
+    "fibre_material.calibration.curves": {
+      "co_code_sha256": "90f8a8f9a3f1bb0c1a37a2c889696997f3f273697b831127067fbb1226857336",
+      "instrumentation_constants": 26
+    }
+  },
+  "cases": [
+    {
+      "name": "zero_response",
+      "strain": [
+        0,
+        0.001,
+        0.004
+      ],
+      "stress": [
+        0,
+        0,
+        0
+      ],
+      "modulus": 1000,
+      "observed": {
+        "ok": true,
+        "corrected": false,
+        "eps": [
+          0.0,
+          0.001,
+          0.004
+        ],
+        "sig": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_above": 0,
+        "first_slope": 0.0,
+        "worst_excess": -1.0,
+        "elastic_limit": null
+      }
+    },
+    {
+      "name": "threshold",
+      "strain": [
+        0,
+        0.001,
+        0.004
+      ],
+      "stress": [
+        0,
+        1.02,
+        3.0
+      ],
+      "modulus": 1000,
+      "observed": {
+        "ok": false,
+        "corrected": true,
+        "eps": [
+          0.0,
+          0.0010588235294117646,
+          0.004
+        ],
+        "sig": [
+          0.0,
+          1.0588235294117647,
+          3.0
+        ],
+        "n_above": 1,
+        "first_slope": 1020.0,
+        "worst_excess": 0.020000000000000018,
+        "elastic_limit": [
+          0.0010588235294117646,
+          1.0588235294117647
+        ]
+      }
+    },
+    {
+      "name": "mild_later_after_strong",
+      "strain": [
+        0,
+        0.001,
+        0.002,
+        0.004
+      ],
+      "stress": [
+        0,
+        1.5,
+        2.01,
+        3.0
+      ],
+      "modulus": 1000,
+      "observed": {
+        "ok": false,
+        "corrected": true,
+        "eps": [
+          0.0,
+          0.0020198019801980194,
+          0.004
+        ],
+        "sig": [
+          0.0,
+          2.0198019801980194,
+          3.0
+        ],
+        "n_above": 1,
+        "first_slope": 1500.0,
+        "worst_excess": 0.5,
+        "elastic_limit": [
+          0.0020198019801980194,
+          2.0198019801980194
+        ]
+      }
+    },
+    {
+      "name": "tiny_strain",
+      "strain": [
+        0,
+        1e-14,
+        2e-14,
+        4e-14
+      ],
+      "stress": [
+        0,
+        1.5e-11,
+        2e-11,
+        3e-11
+      ],
+      "modulus": 1000,
+      "observed": {
+        "ok": false,
+        "corrected": true,
+        "eps": [
+          0.0,
+          1.9999999999999997e-14,
+          4e-14
+        ],
+        "sig": [
+          0.0,
+          1.9999999999999996e-11,
+          3e-11
+        ],
+        "n_above": 1,
+        "first_slope": 1500.0,
+        "worst_excess": 0.5,
+        "elastic_limit": [
+          1.9999999999999997e-14,
+          1.9999999999999996e-11
+        ]
+      }
+    },
+    {
+      "name": "scaled_stress",
+      "strain": [
+        0,
+        0.001,
+        0.002,
+        0.004
+      ],
+      "stress": [
+        0,
+        1500000.0,
+        2000000.0,
+        3000000.0
+      ],
+      "modulus": 1000000000.0,
+      "observed": {
+        "ok": false,
+        "corrected": true,
+        "eps": [
+          0.0,
+          0.002,
+          0.004
+        ],
+        "sig": [
+          0.0,
+          2000000.0,
+          3000000.0
+        ],
+        "n_above": 1,
+        "first_slope": 1500000000.0,
+        "worst_excess": 0.5,
+        "elastic_limit": [
+          0.002,
+          2000000.0
+        ]
+      }
+    }
+  ]
+}

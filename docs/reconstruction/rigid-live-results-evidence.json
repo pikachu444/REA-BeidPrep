@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "acceptance": "OPEN",
+  "feature": "CANDIDATE-024",
+  "checkpoint_base": "4204bcc5feaa66f23afc356569a5d67f2172fccf",
+  "source_sha256": {
+    "src/caelab_prep/reconstruction/results/rigids.py": "aa3522e7712b346597852f2d7dac7294ca4e8ea539ea0724fff2138b69b6e23b",
+    "src/caelab_prep/reconstruction/results/animation_cache.py": "b0733cf0fe46e153a11c7299238d3d6f4be2445dd633f18a8f8b608053959a32",
+    "src/caelab_prep/reconstruction/results/live_feed.py": "7b60b3c9e5de92092055b87b4da92162b02f58e19fc1829a14f6f200a9dce884",
+    "src/caelab_prep/reconstruction/results/cache_worker.py": "5cf7f1c9acb009cd745f8204933600d3b50436c39233ecb2b3e1b62627e7c844",
+    "src/caelab_prep/ui/reconstruction_results.py": "8f562cfc8eeba9aa33872812b3c321ad90a63940a608032536cc7fbdb05a8950",
+    "src/caelab_prep/ui/reconstruction_runner.py": "b11436b67544c01a7408641dac9a936a38d2181a9cebdb820689b263726c7ef9",
+    "src/caelab_prep/reconstruction/results/op2.py": "46f7425f95b831362f54976ab10408288ecbc80b5a97b75bc8773c4b1c3e1c0d",
+    "src/caelab_prep/reconstruction/results/vtk_formats.py": "474197310793f26ea3f4b9b9ba68c857a1c8d3ca624df4955897c92210913b6a",
+    "src/caelab_prep/reconstruction/runner/service.py": "e37c38e8f33b82461c057d3334b807d268e0ccaf9fb0221b026143c387507919",
+    "src/caelab_prep/reconstruction/runner/automation.py": "f8cce1136ca10d40252269a50351035c04203ac928ebf12337dd3c844be5da21",
+    "src/caelab_prep/cli.py": "17eeb9bb1a77243d4e536fd4c6d267a5d6451c5efc27ba926bf6d4cfb378476d"
+  },
+  "original_numeric_fixture": {
+    "path": "tests/reconstruction/results/fixtures/rigid-live-original.json",
+    "cases": 23,
+    "scope": "unchanged function own-input execution; original Qt/Windows/cache process not executed"
+  },
+  "cache_scale": {
+    "frames": 1024,
+    "first_512_seconds": 2.286602268999559,
+    "append_512_seconds": 2.3138751660007983,
+    "cache_bytes": 2749808,
+    "single_annotation_bytes": 342000,
+    "manifest_writes": 1024,
+    "max_manifest_row_bytes": 206,
+    "native_vtk_reader_last_step": 1023,
+    "limit": "Authored five-node/two-element case, not large-mesh/original-performance equivalence"
+  },
+  "actual_solver_fast_append": {
+    "kind": "Actual official OpenCourant Starter/Engine, public12node2brick deck with authoredlongendtime/sparseoutput; native STOP after at least two cached native frames while new frames arrive faster than the three-second stability period are observed during running Engine. No solver process doubles.",
+    "during": {
+      "elapsed_seconds": 6.4312447190022795,
+      "state": "running",
+      "phase": "engine",
+      "progress": {
+        "cycle": 177000,
+        "time": 13.985,
+        "elapsed_seconds": 5.59,
+        "remaining_seconds": 393.81
+      },
+      "cache": {
+        "state": "building",
+        "files": 3,
+        "vtkhdf": "/workspace/scratch/643b46e1af33/beidprep-reconstruction/results-live-analysis/physical-runs/c0eb2a472e2d4f74a1c5bb5ac2418545/column.results.vtkhdf",
+        "message": "Results cover 3 animation files.",
+        "final": false,
+        "observed_files": 3
+      }
+    },
+    "terminal": "user_stopped",
+    "error": "",
+    "cache": {
+      "state": "ready",
+      "files": 15,
+      "vtkhdf": "/workspace/scratch/643b46e1af33/beidprep-reconstruction/results-live-analysis/physical-runs/c0eb2a472e2d4f74a1c5bb5ac2418545/column.results.vtkhdf",
+      "message": "Results cover 15 animation files.",
+      "final": true,
+      "observed_files": 15
+    },
+    "workdir": "/workspace/scratch/643b46e1af33/beidprep-reconstruction/results-live-analysis/physical-runs/c0eb2a472e2d4f74a1c5bb5ac2418545",
+    "duration": 6.761363352001354,
+    "checked_frames": [
+      {
+        "frame": 0,
+        "time": 0.0,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "5fac7257618f44b0d080542c81709459e80c89991658e2c59c24111be15b6b11"
+      },
+      {
+        "frame": 1,
+        "time": 1.0000743865966797,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "2172ee790f3f0f973875104a087ec7617251613f58074e484b7d584ac3ebaa76"
+      },
+      {
+        "frame": 2,
+        "time": 2.0000088214874268,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "433f640ca6c1678bf16940988c307d5cd09b0a2ec47e09e1ce3938df834d17ff"
+      },
+      {
+        "frame": 3,
+        "time": 3.0000224113464355,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "bcb30acabb5b21866c6b25dc18f1f32b2c72209da476002093da0e4f1a1b8bbc"
+      },
+      {
+        "frame": 4,
+        "time": 4.000036239624023,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "1de51ea68d31c535e1f5c73c7b6c3de1bbc9fc8af9ce2516da308ec2118c5f7e"
+      },
+      {
+        "frame": 5,
+        "time": 5.000050067901611,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "c4689f40f7078761d8a09fa4926d2769df0101c6f10e85fb259a701bcb0c6f6b"
+      },
+      {
+        "frame": 6,
+        "time": 6.000063896179199,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "3cea016f90b41305607271df85f33d32b60118c6bb13f48ded872c305616c731"
+      },
+      {
+        "frame": 7,
+        "time": 7.000077724456787,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "09602cb49b472cc1110500bdc45f9beba6770dca8db662a94ab8291badea6267"
+      },
+      {
+        "frame": 8,
+        "time": 8.000012397766113,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "aefffac9aac277fa5e886253a3d1649449d97959c0f587c8294b929bff3163e5"
+      },
+      {
+        "frame": 9,
+        "time": 9.00002670288086,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "bd6bf27627e238b77a9b5b60c9444765be17502ca4a86341296f1cc048111421"
+      },
+      {
+        "frame": 10,
+        "time": 10.000040054321289,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "e5fd34a6fb0fb767917b40f662341ff1d1477a924c94e81cfe885a72660d7d05"
+      },
+      {
+        "frame": 11,
+        "time": 11.000054359436035,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "4244eb000b9e4912414f29b06364218ff327af3efab908c3aa305aaf561558a0"
+      },
+      {
+        "frame": 12,
+        "time": 12.000067710876465,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "b6685932903dae7f4959cb5b5a1fe2feaf1d4317072bb55838398a55eff5b2aa"
+      },
+      {
+        "frame": 13,
+        "time": 13.00000286102295,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "7f1ef74d38202b8fc18cd1ef3ecaf0af7776c5d5e3ca823e36ed343d4135e3a2"
+      },
+      {
+        "frame": 14,
+        "time": 14.000016212463379,
+        "nodes": 12,
+        "elements": 2,
+        "fields": 7,
+        "sha256": "837a210a5652247b5adb7dc083f69f8e7efeca6855627f211656de6da61fdbbf"
+      }
+    ]
+  },
+  "actual_qt_live_open": {
+    "during": {
+      "state": "building",
+      "files": 4,
+      "vtkhdf": "/tmp/pytest-of-agent/pytest-681/test_actual_fast_engine_live_c0/runs/a429cbe15b404b0ca0d5e5095d79b3f3/column.results.vtkhdf",
+      "message": "Results cover 4 animation files.",
+      "final": false,
+      "observed_files": 4
+    },
+    "during_state": "running",
+    "native_time": 1.0000743865966797,
+    "terminal": {
+      "state": "ready",
+      "files": 18,
+      "vtkhdf": "/tmp/pytest-of-agent/pytest-681/test_actual_fast_engine_live_c0/runs/a429cbe15b404b0ca0d5e5095d79b3f3/column.results.vtkhdf",
+      "message": "Results cover 18 animation files.",
+      "final": true,
+      "observed_files": 18
+    },
+    "seconds": 9.229139175997261
+  },
+  "images": {
+    "runner": {
+      "path": "beidprep-reconstruction/results-live-analysis/live-runner.png",
+      "sha256": "9150393dfbfd611baec4693823a6fdbf49bcfd6f7f3a7425ab1ae312bc91e144"
+    },
+    "result": {
+      "path": "beidprep-reconstruction/results-live-analysis/live-result.png",
+      "sha256": "46d814161214b86cd3c9a1b7bd4195719f3ac1ecc48eed25a3b427a074800688"
+    }
+  },
+  "focused_validation": {
+    "cache_live_feed": "16 passed, 8.89s before independent fixes; 22 passed, 7.72s after name/log fixes including6 independent cases",
+    "native_rigid_runner": "12 passed, 10.35s",
+    "runner_automation": "3 passed, 2.43s, actual official solver configured",
+    "readonly_and_live_qt": "9 passed, 10.17s including8 independent cases and real Engine running→cache open→STOP",
+    "final_same_source": "40 passed, 0 skipped, 28.18s; 72 upstream Matplotlib Qt deprecation warnings",
+    "junit": "beidprep-reconstruction/results-live-analysis/final-focused.xml"
+  },
+  "remaining": [
+    "Root frozen integration receipt pending",
+    "Whole original Windows workflow",
+    "Actual frozen Windows worker process",
+    "Large-mesh and long-series same-input throughput",
+    "All rigid subtypes and MPI animation variants",
+    "Viewer continuous auto-refresh is not implemented; explicit reopen loads latest committed prefix"
+  ],
+  "independent_review": {
+    "result": "24 passed, 0 skipped, 11.69s",
+    "owner": "independent reviewer",
+    "findings_closed": [
+      "same-frame escaped/reserved name alias corruption",
+      "log symlink append outside run folder",
+      "read-only committed cache lock creation failure"
+    ],
+    "evidence": "beidprep-reconstruction/analysis/full-run-diagnostics/live-cache-independent-review.json",
+    "limit": "targeted correctness/lifecycle, not Windows or broad performance parity"
+  }
+}

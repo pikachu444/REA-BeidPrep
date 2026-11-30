@@ -1,0 +1,7 @@
+# Native fixed-width fixtures are evidence: preserve padding and original line endings.
+scripts/evaluation/models/*.rad -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+scripts/evaluation/models/*.k -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# Exact own-generated CAD BREP bytes and upstream license text are hash evidence.
+*.brep -text whitespace=-blank-at-eol,-blank-at-eof
+scripts/reconstruction/netgen-edge-parameters/LICENSE.LGPL-2.1 -text whitespace=-blank-at-eol,-blank-at-eof

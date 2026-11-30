@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-11-30",
+  "component": "Independent advancing-front and recut contracts",
+  "changes": [
+    "Oriented boundary sectors, weighted corner priority, bisector-directed edge recovery and splitting",
+    "Insertion-ordered triangle incidence and append ordering for resplit triangles",
+    "Recut uses triangle-edge neighbor order, pentagon node order and cell-incidence weighted local search length"
+  ],
+  "observations": [
+    {
+      "case": "hole_front",
+      "nodes": 51,
+      "triangles": 12,
+      "quads": 28,
+      "max_coordinate_error": 8.881784197001252e-16,
+      "oriented_triangle_connectivity_equal": true,
+      "oriented_quad_connectivity_equal": true
+    },
+    {
+      "case": "sizegrade_front",
+      "nodes": 51,
+      "triangles": 0,
+      "quads": 36,
+      "max_coordinate_error": 5.169198402654729e-13,
+      "oriented_triangle_connectivity_equal": true,
+      "oriented_quad_connectivity_equal": true
+    }
+  ],
+  "validation": {
+    "focused_native_tests": 84,
+    "actual_cad_tests": 3,
+    "test_paths": [
+      "tests/reconstruction/native/test_quad_native.py",
+      "tests/reconstruction/native/test_quad_orientation_guard.py",
+      "tests/reconstruction/test_cad_meshing.py::test_exact_cad_quad_faces_hole_and_boundary_seeds",
+      "tests/reconstruction/test_cad_meshing.py::test_curved_quad_nodes_remain_on_exact_cylindrical_face"
+    ],
+    "strict_machine_pipeline_cases": 25,
+    "strict_stage_cases": 5
+  },
+  "scope": [
+    "Original unchanged native numeric stages were called with an isolated CPU runner; Windows GUI and pybind wrapper were not executed.",
+    "Oriented connectivity ignores storage order and cyclic rotation, but preserves node IDs, cell arity and winding.",
+    "This closes two known differential fixtures; it is not a proof of every possible CAD or advancing-front input."
+  ],
+  "source_sha256": {
+    "native/reconstruction/qmorph.cpp": "a3c0ad8978f13ec8c4f7686dabe765c6de0537e8f157db62932c7553592e79ee",
+    "native/reconstruction/quad.cpp": "64b9b3c25d489e2bd2bb0fe496eb09641f95f86aded9f666c6ed50e35fd8df2c"
+  }
+}

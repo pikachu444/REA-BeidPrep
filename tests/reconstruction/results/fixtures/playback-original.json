@@ -1,0 +1,1681 @@
+{
+  "kind": "original unchanged numeric method with independently supplied state and output collector; no original renderer/GUI",
+  "constants": {
+    "_DEFORM_TARGET_FRAC": 0.05,
+    "_DEFORM_PCTL": 99
+  },
+  "code_sha256": {
+    "set_playback_frame": "11b7137ba4d7e9a193fc1ca5ccb16aa6cef39dcdb3bf5e1bfa4453e45e95fb72",
+    "_auto_deform_scale": "9289ab62ed11013ff8443eb9b34a8e46e6a611b3acb523252ed109b99ddc8c3c"
+  },
+  "fixtures": [
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 2,
+      "index": -2,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 2,
+      "index": 0,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 2,
+      "index": 1,
+      "output": 1.0,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 2,
+      "index": 1,
+      "output": 1.0,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 2,
+      "index": 1,
+      "output": 1.0,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 2,
+      "index": 2,
+      "output": 1.0,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 2,
+      "index": 7,
+      "output": 1.0,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 4,
+      "index": -2,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 4,
+      "index": 0,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 4,
+      "index": 1,
+      "output": 0.3333333333333333,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 4,
+      "index": 2,
+      "output": 0.6666666666666666,
+      "clamped": 2
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 4,
+      "index": 3,
+      "output": 1.0,
+      "clamped": 3
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 4,
+      "index": 4,
+      "output": 1.0,
+      "clamped": 3
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 4,
+      "index": 9,
+      "output": 1.0,
+      "clamped": 3
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 10,
+      "index": -2,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 10,
+      "index": 0,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 10,
+      "index": 1,
+      "output": 0.1111111111111111,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 10,
+      "index": 5,
+      "output": 0.5555555555555556,
+      "clamped": 5
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 10,
+      "index": 9,
+      "output": 1.0,
+      "clamped": 9
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 10,
+      "index": 10,
+      "output": 1.0,
+      "clamped": 9
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 10,
+      "index": 15,
+      "output": 1.0,
+      "clamped": 9
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 100,
+      "index": -2,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 100,
+      "index": 0,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 100,
+      "index": 1,
+      "output": 0.010101010101010102,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 100,
+      "index": 50,
+      "output": 0.5050505050505051,
+      "clamped": 50
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 100,
+      "index": 99,
+      "output": 1.0,
+      "clamped": 99
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 100,
+      "index": 100,
+      "output": 1.0,
+      "clamped": 99
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "static",
+      "steps": 100,
+      "index": 105,
+      "output": 1.0,
+      "clamped": 99
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 2,
+      "index": -2,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 2,
+      "index": 0,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 2,
+      "index": 1,
+      "output": 1.2246467991473532e-16,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 2,
+      "index": 1,
+      "output": 1.2246467991473532e-16,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 2,
+      "index": 1,
+      "output": 1.2246467991473532e-16,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 2,
+      "index": 2,
+      "output": 1.2246467991473532e-16,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 2,
+      "index": 7,
+      "output": 1.2246467991473532e-16,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 4,
+      "index": -2,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 4,
+      "index": 0,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 4,
+      "index": 1,
+      "output": 1.0,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 4,
+      "index": 2,
+      "output": 1.2246467991473532e-16,
+      "clamped": 2
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 4,
+      "index": 3,
+      "output": -1.0,
+      "clamped": 3
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 4,
+      "index": 4,
+      "output": -1.0,
+      "clamped": 3
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 4,
+      "index": 9,
+      "output": -1.0,
+      "clamped": 3
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 10,
+      "index": -2,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 10,
+      "index": 0,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 10,
+      "index": 1,
+      "output": 0.5877852522924731,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 10,
+      "index": 5,
+      "output": 1.2246467991473532e-16,
+      "clamped": 5
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 10,
+      "index": 9,
+      "output": -0.5877852522924734,
+      "clamped": 9
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 10,
+      "index": 10,
+      "output": -0.5877852522924734,
+      "clamped": 9
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 10,
+      "index": 15,
+      "output": -0.5877852522924734,
+      "clamped": 9
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 100,
+      "index": -2,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 100,
+      "index": 0,
+      "output": 0.0,
+      "clamped": 0
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 100,
+      "index": 1,
+      "output": 0.06279051952931337,
+      "clamped": 1
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 100,
+      "index": 50,
+      "output": 1.2246467991473532e-16,
+      "clamped": 50
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 100,
+      "index": 99,
+      "output": -0.06279051952931326,
+      "clamped": 99
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 100,
+      "index": 100,
+      "output": -0.06279051952931326,
+      "clamped": 99
+    },
+    {
+      "operation": "playback_fraction",
+      "mode": "modal",
+      "steps": 100,
+      "index": 105,
+      "output": -0.06279051952931326,
+      "clamped": 99
+    },
+    {
+      "operation": "deformation_auto_scale",
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "output": 0.03764242843836964,
+      "nonfinite_notice_count": 0
+    },
+    {
+      "operation": "deformation_auto_scale",
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1000,
+          0,
+          0
+        ]
+      ],
+      "output": 0.0001870828693386971,
+      "nonfinite_notice_count": 0
+    },
+    {
+      "operation": "deformation_auto_scale",
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "output": 1.0,
+      "nonfinite_notice_count": 0
+    },
+    {
+      "operation": "deformation_auto_scale",
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "output": 0.18708286933869708,
+      "nonfinite_notice_count": 1
+    },
+    {
+      "operation": "deformation_auto_scale",
+      "bounds": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ]
+      ],
+      "output": 1.0,
+      "nonfinite_notice_count": 1
+    },
+    {
+      "operation": "deformation_auto_scale",
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "output": 0.010060362173038231,
+      "nonfinite_notice_count": 0
+    },
+    {
+      "operation": "deformation_auto_scale",
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1000,
+          0,
+          0
+        ]
+      ],
+      "output": 5e-05,
+      "nonfinite_notice_count": 0
+    },
+    {
+      "operation": "deformation_auto_scale",
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "output": 1.0,
+      "nonfinite_notice_count": 0
+    },
+    {
+      "operation": "deformation_auto_scale",
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "output": 0.05,
+      "nonfinite_notice_count": 1
+    },
+    {
+      "operation": "deformation_auto_scale",
+      "bounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "values": [
+        [
+          null,
+          0,
+          0
+        ]
+      ],
+      "output": 1.0,
+      "nonfinite_notice_count": 1
+    }
+  ]
+}

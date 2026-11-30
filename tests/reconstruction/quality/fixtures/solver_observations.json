@@ -1,0 +1,221 @@
+{
+  "scope": "Actual OpenCourant, independent single-element own inputs. Not original BeidPrep GUI or universal formula validation.",
+  "sources": [
+    "https://help.altair.com/2024/hwsolvers/rad/topics/solvers/rad/theory_dynamic_analysis_time_step_control_r.htm",
+    "https://help.altair.com/2023/hwsolvers/rad/topics/solvers/rad/dt1_brick_keyword3_iflag_engine_r.htm",
+    "https://2025.help.altair.com/2025.1/hwsolvers/rad/topics/solvers/rad/prop_type1_shell_starter_r.htm"
+  ],
+  "binaries": {
+    "starter_linux64_gf": "0bbea37273656b270bea53cf756b115bcd5d9a8875a3c41283922a3b927719d1",
+    "engine_linux64_gf": "54cc9fc2a7cea6f1215afb6da9109d368650ff1fa7985625cb111f47d7e92be4"
+  },
+  "input_count": 30,
+  "all_engine_exit0_normal": true,
+  "formulations": [
+    {
+      "law": 1,
+      "ishell": 1,
+      "starter_element_dt": 1.9334154333964e-07,
+      "sqrt_E_rho_estimate": 1.933415433396361e-07,
+      "observed_ratio": 1.0000000000000202,
+      "starter_nodal_dt": 1.8443607745413e-07
+    },
+    {
+      "law": 1,
+      "ishell": 2,
+      "starter_element_dt": 1.9334154333964e-07,
+      "sqrt_E_rho_estimate": 1.933415433396361e-07,
+      "observed_ratio": 1.0000000000000202,
+      "starter_nodal_dt": 1.8443607745413e-07
+    },
+    {
+      "law": 1,
+      "ishell": 3,
+      "starter_element_dt": 1.9334154333964e-07,
+      "sqrt_E_rho_estimate": 1.933415433396361e-07,
+      "observed_ratio": 1.0000000000000202,
+      "starter_nodal_dt": 1.8443607745413e-07
+    },
+    {
+      "law": 1,
+      "ishell": 4,
+      "starter_element_dt": 1.9334154333964e-07,
+      "sqrt_E_rho_estimate": 1.933415433396361e-07,
+      "observed_ratio": 1.0000000000000202,
+      "starter_nodal_dt": 1.8443607745413e-07
+    },
+    {
+      "law": 1,
+      "ishell": 12,
+      "starter_element_dt": 1.6496402433755e-07,
+      "sqrt_E_rho_estimate": 1.933415433396361e-07,
+      "observed_ratio": 0.8532259621397749,
+      "starter_nodal_dt": 1.5736564963909e-07
+    },
+    {
+      "law": 1,
+      "ishell": 24,
+      "starter_element_dt": 1.7037411172872e-07,
+      "sqrt_E_rho_estimate": 1.933415433396361e-07,
+      "observed_ratio": 0.8812079845117919,
+      "starter_nodal_dt": 1.6252654408461e-07
+    },
+    {
+      "law": 2,
+      "ishell": 1,
+      "starter_element_dt": 1.9334154333964e-07,
+      "sqrt_E_rho_estimate": 1.933415433396361e-07,
+      "observed_ratio": 1.0000000000000202,
+      "starter_nodal_dt": 1.8443607745413e-07
+    },
+    {
+      "law": 2,
+      "ishell": 2,
+      "starter_element_dt": 1.9334154333964e-07,
+      "sqrt_E_rho_estimate": 1.933415433396361e-07,
+      "observed_ratio": 1.0000000000000202,
+      "starter_nodal_dt": 1.8443607745413e-07
+    },
+    {
+      "law": 2,
+      "ishell": 3,
+      "starter_element_dt": 1.9334154333964e-07,
+      "sqrt_E_rho_estimate": 1.933415433396361e-07,
+      "observed_ratio": 1.0000000000000202,
+      "starter_nodal_dt": 1.8443607745413e-07
+    },
+    {
+      "law": 2,
+      "ishell": 4,
+      "starter_element_dt": 1.9334154333964e-07,
+      "sqrt_E_rho_estimate": 1.933415433396361e-07,
+      "observed_ratio": 1.0000000000000202,
+      "starter_nodal_dt": 1.8443607745413e-07
+    },
+    {
+      "law": 2,
+      "ishell": 12,
+      "starter_element_dt": 1.6496402433755e-07,
+      "sqrt_E_rho_estimate": 1.933415433396361e-07,
+      "observed_ratio": 0.8532259621397749,
+      "starter_nodal_dt": 1.5736564963909e-07
+    },
+    {
+      "law": 2,
+      "ishell": 24,
+      "starter_element_dt": 1.7037411172872e-07,
+      "sqrt_E_rho_estimate": 1.933415433396361e-07,
+      "observed_ratio": 0.8812079845117919,
+      "starter_nodal_dt": 1.6252654408461e-07
+    }
+  ],
+  "mass_scaling": [
+    {
+      "kind": "quad",
+      "law": 1,
+      "initial_mass": 7.85e-10,
+      "target_effective_dt": 1.7037411172872e-07,
+      "scale_factor": 0.5,
+      "element_estimate_added_mass": 2.355e-09,
+      "T01_added_mass": 2.6655839757694366e-09,
+      "T01_added_percent": 339.5648498535156,
+      "stdout_added_fraction": 3.3956
+    },
+    {
+      "kind": "quad",
+      "law": 2,
+      "initial_mass": 7.85e-10,
+      "target_effective_dt": 1.7037411172872e-07,
+      "scale_factor": 0.5,
+      "element_estimate_added_mass": 2.355e-09,
+      "T01_added_mass": 2.6655839757694366e-09,
+      "T01_added_percent": 339.5648498535156,
+      "stdout_added_fraction": 3.3956
+    },
+    {
+      "kind": "tri",
+      "law": 1,
+      "initial_mass": 3.925e-10,
+      "target_effective_dt": 1.3671311638053e-07,
+      "scale_factor": 0.5,
+      "element_estimate_added_mass": 1.1775e-09,
+      "T01_added_mass": 2.2742494554250925e-09,
+      "T01_added_percent": 579.4265747070312,
+      "stdout_added_fraction": 5.7943
+    },
+    {
+      "kind": "tri",
+      "law": 2,
+      "initial_mass": 3.925e-10,
+      "target_effective_dt": 1.3671311638053e-07,
+      "scale_factor": 0.5,
+      "element_estimate_added_mass": 1.1775e-09,
+      "T01_added_mass": 2.2742494554250925e-09,
+      "T01_added_percent": 579.4265747070312,
+      "stdout_added_fraction": 5.7943
+    },
+    {
+      "kind": "tetra",
+      "law": 1,
+      "initial_mass": 1.3083333333333e-09,
+      "target_effective_dt": 9.1519053299292e-08,
+      "scale_factor": 0.5,
+      "element_estimate_added_mass": 3.9249999999998995e-09,
+      "T01_added_mass": 3.924554015100057e-09,
+      "T01_added_percent": 299.9659118652344,
+      "stdout_added_fraction": 2.9997
+    },
+    {
+      "kind": "tetra",
+      "law": 2,
+      "initial_mass": 1.3083333333333e-09,
+      "target_effective_dt": 9.1519053299292e-08,
+      "scale_factor": 0.5,
+      "element_estimate_added_mass": 3.9249999999998995e-09,
+      "T01_added_mass": 3.924554015100057e-09,
+      "T01_added_percent": 299.9659118652344,
+      "stdout_added_fraction": 2.9997
+    }
+  ],
+  "tetra": [
+    {
+      "law": 1,
+      "reversed_input": false,
+      "dt1_starter_dt": 7.072282754295e-08,
+      "engine_exit": 0
+    },
+    {
+      "law": 1,
+      "reversed_input": true,
+      "dt1_starter_dt": 7.072282754295e-08,
+      "engine_exit": 0
+    },
+    {
+      "law": 2,
+      "reversed_input": false,
+      "dt1_starter_dt": 7.072282754295e-08,
+      "engine_exit": 0
+    },
+    {
+      "law": 2,
+      "reversed_input": true,
+      "dt1_starter_dt": 7.072282754295e-08,
+      "engine_exit": 0
+    }
+  ],
+  "notes": [
+    "All no-load inputs; zero stress throughout. Mg/mm/s, rho=7.85e-9, E=210000, nu=.3. Shell thickness .1; numerical damping .015 explicitly retained for formulation comparison.",
+    "One Quad geometry does not establish universal Ishell12/24 correction factors. Formulation, geometry and damping matter.",
+    "Mass scaling target equals twice baseline scale-.5 element increment, with /DT/NODA/CST factor .5. Nodal and element time steps differ.",
+    "T01 mass and percentage values are float32 reader observations. Starter timestep is printed double precision.",
+    "Original quality pure formula matches observed Quad Ishell1..4 and Tri LAW1/2 on these inputs, but not QEPH/QBAT.",
+    "Starter/Engine both accept standard-positive and reversed tetra input; A001 emits degenerate-brick encoding with normalized orientation. This does not imply inverted geometry should be accepted by editing/preprocessing quality gates.",
+    "/DT1/BRICK has a distinct actual tetra timestep. Initial mass scaling is not a time-evolving deformation/contacts validation."
+  ],
+  "tetra_formula_dt": 9.151905329929244e-08,
+  "default_tetra_starter_dt": 9.1519053299292e-08,
+  "receipts": {
+    "engine-observations/receipt.json": "9e5504f1b400c513c8841670e22912d8256fb9d9555b18e3facf6135d9d0675d",
+    "expanded/receipt.json": "ecd8a47dcfc52a7cf9baabb34efd0797cbb85c854490f916639528c054791e29"
+  }
+}

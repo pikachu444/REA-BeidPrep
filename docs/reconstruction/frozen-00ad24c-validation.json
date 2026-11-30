@@ -1,0 +1,66 @@
+{
+  "source_commit": "00ad24c4a0be0d2782a95c331ba2b5c6acf50a8f",
+  "frozen_worktree": true,
+  "native_library_built_from_this_source": true,
+  "whole_product_complete": false,
+  "scope_reduced": false,
+  "full_suite_passed": false,
+  "test_runs": [
+    {
+      "run": "full",
+      "returncode": -11,
+      "status": "ABORTED",
+      "log": "checkpoint-00ad24c-full-tests.log",
+      "sha256": "6d1ed0956907143619ba8efe0ddb7ae96cf0423ef32befc5311243511e6373d7",
+      "junit_written": false,
+      "passed_total": null
+    },
+    {
+      "run": "full_retry",
+      "returncode": -9,
+      "status": "ABORTED",
+      "log": "checkpoint-00ad24c-full-retry-tests.log",
+      "sha256": "bc40400b6c189cc5dc9553b2fbafa2689d284b4aae5456c2e9cf5dee19723cdf",
+      "junit_written": false,
+      "passed_total": null
+    },
+    {
+      "run": "cad",
+      "returncode": 0,
+      "junit_file": "checkpoint-00ad24c-cad-tests.xml",
+      "sha256": "a19a5fce85eddab72ee918396065e707005c6f2ef08860797384b6acfbda6d71",
+      "cases": 88,
+      "passed": 88,
+      "seconds": 15.692
+    },
+    {
+      "run": "cad-gui",
+      "returncode": 0,
+      "junit_file": "checkpoint-00ad24c-cad-gui-tests.xml",
+      "sha256": "7e76262095b93d16d9a9067263fb85040982d4c408fcf5d181ed0174c5ff3fc5",
+      "cases": 50,
+      "passed": 50,
+      "seconds": 15.254
+    },
+    {
+      "run": "geometry-review",
+      "returncode": 0,
+      "junit_file": "checkpoint-00ad24c-geometry-review.xml",
+      "sha256": "b58ba882a86ed788567445a4140c46431dad97cd58527bb98170df2c0cf85ef4",
+      "cases": 25,
+      "passed": 25,
+      "seconds": 2.682
+    }
+  ],
+  "diagnosis": [
+    "Initial SIGSEGV followed approximately3486 outcomes near geometry_features_ui late-worker close/save inspection transition. Exact file isolated25passed. No crash stack was captured.",
+    "Verbose retry reached5084 completed results then SIGKILL during shell_normals_ui. No complete JUnit and no established cause.",
+    "Observed host9.73GiB RAM/no swap and4.55GiB Shmem; /proc/vmstat oom_kill17 has no earlier baseline and cannot attribute this kill. New monitored regression pending.",
+    "Separate post-checkpoint Qt-only support dialog deferred deletion SIGSEGV reproduced without VTK/OCC and fixed by lifecycle owner. No proof that it caused frozen full-suite aborts."
+  ],
+  "limitations": [
+    "Both aborted full runs remain failures of validation, not passing partial suites.",
+    "Exact88PythonOCC/50nativeQtCAD/25isolatedgeometry successes do not replace complete regression.",
+    "All347 full equivalence acceptance records remain OPEN."
+  ]
+}

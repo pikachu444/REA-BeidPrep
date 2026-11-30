@@ -1,0 +1,128 @@
+{
+  "source_commit": "4204bcc5feaa66f23afc356569a5d67f2172fccf",
+  "frozen_worktree": true,
+  "native_library_built_from_this_source": true,
+  "full_suite_passed": false,
+  "whole_product_complete": false,
+  "scope_reduced": false,
+  "runs": [
+    {
+      "run": "full",
+      "junit": "checkpoint-4204bcc-monitored-retry/tests.xml",
+      "sha256": "ad88710e490acad9e21c9bde35720e88b13f494566b17875be3588bc1c47e5f1",
+      "cases": 5943,
+      "passed": 5921,
+      "failed": 1,
+      "skipped": 21,
+      "seconds": 733.881,
+      "failures": [
+        "tests.test_prep_theme_and_hex_builder_ui::test_bare_defaults_and_env_var_korean_dark_switching"
+      ],
+      "skip_reasons": {
+        "collection skipped": 7,
+        "SURF/PART requires an actual shell candidate": 2,
+        "Actual X11 file dialogs are checked in the native GUI environment": 1,
+        "CalculiX executable unavailable": 1,
+        "Actual Windows installer guard": 6,
+        "Windows PowerShell launcher": 1,
+        "VTK Qt construction on this Linux build requires X11; native preview is checked in the X11 job": 2,
+        "Opt-in EGL rendering, separate from dataset tests": 1
+      },
+      "resource_observation": {
+        "returncode": 1,
+        "signal": null,
+        "finished_at": "2026-11-30T12:38:07.388645+00:00",
+        "elapsed_seconds": 747.3638218919987,
+        "sampled_tree_peak_rss_kib": 2185024,
+        "sampled_tree_peak_fds": 49,
+        "sampled_tree_peak_threads": 70,
+        "minimum_global_mem_available_kib": 4844616,
+        "child_maxrss_kib": 1994636,
+        "child_user_seconds": 1272.650626,
+        "child_system_seconds": 208.699721,
+        "global_oom_kill_delta": 0,
+        "after": {
+          "memory_kib": {
+            "MemTotal": 10206472,
+            "MemFree": 4284480,
+            "MemAvailable": 6672004,
+            "Cached": 4176016,
+            "SwapTotal": 0,
+            "SwapFree": 0,
+            "AnonPages": 511252,
+            "Shmem": 1823240
+          },
+          "vmstat": {
+            "pswpin": 0,
+            "pswpout": 0,
+            "allocstall_normal": 0,
+            "pgmajfault": 285264,
+            "pgscan_direct": 0,
+            "pgscan_file": 504211708,
+            "oom_kill": 18
+          },
+          "memory.current": null,
+          "memory.max": null,
+          "memory.peak": null,
+          "memory.events": null,
+          "memory.events.local": null,
+          "memory.swap.current": null,
+          "pids.current": null,
+          "pids.max": null
+        },
+        "remaining_observed_descendants": [],
+        "classification": "failed; signal alone does not identify cause",
+        "limitations": [
+          "RSS tree sum double-counts shared pages; sampled peaks can miss sub-interval transients.",
+          "Global oom_kill delta is not per-process attribution. Other agents are outside this PID namespace.",
+          "RUSAGE_CHILDREN maxrss is a maximum, not a sum; includes previously reaped children if this function was reused."
+        ]
+      },
+      "reconstruction_subset": {
+        "cases": 2782,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "run": "cad",
+      "junit": "checkpoint-4204bcc-cad-tests.xml",
+      "sha256": "7a32d5a71c24c819b37c8c5e9084c20cb11f5014461d4bbac12c9b8e5c9f6a1f",
+      "cases": 91,
+      "passed": 91,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 15.334,
+      "failures": [],
+      "skip_reasons": {}
+    },
+    {
+      "run": "cad-gui",
+      "junit": "checkpoint-4204bcc-cad-gui-tests.xml",
+      "sha256": "ff46ba4f0d1c6273b6541efd49a18d0c01875948a073a9e26b6609dad6218b74",
+      "cases": 51,
+      "passed": 51,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 17.679000000000002,
+      "failures": [],
+      "skip_reasons": {}
+    }
+  ],
+  "prior_observer_attempt": {
+    "log": "checkpoint-4204bcc-monitored/test.log",
+    "outcome": "Observer plugin INTERNALERROR when test intentionally monkeypatched shared time.monotonic; plugin isolated original callable then exact71geometrytests passed before whole-suite retry. No product/test behavior was changed for that correction."
+  },
+  "limitations": [
+    "Full frozen suite completed with5921pass/1fail/21skip. Sole failure expects the old seven-menu list while new Help menu is present. Working source updates expected menus and translates Help/menu actions, pending separate test receipt.",
+    "No native crash or global OOM increment occurred in the complete monitored run. This does not prove which earlier failure was caused by memory pressure or Qt ownership.",
+    "21skips are explicitly enumerated; Windows original/replica runtime and complete same-platform comparison remain unverified.",
+    "All347 full acceptance items remainOPEN; scoped test counts are not product equivalence."
+  ],
+  "working_fixture_correction": {
+    "scope": "test_prep_theme_and_hex_builder_ui plus supportUI",
+    "passed": 24,
+    "seconds": 6.97,
+    "change": "ExpectednewHelp menu inEnglish/Korean/back-to-English; translatedHelpand6supportactionlabels. No actionremoved orproductcapabilityweakened."
+  }
+}

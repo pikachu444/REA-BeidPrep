@@ -1,0 +1,26 @@
+{
+  "commit": "0f49f39fe14677f99ac3ce58b1a79fc623db63a8",
+  "native_build": "scripts/reconstruction/build_native.py --if-needed",
+  "reconstruction_non_cad": {
+    "passed": 1105,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 128,
+    "seconds": 39.65
+  },
+  "cad_kernel": {
+    "passed": 54,
+    "failed": 0,
+    "seconds": 10.97,
+    "python": "3.10.22",
+    "occt": "7.7.2"
+  },
+  "cad_gui_archive": {
+    "passed": 7,
+    "failed": 0,
+    "seconds": 2.85
+  },
+  "windows_runtime_verified": false,
+  "full_product_equivalence": false,
+  "known_midsurface_disagreements": 253
+}

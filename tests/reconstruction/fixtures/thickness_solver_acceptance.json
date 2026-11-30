@@ -1,0 +1,147 @@
+{
+  "scope": "Independent two quad and two triangle shell inputs; actual Starter mass and Engine A001 thickness readback",
+  "binary_sha256": {
+    "starter_linux64_gf": "0bbea37273656b270bea53cf756b115bcd5d9a8875a3c41283922a3b927719d1",
+    "engine_linux64_gf": "54cc9fc2a7cea6f1215afb6da9109d368650ff1fa7985625cb111f47d7e92be4"
+  },
+  "inputs": {
+    "areas": [
+      1.0,
+      1.0,
+      0.5,
+      0.5
+    ],
+    "density": 1.0,
+    "property_thickness": 1.0,
+    "element_ids": [
+      101,
+      102,
+      201,
+      202
+    ],
+    "thickness": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ]
+  },
+  "cases": [
+    {
+      "name": "property_only",
+      "native_input_sha256": "d944b4bd7a397a43a090f42908f9a3345369b70a94518250282b2933a2232cd7",
+      "expected_mass": 3.0,
+      "starter_mass": 3.0,
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "log_sha256": "fd5bb746a3498e2adb53d56147602b1967e2209dc80b41708a4132044a35200b"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "log_sha256": "7a8a75ae1b87c6de7aff55a1eb50aabe10e6dd809bd5f10d7f608a4516eaa7dc"
+        }
+      ],
+      "animation_thickness_by_eid": {
+        "101": 1.0,
+        "102": 1.0,
+        "201": 1.0,
+        "202": 1.0
+      },
+      "animation_sha256": "d45d03102828415e8c10952259084597ada764ae6dc02371fc3e58862bf043d9",
+      "starter_output_sha256": "1807bb51651cb273600be50f77625e3a3987f5909195fdb08635ae690e6226c6",
+      "expected_animation_thickness": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "name": "initial_state",
+      "native_input_sha256": "bd22a96fffc50e3f56b200c237fa291e1797d8213633754d6a01a2ba357d3225",
+      "expected_mass": 3.0,
+      "starter_mass": 3.0,
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "log_sha256": "871aff2bde4d5bf84cd9a7878f052e075d5e4ea1a18cdf758e9c3ab6d9939fee"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "log_sha256": "3464d1cd27db389dd73a260894d35e48ec776bf4bf409767e2fa808f87a5e97b"
+        }
+      ],
+      "animation_thickness_by_eid": {
+        "101": 0.10000000149011612,
+        "102": 0.20000000298023224,
+        "201": 0.30000001192092896,
+        "202": 0.4000000059604645
+      },
+      "animation_sha256": "020128d745cf9e5cc9446b12c0377bda471b2f771124a8729cde0663e051e950",
+      "starter_output_sha256": "a103c78193d064972e5e92d79b49c6924b22a9f8053ba1ac1de7197682d503e5",
+      "expected_animation_thickness": [
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "passed": true
+    },
+    {
+      "name": "physical_reference",
+      "native_input_sha256": "1de9415d41dde3d041b593d4bf213d65fa20bd6acb8fcdaea1e296781c099444",
+      "expected_mass": 0.65,
+      "starter_mass": 0.65,
+      "phases": [
+        {
+          "phase": "starter",
+          "exit_code": 0,
+          "normal_termination": true,
+          "log_sha256": "fbd6a15e40dce99f26e57fb8d40c0ddb637624933a2d234c73cc3d2036663ad9"
+        },
+        {
+          "phase": "engine",
+          "exit_code": 0,
+          "normal_termination": true,
+          "log_sha256": "049c7a9b61d4e18634514a4fe40515c4d9a0edb8c359d8122a57d49b57ce25f8"
+        }
+      ],
+      "animation_thickness_by_eid": {
+        "101": 0.10000000149011612,
+        "102": 0.20000000298023224,
+        "201": 0.30000001192092896,
+        "202": 0.4000000059604645
+      },
+      "animation_sha256": "020128d745cf9e5cc9446b12c0377bda471b2f771124a8729cde0663e051e950",
+      "starter_output_sha256": "0058597dd9c97d2e66b2ce27d9d89636567e68f1dc33e8a2c7711f281a4eba42",
+      "expected_animation_thickness": [
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "passed": true
+    }
+  ],
+  "format_sources": [
+    "https://2025.help.altair.com/2025/hwsolvers/rad/topics/solvers/rad/shell_starter_r.htm",
+    "https://help.altair.com/hwsolvers/rad/topics/solvers/rad/sh3n_starter_r.htm",
+    "https://help.altair.com/hwsolvers/rad/topics/solvers/rad/inishe_inish3_thick_starter_r.htm"
+  ],
+  "solver_commit": "cb760c206e346eff12161a2268b134ef9d48a4ef",
+  "limitations": [
+    "Synthetic elastic TYPE1 shell property only; composite/layer-property scaling is not established by this fixture.",
+    "Animation thickness is float32 and compared within 2e-8.",
+    "Initial-state thickness intentionally retains reference mass; physical CAD thickness uses connectivity row fields."
+  ]
+}

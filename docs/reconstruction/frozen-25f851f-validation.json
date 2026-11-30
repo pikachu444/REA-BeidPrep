@@ -1,0 +1,44 @@
+{
+  "source_commit": "25f851f830af3cf5990d62a5925f5766c3f3dfc7",
+  "frozen_worktree": true,
+  "built_own_native_library": true,
+  "test_runs": [
+    {
+      "junit_file": "checkpoint-25f851f-tests.xml",
+      "sha256": "4072de7f2f1faeae6113b1f6c54c90900bed59ef71928e18cdb5ea7709584d73",
+      "passed": 1347,
+      "skipped": 0,
+      "failed": 0,
+      "process_exit_code": 0,
+      "seconds": 65.57
+    },
+    {
+      "junit_file": "checkpoint-25f851f-cad-tests.xml",
+      "sha256": "d525ddfc1cd948b518dc65fc769f29874833701bf3529f55712a5b41936f3b2a",
+      "passed": 66,
+      "skipped": 0,
+      "failed": 0,
+      "process_exit_code": 0,
+      "seconds": 12.26
+    },
+    {
+      "junit_file": "checkpoint-25f851f-cad-gui-tests.xml",
+      "sha256": "8d00a7f3445a75ab4d38dd52c95bdb6c83759954636c61656c9c229056d1ea79",
+      "passed": 41,
+      "skipped": 0,
+      "failed": 0,
+      "process_exit_code": 0,
+      "seconds": 7.69
+    }
+  ],
+  "public_netgen_runtime": "upstream96e5682 plus public eight patches and independent public OCCT edge-parameter binding",
+  "original_windows_application_verified": false,
+  "whole_product_complete": false,
+  "scope_reduced": false,
+  "limitations": [
+    "Separate PythonOCC3.10 CAD runtime and product Python3.12; no portable installation equivalence claim.",
+    "Original CAD dataset still contains geometry disagreements.",
+    "Original Windows GUI and same-platform throughput unavailable.",
+    "New working-tree changes after this commit are not covered by this frozen validation."
+  ]
+}

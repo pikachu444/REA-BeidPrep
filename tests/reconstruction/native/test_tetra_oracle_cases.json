@@ -1,0 +1,1680 @@
+{
+  "provenance": "Numerical input/output observations from unchanged reference PE under CPU emulation; no vendor source or binary included.",
+  "binary_sha256": "5bdad47cbe00eca561080ceed2f1bcddd0a1ecaa190674a9c78b5d1c3e84d72e",
+  "cases": [
+    {
+      "name": "right_aspect",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_dihedral",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": true,
+      "observed": 0.5
+    },
+    {
+      "name": "regular_aspect",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.5,
+          0.28867513459481287,
+          0.816496580927726
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.9999999999999999
+    },
+    {
+      "name": "regular_dihedral",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.5,
+          0.28867513459481287,
+          0.816496580927726
+        ]
+      ],
+      "dihedral_penalty": true,
+      "observed": 0.9999999999999999
+    },
+    {
+      "name": "sliver_aspect",
+      "function": "quality",
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0.3,
+          0.3,
+          1e-05
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 8.660254037844387e-06
+    },
+    {
+      "name": "sliver_dihedral",
+      "function": "quality",
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0.3,
+          0.3,
+          1e-05
+        ]
+      ],
+      "dihedral_penalty": true,
+      "observed": 8.660254037844387e-06
+    },
+    {
+      "name": "flat_aspect",
+      "function": "quality",
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0.25,
+          0.25,
+          0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.0
+    },
+    {
+      "name": "flat_dihedral",
+      "function": "quality",
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0.25,
+          0.25,
+          0
+        ]
+      ],
+      "dihedral_penalty": true,
+      "observed": 0.0
+    },
+    {
+      "name": "right_quality_permutation_0",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_1",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_2",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_3",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_4",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_5",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_6",
+      "function": "quality",
+      "points": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_7",
+      "function": "quality",
+      "points": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_8",
+      "function": "quality",
+      "points": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_9",
+      "function": "quality",
+      "points": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_10",
+      "function": "quality",
+      "points": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_11",
+      "function": "quality",
+      "points": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_12",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_13",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_14",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_15",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_16",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_17",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_18",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_19",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_20",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_21",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_22",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_quality_permutation_23",
+      "function": "quality",
+      "points": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": false,
+      "observed": 0.5
+    },
+    {
+      "name": "right_orient3d",
+      "function": "orient3d",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": -1
+    },
+    {
+      "name": "right_orient3d_exact",
+      "function": "orient3d_exact",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": -1
+    },
+    {
+      "name": "reversed_orient3d",
+      "function": "orient3d",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 1
+    },
+    {
+      "name": "reversed_orient3d_exact",
+      "function": "orient3d_exact",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 1
+    },
+    {
+      "name": "coplanar_orient3d",
+      "function": "orient3d",
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0.5,
+          0.5,
+          0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 0
+    },
+    {
+      "name": "coplanar_orient3d_exact",
+      "function": "orient3d_exact",
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0.5,
+          0.5,
+          0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 0
+    },
+    {
+      "name": "near_coplanar_orient3d",
+      "function": "orient3d",
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0.5,
+          0.5,
+          2.842170943040401e-14
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": -1
+    },
+    {
+      "name": "near_coplanar_orient3d_exact",
+      "function": "orient3d_exact",
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0.5,
+          0.5,
+          2.842170943040401e-14
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": -1
+    },
+    {
+      "name": "integer_orientation_0",
+      "function": "orient3d",
+      "points": [
+        [
+          0.0,
+          9.0,
+          -3.0
+        ],
+        [
+          5.0,
+          -3.0,
+          -2.0
+        ],
+        [
+          9.0,
+          -5.0,
+          -2.0
+        ],
+        [
+          -5.0,
+          -1.0,
+          -3.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 1
+    },
+    {
+      "name": "integer_orientation_1",
+      "function": "orient3d",
+      "points": [
+        [
+          2.0,
+          0.0,
+          -10.0
+        ],
+        [
+          3.0,
+          -10.0,
+          -9.0
+        ],
+        [
+          4.0,
+          -8.0,
+          -8.0
+        ],
+        [
+          -7.0,
+          10.0,
+          5.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": -1
+    },
+    {
+      "name": "integer_orientation_2",
+      "function": "orient3d",
+      "points": [
+        [
+          -1.0,
+          0.0,
+          -2.0
+        ],
+        [
+          -8.0,
+          -9.0,
+          -5.0
+        ],
+        [
+          -9.0,
+          -5.0,
+          -9.0
+        ],
+        [
+          9.0,
+          -6.0,
+          7.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": -1
+    },
+    {
+      "name": "integer_orientation_3",
+      "function": "orient3d",
+      "points": [
+        [
+          5.0,
+          -9.0,
+          -3.0
+        ],
+        [
+          7.0,
+          3.0,
+          -4.0
+        ],
+        [
+          -5.0,
+          -8.0,
+          10.0
+        ],
+        [
+          -10.0,
+          2.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 1
+    },
+    {
+      "name": "integer_orientation_4",
+      "function": "orient3d",
+      "points": [
+        [
+          1.0,
+          3.0,
+          9.0
+        ],
+        [
+          1.0,
+          -10.0,
+          -8.0
+        ],
+        [
+          -9.0,
+          5.0,
+          1.0
+        ],
+        [
+          -10.0,
+          -9.0,
+          7.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 1
+    },
+    {
+      "name": "integer_orientation_5",
+      "function": "orient3d",
+      "points": [
+        [
+          -6.0,
+          7.0,
+          7.0
+        ],
+        [
+          -5.0,
+          -2.0,
+          6.0
+        ],
+        [
+          10.0,
+          9.0,
+          -8.0
+        ],
+        [
+          -5.0,
+          -4.0,
+          -1.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 1
+    },
+    {
+      "name": "integer_orientation_6",
+      "function": "orient3d",
+      "points": [
+        [
+          -6.0,
+          2.0,
+          -10.0
+        ],
+        [
+          3.0,
+          8.0,
+          1.0
+        ],
+        [
+          1.0,
+          -8.0,
+          -2.0
+        ],
+        [
+          0.0,
+          -9.0,
+          -5.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": -1
+    },
+    {
+      "name": "integer_orientation_7",
+      "function": "orient3d",
+      "points": [
+        [
+          -5.0,
+          9.0,
+          -6.0
+        ],
+        [
+          3.0,
+          1.0,
+          2.0
+        ],
+        [
+          6.0,
+          -8.0,
+          -7.0
+        ],
+        [
+          6.0,
+          9.0,
+          7.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": -1
+    },
+    {
+      "name": "inside_insphere",
+      "function": "insphere",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": -1
+    },
+    {
+      "name": "inside_insphere_exact",
+      "function": "insphere_exact",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": -1
+    },
+    {
+      "name": "outside_insphere",
+      "function": "insphere",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          2.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 1
+    },
+    {
+      "name": "outside_insphere_exact",
+      "function": "insphere_exact",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          2.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 1
+    },
+    {
+      "name": "on_sphere_vertex_insphere",
+      "function": "insphere",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 0
+    },
+    {
+      "name": "on_sphere_vertex_insphere_exact",
+      "function": "insphere_exact",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 0
+    },
+    {
+      "name": "on_sphere_other_insphere",
+      "function": "insphere",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 0
+    },
+    {
+      "name": "on_sphere_other_insphere_exact",
+      "function": "insphere_exact",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 0
+    },
+    {
+      "name": "near_sphere_insphere",
+      "function": "insphere",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0000000000000284
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 1
+    },
+    {
+      "name": "near_sphere_insphere_exact",
+      "function": "insphere_exact",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0000000000000284
+        ]
+      ],
+      "dihedral_penalty": null,
+      "observed": 1
+    }
+  ]
+}

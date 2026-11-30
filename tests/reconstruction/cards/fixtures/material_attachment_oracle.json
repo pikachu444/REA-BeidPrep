@@ -1,0 +1,510 @@
+{
+  "scope": "Linux CPython 3.10 isolated original material_attach/build/options/place; original instruction bytes unchanged; not original Windows GUI or shipped admission availability",
+  "stubs": [
+    "card_text_view.may_create: authored inputs admitted, not a claim of shipped proof availability",
+    "card_proofs.sync_deck_version: no-op with authored DECK_VERSION=2026",
+    "project/window: authored data containers; real original CardFactory, templates, CardBlock, card_placement, deck_files"
+  ],
+  "license_logic_modified": false,
+  "red_hooks_enabled": false,
+  "modules": {
+    "radedit_core": {
+      "co_code_sha256": "c1bc2f044d3fee718aeb130b4db451630fbcd96b7901c2c57bc5310fc020064c",
+      "instrumentation_constants": 224
+    },
+    "template_schema": {
+      "co_code_sha256": "287763affa94b0a1306e09d08b96121a78808ca3924385cd881d1446dfe3fb17",
+      "instrumentation_constants": 50
+    },
+    "deck_files": {
+      "co_code_sha256": "cf8e5e9cec5d68b3cd8e17596a149b5cb5aa171586b15b95c1c48cc8cc92629f",
+      "instrumentation_constants": 106
+    },
+    "card_placement": {
+      "co_code_sha256": "582843d5e3dc67ccc084c9abc062514771ef06ce492fc4d761f9e2c2b3090dcf",
+      "instrumentation_constants": 30
+    },
+    "material_attach": {
+      "co_code_sha256": "30073baece46ac10b8496ae55f5f23c6ab7f25ac3c62a728ee472e184c82c6ff",
+      "instrumentation_constants": 46
+    }
+  },
+  "observations": {
+    "blank": [
+      {
+        "material_suffixes": [
+          "71",
+          "9"
+        ],
+        "keyword": "/FAIL/BIQUAD",
+        "material_id": 71,
+        "created_header": "/FAIL/BIQUAD/71",
+        "created_suffixes": [
+          "71"
+        ],
+        "header_values": {
+          "id": "71"
+        },
+        "body_nonblank": {},
+        "project_unchanged": true
+      },
+      {
+        "material_suffixes": [
+          "71",
+          "9"
+        ],
+        "keyword": "/FAIL/JOHNSON",
+        "material_id": 71,
+        "created_header": "/FAIL/JOHNSON/71",
+        "created_suffixes": [
+          "71"
+        ],
+        "header_values": {
+          "id": "71"
+        },
+        "body_nonblank": {},
+        "project_unchanged": true
+      },
+      {
+        "material_suffixes": [
+          "71",
+          "9"
+        ],
+        "keyword": "/EOS/LINEAR",
+        "material_id": 71,
+        "created_header": "/EOS/LINEAR/71",
+        "created_suffixes": [
+          "71"
+        ],
+        "header_values": {
+          "id": "71"
+        },
+        "body_nonblank": {},
+        "project_unchanged": true
+      },
+      {
+        "material_suffixes": [
+          "71",
+          "9"
+        ],
+        "keyword": "/EOS/POLYNOMIAL",
+        "material_id": 71,
+        "created_header": "/EOS/POLYNOMIAL/71",
+        "created_suffixes": [
+          "71"
+        ],
+        "header_values": {
+          "id": "71"
+        },
+        "body_nonblank": {},
+        "project_unchanged": true
+      },
+      {
+        "material_suffixes": [
+          "0000000071",
+          "9"
+        ],
+        "keyword": "/FAIL/BIQUAD",
+        "material_id": 71,
+        "created_header": "/FAIL/BIQUAD/71",
+        "created_suffixes": [
+          "71"
+        ],
+        "header_values": {
+          "id": "71"
+        },
+        "body_nonblank": {},
+        "project_unchanged": true
+      },
+      {
+        "material_suffixes": [
+          "0000000071",
+          "9"
+        ],
+        "keyword": "/FAIL/JOHNSON",
+        "material_id": 71,
+        "created_header": "/FAIL/JOHNSON/71",
+        "created_suffixes": [
+          "71"
+        ],
+        "header_values": {
+          "id": "71"
+        },
+        "body_nonblank": {},
+        "project_unchanged": true
+      },
+      {
+        "material_suffixes": [
+          "0000000071",
+          "9"
+        ],
+        "keyword": "/EOS/LINEAR",
+        "material_id": 71,
+        "created_header": "/EOS/LINEAR/71",
+        "created_suffixes": [
+          "71"
+        ],
+        "header_values": {
+          "id": "71"
+        },
+        "body_nonblank": {},
+        "project_unchanged": true
+      },
+      {
+        "material_suffixes": [
+          "0000000071",
+          "9"
+        ],
+        "keyword": "/EOS/POLYNOMIAL",
+        "material_id": 71,
+        "created_header": "/EOS/POLYNOMIAL/71",
+        "created_suffixes": [
+          "71"
+        ],
+        "header_values": {
+          "id": "71"
+        },
+        "body_nonblank": {},
+        "project_unchanged": true
+      },
+      {
+        "material_suffixes": [
+          "9999999999",
+          "1"
+        ],
+        "keyword": "/FAIL/BIQUAD",
+        "material_id": 9999999999,
+        "created_header": "/FAIL/BIQUAD/9999999999",
+        "created_suffixes": [
+          "9999999999"
+        ],
+        "header_values": {
+          "id": "9999999999"
+        },
+        "body_nonblank": {},
+        "project_unchanged": true
+      },
+      {
+        "material_suffixes": [
+          "9999999999",
+          "1"
+        ],
+        "keyword": "/FAIL/JOHNSON",
+        "material_id": 9999999999,
+        "created_header": "/FAIL/JOHNSON/9999999999",
+        "created_suffixes": [
+          "9999999999"
+        ],
+        "header_values": {
+          "id": "9999999999"
+        },
+        "body_nonblank": {},
+        "project_unchanged": true
+      },
+      {
+        "material_suffixes": [
+          "9999999999",
+          "1"
+        ],
+        "keyword": "/EOS/LINEAR",
+        "material_id": 9999999999,
+        "created_header": "/EOS/LINEAR/9999999999",
+        "created_suffixes": [
+          "9999999999"
+        ],
+        "header_values": {
+          "id": "9999999999"
+        },
+        "body_nonblank": {},
+        "project_unchanged": true
+      },
+      {
+        "material_suffixes": [
+          "9999999999",
+          "1"
+        ],
+        "keyword": "/EOS/POLYNOMIAL",
+        "material_id": 9999999999,
+        "created_header": "/EOS/POLYNOMIAL/9999999999",
+        "created_suffixes": [
+          "9999999999"
+        ],
+        "header_values": {
+          "id": "9999999999"
+        },
+        "body_nonblank": {},
+        "project_unchanged": true
+      }
+    ],
+    "identity": [
+      {
+        "suffixes": [],
+        "material_id": null
+      },
+      {
+        "suffixes": [
+          "71",
+          "9"
+        ],
+        "material_id": 71
+      },
+      {
+        "suffixes": [
+          "00071",
+          "9"
+        ],
+        "material_id": 71
+      },
+      {
+        "suffixes": [
+          "-1",
+          "71"
+        ],
+        "material_id": null
+      },
+      {
+        "suffixes": [
+          "bad",
+          "71"
+        ],
+        "material_id": null
+      },
+      {
+        "suffixes": [
+          "0",
+          "71"
+        ],
+        "material_id": 0
+      }
+    ],
+    "options": [
+      {
+        "existing": null,
+        "families": [
+          {
+            "family": "/FAIL",
+            "multiple": true,
+            "existing": 0,
+            "types": [
+              {
+                "keyword": "/FAIL/BIQUAD",
+                "creatable": true
+              },
+              {
+                "keyword": "/FAIL/JOHNSON",
+                "creatable": true
+              }
+            ]
+          },
+          {
+            "family": "/EOS",
+            "multiple": false,
+            "existing": 0,
+            "types": [
+              {
+                "keyword": "/EOS/LINEAR",
+                "creatable": true
+              },
+              {
+                "keyword": "/EOS/POLYNOMIAL",
+                "creatable": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "existing": "/FAIL/BIQUAD",
+        "families": [
+          {
+            "family": "/FAIL",
+            "multiple": true,
+            "existing": 1,
+            "types": [
+              {
+                "keyword": "/FAIL/BIQUAD",
+                "creatable": true
+              },
+              {
+                "keyword": "/FAIL/JOHNSON",
+                "creatable": true
+              }
+            ]
+          },
+          {
+            "family": "/EOS",
+            "multiple": false,
+            "existing": 0,
+            "types": [
+              {
+                "keyword": "/EOS/LINEAR",
+                "creatable": true
+              },
+              {
+                "keyword": "/EOS/POLYNOMIAL",
+                "creatable": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "existing": "/EOS/LINEAR",
+        "families": [
+          {
+            "family": "/FAIL",
+            "multiple": true,
+            "existing": 0,
+            "types": [
+              {
+                "keyword": "/FAIL/BIQUAD",
+                "creatable": true
+              },
+              {
+                "keyword": "/FAIL/JOHNSON",
+                "creatable": true
+              }
+            ]
+          },
+          {
+            "family": "/EOS",
+            "multiple": false,
+            "existing": 1,
+            "types": [
+              {
+                "keyword": "/EOS/LINEAR",
+                "creatable": false
+              },
+              {
+                "keyword": "/EOS/POLYNOMIAL",
+                "creatable": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "placement": [
+      {
+        "mode": "normal",
+        "before": [
+          "/MAT/LAW1/71/9",
+          "/MAT/LAW1/72",
+          "/END"
+        ],
+        "after": [
+          "/MAT/LAW1/71/9",
+          "/FAIL/JOHNSON/71",
+          "/MAT/LAW1/72",
+          "/END"
+        ],
+        "position": [
+          [
+            1,
+            1
+          ],
+          true
+        ],
+        "material_block_unchanged": true,
+        "block_order_matches_cards": true
+      },
+      {
+        "mode": "contiguous",
+        "before": [
+          "/MAT/LAW1/71/9",
+          "/FAIL/BIQUAD/71",
+          "/EOS/LINEAR/71",
+          "/MAT/LAW1/72",
+          "/END"
+        ],
+        "after": [
+          "/MAT/LAW1/71/9",
+          "/FAIL/BIQUAD/71",
+          "/EOS/LINEAR/71",
+          "/FAIL/JOHNSON/71",
+          "/MAT/LAW1/72",
+          "/END"
+        ],
+        "position": [
+          [
+            3,
+            3
+          ],
+          true
+        ],
+        "material_block_unchanged": true,
+        "block_order_matches_cards": true
+      },
+      {
+        "mode": "include",
+        "before": [
+          "/MAT/LAW1/71/9",
+          "/MAT/LAW1/72",
+          "/END"
+        ],
+        "after": [
+          "/MAT/LAW1/71/9",
+          "/MAT/LAW1/72",
+          "/FAIL/JOHNSON/71",
+          "/END"
+        ],
+        "position": [
+          [
+            2,
+            2
+          ],
+          false
+        ],
+        "material_block_unchanged": true,
+        "block_order_matches_cards": true
+      },
+      {
+        "mode": "protected_include",
+        "before": [
+          "/MAT/LAW1/71/9",
+          "/MAT/LAW1/72",
+          "/END"
+        ],
+        "after": [
+          "/MAT/LAW1/71/9",
+          "/MAT/LAW1/72",
+          "/FAIL/JOHNSON/71",
+          "/END"
+        ],
+        "position": [
+          [
+            2,
+            2
+          ],
+          false
+        ],
+        "material_block_unchanged": true,
+        "block_order_matches_cards": true
+      },
+      {
+        "mode": "after_end",
+        "before": [
+          "/MAT/LAW1/72",
+          "/END",
+          "/MAT/LAW1/71/9"
+        ],
+        "after": [
+          "/MAT/LAW1/72",
+          "/FAIL/JOHNSON/71",
+          "/END",
+          "/MAT/LAW1/71/9"
+        ],
+        "position": [
+          [
+            1,
+            1
+          ],
+          false
+        ],
+        "material_block_unchanged": true,
+        "block_order_matches_cards": true
+      }
+    ]
+  },
+  "template_metadata_sha256": "e4eccc235d8bb4b06bc494b494c545dec8369f6d563157c3fe2b78c6fb45932e"
+}

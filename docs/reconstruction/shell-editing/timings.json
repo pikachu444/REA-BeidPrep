@@ -1,0 +1,26 @@
+[
+  {
+    "source_quads": 400,
+    "source_nodes": 441,
+    "capture_seconds": 0.050840535999668646,
+    "preview_seconds": 0.004545324998616707,
+    "commit_seconds": 0.002959413999633398,
+    "scope": "Independent Linux Python adapter; no original throughput comparison."
+  },
+  {
+    "source_quads": 2500,
+    "source_nodes": 2601,
+    "capture_seconds": 0.14512419199854776,
+    "preview_seconds": 0.03769248600110586,
+    "commit_seconds": 0.014920764000635245,
+    "scope": "Independent Linux Python adapter; no original throughput comparison."
+  },
+  {
+    "source_quads": 10000,
+    "source_nodes": 10201,
+    "capture_seconds": 0.6199805929991271,
+    "preview_seconds": 0.15665360800085182,
+    "commit_seconds": 0.10391647100004775,
+    "scope": "Independent Linux Python adapter; no original throughput comparison."
+  }
+]

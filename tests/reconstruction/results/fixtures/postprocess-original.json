@@ -1,0 +1,1256 @@
+{
+  "kind": "selected original unchanged bytecode functions on independently constructed inputs",
+  "python": "3.10.20 (main, Aug  7 2026, 02:25:15) [Clang 22.1.3 ]",
+  "instrumentation": "Only enter/exit marker constants replaced; private helper asserts co_code unchanged. No GUI/license methods executed.",
+  "controller_fixture_boundary": "Controller state and node-cell incidence supplied independently; full original resolver/cache GUI not tested.",
+  "hashes": {
+    "results.results_data_model:StaticSubcase._pick_fiber": "b9e14c55ddae342a4d2faab9a614bafd4294001be9714d244a76b39ab458a84b",
+    "results.results_data_model:ResultsModel.envelope_static": "68507c1c1d8e40c8340876ce2c8f6472d74109558c3493bcdc675ffb769010cb",
+    "results.results_controller:ResultsController._threshold_cell_mask": "47fb9811679eb0df29e028bd0b985f403611b02ac190d7d229f8a0937dade440"
+  },
+  "count": 44,
+  "fixtures": [
+    {
+      "operation": "shell_fiber",
+      "values": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          -4.0,
+          3.0
+        ],
+        [
+          5.0,
+          -5.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mode": "bottom",
+      "output": [
+        1.0,
+        -4.0,
+        5.0,
+        0.0
+      ],
+      "dtype": "float64"
+    },
+    {
+      "operation": "shell_fiber",
+      "values": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          -4.0,
+          3.0
+        ],
+        [
+          5.0,
+          -5.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mode": "top",
+      "output": [
+        2.0,
+        3.0,
+        -5.0,
+        0.0
+      ],
+      "dtype": "float64"
+    },
+    {
+      "operation": "shell_fiber",
+      "values": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          -4.0,
+          3.0
+        ],
+        [
+          5.0,
+          -5.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mode": "mid",
+      "output": [
+        1.5,
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "dtype": "float64"
+    },
+    {
+      "operation": "shell_fiber",
+      "values": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          -4.0,
+          3.0
+        ],
+        [
+          5.0,
+          -5.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mode": "max",
+      "output": [
+        2.0,
+        -4.0,
+        5.0,
+        0.0
+      ],
+      "dtype": "float64"
+    },
+    {
+      "operation": "shell_fiber",
+      "values": [
+        [
+          null,
+          2.0
+        ],
+        [
+          3.0,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          1000000000000000.0,
+          1e-15
+        ]
+      ],
+      "mode": "bottom",
+      "output": [
+        null,
+        3.0,
+        null,
+        1000000000000000.0
+      ],
+      "dtype": "float64"
+    },
+    {
+      "operation": "shell_fiber",
+      "values": [
+        [
+          null,
+          2.0
+        ],
+        [
+          3.0,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          1000000000000000.0,
+          1e-15
+        ]
+      ],
+      "mode": "top",
+      "output": [
+        2.0,
+        null,
+        null,
+        1e-15
+      ],
+      "dtype": "float64"
+    },
+    {
+      "operation": "shell_fiber",
+      "values": [
+        [
+          null,
+          2.0
+        ],
+        [
+          3.0,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          1000000000000000.0,
+          1e-15
+        ]
+      ],
+      "mode": "mid",
+      "output": [
+        null,
+        null,
+        null,
+        500000000000000.0
+      ],
+      "dtype": "float64"
+    },
+    {
+      "operation": "shell_fiber",
+      "values": [
+        [
+          null,
+          2.0
+        ],
+        [
+          3.0,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          1000000000000000.0,
+          1e-15
+        ]
+      ],
+      "mode": "max",
+      "output": [
+        2.0,
+        null,
+        null,
+        1000000000000000.0
+      ],
+      "dtype": "float64"
+    },
+    {
+      "operation": "static_envelope",
+      "values": [
+        [
+          1,
+          -4,
+          2
+        ],
+        [
+          -2,
+          3,
+          -8
+        ]
+      ],
+      "absolute": false,
+      "output": [
+        1.0,
+        3.0,
+        2.0
+      ],
+      "dtype": "float32",
+      "name": "test_envelope_max"
+    },
+    {
+      "operation": "static_envelope",
+      "values": [
+        [
+          1,
+          -4,
+          2
+        ],
+        [
+          -2,
+          3,
+          -8
+        ]
+      ],
+      "absolute": true,
+      "output": [
+        2.0,
+        4.0,
+        8.0
+      ],
+      "dtype": "float32",
+      "name": "test_envelope_absmax"
+    },
+    {
+      "operation": "static_envelope",
+      "values": [
+        [
+          null,
+          2,
+          -3
+        ],
+        [
+          4,
+          null,
+          -5
+        ]
+      ],
+      "absolute": false,
+      "output": [
+        null,
+        null,
+        -3.0
+      ],
+      "dtype": "float32",
+      "name": "test_envelope_max"
+    },
+    {
+      "operation": "static_envelope",
+      "values": [
+        [
+          null,
+          2,
+          -3
+        ],
+        [
+          4,
+          null,
+          -5
+        ]
+      ],
+      "absolute": true,
+      "output": [
+        null,
+        null,
+        5.0
+      ],
+      "dtype": "float32",
+      "name": "test_envelope_absmax"
+    },
+    {
+      "operation": "static_envelope",
+      "values": [
+        [
+          1.1234567890123,
+          1e-40,
+          1000000000000000.0
+        ]
+      ],
+      "absolute": false,
+      "output": [
+        1.1234568357467651,
+        9.99994610111476e-41,
+        999999986991104.0
+      ],
+      "dtype": "float32",
+      "name": "test_envelope_max"
+    },
+    {
+      "operation": "static_envelope",
+      "values": [
+        [
+          1.1234567890123,
+          1e-40,
+          1000000000000000.0
+        ]
+      ],
+      "absolute": true,
+      "output": [
+        1.1234568357467651,
+        9.99994610111476e-41,
+        999999986991104.0
+      ],
+      "dtype": "float32",
+      "name": "test_envelope_absmax"
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        0.0,
+        2.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 0,
+      "hi": 2,
+      "invert": false,
+      "output": [
+        true,
+        true
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        0.0,
+        2.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 0,
+      "hi": 2,
+      "invert": true,
+      "output": [
+        false,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        0.0,
+        2.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 1,
+      "hi": 3,
+      "invert": false,
+      "output": [
+        false,
+        true
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        0.0,
+        2.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 1,
+      "hi": 3,
+      "invert": true,
+      "output": [
+        true,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        0.0,
+        2.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 5,
+      "hi": 5,
+      "invert": false,
+      "output": [
+        false,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        0.0,
+        2.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 5,
+      "hi": 5,
+      "invert": true,
+      "output": [
+        true,
+        true
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        null,
+        1.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 0,
+      "hi": 2,
+      "invert": false,
+      "output": [
+        false,
+        true
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        null,
+        1.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 0,
+      "hi": 2,
+      "invert": true,
+      "output": [
+        true,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        null,
+        1.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 1,
+      "hi": 3,
+      "invert": false,
+      "output": [
+        false,
+        true
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        null,
+        1.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 1,
+      "hi": 3,
+      "invert": true,
+      "output": [
+        true,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        null,
+        1.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 5,
+      "hi": 5,
+      "invert": false,
+      "output": [
+        false,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        null,
+        1.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 5,
+      "hi": 5,
+      "invert": true,
+      "output": [
+        true,
+        true
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "point",
+      "values": [
+        0.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 0,
+      "hi": 2,
+      "invert": false,
+      "output": [
+        true,
+        true
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "point",
+      "values": [
+        0.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 0,
+      "hi": 2,
+      "invert": true,
+      "output": [
+        false,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "point",
+      "values": [
+        0.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 1,
+      "hi": 3,
+      "invert": false,
+      "output": [
+        true,
+        true
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "point",
+      "values": [
+        0.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 1,
+      "hi": 3,
+      "invert": true,
+      "output": [
+        false,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "point",
+      "values": [
+        0.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 5,
+      "hi": 5,
+      "invert": false,
+      "output": [
+        false,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "point",
+      "values": [
+        0.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 5,
+      "hi": 5,
+      "invert": true,
+      "output": [
+        true,
+        true
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "point",
+      "values": [
+        null,
+        null,
+        1.0,
+        2.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 0,
+      "hi": 2,
+      "invert": false,
+      "output": [
+        true,
+        true
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "point",
+      "values": [
+        null,
+        null,
+        1.0,
+        2.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 0,
+      "hi": 2,
+      "invert": true,
+      "output": [
+        false,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "point",
+      "values": [
+        null,
+        null,
+        1.0,
+        2.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 1,
+      "hi": 3,
+      "invert": false,
+      "output": [
+        true,
+        true
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "point",
+      "values": [
+        null,
+        null,
+        1.0,
+        2.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 1,
+      "hi": 3,
+      "invert": true,
+      "output": [
+        false,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "point",
+      "values": [
+        null,
+        null,
+        1.0,
+        2.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 5,
+      "hi": 5,
+      "invert": false,
+      "output": [
+        false,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "point",
+      "values": [
+        null,
+        null,
+        1.0,
+        2.0
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 5,
+      "hi": 5,
+      "invert": true,
+      "output": [
+        true,
+        true
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        [
+          3.0,
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          10.0
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 0,
+      "hi": 2,
+      "invert": false,
+      "output": [
+        false,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        [
+          3.0,
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          10.0
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 0,
+      "hi": 2,
+      "invert": true,
+      "output": [
+        true,
+        true
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        [
+          3.0,
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          10.0
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 1,
+      "hi": 3,
+      "invert": false,
+      "output": [
+        false,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        [
+          3.0,
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          10.0
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 1,
+      "hi": 3,
+      "invert": true,
+      "output": [
+        true,
+        true
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        [
+          3.0,
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          10.0
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 5,
+      "hi": 5,
+      "invert": false,
+      "output": [
+        true,
+        false
+      ]
+    },
+    {
+      "operation": "threshold",
+      "association": "cell",
+      "values": [
+        [
+          3.0,
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          10.0
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "lo": 5,
+      "hi": 5,
+      "invert": true,
+      "output": [
+        false,
+        true
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "platform": "Linux Qt offscreen; widget grab, not Windows or drag evidence",
+  "qt_version": "6.12.0",
+  "node_count": 445,
+  "element_count": 401,
+  "unchanged_boundary_nodes": [
+    226,
+    227
+  ],
+  "unchanged_disconnected_nodes": [
+    1001,
+    1002,
+    1003,
+    1004
+  ],
+  "checks": {
+    "preview_no_mutation": true,
+    "save_reopen_equal": true,
+    "native_export_reopen_equal": true
+  },
+  "seed_positions": {
+    "221": {
+      "before": [
+        100.0,
+        100.0,
+        0.0
+      ],
+      "after": [
+        100.0,
+        100.0,
+        1.0
+      ]
+    },
+    "222": {
+      "before": [
+        110.0,
+        100.0,
+        0.0
+      ],
+      "after": [
+        110.0,
+        100.0,
+        1.0
+      ]
+    }
+  },
+  "morph": {
+    "seed_count": 2,
+    "moved_count": 81,
+    "fixed_count": 21,
+    "measured_by": "rings",
+    "rings": 5,
+    "radius": null,
+    "fade": 1.25,
+    "shape": "dome",
+    "displacement": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "moved_node_count": 81,
+  "affected_element_count": 100,
+  "minimum_quality_before": 1.0,
+  "minimum_quality_after": 0.9997594319082287,
+  "stale_targets_count": 1
+}

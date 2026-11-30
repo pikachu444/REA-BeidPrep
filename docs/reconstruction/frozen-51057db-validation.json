@@ -1,0 +1,105 @@
+{
+  "source_commit": "51057db842cc2b382a7e93e681137870a9e426e9",
+  "frozen_worktree": true,
+  "native_library_built_from_this_source": true,
+  "whole_product_complete": false,
+  "scope_reduced": false,
+  "clean_primary_environment": true,
+  "environment": {
+    "python": "3.12.14",
+    "PySide6": "6.12.0",
+    "VTK": "9.7.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pyNastran_commit": "bcc47891a4eb2b426b1db1808cc970762d91ee33",
+    "source": "Fresh venv, declared GUI/CAD/reconstruction/dev dependencies; no inherited source repository site-packages .pth"
+  },
+  "test_runs": [
+    {
+      "junit_file": "checkpoint-51057db-full-tests.xml",
+      "sha256": "c59843973a510534540aa7b0ddb32ad3f986e614d7054a1a2c28f644fb68451c",
+      "cases": 4704,
+      "passed": 4424,
+      "failed": 20,
+      "skipped": 260,
+      "failures": [
+        "tests.test_analysis_cases::test_two_cases_undo_save_fresh_process_and_independent_exports",
+        "tests.test_edge_split_and_mesh_edits_d23_d25::test_incomplete_part_blocks_contact_surface_creation_resolution_and_export[dangling-node]",
+        "tests.test_edge_split_and_mesh_edits_d23_d25::test_incomplete_part_blocks_contact_surface_creation_resolution_and_export[blank-element-id]",
+        "tests.test_edge_split_and_mesh_edits_d23_d25::test_incomplete_part_tree_click_keeps_assignment_available[dangling-node]",
+        "tests.test_edge_split_and_mesh_edits_d23_d25::test_incomplete_part_tree_click_keeps_assignment_available[blank-element-id]",
+        "tests.test_element_deletion::test_deleting_last_card_row_still_rejects_an_interleaved_file_directive",
+        "tests.test_instance_references::test_source_archive_v4_migrates_but_current_format_requires_relations",
+        "tests.test_model_relations_host::test_source_import_menu_refreshes_real_document_tree_renderer_and_undo",
+        "tests.test_model_relations_host::test_prepared_mesh_menu_updates_geometry_staleness_reconnection_and_history",
+        "tests.test_node_merges::test_merge_does_not_drop_interleaved_file_directives_from_an_affected_card",
+        "tests.test_part_reassignment::test_moved_element_does_not_bypass_interleaved_file_directives",
+        "tests.test_prep_presentation::test_host_injects_late_dialog_and_task_overrides",
+        "tests.test_prepared_tet10_ui::test_explicit_tet10_inspect_adopt_single_undo_and_v6_reopen[hypermesh]",
+        "tests.test_prepared_tet10_ui::test_explicit_tet10_inspect_adopt_single_undo_and_v6_reopen[prepomax]",
+        "tests.test_prepared_tet10_ui::test_explicit_tet10_inspect_adopt_single_undo_and_v6_reopen[abaqus]",
+        "tests.test_prepared_tet10_ui::test_explicit_tet10_inspect_adopt_single_undo_and_v6_reopen[comsol]",
+        "tests.test_prepared_tet10_ui::test_explicit_tet10_inspect_adopt_single_undo_and_v6_reopen[nfx]",
+        "tests.test_prepared_tet10_ui::test_explicit_tet10_inspect_adopt_single_undo_and_v6_reopen[meshfree]",
+        "tests.test_prepared_tet10_ui::test_explicit_tet10_inspect_adopt_single_undo_and_v6_reopen[naksha]",
+        "tests.test_prepared_tet10_ui::test_explicit_tet10_inspect_adopt_single_undo_and_v6_reopen[beidprep]"
+      ],
+      "skip_reasons": {
+        "collection skipped": 7,
+        "Explicit CAELAB_STARTER/CAELAB_ENGINE required.": 1,
+        "could not import 'OCP': No module named 'OCP'": 217,
+        "could not import 'requests.structures': No module named 'requests'": 4,
+        "could not import 'sqlalchemy': No module named 'sqlalchemy'": 5,
+        "could not import 'bs4.element': No module named 'bs4'": 2,
+        "could not import 'frozendict': No module named 'frozendict'": 1,
+        "could not import 'pydantic.v1': No module named 'pydantic'": 2,
+        "Actual X11 file dialogs are checked in the native GUI environment": 1,
+        "Explicit CAELAB_STARTER/CAELAB_ENGINE required for the pinned real solver.": 2,
+        "Actual CAD inspection integration requires existing OCP and Gmsh test dependencies": 3,
+        "Actual CAD criteria integration requires existing OCP and Gmsh test dependencies": 2,
+        "Set CAELAB_MCPC/CAELAB_FASTMCP and CAELAB_MCP_PYTHON for the actual published-client check": 3,
+        "CalculiX executable unavailable": 1,
+        "Explicit installed Starter and Engine are required.": 2,
+        "Set CAELAB_STARTER and CAELAB_ENGINE explicitly to run the optional real solver oracle.": 3,
+        "Windows PowerShell launcher": 1,
+        "VTK Qt construction on this Linux build requires X11; native preview is checked in the X11 job": 2,
+        "Opt-in EGL rendering, separate from dataset tests": 1
+      },
+      "seconds": 471.857,
+      "reconstruction_subset": {
+        "cases": 1570,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "junit_file": "checkpoint-51057db-cad-tests.xml",
+      "sha256": "8fe85ee52081fc7e09ab109532f73e4518af53728d07142672eec38156e3cd70",
+      "cases": 76,
+      "passed": 76,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skip_reasons": {},
+      "seconds": 18.064
+    },
+    {
+      "junit_file": "checkpoint-51057db-cad-gui-tests.xml",
+      "sha256": "1d9fa8236b6d40d575b2fe21b4f4f9f114f00fe5b0537b8264efe7662fbd5ce6",
+      "cases": 43,
+      "passed": 43,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skip_reasons": {},
+      "seconds": 12.587
+    }
+  ],
+  "limitations": [
+    "Full-tree regression exposed20 failures;1570 reconstruction-subset cases all pass. These failures remain explicitly recorded and are being corrected in the working tree.",
+    "Missing OCP skips217 legacy CAD checks; remaining skip reasons are enumerated above.",
+    "Separate PythonOCC and patched public Netgen workers remain external dependencies.",
+    "Full original Windows GUI and same-platform throughput remain unverified.",
+    "Current347-entry coverage ledger leaves every full acceptance record OPEN."
+  ]
+}

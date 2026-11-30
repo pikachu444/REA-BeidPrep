@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "source": "Independently authored synthetic CAD; no vendor geometry or recovered code.",
+  "generator": "tests/reconstruction/cad/fixture_geometry.py make_fixture(variable_curved_plate/variable_plate/drafted_rib); mixed = fuse(variable_curved_plate, box(20,40,6,(60,0,0)))",
+  "construction": "Public OCCT primitives, Bezier supports and Boolean fusion. Independent midsurface worker emits the BREP and support-derived field.",
+  "checks": "Exact tapered plane formula and constant supports; curved fitted field coverage is measured only at these generated mesh centroids. No full source-solid or vendor equivalence claim.",
+  "records": [
+    {
+      "name": "mixed",
+      "geometry_sha256": "754727f476b323f30b4f61b887f2d87fcb3fcb6401aba535b9c52d23831e99a7",
+      "field_sha256": "498fa8340c05396a328e6c3254676e540db1bd011df04d698b061a737f7c9d82"
+    },
+    {
+      "name": "variable_plate",
+      "geometry_sha256": "9c1629f5645cdc9a1006098bd00f3059a9c43a24b1cda7ac2cfbcbcb1585bf6b",
+      "field_sha256": "e30e262b62c7ecc9afe2df00a8b261128565ff31f8cffd182a08a50ed9aaa2b0"
+    },
+    {
+      "name": "drafted_rib",
+      "geometry_sha256": "1703a2cb745a12dc1202c4c9f589db1529a39e10504a5c5a7839976d44020fbb",
+      "field_sha256": "8c596de1a5d09b49e761793f2a47bb3b9fb877649477409bbfae2af7b523a7fc"
+    }
+  ]
+}

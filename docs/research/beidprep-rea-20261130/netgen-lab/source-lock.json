@@ -1,0 +1,56 @@
+{
+  "upstream": {
+    "url": "https://github.com/NGSolve/netgen",
+    "tag": "v6.2.2608",
+    "commit": "96e5682f6ea43ba77ba3bb2ae4bb4bd1791f506e"
+  },
+  "patches": {
+    "url": "https://github.com/BeiderSim/beidprep-netgen-patches",
+    "commit": "eedfacf1d8981c9c757e88e3d114807c34d997bc",
+    "files": [
+      {
+        "path": "patches/0001-From_PyOCC-accept-TopoDS-subtypes.patch",
+        "sha256": "81f367001f7a6f918e16bdc9aad436ea2a8e4063140ada935471f6159d380657",
+        "git_blob_sha1": "6cc376700908803c95fa499c1e4d86f83762c47f"
+      },
+      {
+        "path": "patches/0002-GenericImprove-walk-face-elements-only.patch",
+        "sha256": "e326e73625bad4445586201dfa32aae67948e5d6fd18f4794b3c0764a86d2eb4",
+        "git_blob_sha1": "e568212298b7a292448bec8316326fad85a0844d"
+      },
+      {
+        "path": "patches/0003-skip-curvature-sizing-when-off.patch",
+        "sha256": "2a8764c0f6fdf98245515bee11cd90fee309870a3a19756e66f3febb58f89224",
+        "git_blob_sha1": "44fffed3eb70738598c8d058b0ddb013d6aa2a7c"
+      },
+      {
+        "path": "patches/0004-keep-caller-meshed-faces.patch",
+        "sha256": "3a32c1671fda2ea850e64c0599aefe4aa4f2d095556efa13dedbd028ceee5398",
+        "git_blob_sha1": "1fe9048d1cfa2de8f3430258fc5cfd03b8211436"
+      },
+      {
+        "path": "patches/0005-per-face-time-limit.patch",
+        "sha256": "7578ac740e0c259b6765318661a799e6afdf9d9d672e7ef44ecbd866c04ee274",
+        "git_blob_sha1": "66ff0775d2de55432d77baa97880e81f36a0586a"
+      },
+      {
+        "path": "patches/0006-illegal-triangle-table-once.patch",
+        "sha256": "b0f826f7660737b564d63402aea0ab958f1272c67e91365c2927383d18b2b9bb",
+        "git_blob_sha1": "2b306094ac00041f608161ee2c6f07cbadcbfd08"
+      },
+      {
+        "path": "patches/0007-face-properties-on-first-use.patch",
+        "sha256": "54492e239dd47851bea71c1fdef8a59840a1960c3a9cc03c57ae8397d8847074",
+        "git_blob_sha1": "e6def7bee2352aefd57be2cde61ac23617127b20"
+      },
+      {
+        "path": "patches/0008-faces-meshed-on-own-copies.patch",
+        "sha256": "e73362917498ca9d4b5f7df181ee7674205830b73c3a15510af888d9b640a08d",
+        "git_blob_sha1": "5a42b02db5ae1c006647537cc5268312937e70db"
+      }
+    ]
+  },
+  "occt_tested": "7.8.1",
+  "occt_public_patch_readme": "7.7.2",
+  "source_license": "LGPL-2.1"
+}

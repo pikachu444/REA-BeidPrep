@@ -1,0 +1,9 @@
+# Generated scientific evidence must retain exact bytes and fixed-width fields.
+*.caeprep -text -diff -whitespace
+*.png -text
+morph-demo/**/*.rad -text -whitespace
+morph-demo/**/*.inc -text -whitespace
+netgen-lab/**/*.step -text -whitespace
+netgen-lab/**/*.vol -text -whitespace
+netgen-lab/**/*.vtk -text -whitespace
+netgen-lab/**/*.mesh.json -text -whitespace

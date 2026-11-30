@@ -1,0 +1,132 @@
+{
+  "scope": "Independent installed product identity and coexistence; not complete BeidPrep functional parity or Windows installation acceptance",
+  "platform": "Linux; actual Qt processes and external CAD Python 3.10.22",
+  "original": {
+    "head": "8529bc2123289808a2729d63bc791ce7f6be3aea",
+    "working_tree_clean": true,
+    "remote_config_sha256": "397a25c32dc40245f2fdfd95103306174aeb6ebba56db98f6329f2c9476d5359",
+    "mutations_performed": false
+  },
+  "identity": {
+    "distribution": "beidprep-replica",
+    "launcher": "beidprep-replica",
+    "exe": "beidprep-replica.exe",
+    "portable_folder": "BeidPrep-Replica",
+    "source_venv": ".venv-beidprep-replica",
+    "windows_app_id": "CAELab.BeidPrepReplica",
+    "settings": "CAELab/BeidPrepReplica-{main,gallery,cad,runtime}[-profile]",
+    "data": "GenericDataLocation/CAELab/BeidPrepReplica",
+    "internal_namespace": "caelab_prep",
+    "shared_python_environment_supported": false,
+    "automatic_migration": false
+  },
+  "same_home_parallel_original_and_replica": {
+    "separate_settings": true,
+    "settings_names": [
+      "Prep-abaqus.conf",
+      "BeidPrepReplica-main-abaqus.conf"
+    ],
+    "replica_fallback_enabled": false,
+    "separate_live_ports": true,
+    "separate_documents": true,
+    "original_descriptor_overwrite": "rejected: FileExistsError",
+    "cross_token": "rejected: authentication_failed",
+    "original_exit": 0,
+    "replica_exit": 0,
+    "original_settings_unchanged": true,
+    "replica_survived_original_close": true
+  },
+  "adversarial_metadata": [
+    {
+      "case": "canonical",
+      "exit": 2,
+      "application_imported": false,
+      "metadata_preserved": true
+    },
+    {
+      "case": "missing-name",
+      "exit": 2,
+      "application_imported": false,
+      "metadata_preserved": true
+    },
+    {
+      "case": "blank-name",
+      "exit": 2,
+      "application_imported": false,
+      "metadata_preserved": true
+    },
+    {
+      "case": "missing-metadata",
+      "exit": 2,
+      "application_imported": false,
+      "metadata_preserved": true
+    }
+  ],
+  "foreign_namespace_injection": [
+    {
+      "case": "pth-foreign-source",
+      "exit": 2,
+      "foreign_imported": false
+    },
+    {
+      "case": "symlink-foreign-package",
+      "exit": 2,
+      "foreign_imported": false
+    }
+  ],
+  "external_cad_source_pinning": {
+    "runtime": "Python 3.10.22",
+    "conditions": "cwd and PYTHONPATH both contain a foreign same-name package; PYTHONSAFEPATH absent",
+    "checks": [
+      {
+        "module": "caelab_prep.reconstruction.cad",
+        "exit": 0,
+        "help_returned": true,
+        "foreign_imported": false
+      },
+      {
+        "module": "caelab_prep.reconstruction.cad.operation_worker",
+        "exit": 0,
+        "help_returned": true,
+        "foreign_imported": false
+      }
+    ]
+  },
+  "tests": [
+    {
+      "suite": "identity, portable and worker packaging, runner lifecycle, actual external CAD Qt workflow",
+      "passed": 89,
+      "skipped": 9,
+      "seconds": 19.08
+    },
+    {
+      "suite": "final identity, CLI, settings, themes, source launcher, runtime install/UI, fibre UI, presentations",
+      "passed": 96,
+      "skipped": 8,
+      "seconds": 48.53
+    },
+    {
+      "suite": "minimal wheel environment: CLI/core document/cards/cases/FILES (wheel+ijson+numpy+pytest; no Qt/SciPy)",
+      "passed": 200,
+      "seconds": 5.28
+    },
+    {
+      "suite": "independent measurement and region interaction review; actual OSMesa Qt/VTK",
+      "passed": 55,
+      "seconds": 12.9
+    }
+  ],
+  "test_notes": [
+    "Suites overlap; counts must not be added as distinct cases.",
+    "Windows-only installer execution and explicit optional external solver/Netgen cases remain skipped in these selected runs.",
+    "A stale runner test patched the former QStandardPaths import; updated it to the actual data_directory boundary and verified the runtime path.",
+    "Base wheel smoke found a real missing NumPy dependency on project save; NumPy is now a declared base dependency.",
+    "Official source/console launcher isolates parent and child Python paths. Direct python -m caelab_prep is an internal namespace entry and cannot override an already-selected original checkout."
+  ],
+  "windows_acceptance": {
+    "actual_dual_install_executed": false,
+    "powershell_executed": false,
+    "static_checks": "unique exe/shortcut/AppID; ownership and interpreter/metadata guards; no automatic associations; incomplete or foreign environments preserved"
+  },
+  "independent_review": "Two actual guard defects (missing interpreter and damaged metadata) were fixed and independently rechecked; no remaining blocker reported."
+}

@@ -1,0 +1,231 @@
+{
+  "repository": "https://github.com/OpenCourant/OpenCourant",
+  "commit": "b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592",
+  "scope": "Public reader identities only; source bodies are not bundled.",
+  "files": [
+    {
+      "path": "starter/source/materials/mat/check_mat_elem_prop_compatibility.F",
+      "blob": "f5afff8ddb844c90afcd79a0b70e66d7b1b59d75",
+      "sha256": "05b8c11ef00eea3db860e455bcbf782ab628e7d039b36a4ed7fc22fe99ddc4bf",
+      "bytes": 23994,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/check_mat_elem_prop_compatibility.F"
+    },
+    {
+      "path": "starter/source/materials/mat/hm_read_mat.F90",
+      "blob": "d9fabf9c3bc37aa1504f457be11de19a66bc1436",
+      "sha256": "f53240cecbcd5ff2a433458bc8f30bf85df6b3fd20256f6a71fcb72c958405f3",
+      "bytes": 80231,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/hm_read_mat.F90"
+    },
+    {
+      "path": "starter/source/materials/mat/mat000/hm_read_mat00.F",
+      "blob": "7b2ed2530addc2e0fbf4fe50308f1cbdf6245ed4",
+      "sha256": "5c26b041ae8aa37b584a52c27f39c559b4829316eb23b485b5d86d92f1bd54e0",
+      "bytes": 6547,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat000/hm_read_mat00.F"
+    },
+    {
+      "path": "starter/source/materials/mat/mat001/hm_read_mat01.F",
+      "blob": "522baf6bd26cf28e7dddea059053639ff4ffdc56",
+      "sha256": "359d1cd330937c7f543b83b47f2fa1b00325429f2155aa06006cffb9fc0469f2",
+      "bytes": 7076,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat001/hm_read_mat01.F"
+    },
+    {
+      "path": "starter/source/materials/mat/mat002/hm_read_mat02_jc.F90",
+      "blob": "fa710d088e09cab6b1e4fce8315f680403b5d17b",
+      "sha256": "2735ee670d9d6c4f087ac52ea004b22f03a08d34d7632412b10f5fb373c6d07a",
+      "bytes": 21873,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat002/hm_read_mat02_jc.F90"
+    },
+    {
+      "path": "starter/source/materials/mat/mat002/hm_read_mat02_predef.F90",
+      "blob": "af81f0ce14f9360d286276dceebb6dac405d0ff1",
+      "sha256": "2ed70f80057a52dd742ccb127d63f3fc702c8a8982733be2ebd44e6ddf2815f1",
+      "bytes": 19340,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat002/hm_read_mat02_predef.F90"
+    },
+    {
+      "path": "starter/source/materials/mat/mat002/hm_read_mat02_zerilli.F90",
+      "blob": "e21c4e06246d52e4c802e0313ba4f2231acd4cb8",
+      "sha256": "8ec230073298fb1c9c794a365e0be1c0aa653467e927a582ad2e657ed15e04b9",
+      "bytes": 18786,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat002/hm_read_mat02_zerilli.F90"
+    },
+    {
+      "path": "starter/source/materials/mat/mat004/hm_read_mat04.F",
+      "blob": "d3ae1d9f3ec78b376c24ef6668c6c9284a84e7a7",
+      "sha256": "63621632d62970f6701b349ae8d835193a5ffebb37d1d355975514231a599989",
+      "bytes": 16262,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat004/hm_read_mat04.F"
+    },
+    {
+      "path": "starter/source/materials/mat/mat006/hm_read_mat06.F",
+      "blob": "84433d2589735148e0fb995419bef712c6d36274",
+      "sha256": "b5c28cc74754c148e7db41f2c5071f48c01db3524d1eba66b71f7210fbd0197a",
+      "bytes": 10675,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat006/hm_read_mat06.F"
+    },
+    {
+      "path": "starter/source/materials/mat/mat006/hm_read_mat06_keps.F",
+      "blob": "0835512ec0b4fd46338cecfa682b46a567196eeb",
+      "sha256": "d473df3969db40da637b54e837745a2147156118c5889abd5be4af29f016b3e9",
+      "bytes": 12683,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat006/hm_read_mat06_keps.F"
+    },
+    {
+      "path": "starter/source/materials/mat/mat027/hm_read_mat27.F",
+      "blob": "6cf1d78b4cb3e63b416303def7b69a9f518d9cd8",
+      "sha256": "3967d4097f6a0cae358e6f936ae6d31c9512b88e11ff441b1dd1d8adaf823a89",
+      "bytes": 12631,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat027/hm_read_mat27.F"
+    },
+    {
+      "path": "starter/source/materials/mat/mat036/hm_read_mat36.F",
+      "blob": "f96ad5adc34a1560efad8ee72f182127378c1f18",
+      "sha256": "12251c0824f24151b56a5f7c0dadab6a4e8e3911b64000a8fdda46d3f07b2b33",
+      "bytes": 17490,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat036/hm_read_mat36.F"
+    },
+    {
+      "path": "starter/source/materials/mat/mat038/hm_read_mat38.F",
+      "blob": "1c8b2eae2e5f60ede4550aa6b1a93f927b60b56d",
+      "sha256": "4802a1987fc5a5f39bc5fca2a575001ee371470c2ebc115cdcb1e60d1e3e5dbf",
+      "bytes": 19505,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat038/hm_read_mat38.F"
+    },
+    {
+      "path": "starter/source/materials/mat/mat042/hm_read_mat42.F",
+      "blob": "aad6ff6581e61f325ca5a525a70fe51e765962fe",
+      "sha256": "c9e03bd7fa234e26e398544e5ff48bfb91b72201dfc4a9e478271c95d691b7dd",
+      "bytes": 14623,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat042/hm_read_mat42.F"
+    },
+    {
+      "path": "starter/source/materials/mat/mat043/hm_read_mat43.F",
+      "blob": "ca1b9b2aadc0e78422aded4500c8731d28062707",
+      "sha256": "4ba21d03a8284df75c97fd20c152ccdb660e2721501610e7d004e9e92a70540e",
+      "bytes": 13376,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat043/hm_read_mat43.F"
+    },
+    {
+      "path": "starter/source/materials/mat/mat044/hm_read_mat44.F",
+      "blob": "9e46de1b03033d4f9e081b73ef5d656e2434ed5f",
+      "sha256": "fe9e39db7033edb659e5abb83cd65b15c36a6a4f74eeb0a9e86023c9ce0e9bd5",
+      "bytes": 17090,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat044/hm_read_mat44.F"
+    },
+    {
+      "path": "starter/source/materials/mat/mat051/hm_read_mat51.F",
+      "blob": "48b3a1f514f6125d8e01e50df0d075c8313a81bb",
+      "sha256": "7bd180fc50d48918dfcc044d182e66e110af9d24a832cee90a3bb64941f48474",
+      "bytes": 67899,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat051/hm_read_mat51.F"
+    },
+    {
+      "path": "starter/source/materials/mat/mat051/hm_read_mat51_iform11.F",
+      "blob": "04e3add78539f42afd999f9ae6e15cf447f3a777",
+      "sha256": "97ed65c995df1c1ac1cb80e3dbc9eb92d702bca0f22bc5d258ba9bc11265d6de",
+      "bytes": 31636,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat051/hm_read_mat51_iform11.F"
+    },
+    {
+      "path": "starter/source/materials/mat/mat066/hm_read_mat66.F",
+      "blob": "3ea255dc3b3058ea14993192b6fe7dd0ce19bc02",
+      "sha256": "f291abc63633fd2d56000309cf7057710ba662d6e9f4f3e28695693514e0ee7c",
+      "bytes": 17972,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat066/hm_read_mat66.F"
+    },
+    {
+      "path": "starter/source/materials/mat/mat070/hm_read_mat70.F",
+      "blob": "af377bbcfbee3a4d793bf23345a98985f73c1211",
+      "sha256": "12629b3d225f494a69e912ea9ea3f9eb2f1881d9435ed06ef0050abf5923b058",
+      "bytes": 18642,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/materials/mat/mat070/hm_read_mat70.F"
+    },
+    {
+      "path": "starter/source/properties/beam/hm_read_prop03.F",
+      "blob": "29ecbe44dd97c401a20ba119fca4edb819b4e957",
+      "sha256": "3dcecb37ec210247374283a0759875422ebe229f6a18d3ff65ae87a70de6ac3b",
+      "bytes": 9703,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/properties/beam/hm_read_prop03.F"
+    },
+    {
+      "path": "starter/source/properties/beam/hm_read_prop18.F",
+      "blob": "c3bb7cb40857b6c2becbcdf1accc18a38af350a4",
+      "sha256": "7189239c33a32f7d3afa1f9e072504d9ec800d9b7db8650116109e4853b898d6",
+      "bytes": 44873,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/properties/beam/hm_read_prop18.F"
+    },
+    {
+      "path": "starter/source/properties/hm_read_properties.F",
+      "blob": "55001e54afbbef8fce390794f0092a9cbb346967",
+      "sha256": "0b2cad0cfbb8f1cd0a35e11d2c84b93b0b850aeb3ca8208901adfccba1e22993",
+      "bytes": 35599,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/properties/hm_read_properties.F"
+    },
+    {
+      "path": "starter/source/properties/shell/hm_read_prop01.F",
+      "blob": "801997006ab33055d1bc17d8bf7abb8d77962904",
+      "sha256": "492f276e5ae191f288336b80d2542c0ad355a90b8174d5264e94624d11b14531",
+      "bytes": 16374,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/properties/shell/hm_read_prop01.F"
+    },
+    {
+      "path": "starter/source/properties/shell/hm_read_prop09.F",
+      "blob": "7c0ab9365e728303d525d7263966e426bbdb544f",
+      "sha256": "66b897a146fef083c65fcac194924c85b82d84b38e0cc64c3ce7baf29cc6463e",
+      "bytes": 19029,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/properties/shell/hm_read_prop09.F"
+    },
+    {
+      "path": "starter/source/properties/shell/hm_read_prop11.F",
+      "blob": "6059de9dc17b77f9b2e559b33e3652dec7567dfa",
+      "sha256": "93bb2a6c4ee563ebe3b9034241455f678e1039bbdcc7b6e419d3c63c5efbf71c",
+      "bytes": 28570,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/properties/shell/hm_read_prop11.F"
+    },
+    {
+      "path": "starter/source/properties/solid/hm_read_prop14.F",
+      "blob": "307a9bfad58c479e07b4f44762c64e695073cdda",
+      "sha256": "9bf2fe2ab0c68062dd74a0c3b464db08c31b999574dde4c1307367c214c1747e",
+      "bytes": 32307,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/properties/solid/hm_read_prop14.F"
+    },
+    {
+      "path": "starter/source/properties/sph/hm_read_prop34.F",
+      "blob": "c87db7ea34f65d2cf97495d377e29988badba95c",
+      "sha256": "1a714ea03688db60901527e16e37de723ef799f7e61502ab29816ec50d0aae7a",
+      "bytes": 12436,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/properties/sph/hm_read_prop34.F"
+    },
+    {
+      "path": "starter/source/properties/spring/hm_read_prop13.F",
+      "blob": "466257810fb03c328ccd61d9d4dadbe079d3f5d5",
+      "sha256": "bc32368acce190d40be7e34f2737e3dd7d7dbb2e11092e3e9796f1cbcae77597",
+      "bytes": 67652,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/properties/spring/hm_read_prop13.F"
+    },
+    {
+      "path": "starter/source/properties/spring/hm_read_prop45.F",
+      "blob": "e4d9bf1a3797b39d83858ee493a63770b2a93b39",
+      "sha256": "89eae6ed4510f139e4a6f3b82fc6b96b120203e271deab813aeb3a2432b5c65f",
+      "bytes": 54633,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/properties/spring/hm_read_prop45.F"
+    },
+    {
+      "path": "starter/source/properties/thickshell/hm_read_prop20.F",
+      "blob": "3363804bad3a2aafbe5a576e0c6cd13ce52c6767",
+      "sha256": "7bacd59fa1755f43ed0ed62ecc7af0af171580cc2cc92bc8665dfe364fc25f80",
+      "bytes": 15326,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/properties/thickshell/hm_read_prop20.F"
+    },
+    {
+      "path": "starter/source/properties/void/hm_read_prop0.F",
+      "blob": "df540f917dfaefa8bcb896b31d3cd79a438152b9",
+      "sha256": "682f922330c8f449356f911267ef8d554037cdf1e4e80cd76f0005dc6a9c8385",
+      "bytes": 5977,
+      "url": "https://github.com/OpenCourant/OpenCourant/blob/b86362f3e70a24fd6bc0d7b0cfdfaf8dd810d592/starter/source/properties/void/hm_read_prop0.F"
+    }
+  ]
+}

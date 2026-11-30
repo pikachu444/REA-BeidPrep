@@ -1,0 +1,49 @@
+{
+  "scope": "CANDIDATE-026 independent application actions; static original interface observations, no original protected callable or license path executed.",
+  "original_modules": ["claude_actions_washers", "claude_actions_rivets"],
+  "observed_washer_contract": {
+    "action": "make_washers",
+    "one_body": true,
+    "defaults": {"d_min": 4, "d_max": 10, "pad": 3},
+    "ranges": {"d_min": [0.1, 1000], "d_max": [0.1, 1000], "pad": [0.01, 500]},
+    "before_approval": ["Check holes and fragments", "Count actual selected holes", "Do not edit geometry"],
+    "operation": "Exact CAD annular face partition before analysis meshing",
+    "commit": "One Undo entry",
+    "report": "Actual created regions and before/after face inventory"
+  },
+  "observed_rivet_contract": {
+    "action": "create_rivets",
+    "body_scope": "Two or more bodies; all bodies when omitted",
+    "defaults": {"d_min": 2, "d_max": 30, "axis_tol_deg": 10, "min_span": 0, "max_span": 20},
+    "ranges": {"d_min": [0.5, 200], "d_max": [0.5, 500], "axis_tol_deg": [0.1, 45], "min_span": [0, 500], "max_span": [0.5, 500]},
+    "operation": "RBE2 rim spiders and RBE2 shanks for meshed concentric hole groups",
+    "unmeshed": "Skip and count groups without complete rims",
+    "large_batch": "Original UI uses chunks of at most 100; every approved group must be accounted for",
+    "commit": "Original adapter states non-undoable"
+  },
+  "independent_design": {
+    "preparation": "Asynchronous read-only candidate creation in the existing isolated CAD worker runtime",
+    "approval": "Existing local read/write grants, handle checks and exact-argument approval including normalized parameters, actual counts and candidate SHA-256",
+    "washer_service": "reconstruction.cad.holes.make_washers then reconstruction.cad.archive.store_worker_result",
+    "rivet_services": ["reconstruction.connectors.cad.discover_cad_holes", "reconstruction.connectors.geometry.group_concentric", "reconstruction.connectors.bolts.bolt_plan", "reconstruction.connectors.service.adopt_plan"],
+    "rivet_undo_difference": "The independent native connector service supports a single Undo transaction for the complete approved batch.",
+    "fragment_difference": "Candidate construction verifies the exact annular area and rejects crossing boundaries or loose fragments. Original global fragment-count precheck is not established as equivalent.",
+    "failure_difference": "The independent washer service rejects the entire candidate when any requested ring crosses a boundary or overlaps; per-hole partial success reported by the original adapter is not implemented.",
+    "units": "Washer actions require explicit normalized mm CAD coordinates. Rivet discovery converts explicit CAD/model units to mm and writes centre coordinates in native model units.",
+    "mesh_scope": "Selected CAD bodies are scanned in full; native PART bindings contribute rim nodes only for their exact source hash and face scope. Partial body meshes remain in the unmeshed inventory. Multiple PARTs on the same exact hole contribute a union of real native node IDs."
+  },
+  "verification": {
+    "test_file": "tests/reconstruction/automation/test_tooling.py",
+    "actual_washer": "Read-only exact annulus candidate, radius 3 to 6, face count 1 to 2, preserved area pi*(100-9); approved native adoption, one Undo/Redo, project save/reopen, source bytes unchanged.",
+    "actual_cad_rivets": "Four bodies, three bound meshes: four holes, one ready group, one explicitly reported unmeshed group. Two partially meshed two-face bodies with split PART rims retain four holes and join both actual 16-node rims.",
+    "large_rivet_batch": {"groups": 101, "rbe2_cards": 303, "new_nodes": 202, "undo_transactions": 1, "rad_export_reopen": true},
+    "access_and_atomicity": ["Read grants", "Readonly write refusal", "Exact canonical candidate approval", "Owner busy", "Cancellation", "Stale document", "Reviewed counts mismatch", "Changed candidate asset after approval", "Approval spent on failed attempt", "Applied-plan replay", "Static worker allowlist"],
+    "combined_regression": {"passed": 216, "skipped": 0, "seconds": 55.43, "scope": "automation, connectors, CAD GUI and face-selection tests; actual optional Netgen runtime enabled"},
+    "additional_partial_body_test": {"passed": 1, "seconds": 3.95},
+    "published_mcp_client": {"test_file": "tests/test_mcp_tooling.py", "client": "FastMCP 3.4.11", "passed": 1, "seconds": 21.99, "path": "Published client CLI, stdio server, IPC owner, native local approval button, exact washer adoption, rivet card creation and Undo"},
+    "native_node_identity_review": {"test_file": "tests/reconstruction/connectors/test_node_identity_review.py", "passed": 8, "scope": "Identical/different duplicate coordinates in one NODE block, separate NODE cards and INCLUDE; four connector planning paths reject atomically, stale commit rejection, shared coordinate index"},
+    "memory": "Immutable native mesh snapshot streamed through json.dump; no detached full mutable mesh or whole JSON string. Connector batches build one native coordinate index shared by all rims.",
+    "original_windows_gui_verified": false,
+    "same_input_original_full_workflow_parity_verified": false
+  }
+}

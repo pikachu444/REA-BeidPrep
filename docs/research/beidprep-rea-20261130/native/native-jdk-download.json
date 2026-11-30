@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+  "path": "/workspace/scratch/643b46e1af33/beidprep-reconstruction/analysis/native-tools/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+  "bytes": 141362230,
+  "sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
+  "verified": true,
+  "seconds": 20.180924599000036
+}

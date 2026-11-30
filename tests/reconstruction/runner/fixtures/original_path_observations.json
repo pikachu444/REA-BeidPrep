@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "basis": {
+    "observation": "Own-input original pure function calls, Linux CPython 3.10.20, cp1252. Windows runtime and actual solver were not run.",
+    "character_encoding": "cp1252",
+    "actual_windows_executed": false,
+    "actual_solver_executed": false,
+    "original_function_code_sha256": {
+      "_breaks": "1463251fe0d8232c681b3451e9e97f20a3631f1803f21ddf7390bffd2ad96ffc",
+      "solver_path_problem": "c4d5efbe9b8ef09a5eed54861d5cf8427c85ea78e757027422f5b6900e7cd526",
+      "copy_fixes": "175f3c07dc25a7fa15fddba48e3db97917d5bc32a28fcc7d2a0fe768180d2e11",
+      "safe_folder": "87a209df64f5d260c0554f2ff937a4fd0ae3b6c8acd9c0252a6e6fd8d6c14b04",
+      "is_safe_folder": "5a77fdbf7a1ecfe7f281547194ecd6b03cc02ea1ff29ad9f4fe258baf76739f0"
+    },
+    "observation_sha256": "a18f77eae4f5f50478f23d43264ae378bcf65bf1396da31863d874cf241d29d3",
+    "product_boundary": "Default Linux execution does not apply this Windows code-page restriction. Safe path identity is the independent product root. Existing filename validation remains separate."
+  },
+  "character_cases": [
+    {
+      "case": "",
+      "input": "",
+      "breaks": false
+    },
+    {
+      "case": "ascii",
+      "input": "C:\\Own Runs\\case_1",
+      "breaks": false
+    },
+    {
+      "case": "space_amp_hash_percent",
+      "input": "C:\\Own & # % Runs\\case 1",
+      "breaks": false
+    },
+    {
+      "case": "latin_extended",
+      "input": "C:\\caf\u00e9\\\u00fcber",
+      "breaks": false
+    },
+    {
+      "case": "euro",
+      "input": "case_\u20ac",
+      "breaks": false
+    },
+    {
+      "case": "ligature",
+      "input": "case_\u0153",
+      "breaks": false
+    },
+    {
+      "case": "hebrew",
+      "input": "case_\u05d0",
+      "breaks": true
+    },
+    {
+      "case": "cyrillic",
+      "input": "case_\u0410",
+      "breaks": true
+    },
+    {
+      "case": "korean",
+      "input": "case_\ud55c",
+      "breaks": true
+    },
+    {
+      "case": "cjk",
+      "input": "case_\u4e2d",
+      "breaks": true
+    },
+    {
+      "case": "emoji",
+      "input": "case_U0001f600",
+      "breaks": false
+    },
+    {
+      "case": "combining_accent",
+      "input": "cafe\u0301",
+      "breaks": true
+    },
+    {
+      "case": "newline",
+      "input": "case\nname",
+      "breaks": false
+    },
+    {
+      "case": "nul",
+      "input": "case\u0000name",
+      "breaks": false
+    },
+    {
+      "case": "slash",
+      "input": "../outside",
+      "breaks": false
+    },
+    {
+      "case": "nonbreaking_space",
+      "input": "a\u00a0b",
+      "breaks": false
+    },
+    {
+      "case": "cp1252_undefined_control",
+      "input": "\u0081",
+      "breaks": true
+    }
+  ],
+  "path_cases": [
+    {
+      "case": "all_safe",
+      "paths": {
+        "run folder": "C:\\Own Runs",
+        "run name": "case_1",
+        "solver folder": "C:\\Solver"
+      },
+      "has_problem": false,
+      "bad_labels": [],
+      "original_copy_fixes": true,
+      "effective_fixable": false
+    },
+    {
+      "case": "only_run_folder",
+      "paths": {
+        "run folder": "C:\\\ud55c",
+        "run name": "case_1",
+        "solver folder": "C:\\Solver"
+      },
+      "has_problem": true,
+      "bad_labels": [
+        "run folder"
+      ],
+      "original_copy_fixes": true,
+      "effective_fixable": true
+    },
+    {
+      "case": "only_run_name",
+      "paths": {
+        "run folder": "C:\\Own",
+        "run name": "case_\ud55c",
+        "solver folder": "C:\\Solver"
+      },
+      "has_problem": true,
+      "bad_labels": [
+        "run name"
+      ],
+      "original_copy_fixes": false,
+      "effective_fixable": false
+    },
+    {
+      "case": "only_solver",
+      "paths": {
+        "run folder": "C:\\Own",
+        "run name": "case_1",
+        "solver folder": "C:\\\ud55c"
+      },
+      "has_problem": true,
+      "bad_labels": [
+        "solver folder"
+      ],
+      "original_copy_fixes": false,
+      "effective_fixable": false
+    },
+    {
+      "case": "folder_and_name",
+      "paths": {
+        "run folder": "C:\\\ud55c",
+        "run name": "case_\ud55c",
+        "solver folder": "C:\\Solver"
+      },
+      "has_problem": true,
+      "bad_labels": [
+        "run folder",
+        "run name"
+      ],
+      "original_copy_fixes": false,
+      "effective_fixable": false
+    },
+    {
+      "case": "all_bad_order",
+      "paths": {
+        "solver folder": "C:\\\ud55c",
+        "run name": "case_\ud55c",
+        "run folder": "C:\\\ud55c"
+      },
+      "has_problem": true,
+      "bad_labels": [
+        "solver folder",
+        "run name",
+        "run folder"
+      ],
+      "original_copy_fixes": false,
+      "effective_fixable": false
+    },
+    {
+      "case": "empty",
+      "paths": {},
+      "has_problem": false,
+      "bad_labels": [],
+      "original_copy_fixes": true,
+      "effective_fixable": false
+    },
+    {
+      "case": "omitted_name",
+      "paths": {
+        "run folder": "C:\\\ud55c"
+      },
+      "has_problem": true,
+      "bad_labels": [
+        "run folder"
+      ],
+      "original_copy_fixes": true,
+      "effective_fixable": true
+    },
+    {
+      "case": "false_values",
+      "paths": {
+        "run folder": null,
+        "run name": "",
+        "solver folder": 0
+      },
+      "has_problem": false,
+      "bad_labels": [],
+      "original_copy_fixes": true,
+      "effective_fixable": false
+    },
+    {
+      "case": "other_bad_label",
+      "paths": {
+        "unrelated": "C:\\\ud55c"
+      },
+      "has_problem": true,
+      "bad_labels": [
+        "unrelated"
+      ],
+      "original_copy_fixes": false,
+      "effective_fixable": false
+    },
+    {
+      "case": "none_folder_safe_name",
+      "paths": {
+        "run folder": null,
+        "run name": "case_1"
+      },
+      "has_problem": false,
+      "bad_labels": [],
+      "original_copy_fixes": true,
+      "effective_fixable": false
+    },
+    {
+      "case": "safe_non_ascii",
+      "paths": {
+        "run folder": "C:\\caf\u00e9",
+        "run name": "\u00fc & # %",
+        "solver folder": "C:\\\u0153"
+      },
+      "has_problem": false,
+      "bad_labels": [],
+      "original_copy_fixes": true,
+      "effective_fixable": false
+    }
+  ],
+  "original_preflight": [
+    {
+      "case": "safe",
+      "exception_type": "ExportReached",
+      "export_called": true,
+      "files_written": 0
+    },
+    {
+      "case": "bad_folder",
+      "exception_type": "SolverPathProblem",
+      "export_called": false,
+      "files_written": 0
+    },
+    {
+      "case": "bad_name",
+      "exception_type": "SolverPathProblem",
+      "export_called": false,
+      "files_written": 0
+    },
+    {
+      "case": "bad_solver",
+      "exception_type": "SolverPathProblem",
+      "export_called": false,
+      "files_written": 0
+    },
+    {
+      "case": "missing_name",
+      "exception_type": "ValueError",
+      "export_called": false,
+      "files_written": 0
+    }
+  ]
+}

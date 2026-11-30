@@ -1,0 +1,158 @@
+{
+  "scope": "Own authored curve inputs; unchanged original master_points code; no vendor curves/source body",
+  "cases": [
+    {
+      "name": "ordinary",
+      "strain": [
+        0,
+        0.001,
+        0.002,
+        0.004,
+        0.006
+      ],
+      "stress": [
+        0,
+        1,
+        1.8,
+        2.4,
+        3
+      ],
+      "modulus": 1000.0,
+      "prepared_strain": [
+        0.0,
+        0.001,
+        0.002,
+        0.004,
+        0.006
+      ],
+      "prepared_stress": [
+        0.0,
+        1.0,
+        1.8,
+        2.4,
+        3.0
+      ]
+    },
+    {
+      "name": "stress_noise",
+      "strain": [
+        0,
+        0.001,
+        0.002,
+        0.003,
+        0.004,
+        0.006
+      ],
+      "stress": [
+        0,
+        1,
+        1.9,
+        1.8,
+        3,
+        4
+      ],
+      "modulus": 1000.0,
+      "prepared_strain": [
+        0.0,
+        0.001,
+        0.002,
+        0.003,
+        0.006
+      ],
+      "prepared_stress": [
+        0.0,
+        1.0,
+        1.9,
+        1.8,
+        4.0
+      ]
+    },
+    {
+      "name": "post_peak",
+      "strain": [
+        0,
+        0.001,
+        0.002,
+        0.004,
+        0.006
+      ],
+      "stress": [
+        0,
+        1,
+        1.8,
+        3,
+        2.9
+      ],
+      "modulus": 1000.0,
+      "prepared_strain": [
+        0.0,
+        0.001,
+        0.002,
+        0.004
+      ],
+      "prepared_stress": [
+        0.0,
+        1.0,
+        1.8,
+        3.0
+      ]
+    },
+    {
+      "name": "toe",
+      "strain": [
+        0,
+        0.001,
+        0.004
+      ],
+      "stress": [
+        0,
+        0.7,
+        2
+      ],
+      "modulus": 1000.0,
+      "error": "ValueError"
+    },
+    {
+      "name": "all_elastic",
+      "strain": [
+        0,
+        0.001,
+        0.004
+      ],
+      "stress": [
+        0,
+        1,
+        4
+      ],
+      "modulus": 1000.0,
+      "error": "ValueError"
+    },
+    {
+      "name": "duplicate_knee",
+      "strain": [
+        0,
+        0.001,
+        0.002,
+        0.004
+      ],
+      "stress": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "modulus": 1000.0,
+      "prepared_strain": [
+        0.0,
+        0.002,
+        0.004
+      ],
+      "prepared_stress": [
+        0.0,
+        2.0,
+        3.0
+      ]
+    }
+  ],
+  "instrumentation_constants": 2
+}

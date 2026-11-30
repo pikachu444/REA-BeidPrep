@@ -1,0 +1,265 @@
+{
+  "scope": "Authored material/attachment values on a pinned public 12-node two-brick fixture; Starter parse and numeric echo, not Engine fracture or EOS physical equivalence. Duplicate EOS is a deliberate raw-input negative control rejected by the product adapter.",
+  "fixture": {
+    "name": "column_0000.rad",
+    "source_url": "https://raw.githubusercontent.com/loumalouomega/meshioplusplus/513c889ced573fc08ce8a1a6835120f99a501a48/tests/python/meshes/radioss_th/column/column_0000.rad",
+    "git_blob_sha1": "edf576d2ec2f923ff58dcbb0d09166fd24f6276e",
+    "sha256": "69267917141a2a187d871bcaf9180048b3ff31bb3f66108f17428d8dce041749",
+    "size": 2472
+  },
+  "binary_sha256": "0bbea37273656b270bea53cf756b115bcd5d9a8875a3c41283922a3b927719d1",
+  "cases": [
+    {
+      "case": "baseline",
+      "exit_code": 0,
+      "input_sha256": "ef9963c21d5a3e0512bce851002716c4fc59bb5186b2daae4de314c7804df57e",
+      "normal": true,
+      "stdout_sha256": "1bf731749b18d45d519ff21192cd7d608dc617fe744efdc7be0ebc4f643bfe27",
+      "out_files": [
+        "column_0000.out"
+      ],
+      "readback": {
+        "material_numbers": [
+          71
+        ],
+        "failure_models": [],
+        "failure_c3": [],
+        "eos_material_ids": [],
+        "eos_initial_pressure": [],
+        "eos_bulk_modulus": [],
+        "warning_ids": [],
+        "error_ids": []
+      },
+      "listing_sha256": "a839df1ca7f158e6ea0654ccc8ec380e6bcf011ebd42c922d21c399a856dd982",
+      "solver_commit": "cb760c206e346eff12161a2268b134ef9d48a4ef",
+      "expectations_passed": true
+    },
+    {
+      "case": "two_fail",
+      "exit_code": 0,
+      "input_sha256": "16ed30bac1d32026a1d60be7ee03bd7286247168caed1f248b0bfc448f8f82cb",
+      "normal": true,
+      "stdout_sha256": "97def2acedd96ec8b9bf41ec42a570a04b439db741f2ea55eeec290b91e85772",
+      "out_files": [
+        "column_0000.out"
+      ],
+      "readback": {
+        "material_numbers": [
+          71
+        ],
+        "failure_models": [
+          "BIQUAD",
+          "BIQUAD"
+        ],
+        "failure_c3": [
+          0.33,
+          0.44
+        ],
+        "eos_material_ids": [],
+        "eos_initial_pressure": [],
+        "eos_bulk_modulus": [],
+        "warning_ids": [],
+        "error_ids": []
+      },
+      "listing_sha256": "1509421afefc74c43399c2cca05e96022a7051cb4ea16e4db54d47c61e5f37b3",
+      "solver_commit": "cb760c206e346eff12161a2268b134ef9d48a4ef",
+      "expectations_passed": true
+    },
+    {
+      "case": "one_eos",
+      "exit_code": 0,
+      "input_sha256": "a733bf9741a6941b509549aabb81bbc30a70a9bf07fa6545abeaa3d32b76ac42",
+      "normal": true,
+      "stdout_sha256": "f9ae7d30005223c5c3914c3c575769eb3287275fcb6914c0dfb0ca186cbad3d3",
+      "out_files": [
+        "column_0000.out"
+      ],
+      "readback": {
+        "material_numbers": [
+          71
+        ],
+        "failure_models": [],
+        "failure_c3": [],
+        "eos_material_ids": [
+          71
+        ],
+        "eos_initial_pressure": [
+          0.012
+        ],
+        "eos_bulk_modulus": [
+          175.0
+        ],
+        "warning_ids": [],
+        "error_ids": []
+      },
+      "listing_sha256": "937821e9d345f198f4e1bde3e7adfe5e3e70aaf3c837ee60b6fb300ea70b569c",
+      "solver_commit": "cb760c206e346eff12161a2268b134ef9d48a4ef",
+      "expectations_passed": true
+    },
+    {
+      "case": "fail_and_eos",
+      "exit_code": 0,
+      "input_sha256": "261576584ae70f3b1b6a4a23578387a641da6f3220ff43fc8ba8a1a6bd82bc5a",
+      "normal": true,
+      "stdout_sha256": "a30381b9ccb40f3d7b9d4f86bcb92675d59646458c110c735330edb251d516af",
+      "out_files": [
+        "column_0000.out"
+      ],
+      "readback": {
+        "material_numbers": [
+          71
+        ],
+        "failure_models": [
+          "BIQUAD"
+        ],
+        "failure_c3": [
+          0.33
+        ],
+        "eos_material_ids": [
+          71
+        ],
+        "eos_initial_pressure": [
+          0.012
+        ],
+        "eos_bulk_modulus": [
+          175.0
+        ],
+        "warning_ids": [],
+        "error_ids": []
+      },
+      "listing_sha256": "c6db1594c5059193cb9656d68815d4806c6a309babb3b3d20aec4dda0a957875",
+      "solver_commit": "cb760c206e346eff12161a2268b134ef9d48a4ef",
+      "expectations_passed": true
+    },
+    {
+      "case": "wrong_fail_link",
+      "exit_code": 0,
+      "input_sha256": "ba64fffc084c54be11367ae83ab96eee6254f42243260fd1c548422b565adf8b",
+      "normal": false,
+      "stdout_sha256": "f44fc7e2223d375a5cd00f647751ac7e09b40d8b7ca4bf4e2f169b91fb6912f4",
+      "out_files": [
+        "column_0000.out"
+      ],
+      "readback": {
+        "material_numbers": [
+          71
+        ],
+        "failure_models": [],
+        "failure_c3": [],
+        "eos_material_ids": [],
+        "eos_initial_pressure": [],
+        "eos_bulk_modulus": [],
+        "warning_ids": [
+          3050
+        ],
+        "error_ids": []
+      },
+      "listing_sha256": "1bf6958a6b65d505f92cf82e2d15b29fbcddfeaa9aa7c12bcae3f445b5f535c3",
+      "solver_commit": "cb760c206e346eff12161a2268b134ef9d48a4ef",
+      "expectations_passed": true
+    },
+    {
+      "case": "wrong_eos_link",
+      "exit_code": 2,
+      "input_sha256": "142009dfe882228289c086c53bdc354216f13fa61cf46772421d9f1e88dba5fd",
+      "normal": false,
+      "stdout_sha256": "2d052791351abf348496cf837455f91397b028aa9d950271c444e8f98c12d0f3",
+      "out_files": [
+        "column_0000.out"
+      ],
+      "readback": {
+        "material_numbers": [
+          71
+        ],
+        "failure_models": [],
+        "failure_c3": [],
+        "eos_material_ids": [
+          72
+        ],
+        "eos_initial_pressure": [
+          0.012
+        ],
+        "eos_bulk_modulus": [
+          175.0
+        ],
+        "warning_ids": [],
+        "error_ids": [
+          1663
+        ]
+      },
+      "listing_sha256": "5fa4a478a38a5bfbc88b4bcee1bff1453432af3acafbab6abd0949879526b610",
+      "solver_commit": "cb760c206e346eff12161a2268b134ef9d48a4ef",
+      "expectations_passed": true
+    },
+    {
+      "case": "duplicate_eos_raw_control",
+      "exit_code": 0,
+      "input_sha256": "f33328b42d8327c24f02d7756c255b5a388eb6ec4452c3bf01ed3dc03a5aaaca",
+      "normal": true,
+      "stdout_sha256": "821a45382d23564067fbb84444ba52da491b183687a06227fb481c39f0f5da84",
+      "out_files": [
+        "column_0000.out"
+      ],
+      "readback": {
+        "material_numbers": [
+          71
+        ],
+        "failure_models": [],
+        "failure_c3": [],
+        "eos_material_ids": [
+          71,
+          71
+        ],
+        "eos_initial_pressure": [
+          0.012,
+          0.034
+        ],
+        "eos_bulk_modulus": [
+          175.0,
+          190.0
+        ],
+        "warning_ids": [],
+        "error_ids": []
+      },
+      "listing_sha256": "173179af12a7882306f3420f3b95f502d8590f0a6762848d7dfce2ad78e1ff83",
+      "solver_commit": "cb760c206e346eff12161a2268b134ef9d48a4ef",
+      "expectations_passed": true
+    },
+    {
+      "case": "included_material",
+      "exit_code": 0,
+      "input_sha256": "b4d884f78e3f6b1dd7098203adfbf736b1bd6443b596f51b0e56b160ba148e3a",
+      "normal": true,
+      "stdout_sha256": "f9f0921c53238895e4554aed006328108777b5ff86c240a131fa845977e8cecb",
+      "out_files": [
+        "column_0000.out"
+      ],
+      "readback": {
+        "material_numbers": [
+          71
+        ],
+        "failure_models": [
+          "BIQUAD"
+        ],
+        "failure_c3": [
+          0.33
+        ],
+        "eos_material_ids": [
+          71
+        ],
+        "eos_initial_pressure": [
+          0.012
+        ],
+        "eos_bulk_modulus": [
+          175.0
+        ],
+        "warning_ids": [],
+        "error_ids": []
+      },
+      "listing_sha256": "1378e651755e4c22dddc8a81727fb9ccb88c236ee0e82559c6b6bf4fb2bb6318",
+      "solver_commit": "cb760c206e346eff12161a2268b134ef9d48a4ef",
+      "include_sha256": "b59c7c7ce4042ae37f5696f631751f7bc3bf40bb2e019549928f71a3465fa109",
+      "expectations_passed": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-30",
+  "scope": "Actual small OCCT candidate ownership, Qt closure/GC, native adoption and published MCP approval; not a full suite or original Windows GUI equivalence claim.",
+  "files_sha256": {
+    "src/caelab_prep/reconstruction/cad/automation.py": "4f439f8178b6e4247e13eddb18915e1ae4bfbbb71c307404cd42e3b9eb712471",
+    "src/caelab_prep/reconstruction/automation/tooling.py": "907eefdac00203442859bdfb8fc1eb664f28c126c7ea6b908c50ce375ca0de69",
+    "tests/reconstruction/automation/test_tooling_lifetime.py": "3978caf05547d2c103a310dd3d28acddfb702a322203e724a072db7d650aada7",
+    "tests/test_mcp_tooling.py": "f92f3d9dcea9b4556d0ac851360d1aef9e6564cd59eaf6dcd983193f7c5af1d4"
+  },
+  "checks": {
+    "six_lifetime_cases": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 12.855,
+      "xml_name": "tooling-lifetime-final.xml",
+      "xml_sha256": "f68641558b4632eda56ae2aec635299437ab89958cff58230c93e52d1bacb368"
+    },
+    "published_mcp_and_two_rivet_batches": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 26.041,
+      "xml_name": "tooling-lifetime-final-api.xml",
+      "xml_sha256": "254c5105e82543957aa7cf92626b165337f3337b42f7d2cf44757c8db18e7fa4"
+    }
+  },
+  "contracts": [
+    "Pending or approved candidates do not expire or get count-trimmed.",
+    "In-flight CAD jobs retain their dialog until their native completion handler settles.",
+    "Completed pending candidates retain the workspace and adoption payload but no strong widget reference.",
+    "Applied/cancelled/failed/stale plans retain status/counts/digests and release native payloads and owned files.",
+    "A live mesh dialog independently leases its source workspace.",
+    "Preparation failure before a worker starts removes newly materialized inputs.",
+    "A cleanup failure after commit preserves applied status and is retried on later status inspection."
+  ],
+  "limitations": [
+    "Runtime cleanup PermissionError was injected only into own temporary candidate files.",
+    "Resource-pressure and original Windows whole-workflow parity were not evaluated by these small cases.",
+    "Generic completed mesh status is a generation receipt, not a live view of subsequent manual operations."
+  ]
+}

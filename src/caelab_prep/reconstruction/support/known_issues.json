@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "issues": [
+    {
+      "id": "P15",
+      "category": "Meshing",
+      "summary": "An initial surface mesh can include degenerate or extremely slender cells.",
+      "review_advice": "Review cell quality before adoption; compare local refinement and CAD cleanup, then inspect connectivity.",
+      "pdf_pages": [
+        102
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P82",
+      "category": "Cards",
+      "summary": "An empty enumerated field can appear as a selected option even though the solver still receives a blank.",
+      "review_advice": "Inspect the saved card text and the applicable solver default; explicitly set the intended value when needed.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P184",
+      "category": "Elements",
+      "summary": "The documented node-deletion checks can miss references from TETRA10 connectivity.",
+      "review_advice": "Audit all ten node positions in quadratic tetrahedra before deleting nodes, and check the exported connectivity.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P243",
+      "category": "Elements",
+      "summary": "Individual TETRA10 editing operations are documented as unavailable.",
+      "review_advice": "Check the supported editing operation before changing quadratic tetrahedra; retain a copy and compare the complete element set afterwards.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P270",
+      "category": "Program",
+      "summary": "Some right-side controls can be clipped with Windows display scaling at 150%.",
+      "review_advice": "Compare the affected controls at 100% or 125% scaling and suitable window sizes; verify that every required value is reachable and editable.",
+      "pdf_pages": [
+        106
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P320",
+      "category": "Export",
+      "summary": "The reference identifies a solver-side node-association problem when penalty and kinematic rigid walls coexist.",
+      "review_advice": "Review rigid-wall types and node sets in the solver input; use a small solver validation case when combining the two formulations.",
+      "pdf_pages": [
+        105
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P386",
+      "category": "Meshing",
+      "summary": "CAD edges much shorter than the requested mesh spacing can produce needle-shaped triangles.",
+      "review_advice": "Inspect short-edge regions and test a conservative equivalence tolerance on a copy; recheck connectivity and affected cell quality.",
+      "pdf_pages": [
+        102
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P406",
+      "category": "Export",
+      "summary": "Interior blank fields in Engine rows can shift the interpretation of later values after saving.",
+      "review_advice": "Compare field positions in the exported Engine input against its format; verify required defaults and run the solver's input check.",
+      "pdf_pages": [
+        105
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P422",
+      "category": "Meshing",
+      "summary": "Removing seed-list entries does not necessarily reset edge subdivision counts already applied.",
+      "review_advice": "Review the current count on each affected edge and regenerate a preview after explicitly changing the subdivision.",
+      "pdf_pages": [
+        103
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P456",
+      "category": "CAD import",
+      "summary": "Some CAD option lists have poor text visibility except at the hovered entry.",
+      "review_advice": "Inspect each option with keyboard navigation or pointer focus, and confirm the selected value before executing the operation.",
+      "pdf_pages": [
+        102
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P482",
+      "category": "Meshing",
+      "summary": "Curved midsurfaces can yield inverted or distorted quadrilateral cells.",
+      "review_advice": "Inspect orientation and shape quality on curved regions; compare a refined candidate and retain only a verified result.",
+      "pdf_pages": [
+        103
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P511",
+      "category": "Meshing",
+      "summary": "Washer configuration is documented as absent after a save-and-reopen cycle.",
+      "review_advice": "Record washer parameters separately and compare them after reopening before generating another mesh.",
+      "pdf_pages": [
+        103
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P519",
+      "category": "Midsurface",
+      "summary": "Midsurface extraction can have substantially longer runtime in the documented beta.",
+      "review_advice": "Record the geometry and elapsed time, allow the operation to settle, and distinguish a slow run from an actual failure.",
+      "pdf_pages": [
+        102
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P521",
+      "category": "Meshing",
+      "summary": "A multi-face midsurface preview can omit surface regions from its mesh.",
+      "review_advice": "Compare the CAD face inventory with generated cells and inspect every missing region before accepting the candidate.",
+      "pdf_pages": [
+        103
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P526",
+      "category": "Meshing",
+      "summary": "Sharp sheet corners can contain nearly collapsed mesh cells.",
+      "review_advice": "Inspect corner cells at useful zoom, check area and shape metrics, and keep a reproducible geometry-and-settings example.",
+      "pdf_pages": [
+        103
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P537",
+      "category": "Cards",
+      "summary": "Opening older Starter and Engine inputs together can lose the intended deck-version selection.",
+      "review_advice": "Confirm the declared version in both the source and editor before inserting cards or exporting a revised input.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P545",
+      "category": "Elements",
+      "summary": "Moving elements can create an additional block for the destination part, while missing-material warnings may be absent.",
+      "review_advice": "Review all destination-part blocks and their material assignments, then inspect the solver's validation output.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P546",
+      "category": "Elements",
+      "summary": "Gap filling can pause noticeably on very large meshes.",
+      "review_advice": "Record model size and timing, wait for the operation to finish, and verify the filled region before starting another edit.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P547",
+      "category": "Cards",
+      "summary": "Documented creation-form gaps include LAW19, LAW25/COMPSH, LAW28/HONEYCOMB, LAW5, MAT/JWL, LAW46, LAW62, LAW69, LAW79, LAW121 and MAT/XIA. Older versions can also omit LAW2.",
+      "review_advice": "Check the chosen law and solver version against the available form; preserve existing native text when a structured editor is unavailable.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P553",
+      "category": "Results",
+      "summary": "TH/INTER histories can identify six channels with generic var 1 through var 6 labels instead of physical variable names.",
+      "review_advice": "Match each channel to the solver's TH/INTER variable definition before interpreting or comparing a curve.",
+      "pdf_pages": [
+        105
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P556",
+      "category": "Fibre",
+      "summary": "Longitudinal-only calibration can overpredict transverse and off-axis response for softer matrices, including a documented heat-stabilised PA6 case.",
+      "review_advice": "Use independent 45-degree and transverse measurements when available, and compare predicted stiffness and failure against those curves.",
+      "pdf_pages": [
+        105
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P560",
+      "category": "Meshing",
+      "summary": "A reported washer operation can still leave no corresponding rings in the generated mesh.",
+      "review_advice": "Inspect actual cells around each intended fastener hole; check ring topology instead of relying on an operation message alone.",
+      "pdf_pages": [
+        103
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P564",
+      "category": "Meshing",
+      "summary": "Changing seeds beside accepted cells in a quad-only workflow can introduce degeneracy.",
+      "review_advice": "Recheck shared-edge conformity and affected quadrilaterals after reseeding, including the previously accepted neighboring region.",
+      "pdf_pages": [
+        103
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P569",
+      "category": "Midsurface",
+      "summary": "Some extracted midsurfaces contain geometrically invalid faces.",
+      "review_advice": "Inspect each reported face and validate the geometric result before sending it to a surface mesher.",
+      "pdf_pages": [
+        102
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P571",
+      "category": "Meshing",
+      "summary": "A bend strip narrower than the selected mesh spacing can generate sliver cells.",
+      "review_advice": "Measure the narrowest relevant strip and compare a locally finer mesh, checking both coverage and cell shape.",
+      "pdf_pages": [
+        103
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P574",
+      "category": "Meshing",
+      "summary": "Touching CAD surfaces without shared topological edges can mesh with disconnected interface nodes.",
+      "review_advice": "Verify shared CAD topology and mesh connectivity at the contact line; consider sewing or imprinting before remeshing.",
+      "pdf_pages": [
+        103
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P586",
+      "category": "Midsurface",
+      "summary": "A separate thin insert tube inside a boss opening can be omitted during midsurface extraction.",
+      "review_advice": "Inventory separate bodies before and after extraction and inspect the insert independently if it is missing.",
+      "pdf_pages": [
+        102
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P587",
+      "category": "Midsurface",
+      "summary": "Validation of stepped-thickness midsurfaces is limited beyond flat parallel thickness regions.",
+      "review_advice": "Inspect transitions for duplicate surfaces, gaps and thickness placement; validate a representative stepped feature before wider use.",
+      "pdf_pages": [
+        102
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P605",
+      "category": "Elements",
+      "summary": "Picking near a model silhouette can select a node hidden behind the visible surface.",
+      "review_advice": "Verify the highlighted node and its native identity before editing; isolate the intended region if the selection is ambiguous.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P608",
+      "category": "Cards",
+      "summary": "A new IMPVEL form can display an X direction without storing a direction value.",
+      "review_advice": "Select the intended direction explicitly and confirm its value in the native card before export.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P609",
+      "category": "Program",
+      "summary": "Attached accessibility or UI inspection software can coincide with an unresponsive application.",
+      "review_advice": "Reproduce with the minimum required external tools and record which integrations are active; preserve unsaved work before comparison runs.",
+      "pdf_pages": [
+        106
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P610",
+      "category": "Export",
+      "summary": "A missing-material export warning can appear more than once for a single operation.",
+      "review_advice": "Audit material assignments once against the actual parts and retain the export log so repeated messages are not mistaken for separate defects.",
+      "pdf_pages": [
+        105
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P611",
+      "category": "Program",
+      "summary": "Previously hidden CAD geometry can become visible again after reopening a .beid project.",
+      "review_advice": "Review body visibility after reopening and distinguish display changes from changes to the mesh or native input.",
+      "pdf_pages": [
+        106
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P612",
+      "category": "Fibre",
+      "summary": "The documented fibre export path rejects inputs containing TH/NODE or TH/RBODY histories.",
+      "review_advice": "Keep the original history definitions and validate the final solver copy if a workflow requires adding those histories after material export.",
+      "pdf_pages": [
+        105
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P613",
+      "category": "Elements",
+      "summary": "Node-picking mode can remain active after splitting elements.",
+      "review_advice": "Use Escape to end split picking, then confirm the selection mode before choosing elements for a subsequent operation.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P615",
+      "category": "Fibre",
+      "summary": "Supplying true stress data where engineering stress is expected can overstate post-yield material response.",
+      "review_advice": "Confirm the tensile-data convention and units; convert consistently when appropriate and retain the original measurements for comparison.",
+      "pdf_pages": [
+        105
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P617",
+      "category": "Fibre",
+      "summary": "The documented fibre workflow accepts TETRA4, TETRA10 and 8-node BRICK solids; parts containing shells, PENTA6 or other unsupported families are refused.",
+      "review_advice": "Inspect the full family inventory of each fibre part and separate incompatible cells while preserving their references.",
+      "pdf_pages": [
+        105
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P620",
+      "category": "Cards",
+      "summary": "The native-text panel may require horizontal scrolling to expose later columns.",
+      "review_advice": "Inspect the full width of each edited row and verify values near the right edge before saving.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P621",
+      "category": "Midsurface",
+      "summary": "Rounded pocket and collar regions can remain absent from sheet midsurfaces, including the documented beider_sheet example.",
+      "review_advice": "Compare the extracted surface with the source around curved transitions, and verify any repair for gaps and connectivity before export.",
+      "pdf_pages": [
+        102
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P623",
+      "category": "Elements",
+      "summary": "A manually folded triangle can escape the documented quality check.",
+      "review_advice": "After moving nodes, inspect signed orientation and local overlap as well as the reported shape-quality score.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P624",
+      "category": "Elements",
+      "summary": "Shell orientation can vary between neighboring midsurface faces.",
+      "review_advice": "Review normals across face boundaries and verify a consistent orientation using a chosen reference element.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P626",
+      "category": "Midsurface",
+      "summary": "The documented part3_gear_housing example has both unmeshed midsurface faces and a collapsed seam cell.",
+      "review_advice": "Check face-by-face coverage and seam quality separately; inspect free boundaries after any local repair.",
+      "pdf_pages": [
+        102
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P627",
+      "category": "Midsurface",
+      "summary": "Visibility controls on unmeshed thickness parts may not control their associated CAD faces.",
+      "review_advice": "Review CAD-body visibility separately from mesh-part visibility until elements have been generated.",
+      "pdf_pages": [
+        102
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P628",
+      "category": "Elements",
+      "summary": "An unused node can be visually occluded by a surface in front of it.",
+      "review_advice": "Rotate the view or isolate nearby geometry, and confirm unused-node status from connectivity before removing the node.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P642",
+      "category": "Meshing",
+      "summary": "Remeshing can be refused when numeric node or element references exist, or when nodes are shared across bodies.",
+      "review_advice": "Audit RBE2 links, node-group boundary conditions, sensors, element groups and shared boundaries before replacement; preserve and revalidate references that must be recreated.",
+      "pdf_pages": [
+        103,
+        163
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P644",
+      "category": "Export",
+      "summary": "The documented Windows solver workflow has limitations on non-ASCII paths and offers an alternative run location.",
+      "review_advice": "Check the solver executable, run directory and job name for path compatibility, and keep a traceable copy of inputs and outputs.",
+      "pdf_pages": [
+        105
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P645",
+      "category": "Meshing",
+      "summary": "Washer-adjacent faces can fail to mesh because of coarse subdivision or a ring reaching a face boundary; zero-area faces need separate interpretation.",
+      "review_advice": "Inspect spacing, ring clearance and face area before choosing refinement or revising the washer; verify actual positive-area coverage afterwards.",
+      "pdf_pages": [
+        103
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P646",
+      "category": "Results",
+      "summary": "Large-model animation can slow when deformation, contours, clipping and vectors are displayed together.",
+      "review_advice": "Compare playback with overlays enabled individually, and record model size, visible layers and display settings when investigating performance.",
+      "pdf_pages": [
+        105
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P650",
+      "category": "Meshing",
+      "summary": "Strong edge bias can prevent complete meshing of an adjacent face.",
+      "review_advice": "Compare a milder bias or additional edge subdivisions and inspect face coverage before adoption.",
+      "pdf_pages": [
+        103
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P671",
+      "category": "Midsurface",
+      "summary": "Drafted boss and gusset geometry can produce midsurface placement that differs from the usual convention even when face thickness values remain correct.",
+      "review_advice": "Review both surface placement and thickness on drafted details; check their influence on the intended structural idealization.",
+      "pdf_pages": [
+        102
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P673",
+      "category": "Meshing",
+      "summary": "Parts containing volume cells and retained surface shells require a family-specific deletion workflow.",
+      "review_advice": "Identify shell and solid families explicitly before deletion, then verify that solids, other parts and references remain intact.",
+      "pdf_pages": [
+        103
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P675",
+      "category": "Midsurface",
+      "summary": "Extremely narrow extracted faces can receive no surface elements.",
+      "review_advice": "Inspect thin features and mesh coverage individually; decide whether geometric repair or another idealization is appropriate.",
+      "pdf_pages": [
+        102
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P676",
+      "category": "Program",
+      "summary": "The fibre panel can obscure the view-orientation cube.",
+      "review_advice": "Use another available orientation control or reposition the panel, then verify the intended camera direction.",
+      "pdf_pages": [
+        106
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P680",
+      "category": "Meshing",
+      "summary": "The displayed tetrahedron-count estimate can reflect the standard engine even when fast filling is selected.",
+      "review_advice": "Treat the pre-run count as an estimate and use the generated mesh inventory for capacity and result comparisons.",
+      "pdf_pages": [
+        104
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    },
+    {
+      "id": "P681",
+      "category": "Meshing",
+      "summary": "Fast filling can produce a smaller limiting stable time step than the standard approach on some fine meshes.",
+      "review_advice": "Compare the worst cells and estimated time step for both candidates using the same material and geometry assumptions.",
+      "pdf_pages": [
+        103
+      ],
+      "scope": "upstream_documented_reference",
+      "replica_status": "not_inferred"
+    }
+  ]
+}

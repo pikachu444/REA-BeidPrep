@@ -1,0 +1,51 @@
+{
+  "scope": "One run per independent geometry on a shared host; no original application performance claim.",
+  "temporary_block_points": 65536,
+  "cases": [
+    {
+      "case": "cubic_lattice",
+      "candidates": 2146689,
+      "particles": 2146689,
+      "seconds": 0.11994101199888973,
+      "traced_peak_bytes": 103053903,
+      "output_bytes": 51520536,
+      "points_sha256": "52ab19449c3f481b16a6ad86f7946d2aefa61766fb5f711a28c3a1cdef680273"
+    },
+    {
+      "case": "sphere",
+      "candidates": 2248091,
+      "particles": 1072219,
+      "seconds": 0.07643668099990464,
+      "traced_peak_bytes": 51479267,
+      "output_bytes": 25733256,
+      "points_sha256": "102f3506d9b0b9cd23ae60517c56f85d9ffc75e9f1425edd11ec938102622e06"
+    },
+    {
+      "case": "projectile",
+      "candidates": 2113536,
+      "particles": 1380404,
+      "seconds": 0.05591558000014629,
+      "traced_peak_bytes": 66275264,
+      "output_bytes": 33129696,
+      "points_sha256": "3fb304b8390efabf50f31e677d49a1ab2abd19508ecb16d1d0dccbf909782b40"
+    }
+  ],
+  "schema_version": 1,
+  "recorded_date": "2026-11-30",
+  "validation": {
+    "sph_tests": 63,
+    "native_dialog_lifecycle_tests": 12,
+    "nasa_case_point_hashes_unchanged": 16,
+    "new_streaming_tests": 12,
+    "paths": [
+      "tests/reconstruction/sph",
+      "tests/reconstruction/test_native_lifecycle.py"
+    ]
+  },
+  "capacity": "No fixed candidate or axis count. Minimum additional allocations are checked against current OS/cgroup memory headroom; accepted cloud coordinates still reside in memory.",
+  "replay": "python scripts/reconstruction/benchmark_sph_streaming.py --output /tmp/sph-streaming.json",
+  "source_sha256": {
+    "src/caelab_prep/reconstruction/sph/geometry.py": "a23841ebf54f153aadbe539a04916c5324e740e52df44869c9df1dab422aac6c",
+    "src/caelab_prep/reconstruction/sph/bird.py": "cabff9e00f8aa48f08eef9d6803f3ede82a546f81bbe04c2ca54aa161f5069b9"
+  }
+}

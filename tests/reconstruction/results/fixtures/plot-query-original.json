@@ -1,0 +1,419 @@
+{
+  "kind": "Unchanged original parse_range,visible_y,fit_y,probe_at helpers; authored values and display transform stubs; no original GUI execution",
+  "constants": {
+    "_NUM": "[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?",
+    "PROBE_PX": 15
+  },
+  "fixtures": [
+    {
+      "operation": "parse",
+      "text": "",
+      "value": null,
+      "nonfinite_original": false
+    },
+    {
+      "operation": "parse",
+      "text": "auto",
+      "value": null,
+      "nonfinite_original": false
+    },
+    {
+      "operation": "parse",
+      "text": "AUTO",
+      "value": null,
+      "nonfinite_original": false
+    },
+    {
+      "operation": "parse",
+      "text": "0 \u2013 20",
+      "value": [
+        0.0,
+        20.0
+      ],
+      "nonfinite_original": false
+    },
+    {
+      "operation": "parse",
+      "text": "-2--1",
+      "value": [
+        -2.0,
+        -1.0
+      ],
+      "nonfinite_original": false
+    },
+    {
+      "operation": "parse",
+      "text": "\u22122 \u2013 \u22121",
+      "value": [
+        -2.0,
+        -1.0
+      ],
+      "nonfinite_original": false
+    },
+    {
+      "operation": "parse",
+      "text": "1e-3-2e-3",
+      "value": [
+        0.001,
+        0.002
+      ],
+      "nonfinite_original": false
+    },
+    {
+      "operation": "parse",
+      "text": "0 to 20",
+      "value": [
+        0.0,
+        20.0
+      ],
+      "nonfinite_original": false
+    },
+    {
+      "operation": "parse",
+      "text": "0,20",
+      "value": [
+        0.0,
+        20.0
+      ],
+      "nonfinite_original": false
+    },
+    {
+      "operation": "parse",
+      "text": "0 20",
+      "value": [
+        0.0,
+        20.0
+      ],
+      "nonfinite_original": false
+    },
+    {
+      "operation": "parse",
+      "text": "2 1",
+      "error": "ValueError"
+    },
+    {
+      "operation": "parse",
+      "text": "1 1",
+      "error": "ValueError"
+    },
+    {
+      "operation": "parse",
+      "text": "NaN 4",
+      "error": "ValueError"
+    },
+    {
+      "operation": "parse",
+      "text": "0;20",
+      "error": "ValueError"
+    },
+    {
+      "operation": "parse",
+      "text": "0:20",
+      "error": "ValueError"
+    },
+    {
+      "operation": "parse",
+      "text": "0 \u2013 1e999",
+      "value": null,
+      "nonfinite_original": true
+    },
+    {
+      "operation": "fit",
+      "y": [
+        0,
+        10,
+        100
+      ],
+      "xlim": [
+        0,
+        1
+      ],
+      "text": "-0.5 \u2013 10.5"
+    },
+    {
+      "operation": "fit",
+      "y": [
+        0,
+        0,
+        0
+      ],
+      "xlim": [
+        0,
+        2
+      ],
+      "text": "-0.05 \u2013 0.05"
+    },
+    {
+      "operation": "fit",
+      "y": [
+        5,
+        5,
+        5
+      ],
+      "xlim": [
+        0,
+        2
+      ],
+      "text": "4.75 \u2013 5.25"
+    },
+    {
+      "operation": "fit",
+      "y": [
+        -5,
+        -5,
+        -5
+      ],
+      "xlim": [
+        0,
+        2
+      ],
+      "text": "-5.25 \u2013 -4.75"
+    },
+    {
+      "operation": "fit",
+      "y": [
+        0,
+        10,
+        100
+      ],
+      "xlim": [
+        0.1,
+        0.9
+      ],
+      "text": null
+    },
+    {
+      "operation": "fit",
+      "y": [
+        -3,
+        2,
+        8
+      ],
+      "xlim": [
+        1,
+        2
+      ],
+      "text": "1.7 \u2013 8.3"
+    },
+    {
+      "operation": "probe",
+      "position": [
+        0,
+        0
+      ],
+      "pixel_ratio": 1.0,
+      "answer": [
+        7,
+        0
+      ],
+      "probes": [
+        [
+          7,
+          0
+        ]
+      ]
+    },
+    {
+      "operation": "probe",
+      "position": [
+        15,
+        0
+      ],
+      "pixel_ratio": 1.0,
+      "answer": [
+        7,
+        0
+      ],
+      "probes": [
+        [
+          7,
+          0
+        ]
+      ]
+    },
+    {
+      "operation": "probe",
+      "position": [
+        15.00001,
+        0
+      ],
+      "pixel_ratio": 1.0,
+      "answer": null,
+      "probes": []
+    },
+    {
+      "operation": "probe",
+      "position": [
+        18,
+        0
+      ],
+      "pixel_ratio": 1.0,
+      "answer": null,
+      "probes": []
+    },
+    {
+      "operation": "probe",
+      "position": [
+        100,
+        100
+      ],
+      "pixel_ratio": 1.0,
+      "answer": null,
+      "probes": []
+    },
+    {
+      "operation": "probe",
+      "position": [
+        20,
+        40
+      ],
+      "pixel_ratio": 1.0,
+      "answer": [
+        7,
+        2
+      ],
+      "probes": [
+        [
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "operation": "probe",
+      "position": [
+        21,
+        41
+      ],
+      "pixel_ratio": 1.0,
+      "answer": [
+        7,
+        2
+      ],
+      "probes": [
+        [
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "operation": "probe",
+      "position": [
+        0,
+        0
+      ],
+      "pixel_ratio": 2.0,
+      "answer": [
+        7,
+        0
+      ],
+      "probes": [
+        [
+          7,
+          0
+        ]
+      ]
+    },
+    {
+      "operation": "probe",
+      "position": [
+        15,
+        0
+      ],
+      "pixel_ratio": 2.0,
+      "answer": [
+        7,
+        0
+      ],
+      "probes": [
+        [
+          7,
+          0
+        ]
+      ]
+    },
+    {
+      "operation": "probe",
+      "position": [
+        15.00001,
+        0
+      ],
+      "pixel_ratio": 2.0,
+      "answer": [
+        7,
+        0
+      ],
+      "probes": [
+        [
+          7,
+          0
+        ]
+      ]
+    },
+    {
+      "operation": "probe",
+      "position": [
+        18,
+        0
+      ],
+      "pixel_ratio": 2.0,
+      "answer": [
+        7,
+        0
+      ],
+      "probes": [
+        [
+          7,
+          0
+        ]
+      ]
+    },
+    {
+      "operation": "probe",
+      "position": [
+        100,
+        100
+      ],
+      "pixel_ratio": 2.0,
+      "answer": null,
+      "probes": []
+    },
+    {
+      "operation": "probe",
+      "position": [
+        20,
+        40
+      ],
+      "pixel_ratio": 2.0,
+      "answer": [
+        7,
+        2
+      ],
+      "probes": [
+        [
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "operation": "probe",
+      "position": [
+        21,
+        41
+      ],
+      "pixel_ratio": 2.0,
+      "answer": [
+        7,
+        2
+      ],
+      "probes": [
+        [
+          7,
+          2
+        ]
+      ]
+    }
+  ]
+}

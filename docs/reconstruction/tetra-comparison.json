@@ -1,0 +1,338 @@
+{
+  "scope": "Independent rewrite and public patched Netgen, not original application GUI execution or throughput equivalence. Reference values are original numerical-stage observations; long_box/hollow_cube/sliver reference geometry required gate disabled. All product Fast calls keep gate enabled.",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "cases": [
+    {
+      "name": "right",
+      "input_points": 4,
+      "surface_triangles": 4,
+      "expected_volume": 0.16666666666666666,
+      "original_numerical_stages": {
+        "tetrahedra": 1,
+        "minimum_quality": 0.5
+      },
+      "independent_fast": {
+        "status": 0,
+        "tetrahedra": 1,
+        "seconds": 0.001153973999862501,
+        "minimum_quality": 0.49999999999999994
+      },
+      "public_netgen_standard": {
+        "tetrahedra": 1,
+        "engine": "netgen",
+        "netgen_version": "6.2.2608",
+        "runtime_prefix": "/workspace/scratch/643b46e1af33/beidprep-reconstruction/netgen-lab/patched-install",
+        "size": 1.1035533905932737,
+        "grading": 0.30000000000000004,
+        "optsteps3d": 10,
+        "extra_passes": 0,
+        "threads": 1,
+        "fast_quality_gate_applied": false,
+        "seconds": 0.18695861399919522,
+        "minimum_quality": 0.49999999999999994,
+        "volume": 0.16666666666666666,
+        "surface_coverage": 1.0,
+        "body_volumes": {
+          "1": 0.16666666666666666
+        }
+      }
+    },
+    {
+      "name": "regular",
+      "input_points": 4,
+      "surface_triangles": 4,
+      "expected_volume": 0.11785113019775793,
+      "original_numerical_stages": {
+        "tetrahedra": 1,
+        "minimum_quality": 0.9999999999999999
+      },
+      "independent_fast": {
+        "status": 0,
+        "tetrahedra": 1,
+        "seconds": 0.00023586199949932052,
+        "minimum_quality": 0.9999999999999998
+      },
+      "public_netgen_standard": {
+        "tetrahedra": 1,
+        "engine": "netgen",
+        "netgen_version": "6.2.2608",
+        "runtime_prefix": "/workspace/scratch/643b46e1af33/beidprep-reconstruction/netgen-lab/patched-install",
+        "size": 1.0,
+        "grading": 0.30000000000000004,
+        "optsteps3d": 10,
+        "extra_passes": 0,
+        "threads": 1,
+        "fast_quality_gate_applied": false,
+        "seconds": 0.38762512100038293,
+        "minimum_quality": 0.9999999999999998,
+        "volume": 0.1178511301977579,
+        "surface_coverage": 1.0,
+        "body_volumes": {
+          "1": 0.1178511301977579
+        }
+      }
+    },
+    {
+      "name": "cube",
+      "input_points": 8,
+      "surface_triangles": 12,
+      "expected_volume": 1.0,
+      "original_numerical_stages": {
+        "tetrahedra": 12,
+        "minimum_quality": 0.43301270189221924
+      },
+      "independent_fast": {
+        "status": 0,
+        "tetrahedra": 12,
+        "seconds": 0.002583520999905886,
+        "minimum_quality": 0.43301270189221924
+      },
+      "public_netgen_standard": {
+        "tetrahedra": 12,
+        "engine": "netgen",
+        "netgen_version": "6.2.2608",
+        "runtime_prefix": "/workspace/scratch/643b46e1af33/beidprep-reconstruction/netgen-lab/patched-install",
+        "size": 1.2071067811865477,
+        "grading": 0.30000000000000004,
+        "optsteps3d": 10,
+        "extra_passes": 0,
+        "threads": 1,
+        "fast_quality_gate_applied": false,
+        "seconds": 0.28584390000014537,
+        "minimum_quality": 0.4330127017339442,
+        "volume": 0.9999999999999999,
+        "surface_coverage": 1.0,
+        "body_volumes": {
+          "1": 1.0
+        }
+      }
+    },
+    {
+      "name": "long_box",
+      "input_points": 8,
+      "surface_triangles": 12,
+      "expected_volume": 3.0,
+      "original_numerical_stages": {
+        "tetrahedra": 12,
+        "minimum_quality": 0.19364916731037082
+      },
+      "independent_fast": {
+        "status": 4,
+        "tetrahedra": 0,
+        "seconds": 0.0016644380002617254,
+        "minimum_quality": 0.1936491673103708
+      },
+      "public_netgen_standard": {
+        "tetrahedra": 12,
+        "engine": "netgen",
+        "netgen_version": "6.2.2608",
+        "runtime_prefix": "/workspace/scratch/643b46e1af33/beidprep-reconstruction/netgen-lab/patched-install",
+        "size": 2.2897948137849755,
+        "grading": 0.30000000000000004,
+        "optsteps3d": 10,
+        "extra_passes": 0,
+        "threads": 1,
+        "fast_quality_gate_applied": false,
+        "seconds": 0.23080730800029414,
+        "minimum_quality": 0.19364916730296367,
+        "volume": 3.0000000000000004,
+        "surface_coverage": 1.0,
+        "body_volumes": {
+          "1": 3.0
+        }
+      }
+    },
+    {
+      "name": "translated_cube",
+      "input_points": 8,
+      "surface_triangles": 12,
+      "expected_volume": 1.0,
+      "original_numerical_stages": {
+        "tetrahedra": 12,
+        "minimum_quality": 0.43301270189221924
+      },
+      "independent_fast": {
+        "status": 0,
+        "tetrahedra": 12,
+        "seconds": 0.001992968999729783,
+        "minimum_quality": 0.43301270189221924
+      },
+      "public_netgen_standard": {
+        "tetrahedra": 12,
+        "engine": "netgen",
+        "netgen_version": "6.2.2608",
+        "runtime_prefix": "/workspace/scratch/643b46e1af33/beidprep-reconstruction/netgen-lab/patched-install",
+        "size": 1.2071067811865477,
+        "grading": 0.30000000000000004,
+        "optsteps3d": 10,
+        "extra_passes": 0,
+        "threads": 1,
+        "fast_quality_gate_applied": false,
+        "seconds": 0.2143283089999386,
+        "minimum_quality": 0.43301270022692123,
+        "volume": 1.0,
+        "surface_coverage": 1.0,
+        "body_volumes": {
+          "1": 1.0
+        }
+      }
+    },
+    {
+      "name": "concave_l_prism",
+      "input_points": 12,
+      "surface_triangles": 20,
+      "expected_volume": 3.0,
+      "original_numerical_stages": {
+        "tetrahedra": 18,
+        "minimum_quality": 0.30618621784789724
+      },
+      "independent_fast": {
+        "status": 0,
+        "tetrahedra": 20,
+        "seconds": 0.002168040000469773,
+        "minimum_quality": 0.23354968323033348
+      },
+      "public_netgen_standard": {
+        "tetrahedra": 24,
+        "engine": "netgen",
+        "netgen_version": "6.2.2608",
+        "runtime_prefix": "/workspace/scratch/643b46e1af33/beidprep-reconstruction/netgen-lab/patched-install",
+        "size": 1.418581544580562,
+        "grading": 0.30000000000000004,
+        "optsteps3d": 10,
+        "extra_passes": 0,
+        "threads": 1,
+        "fast_quality_gate_applied": false,
+        "seconds": 0.2327201560001413,
+        "minimum_quality": 0.29881924787499814,
+        "volume": 3.0,
+        "surface_coverage": 1.0,
+        "body_volumes": {
+          "1": 3.0
+        }
+      }
+    },
+    {
+      "name": "hollow_cube",
+      "input_points": 16,
+      "surface_triangles": 24,
+      "expected_volume": 0.875,
+      "original_numerical_stages": {
+        "tetrahedra": 75,
+        "minimum_quality": 0.10825317547305481
+      },
+      "independent_fast": {
+        "status": 3,
+        "tetrahedra": 0,
+        "seconds": 0.0024245739996331395,
+        "minimum_quality": 0
+      },
+      "public_netgen_standard": {
+        "tetrahedra": 36,
+        "engine": "netgen",
+        "netgen_version": "6.2.2608",
+        "runtime_prefix": "/workspace/scratch/643b46e1af33/beidprep-reconstruction/netgen-lab/patched-install",
+        "size": 0.9053300858899106,
+        "grading": 0.30000000000000004,
+        "optsteps3d": 10,
+        "extra_passes": 0,
+        "threads": 1,
+        "fast_quality_gate_applied": false,
+        "seconds": 0.24326295300033962,
+        "minimum_quality": 0.1740776559556978,
+        "volume": 0.875,
+        "surface_coverage": 1.0,
+        "body_volumes": {
+          "1": 0.875
+        }
+      }
+    },
+    {
+      "name": "disconnected_one_body",
+      "input_points": 8,
+      "surface_triangles": 8,
+      "expected_volume": 0.3333333333333333,
+      "original_numerical_stages": {
+        "tetrahedra": 2,
+        "minimum_quality": 0.5
+      },
+      "independent_fast": {
+        "status": 0,
+        "tetrahedra": 2,
+        "seconds": 0.00037355800031946274,
+        "minimum_quality": 0.49999999999999994
+      },
+      "public_netgen_standard": {
+        "tetrahedra": 2,
+        "engine": "netgen",
+        "netgen_version": "6.2.2608",
+        "runtime_prefix": "/workspace/scratch/643b46e1af33/beidprep-reconstruction/netgen-lab/patched-install",
+        "size": 1.1035533905932737,
+        "grading": 0.30000000000000004,
+        "optsteps3d": 10,
+        "extra_passes": 0,
+        "threads": 1,
+        "fast_quality_gate_applied": false,
+        "seconds": 0.23960214800081303,
+        "minimum_quality": 0.49999999999999994,
+        "volume": 0.3333333333333333,
+        "surface_coverage": 1.0,
+        "body_volumes": {
+          "1": 0.3333333333333333
+        }
+      }
+    },
+    {
+      "name": "sliver",
+      "input_points": 4,
+      "surface_triangles": 4,
+      "expected_volume": 1.6666666666666669e-06,
+      "original_numerical_stages": {
+        "tetrahedra": 1,
+        "minimum_quality": 8.66025403697836e-06
+      },
+      "independent_fast": {
+        "status": 4,
+        "tetrahedra": 0,
+        "seconds": 0.00036958300006517675,
+        "minimum_quality": 8.66025403697836e-06
+      },
+      "public_netgen_standard": {
+        "tetrahedra": 1,
+        "engine": "netgen",
+        "netgen_version": "6.2.2608",
+        "runtime_prefix": "/workspace/scratch/643b46e1af33/beidprep-reconstruction/netgen-lab/patched-install",
+        "size": 0.7500025000125,
+        "grading": 0.30000000000000004,
+        "optsteps3d": 10,
+        "extra_passes": 0,
+        "threads": 1,
+        "fast_quality_gate_applied": false,
+        "seconds": 0.215579842999432,
+        "minimum_quality": 8.66025403697836e-06,
+        "volume": 1.6666666666666662e-06,
+        "surface_coverage": 1.0,
+        "body_volumes": {
+          "1": 1.6666666666666669e-06
+        }
+      }
+    }
+  ],
+  "independent_delaunay_performance": [
+    {
+      "input_points": 1000,
+      "tetrahedra": 6338,
+      "seconds": 0.08078527799989388
+    },
+    {
+      "input_points": 10000,
+      "tetrahedra": 66441,
+      "seconds": 0.9147367720006514
+    }
+  ],
+  "batch_quality": {
+    "tetrahedra": 1000000,
+    "seconds": 0.10136211999997613,
+    "minimum_quality": 0.49999999999999994
+  }
+}

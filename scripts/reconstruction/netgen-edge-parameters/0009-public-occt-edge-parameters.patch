@@ -1,0 +1,49 @@
+--- a/libsrc/occ/python_occ_shapes.cpp
++++ b/libsrc/occ/python_occ_shapes.cpp
+@@ -1,4 +1,7 @@
+ #include <Geom_Curve.hxx>
++#include <BRepAdaptor_Curve.hxx>
++#include <GCPnts_UniformAbscissa.hxx>
++#include <GCPnts_AbscissaPoint.hxx>
+ #ifdef NG_PYTHON
+ #ifdef OCCGEOMETRY
+ 
+@@ -1640,6 +1643,38 @@
+                            return v;
+                            },
+                            "tangent at end-point")
++    // Public OCCT curve-discretization APIs; parameter results are normalized.
++    .def("UniformParameters", [] (const TopoDS_Edge & edge, int count) {
++        if (count < 2) throw py::value_error("At least two edge nodes are required");
++        BRepAdaptor_Curve curve(edge);
++        double first=curve.FirstParameter(), last=curve.LastParameter();
++        if (!(last > first)) throw py::value_error("Empty edge parameter interval");
++        GCPnts_UniformAbscissa points(curve, count);
++        if (!points.IsDone() || points.NbPoints() != count)
++          throw py::value_error("OCCT uniform edge discretization did not converge");
++        std::vector<double> result;
++        result.reserve(count-2);
++        for (int i=2; i<count; ++i)
++          result.push_back((points.Parameter(i)-first)/(last-first));
++        return result;
++      }, py::arg("node_count"), "Interior normalized parameters from OCCT UniformAbscissa")
++    .def("ArcLengthParameters", [] (const TopoDS_Edge & edge, const std::vector<double> & fractions) {
++        BRepAdaptor_Curve curve(edge);
++        double first=curve.FirstParameter(), last=curve.LastParameter();
++        if (!(last > first)) throw py::value_error("Empty edge parameter interval");
++        double length=GCPnts_AbscissaPoint::Length(curve);
++        if (!(length > 0)) throw py::value_error("Zero-length edge");
++        std::vector<double> result;
++        result.reserve(fractions.size());
++        for (double fraction : fractions) {
++          if (!std::isfinite(fraction) || fraction <= 0 || fraction >= 1)
++            throw py::value_error("Arc fraction must be strictly between zero and one");
++          GCPnts_AbscissaPoint point(curve, length*fraction, first);
++          if (!point.IsDone()) throw py::value_error("OCCT arc inversion did not converge");
++          result.push_back((point.Parameter()-first)/(last-first));
++        }
++        return result;
++      }, py::arg("fractions"), "Normalized parameters at requested normalized arc lengths")
+     .def_property_readonly("parameter_interval",
+                            [](const TopoDS_Edge & e) {
+                              double s0, s1;

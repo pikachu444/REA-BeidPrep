@@ -1,0 +1,3288 @@
+{
+  "fixtures": [
+    {
+      "name": "bcs_111 111",
+      "input": {
+        "keyword": "/BCS",
+        "id": 20,
+        "values": {
+          "Trarot": "111 111",
+          "grnd_ID": 1
+        }
+      },
+      "spec": {
+        "family": "/BCS",
+        "keyword": "/BCS",
+        "id": 20,
+        "title": "own fixture",
+        "kind": "support",
+        "nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          true,
+          true,
+          true
+        ],
+        "rot": [
+          true,
+          true,
+          true
+        ],
+        "code": "111 111",
+        "direction": null,
+        "rotation": false,
+        "tag": "",
+        "reverses": false,
+        "magnitude": 0.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 1: 4 nodes"
+      },
+      "instances": [
+        {
+          "encastre": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        [],
+        []
+      ]
+    },
+    {
+      "name": "bcs_100 010",
+      "input": {
+        "keyword": "/BCS",
+        "id": 20,
+        "values": {
+          "Trarot": "100 010",
+          "grnd_ID": 1
+        }
+      },
+      "spec": {
+        "family": "/BCS",
+        "keyword": "/BCS",
+        "id": 20,
+        "title": "own fixture",
+        "kind": "support",
+        "nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          true,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          true,
+          false
+        ],
+        "code": "100 010",
+        "direction": null,
+        "rotation": false,
+        "tag": "",
+        "reverses": false,
+        "magnitude": 0.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 1: 4 nodes"
+      },
+      "instances": [
+        {
+          "cone": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "arcstop": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "100 010"
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "bcs_001",
+      "input": {
+        "keyword": "/BCS",
+        "id": 20,
+        "values": {
+          "Trarot": "001",
+          "grnd_ID": 1
+        }
+      },
+      "spec": {
+        "family": "/BCS",
+        "keyword": "/BCS",
+        "id": 20,
+        "title": "own fixture",
+        "kind": "support",
+        "nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          true
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "001 000",
+        "direction": null,
+        "rotation": false,
+        "tag": "",
+        "reverses": false,
+        "magnitude": 0.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 1: 4 nodes"
+      },
+      "instances": [
+        {
+          "cone": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        [],
+        []
+      ]
+    },
+    {
+      "name": "bcs_101010",
+      "input": {
+        "keyword": "/BCS",
+        "id": 20,
+        "values": {
+          "Trarot": "101010",
+          "grnd_ID": 1
+        }
+      },
+      "spec": {
+        "family": "/BCS",
+        "keyword": "/BCS",
+        "id": 20,
+        "title": "own fixture",
+        "kind": "support",
+        "nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          true,
+          false,
+          true
+        ],
+        "rot": [
+          false,
+          true,
+          false
+        ],
+        "code": "101 010",
+        "direction": null,
+        "rotation": false,
+        "tag": "",
+        "reverses": false,
+        "magnitude": 0.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 1: 4 nodes"
+      },
+      "instances": [
+        {
+          "cone": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "arcstop": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "101 010"
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "bcs_000 000",
+      "input": {
+        "keyword": "/BCS",
+        "id": 20,
+        "values": {
+          "Trarot": "000 000",
+          "grnd_ID": 1
+        }
+      },
+      "spec": {
+        "family": "/BCS",
+        "keyword": "/BCS",
+        "id": 20,
+        "title": "own fixture",
+        "kind": "support",
+        "nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "000 000",
+        "direction": null,
+        "rotation": false,
+        "tag": "",
+        "reverses": false,
+        "magnitude": 0.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "it locks nothing (000 000)",
+        "group": "group 1: 4 nodes"
+      },
+      "instances": [
+        {},
+        [],
+        []
+      ]
+    },
+    {
+      "name": "/CLOAD_X",
+      "input": {
+        "keyword": "/CLOAD",
+        "id": 21,
+        "values": {
+          "Dir": "X",
+          "grnd_ID": 5,
+          "Fscale_y": -3,
+          "fct_ID_T": 1
+        }
+      },
+      "spec": {
+        "family": "/CLOAD",
+        "keyword": "/CLOAD",
+        "id": 21,
+        "title": "own fixture",
+        "kind": "force",
+        "nodes": [
+          1,
+          2
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": false,
+        "tag": "F",
+        "reverses": true,
+        "magnitude": 6.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 5: 2 nodes"
+      },
+      "instances": [
+        {
+          "arrow": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0
+            ]
+          }
+        },
+        [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "F \u00b1"
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "/CLOAD_YY",
+      "input": {
+        "keyword": "/CLOAD",
+        "id": 21,
+        "values": {
+          "Dir": "YY",
+          "grnd_ID": 5,
+          "Fscale_y": -3,
+          "fct_ID_T": 1
+        }
+      },
+      "spec": {
+        "family": "/CLOAD",
+        "keyword": "/CLOAD",
+        "id": 21,
+        "title": "own fixture",
+        "kind": "force",
+        "nodes": [
+          1,
+          2
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "rotation": true,
+        "tag": "M",
+        "reverses": true,
+        "magnitude": 6.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 5: 2 nodes"
+      },
+      "instances": [
+        {
+          "spin": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0
+            ]
+          }
+        },
+        [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "M \u00b1"
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "/IMPVEL_X",
+      "input": {
+        "keyword": "/IMPVEL",
+        "id": 21,
+        "values": {
+          "Dir": "X",
+          "grnd_ID": 5,
+          "Fscale_Y": -3,
+          "fct_ID_T": 1
+        }
+      },
+      "spec": {
+        "family": "/IMPVEL",
+        "keyword": "/IMPVEL",
+        "id": 21,
+        "title": "own fixture",
+        "kind": "motion",
+        "nodes": [
+          1,
+          2
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": false,
+        "tag": "v",
+        "reverses": true,
+        "magnitude": 6.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 5: 2 nodes"
+      },
+      "instances": [
+        {
+          "arrow_open": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0
+            ]
+          }
+        },
+        [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "v \u00b1"
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "/IMPVEL_YY",
+      "input": {
+        "keyword": "/IMPVEL",
+        "id": 21,
+        "values": {
+          "Dir": "YY",
+          "grnd_ID": 5,
+          "Fscale_Y": -3,
+          "fct_ID_T": 1
+        }
+      },
+      "spec": {
+        "family": "/IMPVEL",
+        "keyword": "/IMPVEL",
+        "id": 21,
+        "title": "own fixture",
+        "kind": "motion",
+        "nodes": [
+          1,
+          2
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "rotation": true,
+        "tag": "w",
+        "reverses": true,
+        "magnitude": 6.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 5: 2 nodes"
+      },
+      "instances": [
+        {
+          "spin": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0
+            ]
+          }
+        },
+        [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "\u03c9 \u00b1"
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "/IMPDISP_X",
+      "input": {
+        "keyword": "/IMPDISP",
+        "id": 21,
+        "values": {
+          "Dir": "X",
+          "grnd_ID": 5,
+          "Fscale_Y": -3,
+          "fct_ID_T": 1
+        }
+      },
+      "spec": {
+        "family": "/IMPDISP",
+        "keyword": "/IMPDISP",
+        "id": 21,
+        "title": "own fixture",
+        "kind": "motion",
+        "nodes": [
+          1,
+          2
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": false,
+        "tag": "d",
+        "reverses": true,
+        "magnitude": 6.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 5: 2 nodes"
+      },
+      "instances": [
+        {
+          "arrow_open": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0
+            ]
+          }
+        },
+        [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "d \u00b1"
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "/IMPDISP_YY",
+      "input": {
+        "keyword": "/IMPDISP",
+        "id": 21,
+        "values": {
+          "Dir": "YY",
+          "grnd_ID": 5,
+          "Fscale_Y": -3,
+          "fct_ID_T": 1
+        }
+      },
+      "spec": {
+        "family": "/IMPDISP",
+        "keyword": "/IMPDISP",
+        "id": 21,
+        "title": "own fixture",
+        "kind": "motion",
+        "nodes": [
+          1,
+          2
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "rotation": true,
+        "tag": "th",
+        "reverses": true,
+        "magnitude": 6.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 5: 2 nodes"
+      },
+      "instances": [
+        {
+          "spin": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0
+            ]
+          }
+        },
+        [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "\u03b8 \u00b1"
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "/GRAV_X",
+      "input": {
+        "keyword": "/GRAV",
+        "id": 21,
+        "values": {
+          "Dir": "X",
+          "grnd_ID": 5,
+          "FscaleY": -3,
+          "fct_IDT": 1
+        }
+      },
+      "spec": {
+        "family": "/GRAV",
+        "keyword": "/GRAV",
+        "id": 21,
+        "title": "own fixture",
+        "kind": "gravity",
+        "nodes": [
+          1,
+          2
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": false,
+        "tag": "g",
+        "reverses": true,
+        "magnitude": 6.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 5: 2 nodes"
+      },
+      "instances": [
+        {},
+        [],
+        []
+      ]
+    },
+    {
+      "name": "/GRAV_YY",
+      "input": {
+        "keyword": "/GRAV",
+        "id": 21,
+        "values": {
+          "Dir": "YY",
+          "grnd_ID": 5,
+          "FscaleY": -3,
+          "fct_IDT": 1
+        }
+      },
+      "spec": {
+        "family": "/GRAV",
+        "keyword": "/GRAV",
+        "id": 21,
+        "title": "own fixture",
+        "kind": "gravity",
+        "nodes": [
+          1,
+          2
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "rotation": true,
+        "tag": "g",
+        "reverses": true,
+        "magnitude": 6.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 5: 2 nodes"
+      },
+      "instances": [
+        {},
+        [],
+        []
+      ]
+    },
+    {
+      "name": "initial",
+      "input": {
+        "keyword": "/INIVEL/TRA",
+        "id": 22,
+        "values": {
+          "grnd_ID": 4,
+          "V_X": 3,
+          "V_Y": 4,
+          "V_Z": 0
+        }
+      },
+      "spec": {
+        "family": "/INIVEL",
+        "keyword": "/INIVEL/TRA",
+        "id": 22,
+        "title": "own fixture",
+        "kind": "initial",
+        "nodes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": [
+          0.6,
+          0.8,
+          0.0
+        ],
+        "rotation": false,
+        "tag": "v0",
+        "reverses": false,
+        "magnitude": 5.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 4: 6 nodes"
+      },
+      "instances": [
+        {
+          "arrow_dashed": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "dir": [
+              [
+                0.6,
+                0.8,
+                0.0
+              ],
+              [
+                0.6,
+                0.8,
+                0.0
+              ],
+              [
+                0.6,
+                0.8,
+                0.0
+              ],
+              [
+                0.6,
+                0.8,
+                0.0
+              ],
+              [
+                0.6,
+                0.8,
+                0.0
+              ],
+              [
+                0.6,
+                0.8,
+                0.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "v0"
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "initial_axis",
+      "input": {
+        "keyword": "/INIVEL/AXIS",
+        "id": 22,
+        "values": {
+          "grnd_ID": 1
+        }
+      },
+      "spec": {
+        "family": "/INIVEL",
+        "keyword": "/INIVEL/AXIS",
+        "id": 22,
+        "title": "own fixture",
+        "kind": "initial",
+        "nodes": [],
+        "xyz": [],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": null,
+        "rotation": false,
+        "tag": "v0",
+        "reverses": false,
+        "magnitude": 0.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "/INIVEL/AXIS: it turns about a frame's axis, which symbols stage 1 does not draw",
+        "group": ""
+      },
+      "instances": [
+        {},
+        [],
+        []
+      ]
+    },
+    {
+      "name": "pressure",
+      "input": {
+        "keyword": "/PLOAD",
+        "id": 23,
+        "values": {
+          "surf_ID": 10,
+          "fct_IDT": 1,
+          "Fscaley": -3
+        }
+      },
+      "spec": {
+        "family": "/PLOAD",
+        "keyword": "/PLOAD",
+        "id": 23,
+        "title": "own fixture",
+        "kind": "pressure",
+        "nodes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": null,
+        "rotation": false,
+        "tag": "p",
+        "reverses": true,
+        "magnitude": 6.0,
+        "seg_centres": [
+          [
+            0.5,
+            0.5,
+            0.0
+          ],
+          [
+            0.25,
+            0.0,
+            0.5
+          ]
+        ],
+        "seg_push": [
+          [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "seg_quads": [
+          [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        ],
+        "wall": {},
+        "refusal": "",
+        "group": "surface 10: 2 segments"
+      },
+      "instances": [
+        {
+          "arrow_end": {
+            "pos": [
+              [
+                0.5,
+                0.5,
+                0.0
+              ],
+              [
+                0.25,
+                0.0,
+                0.5
+              ]
+            ],
+            "dir": [
+              [
+                0.0,
+                -0.0,
+                1.0
+              ],
+              [
+                0.0,
+                -1.0,
+                0.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0
+            ]
+          }
+        },
+        [
+          [
+            0,
+            [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "p \u00b1"
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "bad_skew",
+      "input": {
+        "keyword": "/CLOAD",
+        "id": 24,
+        "values": {
+          "Dir": "X",
+          "grnd_ID": 1,
+          "skew_ID": 3
+        }
+      },
+      "spec": {
+        "family": "/CLOAD",
+        "keyword": "/CLOAD",
+        "id": 24,
+        "title": "own fixture",
+        "kind": "force",
+        "nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": false,
+        "tag": "F",
+        "reverses": false,
+        "magnitude": 1.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "its direction is in skew 3: local axes are not drawn in stage 1",
+        "group": "group 1: 4 nodes"
+      },
+      "instances": [
+        {},
+        [],
+        []
+      ]
+    },
+    {
+      "name": "missing_nodes",
+      "input": {
+        "keyword": "/CLOAD",
+        "id": 25,
+        "values": {
+          "Dir": "X",
+          "grnd_ID": 2
+        }
+      },
+      "spec": {
+        "family": "/CLOAD",
+        "keyword": "/CLOAD",
+        "id": 25,
+        "title": "own fixture",
+        "kind": "force",
+        "nodes": [
+          3,
+          4
+        ],
+        "xyz": [
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing": 1,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": false,
+        "tag": "F",
+        "reverses": false,
+        "magnitude": 1.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 2: 2 nodes (1 not in the model)"
+      },
+      "instances": [
+        {
+          "arrow": {
+            "pos": [
+              [
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0
+            ]
+          }
+        },
+        [
+          [
+            0,
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            "F"
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "gene",
+      "input": {
+        "keyword": "/CLOAD",
+        "id": 26,
+        "values": {
+          "Dir": "Z",
+          "grnd_ID": 3
+        }
+      },
+      "spec": {
+        "family": "/CLOAD",
+        "keyword": "/CLOAD",
+        "id": 26,
+        "title": "own fixture",
+        "kind": "force",
+        "nodes": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "xyz": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rotation": false,
+        "tag": "F",
+        "reverses": false,
+        "magnitude": 1.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 3: 4 nodes"
+      },
+      "instances": [
+        {
+          "arrow": {
+            "pos": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "dir": [
+              [
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        [
+          [
+            0,
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "F"
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "box",
+      "input": {
+        "keyword": "/CLOAD",
+        "id": 27,
+        "values": {
+          "Dir": "Y",
+          "grnd_ID": 6
+        }
+      },
+      "spec": {
+        "family": "/CLOAD",
+        "keyword": "/CLOAD",
+        "id": 27,
+        "title": "own fixture",
+        "kind": "force",
+        "nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "rotation": false,
+        "tag": "F",
+        "reverses": false,
+        "magnitude": 1.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "",
+        "group": "group 6: 4 nodes"
+      },
+      "instances": [
+        {
+          "arrow": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "card": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "F"
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "zero_curve",
+      "input": {
+        "keyword": "/CLOAD",
+        "id": 28,
+        "values": {
+          "Dir": "X",
+          "grnd_ID": 1,
+          "fct_ID_T": 2
+        }
+      },
+      "spec": {
+        "family": "/CLOAD",
+        "keyword": "/CLOAD",
+        "id": 28,
+        "title": "own fixture",
+        "kind": "force",
+        "nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": null,
+        "rotation": false,
+        "tag": "",
+        "reverses": false,
+        "magnitude": 0.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "function 2 is zero everywhere: the card applies nothing",
+        "group": "group 1: 4 nodes"
+      },
+      "instances": [
+        {},
+        [],
+        []
+      ]
+    },
+    {
+      "name": "missing_curve",
+      "input": {
+        "keyword": "/CLOAD",
+        "id": 29,
+        "values": {
+          "Dir": "X",
+          "grnd_ID": 1,
+          "fct_ID_T": 999
+        }
+      },
+      "spec": {
+        "family": "/CLOAD",
+        "keyword": "/CLOAD",
+        "id": 29,
+        "title": "own fixture",
+        "kind": "force",
+        "nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": null,
+        "rotation": false,
+        "tag": "",
+        "reverses": false,
+        "magnitude": 0.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "function 999 is not defined in the deck",
+        "group": "group 1: 4 nodes"
+      },
+      "instances": [
+        {},
+        [],
+        []
+      ]
+    },
+    {
+      "name": "missing_group",
+      "input": {
+        "keyword": "/CLOAD",
+        "id": 30,
+        "values": {
+          "Dir": "X",
+          "grnd_ID": 999
+        }
+      },
+      "spec": {
+        "family": "/CLOAD",
+        "keyword": "/CLOAD",
+        "id": 30,
+        "title": "own fixture",
+        "kind": "force",
+        "nodes": [],
+        "xyz": [],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": false,
+        "tag": "F",
+        "reverses": false,
+        "magnitude": 1.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {},
+        "refusal": "node group 999 is not defined in the deck",
+        "group": ""
+      },
+      "instances": [
+        {},
+        [],
+        []
+      ]
+    },
+    {
+      "name": "PLANE",
+      "input": {
+        "keyword": "/RWALL/PLANE",
+        "id": 31,
+        "values": {
+          "X_M": 0,
+          "Y_M": 0,
+          "Z_M": 0,
+          "X_M1": 0,
+          "Y_M1": 0,
+          "Z_M1": 2,
+          "X_M2": 0,
+          "Y_M2": 2,
+          "Z_M2": 0,
+          "phi": 4,
+          "grnd_ID_1": 1
+        }
+      },
+      "spec": {
+        "family": "/RWALL",
+        "keyword": "/RWALL/PLANE",
+        "id": 31,
+        "title": "own fixture",
+        "kind": "wall",
+        "nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": null,
+        "rotation": false,
+        "tag": "",
+        "reverses": false,
+        "magnitude": 0.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {
+          "type": "PLANE",
+          "M": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "refusal": "",
+        "group": "group 1: 4 nodes"
+      },
+      "instances": [
+        {
+          "arrow": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "scale": [
+              1.0
+            ],
+            "card": [
+              0
+            ]
+          }
+        },
+        [],
+        []
+      ]
+    },
+    {
+      "name": "PARAL",
+      "input": {
+        "keyword": "/RWALL/PARAL",
+        "id": 31,
+        "values": {
+          "X_M": 0,
+          "Y_M": 0,
+          "Z_M": 0,
+          "X_M1": 0,
+          "Y_M1": 0,
+          "Z_M1": 2,
+          "X_M2": 0,
+          "Y_M2": 2,
+          "Z_M2": 0,
+          "phi": 4,
+          "grnd_ID_1": 1
+        }
+      },
+      "spec": {
+        "family": "/RWALL",
+        "keyword": "/RWALL/PARAL",
+        "id": 31,
+        "title": "own fixture",
+        "kind": "wall",
+        "nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": null,
+        "rotation": false,
+        "tag": "",
+        "reverses": false,
+        "magnitude": 0.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {
+          "type": "PARAL",
+          "M": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "M1": [
+            0.0,
+            0.0,
+            2.0
+          ],
+          "M2": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "refusal": "",
+        "group": "group 1: 4 nodes"
+      },
+      "instances": [
+        {
+          "arrow": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "scale": [
+              1.0
+            ],
+            "card": [
+              0
+            ]
+          }
+        },
+        [],
+        []
+      ]
+    },
+    {
+      "name": "CYL",
+      "input": {
+        "keyword": "/RWALL/CYL",
+        "id": 31,
+        "values": {
+          "X_M": 0,
+          "Y_M": 0,
+          "Z_M": 0,
+          "X_M1": 0,
+          "Y_M1": 0,
+          "Z_M1": 2,
+          "X_M2": 0,
+          "Y_M2": 2,
+          "Z_M2": 0,
+          "phi": 4,
+          "grnd_ID_1": 1
+        }
+      },
+      "spec": {
+        "family": "/RWALL",
+        "keyword": "/RWALL/CYL",
+        "id": 31,
+        "title": "own fixture",
+        "kind": "wall",
+        "nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": null,
+        "rotation": false,
+        "tag": "",
+        "reverses": false,
+        "magnitude": 0.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {
+          "type": "CYL",
+          "M": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diameter": 4.0
+        },
+        "refusal": "",
+        "group": "group 1: 4 nodes"
+      },
+      "instances": [
+        {
+          "arrow": {
+            "pos": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "dir": [
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "scale": [
+              1.0
+            ],
+            "card": [
+              0
+            ]
+          }
+        },
+        [],
+        []
+      ]
+    },
+    {
+      "name": "SPHER",
+      "input": {
+        "keyword": "/RWALL/SPHER",
+        "id": 31,
+        "values": {
+          "X_M": 0,
+          "Y_M": 0,
+          "Z_M": 0,
+          "X_M1": 0,
+          "Y_M1": 0,
+          "Z_M1": 2,
+          "X_M2": 0,
+          "Y_M2": 2,
+          "Z_M2": 0,
+          "phi": 4,
+          "grnd_ID_1": 1
+        }
+      },
+      "spec": {
+        "family": "/RWALL",
+        "keyword": "/RWALL/SPHER",
+        "id": 31,
+        "title": "own fixture",
+        "kind": "wall",
+        "nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "xyz": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "missing": 0,
+        "tra": [
+          false,
+          false,
+          false
+        ],
+        "rot": [
+          false,
+          false,
+          false
+        ],
+        "code": "",
+        "direction": null,
+        "rotation": false,
+        "tag": "",
+        "reverses": false,
+        "magnitude": 0.0,
+        "seg_centres": [],
+        "seg_push": [],
+        "seg_quads": [],
+        "wall": {
+          "type": "SPHER",
+          "M": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "diameter": 4.0
+        },
+        "refusal": "",
+        "group": "group 1: 4 nodes"
+      },
+      "instances": [
+        {},
+        [],
+        []
+      ]
+    }
+  ],
+  "source_mesh": {
+    "1": [
+      0,
+      0,
+      0
+    ],
+    "2": [
+      1,
+      0,
+      0
+    ],
+    "3": [
+      1,
+      1,
+      0
+    ],
+    "4": [
+      0,
+      1,
+      0
+    ],
+    "5": [
+      0,
+      0,
+      1
+    ],
+    "6": [
+      1,
+      1,
+      1
+    ]
+  },
+  "source_parts": {
+    "7": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "8": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "base_cards": [
+    {
+      "keyword": "/GRNOD/NODE",
+      "id": 1,
+      "values": {},
+      "lines": [
+        "         1         2         3         4"
+      ]
+    },
+    {
+      "keyword": "/GRNOD/NODE",
+      "id": 2,
+      "values": {},
+      "lines": [
+        "         3         4        99"
+      ]
+    },
+    {
+      "keyword": "/GRNOD/GENE",
+      "id": 3,
+      "values": {},
+      "lines": [
+        "         2         5"
+      ]
+    },
+    {
+      "keyword": "/GRNOD/PART",
+      "id": 4,
+      "values": {},
+      "lines": [
+        "         7         8"
+      ]
+    },
+    {
+      "keyword": "/GRNOD/GRNOD",
+      "id": 5,
+      "values": {},
+      "lines": [
+        "         1        -2         2"
+      ]
+    },
+    {
+      "keyword": "/SURF/SEG",
+      "id": 10,
+      "values": {},
+      "lines": [
+        "       101         1         2         3         4",
+        "       102         1         2         5         0"
+      ]
+    },
+    {
+      "keyword": "/FUNCT",
+      "id": 1,
+      "values": {
+        "rows": [
+          {
+            "X": 0,
+            "Y": 0
+          },
+          {
+            "X": 1,
+            "Y": -2
+          },
+          {
+            "X": 2,
+            "Y": 3
+          }
+        ]
+      },
+      "lines": []
+    },
+    {
+      "keyword": "/FUNCT",
+      "id": 2,
+      "values": {
+        "rows": [
+          {
+            "X": 0,
+            "Y": 0
+          },
+          {
+            "X": 1,
+            "Y": 0
+          }
+        ]
+      },
+      "lines": []
+    },
+    {
+      "keyword": "/BOX/RECTA",
+      "id": 9,
+      "values": {
+        "X_p1": 0,
+        "Y_p1": 0,
+        "Z_p1": 0,
+        "X_p2": 1,
+        "Y_p2": 1,
+        "Z_p2": 0
+      },
+      "lines": []
+    },
+    {
+      "keyword": "/GRNOD/BOX",
+      "id": 6,
+      "values": {},
+      "lines": [
+        "         9"
+      ]
+    }
+  ],
+  "provenance": {
+    "method": "Own numerical inputs evaluated by original symbol reader and instance functions; independently implemented product equations. No original code included.",
+    "fixtures": 27,
+    "note": "Refusal wording is not compared; all support axes are displayed instead of the original last-axis overwrite."
+  }
+}

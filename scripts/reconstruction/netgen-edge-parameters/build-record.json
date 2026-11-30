@@ -1,0 +1,51 @@
+{
+  "date_utc": "2026-11-30",
+  "upstream_commit": "96e5682f6ea43ba77ba3bb2ae4bb4bd1791f506e",
+  "patch_commit": "eedfacf1d8981c9c757e88e3d114807c34d997bc",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "python": "3.12.14",
+  "packages": {
+    "netgen-mesher": "6.2.2608",
+    "netgen-occt": "7.8.1",
+    "netgen-occt-devel": "7.8.1",
+    "numpy": "2.5.5",
+    "cmake": "4.4.5",
+    "ninja": "1.13.2"
+  },
+  "cmake_flags": {
+    "CMAKE_BUILD_TYPE": "Release",
+    "USE_SUPERBUILD": "ON",
+    "USE_GUI": "OFF",
+    "USE_PYTHON": "ON",
+    "USE_OCC": "ON",
+    "USE_NATIVE_ARCH": "OFF",
+    "BUILD_STUB_FILES": "OFF",
+    "USE_MPI": "OFF"
+  },
+  "successful_build_parallel_level": 2,
+  "source_patch_count": 9,
+  "independent_wrapper": {
+    "path": "0009-public-occt-edge-parameters.patch",
+    "sha256": "0a72f407e35c4685e795b9f268ea473e5eef7493b11d831bd0c16abc712a2160",
+    "license": "LGPL-2.1",
+    "api": [
+      "Edge.UniformParameters",
+      "Edge.ArcLengthParameters"
+    ]
+  },
+  "build_success": true,
+  "install_success": true,
+  "source_diff_sha256": "4221cb0092a141bf15ac33e64e0e0da83bb75fa869070355ae4cba2bc64a7e50",
+  "binary_sha256": {
+    "patched-install/lib/libnglib.so": "8f0c785b70331a4c82f02d5b62f619ed023f512390faae60fb04f6f83da72f65",
+    "patched-install/lib/libngcore.so": "8f79415d86fd458f986707ff9ad76dc747f88372ed945c28905d2adf224f5813"
+  },
+  "comparison": {
+    "original_pythonocc": "7.7.2",
+    "rebuilt_public_occt": "7.8.1",
+    "seed_cases": 27,
+    "maximum_parameter_absolute_error": 1.6653345369377348e-16,
+    "tolerance": 2e-12,
+    "comparison_scope": "Normalized parameters and XYZ positions; not whole-application equivalence"
+  }
+}

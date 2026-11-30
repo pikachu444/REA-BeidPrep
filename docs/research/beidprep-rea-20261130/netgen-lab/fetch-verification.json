@@ -1,0 +1,18 @@
+{
+  "upstream_commit": "96e5682f6ea43ba77ba3bb2ae4bb4bd1791f506e",
+  "patch_commit": "eedfacf1d8981c9c757e88e3d114807c34d997bc",
+  "patch_sha256_verified": true,
+  "applied_in_order": [
+    "patches/0001-From_PyOCC-accept-TopoDS-subtypes.patch",
+    "patches/0002-GenericImprove-walk-face-elements-only.patch",
+    "patches/0003-skip-curvature-sizing-when-off.patch",
+    "patches/0004-keep-caller-meshed-faces.patch",
+    "patches/0005-per-face-time-limit.patch",
+    "patches/0006-illegal-triangle-table-once.patch",
+    "patches/0007-face-properties-on-first-use.patch",
+    "patches/0008-faces-meshed-on-own-copies.patch"
+  ],
+  "submodules": [
+    "98e50b702d9ab784ec918399aaa20adcfd1af9a9 external_dependencies/pybind11 (98e50b7)"
+  ]
+}

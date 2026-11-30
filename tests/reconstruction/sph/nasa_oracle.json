@@ -1,0 +1,310 @@
+{
+  "scope": "Original numeric bytecode opcode-preserving private oracle; independent implementation comparison only. No original UI or solver/force validation.",
+  "original_code_sha256": "0adf9be1c93dec4485f52b6c145592e2556236fc0287e85878398a8e4b192987",
+  "rows": [
+    {
+      "case": "5-3332",
+      "count": 72548,
+      "original_points_sha256": "95fec9747e76d31e7087e5d1c6a28dcd4b7bea1ffd5bc2007b6940483fba48a4",
+      "bbox": [
+        [
+          -46.5,
+          -46.5,
+          1.0
+        ],
+        [
+          46.5,
+          46.5,
+          301.0
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3333",
+      "count": 70956,
+      "original_points_sha256": "55d77b1900be64655d21e2a4c54247b30f097d1838b6a097b8ce11346ba624ba",
+      "bbox": [
+        [
+          -43.5,
+          -43.5,
+          1.0
+        ],
+        [
+          43.5,
+          43.5,
+          313.0
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3334",
+      "count": 71428,
+      "original_points_sha256": "96be315adc6ddc2fdfecb8ca54780d4997a44c5249909503126e059b81b2a316",
+      "bbox": [
+        [
+          -43.5,
+          -43.5,
+          1.0
+        ],
+        [
+          43.5,
+          43.5,
+          307.0
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3374",
+      "count": 41176,
+      "original_points_sha256": "1e71fd74f234b68481a0d75af508503da758b408682592d99960276d9504075a",
+      "bbox": [
+        [
+          -51.940450000000006,
+          -51.940450000000006,
+          1.0
+        ],
+        [
+          51.94045,
+          51.94045,
+          215.92600000000002
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3375",
+      "count": 41156,
+      "original_points_sha256": "c557efd6e25850df6583f8821ba7b72c95b93012a2f11f2e9580c811be90437e",
+      "bbox": [
+        [
+          -51.9854,
+          -51.9854,
+          1.0
+        ],
+        [
+          51.9854,
+          51.9854,
+          216.112
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3376",
+      "count": 41176,
+      "original_points_sha256": "074d57a536b20d5953ed5abea9dd31e8b257ef7ad3a168e9034ace58d3936cac",
+      "bbox": [
+        [
+          -51.924499999999995,
+          -51.924499999999995,
+          1.0
+        ],
+        [
+          51.9245,
+          51.9245,
+          215.85999999999999
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3329",
+      "count": 71020,
+      "original_points_sha256": "1c150f680e1ac28a35f846dbe9f8e88fbc181e5e6b8dc98e02a4c097f7124b4e",
+      "bbox": [
+        [
+          -46.5,
+          -46.5,
+          1.0
+        ],
+        [
+          46.5,
+          46.5,
+          283.0
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3330",
+      "count": 71052,
+      "original_points_sha256": "3e7168b7303971af4c5b96fc01ab925b5aa7e0809b30b338b040ecc3f08f72e6",
+      "bbox": [
+        [
+          -46.5,
+          -46.5,
+          1.0
+        ],
+        [
+          46.5,
+          46.5,
+          289.0
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3331",
+      "count": 73828,
+      "original_points_sha256": "a025caa4c378bee03a3d4a77a5d2bf3fc86d420b8a9feb51f2b0214903c6c58e",
+      "bbox": [
+        [
+          -46.5,
+          -46.5,
+          1.0
+        ],
+        [
+          46.5,
+          46.5,
+          295.0
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3371",
+      "count": 41176,
+      "original_points_sha256": "1e71fd74f234b68481a0d75af508503da758b408682592d99960276d9504075a",
+      "bbox": [
+        [
+          -51.940450000000006,
+          -51.940450000000006,
+          1.0
+        ],
+        [
+          51.94045,
+          51.94045,
+          215.92600000000002
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3372",
+      "count": 41172,
+      "original_points_sha256": "b69df49335a545ce511e6a445dd4e2b5a45ffa201f7999fd85f4fcd1ed2632a1",
+      "bbox": [
+        [
+          -51.969449999999995,
+          -51.969449999999995,
+          1.0
+        ],
+        [
+          51.96945,
+          51.96945,
+          216.046
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3373",
+      "count": 41176,
+      "original_points_sha256": "074d57a536b20d5953ed5abea9dd31e8b257ef7ad3a168e9034ace58d3936cac",
+      "bbox": [
+        [
+          -51.924499999999995,
+          -51.924499999999995,
+          1.0
+        ],
+        [
+          51.9245,
+          51.9245,
+          215.85999999999999
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3325",
+      "count": 34320,
+      "original_points_sha256": "6c5702647b79e630990f861736f5587f8d1749f2a22afd28b968e00e1dee9160",
+      "bbox": [
+        [
+          -45.13705,
+          -45.13705,
+          1.0
+        ],
+        [
+          45.137049999999995,
+          45.137049999999995,
+          156.64499999999998
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3326",
+      "count": 34320,
+      "original_points_sha256": "6c5702647b79e630990f861736f5587f8d1749f2a22afd28b968e00e1dee9160",
+      "bbox": [
+        [
+          -45.13705,
+          -45.13705,
+          1.0
+        ],
+        [
+          45.137049999999995,
+          45.137049999999995,
+          156.64499999999998
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3327",
+      "count": 34320,
+      "original_points_sha256": "6c5702647b79e630990f861736f5587f8d1749f2a22afd28b968e00e1dee9160",
+      "bbox": [
+        [
+          -45.13705,
+          -45.13705,
+          1.0
+        ],
+        [
+          45.137049999999995,
+          45.137049999999995,
+          156.64499999999998
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    },
+    {
+      "case": "5-3328",
+      "count": 34320,
+      "original_points_sha256": "6c5702647b79e630990f861736f5587f8d1749f2a22afd28b968e00e1dee9160",
+      "bbox": [
+        [
+          -45.13705,
+          -45.13705,
+          1.0
+        ],
+        [
+          45.137049999999995,
+          45.137049999999995,
+          156.64499999999998
+        ]
+      ],
+      "max_coordinate_error": 0.0,
+      "allclose": true
+    }
+  ]
+}
