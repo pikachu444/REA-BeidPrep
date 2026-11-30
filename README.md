@@ -13,6 +13,7 @@ CAD에서 메시를 만들고, 재료·하중·접촉을 지정해 OpenRadioss/O
 | 궁금한 내용 | 안내 |
 |---|---|
 | 어떤 메시 옵션을 골라야 하나요? | [실제 메시 이미지와 성능 비교](docs/meshing-options.md) |
+| 큰 모델에서 속도·메모리는 어떤가요? | [실측 성능과 남은 최적화](docs/meshing-performance.md) |
 | 복잡한 형상에서 메시가 안 만들어지면? | [형상별 설정과 실패 해결 방법](docs/meshing-guidance.md) |
 | 프로그램에서 어떻게 작업하나요? | [모델 편집·메시·저장 사용법](docs/usage.md) |
 | 어디까지 사용할 수 있나요? | [현재 기능과 남은 문제](docs/reconstruction/PRODUCT_STATUS.md) |

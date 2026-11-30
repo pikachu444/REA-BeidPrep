@@ -1,0 +1,792 @@
+{
+  "cad_generation": {
+    "environment": {
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.14",
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logical_cpus": 9,
+      "visible_physical_memory_bytes": 10451398656,
+      "meshing_threads": 1
+    },
+    "method": {
+      "runs_per_case": 1,
+      "memory_scope": "Summed RSS of the isolated application API process and descendants. Harness is excluded. Sampling stops when mesh_cad returns, before array analysis. Shared pages can be counted more than once. Shorter-lived peaks between samples may be missed.",
+      "sample_interval_seconds": 0.02,
+      "api_time_scope": "mesh_cad call including isolated worker startup, CAD import, generation, IPC readback and audits; excludes controller imports and later measurement analysis.",
+      "array_scope": "Sum of nbytes for returned numpy arrays only; excludes Python object overhead and transient worker allocations."
+    },
+    "results": [
+      {
+        "size_mm": 30.0,
+        "surface_mode": "tri-only",
+        "structured": false,
+        "threads": 1,
+        "api_timeout_seconds": 90,
+        "status": "generated",
+        "api_seconds": 0.8834167580002941,
+        "referenced_nodes": 982,
+        "stored_points": 1137,
+        "triangles": 1960,
+        "quads": 0,
+        "tetrahedra": 0,
+        "engine": "v6.2.2608-0-g96e5682-dirty",
+        "cad_faces": 23,
+        "covered_faces": 23,
+        "array_bytes": 101648,
+        "arrays": {
+          "points": {
+            "shape": [
+              1137,
+              3
+            ],
+            "dtype": "float64",
+            "bytes": 27288
+          },
+          "triangles": {
+            "shape": [
+              1960,
+              3
+            ],
+            "dtype": "int64",
+            "bytes": 47040
+          },
+          "face_ids": {
+            "shape": [
+              1960
+            ],
+            "dtype": "int64",
+            "bytes": 15680
+          },
+          "tetrahedra": {
+            "shape": [
+              0,
+              4
+            ],
+            "dtype": "int64",
+            "bytes": 0
+          },
+          "body_ids": {
+            "shape": [
+              0
+            ],
+            "dtype": "int64",
+            "bytes": 0
+          },
+          "boundary_edges": {
+            "shape": [
+              485,
+              2
+            ],
+            "dtype": "int64",
+            "bytes": 7760
+          },
+          "quads": {
+            "shape": [
+              0,
+              4
+            ],
+            "dtype": "int64",
+            "bytes": 0
+          },
+          "quad_face_ids": {
+            "shape": [
+              0
+            ],
+            "dtype": "int64",
+            "bytes": 0
+          },
+          "boundary_edge_ids": {
+            "shape": [
+              485
+            ],
+            "dtype": "int64",
+            "bytes": 3880
+          },
+          "triangle_thickness": {
+            "shape": [
+              0
+            ],
+            "dtype": "float64",
+            "bytes": 0
+          },
+          "quad_thickness": {
+            "shape": [
+              0
+            ],
+            "dtype": "float64",
+            "bytes": 0
+          }
+        },
+        "os_self_peak_at_mesh_return_bytes": 25571328,
+        "os_largest_child_peak_bytes": 87883776,
+        "case": "tri-only-h30",
+        "sampled_peak_tree_rss_bytes": 112721920,
+        "sampled_peak_components": [
+          {
+            "role": "application API",
+            "rss_bytes": 24743936
+          },
+          {
+            "role": "meshing worker",
+            "rss_bytes": 87977984
+          }
+        ],
+        "memory_samples": 49,
+        "nominal_sample_interval_seconds": 0.02,
+        "process_seconds": 1.0370451329999923,
+        "exit_code": 0
+      },
+      {
+        "size_mm": 10.0,
+        "surface_mode": "tri-only",
+        "structured": false,
+        "threads": 1,
+        "api_timeout_seconds": 90,
+        "status": "generated",
+        "api_seconds": 0.8943869010004164,
+        "referenced_nodes": 3075,
+        "stored_points": 3362,
+        "triangles": 6146,
+        "quads": 0,
+        "tetrahedra": 0,
+        "engine": "v6.2.2608-0-g96e5682-dirty",
+        "cad_faces": 23,
+        "covered_faces": 23,
+        "array_bytes": 297760,
+        "arrays": {
+          "points": {
+            "shape": [
+              3362,
+              3
+            ],
+            "dtype": "float64",
+            "bytes": 80688
+          },
+          "triangles": {
+            "shape": [
+              6146,
+              3
+            ],
+            "dtype": "int64",
+            "bytes": 147504
+          },
+          "face_ids": {
+            "shape": [
+              6146
+            ],
+            "dtype": "int64",
+            "bytes": 49168
+          },
+          "tetrahedra": {
+            "shape": [
+              0,
+              4
+            ],
+            "dtype": "int64",
+            "bytes": 0
+          },
+          "body_ids": {
+            "shape": [
+              0
+            ],
+            "dtype": "int64",
+            "bytes": 0
+          },
+          "boundary_edges": {
+            "shape": [
+              850,
+              2
+            ],
+            "dtype": "int64",
+            "bytes": 13600
+          },
+          "quads": {
+            "shape": [
+              0,
+              4
+            ],
+            "dtype": "int64",
+            "bytes": 0
+          },
+          "quad_face_ids": {
+            "shape": [
+              0
+            ],
+            "dtype": "int64",
+            "bytes": 0
+          },
+          "boundary_edge_ids": {
+            "shape": [
+              850
+            ],
+            "dtype": "int64",
+            "bytes": 6800
+          },
+          "triangle_thickness": {
+            "shape": [
+              0
+            ],
+            "dtype": "float64",
+            "bytes": 0
+          },
+          "quad_thickness": {
+            "shape": [
+              0
+            ],
+            "dtype": "float64",
+            "bytes": 0
+          }
+        },
+        "os_self_peak_at_mesh_return_bytes": 26890240,
+        "os_largest_child_peak_bytes": 94355456,
+        "case": "tri-only-h10",
+        "sampled_peak_tree_rss_bytes": 119484416,
+        "sampled_peak_components": [
+          {
+            "role": "application API",
+            "rss_bytes": 24748032
+          },
+          {
+            "role": "meshing worker",
+            "rss_bytes": 94736384
+          }
+        ],
+        "memory_samples": 48,
+        "nominal_sample_interval_seconds": 0.02,
+        "process_seconds": 1.0365600950003682,
+        "exit_code": 0
+      },
+      {
+        "size_mm": 3.0,
+        "surface_mode": "tri-only",
+        "structured": false,
+        "threads": 1,
+        "api_timeout_seconds": 90,
+        "status": "generated",
+        "api_seconds": 6.116675838999981,
+        "referenced_nodes": 31217,
+        "stored_points": 32046,
+        "triangles": 62430,
+        "quads": 0,
+        "tetrahedra": 0,
+        "engine": "v6.2.2608-0-g96e5682-dirty",
+        "cad_faces": 23,
+        "covered_faces": 23,
+        "array_bytes": 2824776,
+        "arrays": {
+          "points": {
+            "shape": [
+              32046,
+              3
+            ],
+            "dtype": "float64",
+            "bytes": 769104
+          },
+          "triangles": {
+            "shape": [
+              62430,
+              3
+            ],
+            "dtype": "int64",
+            "bytes": 1498320
+          },
+          "face_ids": {
+            "shape": [
+              62430
+            ],
+            "dtype": "int64",
+            "bytes": 499440
+          },
+          "tetrahedra": {
+            "shape": [
+              0,
+              4
+            ],
+            "dtype": "int64",
+            "bytes": 0
+          },
+          "body_ids": {
+            "shape": [
+              0
+            ],
+            "dtype": "int64",
+            "bytes": 0
+          },
+          "boundary_edges": {
+            "shape": [
+              2413,
+              2
+            ],
+            "dtype": "int64",
+            "bytes": 38608
+          },
+          "quads": {
+            "shape": [
+              0,
+              4
+            ],
+            "dtype": "int64",
+            "bytes": 0
+          },
+          "quad_face_ids": {
+            "shape": [
+              0
+            ],
+            "dtype": "int64",
+            "bytes": 0
+          },
+          "boundary_edge_ids": {
+            "shape": [
+              2413
+            ],
+            "dtype": "int64",
+            "bytes": 19304
+          },
+          "triangle_thickness": {
+            "shape": [
+              0
+            ],
+            "dtype": "float64",
+            "bytes": 0
+          },
+          "quad_thickness": {
+            "shape": [
+              0
+            ],
+            "dtype": "float64",
+            "bytes": 0
+          }
+        },
+        "os_self_peak_at_mesh_return_bytes": 40648704,
+        "os_largest_child_peak_bytes": 169521152,
+        "case": "tri-only-h3",
+        "sampled_peak_tree_rss_bytes": 194813952,
+        "sampled_peak_components": [
+          {
+            "role": "application API",
+            "rss_bytes": 24743936
+          },
+          {
+            "role": "meshing worker",
+            "rss_bytes": 170070016
+          }
+        ],
+        "memory_samples": 305,
+        "nominal_sample_interval_seconds": 0.02,
+        "process_seconds": 6.2539690989997325,
+        "exit_code": 0
+      },
+      {
+        "size_mm": 10.0,
+        "surface_mode": "quad-dom",
+        "structured": false,
+        "threads": 1,
+        "api_timeout_seconds": 90,
+        "status": "generated",
+        "api_seconds": 2.090356839999913,
+        "referenced_nodes": 3075,
+        "stored_points": 3362,
+        "triangles": 90,
+        "quads": 3028,
+        "tetrahedra": 0,
+        "engine": "v6.2.2608-0-g96e5682-dirty",
+        "cad_faces": 23,
+        "covered_faces": 23,
+        "array_bytes": 225088,
+        "arrays": {
+          "points": {
+            "shape": [
+              3362,
+              3
+            ],
+            "dtype": "float64",
+            "bytes": 80688
+          },
+          "triangles": {
+            "shape": [
+              90,
+              3
+            ],
+            "dtype": "int64",
+            "bytes": 2160
+          },
+          "face_ids": {
+            "shape": [
+              90
+            ],
+            "dtype": "int64",
+            "bytes": 720
+          },
+          "tetrahedra": {
+            "shape": [
+              0,
+              4
+            ],
+            "dtype": "int64",
+            "bytes": 0
+          },
+          "body_ids": {
+            "shape": [
+              0
+            ],
+            "dtype": "int64",
+            "bytes": 0
+          },
+          "boundary_edges": {
+            "shape": [
+              850,
+              2
+            ],
+            "dtype": "int64",
+            "bytes": 13600
+          },
+          "quads": {
+            "shape": [
+              3028,
+              4
+            ],
+            "dtype": "int64",
+            "bytes": 96896
+          },
+          "quad_face_ids": {
+            "shape": [
+              3028
+            ],
+            "dtype": "int64",
+            "bytes": 24224
+          },
+          "boundary_edge_ids": {
+            "shape": [
+              850
+            ],
+            "dtype": "int64",
+            "bytes": 6800
+          },
+          "triangle_thickness": {
+            "shape": [
+              0
+            ],
+            "dtype": "float64",
+            "bytes": 0
+          },
+          "quad_thickness": {
+            "shape": [
+              0
+            ],
+            "dtype": "float64",
+            "bytes": 0
+          }
+        },
+        "os_self_peak_at_mesh_return_bytes": 26750976,
+        "os_largest_child_peak_bytes": 126640128,
+        "case": "quad-dom-h10",
+        "sampled_peak_tree_rss_bytes": 150511616,
+        "sampled_peak_components": [
+          {
+            "role": "application API",
+            "rss_bytes": 24739840
+          },
+          {
+            "role": "meshing worker",
+            "rss_bytes": 125771776
+          }
+        ],
+        "memory_samples": 108,
+        "nominal_sample_interval_seconds": 0.02,
+        "process_seconds": 2.2590885620002155,
+        "exit_code": 0
+      }
+    ]
+  },
+  "isolated_probes": {
+    "native-candidate-quality-100000": {
+      "elements": 100000,
+      "seconds": 7.50272194199988,
+      "rss_before_bytes": 33415168,
+      "rss_after_bytes": 48603136,
+      "process_maxrss_bytes": 53248000,
+      "quality_python_bytes_approx": 12400984,
+      "scope": "Actual native candidate quality pass only: Python normals loop plus per-element ctypes metric calls; no meshing, no UI."
+    },
+    "python-projection-100000": {
+      "elements": 100000,
+      "nodes": 100651,
+      "array_payload_bytes": 6415624,
+      "projection_construction_seconds": 0.6577840530003414,
+      "rss_before_bytes": 33210368,
+      "rss_with_temporary_rows_bytes": 125153280,
+      "rss_after_deleting_temporary_rows_bytes": 108376064,
+      "process_maxrss_bytes": 125009920,
+      "estimated_python_quad_cell_bytes": 420,
+      "estimated_python_point_plus_id_bytes": 196,
+      "estimated_native_candidate_quality_tuple_bytes_per_element": 124,
+      "scope": "Equivalent display projection object construction only; excludes actual VTK, source document, native kernel, adoption, Undo."
+    },
+    "python-projection-500000": {
+      "elements": 500000,
+      "nodes": 501426,
+      "array_payload_bytes": 32034224,
+      "projection_construction_seconds": 3.1126694149998,
+      "rss_before_bytes": 65228800,
+      "rss_with_temporary_rows_bytes": 523804672,
+      "rss_after_deleting_temporary_rows_bytes": 425791488,
+      "process_maxrss_bytes": 523743232,
+      "estimated_python_quad_cell_bytes": 420,
+      "estimated_python_point_plus_id_bytes": 196,
+      "estimated_native_candidate_quality_tuple_bytes_per_element": 124,
+      "scope": "Equivalent display projection object construction only; excludes actual VTK, source document, native kernel, adoption, Undo."
+    },
+    "quad-100000": {
+      "family": "quad",
+      "elements": 100000,
+      "nodes": 100651,
+      "grid_dimensions": [
+        250,
+        400
+      ],
+      "array_payload_bytes": 6415624,
+      "imported_rss_bytes": 25092096,
+      "chunk_size": 4096,
+      "repeats": [
+        {
+          "seconds": 0.3297926899999766,
+          "rss_before_bytes": 33382400,
+          "rss_sampled_peak_bytes": 36765696,
+          "rss_after_bytes": 34615296,
+          "additional_sampled_rss_bytes": 3383296
+        },
+        {
+          "seconds": 0.3240094239999962,
+          "rss_before_bytes": 34615296,
+          "rss_sampled_peak_bytes": 36687872,
+          "rss_after_bytes": 33996800,
+          "additional_sampled_rss_bytes": 2072576
+        },
+        {
+          "seconds": 0.31554914400021516,
+          "rss_before_bytes": 33996800,
+          "rss_sampled_peak_bytes": 36888576,
+          "rss_after_bytes": 34983936,
+          "additional_sampled_rss_bytes": 2891776
+        }
+      ],
+      "median_seconds": 0.3240094239999962,
+      "process_maxrss_bytes": 36683776,
+      "warnings": 0,
+      "failures": 0,
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    },
+    "quad-1000000": {
+      "family": "quad",
+      "elements": 1000000,
+      "nodes": 1002001,
+      "grid_dimensions": [
+        1000,
+        1000
+      ],
+      "array_payload_bytes": 64048024,
+      "imported_rss_bytes": 25079808,
+      "chunk_size": 4096,
+      "repeats": [
+        {
+          "seconds": 3.599493712000367,
+          "rss_before_bytes": 105402368,
+          "rss_sampled_peak_bytes": 105889792,
+          "rss_after_bytes": 105897984,
+          "additional_sampled_rss_bytes": 487424
+        },
+        {
+          "seconds": 3.012706476999938,
+          "rss_before_bytes": 105897984,
+          "rss_sampled_peak_bytes": 105906176,
+          "rss_after_bytes": 105902080,
+          "additional_sampled_rss_bytes": 8192
+        },
+        {
+          "seconds": 3.0342651559999467,
+          "rss_before_bytes": 105902080,
+          "rss_sampled_peak_bytes": 105910272,
+          "rss_after_bytes": 105906176,
+          "additional_sampled_rss_bytes": 8192
+        }
+      ],
+      "median_seconds": 3.0342651559999467,
+      "process_maxrss_bytes": 113307648,
+      "warnings": 0,
+      "failures": 0,
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    },
+    "quad-500000": {
+      "family": "quad",
+      "elements": 500000,
+      "nodes": 501426,
+      "grid_dimensions": [
+        625,
+        800
+      ],
+      "array_payload_bytes": 32034224,
+      "imported_rss_bytes": 25079808,
+      "chunk_size": 4096,
+      "repeats": [
+        {
+          "seconds": 1.3880079589998786,
+          "rss_before_bytes": 65392640,
+          "rss_sampled_peak_bytes": 65855488,
+          "rss_after_bytes": 65863680,
+          "additional_sampled_rss_bytes": 462848
+        },
+        {
+          "seconds": 1.399604250000266,
+          "rss_before_bytes": 65863680,
+          "rss_sampled_peak_bytes": 65871872,
+          "rss_after_bytes": 65867776,
+          "additional_sampled_rss_bytes": 8192
+        },
+        {
+          "seconds": 1.5086475490002158,
+          "rss_before_bytes": 65867776,
+          "rss_sampled_peak_bytes": 65884160,
+          "rss_after_bytes": 65880064,
+          "additional_sampled_rss_bytes": 16384
+        }
+      ],
+      "median_seconds": 1.399604250000266,
+      "process_maxrss_bytes": 69320704,
+      "warnings": 0,
+      "failures": 0,
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    },
+    "triangle-100000": {
+      "family": "triangle",
+      "elements": 100000,
+      "nodes": 50451,
+      "grid_dimensions": [
+        200,
+        250
+      ],
+      "array_payload_bytes": 4410824,
+      "imported_rss_bytes": 25083904,
+      "chunk_size": 4096,
+      "repeats": [
+        {
+          "seconds": 0.1349179269996057,
+          "rss_before_bytes": 31367168,
+          "rss_sampled_peak_bytes": 33222656,
+          "rss_after_bytes": 33230848,
+          "additional_sampled_rss_bytes": 1855488
+        },
+        {
+          "seconds": 0.13692571299998235,
+          "rss_before_bytes": 33230848,
+          "rss_sampled_peak_bytes": 33239040,
+          "rss_after_bytes": 33239040,
+          "additional_sampled_rss_bytes": 8192
+        },
+        {
+          "seconds": 0.13864180300015505,
+          "rss_before_bytes": 33239040,
+          "rss_sampled_peak_bytes": 33259520,
+          "rss_after_bytes": 33255424,
+          "additional_sampled_rss_bytes": 20480
+        }
+      ],
+      "median_seconds": 0.13692571299998235,
+      "process_maxrss_bytes": 32985088,
+      "warnings": 0,
+      "failures": 0,
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    },
+    "triangle-1000000": {
+      "family": "triangle",
+      "elements": 1000000,
+      "nodes": 501426,
+      "grid_dimensions": [
+        625,
+        800
+      ],
+      "array_payload_bytes": 44034224,
+      "imported_rss_bytes": 25092096,
+      "chunk_size": 4096,
+      "repeats": [
+        {
+          "seconds": 1.4494868289998522,
+          "rss_before_bytes": 85401600,
+          "rss_sampled_peak_bytes": 85864448,
+          "rss_after_bytes": 85872640,
+          "additional_sampled_rss_bytes": 462848
+        },
+        {
+          "seconds": 1.8330513699997937,
+          "rss_before_bytes": 85872640,
+          "rss_sampled_peak_bytes": 85884928,
+          "rss_after_bytes": 85880832,
+          "additional_sampled_rss_bytes": 12288
+        },
+        {
+          "seconds": 1.4876579269998729,
+          "rss_before_bytes": 85880832,
+          "rss_sampled_peak_bytes": 85893120,
+          "rss_after_bytes": 85889024,
+          "additional_sampled_rss_bytes": 12288
+        }
+      ],
+      "median_seconds": 1.4876579269998729,
+      "process_maxrss_bytes": 85680128,
+      "warnings": 0,
+      "failures": 0,
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    },
+    "triangle-500000": {
+      "family": "triangle",
+      "elements": 500000,
+      "nodes": 251001,
+      "grid_dimensions": [
+        500,
+        500
+      ],
+      "array_payload_bytes": 22024024,
+      "imported_rss_bytes": 25083904,
+      "chunk_size": 4096,
+      "repeats": [
+        {
+          "seconds": 1.4961902919999375,
+          "rss_before_bytes": 55382016,
+          "rss_sampled_peak_bytes": 55824384,
+          "rss_after_bytes": 55836672,
+          "additional_sampled_rss_bytes": 442368
+        },
+        {
+          "seconds": 1.2982866530001047,
+          "rss_before_bytes": 55836672,
+          "rss_sampled_peak_bytes": 55844864,
+          "rss_after_bytes": 55840768,
+          "additional_sampled_rss_bytes": 8192
+        },
+        {
+          "seconds": 0.8772931220000828,
+          "rss_before_bytes": 55840768,
+          "rss_sampled_peak_bytes": 55844864,
+          "rss_after_bytes": 55840768,
+          "additional_sampled_rss_bytes": 4096
+        }
+      ],
+      "median_seconds": 1.2982866530001047,
+      "process_maxrss_bytes": 55545856,
+      "warnings": 0,
+      "failures": 0,
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    }
+  }
+}

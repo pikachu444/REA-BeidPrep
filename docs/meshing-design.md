@@ -56,3 +56,5 @@ flowchart TD
 | [`reconstruction_cad_mesh.py`](../src/caelab_prep/ui/reconstruction_cad_mesh.py) | CAD 메시 창·영역별 재료/속성·적용 |
 
 이 구조 정리는 메시 알고리즘의 정확도나 상용 프로그램과의 동등성을 새로 보장하지 않습니다. 결과의 실제 차이는 [같은 입력의 옵션 비교](meshing-options.md), 어려운 형상의 처리 방법은 [설정·실패 해결 안내](meshing-guidance.md)에서 확인할 수 있습니다.
+
+주요 생성기는 C++이지만 Python 변환·표시와 일부 알고리즘의 대형 모델 비용은 남아 있습니다. [실제 시간·메모리와 최적화 대상](meshing-performance.md)을 확인하십시오.
