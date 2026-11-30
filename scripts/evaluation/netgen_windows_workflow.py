@@ -57,7 +57,11 @@ def main():
             if hashlib.sha256(body).hexdigest()!=SHA256:raise RuntimeError('Public STEP checksum mismatch')
             source.write_bytes(body)
             rectangle=work/'edge-seeds.step'
-            subprocess.run([python,'-c','from netgen.occ import WorkPlane;import sys;WorkPlane().Rectangle(2,1).Face().WriteStep(sys.argv[1])',str(rectangle)],env=env,check=True,capture_output=True)
+            make_rectangle=('import os,sys; _dll_handles=[]; '
+                '_dll_handles.extend(os.add_dll_directory(p) for p in os.environ.get("PATH","").split(os.pathsep) '
+                'if os.name=="nt" and p and os.path.isdir(p)); '
+                'from netgen.occ import WorkPlane; WorkPlane().Rectangle(2,1).Face().WriteStep(sys.argv[1])')
+            subprocess.run([python,'-c',make_rectangle,str(rectangle)],env=env,check=True,capture_output=True)
             edge_checks=[]
             for bias in (1.,1.05):
                 seeded=mesh_cad(rectangle,size=.25,surface_mode='quad-dom',edge_seeds={0:{'n_nodes':9,'bias':bias}},structured=True)

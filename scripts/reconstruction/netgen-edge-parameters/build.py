@@ -34,9 +34,11 @@ def build(output):
                  USE_PYTHON='ON', USE_OCC='ON', USE_NATIVE_ARCH='OFF',
                  BUILD_STUB_FILES='OFF', USE_MPI='OFF')
     generator = ['-G', 'Visual Studio 17 2022', '-A', 'x64'] if os.name == 'nt' else ['-G', 'Ninja']
-    command = [str(cmake), *generator, "-S", str(source), "-B", str(output / "build"),
-               f"-DCMAKE_INSTALL_PREFIX={output / 'patched-install'}",
-               f"-DPython3_EXECUTABLE={python}", f"-DPython3_ROOT_DIR={output / '.venv'}"]
+    # SuperBuild writes these values into another CMake script. Native Windows
+    # backslashes there become escape sequences (for example D:\\a -> \\a).
+    command = [str(cmake), *generator, "-S", source.as_posix(), "-B", (output / "build").as_posix(),
+               f"-DCMAKE_INSTALL_PREFIX:PATH={(output / 'patched-install').as_posix()}",
+               f"-DPython3_EXECUTABLE:FILEPATH={python.as_posix()}", f"-DPython3_ROOT_DIR:PATH={(output / '.venv').as_posix()}"]
     command += [f"-D{key}={value}" for key, value in flags.items()]
     subprocess.run(command, check=True, env=env)
     subprocess.run([str(cmake), "--build", str(output / "build"), '--config', 'Release', "--parallel", "2"], check=True, env=env)
