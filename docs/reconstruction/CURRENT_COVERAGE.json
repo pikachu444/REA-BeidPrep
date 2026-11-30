@@ -7,11 +7,12 @@
   "acceptance_state": "IN_PROGRESS",
   "baseline_immutable": "docs/reconstruction/BASELINE_GAPS.json",
   "code_snapshot": {
-    "base_head": "1154b3f97b07a10b2c7bedc77c1dc19b17edc2e3",
+    "base_head": "154e9de6a0ef3bd8dbf9b0d87cbfe2e69b3f89d5",
     "working_tree_mutable": true,
     "next_checkpoint_preparation": true,
     "previous_snapshot_note": "Historical hashes/results remain in git history and frozen validation receipts.",
-    "published_remote_head": "7490afe3b3d7212012896547f9a904c2ccc1f2b2"
+    "published_remote_head": "5a8a76f92db4d5d7dd69ea8d1679410bc108a3c6",
+    "status_document": "docs/reconstruction/PRODUCT_STATUS.md"
   },
   "classification": {
     "bounded_workflow": "Executable connected workflow with bounded tests; not full original equivalence.",
@@ -137,14 +138,16 @@
         "tests/test_settings_isolation.py"
       ],
       "evidence_bundle": "platform",
-      "implemented_scope": "Portable packaging and cross-compiled native DLL evidence exist.",
+      "implemented_scope": "Actual fresh Windows source installation and native kernel execution; full6080element mapping/export/cancel/archive reopen with visible native viewport. Portable resources and relocated frozen-EXE workflow added; actual bundle job is in progress.",
       "original_oracle": {
         "state": "unverified_whole_workflow",
-        "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "evidence": [
+          "https://github.com/pikachu444/REA-BeidPrep/actions/runs/46447038771"
+        ],
+        "limit": "Unmodified original Windows install/onboarding/model import/export/save/reopen observed; full update/uninstall/performance equivalence remains open."
       },
       "remaining_criteria": [
-        "No tested Windows installer/update/uninstall lifecycle; no standalone clean Windows launch."
+        "Complete actual standalone Windows EXE build/relocated launch (run46454847608 in progress); full installer/update/uninstall/settings lifecycle and same-input performance remain open."
       ],
       "crosscutting_open": [
         "original_workflow_equivalence",
@@ -192,7 +195,7 @@
         "limit": "Actual official Linux HTTPS download/extraction and native Qt paths tested. Original full downloader GUI is not claimed; Windows/ARM runtime execution unverified (headers/layout use authored fixtures)."
       },
       "remaining_criteria": [
-        "Run full Windows/ARM install and Starter/Engine workflow on those platforms; original complete install/update/cancel UI equivalence and network failure/performance matrix remain open."
+        "Actual complete Windows runtime installation and full20ms Starter/Engine/GUI workflow is executing in run46454847569; ARM and original downloader/cancel/performance matrix remain open."
       ],
       "crosscutting_open": [
         "original_workflow_equivalence",
@@ -230,7 +233,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original full workflow comparison and actual Windows installation/external viewer/mail-client execution remain unverified."
@@ -272,7 +275,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original full workflow comparison and actual Windows installation/external viewer/mail-client execution remain unverified."
@@ -315,7 +318,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Root-or-exec discovery, recovery after moved/deleted solver, and installation integration remain incomplete."
@@ -359,7 +362,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Verify complete restart/update persistence, including solver settings and all panel state."
@@ -403,7 +406,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original Windows license/status workflow not substituted; clean-platform runtime installation and complete original user workflow remain open."
@@ -448,7 +451,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original Windows license/status workflow not substituted; clean-platform runtime installation and complete original user workflow remain open."
@@ -492,7 +495,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "A complete installed About/notices UI and binary redistribution audit are not verified."
@@ -531,7 +534,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original full workflow comparison and actual Windows installation/external viewer/mail-client execution remain unverified."
@@ -575,7 +578,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original support/proof counts and per-version Form/Text status are not fully presented or verified."
@@ -617,7 +620,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original full workflow comparison and actual Windows installation/external viewer/mail-client execution remain unverified."
@@ -659,7 +662,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original full workflow comparison and actual Windows installation/external viewer/mail-client execution remain unverified."
@@ -703,7 +706,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete statistics and exact shortcut conflict/consistency workflow remain to be compared."
@@ -793,7 +796,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete statistics and exact shortcut conflict/consistency workflow remain to be compared."
@@ -847,7 +850,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Broaden source-format/INCLUDE/platform fixtures and original whole workflow comparison; current tests are bounded."
@@ -900,7 +903,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Engine없음/존재",
@@ -955,7 +958,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "중첩/중복/순환/누락 fixture",
@@ -1009,7 +1012,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Broaden source-format/INCLUDE/platform fixtures and original whole workflow comparison; current tests are bounded."
@@ -1061,7 +1064,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Model remains RAM resident; cancellation cannot interrupt a single parser pass; original large-model throughput/soak not compared."
@@ -1113,7 +1116,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Starter+Engine 함께 열어도 version 유지",
@@ -1165,7 +1168,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Unknown schemas, unresolved refs, nested SUBMODEL/SUBDOMAIN scopes are refused; automatic offset uses all typed IDs rather than original mesh-only maximum."
@@ -1217,7 +1220,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Unknown schemas, unresolved refs, nested SUBMODEL/SUBDOMAIN scopes are refused; automatic offset uses all typed IDs rather than original mesh-only maximum."
@@ -1325,7 +1328,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Broaden source-format/INCLUDE/platform fixtures and original whole workflow comparison; current tests are bounded."
@@ -1432,7 +1435,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Broaden source-format/INCLUDE/platform fixtures and original whole workflow comparison; current tests are bounded."
@@ -1484,7 +1487,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "카드 targetfile 일치",
@@ -1648,7 +1651,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "종류/ID/cardfamily 정확",
@@ -1705,7 +1708,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "변경하지 않은 rawcard는 falsepositive 없음",
@@ -1758,7 +1761,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "required card 생성·재export",
@@ -1813,7 +1816,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Broaden source-format/INCLUDE/platform fixtures and original whole workflow comparison; current tests are bounded."
@@ -1857,7 +1860,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Several original ribbon/panel/context/style/pick combinations and defaults are absent; verify every documented control, not just constructor or screenshot."
@@ -1905,7 +1908,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "compound operation·undo후redo branch·disabled state",
@@ -1950,7 +1953,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Several original ribbon/panel/context/style/pick combinations and defaults are absent; verify every documented control, not just constructor or screenshot."
@@ -1994,7 +1997,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "각축 view·empty/bigmodel fit",
@@ -2038,7 +2041,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Several original ribbon/panel/context/style/pick combinations and defaults are absent; verify every documented control, not just constructor or screenshot."
@@ -2082,7 +2085,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Several original ribbon/panel/context/style/pick combinations and defaults are absent; verify every documented control, not just constructor or screenshot."
@@ -2126,7 +2129,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Several original ribbon/panel/context/style/pick combinations and defaults are absent; verify every documented control, not just constructor or screenshot."
@@ -2169,7 +2172,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Several original ribbon/panel/context/style/pick combinations and defaults are absent; verify every documented control, not just constructor or screenshot."
@@ -2212,7 +2215,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Full original face-connected selection/filter semantics and camera edge cases remain unverified."
@@ -2256,7 +2259,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Compare mixed/duplicate family IDs and every original selection type."
@@ -2345,7 +2348,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "export/model 데이터 불변",
@@ -2389,7 +2392,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Full original direct viewport move-to-part user workflow remains to be compared."
@@ -2432,7 +2435,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Full original drag controls, all CAD and element family participation remain to be compared."
@@ -2522,7 +2525,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Several original ribbon/panel/context/style/pick combinations and defaults are absent; verify every documented control, not just constructor or screenshot."
@@ -2566,7 +2569,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Several original ribbon/panel/context/style/pick combinations and defaults are absent; verify every documented control, not just constructor or screenshot."
@@ -2612,7 +2615,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "All viewport-versus-whole-window clipboard UX and original provenance/format settings are unverified."
@@ -2656,7 +2659,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Several original ribbon/panel/context/style/pick combinations and defaults are absent; verify every documented control, not just constructor or screenshot."
@@ -2749,7 +2752,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Several original ribbon/panel/context/style/pick combinations and defaults are absent; verify every documented control, not just constructor or screenshot."
@@ -2795,7 +2798,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Several original ribbon/panel/context/style/pick combinations and defaults are absent; verify every documented control, not just constructor or screenshot."
@@ -2840,7 +2843,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Several original ribbon/panel/context/style/pick combinations and defaults are absent; verify every documented control, not just constructor or screenshot."
@@ -2886,7 +2889,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Several original ribbon/panel/context/style/pick combinations and defaults are absent; verify every documented control, not just constructor or screenshot."
@@ -2931,7 +2934,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Several original ribbon/panel/context/style/pick combinations and defaults are absent; verify every documented control, not just constructor or screenshot."
@@ -3791,7 +3794,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Compare all original 3D group-building interactions and complete unsupported group families."
@@ -3835,7 +3838,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Compare all original 3D group-building interactions and complete unsupported group families."
@@ -3878,7 +3881,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Compare all original 3D group-building interactions and complete unsupported group families."
@@ -3921,7 +3924,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Compare all original 3D group-building interactions and complete unsupported group families."
@@ -3964,7 +3967,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Compare all original 3D group-building interactions and complete unsupported group families."
@@ -4008,7 +4011,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Compare all original 3D group-building interactions and complete unsupported group families."
@@ -4051,7 +4054,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Assembly SUBSET-specific visibility/tree semantics are not complete."
@@ -4096,7 +4099,7 @@
         "evidence": [
           "docs/reconstruction/sphcel-equivalence-evidence.json"
         ],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Unmodeled TH/SECT/DSIZE/family reference transformations remain blocked; every keyword family is not covered.",
@@ -4145,7 +4148,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -4195,7 +4198,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -4246,7 +4249,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -4296,7 +4299,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -4342,7 +4345,7 @@
         "tests/reconstruction/cad/test_archive.py"
       ],
       "evidence_bundle": "cad",
-      "implemented_scope": "Automatic non-periodic two-skin variable-wall medial fitting, geometry-hash-bound thickness field, UV boundary samples, native thickness colors and archive/reopen are implemented. Owner reports 76 core + 42 archive/Qt + 1 worker/archive/VTK/portable/reopen/trim-stale test. This authored variable-wall fixture has no original reference geometry. Subsequent owner v8 evidence adds exact analytic constant support fields and nonparallel-plane variable normal-distance fields; mixed constant fields now supported. Reported86 OCCT+44 archive/Qt checks; authored drafted-rib/taper geometry matched their latest original references.",
+      "implemented_scope": "Automatic non-periodic two-skin variable-wall medial fitting, geometry-hash-bound thickness field, UV boundary samples, native thickness colors and archive/reopen are implemented. Owner reports 76 core + 42 archive/Qt + 1 worker/archive/VTK/portable/reopen/trim-stale test. This authored variable-wall fixture has no original reference geometry. Subsequent owner v8 evidence adds exact analytic constant support fields and nonparallel-plane variable normal-distance fields; mixed constant fields now supported. Reported86 OCCT+44 archive/Qt checks; authored drafted-rib/taper geometry matched their latest original references. Published rational bend bands, exact trim openings, disjoint axial bands and thickness/source support ownership; 16 bounded original cases compared. These do not establish complex-CAD equivalence.",
       "original_oracle": {
         "state": "known_original_difference",
         "evidence": [
@@ -4352,7 +4355,7 @@
         "limit": "Native original OCCT numerical outputs were observed; numerous geometric mismatches remain; no original full Windows workflow."
       },
       "remaining_criteria": [
-        "Frozen original full436 comparison still145 sampled agrees/252different/errors/37absent original geometry/2timeouts until running v8 full comparison finishes. Periodic/multiface variable fitting, general joins, continuous field fidelity and same-input performance remain open. Authored analytic field values are independent math checks, not proof of original field equality."
+        "Historical completed full436 v8:159 sampled geometric matches,234 differences/errors with original geometry,39 absent original geometries,3 outer timeouts,1 SIGKILL. Orientation is a separate unresolved criterion. All8 recent complex cases retain differences; current DN32 support/step integration is unpublished. Periodic/multiface variable fitting, joins, field fidelity and same-input performance remain open."
       ],
       "crosscutting_open": [
         "original_workflow_equivalence",
@@ -4398,7 +4401,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -4447,7 +4450,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -4601,7 +4604,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -4651,7 +4654,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -4700,7 +4703,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -4750,7 +4753,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -4900,7 +4903,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -4949,7 +4952,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -4998,7 +5001,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -5046,7 +5049,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -5094,7 +5097,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original geometry/workflow equivalence remains open; review item-specific implementation notes."
@@ -5140,7 +5143,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Compare every original recipe/face family/seed interaction and generated connectivity/quality/performance; bounded CAD tests do not prove full mesh equivalence."
@@ -5187,7 +5190,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Compare every original recipe/face family/seed interaction and generated connectivity/quality/performance; bounded CAD tests do not prove full mesh equivalence."
@@ -5235,7 +5238,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Compare every original recipe/face family/seed interaction and generated connectivity/quality/performance; bounded CAD tests do not prove full mesh equivalence."
@@ -5583,7 +5586,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Compare every original recipe/face family/seed interaction and generated connectivity/quality/performance; bounded CAD tests do not prove full mesh equivalence."
@@ -5631,7 +5634,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Compare every original recipe/face family/seed interaction and generated connectivity/quality/performance; bounded CAD tests do not prove full mesh equivalence."
@@ -5680,7 +5683,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Automatic old CAD-edge partition recreation under changed boundary sizing remains unfinished; nonconforming candidates are refused. Original whole Windows workflows and same-input complex-model performance remain open."
@@ -5723,14 +5726,14 @@
         "tests/reconstruction/test_surface_session.py"
       ],
       "evidence_bundle": "surface",
-      "implemented_scope": "Exact sourceSHA/CADUID and native per-block identities retained. Existing and previously unmeshed selected faces adopt atomically in oneUndo; untouched rows and matching interface edges remain. Actual CAD project reopen/remesh/native thickness and UI cancellation exercised.",
+      "implemented_scope": "Exact sourceSHA/CADUID and native per-block identities retained. Existing and previously unmeshed selected faces adopt atomically in oneUndo; untouched rows and matching interface edges remain. Actual CAD project reopen/remesh/native thickness and UI cancellation exercised. Published curved-interface remesh and existing/empty PART restoration preserve native material/property identities. Current authoritative CAD is checked. Automation replacement review continues the same job, retaining explicit model adoption.",
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
-        "Automatic old CAD-edge partition recreation under changed boundary sizing remains unfinished; nonconforming candidates are refused. Original whole Windows workflows and same-input complex-model performance remain open."
+        "Whole original complex-model/Windows/condition-reference matrix and comparable performance remain open; bounded preserved circular interfaces and existing/empty PART restoration are implemented."
       ],
       "crosscutting_open": [
         "original_workflow_equivalence",
@@ -5774,7 +5777,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Compare every original recipe/face family/seed interaction and generated connectivity/quality/performance; bounded CAD tests do not prove full mesh equivalence."
@@ -5821,7 +5824,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Named original NO MESH markers/reasons and all sliver/unmeshed cases are not fully compared."
@@ -5869,7 +5872,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Compare every original recipe/face family/seed interaction and generated connectivity/quality/performance; bounded CAD tests do not prove full mesh equivalence."
@@ -7115,7 +7118,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original exact constrained-recovery geometry, broad nonconvex/multipart eligibility, performance and complete quality UI not equivalent."
@@ -7160,7 +7163,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original exact constrained-recovery geometry, broad nonconvex/multipart eligibility, performance and complete quality UI not equivalent."
@@ -7344,7 +7347,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Keep/remove-shell and Active/Own/New full target modes are not all connected; reference-safe shell removal needs original workflow verification."
@@ -7387,7 +7390,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Dedicated problem Prev/Next/Zoom, body Flip, poor-quad/T-junction repair and mixed-part shell-only deletion flow is incomplete."
@@ -7431,7 +7434,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Dedicated problem Prev/Next/Zoom, body Flip, poor-quad/T-junction repair and mixed-part shell-only deletion flow is incomplete."
@@ -7474,7 +7477,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Dedicated problem Prev/Next/Zoom, body Flip, poor-quad/T-junction repair and mixed-part shell-only deletion flow is incomplete."
@@ -7517,7 +7520,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Dedicated problem Prev/Next/Zoom, body Flip, poor-quad/T-junction repair and mixed-part shell-only deletion flow is incomplete."
@@ -7560,7 +7563,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original exact constrained-recovery geometry, broad nonconvex/multipart eligibility, performance and complete quality UI not equivalent."
@@ -7605,7 +7608,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Dedicated problem Prev/Next/Zoom, body Flip, poor-quad/T-junction repair and mixed-part shell-only deletion flow is incomplete."
@@ -8381,7 +8384,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "mode별picktype",
@@ -8432,7 +8435,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Full original point/CAD pick workflow, unsupported element participation and all degenerate/input-unit variants remain unverified."
@@ -8478,7 +8481,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Full original point/CAD pick workflow, unsupported element participation and all degenerate/input-unit variants remain unverified."
@@ -8524,7 +8527,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Full original point/CAD pick workflow, unsupported element participation and all degenerate/input-unit variants remain unverified."
@@ -9009,7 +9012,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Full original point/CAD pick workflow, unsupported element participation and all degenerate/input-unit variants remain unverified."
@@ -9055,7 +9058,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Full original point/CAD pick workflow, unsupported element participation and all degenerate/input-unit variants remain unverified."
@@ -9101,7 +9104,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Direct selected-node-to-arbitrary exact CAD face workflow and original multi-face parameter semantics are incomplete."
@@ -9492,7 +9495,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm all original TETRA10 operation-specific refusal paths and diagnostics."
@@ -10002,7 +10005,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "All animation families, rigid motion/topology growth/live append and original same-input throughput remain unverified."
@@ -10050,7 +10053,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "PSD/RMS cases and all OP2 tables/geometry types remain unsupported or untested; local output coordinates are retained but not transformed; optional midsides use declared polygon display approximation."
@@ -10098,7 +10101,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Separate Apply/Hide/Clear panels and result-clear preserving only deformation are not implemented."
@@ -10145,7 +10148,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Reverse, configurable loop, cache policy and original defaults differ; current forward playback wraps unconditionally."
@@ -10303,7 +10306,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Result-family grouping and shell Top/Bottom/Mid/Max envelope selection are missing; no nodal averaging UI."
@@ -10405,7 +10408,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Contour-only part masking with unselected grey/component-color context differs from hiding entire parts."
@@ -10452,7 +10455,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Shaevich/Turbo/Viridis/CoolWarm/Gray/Safety choices, discrete bands and typography controls are absent."
@@ -10831,7 +10834,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Actual eroding public solver corpus and first-erosion time/count-per-part table missing."
@@ -10873,7 +10876,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Support duplicate numeric EIDs in different element families and explicit ambiguity choice without inventing identity.",
@@ -11011,7 +11014,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Typography, provenance HUD, notation/title/tick controls are missing."
@@ -11149,7 +11152,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original hierarchical object tree/count/group checkboxes missing."
@@ -11195,7 +11198,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Part picking, Picked-in-3D collection and original default DX policy missing."
@@ -11241,7 +11244,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Per-line interactive legend visibility missing."
@@ -11384,7 +11387,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Explicit curve-minus-curve extensometer X UI missing."
@@ -11430,7 +11433,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Broaden full original object/channel corpus, controls and large history performance; public converter/solver comparisons cover a bounded set."
@@ -11476,7 +11479,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Per-curve rename/color/width/line/marker and peak label controls missing."
@@ -11521,7 +11524,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Broaden full original object/channel corpus, controls and large history performance; public converter/solver comparisons cover a bounded set."
@@ -11612,7 +11615,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Broaden full original object/channel corpus, controls and large history performance; public converter/solver comparisons cover a bounded set."
@@ -11657,7 +11660,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Corner/outside placement and grid controls absent."
@@ -11702,7 +11705,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Broaden full original object/channel corpus, controls and large history performance; public converter/solver comparisons cover a bounded set."
@@ -11748,7 +11751,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Broaden full original object/channel corpus, controls and large history performance; public converter/solver comparisons cover a bounded set."
@@ -11841,7 +11844,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Statistics restricted to visible X-window and typed value-at-X native UI incomplete."
@@ -11887,7 +11890,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Broaden full original object/channel corpus, controls and large history performance; public converter/solver comparisons cover a bounded set."
@@ -11932,7 +11935,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Broaden full original object/channel corpus, controls and large history performance; public converter/solver comparisons cover a bounded set."
@@ -11978,7 +11981,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Broaden full original object/channel corpus, controls and large history performance; public converter/solver comparisons cover a bounded set."
@@ -12075,7 +12078,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete material-library population, all coupled mapping/calibration cases, external commercial solver execution and whole-workflow performance remain unverified."
@@ -12124,7 +12127,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete material-library population, all coupled mapping/calibration cases, external commercial solver execution and whole-workflow performance remain unverified."
@@ -12174,7 +12177,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete material-library population, all coupled mapping/calibration cases, external commercial solver execution and whole-workflow performance remain unverified."
@@ -12223,7 +12226,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete material-library population, all coupled mapping/calibration cases, external commercial solver execution and whole-workflow performance remain unverified."
@@ -12271,7 +12274,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete material-library population, all coupled mapping/calibration cases, external commercial solver execution and whole-workflow performance remain unverified."
@@ -12426,7 +12429,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete material-library population, all coupled mapping/calibration cases, external commercial solver execution and whole-workflow performance remain unverified."
@@ -12474,7 +12477,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete material-library population, all coupled mapping/calibration cases, external commercial solver execution and whole-workflow performance remain unverified."
@@ -12522,7 +12525,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete material-library population, all coupled mapping/calibration cases, external commercial solver execution and whole-workflow performance remain unverified."
@@ -12570,7 +12573,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete material-library population, all coupled mapping/calibration cases, external commercial solver execution and whole-workflow performance remain unverified."
@@ -12618,7 +12621,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete material-library population, all coupled mapping/calibration cases, external commercial solver execution and whole-workflow performance remain unverified."
@@ -12666,7 +12669,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete material-library population, all coupled mapping/calibration cases, external commercial solver execution and whole-workflow performance remain unverified."
@@ -12715,7 +12718,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete material-library population, all coupled mapping/calibration cases, external commercial solver execution and whole-workflow performance remain unverified."
@@ -12763,7 +12766,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete material-library population, all coupled mapping/calibration cases, external commercial solver execution and whole-workflow performance remain unverified."
@@ -12864,7 +12867,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original complete material-library population, all coupled mapping/calibration cases, external commercial solver execution and whole-workflow performance remain unverified."
@@ -12964,11 +12967,14 @@
         "tests/reconstruction/fibre/test_fibre_ui.py"
       ],
       "evidence_bundle": "fibre",
-      "implemented_scope": "Public6080Hex tutorial source assets, calibration, exact native tensor mapping,69materialgroups, projectarchive/UI/export and actual20ms OpenCourant run connected; pre-existing NODE/RBODY history preserved.",
+      "implemented_scope": "Public6080Hex tutorial source assets, calibration, exact native tensor mapping,69materialgroups, projectarchive/UI/export and actual20ms OpenCourant run connected; pre-existing NODE/RBODY history preserved. Actual Windows full6080 mapping,69group export, cancellation and archive/native deck reopen succeeded; mapped float32 tensors identical to Linux and numeric card differences <=9.89e-13 relative.",
       "original_oracle": {
-        "state": "unverified_whole_workflow",
-        "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "state": "known_original_difference_with_bounded_windows_gui_observation",
+        "evidence": [
+          "https://github.com/pikachu444/REA-BeidPrep/actions/runs/46444641071",
+          "https://github.com/pikachu444/REA-BeidPrep/actions/runs/46447038771"
+        ],
+        "limit": "Original document workflow completed and native Fibre form observed; original full calibration/mapping/export GUI is still running. Public load/failure response disagreement remains."
       },
       "remaining_criteria": [
         "Original specimen profile/default reference unresolved; full force trace differs (first3ms RMSE34.17%referencepeak). Actual measured studies and other tutorial workflows still require original/input comparisons; full scientific equivalence is not established."
@@ -13604,7 +13610,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original Add-to-Claude-Code registration/help/log UX not fully implemented."
@@ -13650,7 +13656,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -13697,7 +13703,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -13743,7 +13749,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -13790,7 +13796,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original auto-connect/persisted session options are not implemented as a complete user flow."
@@ -13835,7 +13841,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -13880,7 +13886,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -13926,7 +13932,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -13971,7 +13977,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -14016,7 +14022,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -14061,7 +14067,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -14106,7 +14112,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -14151,7 +14157,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -14196,7 +14202,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -14241,7 +14247,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -14286,7 +14292,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -14331,7 +14337,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -14376,7 +14382,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original wrapper forwarding only was observed; original graph-mutator/GUI mutation equivalence unverified."
@@ -14421,7 +14427,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original client registration/workflow variants and all asynchronous recovery/performance cases remain unverified."
@@ -14466,7 +14472,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Full original supported format/object/GUI variants inherit the outstanding results/runner gaps."
@@ -14512,7 +14518,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Full original supported format/object/GUI variants inherit the outstanding results/runner gaps."
@@ -14557,7 +14563,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Full original supported format/object/GUI variants inherit the outstanding results/runner gaps."
@@ -14602,7 +14608,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Full original supported format/object/GUI variants inherit the outstanding results/runner gaps."
@@ -14647,7 +14653,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Full original supported format/object/GUI variants inherit the outstanding results/runner gaps."
@@ -14692,7 +14698,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Microsoft PowerPoint runtime and every original layout/template convention not verified."
@@ -14733,11 +14739,11 @@
         "tests/reconstruction/automation/test_model.py"
       ],
       "evidence_bundle": "automation",
-      "implemented_scope": "Jobs expose polling/cancellation; stale/closed view results are discarded.",
+      "implemented_scope": "Jobs expose polling/cancellation; stale/closed view results are discarded. Published CAD replacement-review continuation, generation-owned cancellation, terminal output release and closed-view replacement; delivered-only live result cache follows growth without original-path grants.",
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Pure Python OP2 reader cannot be interrupted mid-parse; cancellation waits worker completion; all long actions need common recovery behavior."
@@ -15490,7 +15496,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -15536,7 +15542,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -15582,7 +15588,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -15628,7 +15634,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -15674,7 +15680,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -15719,7 +15725,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -15764,7 +15770,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -15857,7 +15863,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -15900,7 +15906,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -15941,7 +15947,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -16029,7 +16035,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -16073,7 +16079,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -16115,7 +16121,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -16157,7 +16163,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -16201,7 +16207,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -16292,7 +16298,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -16337,7 +16343,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -16384,7 +16390,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -16430,7 +16436,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -16577,7 +16583,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -16617,7 +16623,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Original Windows whole-workflow and comparable performance remain unverified; documented washer individual-error and rivet Undo differences remain."
@@ -16660,7 +16666,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -16709,7 +16715,7 @@
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
-        "limit": "Original Windows application workflow and throughput were not executed."
+        "limit": "Full original Windows workflow and same-input throughput for this specific feature remain unverified; bounded original document GUI observations are recorded in PRODUCT_STATUS.md."
       },
       "remaining_criteria": [
         "Confirm original callable contract and finish all missing behavior described above; same-input full workflow and performance remain unverified."
@@ -16892,6 +16898,13 @@
       "scope": "Post4204 native cards and live results",
       "evidence": "docs/reconstruction/native-card-workflows.md; docs/reconstruction/RIGID_AND_LIVE_RESULTS.md",
       "qualification": "Working source, all347 acceptance records remain OPEN. Frozen4204 completed5921pass/1fail/21skip; later fixes and features require next exact-source full run."
+    },
+    {
+      "recorded_at_utc": "2026-11-30T15:52:41.598822+00:00",
+      "scope": "Actual Windows source/CAD/Netgen workflows, published partial-remesh/bend/live-results/automation improvements, portable and solver jobs pending",
+      "source_commit": "154e9de6a0ef3bd8dbf9b0d87cbfe2e69b3f89d5",
+      "evidence": "docs/reconstruction/PRODUCT_STATUS.md",
+      "qualification": "All347 acceptance items remainOPEN. No implementation state or full-scope acceptance criterion reduced."
     }
   ]
 }

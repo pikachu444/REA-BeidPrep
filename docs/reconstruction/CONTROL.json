@@ -56,7 +56,7 @@
     "results_workspace": "Original scalar-average/envelope/playback/vector/section observations and native Qt workflows implemented. Independent review corrected units, overflow, extreme finite vector/normal values, fixed-world reference clipping and slab finite bounds. Full product results parity remains open.",
     "runtime_installer": "Native public solver selector, offline ZIP and official HTTPS download. Exact Linux release installed with2547files/229098638expanded bytes;25backendQt and12independent adversarial tests passed. Windows/ARM executable execution is unverified.",
     "current_mcp_regression": "Working tree: three legacy MCP fixtures now assert default denial, grant access through the real AutomationDock UI, and verify scoped relative output names/content hashes. All3 passed in75.72s with actual FastMCP/Gmsh. Product permission checks were not weakened. Corrected live GUI asset test separately passed in5.05s in isolated product environment. These changes are not in frozen d6e111a.",
-    "coexistence_audit": "Independent distribution/console/EXE/settings/data identities and dedicated environment guards implemented. Actual original and replica native Qt processes ran concurrently with separate settings, ports/documents, authentication tokens and unchanged original setting bytes. Six independent damaged metadata/foreign namespace cases were refused before app import. External CAD Python3.10 source pinning exercised. See docs/product-identity-validation.json for overlapping suite counts and exact boundaries. Shared Python namespace still requires separate environments; Windows dual installation remains unverified. Original repository clean at8529bc2; no remote publication.",
+    "coexistence_audit": "Independent distribution/console/EXE/settings/data identities and dedicated environment guards implemented. Actual original and replica native Qt processes ran concurrently with separate settings, ports/documents, authentication tokens and unchanged original setting bytes. Six independent damaged metadata/foreign namespace cases were refused before app import. External CAD Python3.10 source pinning exercised. See docs/product-identity-validation.json for overlapping suite counts and exact boundaries. Shared Python namespace still requires separate environments; Windows dual installation remains unverified. Original repository remains clean at8529bc2; publication is confined to separately authorized REA-BeidPrep. Windows dual installation remains a distinct unverified scenario.",
     "cad_field_mixed": "Own fused curved/constant plate, tapered plate and drafted rib:6actual triangle/quad meshes cover all source field faces with positive finite thickness and no extrapolation. Planar support formula max error8.1e-13; current full source-solid/vendor equivalence is not implied.",
     "frozen_full_tree": "Frozen d6e111a: 5119 passed, 4 failed, 15 skipped, 162 warnings, 622.67 seconds. The four failures are preserved in frozen-d6e111a-validation.json. Three legacy MCP tests omitted the actual UI read/write/folder grants; one live GUI test expected intentionally redacted absolute asset paths.",
     "cad_face_ancestry": "Working tree exact per-element CAD face origins stored in append/remesh/extracted-PART fill transaction. Root27 ancestry adversarial tests and96 related CAD tests passed in overlapping suites, plus independent real Qt same-PART face deletion/Undo/Redo/save-reopen checks. No element-count ceiling; memory preflight preserves capacity errors. State labels indicate recorded element retention, not geometric area coverage.",
@@ -69,8 +69,8 @@
   "product_priority": "Real engineering-model end-to-end usability, numeric correctness, responsiveness and deployment; test counts alone are not product acceptance.",
   "current_product_checkpoint": {
     "repository": "https://github.com/pikachu444/REA-BeidPrep",
-    "remote_commit": "7490afe3b3d7212012896547f9a904c2ccc1f2b2",
-    "local_source_commit": "1154b3f97b07a10b2c7bedc77c1dc19b17edc2e3",
+    "remote_commit": "5a8a76f92db4d5d7dd69ea8d1679410bc108a3c6",
+    "local_source_commit": "154e9de6a0ef3bd8dbf9b0d87cbfe2e69b3f89d5",
     "complete": false,
     "actual_workflows": [
       "Public Tutorial12: 6080 Hex8 / 317948 source tetrahedra orientation mapping, 69 material groups, native solver export; UI remains responsive and cancellation preserves existing files.",
@@ -78,14 +78,19 @@
       "Selected curved CAD remesh retains unchanged faces and both circular native-node interfaces after refinement, project reopen and Undo.",
       "Short .1/.5/1 mm tangent flange midsurfaces retained with connected seams; seven bounded unchanged-original cases compared.",
       "Saved CAD/Netgen runtime selection used in actual geometry and meshing GUI without environment overrides.",
-      "Open result viewer follows committed growing cache without reopen; current inspected frame/field/camera/probe retained unless Follow latest selected. Final 61-frame replay and actual 30-frame Engine run completed."
+      "Open result viewer follows committed growing cache without reopen; current inspected frame/field/camera/probe retained unless Follow latest selected. Final 61-frame replay and actual 30-frame Engine run completed.",
+      "Fresh Windows PythonOCC install: public STEP trim, Undo/Redo, archive reopen without original source and actual visible native viewport.",
+      "Fresh Windows patched-Netgen source build: all9 patches; public23-face model 1960surface triangles/5607volume tetrahedra, biased edge seeds, Qt adoption/Undo/Redo/archive reopen.",
+      "Existing CAD PARTs, including completely empty ones, retain PART/material/property identity when deleted faces are restored; authoritative current CAD geometry is checked.",
+      "CAD automation replacement review resumes the same job on operator Replace; stale generation token does not cancel a newer worker.",
+      "Full public Tutorial12 Linux Qt solver workflow:89757cycles/20ms, live2-to61frames,47native histories and exact201-sample comparison to direct same-input baseline."
     ],
     "unresolved": [
-      "Original full Fibre workflow and same-platform whole-product performance remain unverified. Replica Windows full6080 workflow and CAD installation succeeded. Patched Netgen Windows source installation remains under active execution.",
-      "Public fibre load/failure response does not agree with the original.",
-      "All eight recent complex public CAD inputs remain partial and differ from original geometry/normal/seam comparisons. New mixed-bend path is held locally while through-window trim and disjoint branch defects are fixed.",
-      "Deleted faces and completely empty CAD PARTs now restore into their existing PARTs and preserve assigned material/property cards; archived current geometry is checked. Automation replacement-review continuation remains a separate open workflow.",
-      "Large engineering-model capacity/performance is not established across the entire product."
+      "Original full Fibre GUI workflow, complete product performance and all Windows operations remain unverified. Source-based full6080 mapping/export/reopen and fresh CAD/Netgen workflows succeeded.",
+      "Reconstructed fibre load/failure response differs from original; first3ms force RMSE34.17% of reference peak despite peak difference1.413%. Explicit-profile/common-frame aggregation inconsistencies are being investigated, not fixed in this checkpoint.",
+      "All eight recent complex public CAD comparisons retain geometry/normal/seam differences. Published bend/trim improvements do not establish complex-model equivalence. DN32 mixed-boundary/step prototype integration and held-out ownership defects remain active, unpublished work.",
+      "Portable Windows EXE build/relocated launch and full public Windows solver are executing in separate workflows; neither is recorded as successful yet.",
+      "Large engineering-model capacity/performance and full installation/update/uninstall lifecycle remain open."
     ],
     "platform_observations": {
       "windows_source_commit": "7490afe3b3d7212012896547f9a904c2ccc1f2b2",
@@ -96,8 +101,13 @@
       "visible_native_viewport": "Verified on actual Windows desktop/native-window captures in run46444641071: complete specimen, weld lines and calibration curves visible. QWidget.grab black child was a capture limitation.",
       "original_application": "Actual normal UI full Tutorial12 model import/export, native project save and fresh-process reopen/re-export succeeded in run46447038771. Export hashes match before/after reopen; node/element data match public source. Fibre calibration/mapping GUI observation continues.",
       "cross_platform_numeric": "All6080 mapped float32 tensors identical; Engine byte-identical. Starter41083lines align; MAT/FAIL/ORTHO numeric differences within atol1e-10/rtol1e-10 (max relative9.89e-13).",
-      "windows_cad_visual": "Fresh PythonOCC install and public STEP trim/Undo/Redo/archive reopen passed in run46446424089; actual desktop, native window and VTK screenshots show the trimmed solid."
-    }
+      "windows_cad_visual": "Fresh PythonOCC install and public STEP trim/Undo/Redo/archive reopen passed in run46446424089; actual desktop, native window and VTK screenshots show the trimmed solid.",
+      "windows_netgen": "Fresh source build of all9patches and real Qt public23-face model surface/volume mesh/edge-seeding/adoption/Undo/Redo/archive workflow passed in run46449126689 at sourcee5bf65db. Actual desktop/native-window images show geometry.",
+      "windows_portable_pending": "https://github.com/pikachu444/REA-BeidPrep/actions/runs/46454847608",
+      "windows_solver_pending": "https://github.com/pikachu444/REA-BeidPrep/actions/runs/46454847569",
+      "original_fibre_pending": "https://github.com/pikachu444/REA-BeidPrep/actions/runs/46454847941"
+    },
+    "status_document": "docs/reconstruction/PRODUCT_STATUS.md"
   },
   "original_windows_model_workflow_verified": true
 }
