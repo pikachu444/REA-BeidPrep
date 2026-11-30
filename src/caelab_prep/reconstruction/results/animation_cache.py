@@ -72,7 +72,7 @@ def _init(handle):
     for name in ('PointData','CellData'):g.create_group(name)
     steps=g.create_group('Steps');steps.attrs['NSteps']=0
     for name in ('PointDataOffsets','CellDataOffsets'):steps.create_group(name)
-    replica=handle.create_group('Replica');replica.attrs['schema']=2
+    replica=handle.create_group('Replica');replica.attrs['schema']=3
     for name in ('manifest','metadata'):replica.create_dataset(name,shape=(0,),maxshape=(None,),chunks=(256,),dtype=h5py.string_dtype('utf-8'))
     _text_dataset(replica,'arrays',{})
 
@@ -87,7 +87,7 @@ def _append(group,name,data):
 
 
 def _metadata(frame):
-    return {'provenance':asdict(frame.provenance),'time':frame.time,'node_id_source':frame.node_id_source,'element_id_source':frame.element_id_source,'length_unit':frame.length_unit,'time_unit':frame.time_unit,'geometry_state':frame.geometry_state,'metadata':_json(frame.metadata),'node_ids':frame.node_ids is not None,'element_ids':frame.element_ids is not None,'part_ids':frame.part_ids is not None,'fields':{}}
+    return {'provenance':asdict(frame.provenance),'time':frame.time,'node_id_source':frame.node_id_source,'element_id_source':frame.element_id_source,'length_unit':frame.length_unit,'time_unit':frame.time_unit,'geometry_state':frame.geometry_state,'metadata':_json(frame.metadata),'node_ids':frame.node_ids is not None,'element_ids':frame.element_ids is not None,'part_ids':frame.part_ids is not None,'element_namespaces':frame.element_namespaces is not None,'element_namespace_names':frame.element_namespace_names,'element_id_coverage':frame.element_id_coverage is not None,'fields':{}}
 
 
 def _append_frame(handle,frame,signature,check_cancelled):
@@ -101,17 +101,19 @@ def _append_frame(handle,frame,signature,check_cancelled):
     if ordinal:
         previous=_frame_metadata(replica,ordinal-1)
         if frame.time<previous['time']:raise ResultError('TIME','animation frame times cannot decrease')
-        for name in ('node_ids','element_ids','part_ids'):
+        for name in ('node_ids','element_ids','part_ids','element_namespaces','element_id_coverage'):
             if meta[name]!=previous[name]:raise ResultError('CACHE_IDS',f'{name} availability changed; native identity cannot be filled with invented IDs')
     prior_n=len(g['Points']) if 'Points' in g else 0;prior_m=len(g['Types']) if 'Types' in g else 0;prior_conn=len(g['Connectivity']) if 'Connectivity' in g else 0
     _append(g,'NumberOfPoints',[n]);_append(g,'NumberOfCells',[m]);_append(g,'NumberOfConnectivityIds',[len(flat)])
     _append(g,'Points',frame.points);_append(g,'Types',frame.cell_types.astype(np.uint8));_append(g,'Connectivity',flat);_append(g,'Offsets',offsets)
     for key,value in {'Values':[frame.time],'PartOffsets':[ordinal],'NumberOfParts':[1],'PointOffsets':[prior_n],'CellOffsets':[[prior_m]],'ConnectivityIdOffsets':[[prior_conn]]}.items():_append(steps,key,value)
     arrays={}
-    for association,name,value in [('node','NativeNodeId',frame.node_ids),('element','NativeElementId',frame.element_ids),('element','PART_ID',frame.part_ids)]:
+    for association,name,value in [('node','NativeNodeId',frame.node_ids),('element','NativeElementId',frame.element_ids),('element','PART_ID',frame.part_ids),
+                                   ('element','NativeElementNamespace',frame.element_namespaces),
+                                   ('element','NativeElementIdCoverage',None if frame.element_id_coverage is None else frame.element_id_coverage.astype(np.uint8))]:
         if value is not None:arrays[(association,name)]=(np.asarray(value),None)
     for key,field in frame.fields.items():
-        encoded=quote(key,safe='');encoded='Result_'+encoded if encoded in {'.','..',''} else encoded;base=encoded if encoded not in {'NativeNodeId','NativeElementId','PART_ID'} and not encoded.startswith('Coverage_') else 'Result_'+encoded
+        encoded=quote(key,safe='');encoded='Result_'+encoded if encoded in {'.','..',''} else encoded;base=encoded if encoded not in {'NativeNodeId','NativeElementId','PART_ID','NativeElementNamespace','NativeElementIdCoverage'} and not encoded.startswith('Coverage_') else 'Result_'+encoded
         signature_key=f'{field.association}:{key}:{field.values.dtype.str}:{field.values.shape[1]}'
         previous=next((name for name,value in schemas.items() if value.get('signature')==signature_key),None)
         group='PointData' if field.association=='node' else 'CellData'
@@ -149,7 +151,7 @@ def cache_manifest(path):
     if _journal(path).exists():raise ResultError('CACHE_INCOMPLETE','interrupted cache write requires rebuilding')
     _hdf_dependencies(path)
     with h5py.File(path,'r') as handle:
-        if handle['Replica'].attrs.get('schema') not in (1,2):raise ResultError('CACHE_SCHEMA','unsupported animation cache schema')
+        if handle['Replica'].attrs.get('schema') not in (1,2,3):raise ResultError('CACHE_SCHEMA','unsupported animation cache schema')
         result=_manifest(handle['Replica'])
         if len(result)!=int(handle['VTKHDF/Steps'].attrs['NSteps']):raise ResultError('CACHE_INCOMPLETE','cache frame count is not committed')
         if 'metadata' in handle['Replica'] and len(handle['Replica/metadata'])!=len(result):raise ResultError('CACHE_INCOMPLETE','cache metadata count is not committed')
@@ -171,7 +173,7 @@ def update_animation_cache(paths,target,*,units=None,check_cancelled=lambda:None
             try:
                 manifest=cache_manifest(target)
                 with h5py.File(target,'r') as handle:
-                    if handle['Replica'].attrs.get('schema')!=2 or _read_json(handle['Replica'],'units',{})!=_json(units or {}):manifest=[]
+                    if handle['Replica'].attrs.get('schema')!=3 or _read_json(handle['Replica'],'units',{})!=_json(units or {}):manifest=[]
             except (OSError,KeyError,ValueError):manifest=[]
         prefix=len(manifest)<=len(signatures) and all({k:v for k,v in old.items() if k!='sha256'}==new for old,new in zip(manifest,signatures))
         append=bool(manifest) and prefix
@@ -246,7 +248,10 @@ class AnimationCacheSource:
                 for name,definition in meta['fields'].items():
                     a=definition['association'];v=values(a,definition['array']).astype(definition['dtype'],copy=False);coverage=values(a,'Coverage_'+definition['array']).astype(bool)
                     fields[name]=ResultField(definition['name'],a,v,definition['unit'],definition['quantity'],definition['basis'],tuple(definition['components']),coverage,definition['value_form'])
-                return ResultFrame(points,cells,types,fields,Provenance(**{**meta['provenance'],'notes':tuple(meta['provenance'].get('notes',()))}),meta['time'],values('node','NativeNodeId') if meta['node_ids'] else None,values('element','NativeElementId') if meta['element_ids'] else None,values('element','PART_ID') if meta['part_ids'] else None,meta['node_id_source'],meta['element_id_source'],meta['length_unit'],meta['time_unit'],meta['geometry_state'],meta['metadata'])
+                return ResultFrame(points,cells,types,fields,Provenance(**{**meta['provenance'],'notes':tuple(meta['provenance'].get('notes',()))}),meta['time'],values('node','NativeNodeId') if meta['node_ids'] else None,values('element','NativeElementId') if meta['element_ids'] else None,values('element','PART_ID') if meta['part_ids'] else None,meta['node_id_source'],meta['element_id_source'],meta['length_unit'],meta['time_unit'],meta['geometry_state'],meta['metadata'],
+                    element_namespaces=values('element','NativeElementNamespace') if meta.get('element_namespaces') else None,
+                    element_namespace_names=tuple(meta.get('element_namespace_names',())),
+                    element_id_coverage=values('element','NativeElementIdCoverage').astype(bool) if meta.get('element_id_coverage') else None)
 
 
 def is_animation_cache(path):
@@ -254,4 +259,4 @@ def is_animation_cache(path):
     from .vtk_formats import _hdf_dependencies
     with _lock(path):
         _hdf_dependencies(path)
-        with h5py.File(path,'r') as handle:return 'Replica' in handle and handle['Replica'].attrs.get('schema') in (1,2)
+        with h5py.File(path,'r') as handle:return 'Replica' in handle and handle['Replica'].attrs.get('schema') in (1,2,3)

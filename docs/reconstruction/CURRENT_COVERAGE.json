@@ -21,9 +21,8 @@
     "documented_only": "Boundary/source behavior recorded but no independent product workflow implemented."
   },
   "counts": {
-    "partial_workflow": 153,
-    "bounded_workflow": 192,
-    "in_progress": 2
+    "partial_workflow": 155,
+    "bounded_workflow": 192
   },
   "evidence_rules": [
     "Related test paths do not certify every original criterion.",
@@ -5656,9 +5655,10 @@
       "id": "SURFACE-012",
       "title": "기존 mesh 교체 prompt",
       "category": "surface",
-      "implementation_state": "in_progress",
+      "implementation_state": "partial_workflow",
       "current_endpoint": [
-        "SurfaceRemesh / CadMeshingDialog"
+        "Native CAD replacement review:Replace/Cancel",
+        "SurfaceRemesh partial native PART replacement with recorded face ancestry"
       ],
       "source": [
         "src/caelab_prep/reconstruction/cad_meshing.py",
@@ -5675,14 +5675,14 @@
         "tests/reconstruction/test_surface_session.py"
       ],
       "evidence_bundle": "surface",
-      "implemented_scope": "12 synthetic transactional guard tests exist at reported checkpoint.",
+      "implemented_scope": "Exact sourceSHA/CADUID and native per-block identities retained. Existing and previously unmeshed selected faces adopt atomically in oneUndo; untouched rows and matching interface edges remain. Actual CAD project reopen/remesh/native thickness and UI cancellation exercised.",
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
         "limit": "Original Windows application workflow and throughput were not executed."
       },
       "remaining_criteria": [
-        "Actual OCCT reopened/remeshed body GUI and all direct-reference/shared-body refusal cases not yet validated at this audit."
+        "Automatic old CAD-edge partition recreation under changed boundary sizing remains unfinished; nonconforming candidates are refused. Original whole Windows workflows and same-input complex-model performance remain open."
       ],
       "crosscutting_open": [
         "original_workflow_equivalence",
@@ -5702,9 +5702,10 @@
       "id": "SURFACE-013",
       "title": "Remesh reference gate",
       "category": "surface",
-      "implementation_state": "in_progress",
+      "implementation_state": "partial_workflow",
       "current_endpoint": [
-        "SurfaceRemesh / CadMeshingDialog"
+        "Native CAD replacement review:Replace/Cancel",
+        "SurfaceRemesh partial native PART replacement with recorded face ancestry"
       ],
       "source": [
         "src/caelab_prep/reconstruction/cad_meshing.py",
@@ -5721,14 +5722,14 @@
         "tests/reconstruction/test_surface_session.py"
       ],
       "evidence_bundle": "surface",
-      "implemented_scope": "12 synthetic transactional guard tests exist at reported checkpoint.",
+      "implemented_scope": "Exact sourceSHA/CADUID and native per-block identities retained. Existing and previously unmeshed selected faces adopt atomically in oneUndo; untouched rows and matching interface edges remain. Actual CAD project reopen/remesh/native thickness and UI cancellation exercised.",
       "original_oracle": {
         "state": "unverified_whole_workflow",
         "evidence": [],
         "limit": "Original Windows application workflow and throughput were not executed."
       },
       "remaining_criteria": [
-        "Actual OCCT reopened/remeshed body GUI and all direct-reference/shared-body refusal cases not yet validated at this audit."
+        "Automatic old CAD-edge partition recreation under changed boundary sizing remains unfinished; nonconforming candidates are refused. Original whole Windows workflows and same-input complex-model performance remain open."
       ],
       "crosscutting_open": [
         "original_workflow_equivalence",

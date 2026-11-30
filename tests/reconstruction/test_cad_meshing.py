@@ -217,6 +217,9 @@ def test_native_variable_thickness_adoption_and_remesh(cad_sources,qt_widgets,un
     before=window.session.document.tokens()
     for operation in ('append','replace'):
         dialog.operation.setCurrentIndex(dialog.operation.findData(operation));dialog.start()
+        if operation=='replace':
+            assert dialog._pending_replacement is not None and dialog.task is None
+            dialog.replace_confirm.click()
         deadline=time.monotonic()+30
         while dialog.task is not None and time.monotonic()<deadline:QApplication.processEvents();time.sleep(.01)
         assert dialog.mesh is not None,dialog.status.text()
@@ -252,6 +255,8 @@ def test_native_multibody_ownership_and_remesh_preserve_part_identity(cad_source
     before=window.session.document.tokens()
     assert {b['body_id'] for b in model_bindings(window.session)}=={'solid:0','solid:1'}
     dialog.operation.setCurrentIndex(dialog.operation.findData('replace'));dialog.size.setValue(.5);dialog.start()
+    assert dialog._pending_replacement is not None and dialog.task is None
+    dialog.replace_confirm.click()
     deadline=time.monotonic()+30
     while dialog.task is not None and time.monotonic()<deadline:QApplication.processEvents();time.sleep(.01)
     assert dialog.mesh is not None,dialog.status.text()
@@ -300,7 +305,8 @@ def test_native_assigned_cad_parts_reuse_exact_properties_and_recipe(cad_sources
     project=cad_sources/'cad-filled.caeprep';window.session.save_project(project);window.session.open_project(project)
     restored=CadMeshingDialog(window,enable_preview=False);restored.recipes.setCurrentIndex(1)
     assert restored.cad_uid==current['uid'] and restored.operation.currentData()=='fill'
-    restored.start();deadline=time.monotonic()+30
+    restored.start();assert restored._pending_replacement is not None and restored.task is None
+    restored.replace_confirm.click();deadline=time.monotonic()+30
     while restored.task is not None and time.monotonic()<deadline:QApplication.processEvents();time.sleep(.01)
     assert restored.mesh is not None,restored.status.text()
     replaced=restored.adopt();assert replaced,restored.status.text()

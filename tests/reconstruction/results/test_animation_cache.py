@@ -112,7 +112,7 @@ def test_1024_frames_appendable_manifest_large_metadata_and_native_reader(tmp_pa
     started=time.monotonic();update_animation_cache(paths,target,reader=reader);second=time.monotonic()-started
     assert reads==list(range(1024)) and len(manifest_writes)==1024 and max(manifest_writes)<1024
     with h5py.File(target,'r') as handle:
-        replica=handle['Replica'];assert replica.attrs['schema']==2
+        replica=handle['Replica'];assert replica.attrs['schema']==3
         assert replica['manifest'].shape==replica['metadata'].shape==(1024,)
         assert sum(len(v) for v in replica['manifest'][:])>100_000
         assert len(replica['metadata'][0])>100_000

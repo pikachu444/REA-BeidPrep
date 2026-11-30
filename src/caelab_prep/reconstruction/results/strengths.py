@@ -108,6 +108,7 @@ def isotropic_safety_factor(frame,stress,allowables):
     if stress.components!=("von_mises",) or stress.value_form!="real":raise ResultError("STRESS","explicit real von Mises stress components are required")
     if not matching_stress_units(stress.unit,resolved.unit):raise ResultError("UNITS","declare matching stress and strength units; values are not automatically converted")
     values=stress.scalar(0);out=np.full(len(values),np.nan);valid=np.isfinite(values)&(values>=0)
+    if stress.association=='element':valid&=~frame.display_link_mask()
     # The original results definition uses tensile yield / von Mises. The
     # separately stored compressive yield is not substituted by stress sign.
     with np.errstate(over='ignore'):
@@ -166,7 +167,12 @@ def orientation_from_mapping(frame,mesh,mapping,*,displacement=None):
     if frame.length_unit=='unknown' or mesh.unit!=frame.length_unit:raise ResultError('UNITS','result and mapped mesh coordinate units must match')
     points=frame.points if frame.geometry_state=='reference' else frame.coordinates(displacement,0) if frame.geometry_state=='deformed' and displacement else None
     if points is None:raise ResultError('GEOMETRY','reference geometry or a complete displacement field is required')
-    nodes={int(v):i for i,v in enumerate(frame.node_ids)};elements={int(v):i for i,v in enumerate(frame.element_ids)}
+    nodes={int(v):i for i,v in enumerate(frame.node_ids)};elements={}
+    for row in range(len(frame.cells)):
+        native=frame.native_element_id(row)
+        if native is None or frame.element_namespace(row) not in {None,'radioss:3D'}:continue
+        if native in elements:raise ResultError('IDS','mapped solid element identity is ambiguous')
+        elements[native]=row
     if len(set(map(int,mesh.element_ids)))!=len(mesh.element_ids) or len(set(map(int,mapping.element_ids)))!=len(mapping.element_ids):raise ResultError('IDS','mapped element IDs are ambiguous')
     mesh_rows={int(v):i for i,v in enumerate(mesh.element_ids)};map_rows={int(v):i for i,v in enumerate(mapping.element_ids)}
     if mesh_rows.keys()!=map_rows.keys():raise ResultError('IDS','mapping and source mesh element IDs differ')
@@ -192,7 +198,7 @@ def orthotropic_fields(frame,stress,allowables,directions,lambda1,*,criterion='h
     if not matching_stress_units(stress.unit,resolved.unit):raise ResultError('UNITS','declare matching stress and strength units; no automatic conversion is performed')
     local,valid=fibre_frame_stress(stress,directions);lam=np.asarray(lambda1,float)
     if lam.shape!=(len(local),):raise ResultError('ORIENTATION','one orientation eigenvalue per element is required')
-    valid&=np.isfinite(lam)&(lam>=1/3-1e-7)&(lam<=1+1e-7)
+    valid&=np.isfinite(lam)&(lam>=1/3-1e-7)&(lam<=1+1e-7)&~frame.display_link_mask()
     allowed=blended_allowables(resolved,lam,blend=blend,cut=cut)
     if weld_retention is not None:
         retention=np.asarray(weld_retention,float)
@@ -220,39 +226,44 @@ def orthotropic_fields(frame,stress,allowables,directions,lambda1,*,criterion='h
 
 def strength_record(frame,allowables,*,field_name,scope,criterion):
     resolved=allowables.resolve()
-    return {'schema':1,'source_sha256':frame.provenance.sha256,'source_file':frame.provenance.path,'geometry_sha256':geometry_identity(frame),
+    return {'schema':1,'geometry_schema':2,'source_sha256':frame.provenance.sha256,'source_file':frame.provenance.path,'geometry_sha256':geometry_identity(frame),
             'allowables':asdict(allowables),'resolved':dict(resolved.values),'assumed':dict(resolved.assumed),
             'stress_field':field_name,'scope':scope,'criterion':criterion,'analysis':dict(frame.metadata.get('op2',{}))}
 
 
-def geometry_identity(frame):
+def geometry_identity(frame, *, version=2):
     import hashlib
     digest=hashlib.sha256()
-    for array in (frame.points,frame.node_ids,frame.element_ids,frame.cell_types,frame.part_ids):
+    if version not in (1,2):raise ResultError('STRENGTH','unknown strength geometry identity version')
+    arrays=(frame.points,frame.node_ids,frame.element_ids,frame.cell_types,frame.part_ids)
+    if version==2:arrays+= (frame.element_namespaces,frame.element_id_coverage)
+    for array in arrays:
         if array is None:digest.update(b'none');continue
         digest.update(str(array.dtype).encode());digest.update(str(array.shape).encode());digest.update(array.tobytes())
     for cell in frame.cells:
         digest.update(np.asarray([len(cell),*cell],dtype='<i8').tobytes())
     digest.update(frame.length_unit.encode());digest.update(frame.geometry_state.encode())
+    if version==2:digest.update(repr(frame.element_namespace_names).encode())
     for source in frame.metadata.get('dependencies',()):digest.update(source.sha256.encode())
     for eid,mids in sorted(frame.metadata.get('element_material_ids',{}).items()):digest.update(repr((int(eid),tuple(map(int,mids)))).encode())
     return digest.hexdigest()
 
 
 def strength_scope(frame,scope):
-    if scope is None:return np.ones(len(frame.cells),bool)
-    if isinstance(scope,str) and scope.startswith('material:'):
-        material=int(scope.partition(':')[2]);members=frame.metadata.get('element_material_ids',{})
+    if scope is None:mask=np.ones(len(frame.cells),bool)
+    elif isinstance(scope,str) and scope.startswith('material:'):
+        material=int(scope.partition(':')[2])
         if frame.element_ids is None:raise ResultError('IDS','material scope requires native element IDs')
         mask=np.zeros(len(frame.cells),bool)
         for row,eid in enumerate(frame.element_ids):
-            ids=members.get(int(eid),())
+            ids=frame.element_material_ids(row)
             if material in ids:
                 if len(ids)!=1:raise ResultError('MATERIAL','a multi-material property requires explicit layer-specific stress and strength assignments')
                 mask[row]=True
     else:
         if frame.part_ids is None:raise ResultError('IDS','native PART/property IDs are unavailable')
         mask=frame.part_ids==scope
+    mask&=~frame.display_link_mask()
     if not mask.any():raise ResultError('IDS','the requested native strength scope has no elements')
     return mask
 
@@ -309,6 +320,7 @@ def merge_strength_fields(frame,profiles,results):
     fields={name:field for name,field in frame.fields.items() if name not in names.values()}
     for quantity,(values,coverage,unit,basis) in merged.items():
         name=names[quantity];fields[name]=ResultField(name,'element',values,unit,quantity,basis,coverage=coverage)
-    metadata=dict(frame.metadata);record={'schema':2,'source_sha256':frame.provenance.sha256,'geometry_sha256':geometry_identity(frame),'profiles':records,'assigned_elements':int(assigned.sum()),'unassigned_elements':int((~assigned).sum())}
+    display=frame.display_link_mask()
+    metadata=dict(frame.metadata);record={'schema':2,'source_sha256':frame.provenance.sha256,'geometry_sha256':geometry_identity(frame),'profiles':records,'assigned_elements':int(assigned.sum()),'unassigned_elements':int((~assigned&~display).sum()),'display_links':int(display.sum())}
     metadata['strength_calculation']=record
     return replace(frame,fields=fields,metadata=metadata),names['safety_factor'],record

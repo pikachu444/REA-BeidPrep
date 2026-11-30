@@ -92,12 +92,16 @@ def read_animation(path, *, units=None, declarations=None):
     # is deliberately not assigned: shells and solids can have different axes.
     declarations.setdefault("Stress", {"quantity": "stress", "unit": units.get("stress", "unknown"),
                                         "components": ("xx", "yy", "zz", "xy", "yz", "zx")})
-    cells, kinds = [], []
+    cells, kinds, namespaces = [], [], []
+    namespace_names = ('radioss:1D', 'radioss:2D', 'radioss:3D', 'radioss:SPH')
     for block in mesh.cells:
         if block.type not in _CELL_TYPES:
             raise ResultError("CELL_TYPE", f"unsupported animation topology {block.type}; no cells were discarded")
         cells.extend(tuple(map(int, row)) for row in block.data)
         kinds.extend([_CELL_TYPES[block.type]] * len(block.data))
+        namespace = 0 if block.type in {'line', 'line3'} else 1 if block.type in {
+            'triangle', 'triangle6', 'quad', 'quad8', 'quad9'} else 3 if block.type == 'vertex' else 2
+        namespaces.extend([namespace] * len(block.data))
     fields = {n: _field(n, "node", v, units, declarations) for n, v in mesh.point_data.items() if n != "radioss:node_id"}
     cell_data = {}
     for name, blocks in mesh.cell_data.items():
@@ -120,7 +124,10 @@ def read_animation(path, *, units=None, declarations=None):
                        "radioss:element_id" if elem_ids is not None else "unavailable",
                        units.get("length", "unknown"), units.get("time", "unknown"), "deformed",
                        {"displacement_uses_coordinate_units": True,"alive_field":"radioss:alive",
-                        "part_names":{str(region.tag):region.name for region in mesh.regions if getattr(region,"kind",None)=="cell"}})
+                        "part_names":{str(region.tag):region.name for region in mesh.regions if getattr(region,"kind",None)=="cell"},
+                        'element_identity_note': 'Native IDs are family-qualified; zero IDs are anonymous animation display cells, retained without solver identity.'},
+                       element_namespaces=np.asarray(namespaces, dtype=np.uint8), element_namespace_names=namespace_names,
+                       element_id_coverage=None if elem_ids is None else np.asarray(elem_ids).reshape(-1) != 0)
 
 
 def read_frame(path, **kwargs):

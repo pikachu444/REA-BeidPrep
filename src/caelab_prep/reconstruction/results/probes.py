@@ -46,14 +46,21 @@ class ProbeStyle:
         if any(type(v) is not bool for v in (self.filled,self.box,self.show_id)):raise ResultError('STYLE','callout visibility settings must be boolean')
 
 
-def entity_row(frame,kind,*,native_id=None,row=None):
+def entity_row(frame,kind,*,native_id=None,row=None,namespace=None):
     if kind not in {'node','element'}:raise ResultError('ENTITY','choose node or element')
     ids=frame.node_ids if kind=='node' else frame.element_ids;count=len(frame.points) if kind=='node' else len(frame.cells)
     if native_id is not None:
         if type(native_id) is not int or ids is None:raise ResultError('IDS','native integer IDs are unavailable for this entity')
         limits=np.iinfo(ids.dtype)
         if not limits.min<=native_id<=limits.max:raise ResultError('IDS','native identity is outside the stored integer range')
-        matches=np.flatnonzero(ids==np.asarray(native_id,dtype=ids.dtype))
+        matching=ids==np.asarray(native_id,dtype=ids.dtype)
+        if kind=='element':
+            if frame.element_id_coverage is not None:matching &= frame.element_id_coverage
+            if namespace is not None:
+                if namespace not in frame.element_namespace_names:raise ResultError('IDS','native element namespace is absent')
+                matching &= frame.element_namespaces==frame.element_namespace_names.index(namespace)
+        elif namespace is not None:raise ResultError('IDS','node lookup has no element namespace')
+        matches=np.flatnonzero(matching)
         if len(matches)!=1:raise ResultError('IDS','native identity is absent or ambiguous')
         found=int(matches[0])
         if row is not None and row!=found:raise ResultError('IDS','picked row and native identity disagree')
@@ -62,9 +69,11 @@ def entity_row(frame,kind,*,native_id=None,row=None):
     return row
 
 
-def read_entity(frame,kind,*,native_id=None,row=None,display_points=None,include_values=True):
-    row=entity_row(frame,kind,native_id=native_id,row=row);ids=frame.node_ids if kind=='node' else frame.element_ids
-    native=None if ids is None else int(ids[row]);indices=[row] if kind=='node' else list(frame.cells[row])
+def read_entity(frame,kind,*,native_id=None,row=None,namespace=None,display_points=None,include_values=True):
+    row=entity_row(frame,kind,native_id=native_id,row=row,namespace=namespace);ids=frame.node_ids if kind=='node' else frame.element_ids
+    native=(None if ids is None else int(ids[row])) if kind=='node' else frame.native_element_id(row)
+    namespace=None if kind=='node' else frame.element_namespace(row)
+    indices=[row] if kind=='node' else list(frame.cells[row])
     coordinates=frame.points[indices].mean(axis=0);points=frame.points if display_points is None else np.asarray(display_points,float)
     if points.shape!=frame.points.shape or not np.isfinite(points[indices]).all():raise ResultError('GEOMETRY','finite displayed coordinates must match the result')
     displayed=points[indices].mean(axis=0)
@@ -76,7 +85,7 @@ def read_entity(frame,kind,*,native_id=None,row=None,display_points=None,include
             for column,value in enumerate(field.values[row]):
                 covered=bool(field.coverage[row]);raw=value.item()
                 values.append({'field':name,'component':field.components[column] if field.components else str(column),'value':raw if covered else None,'native_value':raw,'unit':field.unit,'representation':field.value_form,'covered':covered,'basis':field.basis,'quantity':field.quantity})
-    return {'kind':kind,'native_id':native,'row':row,'coordinates':tuple(map(float,coordinates)),'display_coordinates':tuple(map(float,displayed)),
+    return {'kind':kind,'native_id':native,'native_namespace':namespace,'raw_native_id':None if ids is None else int(ids[row]),'row':row,'coordinates':tuple(map(float,coordinates)),'display_coordinates':tuple(map(float,displayed)),
             'length_unit':frame.length_unit,'cell_type':None if kind=='node' else int(frame.cell_types[row]),'part_id':None if kind=='node' or frame.part_ids is None else int(frame.part_ids[row]),
-            'material_ids':() if kind=='node' or native is None else tuple(frame.metadata.get('element_material_ids',{}).get(native,())),
+            'material_ids':() if kind=='node' else frame.element_material_ids(row),
             'values':values,'source':frame.provenance}

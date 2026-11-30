@@ -424,6 +424,8 @@ class ResultsDialog(NativeDialog):
         if not self._render_error:
             note=f" · 비공간 요소 {len(frame.metadata.get('nonspatial_elements',{}))}개는 원본 결과 표에 보존" if frame.metadata.get("nonspatial_elements") else ""
             if frame.metadata.get("display_topology_notes"):note+=f" · 중간 절점 생략 요소 {len(frame.metadata['display_topology_notes'])}개는 제공 절점의 다각형으로 표시"
+            if frame.element_id_coverage is not None and not frame.element_id_coverage.all():
+                note+=f" · 원본 요소 ID {int(frame.element_id_coverage.sum()):,}개 · ID 없는 표시 셀 {int((~frame.element_id_coverage).sum()):,}개"
             self.status.setText(f"{len(frame.points):,} 절점 · {len(frame.cells):,} 요소 · {Path(frame.provenance.path).name}"+note)
         old_table=self.native_table_choice.currentData();self.native_table_choice.blockSignals(True);self.native_table_choice.clear()
         for name,table in frame.tables.items():self.native_table_choice.addItem(f"{name} · {len(table.values):,} rows",name)
@@ -469,7 +471,7 @@ class ResultsDialog(NativeDialog):
             part=int(item.data(Qt.ItemDataRole.UserRole));members=self.frame.metadata.get('element_material_ids',{})
             rows=np.flatnonzero(self.frame.part_ids==part);mids=set()
             if self.frame.element_ids is not None:
-                for row in rows:mids.update(members.get(int(self.frame.element_ids[row]),()))
+                for row in rows:mids.update(self.frame.element_material_ids(row))
             panel=self.strengths_panel;scope=f'material:{next(iter(mids))}' if len(mids)==1 else part
             index=panel.scope.findData(scope)
             if index<0:raise ResultError('MATERIAL','the selected native material scope is unavailable')
@@ -849,7 +851,8 @@ class ResultsDialog(NativeDialog):
         if 0<=index<count:
             if kind=='node' and self.section_enabled.isChecked() and hasattr(self,"_grid") and not self._section().keeps([self._grid.GetPoint(index)])[0]:return
             self.probe_panel.add(kind,row=index)
-            ids=self.frame.node_ids if kind=='node' else self.frame.element_ids;identifier=None if ids is None else int(ids[index])
+            ids=self.frame.node_ids if kind=='node' else self.frame.element_ids
+            identifier=(None if ids is None else int(ids[index])) if kind=='node' else self.frame.native_element_id(index)
             self.status.setText(f"{kind} {identifier if identifier is not None else 'ID 미상'} · 실제 결과 행 {index}")
             if identifier is not None:
                 for i,c in enumerate(self.curves):

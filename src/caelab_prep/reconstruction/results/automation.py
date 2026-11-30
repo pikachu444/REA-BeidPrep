@@ -257,6 +257,7 @@ class ResultsAutomation:
             values=derived_tensor(field,component,engineering_shear=d.engineering.isChecked()).scalar(0)
         else:values=field.scalar(component)
         valid=np.isfinite(values)&field.coverage
+        if field.association=='element':valid&=~f.display_link_mask()
         if p.get("visible_only",False):
             actors=d.renderer.GetActors()
             if actors.GetNumberOfItems()==0 or not actors.GetItemAsObject(0).GetVisibility():valid[:]=False
@@ -269,7 +270,9 @@ class ResultsAutomation:
         ids=f.node_ids if field.association=="node" else f.element_ids
         unit=d.field_unit.text().strip() if d.field.currentData()==p["field"] and d.field_unit.text().strip() else field.unit
         return {"field":p["field"],"association":field.association,"component":component,"value":float(values[index]),"unit":unit,
-                "entity_id":None if ids is None else int(ids[index]),"row_index":index,"time":f.time,"time_unit":f.time_unit,"visible_only":p.get("visible_only",False)}
+                "entity_id":(None if ids is None else int(ids[index])) if field.association=='node' else f.native_element_id(index),
+                "entity_namespace":None if field.association=='node' else f.element_namespace(index),
+                "row_index":index,"time":f.time,"time_unit":f.time_unit,"visible_only":p.get("visible_only",False)}
 
     def _sync_curves(self):
         d=self._dialog();active={}

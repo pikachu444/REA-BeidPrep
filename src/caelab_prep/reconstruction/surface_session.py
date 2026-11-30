@@ -1,11 +1,11 @@
-"""Whole selected CAD mesh replacement with native dependency and seam checks.
+"""Exact selected CAD mesh replacement with native dependency and seam checks.
 
 The reference gate follows observed replacement behavior; numerical meshing stays
 in the CAD worker. This module never guesses CAD ownership from proximity.
 """
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from copy import deepcopy
 from dataclasses import dataclass, field
 from hashlib import sha256
@@ -15,7 +15,7 @@ from uuid import uuid4
 import numpy as np
 
 from ..cae_core import PrepError
-from ..radioss.modeling import integer, real
+from ..radioss.modeling import integer, real, title
 from .adoption import FAMILIES, NativeIdAllocator, PROPERTY_FAMILIES_BY_DIMENSION, _validated_points, _validated_blocks
 from .cad_bindings import PREFIX, encode_binding, model_bindings, validate_binding
 from .cards.document import CardDocument
@@ -50,6 +50,16 @@ def _ownership(binding):
 
 def _key(cell):
     return cell['resource_id'], cell['formulation'], cell['id']
+
+
+def _shell_edges(cells):
+    edges = Counter()
+    for cell in cells:
+        if cell['type'] not in {'triangle', 'quad'}:
+            continue
+        nodes = cell['nodes']
+        edges.update(tuple(sorted((nodes[i], nodes[(i + 1) % len(nodes)]))) for i in range(len(nodes)))
+    return edges
 
 
 def _element_scope(keyword):
@@ -162,7 +172,7 @@ class SurfaceCandidate:
 
 
 class SurfaceRemesh:
-    """Prepare a replacement of every native element in explicit bound PARTs."""
+    """Replace bound PARTs or their exactly recorded CAD face subsets."""
 
     def __init__(self, session):
         self.session = session
@@ -178,7 +188,7 @@ class SurfaceRemesh:
             for binding in model_bindings(session):
                 self.bindings[binding['native_part_id']].append(binding)
 
-    def prepare(self, points, parts, *, length_unit, recipe=None, seam_tolerance=None, _empty_parts=()):
+    def prepare(self, points, parts, *, length_unit, recipe=None, seam_tolerance=None, _empty_parts=(), new_parts=()):
         """Parts contain existing native ``part_id``, new blocks and CAD binding.
 
         Retained seam coordinates are locked, not merely welded to a nearby
@@ -192,8 +202,12 @@ class SurfaceRemesh:
             rows = tuple(parts)
             if not rows or any(type(p.get('part_id')) is not int or p['part_id'] < 1 for p in rows):
                 raise PrepError('invalid_part_selection', 'Select existing positive native PART IDs.')
+            allocator = NativeIdAllocator(session)
+            new_rows = tuple(dict(row, part_id=allocator.reserve('PART')[0]) for row in new_parts)
+            new_ids = {row['part_id'] for row in new_rows}
+            rows = (*rows, *new_rows)
             selected = {p['part_id'] for p in rows}
-            empty_parts = frozenset(_empty_parts)
+            empty_parts = frozenset(_empty_parts) | new_ids
             if not empty_parts <= selected:
                 raise PrepError('invalid_part_selection', 'Empty part scope must be part of this candidate.')
             if len(selected) != len(rows):
@@ -203,22 +217,30 @@ class SurfaceRemesh:
                 raise PrepError('unit_mismatch', 'Generated and model length units must match.')
             xyz = _validated_points(points)
             prepared, owners, bindings, properties_by_part, blocked = [], {}, {}, {}, []
+            partial, new_assignments = {}, {}
             for row in rows:
                 blocks = _validated_blocks(len(xyz), row['blocks'])
                 dimension = {FAMILIES[k][2] for k in blocks}
                 if len(dimension) != 1:
                     raise PrepError('incompatible_property', 'Each PART requires one element dimension.')
-                matches = session._native_matches('PART', row['part_id'])
-                if len(matches) != 1:
-                    raise PrepError('ambiguous_reference', f"PART {row['part_id']} is missing or repeated.")
-                owner = self.resources[matches[0]['resource_id']]
-                card = owner.card(matches[0]['id'])
+                if row['part_id'] in new_ids:
+                    owner, card = target, None
+                    _, _, mat = session._unique_card(row.get('material_id'), 'MAT')
+                    _, _, prop = session._unique_card(row.get('property_id'), 'PROP')
+                    property_id = prop[1]
+                    new_assignments[row['part_id']] = (mat[1], property_id, row.get('name', 'New CAD region'))
+                else:
+                    matches = session._native_matches('PART', row['part_id'])
+                    if len(matches) != 1:
+                        raise PrepError('ambiguous_reference', f"PART {row['part_id']} is missing or repeated.")
+                    owner = self.resources[matches[0]['resource_id']]
+                    card = owner.card(matches[0]['id'])
+                    data = [self.lines[owner.id][i] for i in card.data]
+                    try:
+                        property_id = int(data[1][:10])
+                    except (IndexError, ValueError) as exc:
+                        raise PrepError('invalid_part', 'The selected PART property is unreadable.') from exc
                 owners[row['part_id']] = (owner, card)
-                data = [self.lines[owner.id][i] for i in card.data]
-                try:
-                    property_id = int(data[1][:10])
-                except (IndexError, ValueError) as exc:
-                    raise PrepError('invalid_part', 'The selected PART property is unreadable.') from exc
                 properties = session._native_matches('PROP', property_id)
                 if len(properties) != 1:
                     raise PrepError('ambiguous_reference', 'The selected PART property is missing or repeated.')
@@ -239,12 +261,28 @@ class SurfaceRemesh:
                     pass  # CadPartFill has checked the authoritative CAD archive.
                 elif _ownership(old) is None:
                     blocked.append({'part_id': row['part_id'], 'reason': 'Existing CAD body ownership is unknown; a surface label or proximity is not body evidence.'})
+                elif old.get('cad_uid') and binding.get('cad_uid') != old['cad_uid']:
+                    blocked.append({'part_id': row['part_id'], 'reason': 'Replacement must preserve the exact existing CAD document body identity.'})
                 elif _ownership(old) != _ownership(binding):
-                    blocked.append({'part_id': row['part_id'], 'reason': 'Whole-PART replacement source, faces or body ownership differ from the existing mesh.'})
+                    old_faces, new_faces = set(old.get('face_ids', ())), set(binding.get('face_ids', ()))
+                    subset = (new_faces < old_faces and old['shape_sha256'] == binding['shape_sha256']
+                        and old.get('cad_uid') == binding.get('cad_uid')
+                        and all(old['face_body_ids'].get(str(face)) == binding['face_body_ids'].get(str(face)) for face in new_faces)
+                        and row.get('cad_face_ids') is not None)
+                    if subset:
+                        from .cad_mesh_ancestry import exact_part_face_map
+                        mapping = exact_part_face_map(session, old)
+                        partial[row['part_id']] = (new_faces, mapping)
+                        # PART ownership includes the unaffected native faces.
+                        binding = dict(old, shape_path=binding['shape_path'])
+                        binding.pop('resource_id', None)
+                    else:
+                        blocked.append({'part_id': row['part_id'], 'reason': 'Replacement source, faces or body ownership differ; a face subset needs exact current element ancestry and generated face tags.'})
                 bindings[row['part_id']] = binding
                 prepared.append((row, blocks))
             all_cells = tuple(self.view['cells'])
-            removed = tuple(c for c in all_cells if c.get('part_id') in selected)
+            removed = tuple(c for c in all_cells if c.get('part_id') in selected and
+                (c['part_id'] not in partial or partial[c['part_id']][1][_key(c)]['face_id'] in partial[c['part_id']][0]))
             meshed_parts = {c['part_id'] for c in removed}
             if meshed_parts & empty_parts or meshed_parts | empty_parts != selected:
                 raise PrepError('empty_mesh', 'Every selected PART must contain an existing mesh to replace.')
@@ -273,32 +311,7 @@ class SurfaceRemesh:
                         continue
                     blocked.append({'part_id': cell['part_id'], 'element_id': cell['id'],
                         'reason': f'Existing element {name} would be lost. Supply a verified replacement field mapping before remeshing; automatic mapping is not implemented.'})
-            if any(c.get('parse_error') or not c.get('nodes') for c in all_cells):
-                raise PrepError('mesh_inventory_incomplete', 'Repair unreadable native elements before checking remesh joins.')
-            retired_keys = {_key(c) for c in removed}
-            outside = tuple(c for c in all_cells if _key(c) not in retired_keys)
-            old_nodes = {n for c in removed for n in c['nodes']}
-            outside_nodes = {n for c in outside for n in c['nodes']}
-            seams = old_nodes & outside_nodes
-            retired_nodes = old_nodes - seams
-            node_xyz = {int(n): np.asarray(p, dtype=float) for n, p in zip(self.view['node_ids'], self.view['points'])}
-            counts = session._raw_node_counts()
-            if any(len(self.view['node_resources'].get(n, ())) != 1 or counts.get(n) != 1 or n not in node_xyz for n in old_nodes):
-                raise PrepError('ambiguous_node', 'Selected mesh has missing or multiply defined node IDs.')
-            node_bodies = defaultdict(set)
-            for cell in removed:
-                for node in cell['nodes']:
-                    node_bodies[node].add(_body(bindings[cell['part_id']]))
-            for cell in outside:
-                shared = set(cell['nodes']) & seams
-                if not shared:
-                    continue
-                candidates = self.bindings.get(cell['part_id'], ())
-                body = _body(candidates[0]) if len(candidates) == 1 else None
-                if body is None or any(node_bodies[node] != {body} for node in shared):
-                    blocked.append({'part_id': cell['part_id'], 'element_id': cell['id'], 'node_ids': sorted(shared),
-                                    'reason': 'The selected mesh is joined to another or unproved CAD body.'})
-            self._references(removed, retired_nodes, blocked)
+            retired_keys, outside, retired_nodes, seams, node_xyz = self._retirement(removed, bindings, blocked)
             used_indices = sorted({int(i) for _, blocks in prepared for a in blocks.values() for i in a.flat})
             scale = max(float(np.ptp(xyz, axis=0).max()), 1.0)
             tolerance = scale * 1e-10 if seam_tolerance is None else float(seam_tolerance)
@@ -320,9 +333,49 @@ class SurfaceRemesh:
                 index = matches[0]
                 node_ids[index] = node
                 xyz[index] = node_xyz[node]  # Preserve exact existing coordinates.
+            # Keeping every old boundary point is insufficient: a generated
+            # extra vertex can split an old edge and leave a hanging node.
+            # Require the exact native interface edges, without spatial
+            # inference, in the complete generated surface boundary.
+            old_edges, outside_edges = _shell_edges(removed), _shell_edges(outside)
+            generated_edges = Counter()
+            for _, blocks in prepared:
+                for kind, cells in blocks.items():
+                    if kind not in {'triangle', 'quad'}:
+                        continue
+                    for cell in cells:
+                        for i in range(len(cell)):
+                            a, b = node_ids[int(cell[i])], node_ids[int(cell[(i + 1) % len(cell)])]
+                            if a is not None and b is not None:
+                                generated_edges[tuple(sorted((a, b)))] += 1
+            for edge in old_edges.keys() & outside_edges.keys():
+                if old_edges[edge] != 1 or outside_edges[edge] != 1 or generated_edges[edge] != 1:
+                    blocked.append({'node_ids': list(edge),
+                        'reason': 'The generated surface must preserve each exact native interface edge; added boundary subdivisions or nonmanifold joins are not conforming.'})
+            if new_ids:
+                from scipy.spatial import cKDTree
+                for row, blocks in prepared:
+                    if row['part_id'] not in new_ids: continue
+                    binding = bindings[row['part_id']]
+                    body = _body(binding)
+                    neighbors = set()
+                    for cell in outside:
+                        candidates = self.bindings.get(cell['part_id'], ())
+                        if len(candidates) != 1 or candidates[0]['shape_sha256'] != binding['shape_sha256']: continue
+                        if _body(candidates[0]) == body or body is None or _body(candidates[0]) is None:
+                            neighbors.update(cell['nodes'])
+                    if not neighbors: continue
+                    if any(node not in node_xyz for node in neighbors):
+                        raise PrepError('ambiguous_node', 'An unselected same-body mesh has missing node coordinates.')
+                    tree = cKDTree([node_xyz[node] for node in sorted(neighbors)])
+                    indices = sorted({int(i) for cells in blocks.values() for i in cells.flat})
+                    near = tree.query_ball_point(xyz[indices], tolerance)
+                    for index, matches in zip(indices, near):
+                        if matches and node_ids[index] is None:
+                            blocked.append({'part_id': row['part_id'], 'point_index': index,
+                                'reason': 'A new CAD region touches an unselected same-body mesh without a proven locked interface. Include that neighboring face in the replacement.'})
             for row, blocks in prepared:
                 blocked.extend(dict(issue, part_id=row['part_id']) for issue in _geometry_issues(before_lock, xyz, blocks))
-            allocator = NativeIdAllocator(session)
             allocator.used.setdefault('NODE', set()).difference_update(retired_nodes)
             remaining_ids = {c['id'] for c in outside}
             retired_only = {c['id'] for c in removed} - remaining_ids
@@ -333,12 +386,18 @@ class SurfaceRemesh:
                     node_ids[index] = node
             states, drafts = {}, {}
             retired_cards = {(c['resource_id'], c['card_id']) for c in removed}
+            retained_cards = {(c['resource_id'], c['card_id']) for c in outside}
+            retired_ids_by_card = defaultdict(set)
+            for cell in removed: retired_ids_by_card[(cell['resource_id'], cell['card_id'])].add(cell['id'])
             for resource in self.resources.values():
                 draft = _DeckBatch(resource)
                 for card in resource.cards:
                     removed_lines = set()
                     if (resource.id, card.id) in retired_cards:
-                        removed_lines = set(card.data)
+                        if (resource.id, card.id) in retained_cards:
+                            identifiers = retired_ids_by_card[(resource.id, card.id)]
+                            removed_lines = {i for i in card.data if int(self.lines[resource.id][i][:10]) in identifiers}
+                        else: removed_lines = set(card.data)
                     elif card.keyword.upper().strip('/').split('/')[0] == 'NODE':
                         removed_lines = {i for i in card.data if int(self.lines[resource.id][i][:10]) in retired_nodes}
                     if removed_lines:
@@ -362,6 +421,10 @@ class SurfaceRemesh:
                 # Publish into the first existing mesh resource for this PART.
                 mesh_owner = self.resources[next((c['resource_id'] for c in removed if c['part_id'] == part_id), owner.id)]
                 draft = draft_for(mesh_owner)
+                if part_id in new_ids:
+                    mat_id, prop_id, name = new_assignments[part_id]
+                    draft.insert([mesh_owner.newline.join([f'/PART/{part_id}', title(name),
+                        encode_binding(bindings[part_id]), integer(prop_id)+integer(mat_id)+f'{0:10d}', ''])])
                 element_ids = allocator.reserve('ELEMENT', sum(map(len, blocks.values())))
                 cursor, texts = 0, []
                 for kind, connectivity in blocks.items():
@@ -382,16 +445,21 @@ class SurfaceRemesh:
                         property_keyword=properties_by_part[part_id])
                 draft.insert(texts)
                 binding = bindings[part_id]
-                original = self.lines[owner.id][part_card.start:part_card.stop]
-                lines = [encode_binding(binding) + owner.newline if line.startswith(PREFIX) else line for line in original]
-                if part_id in empty_parts and not any(line.startswith(PREFIX) for line in original):
-                    lines.insert(2, encode_binding(binding) + owner.newline)
-                if row.get('cad_binding') is not None and ''.join(lines) != ''.join(original):
-                    pd = draft_for(owner)
-                    pd.replace(part_card, ''.join(lines))
+                if part_card is not None:
+                    original = self.lines[owner.id][part_card.start:part_card.stop]
+                    lines = [encode_binding(binding) + owner.newline if line.startswith(PREFIX) else line for line in original]
+                    if part_id in empty_parts and not any(line.startswith(PREFIX) for line in original):
+                        lines.insert(2, encode_binding(binding) + owner.newline)
+                    if row.get('cad_binding') is not None and ''.join(lines) != ''.join(original):
+                        pd = draft_for(owner)
+                        pd.replace(part_card, ''.join(lines))
                 records.append({'part_id': part_id, 'element_ids': tuple(element_ids), 'cad_binding': binding})
                 from .cad_mesh_ancestry import ancestry_spec
-                ancestry.append(ancestry_spec(row, blocks, element_ids, binding))
+                spec = ancestry_spec(row, blocks, element_ids, binding)
+                if part_id in partial:
+                    faces, mapping = partial[part_id]
+                    spec['retained'] = [value for value in mapping.values() if value['face_id'] not in faces]
+                ancestry.append(spec)
             for rid, draft in drafts.items():
                 if is_readonly(self.resources[rid]):
                     blocked.append({'resource_id': rid, 'reason': 'Solver-written initial-state includes are read-only.'})
@@ -406,6 +474,80 @@ class SurfaceRemesh:
                                     tuple(sorted(retired_keys)), tuple(sorted(seams)), blocked,
                                     ['Existing PART assignments and comments are preserved; native references are checked before replacement.'],
                                     states, additions, sources)
+
+    def preflight(self, part_ids, *, face_ids_by_part=None):
+        """Check exact existing PART dependencies before a CAD preview worker starts.
+
+        This is a read-only first gate. Generation, seam matching, field mapping,
+        and commit still perform their complete candidate checks afterwards.
+        """
+        with self.session._lock:
+            if _stamp(self.session) != self.stamp:
+                raise PrepError('stale_surface_candidate', 'The model changed before replacement review.')
+            selected = set(part_ids)
+            if not selected or any(type(pid) is not int or pid <= 0 for pid in selected):
+                raise PrepError('invalid_part_selection', 'Select positive native PART IDs.')
+            bindings, blocked = {}, []
+            for pid in sorted(selected):
+                matches = self.session._native_matches('PART', pid)
+                if len(matches) != 1 or len(self.bindings.get(pid, ())) != 1:
+                    raise PrepError('ambiguous_reference', f'PART {pid} has no unique native CAD binding.')
+                bindings[pid] = self.bindings[pid][0]
+                if _ownership(bindings[pid]) is None:
+                    blocked.append({'part_id': pid, 'reason': 'Existing CAD face/body ownership is unverified.'})
+                if is_readonly(self.resources[matches[0]['resource_id']]):
+                    blocked.append({'part_id': pid, 'reason': 'The native PART is in a read-only resource.'})
+            maps = {}
+            for pid, faces in (face_ids_by_part or {}).items():
+                if pid not in selected: raise PrepError('invalid_part_selection', 'Face scope must name selected PARTs.')
+                faces = set(faces)
+                bound = set(bindings[pid].get('face_ids', ()))
+                if not faces or not faces <= bound:
+                    raise PrepError('invalid_part_selection', 'Selected faces must belong to the exact bound PART.')
+                if faces < bound:
+                    from .cad_mesh_ancestry import exact_part_face_map
+                    maps[pid] = (faces, exact_part_face_map(self.session, bindings[pid]))
+            removed = tuple(c for c in self.view['cells'] if c.get('part_id') in selected and
+                (c['part_id'] not in maps or maps[c['part_id']][1][_key(c)]['face_id'] in maps[c['part_id']][0]))
+            if {c['part_id'] for c in removed} != selected:
+                raise PrepError('empty_mesh', 'A selected replacement PART has no existing mesh.')
+            _, _, retired_nodes, seams, _ = self._retirement(removed, bindings, blocked)
+            for cell in removed:
+                if is_readonly(self.resources[cell['resource_id']]):
+                    blocked.append({'part_id': cell['part_id'], 'reason': 'Existing mesh is in a read-only resource.'})
+            return {'blocked': tuple(blocked), 'element_count': len(removed),
+                    'retired_node_count': len(retired_nodes), 'retained_node_count': len(seams),
+                    'part_counts': {pid: sum(c['part_id'] == pid for c in removed) for pid in sorted(selected)}}
+
+    def _retirement(self, removed, bindings, blocked):
+        all_cells = tuple(self.view['cells'])
+        if any(c.get('parse_error') or not c.get('nodes') for c in all_cells):
+            raise PrepError('mesh_inventory_incomplete', 'Repair unreadable native elements before checking remesh joins.')
+        retired_keys = {_key(c) for c in removed}
+        outside = tuple(c for c in all_cells if _key(c) not in retired_keys)
+        old_nodes = {n for c in removed for n in c['nodes']}
+        outside_nodes = {n for c in outside for n in c['nodes']}
+        seams = old_nodes & outside_nodes
+        retired_nodes = old_nodes - seams
+        node_xyz = {int(n): np.asarray(p, dtype=float) for n, p in zip(self.view['node_ids'], self.view['points'])}
+        counts = self.session._raw_node_counts()
+        if any(len(self.view['node_resources'].get(n, ())) != 1 or counts.get(n) != 1 or n not in node_xyz for n in old_nodes):
+            raise PrepError('ambiguous_node', 'Selected mesh has missing or multiply defined node IDs.')
+        node_bodies = defaultdict(set)
+        for cell in removed:
+            for node in cell['nodes']:
+                node_bodies[node].add(_body(bindings[cell['part_id']]))
+        for cell in outside:
+            shared = set(cell['nodes']) & seams
+            if not shared:
+                continue
+            candidates = self.bindings.get(cell['part_id'], ())
+            body = _body(candidates[0]) if len(candidates) == 1 else None
+            if body is None or any(node_bodies[node] != {body} for node in shared):
+                blocked.append({'part_id': cell['part_id'], 'element_id': cell['id'], 'node_ids': sorted(shared),
+                                'reason': 'The selected mesh is joined to another or unproved CAD body.'})
+        self._references(removed, retired_nodes, blocked)
+        return retired_keys, outside, retired_nodes, seams, node_xyz
 
     def _references(self, removed, retired_nodes, blocked):
         registry = CardRegistry.builtin()

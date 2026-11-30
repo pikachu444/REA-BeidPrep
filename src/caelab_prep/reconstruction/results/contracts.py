@@ -25,13 +25,13 @@ def frozen_array(value, *, dtype=None, ndim=None):
     return np.frombuffer(data.tobytes(), dtype=data.dtype).reshape(data.shape)
 
 
-def _ids(values, size, label):
+def _ids(values, size, label, *, unique=True):
     if values is None:
         return None
     data = np.asarray(values)
     if data.ndim != 1 or len(data) != size or data.dtype.kind not in "iu":
         raise ResultError("IDS", f"{label} must have one integer per entity")
-    if len(np.unique(data)) != size:
+    if unique and len(np.unique(data)) != size:
         raise ResultError("IDS", f"{label} must be unique")
     return frozen_array(data)
 
@@ -152,6 +152,9 @@ class ResultFrame:
     geometry_state: str = "unknown"
     metadata: Mapping = field(default_factory=dict)
     tables: Mapping[str, ResultTable] = field(default_factory=dict)
+    element_namespaces: np.ndarray | None = None
+    element_namespace_names: tuple[str, ...] = ()
+    element_id_coverage: np.ndarray | None = None
 
     def __post_init__(self):
         points = frozen_array(self.points, dtype=float, ndim=2)
@@ -180,7 +183,41 @@ class ResultFrame:
         object.__setattr__(self, "cell_types", kinds)
         object.__setattr__(self, "fields", MappingProxyType(fields))
         object.__setattr__(self, "node_ids", _ids(self.node_ids, len(points), "node IDs"))
-        object.__setattr__(self, "element_ids", _ids(self.element_ids, len(cells), "element IDs"))
+        element_ids = _ids(self.element_ids, len(cells), "element IDs", unique=False)
+        namespaces = self.element_namespaces
+        names = tuple(self.element_namespace_names)
+        if namespaces is not None:
+            namespaces = np.asarray(namespaces)
+            if (namespaces.shape != (len(cells),) or namespaces.dtype.kind not in 'iu'
+                    or not names or any(not isinstance(name, str) or not name for name in names)
+                    or len(set(names)) != len(names) or np.any(namespaces < 0) or np.any(namespaces >= len(names))):
+                raise ResultError('IDS', 'one declared native element namespace per cell is required')
+            namespaces = frozen_array(namespaces)
+        elif names:
+            raise ResultError('IDS', 'native element namespace names have no per-cell assignment')
+        coverage = self.element_id_coverage
+        if coverage is not None:
+            coverage = np.asarray(coverage)
+            if coverage.shape != (len(cells),) or coverage.dtype.kind != 'b':
+                raise ResultError('IDS', 'one native element identity coverage flag per cell is required')
+            if element_ids is None and np.any(coverage):
+                raise ResultError('IDS', 'covered native identities require a stored ID array')
+            coverage = frozen_array(coverage)
+        if element_ids is not None:
+            valid = np.ones(len(cells), bool) if coverage is None else coverage
+            selected = element_ids[valid]
+            if namespaces is None:
+                duplicate = len(np.unique(selected)) != len(selected)
+            else:
+                groups = namespaces[valid]
+                order = np.lexsort((selected, groups))
+                selected, groups = selected[order], groups[order]
+                duplicate = np.any((selected[1:] == selected[:-1]) & (groups[1:] == groups[:-1]))
+            if duplicate: raise ResultError('IDS', 'covered element IDs must be unique within their native namespace')
+        object.__setattr__(self, 'element_ids', element_ids)
+        object.__setattr__(self, 'element_namespaces', namespaces)
+        object.__setattr__(self, 'element_namespace_names', names)
+        object.__setattr__(self, 'element_id_coverage', coverage)
         if self.part_ids is not None:
             parts = frozen_array(self.part_ids, ndim=1)
             if len(parts) != len(cells) or parts.dtype.kind not in "iu":
@@ -189,6 +226,36 @@ class ResultFrame:
         object.__setattr__(self, "metadata", MappingProxyType(dict(self.metadata)))
         if any(not isinstance(table,ResultTable) for table in self.tables.values()):raise ResultError("TABLE", "native result table required")
         object.__setattr__(self, "tables", MappingProxyType(dict(self.tables)))
+
+    def element_namespace(self, row):
+        return None if self.element_namespaces is None else self.element_namespace_names[int(self.element_namespaces[row])]
+
+    def native_element_id(self, row):
+        if self.element_ids is None or self.element_id_coverage is not None and not self.element_id_coverage[row]:
+            return None
+        return int(self.element_ids[row])
+
+    def element_identity_keys(self):
+        """Exact qualified keys; display cells without native IDs remain absent."""
+        return tuple(None if self.native_element_id(row) is None else
+                     (self.element_namespace(row), self.native_element_id(row)) for row in range(len(self.cells)))
+
+    def display_link_mask(self):
+        """Known anonymous Radioss 1D display links, never generic ID-less cells."""
+        if self.element_ids is None or self.element_id_coverage is None or self.element_namespaces is None or 'radioss:1D' not in self.element_namespace_names:
+            return np.zeros(len(self.cells),bool)
+        family=self.element_namespace_names.index('radioss:1D')
+        return (self.element_namespaces==family)&(self.element_ids==0)&~self.element_id_coverage
+
+    def element_material_ids(self, row):
+        native = self.native_element_id(row)
+        if native is None: return ()
+        material = self.fields.get('radioss:material')
+        if material is not None and material.association == 'element' and material.values.shape[1] == 1:
+            value = material.values[row, 0]
+            return (int(value),) if material.coverage[row] and np.isfinite(value) and value > 0 and value == int(value) else ()
+        if self.element_namespaces is not None: return ()
+        return tuple(self.metadata.get('element_material_ids', {}).get(native, ()))
 
     def coordinates(self, displacement: str, scale: float):
         """Display deformation without altering stored coordinates or values."""

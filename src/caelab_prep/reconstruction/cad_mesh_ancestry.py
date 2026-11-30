@@ -46,6 +46,72 @@ def ancestry_spec(part, blocks, element_ids, binding):
     return spec
 
 
+def exact_part_face_map(session, binding):
+    """Resolve every current shell row to its recorded face, never proximity.
+
+    Missing recorded rows are permitted (explicit deletion); changed, new,
+    ambiguous or moved rows cannot authorize a partial replacement.
+    """
+    pid = binding['native_part_id']
+    parts = session._native_matches('PART', pid)
+    if len(parts) != 1:
+        raise PrepError('invalid_face_ancestry', 'Partial remesh needs a unique native PART.')
+    part = parts[0]
+    archive = load_feature(session, 'cad-mesh-sources') or {'data': {}, 'files': {}}
+    entry = archive['data'].get('face_ancestry', {}).get(part['id'])
+    if (not isinstance(entry, dict) or entry.get('part_id') != pid
+            or entry.get('part_resource_id') != part['resource_id']
+            or entry.get('part_card_id') != part['id']
+            or entry.get('source_sha256') != binding['shape_sha256']
+            or entry.get('cad_uid') != binding.get('cad_uid')
+            or set(entry.get('face_ids', ())) != set(binding.get('face_ids', ()))):
+        raise PrepError('invalid_face_ancestry', 'Partial remesh needs the unchanged exact element-to-face map.')
+    view = session.mesh_view(mutable=True)
+    current, all_keys = defaultdict(list), defaultdict(list)
+    for cell in view['cells']:
+        key = (cell['resource_id'], cell['formulation'], cell['id'])
+        all_keys[key].append(cell)
+        if cell.get('part_id') == pid: current[key].append(cell)
+    counts = session._raw_node_counts()
+    result = {}
+    try:
+        raw = archive['files'][entry['asset']]
+        if entry.get('schema') not in {1, 2} or sha256(raw).hexdigest() != entry['sha256']:
+            raise ValueError('Invalid ancestry digest or version.')
+        with ZipFile(BytesIO(raw)) as compressed:
+            require_memory(sum(item.file_size for item in compressed.infolist()) * 4,
+                           label='Partial CAD remesh ancestry')
+        with np.load(BytesIO(raw), allow_pickle=False) as payload:
+            if set(payload.files) != set(entry['blocks']): raise ValueError('Ancestry blocks differ.')
+            for name, descriptor in entry['blocks'].items():
+                family = descriptor.get('family', name)
+                width = {'SH3N': 3, 'SHELL': 4}[family]
+                rows = payload[name]
+                if rows.dtype.kind not in 'iu' or rows.ndim != 2 or rows.shape[1] != width + 2:
+                    raise ValueError('Invalid ancestry array.')
+                for row in rows:
+                    eid, face = map(int, row[:2])
+                    if face not in binding['face_ids']: raise ValueError('Face outside bound source.')
+                    key = (descriptor['resource_id'], family, eid)
+                    found = current.get(key, ())
+                    if not found:
+                        if all_keys.get(key): raise ValueError('Recorded element moved outside its PART.')
+                        continue
+                    if (key in result or len(found) != 1 or len(all_keys[key]) != 1
+                            or found[0]['card_id'] != descriptor['card_id']
+                            or tuple(found[0].get('nodes', ())) != tuple(row[2:])
+                            or found[0].get('parse_error')
+                            or any(len(view['node_resources'].get(int(n), ())) != 1 or counts.get(int(n)) != 1 for n in row[2:])):
+                        raise ValueError('Recorded native identity, connectivity or node ownership changed.')
+                    result[key] = {'face_id': face, 'cell': found[0]}
+        if set(current) != set(result): raise ValueError('The PART contains unrecorded native elements.')
+    except ResourceCapacityError:
+        raise
+    except (KeyError, ValueError, TypeError, OSError, EOFError, BadZipFile) as exc:
+        raise PrepError('invalid_face_ancestry', 'Exact CAD face ancestry is unavailable: ' + str(exc)) from exc
+    return result
+
+
 def stage_ancestry(session, states, archive, specs):
     """Update archive in the same staged transaction as append/remesh/fill."""
     if not specs:
@@ -54,7 +120,8 @@ def stage_ancestry(session, states, archive, specs):
     if not tagged and not archive['data'].get('face_ancestry'):
         return
     require_memory(sum(len(values[0]) * (8 * (values[2] + 2) + 160)
-                       for spec in specs for values in spec['blocks'].values()),
+                       for spec in specs for values in spec['blocks'].values())
+                   + sum(len(spec.get('retained', ())) * 240 for spec in specs),
                    label='CAD element ancestry working arrays')
     parts, cells = defaultdict(list), defaultdict(list)
     requested = {spec['part_id'] for spec in specs}
@@ -84,29 +151,37 @@ def stage_ancestry(session, states, archive, specs):
         # It must never accidentally inherit old element IDs reused by remesh.
         if not spec['blocks']:
             continue
-        arrays, descriptors = {}, {}
+        arrays, descriptors, chunks = {}, {}, defaultdict(list)
         for family, (identifiers, faces, width) in spec['blocks'].items():
-            rows = np.empty((len(identifiers), 2 + width), dtype=np.int64)
-            rows[:, 0], rows[:, 1] = identifiers, faces
-            card_keys = set()
-            for index, eid in enumerate(identifiers):
+            for eid, face in zip(identifiers, faces):
                 matches = cells[(pid, family, int(eid))]
                 if len(matches) != 1 or len(matches[0].get('nodes', ())) != width or matches[0].get('parse_error'):
                     raise PrepError('invalid_face_ancestry', 'An adopted element has no unique readable native row.')
                 cell = matches[0]
-                rows[index, 2:] = cell['nodes']
-                card_keys.add((cell['resource_id'], cell['card_id']))
-            if len(card_keys) != 1:
+                chunks[(family, cell['resource_id'], cell['card_id'])].append((int(eid), int(face), *cell['nodes']))
+        for retained in spec.get('retained', ()):
+            old, face = retained['cell'], retained['face_id']
+            family, eid = old['formulation'], old['id']
+            matches = cells[(pid, family, eid)]
+            if (len(matches) != 1 or matches[0]['resource_id'] != old['resource_id']
+                    or matches[0]['card_id'] != old['card_id']
+                    or tuple(matches[0]['nodes']) != tuple(old['nodes']) or matches[0].get('parse_error')):
+                raise PrepError('invalid_face_ancestry', 'A retained native face row changed during partial replacement.')
+            chunks[(family, old['resource_id'], old['card_id'])].append((eid, face, *old['nodes']))
+        schema = 2 if spec.get('retained') else 1
+        for index, ((family, mesh_rid, mesh_cid), rows) in enumerate(chunks.items()):
+            key = family if schema == 1 else f'{family}_{index:06d}'
+            if key in arrays:
                 raise PrepError('invalid_face_ancestry', 'A generated family must retain its native block identity.')
-            mesh_rid, mesh_cid = card_keys.pop()
-            arrays[family] = rows
-            descriptors[family] = {'resource_id': mesh_rid, 'card_id': mesh_cid}
+            arrays[key] = np.asarray(rows, dtype=np.int64)
+            descriptors[key] = {'resource_id': mesh_rid, 'card_id': mesh_cid}
+            if schema == 2: descriptors[key]['family'] = family
         buffer = BytesIO()
         np.savez_compressed(buffer, **arrays)
         raw = buffer.getvalue()
         asset = f'face-ancestry/{cid}.npz'
         archive['files'][asset] = raw
-        entries[cid] = {'schema': 1, 'part_id': pid, 'part_resource_id': rid,
+        entries[cid] = {'schema': schema, 'part_id': pid, 'part_resource_id': rid,
                        'part_card_id': cid, 'cad_uid': binding.get('cad_uid'),
                        'source_sha256': binding['shape_sha256'], 'face_ids': binding['face_ids'],
                        'blocks': descriptors, 'asset': asset, 'sha256': sha256(raw).hexdigest()}
@@ -212,7 +287,7 @@ def face_mesh_status(session, cad_uid, source_sha256, face_ids):
                 current[key].append(cell)
             try:
                 raw = archive['files'][entry['asset']]
-                if entry.get('schema') != 1 or sha256(raw).hexdigest() != entry['sha256']:
+                if entry.get('schema') not in {1, 2} or sha256(raw).hexdigest() != entry['sha256']:
                     raise ValueError('Invalid ancestry asset digest or version.')
                 with ZipFile(BytesIO(raw)) as compressed:
                     require_memory(sum(item.file_size for item in compressed.infolist()) * 4,
@@ -220,9 +295,10 @@ def face_mesh_status(session, cad_uid, source_sha256, face_ids):
                 with np.load(BytesIO(raw), allow_pickle=False) as payload:
                     if set(payload.files) != set(entry['blocks']):
                         raise ValueError('Ancestry families differ.')
-                    for family, descriptor in entry['blocks'].items():
+                    for name, descriptor in entry['blocks'].items():
+                        family = descriptor.get('family', name)
                         width = {'SH3N': 3, 'SHELL': 4}[family]
-                        rows = payload[family]
+                        rows = payload[name]
                         if rows.dtype.kind not in 'iu' or rows.ndim != 2 or rows.shape[1] != 2 + width:
                             raise ValueError('Invalid ancestry array.')
                         if len(set(map(int, rows[:, 0]))) != len(rows) or any(int(face) not in faces for face in np.unique(rows[:, 1])):

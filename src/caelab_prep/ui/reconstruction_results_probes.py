@@ -25,9 +25,10 @@ class ProbeValuesModel(QAbstractTableModel):
 
 class ProbePanel(QWidget):
     def __init__(self,dialog):
-        super().__init__(dialog);self.dialog=dialog;self.style=ProbeStyle();self.pins=[];self.selected=None;self.info_pinned=False;self._last_frame=None;self._callouts=[];self._info_actor=None
+        super().__init__(dialog);self.dialog=dialog;self.style=ProbeStyle(filled=True);self.pins=[];self.selected=None;self.info_pinned=False;self._last_frame=None;self._callouts=[];self._info_actor=None
         outer=QVBoxLayout(self);split=QSplitter();outer.addWidget(split)
         controls=QWidget();form=QFormLayout(controls);self.mode=QComboBox();self.mode.addItem('절점','node');self.mode.addItem('요소','element');form.addRow('클릭 대상',self.mode)
+        self.namespace=QComboBox();self.namespace.addItem('전체 · 고유한 ID만',None);form.addRow('요소 ID 구분',self.namespace)
         self.native_id=QLineEdit();self.native_id.setPlaceholderText('원본 정수 ID');row=QHBoxLayout();row.addWidget(self.native_id);self.add_button=QPushButton('추가');row.addWidget(self.add_button);form.addRow('번호로 추가',row)
         self.picking=QCheckBox('3D에서 클릭해 추가');form.addRow(self.picking);self.picking.toggled.connect(dialog.probe.setChecked);dialog.probe.toggled.connect(self.picking.setChecked)
         self.pin_list=QListWidget();self.pin_list.setMinimumHeight(110);form.addRow('현재 Callout',self.pin_list)
@@ -37,7 +38,7 @@ class ProbePanel(QWidget):
         display=QGroupBox('Display');self.display=display;display.setCheckable(True);display.setChecked(False);display_outer=QVBoxLayout(display);settings=QWidget();style_form=QFormLayout(settings);display_outer.addWidget(settings);settings.hide();display.toggled.connect(settings.setVisible);form.addRow(display)
         self.font_size=QSpinBox();self.font_size.setRange(8,40);self.font_size.setValue(13);self.number_format=QLineEdit('{:.4g}');style_form.addRow('글자 크기',self.font_size);style_form.addRow('숫자 형식',self.number_format)
         self.font_color=QPushButton('글자 색…');self.background_color=QPushButton('배경 색…');style_form.addRow(self.font_color,self.background_color)
-        self.filled=QCheckBox('배경 채우기');self.box=QCheckBox('글자 테두리');self.box.setChecked(True);self.show_id=QCheckBox('원본 ID 표시');self.show_id.setChecked(True)
+        self.filled=QCheckBox('배경 채우기');self.filled.setChecked(self.style.filled);self.box=QCheckBox('글자 테두리');self.box.setChecked(True);self.show_id=QCheckBox('원본 ID 표시');self.show_id.setChecked(True)
         for widget in (self.filled,self.box,self.show_id):style_form.addRow(widget)
         self.apply_button=QPushButton('표시 설정 적용');style_form.addRow(self.apply_button)
         self.info=QLabel();self.info.setWordWrap(True);self.info.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse);form.addRow('현재 정보',self.info)
@@ -51,21 +52,24 @@ class ProbePanel(QWidget):
         try:
             text=self.native_id.text().strip()
             if not text or text.lstrip('-').isdigit() is False:raise ResultError('IDS','enter a native integer ID')
-            self.add(self.mode.currentData(),native_id=int(text))
+            self.add(self.mode.currentData(),native_id=int(text),namespace=self.namespace.currentData() if self.mode.currentData()=='element' else None)
         except Exception as exc:self.dialog.status.setText(str(exc))
 
-    def add(self,kind,*,native_id=None,row=None):
+    def add(self,kind,*,native_id=None,row=None,namespace=None):
         frame=self.dialog.frame
         if frame is None:raise ResultError('FRAME','open a result first')
-        index=entity_row(frame,kind,native_id=native_id,row=row);ids=frame.node_ids if kind=='node' else frame.element_ids
-        key=(kind,None if ids is None else int(ids[index]),index if ids is None else None)
+        index=entity_row(frame,kind,native_id=native_id,row=row,namespace=namespace);ids=frame.node_ids if kind=='node' else frame.element_ids
+        native=(None if ids is None else int(ids[index])) if kind=='node' else frame.native_element_id(index)
+        namespace=frame.element_namespace(index) if kind=='element' else None
+        key=(kind,(namespace,native) if namespace is not None and native is not None else native,index if native is None else None)
         if key not in self.pins:self.pins.append(key)
         self.sync_list(key);self.dialog.render_frame()
 
     def sync_list(self,key=None):
         key=self.selected if key is None else key;self.pin_list.blockSignals(True);self.pin_list.clear()
         for kind,native,row in self.pins:
-            item=QListWidgetItem(f'{kind} {native}' if native is not None else f'{kind}: row {row} (native ID unavailable)');self.pin_list.addItem(item)
+            label=f'{native[0]} {native[1]}' if isinstance(native,tuple) else str(native)
+            item=QListWidgetItem(f'{kind} {label}' if native is not None else f'{kind}: row {row} (native ID unavailable)');self.pin_list.addItem(item)
         index=self.pins.index(key) if key in self.pins else (0 if self.pins else -1);self.pin_list.setCurrentRow(index);self.pin_list.blockSignals(False);self.select_pin(index)
 
     def select_pin(self,index):
@@ -83,18 +87,23 @@ class ProbePanel(QWidget):
 
     def frame_changed(self,frame):
         if self._last_frame is not None and self._last_frame is not frame:self.pins=[key for key in self.pins if key[1] is not None]
+        selected=self.namespace.currentData();self.namespace.clear();self.namespace.addItem('전체 · 고유한 ID만',None)
+        for name in frame.element_namespace_names:self.namespace.addItem(name,name)
+        index=self.namespace.findData(selected);self.namespace.setCurrentIndex(max(0,index))
         self._last_frame=frame;self.sync_list()
 
     def _reading(self,key,points=None,include_values=True):
         kind,native,row=key
-        return read_entity(self.dialog.frame,kind,native_id=native,row=row,display_points=points,include_values=include_values)
+        namespace,native=native if isinstance(native,tuple) else (None,native)
+        return read_entity(self.dialog.frame,kind,native_id=native,row=row,namespace=namespace,display_points=points,include_values=include_values)
 
     def refresh_reading(self,points=None):
         if self.selected is None:self.values_model.set_reading(None,self.style);self.readout.setText('실제 절점 또는 요소를 선택하세요.');return
         try:
             reading=self._reading(self.selected,points);self.values_model.set_reading(reading,self.style)
             coords=', '.join(format_value(v,self.style.number_format) for v in reading['coordinates']);display=', '.join(format_value(v,self.style.number_format) for v in reading['display_coordinates'])
-            self.readout.setText(f"{reading['kind']} {reading['native_id'] if reading['native_id'] is not None else 'native ID unavailable'}\n원본 좌표 ({coords}) [{reading['length_unit']}]\n표시 좌표 ({display}) [{reading['length_unit']}]\nPART/property {reading['part_id']} · material {reading['material_ids']} · {len(reading['values'])} result components")
+            identity=f"{reading['native_namespace'] or reading['kind']} {reading['native_id']}" if reading['native_id'] is not None else f"{reading['kind']} native ID unavailable (raw {reading['raw_native_id']})"
+            self.readout.setText(f"{identity}\n원본 좌표 ({coords}) [{reading['length_unit']}]\n표시 좌표 ({display}) [{reading['length_unit']}]\nPART/property {reading['part_id']} · material {reading['material_ids']} · {len(reading['values'])} result components")
         except ResultError as exc:self.values_model.set_reading(None,self.style);self.readout.setText(str(exc))
 
     def apply_style(self):
@@ -120,7 +129,7 @@ class ProbePanel(QWidget):
             except ResultError:continue
             row=reading['row'];shown=masks.nodes[row] if reading['kind']=='node' else masks.elements[row]
             if not shown:continue
-            identifier=str(reading['native_id']) if reading['native_id'] is not None else 'ID unavailable'
+            identifier=((reading['native_namespace']+' ') if reading['native_namespace'] else '')+str(reading['native_id']) if reading['native_id'] is not None else 'ID unavailable'
             text=(reading['kind']+' '+identifier+'\n') if self.style.show_id else ''
             if display_field is not None and display_field.association==reading['kind']:
                 value=display_field.values[row,0].item() if display_field.coverage[row] else None
@@ -137,6 +146,8 @@ class ProbePanel(QWidget):
         unit=frame.time_unit if kind=='time' else (f'1/({frame.time_unit})' if kind=='frequency' and frame.time_unit!='unknown' else 'unknown' if kind=='frequency' else '')
         step=kind if value is None else f'{kind} {format_value(value,self.style.number_format)} {unit}'.strip()
         summary=f"{len(frame.points):,} nodes · {len(frame.cells):,} elements\nVisible {int(masks.nodes.sum()):,} nodes · {int(masks.elements.sum()):,} elements\nCase {case.get('subcase','unknown')} · {step}\nField {d.field.currentData() or 'geometry'}\nProbes {len(self.pins)} · selected {self.selected[:2] if self.selected else 'none'}"
+        if frame.element_id_coverage is not None and not frame.element_id_coverage.all():
+            summary+=f"\nNative element IDs {int(frame.element_id_coverage.sum()):,} · anonymous display cells {int((~frame.element_id_coverage).sum()):,}"
         self.info.setText(summary);self._info_actor=None
         if self.info_pinned:
             actor=vtk.vtkTextActor();actor.SetInput(summary);actor.SetPosition(12,12);actor.PickableOff();actor.UseBoundsOff();prop=actor.GetTextProperty();prop.SetFontSize(12);prop.SetColor(1,1,1);prop.SetBackgroundColor(0,0,0);prop.SetBackgroundOpacity(.6);props.append(actor);self._info_actor=actor

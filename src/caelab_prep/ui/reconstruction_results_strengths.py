@@ -63,7 +63,7 @@ class StrengthsPanel(QWidget):
             if frame.part_ids is not None:
                 kind=frame.metadata.get('part_id_source','native PART')
                 for part in np.unique(frame.part_ids):self.scope.addItem(f'{kind} {int(part)}',int(part))
-            materials=sorted({mid for ids in frame.metadata.get('element_material_ids',{}).values() for mid in ids})
+            materials=sorted({mid for row in range(len(frame.cells)) for mid in frame.element_material_ids(row)})
             for mid in materials:self.scope.addItem(f"{frame.metadata.get('material_id_source','native material')} {mid}",f'material:{mid}')
         self.stress.setCurrentIndex(max(0,self.stress.findData(old)));self.scope.setCurrentIndex(max(0,self.scope.findData(scope)))
         self.weld_angle.setCurrentIndex(max(0,self.weld_angle.findData(weld)))
@@ -174,7 +174,7 @@ class StrengthsPanel(QWidget):
         frame=self.results.frame
         if not isinstance(data,dict) or data.get('schema')!=1:raise ResultError('STRENGTH','unsupported strength record')
         if frame is None or data.get('source_sha256')!=frame.provenance.sha256:raise ResultError('SOURCE_CHANGED','strength record belongs to a different result file')
-        if data.get('geometry_sha256')!=geometry_identity(frame):raise ResultError('SOURCE_CHANGED','strength record geometry, units or referenced source has changed')
+        if data.get('geometry_sha256')!=geometry_identity(frame,version=data.get('geometry_schema',1)):raise ResultError('SOURCE_CHANGED','strength record geometry, units or referenced source has changed')
         allow=Allowables(**data['allowables']);allow.resolve()
         if self.stress.findData(data.get('stress_field'))<0 or self.scope.findData(data.get('scope'))<0:raise ResultError('FIELD','saved stress field or native scope is unavailable')
         if self.weld_angle.findData(data.get('weld_angle_field'))<0:raise ResultError('FIELD','saved weld-angle field is unavailable')

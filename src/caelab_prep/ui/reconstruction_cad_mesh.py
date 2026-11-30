@@ -5,7 +5,7 @@ from pathlib import Path
 import threading
 from uuid import uuid4
 import numpy as np
-from PySide6.QtCore import QObject, QRunnable, QThreadPool, Signal
+from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Signal
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (QCheckBox,QComboBox,QDialog,QDoubleSpinBox,QFileDialog,QFormLayout,
     QHBoxLayout,QLabel,QLineEdit,QPushButton,QSpinBox,QSplitter,QTableWidget,
@@ -35,6 +35,7 @@ class CadMeshingDialog(NativeDialog):
 
     def __init__(self,host,*,source=None,enable_preview=True,cad_metadata=None,cad_uid=None):
         super().__init__(host);self.host=host;self.session=host.session;self.mesh=None;self.task=None;self.cancel_event=threading.Event();self._closing=False
+        self._pending_replacement=None;self._replacement_parts={}
         from copy import deepcopy
         self.cad_metadata=deepcopy(cad_metadata or {})
         self.cad_uid=cad_uid
@@ -76,6 +77,14 @@ class CadMeshingDialog(NativeDialog):
         self.generate=QPushButton('Generate analysis mesh');self.cancel=QPushButton('Cancel');self.cancel.setEnabled(False)
         row=QHBoxLayout();row.addWidget(self.generate);row.addWidget(self.cancel);layout.addLayout(row)
         self.generate.clicked.connect(self.start);self.cancel.clicked.connect(self.cancel_event.set)
+        self.replacement_bar=QWidget();review_layout=QVBoxLayout(self.replacement_bar);review_layout.setContentsMargins(0,0,0,0)
+        self.replacement_note=QLabel();self.replacement_note.setWordWrap(True);review_layout.addWidget(self.replacement_note)
+        review_buttons=QHBoxLayout();review_layout.addLayout(review_buttons)
+        self.replace_confirm=QPushButton('Replace existing mesh');self.replace_cancel=QPushButton('Cancel replacement')
+        self.replace_confirm.setObjectName('cad.mesh.replace');self.replace_cancel.setObjectName('cad.mesh.cancel_replace')
+        review_buttons.addWidget(self.replace_confirm);review_buttons.addWidget(self.replace_cancel)
+        self.replace_confirm.clicked.connect(self._confirm_replacement);self.replace_cancel.clicked.connect(self._cancel_replacement)
+        layout.addWidget(self.replacement_bar);self.replacement_bar.hide()
         self.regions=QTableWidget(0,5);self.regions.setHorizontalHeaderLabels(['Region','Elements','Material','Property','Existing PART']);layout.addWidget(self.regions,1)
         self.adopt_button=QPushButton('Adopt all regions');self.save_button=QPushButton('Save mesh and source…');row=QHBoxLayout();row.addWidget(self.adopt_button);row.addWidget(self.save_button);layout.addLayout(row)
         self.adopt_button.clicked.connect(self.adopt);self.save_button.clicked.connect(self.save)
@@ -112,6 +121,7 @@ class CadMeshingDialog(NativeDialog):
 
     def _invalidate(self,*_):
         if self.task is not None:self.cancel_event.set()
+        self._pending_replacement=None;self._replacement_parts={};self.replacement_bar.hide()
         self.mesh=None;self.regions.setRowCount(0);self._buttons()
 
     def browse(self):
@@ -150,8 +160,9 @@ class CadMeshingDialog(NativeDialog):
             body=next((body for body in load_document(self.session)['data']['bodies'] if body['uid']==recipe['cad_uid']),None)
             if body is None:self.status.setText('The saved recipe references a missing CAD document body.');return
             self.cad_uid=body['uid'];self.cad_metadata=body.get('metadata',{}).copy()
-            if self.operation.findData('fill')<0:self.operation.addItem('Fill / remesh assigned CAD parts','fill')
-            if self.grouping.findData('assigned')<0:self.grouping.addItem('Use assigned CAD thickness parts','assigned')
+            if self.cad_metadata.get('face_part_ids'):
+                if self.operation.findData('fill')<0:self.operation.addItem('Fill / remesh assigned CAD parts','fill')
+                if self.grouping.findData('assigned')<0:self.grouping.addItem('Use assigned CAD thickness parts','assigned')
         for control,key in ((self.size,'size'),(self.grading,'grading'),(self.curvature,'curvature_safety'),(self.segments,'segments_per_edge'),(self.threads,'threads')):control.setValue(options[key])
         self.dimension.setCurrentIndex(self.dimension.findData(options['dimension']))
         self.surface_mode.setCurrentIndex(self.surface_mode.findData(options.get('surface_mode','tri-only')))
@@ -162,20 +173,77 @@ class CadMeshingDialog(NativeDialog):
         self.seeds.setText(', '.join(f"{edge}:{value['n_nodes']}:{value['bias']}" for edge,value in options.get('edge_seeds',{}).items()))
         self.local_sizes.setText(', '.join(f'{face}:{size}' for face,size in options['face_sizes'].items()))
         if not recipe.get('cad_uid'):self.cad_metadata['thickness_field']=options.get('thickness_field')
-        self.operation.setCurrentIndex(self.operation.findData('fill' if recipe.get('cad_uid') else 'replace'))
+        self.operation.setCurrentIndex(self.operation.findData('fill' if recipe.get('cad_uid') and self.cad_metadata.get('face_part_ids') else 'replace'))
         self.status.setText('Restored mesh controls. Generate a preview before adoption.')
 
-    def start(self):
+    def _existing_replacement(self, options):
+        from ..reconstruction.cad_meshing import _digest
+        from ..reconstruction.cad_bindings import model_bindings
+        from ..reconstruction.surface_session import SurfaceRemesh
+        source=Path(self.source.text()).resolve();digest=_digest(source)
+        existing=model_bindings(self.session)
+        if self.cad_uid is not None and any(binding.get('cad_uid')==self.cad_uid and binding['shape_sha256']!=digest for binding in existing):
+            raise ValueError('This CAD body has a mesh from an earlier geometry. Reconcile its source and face mapping before remeshing.')
+        bindings=[binding for binding in existing if binding['shape_sha256']==digest
+                  and (self.cad_uid is None or binding.get('cad_uid') in {None,self.cad_uid})]
+        if self.cad_uid is None and len({b.get('cad_uid') for b in bindings if b.get('cad_uid')})>1:
+            raise ValueError('This source is used by multiple CAD document bodies. Open meshing from the specific CAD body.')
+        cells=self.session.mesh_view(mutable=True)['cells'];meshed={cell.get('part_id') for cell in cells}
+        selected=set(options['face_ids']) if options['face_ids'] is not None else None
+        parts={}
+        for binding in bindings:
+            pid=binding['native_part_id'];faces=set(binding.get('face_ids',()))
+            if pid in meshed and not faces:
+                raise ValueError('An existing mesh has no verified CAD face ownership. Resolve its source mapping before meshing.')
+            requested=faces if selected is None else faces & selected
+            if pid not in meshed or not requested:continue
+            if pid in parts:raise ValueError('An existing PART has multiple CAD source bindings.')
+            parts[pid]=sorted(requested)
+        if not parts:return None
+        check=SurfaceRemesh(self.session).preflight(parts,face_ids_by_part=parts)
+        if check['blocked']:
+            raise ValueError('Existing mesh cannot be replaced: '+'; '.join(item['reason'] for item in check['blocked']))
+        return {'parts':parts,'check':check,'signature':(self._stamp(),str(source),digest,json.dumps(options,sort_keys=True))}
+
+    def _cancel_replacement(self):
+        self._pending_replacement=None;self._replacement_parts={};self.replacement_bar.hide()
+        self.status.setText('Replacement cancelled. The current mesh and source model are unchanged.')
+
+    def _confirm_replacement(self):
+        review=self._pending_replacement
+        if review is None:return
+        self.replacement_bar.hide();self._pending_replacement=None
+        self.start(confirmed=review['signature'])
+
+    def start(self, *, confirmed=None):
         try:
             if self.task is not None:return
             if getattr(self.host,'_busy',False) or self.host.file_edits.has_draft() or self.host.modeling.active:
                 raise ValueError('Finish the active model operation before CAD meshing.')
-            self.mesh=None;self.stamp=self._stamp();self.cancel_event.clear();self.task=_MeshTask(self.source.text(),self._options(),self.cancel_event)
-            self.task.signals.finished.connect(self._finished);QThreadPool.globalInstance().start(self.task)
+            options=self._options();review=self._existing_replacement(options)
+            if review is not None and review['signature']!=confirmed:
+                self._pending_replacement=review;self.mesh=None;self.regions.setRowCount(0)
+                self.replacement_note.setText(f"Existing mesh: {review['check']['element_count']:,} elements in "
+                    +', '.join(f"PART {pid} / faces {faces}" for pid,faces in review['parts'].items())
+                    +'. Replace these exact faces? Other native faces and their references are retained.')
+                self.replacement_bar.show();self.status.setText('Choose Replace or Cancel before generating a replacement preview.');self._buttons();return
+            if confirmed is not None and review is None:raise ValueError('The reviewed existing mesh changed. Generate a fresh preview.')
+            self._replacement_parts=review['parts'] if review else {}
+            if review and self.operation.currentData()!='fill':
+                self.operation.setCurrentIndex(self.operation.findData('replace'))
+                if self.grouping.findData('existing')<0:self.grouping.addItem('Preserve existing CAD parts','existing')
+                self.grouping.setCurrentIndex(self.grouping.findData('existing'))
+            self.mesh=None;self.stamp=self._stamp();self.cancel_event.clear();self.task=_MeshTask(self.source.text(),options,self.cancel_event)
+            task=self.task;task.signals.finished.connect(lambda result,error,task=task:self._finished(result,error,task))
+            QThreadPool.globalInstance().start(task)
             self.status.setText('Generating a CAD-conforming analysis mesh…');self._buttons()
         except Exception as exc:self.task=None;self.status.setText(str(exc));self._buttons()
 
-    def _finished(self,result,error):
+    def _finished(self,result,error,task=None):
+        task=task or self.task
+        if task is not None and not task.completed.is_set():
+            QTimer.singleShot(0,lambda:self._finished(result,error,task));return
+        if task is not self.task:return
         self.task=None
         if self._closing:super().reject();return
         if self.cancel_event.is_set():self.status.setText('CAD meshing cancelled.');self._buttons();return
@@ -185,11 +253,29 @@ class CadMeshingDialog(NativeDialog):
 
     def _populate(self,*_):
         if self.mesh is None:return
-        mesh=self.mesh;self._parts=[]
+        mesh=self.mesh;self._parts=[];self._new_region_rows=set()
         if mesh.dimension==3:
             for body in sorted(set(mesh.body_ids)):
                 identity=f'solid:{int(body)}'
-                self._parts.append((f'Solid {int(body)}',{'tetra':mesh.tetrahedra[mesh.body_ids==body]},identity,mesh.report['cad_bodies'][identity]['face_ids']))
+                faces=mesh.report['cad_bodies'][identity]['face_ids']
+                if (self.operation.currentData()=='replace' and self._replacement_parts
+                        and not any(set(faces)&set(bound) for bound in self._replacement_parts.values())):
+                    self._new_region_rows.add(len(self._parts))
+                self._parts.append((f'Solid {int(body)}',{'tetra':mesh.tetrahedra[mesh.body_ids==body]},identity,faces))
+        elif self.operation.currentData()=='replace' and self.grouping.currentData()=='existing':
+            assigned=set()
+            for pid,faces in sorted(self._replacement_parts.items()):
+                actual=sorted(set(faces)&set(mesh.report['selected_face_ids']));assigned.update(actual)
+                if not actual:continue
+                owners=sorted({body for face in actual for body in mesh.report['cad_face_bodies'][face]})
+                self._parts.append((f'Existing PART {pid}',{'triangle':mesh.triangles[np.isin(mesh.face_ids,actual)],
+                    'quad':mesh.quads[np.isin(mesh.quad_face_ids,actual)]},owners[0] if len(owners)==1 else 'multiple',actual))
+            remaining=sorted(set(mesh.report['selected_face_ids'])-assigned)
+            if remaining:
+                owners=sorted({body for face in remaining for body in mesh.report['cad_face_bodies'][face]})
+                self._new_region_rows.add(len(self._parts))
+                self._parts.append(('Previously unmeshed faces',{'triangle':mesh.triangles[np.isin(mesh.face_ids,remaining)],
+                    'quad':mesh.quads[np.isin(mesh.quad_face_ids,remaining)]},owners[0] if len(owners)==1 else 'multiple',remaining))
         elif self.operation.currentData()=='fill':
             groups={};mapping=self.cad_metadata.get('face_part_ids',{})
             for face in mesh.report['selected_face_ids']:groups.setdefault(mapping.get(str(face)),[]).append(face)
@@ -247,14 +333,16 @@ class CadMeshingDialog(NativeDialog):
                 if filling:
                     ids=assignments.get(self._fill_parts[row],(0,0));matches=native_refs[key].get(ids[0 if key=='MAT' else 1],[])
                     if len(matches)==1:combo.setCurrentIndex(combo.findData(matches[0]))
-                combo.setEnabled(not replacing and not (filling and key=='PROP'))
+                combo.setEnabled((not replacing or row in self._new_region_rows) and not (filling and key=='PROP'))
                 self.regions.setCellWidget(row,column,combo)
             part_combo=QComboBox();part_combo.addItem('Choose existing PART…',None)
             for binding in existing:
                 part_combo.addItem(f"PART {binding['native_part_id']} · {binding['body_id']}",binding['native_part_id'])
             matching=[binding['native_part_id'] for binding in existing if binding['shape_sha256']==mesh.report['source_sha256'] and
-                binding['body_id']==body and set(binding.get('face_ids',[]))==set(faces or [])]
+                binding['body_id']==body and set(faces or [])<=set(binding.get('face_ids',[]))]
             if len(matching)==1:part_combo.setCurrentIndex(part_combo.findData(matching[0]))
+            if row in self._new_region_rows:
+                part_combo.clear();part_combo.addItem('Create a new PART',None);part_combo.setEnabled(False)
             if filling:
                 pid=self._fill_parts[row]
                 if pid is not None:
@@ -286,6 +374,8 @@ class CadMeshingDialog(NativeDialog):
     def adopt(self):
         try:
             if self.mesh is None or self._stamp()!=self.stamp:raise ValueError('Generate a current mesh before adoption.')
+            if self._replacement_parts and self.operation.currentData()=='append':
+                raise ValueError('This source already has a mesh. Use the reviewed replacement operation before adoption.')
             if not (self.mesh.report.get('thickness_mapping') or {}).get('adoptable',True):raise ValueError('Complete the CAD thickness sample coverage before adopting this analysis mesh.')
             if getattr(self.host,'_busy',False) or self.host.file_edits.has_draft() or self.host.modeling.active:raise ValueError('Finish the active model operation first.')
             from ..reconstruction.cad_meshing import _digest
@@ -297,10 +387,21 @@ class CadMeshingDialog(NativeDialog):
             if model_unit not in factors:raise ValueError('Declare a supported model length unit before adoption.')
             points=self.mesh.points*(factors[source_unit]/factors[model_unit])
             parts=[]
+            from ..reconstruction.cad_bindings import model_bindings
+            existing_bindings=model_bindings(self.session)
             for row,(name,blocks,body,faces) in enumerate(self._parts):
                 binding={'body_id':body,'shape_path':self.mesh.report['source_path'],'shape_sha256':self.mesh.report['source_sha256'],'length_unit':source_unit}
                 if self.cad_uid is not None:
                     binding['cad_uid'] = self.cad_uid
+                elif self.operation.currentData() in {'replace','fill'}:
+                    pid=self.regions.cellWidget(row,4).currentData()
+                    matching=[old for old in existing_bindings if old['native_part_id']==pid]
+                    if len(matching)==1 and matching[0].get('cad_uid'):
+                        binding['cad_uid']=matching[0]['cad_uid']
+                    elif row in self._new_region_rows:
+                        identities={old.get('cad_uid') for old in existing_bindings
+                            if old['shape_sha256']==self.mesh.report['source_sha256'] and old.get('cad_uid')}
+                        if len(identities)==1:binding['cad_uid']=identities.pop()
                 if faces is not None:
                     binding.update(face_ids=faces,body_ids=sorted({owner for face in faces for owner in self.mesh.report['cad_face_bodies'][face]}),
                         face_body_ids={str(face):self.mesh.report['cad_face_bodies'][face] for face in faces},ownership='occt-topology')
@@ -336,8 +437,12 @@ class CadMeshingDialog(NativeDialog):
                 result=service.commit(candidate)
             elif self.operation.currentData()=='replace':
                 from ..reconstruction.surface_session import SurfaceRemesh
-                for row,part in enumerate(parts):part['part_id']=self.regions.cellWidget(row,4).currentData()
-                service=SurfaceRemesh(self.session);candidate=service.prepare(points,parts,length_unit=model_unit,recipe=recipe)
+                new_parts=[];replacements=[]
+                for row,part in enumerate(parts):
+                    if row in self._new_region_rows:new_parts.append(part)
+                    else:
+                        part['part_id']=self.regions.cellWidget(row,4).currentData();replacements.append(part)
+                service=SurfaceRemesh(self.session);candidate=service.prepare(points,replacements,length_unit=model_unit,recipe=recipe,new_parts=new_parts)
                 if not candidate.admissible:
                     raise ValueError('Replacement blocked: '+ '; '.join(item['reason'] for item in candidate.blocked))
                 result=service.commit(candidate)

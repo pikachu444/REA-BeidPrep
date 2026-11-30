@@ -46,12 +46,16 @@ def nodal_average(frame, field):
     Missing contributions propagate NaN; they are never silently replaced with
     zero or excluded from an apparently complete average. Orphan nodes have no
     derived value. The input mesh and native element values remain unchanged.
+    Anonymous Radioss 1D links are display geometry, so their stored placeholder
+    values do not dilute physical element averages at shared nodes.
     """
     if field.association!="element":raise ResultError("ASSOCIATION", "nodal averaging requires element values")
     if len(field.values)!=len(frame.cells):raise ResultError("SHAPE", "one value per element required")
     values=np.array(field.values,dtype=float);values[~field.coverage]=np.nan
     totals=np.zeros((len(frame.points),values.shape[1]));counts=np.zeros(len(frame.points),np.int64)
-    for cell,value in zip(frame.cells,values):
+    contributions=~frame.display_link_mask()
+    for cell,value,contributes in zip(frame.cells,values,contributions):
+        if not contributes:continue
         indices=np.unique(cell);totals[indices]+=value;counts[indices]+=1
     with np.errstate(invalid="ignore",divide="ignore"):averages=totals/counts[:,None]
     return replace(field,name=field.name+" (nodal average)",association="node",values=averages,coverage=counts>0)
@@ -66,7 +70,8 @@ def envelope(frames, fields, *, absolute=False):
     for frame,field in zip(frames,fields):
         if frame.length_unit!=first.length_unit or frame.geometry_state!=first.geometry_state:
             raise ResultError("MESH", "envelope coordinate units and reference/deformed state must match")
-        for name in ("points","cell_types","node_ids","element_ids","part_ids"):
+        if frame.element_namespace_names!=first.element_namespace_names:raise ResultError('MESH','envelope native element namespaces differ')
+        for name in ("points","cell_types","node_ids","element_ids","part_ids","element_namespaces","element_id_coverage"):
             a,b=getattr(first,name),getattr(frame,name)
             if (a is None)!=(b is None) or (a is not None and not np.array_equal(a,b)):raise ResultError("MESH", "envelope cases must use identical geometry, native IDs and ordering")
         if first.cells!=frame.cells:raise ResultError("MESH", "envelope connectivity differs")
