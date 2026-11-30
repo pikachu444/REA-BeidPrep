@@ -187,10 +187,24 @@ def wait_file(path, timeout=30):
 
 
 def import_model(main, source):
-    main.set_focus(); main.type_keys('^i', set_foreground=True)
-    time.sleep(1)
+    deadline = time.monotonic() + 15
+    next_attempt = 0
+    attempts = 0
+    dialogs = []
+    while time.monotonic() < deadline:
+        dialogs = [w for w in ui_windows() if w.handle != main.handle and 'import' in w.window_text().lower()]
+        if dialogs:
+            break
+        if attempts < 2 and time.monotonic() >= next_attempt and main.is_enabled():
+            # A fresh Qt startup can still be finishing activation after its
+            # onboarding closes. Retry only while no Import dialog exists.
+            main.set_focus()
+            time.sleep(.3)
+            main.type_keys('^i', set_foreground=False)
+            attempts += 1
+            next_attempt = time.monotonic() + 3
+        time.sleep(.2)
     snapshot('02-import-dialog', main)
-    dialogs = [w for w in ui_windows() if w.handle != main.handle and 'import' in w.window_text().lower()]
     if len(dialogs) != 1:
         raise RuntimeError('Import Model did not expose one owned dialog')
     import_dialog = dialogs[0]
