@@ -1,8 +1,7 @@
 """Native mesh generation, candidate inspection, adoption and mesh export."""
 
 from __future__ import annotations
-from dataclasses import dataclass
-from collections import Counter
+from threading import Event
 from uuid import uuid4
 import numpy as np
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Qt, Signal
@@ -31,41 +30,16 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from ..reconstruction.native.quad import (
-    QuadOptions,
-    quad_face,
-    smooth_mesh,
-    element_metrics,
+from ..reconstruction.native.quad import QuadOptions
+from ..reconstruction.mesh_generation import (
+    MeshCandidate, MeshGenerationRequest, MeshGenerationService,
+    generate_candidate, vertex_normals,
 )
-from ..reconstruction.native.tetra import quality_values as tetra_quality_values
 from ..reconstruction.adoption import PROPERTY_FAMILIES_BY_DIMENSION
 from .viewport import MeshViewport, ViewportInspectionBar, cell_part_key
 
 _TRI = {"triangle", "triangle3", "tri3", "triangle 3"}
 _QUAD = {"quad", "quad4", "shell4", "quadrilateral 4"}
-
-
-@dataclass
-class MeshCandidate:
-    points: np.ndarray
-    blocks: dict[str, np.ndarray]
-    qualities: list[tuple[int, str, float]]
-    stamp: tuple
-    name: str
-    diagnostic: str
-
-
-def vertex_normals(points, triangles):
-    normals = np.zeros_like(points)
-    for t in triangles:
-        a, b, c = points[t]
-        cross = np.cross(b - a, c - a)
-        for v in t:
-            normals[v] += cross
-    lengths = np.linalg.norm(normals, axis=1)
-    normals /= np.maximum(lengths[:, None], 1e-300)
-    normals[lengths <= 1e-300] = [0, 0, 1]
-    return normals
 
 
 def prepare_surface(view, *, part=None, selection=None):
@@ -111,134 +85,6 @@ def prepare_surface(view, *, part=None, selection=None):
     )
 
 
-def generate_candidate(
-    source,
-    mode,
-    options,
-    *,
-    stamp,
-    name,
-    fixed_ids=(),
-    locked_ids=(),
-    node_sizes=None,
-    tetra_options=None,
-    tetra_surface=None,
-):
-    xyz, tri, quads, ids = source
-    mapping = {v: i for i, v in enumerate(ids)}
-    missing = set(fixed_ids) - mapping.keys()
-    if missing:
-        raise ValueError(
-            f"Fixed node IDs are outside the source: {sorted(missing)[:8]}"
-        )
-    fixed = np.array([v in fixed_ids for v in ids], np.uint8)
-    split = np.vstack((tri, quads[:, [0, 1, 2]], quads[:, [0, 2, 3]]))
-    normals = vertex_normals(xyz, split)
-    edges = []
-    for a, b in locked_ids:
-        if a not in mapping or b not in mapping:
-            raise ValueError("A preserved edge contains a node outside the source.")
-        edges.append([mapping[a], mapping[b]])
-    if mode == "tetra":
-        from ..reconstruction.netgen_fill import fill_with_fallback
-
-        fill_options = dict(tetra_options or {})
-        if len(quads):
-            fill_options["fast_enabled"] = False
-        if tetra_surface is not None:
-            split, masks = tetra_surface
-            fill_options["masks"] = masks
-        result = fill_with_fallback(xyz, split, **fill_options).require_success()
-        points = result.points
-        blocks = {"tetra": result.tetrahedra}
-        diagnostic = result.message
-        if result.diagnostics.get("fallback"):
-            diagnostic = f"Fast fill refused: {result.diagnostics['fast_message']}. {diagnostic}"
-        elif result.diagnostics.get("selection_reason"):
-            diagnostic += f" Selection: {result.diagnostics['selection_reason']}."
-        if result.diagnostics.get("engine") == "netgen":
-            diagnostic += " Standard fill reports its resulting quality; the Fast fill gate does not apply."
-        quality = [
-            (i + 1, "tetra", float(value))
-            for i, value in enumerate(tetra_quality_values(points, result.tetrahedra))
-        ]
-    elif mode == "smooth":
-        counts = Counter(
-            tuple(sorted((int(c[i]), int(c[(i + 1) % len(c)]))))
-            for c in [*tri, *quads]
-            for i in range(len(c))
-        )
-        for edge, count in counts.items():
-            if count == 1:
-                for v in edge:
-                    fixed[v] = 1
-        for edge in edges:
-            if tuple(sorted(edge)) not in counts:
-                raise ValueError("A preserved edge is absent from the source.")
-            fixed[edge] = 1
-        points = smooth_mesh(xyz, normals, tri, quads, fixed, options=options)
-        blocks = {"triangle": tri, "quad": quads}
-        diagnostic = "Mixed mesh smoothed; boundary and fixed nodes preserved."
-        quality = []
-    else:
-        sizes = None
-        if node_sizes is not None:
-            sizes = np.full(len(xyz), options.target_size)
-            if options.target_size <= 0:
-                raise ValueError(
-                    "Set a positive target size before adding local sizes."
-                )
-            for node, value in node_sizes.items():
-                if node not in mapping:
-                    raise ValueError(f"Local-size node {node} is outside the source.")
-                sizes[mapping[node]] = value
-        result = quad_face(
-            xyz,
-            normals,
-            split,
-            fixed,
-            options=options,
-            locked_edges=np.asarray(edges, np.int32).reshape(-1, 2),
-            node_sizes=sizes,
-        )
-        points = result.xyz
-        blocks = {"triangle": result.triangles, "quad": result.quads}
-        diagnostic = result.diagnostic
-        quality = []
-    if mode != "tetra":
-        faces = np.vstack(
-            (
-                blocks["triangle"],
-                blocks["quad"][:, [0, 1, 2]],
-                blocks["quad"][:, [0, 2, 3]],
-            )
-        )
-        actual_normals = vertex_normals(points, faces)
-        identifier = 1
-        for family, cells in blocks.items():
-            for cell in cells:
-                quality.append(
-                    (
-                        identifier,
-                        family,
-                        float(
-                            element_metrics(points[cell], actual_normals[cell])[
-                                "quality"
-                            ]
-                        ),
-                    )
-                )
-                identifier += 1
-    if not quality:
-        raise ValueError("The operation produced no elements.")
-    return MeshCandidate(
-        np.array(points, copy=True),
-        {k: np.array(v, copy=True) for k, v in blocks.items() if len(v)},
-        quality,
-        stamp,
-        name,
-        diagnostic,
-    )
 
 
 class _TaskSignals(QObject):
@@ -246,12 +92,13 @@ class _TaskSignals(QObject):
 
 
 class _GenerateTask(QRunnable):
-    def __init__(self, token, function):
+    def __init__(self, token, function, *, cancelled=None):
         super().__init__()
         self.token = token
         self.function = function
         self.signals = _TaskSignals()
-        self.completed = __import__("threading").Event()
+        self.completed = Event()
+        self.cancelled = cancelled if cancelled is not None else Event()
 
     def run(self):
         try:
@@ -565,7 +412,7 @@ class MeshingDialog(NativeDialog):
         self.diagnostics.invalidate()
         self._invalidate()
 
-    def _request(self):
+    def _request(self, *, cancel=None):
         self._ready()
         source = self.source.currentData()
         selection = self.session.selection() if source == "selection" else None
@@ -612,7 +459,7 @@ class MeshingDialog(NativeDialog):
             minimum_quality=self.tetra_min.value(),
             quality_gate=self.tetra_gate.isChecked(),
         )
-        return lambda: generate_candidate(
+        request = MeshGenerationRequest.capture(
             data,
             mode,
             options,
@@ -624,6 +471,7 @@ class MeshingDialog(NativeDialog):
             tetra_options=tetra_options,
             tetra_surface=diagnostic_snapshot.fill_boundary() if diagnostic_snapshot is not None else None,
         )
+        return lambda: MeshGenerationService().generate(request, cancel=cancel)
 
     def generate(self):
         if self._task is not None or self._jobs:
@@ -632,14 +480,15 @@ class MeshingDialog(NativeDialog):
             self.details_tabs.setCurrentIndex(0)
             self.diagnostics.recheck(continue_generate=True)
             return
+        cancel = Event()
         try:
-            function = self._request()
+            function = self._request(cancel=cancel)
         except Exception as exc:
             self.status.setText(str(exc))
             return
         self._invalidate()
         self._token += 1
-        task = _GenerateTask(self._token, function)
+        task = _GenerateTask(self._token, function, cancelled=cancel)
         self._task = task
         task.signals.done.connect(self._generated)
         self.progress.show()
@@ -670,6 +519,8 @@ class MeshingDialog(NativeDialog):
         self.progress.hide()
         self.parameter_panel.setEnabled(True)
         if token != self._token:
+            if not getattr(self, "_native_close_requested", False):
+                self.status.setText("Generation cancelled; the document is unchanged.")
             self._buttons()
             return
         if error:
@@ -782,6 +633,7 @@ class MeshingDialog(NativeDialog):
             and bool(self.material.currentData())
             and bool(self.property.currentData())
         )
+        self.discard_button.setText("Cancel generation" if self._task is not None else "Discard candidate")
         self.discard_button.setEnabled(
             self.candidate is not None or self._task is not None
         )
@@ -798,7 +650,14 @@ class MeshingDialog(NativeDialog):
     def discard(self):
         self._token += 1
         self._invalidate()
-        self.status.setText("Candidate discarded; the document is unchanged.")
+        if self._task is not None:
+            self._task.cancelled.set()
+            self.status.setText(
+                "Cancelling generation. Surface kernels finish their current call; "
+                "volume workers are stopped. The document is unchanged."
+            )
+        else:
+            self.status.setText("Candidate discarded; the document is unchanged.")
         if self.viewport is not None:
             self.viewport.set_mesh(
                 {

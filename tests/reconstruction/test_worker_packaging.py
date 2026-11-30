@@ -41,7 +41,7 @@ def test_frozen_external_worker_source_and_missing_runtime(tmp_path,monkeypatch)
     with pytest.raises(ValueError):worker_script('caelab_prep...outside')
     from caelab_prep.reconstruction.netgen_fill import _runtime
     for key in ('CAELAB_NETGEN_ROOT','CAELAB_NETGEN_PYTHON','CAELAB_NETGEN_PREFIX'):monkeypatch.delenv(key,raising=False)
-    with pytest.raises(RuntimeError,match='desktop executable'):_runtime()
+    with pytest.raises(RuntimeError,match='CAD and meshing runtime setup'):_runtime()
     shutil.rmtree(destination)
     with pytest.raises(RuntimeError,match='missing'):source_root()
 

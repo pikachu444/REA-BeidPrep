@@ -8,6 +8,12 @@ on:
       - 'scripts/evaluation/netgen_windows_workflow.py'
       - 'scripts/reconstruction/netgen-edge-parameters/fetch_sources.py'
       - 'scripts/reconstruction/netgen-edge-parameters/build.py'
+      - 'src/caelab_prep/reconstruction/cad_meshing.py'
+      - 'src/caelab_prep/reconstruction/cad_mesh_job.py'
+      - 'src/caelab_prep/reconstruction/cad_mesh_pipeline.py'
+      - 'src/caelab_prep/reconstruction/meshing_process.py'
+      - 'src/caelab_prep/reconstruction/netgen_fill.py'
+      - 'src/caelab_prep/ui/reconstruction_cad_mesh.py'
 
 permissions:
   contents: read

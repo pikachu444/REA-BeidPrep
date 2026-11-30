@@ -218,3 +218,45 @@ def test_tetra_ui_fallback_discloses_failed_gate_and_preserves_model(qt_widgets)
     d.discard()
     assert s.document.tokens() == before and d.candidate is None
     d.close()
+
+
+@pytest.mark.parametrize("action", ["discard", "close"])
+def test_mesh_dialog_cancels_owned_volume_worker(tmp_path, qt_widgets, monkeypatch, action):
+    """Cancellation exits an actual child and keeps the source document intact."""
+    import sys
+    import time
+    from PySide6.QtTest import QTest
+    from caelab_prep.reconstruction.mesh_generation import MeshGenerationService
+    from caelab_prep.reconstruction.meshing_process import OwnedMeshingProcess
+
+    marker = tmp_path / "started"
+    def blocking_generation(self, request, *, cancel=None):
+        code = "import pathlib,time; pathlib.Path(__import__('sys').argv[1]).write_text('started'); time.sleep(30)"
+        OwnedMeshingProcess([sys.executable, "-c", code, str(marker)], cancel=cancel).run()
+        pytest.fail("Cancelled worker completed as a candidate")
+    monkeypatch.setattr(MeshGenerationService, "generate", blocking_generation)
+    s = session()
+    w = MainWindow(s, enable_viewport=False)
+    d = MeshingDialog(w, enable_preview=False)
+    d.show()
+    before = s.document.tokens()
+    d.generate()
+    job = d._task
+    deadline = time.monotonic() + 5
+    while not marker.exists() and time.monotonic() < deadline:
+        QTest.qWait(10)
+    assert marker.exists()
+    assert d.discard_button.text() == "Cancel generation"
+    getattr(d, action)()
+    assert job.cancelled.is_set()
+    while d._task is not None and time.monotonic() < deadline:
+        QTest.qWait(10)
+    assert job.completed.is_set() and d._task is None
+    assert d.candidate is None and s.document.tokens() == before
+    if action == "close":
+        QTest.qWait(30)
+        assert d._native_done_emitted
+    else:
+        assert d.generate_button.isEnabled()
+        assert "cancelled" in d.status.text()
+        d.close()

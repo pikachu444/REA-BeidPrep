@@ -162,9 +162,11 @@ def _audit(xyz, triangles, body_masks, body_volumes, output):
     return points, cells.astype(np.uint32), masks, {"minimum_quality": float(qualities.min()), "volume": float(volumes.sum()), "surface_coverage": 1., "body_volumes": body_volumes}
 
 
-def standard_fill(points, triangles, *, masks=None, size=None, growth=1.3, improve=True, fewer_passes=False, extra_passes=0, threads=1, timeout=None, max_points=None):
+def standard_fill(points, triangles, *, masks=None, size=None, growth=1.3, improve=True, fewer_passes=False, extra_passes=0, threads=1, timeout=None, max_points=None, cancel=None):
     """Generate a boundary-preserving volume using public Netgen in a child."""
     from .native.tetra import TetraResult, _points
+    from .meshing_process import OwnedMeshingProcess, check_cancelled
+    check_cancelled(cancel)
     xyz = _points(points)
     raw = np.asarray(triangles)
     if raw.ndim != 2 or raw.shape[1] != 3 or raw.dtype.kind not in "iu" or not len(raw) or raw.min() < 0 or raw.max() >= len(xyz):
@@ -199,7 +201,7 @@ def standard_fill(points, triangles, *, masks=None, size=None, growth=1.3, impro
         input_path.write_text(json.dumps(request))
         try:
             from .worker_paths import worker_script
-            child = subprocess.run([python, str(worker_script('caelab_prep.reconstruction.netgen_fill')), "--worker", str(input_path), str(output_path)], env=env, capture_output=True, text=True, timeout=timeout)
+            child = OwnedMeshingProcess([python, str(worker_script('caelab_prep.reconstruction.netgen_fill')), "--worker", str(input_path), str(output_path)], env=env, cancel=cancel, timeout=timeout).run()
         except subprocess.TimeoutExpired as exc:
             raise RuntimeError(f"Standard fill timed out after {timeout:g} seconds") from exc
         if child.returncode or not output_path.is_file():
@@ -208,14 +210,18 @@ def standard_fill(points, triangles, *, masks=None, size=None, growth=1.3, impro
         output = json.loads(output_path.read_text())
     if "error" in output:
         raise RuntimeError("Standard fill failed: " + output["error"])
+    check_cancelled(cancel)
     p, cells, region_masks, audit = _audit(xyz, tri, body_masks, volumes, output)
+    check_cancelled(cancel)
     diagnostics = {"engine": "netgen", "netgen_version": output.get("version"), "runtime_prefix": prefix, "size": size, "grading": request["grading"], "optsteps3d": request["optsteps3d"], "extra_passes": request["extra_passes"], "threads": threads, "fast_quality_gate_applied": False, "seconds": time.perf_counter()-started, **audit}
     return TetraResult(p, cells, region_masks, 0, "Standard Netgen fill completed; original surface preserved.", diagnostics)
 
 
-def _isolated_fast(points, triangles, masks, options, timeout):
+def _isolated_fast(points, triangles, masks, options, timeout, cancel=None):
     """Keep native crashes out of the application and retain their refusal."""
     from .native.tetra import TetraResult, _points
+    from .meshing_process import OwnedMeshingProcess, check_cancelled
+    check_cancelled(cancel)
     xyz = _points(points)
     if timeout is not None and (not math.isfinite(timeout) or timeout <= 0):
         raise ValueError("Fast fill timeout must be positive or None")
@@ -229,7 +235,7 @@ def _isolated_fast(points, triangles, masks, options, timeout):
         env["PYTHONPATH"] = str(source_root()) + os.pathsep + env.get("PYTHONPATH", "")
         command = [sys.executable, "-m", "caelab_prep.reconstruction.netgen_fill", "--fast-worker", str(source), str(output)]
         try:
-            child = subprocess.run(command, env=env, capture_output=True, text=True, timeout=timeout)
+            child = OwnedMeshingProcess(command, env=env, cancel=cancel, timeout=timeout).run()
         except subprocess.TimeoutExpired:
             return TetraResult(xyz.copy(), np.empty((0,4), np.uint32), np.empty(0, np.uint64), 5, f"Fast fill worker timed out after {timeout:g} seconds", {"worker_timeout": True})
         if child.returncode or not output.is_file():
@@ -241,23 +247,28 @@ def _isolated_fast(points, triangles, masks, options, timeout):
             return TetraResult(data["points"].copy(), data["tetrahedra"].copy(), data["masks"].copy(), result["status"], result["message"], result["diagnostics"])
 
 
-def fill_with_fallback(points, triangles, *, masks=None, fast_enabled=True, isolate=True, fast_timeout=None, standard_size=None, growth=1.3, improve=True, fewer_passes=False, extra_passes=0, threads=1, timeout=None, **fast_options):
+def fill_with_fallback(points, triangles, *, masks=None, fast_enabled=True, isolate=True, fast_timeout=None, standard_size=None, growth=1.3, improve=True, fewer_passes=False, extra_passes=0, threads=1, timeout=None, cancel=None, **fast_options):
     """Try independent Fast fill, then actual Standard fill on mesher refusal."""
     from .native.tetra import tetrahedralize
+    from .meshing_process import check_cancelled
+    check_cancelled(cancel)
     explicit_size = standard_size if standard_size is not None else fast_options.get("refine_h", 0.)
     if explicit_size is not None and (not math.isfinite(explicit_size) or explicit_size < 0):
         raise ValueError("Interior size must be finite and nonnegative")
     if not fast_enabled or explicit_size:
-        result = standard_fill(points, triangles, masks=masks, size=explicit_size or None, growth=growth, improve=improve, fewer_passes=fewer_passes, extra_passes=extra_passes, threads=threads, timeout=timeout, max_points=fast_options.get("max_points"))
+        result = standard_fill(points, triangles, masks=masks, size=explicit_size or None, growth=growth, improve=improve, fewer_passes=fewer_passes, extra_passes=extra_passes, threads=threads, timeout=timeout, max_points=fast_options.get("max_points"), cancel=cancel)
         result.diagnostics["selection_reason"] = "explicit interior size" if explicit_size else "Standard fill selected or non-triangular source"
         return result
     started = time.perf_counter()
-    fast = _isolated_fast(points, triangles, masks, fast_options, fast_timeout) if isolate else tetrahedralize(points, triangles, masks=masks, **fast_options)
+    fast = _isolated_fast(points, triangles, masks, fast_options, fast_timeout, cancel=cancel) if isolate else tetrahedralize(points, triangles, masks=masks, **fast_options)
+    check_cancelled(cancel)
     fast.diagnostics.update({"engine": "independent_fast", "isolated": bool(isolate), "seconds": time.perf_counter()-started})
     if fast.success or fast.status == 1:
         return fast
     try:
-        fallback = standard_fill(points, triangles, masks=masks, growth=growth, improve=improve, fewer_passes=fewer_passes, extra_passes=extra_passes, threads=threads, timeout=timeout, max_points=fast_options.get("max_points"))
+        fallback = standard_fill(points, triangles, masks=masks, growth=growth, improve=improve, fewer_passes=fewer_passes, extra_passes=extra_passes, threads=threads, timeout=timeout, max_points=fast_options.get("max_points"), cancel=cancel)
+    except InterruptedError:
+        raise
     except (RuntimeError, OSError) as exc:
         raise RuntimeError(f"Fast fill refused: {fast.message}. Standard fallback failed: {exc}") from exc
     fallback.diagnostics.update({"fallback": True, "fast_status": fast.status, "fast_message": fast.message, "fast_diagnostics": fast.diagnostics})
