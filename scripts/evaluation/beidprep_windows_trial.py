@@ -221,9 +221,13 @@ def observe_fibre_inputs(main):
     click_observed(r'Model', kind='MenuItem')
     time.sleep(.5)
     snapshot('07-model-menu', main)
-    pattern = r'Fibre(?:\s+module)?(?:\s+Pro\+)?(?:\.{3}|…)?'
-    if not click_observed(pattern, kind='MenuItem', required=False):
-        click_observed(pattern, kind='Button')
+    # This ribbon tile has a separate QLabel and an unnamed covering QPushButton.
+    # The actual UIA observation exposes its stable Qt object name.
+    tiles = [c for c in controls('Button')
+             if c.element_info.automation_id.endswith('.fibre_model_tile.QPushButton')]
+    if len(tiles) != 1:
+        raise RuntimeError(f'Expected one observed Fibre ribbon tile; found {len(tiles)}')
+    tiles[0].click_input()
     time.sleep(1)
     snapshot('08-fibre-part', main)
     # The public Tutorial12 deck labels its one solid specimen "test bar".
@@ -232,7 +236,7 @@ def observe_fibre_inputs(main):
     if len(cells) != 1:
         raise RuntimeError(f'Fibre panel did not expose one public test bar row: {len(cells)}')
     cells[0].click_input()
-    click_observed(r'Next(?:\s*[→›»])?')
+    click_observed(r'Next(?:\s*[→›»>])?')
     time.sleep(.5)
     snapshot('09-fibre-material', main)
     pattern = r'Calibrate a new material'
@@ -240,6 +244,18 @@ def observe_fibre_inputs(main):
         click_observed(pattern, kind='Button')
     time.sleep(.5)
     snapshot('10-fibre-calibration-inputs', main)
+    options = []
+    for combo in controls('ComboBox'):
+        entry = {'automation_id': combo.element_info.automation_id,
+                 'rectangle': str(combo.rectangle()), 'name': combo.window_text()}
+        try:
+            entry['choices'] = combo.texts()
+        except Exception as exc:
+            entry['observation_error'] = str(exc)
+        finally:
+            with contextlib.suppress(Exception): combo.collapse()
+        options.append(entry)
+    write_json(OUT / '11-fibre-combo-options.json', options)
     RESULT['steps']['fibre_calibration_inputs'] = {'status':'actual_form_observed',
         'calibration_run':False, 'mapping_run':False, 'fibre_export_run':False}
 
