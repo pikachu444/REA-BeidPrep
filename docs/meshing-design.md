@@ -1,0 +1,58 @@
+# 메시 코드의 객체와 역할
+
+메시 기능은 **설정 읽기 → 입력 고정 → 생성 → 품질 확인 → 모델 적용**으로 나눕니다. 창은 사용자의 입력과 화면을 담당하고, 메시 서비스는 GUI 없이 실행할 수 있습니다. 모델의 변경과 Undo는 기존 세션이 담당합니다.
+
+## 이번에 바꾼 구조
+
+기존 문서·세션·Undo는 이미 객체로 분리되어 있었습니다. 문제가 된 부분은 CAD 메시 함수가 옵션 검증과 임시 파일·프로세스·결과 처리를 모두 수행하고, Native 메시 창 안에 생성 알고리즘 분기가 들어 있던 점입니다. 이 두 흐름을 다음 책임으로 나눴습니다.
+
+| 객체 | 담당하는 일 | 수정할 때 |
+|---|---|---|
+| `CadMeshRequest` | CAD 파일·단위·크기·면 선택·경계 분할을 검증하고 호출자의 설정을 복사 | CAD 메시 입력 옵션을 추가할 때 |
+| `CadMeshJob` | 입력 사본 준비, 외부 작업 실행, 결과 읽기·검사·출력 | 파일과 실행 흐름을 바꿀 때 |
+| `CadTopology` | 원래 CAD 면·변·솔리드의 대응과 소유 관계 | 선택 면이나 복수 부품을 다룰 때 |
+| `CadSurfacePlan` | 공유 경계 분할, 정확한 seed, 기존 경계 유지, 구조화 가능 면 | 구조화/부분 재메시 제약을 추가할 때 |
+| `CadSurfaceConverter` | 구조화 면과 자유 Quad 생성의 조합 | 표면 메시 전략을 바꿀 때 |
+| `MeshGenerationRequest` | 기존 메시와 선택 조건의 작업 시작 시점 사본 | 기존 메시 편집 입력을 추가할 때 |
+| `MeshGenerationService` | Quad·평활화·Tet 전략 선택, 취소 확인, 품질 계산 | 공통 생성 흐름을 바꿀 때 |
+| `QuadSurfaceStrategy` / `SmoothSurfaceStrategy` / `TetraVolumeStrategy` | 각 알고리즘 호출과 해당 제약 | 새로운 생성 방법을 추가할 때 |
+| `OwnedMeshingProcess` | 자식 프로세스·로그·취소·시간 제한·종료 회수 | 실행 안정성을 고칠 때 |
+| `CadMeshQualitySummary` | 기존 품질 기준으로 경고 개수와 문제 CAD 면을 요약 | 생성 후 품질 안내를 바꿀 때 |
+
+계산식과 배열 연산은 작은 함수로 유지합니다. 수치 함수를 모두 클래스로 감싸거나 알고리즘마다 새 문서·Undo 이력을 만들지 않습니다.
+
+## 실행과 모델 변경의 경계
+
+```mermaid
+flowchart TD
+    UI["Qt 창"] --> Request["입력 사본"]
+    Batch["배치·자동화"] --> Request
+    Request --> Service["메시 서비스"]
+    Service --> CAD["CAD 작업·외부 프로세스"]
+    Service --> Surface["표면·Tet 생성 전략"]
+    CAD --> Candidate["결과·품질 확인"]
+    Surface --> Candidate
+    Candidate --> Session["기존 세션에 적용·Undo"]
+```
+
+- 생성 도중 입력이나 문서가 바뀌면 오래된 결과를 현재 모델에 적용하지 않습니다.
+- 외부 메시 작업을 취소하면 작업 프로세스를 종료·회수합니다. Fast 작업을 취소한 뒤 Standard 작업을 새로 시작하지 않습니다.
+- 같은 프로세스에서 실행하는 표면 C++ 계산은 호출이 반환된 다음 취소를 처리합니다. 반환 전 즉시 중단되는 기능으로 표시하지 않습니다.
+- 실패하거나 취소된 결과는 모델에 적용하지 않습니다. 기존 재료·속성·부분 재메시 참조와 Undo 흐름을 사용합니다.
+- 품질 계산은 작업 스레드에서 나눠 처리합니다. 기존 품질 화면의 지표와 기준을 재사용하며, 경고를 위해 메시 좌표나 요소를 바꾸지 않습니다.
+- `mesh_cad()`와 `generate_candidate()` 호출은 호환 진입점으로 유지합니다. 기존 호출부를 한꺼번에 바꿀 필요가 없습니다.
+
+## 파일 위치
+
+| 파일 | 내용 |
+|---|---|
+| [`cad_mesh_job.py`](../src/caelab_prep/reconstruction/cad_mesh_job.py) | CAD 요청과 작업 객체 |
+| [`cad_mesh_pipeline.py`](../src/caelab_prep/reconstruction/cad_mesh_pipeline.py) | CAD 위상·경계 제약·표면 변환 |
+| [`cad_meshing.py`](../src/caelab_prep/reconstruction/cad_meshing.py) | 공개 호환 API, 결과 검사, worker 진입점 |
+| [`mesh_generation.py`](../src/caelab_prep/reconstruction/mesh_generation.py) | GUI와 독립된 메시 생성 서비스·전략 |
+| [`meshing_process.py`](../src/caelab_prep/reconstruction/meshing_process.py) | 공통 프로세스 수명 관리 |
+| [`cad_mesh_quality.py`](../src/caelab_prep/reconstruction/cad_mesh_quality.py) | 생성 후보의 품질 경고와 문제 면 요약 |
+| [`reconstruction_meshing.py`](../src/caelab_prep/ui/reconstruction_meshing.py) | Native 메시 창과 작업 상태 표시 |
+| [`reconstruction_cad_mesh.py`](../src/caelab_prep/ui/reconstruction_cad_mesh.py) | CAD 메시 창·영역별 재료/속성·적용 |
+
+이 구조 정리는 메시 알고리즘의 정확도나 상용 프로그램과의 동등성을 새로 보장하지 않습니다. 결과의 실제 차이는 [같은 입력의 옵션 비교](meshing-options.md), 어려운 형상의 처리 방법은 [설정·실패 해결 안내](meshing-guidance.md)에서 확인할 수 있습니다.

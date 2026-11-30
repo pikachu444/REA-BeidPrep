@@ -1,58 +1,83 @@
 # REA-BeidPrep
 
-BeidPrep의 전체 작업 범위를 목표로 개발하는 독립 **Qt 데스크톱 CAE 프로그램**입니다. 기존 CAELab Prep을 기반으로 CAD·메시·솔버 입력·해석 실행·결과 표시를 연결하고 있습니다. 웹 화면으로 감싼 프로그램이 아닙니다.
+CAD에서 메시를 만들고, 재료·하중·접촉을 지정해 OpenRadioss/OpenCourant 해석과 결과 확인까지 이어가는 **Qt 데스크톱 CAE 프로그램**입니다. STEP·IGES·BREP와 Radioss 모델을 다루며, 작업을 `.caeprep` 프로젝트로 저장합니다.
 
-**현재는 개발 중입니다. 상용 BeidPrep과 동일한 완성도·정확도·성능을 확보한 배포판으로 표시하지 않습니다.** 원본 실행 파일이나 복원한 원문은 이 저장소에 포함하지 않습니다.
+**개발 중인 프로그램입니다.** CAD 메시 생성·편집·저장과 해석 실행을 사용할 수 있지만, 복잡한 부품의 자동 중립면과 섬유 재료 응답에는 해결할 문제가 남아 있습니다. 상용 BeidPrep과 동일한 제품으로 보시면 안 됩니다.
 
-실제로 실행한 모델·Windows 작업과 미해결 문제는 [현재 개발 상태](docs/reconstruction/PRODUCT_STATUS.md)에 정리합니다. 검사 개수는 제품 완성률로 사용하지 않습니다.
+![같은 23면 부품의 메시 옵션 비교](docs/images/meshing-options/public-surface.png)
 
-## 실행
+같은 CAD에 Tri-Only·Quad-Dom·Quad-Only와 구조화 옵션을 적용한 실제 결과입니다. [전체 이미지와 성능 표](docs/meshing-options.md)에서 설정별 차이를 확인하실 수 있습니다.
 
-Windows에서는 저장소를 내려받아 `BeidPrep_Replica_Install_And_Run.bat`를 실행합니다. Python 3.11~3.13 또는 uv와 Git이 필요하며, 첫 실행에는 공개 의존성을 내려받을 인터넷 연결이 필요합니다. 이후에는 별도 `.venv-beidprep-replica` 환경에서 실행합니다.
+## 먼저 볼 문서
 
-수동 설치:
+| 궁금한 내용 | 안내 |
+|---|---|
+| 어떤 메시 옵션을 골라야 하나요? | [실제 메시 이미지와 성능 비교](docs/meshing-options.md) |
+| 복잡한 형상에서 메시가 안 만들어지면? | [형상별 설정과 실패 해결 방법](docs/meshing-guidance.md) |
+| 프로그램에서 어떻게 작업하나요? | [모델 편집·메시·저장 사용법](docs/usage.md) |
+| 어디까지 사용할 수 있나요? | [현재 기능과 남은 문제](docs/reconstruction/PRODUCT_STATUS.md) |
+| 코드를 확장하려면 어디를 고치나요? | [메시 코드의 객체와 역할](docs/meshing-design.md) |
 
-```powershell
-python -I -m venv .venv-beidprep-replica
-.\.venv-beidprep-replica\Scripts\python.exe -I -m pip install -e ".[gui,cad,reconstruction,native-build,nastran]"
-.\.venv-beidprep-replica\Scripts\beidprep-replica.exe gui
-```
+## 설치와 실행
 
-Linux에서는 Python 3.11~3.13과 Git을 설치한 뒤 다음 명령으로 앱을 설치하고 CAD 실행 환경 설정을 엽니다.
+Python 3.11~3.13과 Git이 필요합니다. 첫 설치에는 공개 의존성을 내려받을 인터넷 연결이 필요합니다.
 
 ```bash
-bash BeidPrep_Replica_Install_And_Run.sh --setup-geometry
+git clone https://github.com/pikachu444/REA-BeidPrep.git
+cd REA-BeidPrep
 ```
 
-원본 CAELab Prep과 Python 환경을 공유하지 마십시오. 실행 파일·설정·사용자 데이터 경로는 분리되어 있습니다.
+**Windows:** `BeidPrep_Replica_Install_And_Run.bat`를 실행합니다. 설치 도구가 전용 Python 환경을 만들고 필요한 패키지와 자체 수치 모듈을 준비합니다.
 
-솔버는 실행 창의 **OpenCourant 다운로드 / 기존 설치 선택**에서 설정합니다. CAD 및 고급 메시 작업은 **Tools → CAD and meshing runtime setup**에서 PythonOCC와 패치된 Netgen을 설치하거나 기존 환경을 선택합니다. 선택한 경로는 다음 실행에도 유지됩니다. Netgen 소스 빌드에는 Linux의 C++ 컴파일러·zlib 개발 파일 또는 Windows의 Visual Studio 2022 C++ Build Tools가 필요합니다. **Help → Capabilities and runtime status**에서 실제 설치 상태를 확인할 수 있습니다.
+**Linux:** 저장소 폴더에서 다음 명령을 실행합니다.
 
-## 작업 흐름
+```bash
+bash BeidPrep_Replica_Install_And_Run.sh
+```
 
-| 작업 | 프로그램에서 연결된 기능 |
+CAD·메시 엔진은 **Tools → CAD and meshing runtime setup**에서 설치하거나 기존 설치 경로를 선택합니다. PythonOCC는 형상 편집에, 패치된 Netgen은 CAD 메시와 경계 분할 제어에 사용합니다. Netgen 소스 빌드에는 Windows의 Visual Studio 2022 C++ Build Tools 또는 Linux의 C++ 컴파일러와 zlib 개발 패키지가 필요합니다. 현재 설치 상태는 **Help → Capabilities and runtime status**에서 확인할 수 있습니다.
+
+해석 솔버는 실행 창의 **OpenCourant 다운로드 / 기존 설치 선택**에서 준비합니다. 기존 CAELab Prep과는 Python 환경을 분리해서 사용합니다.
+
+## CAD에서 메시 만들기
+
+1. **Mesh → CAD analysis mesh · surface / solid…**를 엽니다.
+2. CAD 파일과 요소 크기를 지정합니다. STEP/IGES는 mm로 읽으며, 단위가 없는 BREP는 좌표 단위를 직접 선택합니다.
+3. 얇은 부품의 준비된 중립면은 **Surface mesh**, 두께를 포함한 솔리드는 **Solid tetrahedra**를 선택합니다. 솔리드 외피를 그대로 쉘로 만드는 것과 중립면을 추출하는 것은 서로 다른 작업입니다.
+4. 생성 결과의 형상·요소 수·남은 삼각형·품질을 확인합니다. 필요하면 곡률이나 특정 면의 크기를 조절해 다시 생성합니다.
+5. 각 영역에 재료와 속성을 지정하고 **Adopt all regions**로 모델에 적용합니다. 적용은 Undo/Redo가 가능하며, 프로젝트로 저장한 뒤 다시 열 수 있습니다.
+
+생성 결과에는 **Warn·Poor·Fail 요소 수와 해당 CAD 면 ID**가 표시됩니다. 최소각이 매우 작거나 Jacobian 비율이 낮은 요소가 있으면 Tri-Only·Quad-Dom으로 바꾸거나 표시된 면을 국부 세분화해 비교하십시오. 이 경고는 기존 품질 검사 기준이며 해석 적합성을 보장하는 합격 판정은 아닙니다.
+
+| 옵션 | 선택할 때 | 확인할 점 |
+|---|---|---|
+| Tri-Only | 복잡한 표면의 기본 메시, 먼저 형상과 경계를 확인할 때 | 요소 수와 곡률부 해상도 |
+| Quad-Dom | 사각형 위주의 쉘 메시가 필요할 때 | 삼각형이 함께 남을 수 있습니다. |
+| Quad-Only | 사각형 전면 생성까지 시도할 때 | 이름과 달리 모든 면의 100% 사각형을 보장하지 않습니다. 남은 삼각형 수를 확인합니다. |
+| Structured mapping | 맞은편 경계가 대응하는 면을 규칙적으로 나눌 때 | 호환되는 면에만 적용됩니다. |
+| Solid tetrahedra | CAD 솔리드의 체적 메시가 필요할 때 | 닫힌 솔리드가 필요하며 모든 경계면을 사용합니다. |
+
+생성시간·품질·요소 배치는 형상과 설정에 따라 달라집니다. [비교 문서](docs/meshing-options.md)에서 같은 입력을 사용한 그림과 수치를 함께 보실 수 있습니다.
+
+## 주요 기능
+
+| 작업 | 제공 기능 |
 |---|---|
-| 모델 열기·저장 | Radioss 원문과 INCLUDE 관리, `.caeprep` 저장·재열기, Starter/Engine 내보내기 |
-| CAD와 메시 | CAD 형상·중립면·두께 처리, 표면·체적 메시, 곡선 경계를 유지하는 부분 재메시, 기존 PART를 유지하는 삭제 면·빈 PART 복구, 품질 확인과 편집 |
-| 재료와 조건 | native 카드 편집, MAT/PROP 타입 변경과 필드 손실 확인, failure/EOS 부착, 곡선·집합·하중·접촉 |
-| 해석 실행 | OpenCourant 설치 선택, Starter/Engine 실행, 연속 Engine·재시작, 진행 상태와 중단 |
-| 결과 | 변형·등고선·벡터·단면·시간이력·프로브, 강체 연결 표시, 실행 중 생성되는 결과 열기 |
-| 섬유 배향 | 배향 가져오기·매핑, 재료 보정, 모델 내 적용과 native 입력 내보내기 |
-| 작업 편의 | Undo/Redo, 선택과 가시성, 측정·주석, 로컬 자동화 |
+| CAD·메시 | 형상 가져오기·편집, 중립면·두께 처리, 삼각형/사각형 표면과 사면체 체적 메시, 경계 분할·국부 크기, 부분 재메시·삭제 면 복구 |
+| 모델 구성 | 재료·단면·파트, 곡선·집합·하중·구속·접촉, native 카드 편집 |
+| 저장·내보내기 | `.caeprep` 프로젝트, Radioss 원문·INCLUDE 관리, Starter/Engine 입력 |
+| 해석·후처리 | 솔버 실행·중단·재시작, 변형·등고선·단면·벡터·시간이력·프로브 |
+| 섬유 배향 | 배향 가져오기·매핑, 재료 보정, 모델 적용·해석 입력 내보내기 |
+| 작업 편의 | Undo/Redo, 선택·가시성, 측정·주석, 로컬 자동화 |
 
-기능별 사용법은 [재현 기능 문서](docs/reconstruction), 기반 문서 편집과 메시 흐름은 [사용 안내](docs/usage.md)에 있습니다. 과거 기반 프로젝트의 문서와 수치 기록은 당시 범위를 나타냅니다.
+복잡한 CAD의 중립면 연결·방향, 섬유 모델의 하중·파단 응답, Windows 포터블 전체 작업과 대형 모델 성능은 계속 보완 중입니다. 기능별 구체적인 한계는 [현재 상태](docs/reconstruction/PRODUCT_STATUS.md)에 있습니다.
 
-## 현재 해결 중인 주요 문제
+## 개발
 
-- 복잡한 CAD의 중립면·두께 추출에서 원본과 다른 형상이 남아 있습니다.
-- 섬유 배향의 실제 튜토리얼은 매핑과 해석 실행까지 연결했지만 하중·파단 응답이 원본과 일치하지 않습니다.
-- Windows 소스 설치, 실제 6,080개 요소의 매핑·내보내기·저장·재열기, PythonOCC 및 패치된 Netgen 신규 설치와 CAD 메시 생성은 실행했습니다. 포터블 EXE와 전체 해석 작업은 별도 Windows 실행으로 확인 중입니다.
-- 대형 실무 모델의 속도·메모리와 모든 기능의 Windows 작업 흐름은 아직 충분히 확인되지 않았습니다.
+Python/PySide6/VTK와 자체 C++ 수치 모듈을 사용합니다. 메시 요청·작업 실행·생성 전략·모델 적용을 분리하고, GUI와 자동화가 같은 서비스를 호출합니다. 자세한 변경 지점은 [메시 설계](docs/meshing-design.md)를 참고하십시오.
 
-작은 예제나 개별 검사 성공을 전체 제품 완성으로 간주하지 않습니다. 개발의 기준은 실제 모델에서 작업을 끝까지 수행할 수 있는지입니다.
+```bash
+python scripts/reconstruction/build_native.py --if-needed
+```
 
-## 소스와 의존성
-
-Python/PySide6/VTK 기반 앱과 자체 C++ 수치 모듈을 사용합니다. native 모듈은 `scripts/reconstruction/build_native.py`로 빌드합니다. 선택한 외부 CAD·메셔·솔버의 배포 조건은 [THIRD_PARTY.md](THIRD_PARTY.md)를 확인하십시오.
-
-이 저장소는 `pikachu444/REA-BeidPrep` 전용 개발본이며 기존 `pikachu444/caelab-prep` 저장소와 분리합니다.
+외부 CAD·메셔·솔버의 배포 조건은 [THIRD_PARTY.md](THIRD_PARTY.md)에 정리되어 있습니다. 원제품 실행 파일과 복원 원문은 이 저장소에 포함하지 않습니다. 개발 대상은 `pikachu444/REA-BeidPrep`이며 기존 `pikachu444/caelab-prep`와 분리되어 있습니다.

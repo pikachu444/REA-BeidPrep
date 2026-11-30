@@ -1,0 +1,1024 @@
+{
+  "environment": {
+    "created_utc": "2026-11-30T23:28:17.900238+00:00",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "repetitions": 3,
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "engine": "v6.2.2608-0-g96e5682-dirty",
+    "cpu": "x86_64"
+  },
+  "results": [
+    {
+      "key": "hole--tri",
+      "group": "cad",
+      "model": "hole",
+      "model_title": "구멍 있는 평판",
+      "option": "tri",
+      "option_title": "Tri-Only",
+      "parameters": {
+        "size": 2.5,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "tri-only"
+      },
+      "status": "ok",
+      "seconds": 0.3573246040000413,
+      "seconds_samples": [
+        0.4218114110000215,
+        0.3573246040000413,
+        0.30744344000004276
+      ],
+      "metrics": {
+        "nodes": 233,
+        "stored_points": 233,
+        "triangles": 397,
+        "quads": 0,
+        "quad_percent": 0.0,
+        "triangle_min_angle_degrees": 38.15342969817598,
+        "quad_min_scaled_jacobian": null,
+        "surface_area_error_percent": 0.26949694071419794
+      },
+      "cad_faces": 1,
+      "covered_faces": 1,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "hole--quad-dom",
+      "group": "cad",
+      "model": "hole",
+      "model_title": "구멍 있는 평판",
+      "option": "quad-dom",
+      "option_title": "Quad-Dom / 구조화 끔",
+      "parameters": {
+        "size": 2.5,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "quad-dom",
+        "structured": false
+      },
+      "status": "ok",
+      "seconds": 0.760760710999989,
+      "seconds_samples": [
+        0.9133537569999817,
+        0.6621527089999972,
+        0.760760710999989
+      ],
+      "metrics": {
+        "nodes": 233,
+        "stored_points": 233,
+        "triangles": 7,
+        "quads": 195,
+        "quad_percent": 96.53465346534654,
+        "triangle_min_angle_degrees": 33.49195617883172,
+        "quad_min_scaled_jacobian": 0.7404156677518818,
+        "surface_area_error_percent": 0.2694969407141777
+      },
+      "cad_faces": 1,
+      "covered_faces": 1,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "hole--quad-only",
+      "group": "cad",
+      "model": "hole",
+      "model_title": "구멍 있는 평판",
+      "option": "quad-only",
+      "option_title": "Quad-Only / 구조화 끔",
+      "parameters": {
+        "size": 2.5,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "quad-only",
+        "structured": false
+      },
+      "status": "ok",
+      "seconds": 0.6625298409999232,
+      "seconds_samples": [
+        0.862893457000041,
+        0.6625298409999232,
+        0.6358230390000017
+      ],
+      "metrics": {
+        "nodes": 196,
+        "stored_points": 248,
+        "triangles": 29,
+        "quads": 147,
+        "quad_percent": 83.52272727272727,
+        "triangle_min_angle_degrees": 31.872729532089814,
+        "quad_min_scaled_jacobian": 0.669655505703509,
+        "surface_area_error_percent": 0.26949694071419794
+      },
+      "cad_faces": 1,
+      "covered_faces": 1,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "hole--quad-dom-structured",
+      "group": "cad",
+      "model": "hole",
+      "model_title": "구멍 있는 평판",
+      "option": "quad-dom-structured",
+      "option_title": "Quad-Dom / 구조화 켬",
+      "parameters": {
+        "size": 2.5,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "quad-dom",
+        "structured": true
+      },
+      "status": "ok",
+      "seconds": 0.6638934709999376,
+      "seconds_samples": [
+        0.6662339559999282,
+        0.6621273719999863,
+        0.6638934709999376
+      ],
+      "metrics": {
+        "nodes": 233,
+        "stored_points": 233,
+        "triangles": 7,
+        "quads": 195,
+        "quad_percent": 96.53465346534654,
+        "triangle_min_angle_degrees": 33.49195617883172,
+        "quad_min_scaled_jacobian": 0.7404156677518818,
+        "surface_area_error_percent": 0.2694969407141777
+      },
+      "cad_faces": 1,
+      "covered_faces": 1,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "hole--quad-only-structured",
+      "group": "cad",
+      "model": "hole",
+      "model_title": "구멍 있는 평판",
+      "option": "quad-only-structured",
+      "option_title": "Quad-Only / 구조화 켬",
+      "parameters": {
+        "size": 2.5,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "quad-only",
+        "structured": true
+      },
+      "status": "ok",
+      "seconds": 0.662329203000013,
+      "seconds_samples": [
+        0.7139661589999378,
+        0.6598490449999872,
+        0.662329203000013
+      ],
+      "metrics": {
+        "nodes": 196,
+        "stored_points": 248,
+        "triangles": 29,
+        "quads": 147,
+        "quad_percent": 83.52272727272727,
+        "triangle_min_angle_degrees": 31.872729532089814,
+        "quad_min_scaled_jacobian": 0.669655505703509,
+        "surface_area_error_percent": 0.26949694071419794
+      },
+      "cad_faces": 1,
+      "covered_faces": 1,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "bend--tri",
+      "group": "cad",
+      "model": "bend",
+      "model_title": "둥근 L 절곡면",
+      "option": "tri",
+      "option_title": "Tri-Only",
+      "parameters": {
+        "size": 5,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "tri-only"
+      },
+      "status": "ok",
+      "seconds": 0.30873447700003,
+      "seconds_samples": [
+        0.4091627090000429,
+        0.30873447700003,
+        0.308196247000069
+      ],
+      "metrics": {
+        "nodes": 126,
+        "stored_points": 126,
+        "triangles": 206,
+        "quads": 0,
+        "quad_percent": 0.0,
+        "triangle_min_angle_degrees": 36.241274365376874,
+        "quad_min_scaled_jacobian": null,
+        "surface_area_error_percent": 0.1381119699217534
+      },
+      "cad_faces": 3,
+      "covered_faces": 3,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "bend--quad-dom",
+      "group": "cad",
+      "model": "bend",
+      "model_title": "둥근 L 절곡면",
+      "option": "quad-dom",
+      "option_title": "Quad-Dom / 구조화 끔",
+      "parameters": {
+        "size": 5,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "quad-dom",
+        "structured": false
+      },
+      "status": "ok",
+      "seconds": 0.6114341620000232,
+      "seconds_samples": [
+        0.6091135719999556,
+        0.6114341620000232,
+        0.6763570100000607
+      ],
+      "metrics": {
+        "nodes": 126,
+        "stored_points": 126,
+        "triangles": 0,
+        "quads": 103,
+        "quad_percent": 100.0,
+        "triangle_min_angle_degrees": null,
+        "quad_min_scaled_jacobian": 0.718840892818296,
+        "surface_area_error_percent": 0.1393993653082001
+      },
+      "cad_faces": 3,
+      "covered_faces": 3,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "bend--quad-only",
+      "group": "cad",
+      "model": "bend",
+      "model_title": "둥근 L 절곡면",
+      "option": "quad-only",
+      "option_title": "Quad-Only / 구조화 끔",
+      "parameters": {
+        "size": 5,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "quad-only",
+        "structured": false
+      },
+      "status": "ok",
+      "seconds": 0.6120682630000829,
+      "seconds_samples": [
+        0.6624675379998735,
+        0.6120682630000829,
+        0.6116365279999627
+      ],
+      "metrics": {
+        "nodes": 107,
+        "stored_points": 130,
+        "triangles": 10,
+        "quads": 79,
+        "quad_percent": 88.76404494382022,
+        "triangle_min_angle_degrees": 31.00203592708699,
+        "quad_min_scaled_jacobian": 0.7265165563315807,
+        "surface_area_error_percent": 0.23093807819196213
+      },
+      "cad_faces": 3,
+      "covered_faces": 3,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "bend--quad-dom-structured",
+      "group": "cad",
+      "model": "bend",
+      "model_title": "둥근 L 절곡면",
+      "option": "quad-dom-structured",
+      "option_title": "Quad-Dom / 구조화 켬",
+      "parameters": {
+        "size": 5,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "quad-dom",
+        "structured": true
+      },
+      "status": "ok",
+      "seconds": 0.30635685199990803,
+      "seconds_samples": [
+        0.3064128400001209,
+        0.3062351280000257,
+        0.30635685199990803
+      ],
+      "metrics": {
+        "nodes": 108,
+        "stored_points": 108,
+        "triangles": 0,
+        "quads": 85,
+        "quad_percent": 100.0,
+        "triangle_min_angle_degrees": null,
+        "quad_min_scaled_jacobian": 0.9999999999999999,
+        "surface_area_error_percent": 0.23065839478934233
+      },
+      "cad_faces": 3,
+      "covered_faces": 3,
+      "structured_faces": 3,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "bend--quad-only-structured",
+      "group": "cad",
+      "model": "bend",
+      "model_title": "둥근 L 절곡면",
+      "option": "quad-only-structured",
+      "option_title": "Quad-Only / 구조화 켬",
+      "parameters": {
+        "size": 5,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "quad-only",
+        "structured": true
+      },
+      "status": "ok",
+      "seconds": 0.3621047819999603,
+      "seconds_samples": [
+        0.3560707170001933,
+        0.3621047819999603,
+        0.4703051439998944
+      ],
+      "metrics": {
+        "nodes": 108,
+        "stored_points": 108,
+        "triangles": 0,
+        "quads": 85,
+        "quad_percent": 100.0,
+        "triangle_min_angle_degrees": null,
+        "quad_min_scaled_jacobian": 0.9999999999999999,
+        "surface_area_error_percent": 0.23065839478934233
+      },
+      "cad_faces": 3,
+      "covered_faces": 3,
+      "structured_faces": 3,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "public--tri",
+      "group": "cad",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "tri",
+      "option_title": "Tri-Only",
+      "parameters": {
+        "size": 30,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "tri-only"
+      },
+      "status": "ok",
+      "seconds": 0.559724628999902,
+      "seconds_samples": [
+        0.5593157139999221,
+        0.559724628999902,
+        0.6105243519998567
+      ],
+      "metrics": {
+        "nodes": 982,
+        "stored_points": 1137,
+        "triangles": 1960,
+        "quads": 0,
+        "quad_percent": 0.0,
+        "triangle_min_angle_degrees": 16.685340114647694,
+        "quad_min_scaled_jacobian": null,
+        "surface_area_error_percent": 0.042757406701144696
+      },
+      "cad_faces": 23,
+      "covered_faces": 23,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "public--quad-dom",
+      "group": "cad",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "quad-dom",
+      "option_title": "Quad-Dom / 구조화 끔",
+      "parameters": {
+        "size": 30,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "quad-dom",
+        "structured": false
+      },
+      "status": "ok",
+      "seconds": 1.167782243999909,
+      "seconds_samples": [
+        1.1139260009999816,
+        1.167782243999909,
+        1.2219679759998598
+      ],
+      "metrics": {
+        "nodes": 982,
+        "stored_points": 1137,
+        "triangles": 114,
+        "quads": 923,
+        "quad_percent": 89.00675024108004,
+        "triangle_min_angle_degrees": 23.141724691536247,
+        "quad_min_scaled_jacobian": 0.2120729492964656,
+        "surface_area_error_percent": 0.04308110282151749,
+        "triangles_below_10_degrees": 0,
+        "quads_below_01_scaled_jacobian": 0
+      },
+      "cad_faces": 23,
+      "covered_faces": 23,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "public--quad-only",
+      "group": "cad",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "quad-only",
+      "option_title": "Quad-Only / 구조화 끔",
+      "parameters": {
+        "size": 30,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "quad-only",
+        "structured": false
+      },
+      "status": "ok",
+      "seconds": 1.567204608000111,
+      "seconds_samples": [
+        1.5677243949999138,
+        1.567204608000111,
+        1.369549257000017
+      ],
+      "metrics": {
+        "nodes": 1109,
+        "stored_points": 1456,
+        "triangles": 454,
+        "quads": 880,
+        "quad_percent": 65.96701649175412,
+        "triangle_min_angle_degrees": 3.5459882717420894e-05,
+        "quad_min_scaled_jacobian": 0.014019902354462026,
+        "surface_area_error_percent": 0.04749141988870979,
+        "triangles_below_10_degrees": 87,
+        "quads_below_01_scaled_jacobian": 4
+      },
+      "cad_faces": 23,
+      "covered_faces": 23,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "public--quad-dom-structured",
+      "group": "cad",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "quad-dom-structured",
+      "option_title": "Quad-Dom / 구조화 켬",
+      "parameters": {
+        "size": 30,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "quad-dom",
+        "structured": true
+      },
+      "status": "ok",
+      "seconds": 1.0641109060002236,
+      "seconds_samples": [
+        1.0641109060002236,
+        0.9618546400001833,
+        1.1143334359999244
+      ],
+      "metrics": {
+        "nodes": 605,
+        "stored_points": 759,
+        "triangles": 92,
+        "quads": 557,
+        "quad_percent": 85.82434514637904,
+        "triangle_min_angle_degrees": 9.235756876977549,
+        "quad_min_scaled_jacobian": 0.0776108254365987,
+        "surface_area_error_percent": 0.06486987743620289
+      },
+      "cad_faces": 23,
+      "covered_faces": 23,
+      "structured_faces": 14,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "public--quad-only-structured",
+      "group": "cad",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "quad-only-structured",
+      "option_title": "Quad-Only / 구조화 켬",
+      "parameters": {
+        "size": 30,
+        "threads": 1,
+        "timeout": 90,
+        "surface_mode": "quad-only",
+        "structured": true
+      },
+      "status": "ok",
+      "seconds": 1.0628211150001334,
+      "seconds_samples": [
+        1.0628211150001334,
+        1.0624194819999957,
+        1.0651670919999106
+      ],
+      "metrics": {
+        "nodes": 497,
+        "stored_points": 651,
+        "triangles": 132,
+        "quads": 429,
+        "quad_percent": 76.47058823529412,
+        "triangle_min_angle_degrees": 0.00033900082226967666,
+        "quad_min_scaled_jacobian": 0.005385923022460149,
+        "surface_area_error_percent": 0.02566131201201186
+      },
+      "cad_faces": 23,
+      "covered_faces": 23,
+      "structured_faces": 14,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "public--setting-baseline",
+      "group": "cad",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "setting-baseline",
+      "option_title": "기본 / 크기 30 mm",
+      "parameters": {
+        "size": 30,
+        "threads": 1,
+        "timeout": 90
+      },
+      "status": "ok",
+      "seconds": 0.5601648169999862,
+      "seconds_samples": [
+        0.5624865869999667,
+        0.5601648169999862,
+        0.5083965430001172
+      ],
+      "metrics": {
+        "nodes": 982,
+        "stored_points": 1137,
+        "triangles": 1960,
+        "quads": 0,
+        "quad_percent": 0.0,
+        "triangle_min_angle_degrees": 16.685340114647694,
+        "quad_min_scaled_jacobian": null,
+        "surface_area_error_percent": 0.042757406701144696
+      },
+      "cad_faces": 23,
+      "covered_faces": 23,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "public--setting-fine",
+      "group": "cad",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "setting-fine",
+      "option_title": "크기 15 mm",
+      "parameters": {
+        "size": 15,
+        "threads": 1,
+        "timeout": 90
+      },
+      "status": "ok",
+      "seconds": 0.7133881239999482,
+      "seconds_samples": [
+        0.7133881239999482,
+        0.6124212969998553,
+        0.7521138689999134
+      ],
+      "metrics": {
+        "nodes": 1705,
+        "stored_points": 1919,
+        "triangles": 3406,
+        "quads": 0,
+        "quad_percent": 0.0,
+        "triangle_min_angle_degrees": 21.164554570755136,
+        "quad_min_scaled_jacobian": null,
+        "surface_area_error_percent": 0.042757406701144696
+      },
+      "cad_faces": 23,
+      "covered_faces": 23,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "public--setting-coarse",
+      "group": "cad",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "setting-coarse",
+      "option_title": "크기 45 mm",
+      "parameters": {
+        "size": 45,
+        "threads": 1,
+        "timeout": 90
+      },
+      "status": "ok",
+      "seconds": 0.5598010270000486,
+      "seconds_samples": [
+        0.5107150070000444,
+        0.5598010270000486,
+        0.56392976799998
+      ],
+      "metrics": {
+        "nodes": 930,
+        "stored_points": 1076,
+        "triangles": 1856,
+        "quads": 0,
+        "quad_percent": 0.0,
+        "triangle_min_angle_degrees": 16.685340114647694,
+        "quad_min_scaled_jacobian": null,
+        "surface_area_error_percent": 0.042757406701144696
+      },
+      "cad_faces": 23,
+      "covered_faces": 23,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "public--setting-grading",
+      "group": "cad",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "setting-grading",
+      "option_title": "Grading 0.15",
+      "parameters": {
+        "size": 30,
+        "threads": 1,
+        "timeout": 90,
+        "grading": 0.15
+      },
+      "status": "ok",
+      "seconds": 0.7606524560001162,
+      "seconds_samples": [
+        0.7618367800000669,
+        0.7606524560001162,
+        0.7090923700000076
+      ],
+      "metrics": {
+        "nodes": 1893,
+        "stored_points": 2093,
+        "triangles": 3782,
+        "quads": 0,
+        "quad_percent": 0.0,
+        "triangle_min_angle_degrees": 28.328776975120032,
+        "quad_min_scaled_jacobian": null,
+        "surface_area_error_percent": 0.04563338101278221
+      },
+      "cad_faces": 23,
+      "covered_faces": 23,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "public--setting-curvature",
+      "group": "cad",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "setting-curvature",
+      "option_title": "Curvature safety 4",
+      "parameters": {
+        "size": 30,
+        "threads": 1,
+        "timeout": 90,
+        "curvature_safety": 4
+      },
+      "status": "ok",
+      "seconds": 0.7592207650000091,
+      "seconds_samples": [
+        0.8590767549999327,
+        0.7592207650000091,
+        0.7591706369998974
+      ],
+      "metrics": {
+        "nodes": 1983,
+        "stored_points": 2180,
+        "triangles": 3962,
+        "quads": 0,
+        "quad_percent": 0.0,
+        "triangle_min_angle_degrees": 20.588126952637584,
+        "quad_min_scaled_jacobian": null,
+        "surface_area_error_percent": 0.010358059938720328
+      },
+      "cad_faces": 23,
+      "covered_faces": 23,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "public--setting-segments",
+      "group": "cad",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "setting-segments",
+      "option_title": "Segments per edge 3",
+      "parameters": {
+        "size": 30,
+        "threads": 1,
+        "timeout": 90,
+        "segments_per_edge": 3
+      },
+      "status": "ok",
+      "seconds": 0.559071412999856,
+      "seconds_samples": [
+        0.611015800999894,
+        0.5588321030002135,
+        0.559071412999856
+      ],
+      "metrics": {
+        "nodes": 1125,
+        "stored_points": 1299,
+        "triangles": 2246,
+        "quads": 0,
+        "quad_percent": 0.0,
+        "triangle_min_angle_degrees": 18.5377324651599,
+        "quad_min_scaled_jacobian": null,
+        "surface_area_error_percent": 0.042559993336906486
+      },
+      "cad_faces": 23,
+      "covered_faces": 23,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "public--cad-tet",
+      "group": "cad",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "cad-tet",
+      "option_title": "CAD 직접 Tet",
+      "parameters": {
+        "size": 30,
+        "threads": 1,
+        "timeout": 90,
+        "dimension": 3
+      },
+      "status": "ok",
+      "seconds": 0.9125258789999862,
+      "seconds_samples": [
+        0.9195141089999197,
+        0.9125258789999862,
+        0.8628723589999936
+      ],
+      "metrics": {
+        "nodes": 1496,
+        "stored_points": 1651,
+        "triangles": 1960,
+        "quads": 0,
+        "quad_percent": 0.0,
+        "triangle_min_angle_degrees": 16.685340114647694,
+        "quad_min_scaled_jacobian": null,
+        "surface_area_error_percent": 0.042757406701144696,
+        "tetrahedra": 5607,
+        "minimum_quality": 0.2431250344467456,
+        "quality_p05": 0.3925973260708966,
+        "quality_below_02": 0,
+        "nonpositive_tetrahedra": 0,
+        "volume": 3059070.8597699488
+      },
+      "cad_faces": 23,
+      "covered_faces": 23,
+      "structured_faces": 0,
+      "engine": "v6.2.2608-0-g96e5682-dirty"
+    },
+    {
+      "key": "public--fill-auto",
+      "group": "fill",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "fill-auto",
+      "option_title": "Fast → Standard",
+      "parameters": {
+        "fast_timeout": 30,
+        "timeout": 90,
+        "threads": 1,
+        "fast_enabled": true
+      },
+      "boundary_nodes": 982,
+      "boundary_triangles": 1960,
+      "status": "ok",
+      "seconds": 13.704265238000062,
+      "seconds_samples": [
+        13.704265238000062,
+        13.37285663700004,
+        13.757590335000032
+      ],
+      "metrics": {
+        "nodes": 1324,
+        "stored_points": 1324,
+        "tetrahedra": 4580,
+        "minimum_quality": 0.24312503444674555,
+        "quality_p05": 0.3994652717125329,
+        "quality_below_02": 0,
+        "nonpositive_tetrahedra": 0,
+        "volume": 3059070.859769949
+      },
+      "diagnostics": {
+        "engine": "netgen",
+        "netgen_version": "6.2.2608",
+        "size": 14.231160294557313,
+        "grading": 0.30000000000000004,
+        "optsteps3d": 10,
+        "extra_passes": 0,
+        "threads": 1,
+        "fast_quality_gate_applied": false,
+        "seconds": 1.952524806999918,
+        "minimum_quality": 0.24312503444674555,
+        "volume": 3059070.8597699497,
+        "surface_coverage": 1.0,
+        "body_volumes": {
+          "1": 3059070.8597699497
+        },
+        "fallback": true,
+        "fast_status": 3,
+        "fast_message": "surface facets remain unrecovered; no partial volume mesh returned",
+        "fast_diagnostics": {
+          "exact_orientation": 0,
+          "exact_insphere": 0,
+          "recovered_flips": 5,
+          "missing_faces": 2,
+          "added_points": 0,
+          "refinement_rounds": 0,
+          "unresolved_long_edges": 0,
+          "star_recovery": false,
+          "minimum_quality": 0,
+          "engine": "independent_fast",
+          "isolated": true,
+          "seconds": 11.652787335000085
+        }
+      }
+    },
+    {
+      "key": "public--fill-standard",
+      "group": "fill",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "fill-standard",
+      "option_title": "Standard / 개선 10회",
+      "parameters": {
+        "fast_timeout": 30,
+        "timeout": 90,
+        "threads": 1,
+        "fast_enabled": false
+      },
+      "boundary_nodes": 982,
+      "boundary_triangles": 1960,
+      "status": "ok",
+      "seconds": 2.193212201000051,
+      "seconds_samples": [
+        1.8767205809999723,
+        2.193212201000051,
+        2.4440704769999684
+      ],
+      "metrics": {
+        "nodes": 1324,
+        "stored_points": 1324,
+        "tetrahedra": 4580,
+        "minimum_quality": 0.24312503444674555,
+        "quality_p05": 0.3994652717125329,
+        "quality_below_02": 0,
+        "nonpositive_tetrahedra": 0,
+        "volume": 3059070.859769949
+      },
+      "diagnostics": {
+        "engine": "netgen",
+        "netgen_version": "6.2.2608",
+        "size": 14.231160294557313,
+        "grading": 0.30000000000000004,
+        "optsteps3d": 10,
+        "extra_passes": 0,
+        "threads": 1,
+        "fast_quality_gate_applied": false,
+        "seconds": 1.8198891639999601,
+        "minimum_quality": 0.24312503444674555,
+        "volume": 3059070.8597699497,
+        "surface_coverage": 1.0,
+        "body_volumes": {
+          "1": 3059070.8597699497
+        },
+        "selection_reason": "Standard fill selected or non-triangular source"
+      }
+    },
+    {
+      "key": "public--fill-fewer",
+      "group": "fill",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "fill-fewer",
+      "option_title": "Standard / 개선 3회",
+      "parameters": {
+        "fast_timeout": 30,
+        "timeout": 90,
+        "threads": 1,
+        "fast_enabled": false,
+        "fewer_passes": true
+      },
+      "boundary_nodes": 982,
+      "boundary_triangles": 1960,
+      "status": "ok",
+      "seconds": 1.1712087500000052,
+      "seconds_samples": [
+        1.1695203039998887,
+        1.290776550000146,
+        1.1712087500000052
+      ],
+      "metrics": {
+        "nodes": 1434,
+        "stored_points": 1434,
+        "tetrahedra": 5231,
+        "minimum_quality": 0.18650407393249316,
+        "quality_p05": 0.3858197275092275,
+        "quality_below_02": 1,
+        "nonpositive_tetrahedra": 0,
+        "volume": 3059070.8597699497
+      },
+      "diagnostics": {
+        "engine": "netgen",
+        "netgen_version": "6.2.2608",
+        "size": 14.231160294557313,
+        "grading": 0.30000000000000004,
+        "optsteps3d": 3,
+        "extra_passes": 0,
+        "threads": 1,
+        "fast_quality_gate_applied": false,
+        "seconds": 1.1152883269999165,
+        "minimum_quality": 0.18650407393249316,
+        "volume": 3059070.859769949,
+        "surface_coverage": 1.0,
+        "body_volumes": {
+          "1": 3059070.8597699497
+        },
+        "selection_reason": "Standard fill selected or non-triangular source"
+      }
+    },
+    {
+      "key": "public--fill-unimproved",
+      "group": "fill",
+      "model": "public",
+      "model_title": "23면 공개 기계부품",
+      "option": "fill-unimproved",
+      "option_title": "Standard / 개선 끔",
+      "parameters": {
+        "fast_timeout": 30,
+        "timeout": 90,
+        "threads": 1,
+        "fast_enabled": false,
+        "improve": false
+      },
+      "boundary_nodes": 982,
+      "boundary_triangles": 1960,
+      "status": "ok",
+      "seconds": 0.8534456470001714,
+      "seconds_samples": [
+        0.8469838660000732,
+        0.8534456470001714,
+        0.9117468020001525
+      ],
+      "metrics": {
+        "nodes": 1716,
+        "stored_points": 1716,
+        "tetrahedra": 7254,
+        "minimum_quality": 0.011454964724305516,
+        "quality_p05": 0.20412492364525084,
+        "quality_below_02": 322,
+        "nonpositive_tetrahedra": 0,
+        "volume": 3059070.859769949
+      },
+      "diagnostics": {
+        "engine": "netgen",
+        "netgen_version": "6.2.2608",
+        "size": 14.231160294557313,
+        "grading": 0.30000000000000004,
+        "optsteps3d": 0,
+        "extra_passes": 0,
+        "threads": 1,
+        "fast_quality_gate_applied": false,
+        "seconds": 0.7941372450000017,
+        "minimum_quality": 0.011454964724305516,
+        "volume": 3059070.859769949,
+        "surface_coverage": 1.0,
+        "body_volumes": {
+          "1": 3059070.8597699497
+        },
+        "selection_reason": "Standard fill selected or non-triangular source"
+      }
+    }
+  ]
+}
