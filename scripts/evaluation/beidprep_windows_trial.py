@@ -236,7 +236,9 @@ def observe_fibre_inputs(main):
     if len(cells) != 1:
         raise RuntimeError(f'Fibre panel did not expose one public test bar row: {len(cells)}')
     cells[0].click_input()
-    click_observed(r'Next(?:\s*[→›»>])?')
+    time.sleep(.3)
+    snapshot('08a-fibre-selected-part', main)
+    click_observed(r'Next: Material')
     time.sleep(.5)
     snapshot('09-fibre-material', main)
     pattern = r'Calibrate a new material'
@@ -284,6 +286,9 @@ def stop(process):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     if sys.platform != 'win32':
         raise RuntimeError('Original GUI observation requires a real Windows runner')
     OUT.mkdir(parents=True, exist_ok=True)
@@ -347,6 +352,12 @@ def main():
             assert mesh_inventory(reopened) == expected
             RESULT['steps']['reopen_export'] = {'status': 'passed', 'inventory': mesh_inventory(reopened), 'sha256': digest(reopened)}
             snapshot('06-reopened-project', window)
+            # Tutorial12 starts from Open on its native Starter. A new imported
+            # project / reopened .beid retains no saved native-deck identity in
+            # the original Fibre panel, which requires that identity for its sidecar.
+            window.set_focus(); window.type_keys('^o', set_foreground=True)
+            fill_file_dialog(window, source); time.sleep(5)
+            snapshot('06a-opened-native-for-fibre', window)
             observe_fibre_inputs(window)
         RESULT['status'] = 'passed_document_workflow'
         return 0
