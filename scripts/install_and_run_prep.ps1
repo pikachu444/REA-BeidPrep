@@ -3,6 +3,8 @@
     [switch]$DryRun,
     [switch]$CreateShortcut,
     [switch]$ForceReinstall,
+    [switch]$SetupGeometry,
+    [switch]$InstallGeometry,
     [switch]$Console
 )
 
@@ -23,6 +25,8 @@ if ($DryRun) {
         Write-Host 'Would reuse a healthy, current environment or install .[gui,cad,reconstruction,native-build,nastran].'
     }
     if ($CreateShortcut) { Write-Host 'Would create BeidPrep Replica.lnk on the Desktop.' }
+    if ($InstallGeometry) { Write-Host 'Would install isolated PythonOCC and patched Netgen runtimes.' }
+    if ($SetupGeometry) { Write-Host 'Would open CAD and meshing runtime setup.' }
     if (-not $InstallOnly) { Write-Host 'Would start BeidPrep Replica.' }
     return
 }
@@ -159,6 +163,18 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Native mesh kernel build failed. See the compiler output above.' }
         & $python -I -c 'from caelab_prep.reconstruction.native._loader import load_native; load_native()'
         if ($LASTEXITCODE -ne 0) { throw 'The built native mesh kernel could not be loaded.' }
+
+        if ($InstallGeometry) {
+            foreach ($kind in 'cad', 'netgen') {
+                & $python -I -m beidprep_replica_bootstrap geometry-setup --install $kind
+                if ($LASTEXITCODE -ne 0) { throw "The $kind geometry runtime was not installed. See the reason above." }
+            }
+        }
+        if ($SetupGeometry) {
+            & $python -I -m beidprep_replica_bootstrap geometry-setup
+            if ($LASTEXITCODE -ne 0) { throw 'Geometry runtime setup failed.' }
+        }
+        Write-Host 'CAD and Netgen: Tools -> CAD and meshing runtime setup.'
 
         if ($CreateShortcut) {
             $desktop = [Environment]::GetFolderPath([Environment+SpecialFolder]::DesktopDirectory)

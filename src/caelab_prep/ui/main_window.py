@@ -147,6 +147,8 @@ class MainWindow(PrepController, PrepWorkspace, QMainWindow):
         install_runner_action(self)
         from .reconstruction_runtime import install_runtime_action
         install_runtime_action(self)
+        from .reconstruction_geometry_runtime import install_geometry_runtime_action
+        install_geometry_runtime_action(self)
         from .reconstruction_sph import install_sph_action
         install_sph_action(self)
         from .reconstruction_cad import install_cad_action

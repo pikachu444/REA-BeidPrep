@@ -53,7 +53,7 @@ def _digest(path):
 def mesh_cad(path, *, size, dimension=2, grading=.3, segments_per_edge=1,
              curvature_safety=2, face_sizes=None, threads=1, timeout=None,
              cancel=None, output=None, brep_unit='mm',face_ids=None,edge_seeds=None,
-             surface_mode='tri-only',structured=True,thickness_field=None):
+             surface_mode='tri-only',structured=True,thickness_field=None,locked_boundary=None):
     """Generate and audit every imported face, with no automatic entity cap."""
     from .netgen_fill import _runtime
     source = Path(path).expanduser().resolve()
@@ -96,6 +96,11 @@ def mesh_cad(path, *, size, dimension=2, grading=.3, segments_per_edge=1,
             raise ValueError('Local face sizes require zero-based integer face IDs and positive sizes.')
         local_sizes[str(face)] = float(value)
     before = _digest(source)
+    if locked_boundary is not None:
+        if dimension != 2 or not isinstance(locked_boundary, dict) or locked_boundary.get('source_sha256') != before:
+            raise ValueError('Locked surface boundaries must refer to this exact CAD source.')
+        if not isinstance(locked_boundary.get('nodes'), dict) or not isinstance(locked_boundary.get('segments'), list):
+            raise ValueError('Locked surface boundaries need exact native nodes and face-paired segments.')
     if thickness_field is not None:
         from .cad_thickness import validate_field
         validate_field(thickness_field,source_sha256=before,length_unit=brep_unit if suffix=='.brep' else 'mm')
@@ -113,7 +118,8 @@ def mesh_cad(path, *, size, dimension=2, grading=.3, segments_per_edge=1,
                    'grading': float(grading), 'segmentsperedge': float(segments_per_edge),
                    'curvaturesafety': float(curvature_safety), 'face_sizes': local_sizes,
                    'threads': threads,'face_ids':face_ids,'edge_seeds':seeds,'surface_mode':surface_mode,'structured':structured,
-                   'thickness_field':thickness_field}
+                   'thickness_field':thickness_field,'locked_boundary':locked_boundary,
+                   'coordinate_unit':brep_unit if suffix == '.brep' else 'mm'}
         (folder / 'request.json').write_text(json.dumps(request), encoding='utf8')
         log_path = folder / 'worker.log'
         with log_path.open('wb') as log:
@@ -208,14 +214,17 @@ def _worker(folder):
     from netgen.occ import OCCGeometry,Compound
     from netgen.meshing import MeshingStep
     request = json.loads((folder / 'request.json').read_text())
-    complete = OCCGeometry(request['path'], dim=request['dimension'])
+    # Netgen's dim=2 means planar geometry: it copies/reverses negative-Z
+    # faces and can split their shared CAD edges. A surface analysis mesh of
+    # 3D CAD retains dim=3 geometry and stops at MESHSURFACE below.
+    complete = OCCGeometry(request['path'], dim=3)
     face_count, solid_count = len(complete.faces), len(complete.solids)
     if not face_count or (request['dimension'] == 3 and not solid_count):
         raise ValueError('The CAD source has no faces or no solid for a volume mesh.')
     chosen=request.get('face_ids')
     chosen=list(range(face_count)) if chosen is None else chosen
     if any(i>=face_count for i in chosen):raise ValueError('Selected CAD face does not exist.')
-    geometry=complete if request.get('face_ids') is None else OCCGeometry(Compound([complete.faces[i] for i in chosen]),dim=2)
+    geometry=complete if request.get('face_ids') is None else OCCGeometry(Compound([complete.faces[i] for i in chosen]),dim=3)
     original_faces={face:i for i,face in enumerate(complete.faces)}
     # Ownership comes from the complete source topology, not the selected-face
     # compound. Two solids in one STEP must never acquire the same body label.
@@ -238,6 +247,12 @@ def _worker(folder):
     from caelab_prep.reconstruction.surface_geometry import seed_parameters,convert_face_quads
     from caelab_prep.reconstruction.structured_surface import classify_faces,assign_intervals,mapped_face
     candidates=[];structured_reasons={};effective_seeds=dict(request.get('edge_seeds',{}))
+    locked_partitions={}
+    if request.get('locked_boundary') is not None:
+        from caelab_prep.reconstruction.cad_boundary_constraints import recover_partitions
+        locked_partitions=recover_partitions(complete,request['locked_boundary'],source_unit=request['coordinate_unit'])
+        for edge,values in locked_partitions.items():
+            effective_seeds[str(edge)]={'n_nodes':len(values)+2,'bias':1.,'preserved':True}
     if request.get('structured',True) and request.get('surface_mode','tri-only')!='tri-only':
         candidates,structured_reasons=classify_faces(complete,face_ids=chosen)
         edge_sizes={}
@@ -252,11 +267,12 @@ def _worker(folder):
     for key,seed in effective_seeds.items():
         edge=int(key)
         if edge not in edge_map:raise ValueError(f'Edge seed {edge} is outside the selected CAD faces.')
-        geometry.edges[edge_map.index(edge)].partition=seed_parameters(complete.edges[edge],seed['n_nodes'],seed['bias'])
+        geometry.edges[edge_map.index(edge)].partition=(locked_partitions[edge] if edge in locked_partitions
+            else seed_parameters(complete.edges[edge],seed['n_nodes'],seed['bias']))
     # OCCGeometry captures shape properties while constructing its edge graph.
     # Rebuild after assigning exact partitions so seeds reach the actual mesher.
     if effective_seeds:
-        geometry=OCCGeometry(geometry.shape,dim=request['dimension'])
+        geometry=OCCGeometry(geometry.shape,dim=3)
         face_map=[original_faces[face] for face in geometry.faces]
         edge_map=[original_edges[edge] for edge in geometry.edges]
     for face, size in request['face_sizes'].items():
@@ -381,6 +397,7 @@ def _worker(folder):
               'native_tetra_to_positive_determinant': [0, 2, 1, 3], 'display_only': False,
               'selected_face_ids':chosen,'edge_count':len(complete.edges),'edge_seeds':request.get('edge_seeds',{}),
               'effective_edge_seeds':effective_seeds,'structured_requested':request.get('structured',True),
+              'preserved_edge_partitions':{str(edge):values.tolist() for edge,values in locked_partitions.items()},
               'surface_mode':request.get('surface_mode','tri-only'),'face_diagnostics':face_diagnostics,
               'thickness_mapping':thickness_report,
               'remaining_triangle_count':len(triangles)}

@@ -32,7 +32,10 @@ def module_arguments(module, *arguments):
     path=root.joinpath(*module.split('.'))
     if not path.with_suffix('.py').is_file() and not (path/'__main__.py').is_file():
         raise RuntimeError('The selected external worker source is missing.')
-    bootstrap=('import runpy,sys; root=sys.argv.pop(1); module=sys.argv.pop(1); '
+    bootstrap=('import os,runpy,sys; _dll_handles=[]; '
+               '_dll_handles.extend(os.add_dll_directory(p) for p in os.environ.get("PATH","").split(os.pathsep) '
+               'if os.name=="nt" and p and os.path.isdir(p)); '
+               'root=sys.argv.pop(1); module=sys.argv.pop(1); '
                'sys.path.insert(0,root); sys.argv[0]=module; '
                'runpy.run_module(module,run_name="__main__")')
     return ['-c',bootstrap,str(root),module,*map(str,arguments)]

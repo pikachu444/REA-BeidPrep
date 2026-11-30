@@ -23,3 +23,4 @@ beidprep-trial/
 /docs/solver-input-assets/2026-10-30/catalogues/calculix.jsonl
 
 .venv-beidprep-replica/
+.beidprep-replica-install.lock

@@ -124,6 +124,8 @@ def probe_command(key, config=None):
         program = config.get('cad_python', '')
         if not program:
             raise ValueError('Configure the CAD Python executable in the CAD bodies window.')
+        from ..geometry_runtime import interpreter_environment
+        environment = interpreter_environment(program, environment)
     elif key == 'netgen':
         from ..netgen_fill import _runtime
         program, environment, _ = _runtime()

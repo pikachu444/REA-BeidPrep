@@ -77,6 +77,10 @@ def main(argv=None):
             raise RuntimeError(
                 "Unexpected application namespace. Use the dedicated BeidPrep Replica environment."
             )
+        arguments = list(sys.argv[1:] if argv is None else argv)
+        if arguments and arguments[0] == 'geometry-setup':
+            from caelab_prep.reconstruction.geometry_install import main as geometry_main
+            return geometry_main(arguments[1:])
         from caelab_prep.cli import main as application_main
 
         return application_main(argv)

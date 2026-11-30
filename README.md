@@ -6,7 +6,7 @@ BeidPrep의 전체 작업 범위를 목표로 개발하는 독립 **Qt 데스크
 
 ## 실행
 
-Windows에서는 저장소를 내려받아 `BeidPrep_Replica_Install_And_Run.bat`를 실행합니다. Python 3.11~3.13 또는 uv가 필요하며, 첫 실행에는 공개 의존성을 내려받을 인터넷 연결이 필요합니다. 이후에는 별도 `.venv-beidprep-replica` 환경에서 실행합니다.
+Windows에서는 저장소를 내려받아 `BeidPrep_Replica_Install_And_Run.bat`를 실행합니다. Python 3.11~3.13 또는 uv와 Git이 필요하며, 첫 실행에는 공개 의존성을 내려받을 인터넷 연결이 필요합니다. 이후에는 별도 `.venv-beidprep-replica` 환경에서 실행합니다.
 
 수동 설치:
 
@@ -16,9 +16,15 @@ python -I -m venv .venv-beidprep-replica
 .\.venv-beidprep-replica\Scripts\beidprep-replica.exe gui
 ```
 
-Linux에서는 같은 의존성을 독립 가상환경에 설치하고 `beidprep-replica gui`를 실행합니다. 원본 CAELab Prep과 Python 환경을 공유하지 마십시오. 실행 파일·설정·사용자 데이터 경로는 분리되어 있습니다.
+Linux에서는 Python 3.11~3.13과 Git을 설치한 뒤 다음 명령으로 앱을 설치하고 CAD 실행 환경 설정을 엽니다.
 
-솔버는 실행 창의 **OpenCourant 다운로드 / 기존 설치 선택**에서 설정합니다. CAD 및 고급 메시 작업에는 선택한 PythonOCC·Netgen 실행 환경도 필요합니다. **Help → Capabilities and runtime status**에서 실제 설치 상태를 확인할 수 있습니다. 설치되지 않은 기능을 준비 완료로 표시하지 않습니다.
+```bash
+bash BeidPrep_Replica_Install_And_Run.sh --setup-geometry
+```
+
+원본 CAELab Prep과 Python 환경을 공유하지 마십시오. 실행 파일·설정·사용자 데이터 경로는 분리되어 있습니다.
+
+솔버는 실행 창의 **OpenCourant 다운로드 / 기존 설치 선택**에서 설정합니다. CAD 및 고급 메시 작업은 **Tools → CAD and meshing runtime setup**에서 PythonOCC와 패치된 Netgen을 설치하거나 기존 환경을 선택합니다. 선택한 경로는 다음 실행에도 유지됩니다. Netgen 소스 빌드에는 Linux의 C++ 컴파일러·zlib 개발 파일 또는 Windows의 Visual Studio 2022 C++ Build Tools가 필요합니다. **Help → Capabilities and runtime status**에서 실제 설치 상태를 확인할 수 있습니다.
 
 ## 작업 흐름
 
@@ -37,8 +43,8 @@ Linux에서는 같은 의존성을 독립 가상환경에 설치하고 `beidprep
 ## 현재 해결 중인 주요 문제
 
 - 복잡한 CAD의 중립면·두께 추출에서 원본과 다른 형상이 남아 있습니다.
-- 섬유 배향의 실제 튜토리얼은 매핑과 해석 실행까지 연결했지만 파단 후 하중 응답이 원본과 일치하지 않습니다.
-- 부분 면 재메시에서 기존 경계 분할을 자동으로 유지하는 처리를 보완 중입니다.
+- 섬유 배향의 실제 튜토리얼은 매핑과 해석 실행까지 연결했지만 하중·파단 응답이 원본과 일치하지 않습니다.
+- 부분 면 재메시는 기존 곡선 경계 분할을 유지합니다. 같은 PART에서 한 면의 요소를 모두 지운 뒤 그 면을 복구하는 작업은 보완 중입니다.
 - Windows에서의 전체 설치·실행과 대형 실무 모델의 속도·메모리는 아직 충분히 확인되지 않았습니다.
 
 작은 예제나 개별 검사 성공을 전체 제품 완성으로 간주하지 않습니다. 개발의 기준은 실제 모델에서 작업을 끝까지 수행할 수 있는지입니다.

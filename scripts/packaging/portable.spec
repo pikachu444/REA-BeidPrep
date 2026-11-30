@@ -37,6 +37,9 @@ worker_sources=[(str(path),str(Path('worker_source')/path.relative_to(source/'sr
 support_resources=[(str(source/'src/caelab_prep/reconstruction/support'/name),
                     'caelab_prep/reconstruction/support')
                    for name in ('manual.html','notice.md','known_issues.json')]
+geometry_build_resources=[(str(source/'scripts/reconstruction/netgen-edge-parameters'/name), 'geometry-build')
+                          for name in ('build.py', 'fetch_sources.py', 'requirements.txt',
+                                       'source-lock.json', '0009-public-occt-edge-parameters.patch', 'LICENSE.LGPL-2.1')]
 
 a = Analysis(
     [str(entry)],
@@ -45,7 +48,7 @@ a = Analysis(
               (str(source / 'src/caelab_prep/reconstruction/native/caelab_reconstruction.dll'), 'caelab_prep/reconstruction/native')],
     datas=[(str(source / "THIRD_PARTY.md"), "notices"),
            (str(source / 'src/caelab_prep/reconstruction/cards/radioss_formats.json'), 'caelab_prep/reconstruction/cards'),
-           (str(source / 'src/caelab_prep/reconstruction/cards/radioss_version_formats.json'), 'caelab_prep/reconstruction/cards')]+worker_sources+support_resources,
+           (str(source / 'src/caelab_prep/reconstruction/cards/radioss_version_formats.json'), 'caelab_prep/reconstruction/cards')]+worker_sources+support_resources+geometry_build_resources,
     hiddenimports=[
         "caelab_prep.adapters.gmsh_worker",
         "caelab_prep.adapters.msh_worker",

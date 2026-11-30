@@ -15,7 +15,8 @@ def build(output):
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     subprocess.run([sys.executable, "-m", "venv", str(output / ".venv")], check=True)
-    python = output / ".venv/bin/python"
+    scripts = output / ('.venv/Scripts' if os.name == 'nt' else '.venv/bin')
+    python = scripts / ('python.exe' if os.name == 'nt' else 'python')
     subprocess.run([str(python), "-m", "pip", "install", "-r", str(HERE / "requirements.txt")], check=True)
     subprocess.run([str(python), str(HERE / "fetch_sources.py"), "--output", str(output / "sources")], check=True)
     lock = json.loads((HERE / "source-lock.json").read_text())
@@ -27,24 +28,28 @@ def build(output):
     subprocess.run(["git", "-C", str(source), "apply", str(patch)], check=True)
     env = dict(os.environ, CMAKE_BUILD_PARALLEL_LEVEL="2")
     env.pop("PYTHONPATH", None)
-    env["PATH"] = str(output / ".venv/bin") + os.pathsep + env.get("PATH", "")
-    cmake = output / ".venv/bin/cmake"
-    flags = json.loads((HERE / "build-record.json").read_text())["cmake_flags"]
-    command = [str(cmake), "-G", "Ninja", "-S", str(source), "-B", str(output / "build"),
+    env["PATH"] = str(scripts) + os.pathsep + env.get("PATH", "")
+    cmake = scripts / ('cmake.exe' if os.name == 'nt' else 'cmake')
+    flags = dict(CMAKE_BUILD_TYPE='Release', USE_SUPERBUILD='ON', USE_GUI='OFF',
+                 USE_PYTHON='ON', USE_OCC='ON', USE_NATIVE_ARCH='OFF',
+                 BUILD_STUB_FILES='OFF', USE_MPI='OFF')
+    generator = ['-G', 'Visual Studio 17 2022', '-A', 'x64'] if os.name == 'nt' else ['-G', 'Ninja']
+    command = [str(cmake), *generator, "-S", str(source), "-B", str(output / "build"),
                f"-DCMAKE_INSTALL_PREFIX={output / 'patched-install'}",
                f"-DPython3_EXECUTABLE={python}", f"-DPython3_ROOT_DIR={output / '.venv'}"]
     command += [f"-D{key}={value}" for key, value in flags.items()]
     subprocess.run(command, check=True, env=env)
-    subprocess.run([str(cmake), "--build", str(output / "build"), "--parallel", "2"], check=True, env=env)
-    subprocess.run([str(cmake), "--install", str(output / "build")], check=True, env=env)
+    subprocess.run([str(cmake), "--build", str(output / "build"), '--config', 'Release', "--parallel", "2"], check=True, env=env)
+    subprocess.run([str(cmake), "--install", str(output / "build"), '--config', 'Release'], check=True, env=env)
     record = {"source_lock": lock, "configure_command": command,
               "build_success": True, "install_success": True,
               "binary_sha256": {str(path.relative_to(output)): hashlib.sha256(path.read_bytes()).hexdigest()
-                                for path in (output / "patched-install/lib").glob("libng*.so")}}
+                                for path in (output / "patched-install").rglob('*')
+                                if path.is_file() and path.suffix in {'.so', '.dll', '.pyd'}}}
     (output / "edge-wrapper-build-record.json").write_text(json.dumps(record, indent=2) + "\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", required=True, type=Path, help="A new Linux build directory")
+    parser.add_argument("--output", required=True, type=Path, help="A new runtime build directory")
     build(parser.parse_args().output)

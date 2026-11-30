@@ -203,7 +203,16 @@ class CadMeshingDialog(NativeDialog):
         check=SurfaceRemesh(self.session).preflight(parts,face_ids_by_part=parts)
         if check['blocked']:
             raise ValueError('Existing mesh cannot be replaced: '+'; '.join(item['reason'] for item in check['blocked']))
-        return {'parts':parts,'check':check,'signature':(self._stamp(),str(source),digest,json.dumps(options,sort_keys=True))}
+        boundary=None;boundary_note=''
+        if options['dimension']==2:
+            from ..reconstruction.cad_boundary_constraints import native_boundary_constraints
+            from ..cae_core import PrepError
+            try:boundary=native_boundary_constraints(self.session,parts)
+            except PrepError as exc:
+                if exc.code!='missing_boundary_ancestry':raise
+                boundary_note=' Automatic boundary seeds are unavailable for this legacy mesh; adoption still requires the exact existing interface nodes and edges.'
+        return {'parts':parts,'check':check,'boundary':boundary,'boundary_note':boundary_note,
+            'signature':(self._stamp(),str(source),digest,json.dumps(options,sort_keys=True))}
 
     def _cancel_replacement(self):
         self._pending_replacement=None;self._replacement_parts={};self.replacement_bar.hide()
@@ -225,7 +234,7 @@ class CadMeshingDialog(NativeDialog):
                 self._pending_replacement=review;self.mesh=None;self.regions.setRowCount(0)
                 self.replacement_note.setText(f"Existing mesh: {review['check']['element_count']:,} elements in "
                     +', '.join(f"PART {pid} / faces {faces}" for pid,faces in review['parts'].items())
-                    +'. Replace these exact faces? Other native faces and their references are retained.')
+                    +'. Replace these exact faces? Other native faces and their references are retained.'+review['boundary_note'])
                 self.replacement_bar.show();self.status.setText('Choose Replace or Cancel before generating a replacement preview.');self._buttons();return
             if confirmed is not None and review is None:raise ValueError('The reviewed existing mesh changed. Generate a fresh preview.')
             self._replacement_parts=review['parts'] if review else {}
@@ -233,7 +242,9 @@ class CadMeshingDialog(NativeDialog):
                 self.operation.setCurrentIndex(self.operation.findData('replace'))
                 if self.grouping.findData('existing')<0:self.grouping.addItem('Preserve existing CAD parts','existing')
                 self.grouping.setCurrentIndex(self.grouping.findData('existing'))
-            self.mesh=None;self.stamp=self._stamp();self.cancel_event.clear();self.task=_MeshTask(self.source.text(),options,self.cancel_event)
+            worker_options=dict(options)
+            if review and review['boundary'] is not None:worker_options['locked_boundary']=review['boundary']
+            self.mesh=None;self.stamp=self._stamp();self.cancel_event.clear();self.task=_MeshTask(self.source.text(),worker_options,self.cancel_event)
             task=self.task;task.signals.finished.connect(lambda result,error,task=task:self._finished(result,error,task))
             QThreadPool.globalInstance().start(task)
             self.status.setText('Generating a CAD-conforming analysis mesh…');self._buttons()
@@ -361,6 +372,8 @@ class CadMeshingDialog(NativeDialog):
         if mapping:
             message='Measured CAD thickness is mapped to every element centre.' if mapping['adoptable'] else 'Thickness coverage is incomplete; adoption is blocked: '+ '; '.join(f"face {face}: {value.get('reason','uncovered')}" for face,value in mapping['faces'].items() if not value['adoptable'])
             self.status.setText(self.status.text()+' '+message)
+        if mesh.report.get('preserved_edge_partitions'):
+            self.status.setText(self.status.text()+f" Preserved {len(mesh.report['preserved_edge_partitions'])} existing CAD interface edge partitions.")
 
     def _display(self):
         if self.viewport is None:return

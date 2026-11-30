@@ -58,7 +58,11 @@ def _signature(key, config):
     if key == 'solver':
         return tuple(config.get(k, '') for k in ('solver_root', 'starter', 'engine'))
     if key == 'netgen':
-        return tuple(os.environ.get(k, '') for k in ('CAELAB_NETGEN_ROOT', 'CAELAB_NETGEN_PYTHON', 'CAELAB_NETGEN_PREFIX'))
+        from ..reconstruction.geometry_runtime import netgen_runtime
+        try:
+            python,_,prefix=netgen_runtime()
+            return python,prefix
+        except (ValueError,RuntimeError) as exc:return str(exc)
     return ''
 
 
@@ -86,6 +90,9 @@ class CapabilitiesDialog(NativeDialog):
         self.runtime_detail = QPlainTextEdit(); self.runtime_detail.setReadOnly(True); self.runtime_detail.setMaximumHeight(170); box.addWidget(self.runtime_detail)
         self.runtime_navigation = QPushButton('Open configuration / installation help'); box.addWidget(self.runtime_navigation)
         self.runtime_navigation.clicked.connect(self.navigate_runtime); self.runtimes.itemSelectionChanged.connect(self.runtime_selected)
+        from .reconstruction_geometry_runtime import open_geometry_runtime
+        self.geometry_setup = QPushButton('Install / select CAD and meshing runtimes…'); box.addWidget(self.geometry_setup)
+        self.geometry_setup.clicked.connect(lambda:open_geometry_runtime(self.host))
         page = QWidget(); box = QVBoxLayout(page); self.tabs.addTab(page, 'Original edition reference')
         label = QLabel('Reference comparison only — BeidPrep 2.0.1-beta documentation. This table is not Replica availability or an entitlement setting. Original Windows edition behavior was not executed.')
         label.setWordWrap(True); box.addWidget(label)

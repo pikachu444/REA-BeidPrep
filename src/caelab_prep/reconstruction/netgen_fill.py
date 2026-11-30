@@ -110,32 +110,8 @@ def _surface_regions(xyz, triangles, masks):
 
 
 def _runtime():
-    root = os.environ.get("CAELAB_NETGEN_ROOT")
-    root = Path(root).resolve() if root else None
-    python = os.environ.get("CAELAB_NETGEN_PYTHON")
-    if not python and root:
-        python = str(root / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
-    if not python and getattr(sys,'frozen',False):
-        raise RuntimeError('Select a public Netgen Python runtime; the desktop executable is not a Python interpreter.')
-    python = python or sys.executable
-    prefix_value = os.environ.get("CAELAB_NETGEN_PREFIX")
-    prefix = Path(prefix_value).resolve() if prefix_value else root / "patched-install" if root else None
-    env = os.environ.copy()
-    if prefix:
-        sites = sorted((prefix / "lib").glob("python*/site-packages"))
-        if not sites:
-            raise RuntimeError("Configured Netgen prefix has no Python package")
-        env["PYTHONPATH"] = os.pathsep.join(map(str, sites))
-        paths = [str(prefix / "lib")]
-        if root:
-            paths.append(str(root / ".venv" / "lib"))
-        # Venv executables link back to their base interpreter; Netgen's shared
-        # extension may require that interpreter's libpython at import time.
-        paths.append(str(Path(python).resolve().parent.parent / "lib"))
-        env["LD_LIBRARY_PATH"] = os.pathsep.join(paths + ([env["LD_LIBRARY_PATH"]] if env.get("LD_LIBRARY_PATH") else []))
-        if os.name == "nt":
-            env["PATH"] = str(prefix / "bin") + os.pathsep + env.get("PATH", "")
-    return python, env, str(prefix) if prefix else "installed Python runtime"
+    from .geometry_runtime import netgen_runtime
+    return netgen_runtime()
 
 
 def _audit(xyz, triangles, body_masks, body_volumes, output):

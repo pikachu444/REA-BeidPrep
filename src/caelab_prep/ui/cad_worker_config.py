@@ -6,7 +6,8 @@ import sys
 
 
 def cad_python(explicit=None, saved=None):
-    value = str(explicit or os.environ.get("CAELAB_CAD_PYTHON") or saved or "")
+    from ..reconstruction.geometry_runtime import cad_interpreter
+    value = cad_interpreter(explicit, saved)
     if not value and not getattr(sys, "frozen", False):
         value = sys.executable
     if (
@@ -25,3 +26,12 @@ def require_cad_python(value):
             "Configure an external CAD Python runtime with Open CASCADE, or set CAELAB_CAD_PYTHON. The packaged GUI executable cannot run CAD worker modules."
         )
     return resolved
+
+
+def cad_process_environment(value):
+    from PySide6.QtCore import QProcessEnvironment
+    from ..reconstruction.geometry_runtime import interpreter_environment
+    environment = QProcessEnvironment()
+    for key, text in interpreter_environment(require_cad_python(value)).items():
+        environment.insert(key, text)
+    return environment

@@ -147,11 +147,12 @@ def test_automation_mesh_uses_real_face_selection_seeds_and_quad_worker(tmp_path
     from functools import partial
     from caelab_prep.reconstruction.netgen_fill import _runtime
     from caelab_prep.reconstruction.cad.automation import CADAutomation
+    from caelab_prep.reconstruction.automation.policy import AutomationPolicy
     from caelab_prep.ui import reconstruction_cad_mesh as module
     python,env,_=_runtime();source=tmp_path/'rectangle.step'
     subprocess.run([python,'-c','from netgen.occ import WorkPlane;import sys;WorkPlane().Rectangle(20,10).Face().WriteStep(sys.argv[1])',str(source)],env=env,check=True,capture_output=True)
     app,owner=host();monkeypatch.setattr(module,'CadMeshingDialog',partial(module.CadMeshingDialog,enable_preview=False))
-    automation=CADAutomation(owner,SimpleNamespace(resolve_file=lambda name:tmp_path/name))
+    automation=CADAutomation(owner,AutomationPolicy(working=tmp_path))
     try:
         job=automation.dispatch('cad.mesh',{'file':source.name,'size':2,'face_ids':[0],'surface_mode':'quad-dom','structured':True,
             'edge_seeds':{'0':{'n_nodes':11,'bias':1}},'face_sizes':{'0':2},'curvature_safety':2.5,'segments_per_edge':1.5})

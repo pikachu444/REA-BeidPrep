@@ -14,7 +14,7 @@ from .viewport import MeshViewport
 
 
 from .native_lifecycle import NativeDialog
-from .cad_worker_config import cad_python, require_cad_python
+from .cad_worker_config import cad_python, require_cad_python, cad_process_environment
 from ..reconstruction.worker_paths import source_root as worker_source_root, module_arguments
 
 class CadDocumentDialog(NativeDialog):
@@ -241,7 +241,7 @@ class CadDocumentDialog(NativeDialog):
         if worker_module not in {'caelab_prep.reconstruction.cad.operation_worker','caelab_prep.reconstruction.automation.tooling_worker'}:
             raise ValueError('Unknown isolated CAD worker module.')
         self._guard();require_cad_python(self.worker.text());identity=uuid4().hex;folder=self.root/identity;folder.mkdir();request_file=folder/'request.json';request_file.write_text(json.dumps(request),encoding='utf-8')
-        cancel=folder/'cancel';process=QProcess(self);environment=QProcessEnvironment.systemEnvironment();source_root=str(worker_source_root());environment.insert('PYTHONPATH',source_root+os.pathsep+environment.value('PYTHONPATH',''));process.setProcessEnvironment(environment);process.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
+        cancel=folder/'cancel';process=QProcess(self);environment=cad_process_environment(self.worker.text());source_root=str(worker_source_root());environment.insert('PYTHONPATH',source_root+os.pathsep+environment.value('PYTHONPATH',''));process.setProcessEnvironment(environment);process.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
         process.setProgram(require_cad_python(self.worker.text()));process.setArguments(module_arguments(worker_module,str(request_file),'--output',str(folder),'--cancel-file',str(cancel)))
         self.jobs[identity]={'id':identity,'state':'running','operation':request['operation'],'folder':folder,'cancel':cancel,'stamp':self._stamp(),'mode':mode,'replace_uids':list(replace_uids),'adopt':adopt,'cancelled':False,'source_opacity':self.opacity.value(),'thickness_step':self.step.value()};self.latest_job=identity;self.process=process
         process.readyReadStandardOutput.connect(lambda:self._collect_log(identity,process));process.finished.connect(lambda code,status:self._finished(identity,code));process.errorOccurred.connect(lambda error:self._failed_start(identity,error));self.cancel_button.setEnabled(True);self.settings.setValue('cadPython',self.worker.text());

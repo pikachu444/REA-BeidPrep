@@ -139,8 +139,14 @@ near-tangent intersections, distant line anchors, and rigidly transformed bent
 walls with shared seams and unchanged thickness. Five small previously differing
 original-reference cases pass the final geometry, edge and sampled-normal checks.
 This does not certify continuous normals, all original geometry, or performance.
-Short tangent flange recovery and mixed plane/cylinder skins with bend bridges
-remain confirmed geometry gaps under investigation.
+Short planar continuations can now be retained when a reciprocal opposing plane
+pair shares native topology with an established wall of matching measured
+thickness. This does not lower the global thickness/width threshold. Authored
+0.1, 0.5, 1 and 3 mm flanges on a 2 mm wall retain three connected faces under
+rigid transformations; the 0.5 and 1 mm cases also match original geometry.
+Cylinder/plane angular splitting handles machine-precision tangency before
+`acos`, preventing false narrow bands from disappearing during imprinting.
+Mixed plane/cylinder skins with bend bridges remain under investigation.
 
 The geometry audit requires interior samples on every face. Narrow trimmed faces
 use denser UV grids, classified inward boundary offsets, then copied tessellation

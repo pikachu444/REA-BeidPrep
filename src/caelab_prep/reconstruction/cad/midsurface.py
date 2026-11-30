@@ -229,7 +229,7 @@ def _sample_walls(shape,skins,config,deadline,cancel):
         if skin.hits:skin.thickness=float(np.median([h[1] for h in skin.hits]))
 
 
-def _group(skins,config):
+def _group(skins,config,edge_owners=None):
     from OCC.Core.GeomAbs import GeomAbs_Plane,GeomAbs_Cylinder,GeomAbs_Cone
     eligible={s.index for s in skins if math.isfinite(s.thickness) and 0<s.thickness<s.width*config.thickness_to_face_width}
     # A wider opposite skin can support a narrow annular flange fragment.
@@ -244,6 +244,25 @@ def _group(skins,config):
             if abs(h[1]-target.thickness)>max(config.grouping_relative_tolerance*target.thickness,1e-6):continue
             if abs(float(np.dot(s.normal,target.normal)))<.999999:continue
             if any(q[0]==s.index for q in target.hits):recovered.add(s.index);break
+    # A short continuation of an established thin wall can be narrower than
+    # its thickness. Require an exact opposite plane and a topologically
+    # adjoining established wall with the same measured separation.
+    pending=[s for s in skins if s.index not in eligible|recovered and s.kind==int(GeomAbs_Plane) and math.isfinite(s.thickness)]
+    if pending and eligible:
+        if edge_owners is None:_,edge_owners=_edge_adjacency(skins)
+        neighbours=defaultdict(set)
+        for owners in edge_owners:
+            for owner in owners:neighbours[owner].update(owners-{owner})
+        for skin in pending:
+            for target_id,distance,*_ in skin.hits:
+                target=skins[target_id]
+                tolerance=max(config.grouping_relative_tolerance*distance,1e-6)
+                if target.kind!=int(GeomAbs_Plane) or float(np.dot(skin.normal,target.normal))>-.999999:continue
+                if not math.isfinite(target.thickness) or abs(distance-target.thickness)>tolerance or abs(distance-skin.thickness)>tolerance:continue
+                if not any(hit[0]==skin.index for hit in target.hits):continue
+                adjacent=(neighbours[skin.index]|neighbours[target_id])&eligible
+                if not any(abs(skins[index].thickness-distance)<=tolerance for index in adjacent):continue
+                recovered.update((skin.index,target_id));break
     eligible|=recovered
     parent={i:i for i in eligible}
     def root(i):
@@ -518,8 +537,15 @@ def _cylinder_face(wall,skins,walls,edges,owners):
         if target.kind!='plane' or abs(float(np.dot(target.normal,axis)))>1e-6:continue
         a=radius*float(np.dot(target.normal,xdir));b=radius*float(np.dot(target.normal,ydir));c=target.constant-float(np.dot(target.normal,origin))
         amplitude=math.hypot(a,b)
-        if amplitude<1e-12 or abs(c)>amplitude:continue
-        phase=math.atan2(b,a);angle=math.acos(max(-1.,min(1.,c/amplitude)))
+        if amplitude<1e-12:continue
+        error=128*np.finfo(float).eps*max(amplitude,abs(c))
+        if abs(abs(c)-amplitude)<=error:
+            ratio=math.copysign(1.,c)
+        elif abs(c)>amplitude:continue
+        else:ratio=c/amplitude
+        # acos amplifies the last bit of a tangent plane into a spurious thin
+        # band. After a rigid transform that band can be lost by imprinting.
+        phase=math.atan2(b,a);angle=math.acos(max(-1.,min(1.,ratio)))
         for value in (phase-angle,phase+angle):
             for turn in range(-2,3):
                 parameter=value+turn*2*math.pi
@@ -671,13 +697,14 @@ def extract_midsurface(shape,config=None,cancel:Callable[[],bool]|None=None):
     if len(solids)!=1:raise ValueError('extract_midsurface requires one solid; split assemblies into individual solids first')
     skins=[_measure(face,i) for i,face in enumerate(_faces(shape))];result.source_face_count=len(skins)
     _sample_walls(shape,skins,config,deadline,cancel)
-    walls=_group(skins,config);result.wall_count=len(walls);result.timing['sampling_seconds']=time.monotonic()-started
+    edges,owners=_edge_adjacency(skins)
+    walls=_group(skins,config,owners);result.wall_count=len(walls);result.timing['sampling_seconds']=time.monotonic()-started
     mapping={i:wall.index for wall in walls for i in wall.members}
     for skin in skins:
         result.source_face_audit.append({'index':skin.index,'surface_type':skin.kind,'area':skin.area,'normal_ray_hits':len(skin.hits),'normal_ray_samples':skin.sample_count,'ray_kernel_fallbacks':skin.ray_kernel_fallbacks,'median_thickness':skin.thickness if math.isfinite(skin.thickness) else None,'wall_id':mapping.get(skin.index),'classification':'paired_wall_skin' if skin.index in mapping else 'unpaired_requires_cap_or_transition_audit'})
     fallback_count=sum(skin.ray_kernel_fallbacks for skin in skins)
     if fallback_count:result.diagnostics.append(f'{fallback_count} failed trimmed-face ray intersections were recovered by exact support intersections and face trim classification.')
-    edges,owners=_edge_adjacency(skins);built=[];built_walls=[]
+    built=[];built_walls=[]
     # Establish curved medial supports before extending planar rib boundaries.
     cylinder_faces={}
     for wall in walls:

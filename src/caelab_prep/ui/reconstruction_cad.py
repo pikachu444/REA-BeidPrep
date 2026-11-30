@@ -17,7 +17,7 @@ from .viewport import MeshViewport
 
 
 from .native_lifecycle import NativeDialog
-from .cad_worker_config import cad_python, require_cad_python
+from .cad_worker_config import cad_python, require_cad_python, cad_process_environment
 from ..reconstruction.worker_paths import source_root as worker_source_root, module_arguments
 
 class CadDialog(NativeDialog):
@@ -74,7 +74,7 @@ class CadDialog(NativeDialog):
         if not self.output.text().strip():self.status.setText('Choose an output folder for the extracted geometry.');return
         folder=Path(self.output.text()).expanduser()/('midsurface-'+uuid4().hex[:12]);folder.mkdir(parents=True,exist_ok=True)
         self.cancel_file=folder/('.cancel-'+uuid4().hex)
-        process=QProcess(self);environment=QProcessEnvironment.systemEnvironment()
+        process=QProcess(self);environment=cad_process_environment(self.worker.text())
         source_root=str(worker_source_root())
         environment.insert('PYTHONPATH',source_root+os.pathsep+environment.value('PYTHONPATH',''))
         process.setProcessEnvironment(environment);process.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)

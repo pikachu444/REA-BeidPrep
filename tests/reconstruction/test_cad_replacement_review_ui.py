@@ -1,5 +1,7 @@
 import time
+from collections import Counter
 
+import numpy as np
 import pytest
 from PySide6.QtWidgets import QApplication
 
@@ -75,5 +77,52 @@ def test_real_one_face_subset_retains_other_source_faces_and_native_card_ids(cad
     current = next(value for value in model_bindings(host.session) if value['native_part_id'] == pid)
     assert current['face_ids'] == chosen['face_ids']
     assert {value['face_id'] for value in exact_part_face_map(host.session, current).values()} == set(chosen['face_ids'])
+    host.session.undo(); assert host.session.document.tokens() == before
+    cleanup(host, dialog)
+
+
+@pytest.mark.parametrize('mode', ['tri-only', 'quad-dom'])
+@pytest.mark.parametrize('model_unit', ['mm', 'm'])
+def test_real_curved_subset_refines_interior_and_preserves_old_circle_partitions(cad_sources, mode, model_unit):
+    host = MainWindow(enable_viewport=False); opened_grid(cad_sources / 'model')
+    model = cad_sources / 'model/model/morph_0000.rad'
+    if model_unit == 'm':model.write_bytes(model.read_bytes().replace(b'                  mm', b'                   m'))
+    host.session.open_rad(model)
+    dialog = CadMeshingDialog(host, source=cad_sources / 'cylinder.step', enable_preview=False)
+    dialog.surface_mode.setCurrentIndex(dialog.surface_mode.findData(mode))
+    dialog.size.setValue(2.2); dialog.start(); wait_mesh(dialog)
+    curved = int(np.argmax(dialog.mesh.report['cad_face_areas']))
+    added = dialog.adopt(); assert added, dialog.status.text()
+    pid = added['parts'][0]['part_id']
+    binding = next(value for value in model_bindings(host.session) if value['native_part_id'] == pid)
+    old_map = exact_part_face_map(host.session, binding)
+    edges = Counter()
+    for row in old_map.values():
+        nodes = row['cell']['nodes']
+        edges.update(tuple(sorted((nodes[i], nodes[(i + 1) % len(nodes)]))) for i in range(len(nodes)))
+    assert set(edges.values()) == {2}, 'The original closed CAD skin must share both circular interfaces.'
+    retained = [row['cell'] for row in old_map.values() if row['face_id'] != curved]
+    old_count = sum(row['face_id'] == curved for row in old_map.values())
+    boundary_nodes = {node for cell in retained for node in cell['nodes']} & {
+        node for row in old_map.values() if row['face_id'] == curved for node in row['cell']['nodes']}
+    old_view = host.session.mesh_view(mutable=True)
+    positions = dict(zip(old_view['node_ids'], old_view['points']))
+    path = cad_sources / 'curved.caeprep'; host.session.save_project(path)
+    dialog.close(); host.session.open_project(path); host.refresh_document(rebuild_viewport=False)
+    before = host.session.document.tokens()
+    dialog = CadMeshingDialog(host, source=cad_sources / 'cylinder.step', enable_preview=False)
+    dialog.surface_mode.setCurrentIndex(dialog.surface_mode.findData(mode))
+    dialog.faces.setText(str(curved)); dialog.size.setValue(1.1); dialog.start()
+    assert dialog.task is None and dialog._pending_replacement['boundary']['segments']
+    dialog.replace_confirm.click(); wait_mesh(dialog)
+    assert len(dialog.mesh.report['preserved_edge_partitions']) == 2
+    replaced = dialog.adopt(); assert replaced, dialog.status.text()
+    current = exact_part_face_map(host.session, binding)
+    assert sum(row['face_id'] == curved for row in current.values()) > old_count
+    assert all(cell in host.session.mesh_view(mutable=True)['cells'] for cell in retained)
+    new_view = host.session.mesh_view(mutable=True)
+    new_positions = dict(zip(new_view['node_ids'], new_view['points']))
+    for node in boundary_nodes: assert new_positions[node] == positions[node]
+    assert set(replaced['retained_seam_node_ids']) == boundary_nodes
     host.session.undo(); assert host.session.document.tokens() == before
     cleanup(host, dialog)
