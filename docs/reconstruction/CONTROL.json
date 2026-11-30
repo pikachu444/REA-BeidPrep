@@ -69,8 +69,8 @@
   "product_priority": "Real engineering-model end-to-end usability, numeric correctness, responsiveness and deployment; test counts alone are not product acceptance.",
   "current_product_checkpoint": {
     "repository": "https://github.com/pikachu444/REA-BeidPrep",
-    "remote_commit": "5a8a76f92db4d5d7dd69ea8d1679410bc108a3c6",
-    "local_source_commit": "154e9de6a0ef3bd8dbf9b0d87cbfe2e69b3f89d5",
+    "remote_commit": "d3ebf719511da8dad4b32176742555fd7f2dcfb7",
+    "local_source_commit": "7c4f51146bff6be4e11d507317c3fc85242917bc",
     "complete": false,
     "actual_workflows": [
       "Public Tutorial12: 6080 Hex8 / 317948 source tetrahedra orientation mapping, 69 material groups, native solver export; UI remains responsive and cancellation preserves existing files.",
@@ -87,7 +87,7 @@
     ],
     "unresolved": [
       "Original full Fibre GUI workflow, complete product performance and all Windows operations remain unverified. Source-based full6080 mapping/export/reopen and fresh CAD/Netgen workflows succeeded.",
-      "Reconstructed fibre load/failure response differs from original; first3ms force RMSE34.17% of reference peak despite peak difference1.413%. Explicit-profile/common-frame aggregation inconsistencies are being investigated, not fixed in this checkpoint.",
+      "Reconstructed fibre load/failure response differs from original; first3ms force RMSE34.17% of reference peak despite peak difference1.413%. Explicit-profile fitting and common-frame tensor averaging corrected; default full6080 solver inputs remain byte-identical, so the public response discrepancy remains.",
       "All eight recent complex public CAD comparisons retain geometry/normal/seam differences. Published bend/trim improvements do not establish complex-model equivalence. DN32 mixed-boundary/step prototype integration and held-out ownership defects remain active, unpublished work.",
       "Portable Windows EXE build/relocated launch and full public Windows solver are executing in separate workflows; neither is recorded as successful yet.",
       "Large engineering-model capacity/performance and full installation/update/uninstall lifecycle remain open."
@@ -103,9 +103,9 @@
       "cross_platform_numeric": "All6080 mapped float32 tensors identical; Engine byte-identical. Starter41083lines align; MAT/FAIL/ORTHO numeric differences within atol1e-10/rtol1e-10 (max relative9.89e-13).",
       "windows_cad_visual": "Fresh PythonOCC install and public STEP trim/Undo/Redo/archive reopen passed in run46446424089; actual desktop, native window and VTK screenshots show the trimmed solid.",
       "windows_netgen": "Fresh source build of all9patches and real Qt public23-face model surface/volume mesh/edge-seeding/adoption/Undo/Redo/archive workflow passed in run46449126689 at sourcee5bf65db. Actual desktop/native-window images show geometry.",
-      "windows_portable_pending": "https://github.com/pikachu444/REA-BeidPrep/actions/runs/46454847608",
-      "windows_solver_pending": "https://github.com/pikachu444/REA-BeidPrep/actions/runs/46454847569",
-      "original_fibre_pending": "https://github.com/pikachu444/REA-BeidPrep/actions/runs/46454847941"
+      "windows_portable_pending": "Build/ZIP completed265190250bytes; prelaunch harness SYSTEMROOT key corrected. Relocated EXE retry: https://github.com/pikachu444/REA-BeidPrep/actions/runs/46456832031",
+      "windows_solver_pending": "Fresh solver install and Korean-path workflow succeeded; actual Starter launch found unsupported subprocess.CREATE_SUSPENDED lookup, fixed with native flag0x00000004. Full same-input retry: https://github.com/pikachu444/REA-BeidPrep/actions/runs/46455936316",
+      "original_fibre_pending": "Full original document flow and PA6 selection observed; exact short-glass option corrected in UI harness. Full calibration/mapping/export remains pending. https://github.com/pikachu444/REA-BeidPrep/actions/workflows/beidprep-evaluation.yml"
     },
     "status_document": "docs/reconstruction/PRODUCT_STATUS.md"
   },
