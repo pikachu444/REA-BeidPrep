@@ -359,13 +359,13 @@ def observe_fibre_inputs(main, root):
     snapshot('10-fibre-calibration-inputs', main)
     for label, choice, name in (
         (r'^Matrix$', r'\bPA6\b', 'matrix'),
-        (r'^Fibre$', r'^glass', 'fibre'),
+        (r'^Fibre$', r'^glass \(short\)$', 'fibre'),
         (r'^Fibre content', r'^50(?:\s*(?:wt\s*)?%)?$', 'weight'),
         (r'^Moisture state', r'^dry', 'moisture'),
         (r'^Specimen type', r'plate', 'specimen'),
         (r'^Strain measurement', r'extensometer', 'measurement'),
-        (r'^Strain in the files', r'percent|%', 'strain_unit'),
-        (r'^Stress.strain in the files', r'engineering', 'stress_measure'),
+        (r'^Strain in the files', r'^(?:percent|%)', 'strain_unit'),
+        (r'^Stress.strain in the files', r'^engineering', 'stress_measure'),
     ):
         select_fibre_combo(main, label, choice, name)
     temperature = fibre_row_control(r'^Test temperature', 'Edit')
