@@ -52,6 +52,7 @@ class CadMeshingDialog(NativeDialog):
         for label,value in [('Tri-Only','tri-only'),('Quad-Dom','quad-dom'),('Quad-Only (remaining triangles reported)','quad-only')]:self.surface_mode.addItem(label,value)
         form.addRow('Surface elements',self.surface_mode)
         self.structured=QCheckBox('Map compatible CAD faces to structured quads');self.structured.setChecked(True);form.addRow(self.structured)
+        self.surface_note=QLabel();self.surface_note.setWordWrap(True);form.addRow(self.surface_note)
         self.faces=QLineEdit();self.faces.setPlaceholderText('Blank = all; e.g. 0, 2, 7');form.addRow('CAD face IDs (zero-based)',self.faces)
         self.seeds=QLineEdit();self.seeds.setPlaceholderText('edge : node count : adjacent bias, e.g. 0:11:1.05');form.addRow('Exact edge seeds',self.seeds)
         self.recipes=QComboBox();self.recipes.addItem('Saved mesh recipes…',None)
@@ -76,6 +77,8 @@ class CadMeshingDialog(NativeDialog):
         if cad_uid is not None and self.cad_metadata.get('face_part_ids'):
             self.grouping.insertItem(0,'Use assigned CAD thickness parts','assigned');self.grouping.setCurrentIndex(0)
             self.operation.insertItem(0,'Fill / remesh assigned CAD parts','fill');self.operation.setCurrentIndex(0)
+        self._operation_dimension=2
+        self._operations_by_dimension={2:self.operation.currentData(),3:'append'}
         self.generate=QPushButton('Generate analysis mesh');self.cancel=QPushButton('Cancel');self.cancel.setEnabled(False)
         row=QHBoxLayout();row.addWidget(self.generate);row.addWidget(self.cancel);layout.addLayout(row)
         self.generate.clicked.connect(self.start);self.cancel.clicked.connect(self.cancel_event.set)
@@ -98,9 +101,46 @@ class CadMeshingDialog(NativeDialog):
             signal.connect(self._invalidate)
         self._buttons()
         self._operation_changed()
+        self.dimension.currentIndexChanged.connect(self._dimension_controls)
+        self.surface_mode.currentIndexChanged.connect(self._dimension_controls)
+        self.size.setToolTip('Maximum target edge length in the imported geometry unit. Curvature and local controls may create smaller elements.')
+        self.grading.setToolTip('Controls how quickly element sizes change. Smaller values spread refinement over a larger region.')
+        self.curvature.setToolTip('Larger values refine curved edges and faces. This can increase element count and generation time.')
+        self.segments.setToolTip('Minimum sampling preference along CAD edges. Exact edge seeds override automatic sampling on the selected edges.')
+        self.local_sizes.setToolTip('Refine selected CAD faces without reducing the size of the entire model. Example: 0:0.5, 2:1.0.')
+        self.seeds.setToolTip('Node count includes both endpoints. Bias is the adjacent segment-length ratio, in CAD edge direction.')
+        self.surface_mode.setToolTip('Quad-Dom combines triangles into quads. Quad-Only also advances a quad front; unconverted triangles remain visible in the result.')
+        self._dimension_controls()
+
+    def _dimension_controls(self,*_):
+        dimension=self.dimension.currentData();surface=dimension==2
+        fill_index=self.operation.findData('fill')
+        if fill_index>=0:self.operation.model().item(fill_index).setEnabled(surface)
+        if dimension!=self._operation_dimension:
+            self._operations_by_dimension[self._operation_dimension]=self.operation.currentData()
+            self._operation_dimension=dimension
+            operation=self._operations_by_dimension.get(dimension,'append')
+            index=self.operation.findData(operation)
+            self.operation.setCurrentIndex(index if index>=0 else self.operation.findData('append'))
+        self.surface_mode.setEnabled(surface)
+        self.structured.setEnabled(surface and self.surface_mode.currentData()!='tri-only')
+        self.faces.setEnabled(surface)
+        self.grouping.setEnabled(surface and self.operation.currentData()!='fill')
+        self.surface_note.setText(
+            'Structured mapping applies to compatible faces. Quad-Only can retain triangles; check the result counts.'
+            if surface else
+            'Tetrahedra use every CAD face and triangular boundary facets. Surface-only settings are retained for switching back, but are not applied to solids.')
 
     def _operation_changed(self,*_):
-        filling=self.operation.currentData()=='fill';self.grouping.setEnabled(not filling)
+        dimension=self.dimension.currentData()
+        filling=self.operation.currentData()=='fill'
+        if filling and dimension==3:
+            # Recipes and automation can select disabled combo entries too.
+            operation=self._operations_by_dimension.get(3,'append')
+            self.operation.setCurrentIndex(self.operation.findData(operation if operation!='fill' else 'append'))
+            return
+        self._operations_by_dimension[dimension]=self.operation.currentData()
+        self.grouping.setEnabled(not filling and dimension==2)
         if filling and self.grouping.findData('assigned')>=0:self.grouping.setCurrentIndex(self.grouping.findData('assigned'))
         elif self.grouping.currentData()=='assigned':self.grouping.setCurrentIndex(self.grouping.findData('body'))
         self._populate()
@@ -150,12 +190,14 @@ class CadMeshingDialog(NativeDialog):
             edge=int(fields[0]);count=int(fields[1]);bias=float(fields[2]) if len(fields)==3 else 1.
             if edge in seeds:raise ValueError('An edge can have only one seed.')
             seeds[edge]={'n_nodes':count,'bias':bias}
-        faces=[int(value.strip()) for value in self.faces.text().split(',') if value.strip()] or None
-        return dict(size=self.size.value(),dimension=self.dimension.currentData(),grading=self.grading.value(),
+        dimension=self.dimension.currentData()
+        faces=([int(value.strip()) for value in self.faces.text().split(',') if value.strip()] or None) if dimension==2 else None
+        return dict(size=self.size.value(),dimension=dimension,grading=self.grading.value(),
                     curvature_safety=self.curvature.value(),segments_per_edge=self.segments.value(),
                     threads=self.threads.value(),face_sizes=sizes,brep_unit=self.unit.currentText(),
-                    face_ids=faces,edge_seeds=seeds,surface_mode=self.surface_mode.currentData(),structured=self.structured.isChecked(),
-                    thickness_field=self.cad_metadata.get('thickness_field'))
+                    face_ids=faces,edge_seeds=seeds,surface_mode=self.surface_mode.currentData() if dimension==2 else 'tri-only',
+                    structured=self.structured.isChecked() if dimension==2 else False,
+                    thickness_field=self.cad_metadata.get('thickness_field') if dimension==2 else None)
 
     def _restore_recipe(self,*_):
         recipe=self.recipes.currentData()
