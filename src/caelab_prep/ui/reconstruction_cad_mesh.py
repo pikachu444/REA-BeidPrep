@@ -186,9 +186,19 @@ class CadMeshingDialog(NativeDialog):
             raise ValueError('This CAD body has a mesh from an earlier geometry. Reconcile its source and face mapping before remeshing.')
         bindings=[binding for binding in existing if binding['shape_sha256']==digest
                   and (self.cad_uid is None or binding.get('cad_uid') in {None,self.cad_uid})]
+        from ..reconstruction.cad_mesh_ancestry import verify_current_cad_source
+        identities={binding['cad_uid'] for binding in bindings if binding.get('cad_uid')}
+        if self.cad_uid is not None:identities.add(self.cad_uid)
+        for identity in identities:verify_current_cad_source(self.session,identity,digest)
         if self.cad_uid is None and len({b.get('cad_uid') for b in bindings if b.get('cad_uid')})>1:
             raise ValueError('This source is used by multiple CAD document bodies. Open meshing from the specific CAD body.')
         cells=self.session.mesh_view(mutable=True)['cells'];meshed={cell.get('part_id') for cell in cells}
+        from ..application.feature_archives import load_feature
+        archive=load_feature(self.session,'cad-mesh-sources') or {'data':{}}
+        ancestry=archive['data'].get('face_ancestry',{})
+        if not isinstance(ancestry,dict) or any(not isinstance(entry,dict) for entry in ancestry.values()):
+            raise ValueError('Existing CAD face ancestry metadata is unreadable.')
+        historical_parts={entry.get('part_id') for entry in ancestry.values()}
         selected=set(options['face_ids']) if options['face_ids'] is not None else None
         parts={}
         for binding in bindings:
@@ -196,7 +206,13 @@ class CadMeshingDialog(NativeDialog):
             if pid in meshed and not faces:
                 raise ValueError('An existing mesh has no verified CAD face ownership. Resolve its source mapping before meshing.')
             requested=faces if selected is None else faces & selected
-            if pid not in meshed or not requested:continue
+            if not requested:continue
+            if pid not in meshed:
+                if pid not in historical_parts:continue  # Never-meshed assigned parts retain their fill route.
+                from ..reconstruction.cad_mesh_ancestry import exact_part_face_map
+                history=exact_part_face_map(self.session,binding,include_deleted=True)
+                if not any(value['face_id'] in requested for value in history.values()):
+                    raise ValueError('The empty CAD PART has no exact recorded elements for the requested faces.')
             if pid in parts:raise ValueError('An existing PART has multiple CAD source bindings.')
             parts[pid]=sorted(requested)
         if not parts:return None

@@ -137,3 +137,43 @@ def test_real_curved_subset_refines_interior_and_preserves_old_circle_partitions
     assert set(replaced['retained_seam_node_ids']) == boundary_nodes
     host.session.undo(); assert host.session.document.tokens() == before
     cleanup(host, dialog)
+
+
+@pytest.mark.parametrize('mode', ['tri-only', 'quad-dom'])
+def test_real_all_empty_cad_parts_restore_same_assignments_after_reopen(cad_sources, mode):
+    from caelab_prep.reconstruction.shell_session import ShellEdit
+    host = MainWindow(enable_viewport=False); opened_grid(cad_sources / 'model')
+    host.session.open_rad(cad_sources / 'model/model/morph_0000.rad')
+    dialog = CadMeshingDialog(host, source=cad_sources / 'bodies.step', enable_preview=False)
+    dialog.surface_mode.setCurrentIndex(dialog.surface_mode.findData(mode))
+    dialog.size.setValue(.9); dialog.start(); wait_mesh(dialog)
+    added = dialog.adopt(); assert added, dialog.status.text()
+    pids = {row['part_id'] for row in added['parts']}; assert len(pids) == 2
+    cards = {pid:host.session._native_matches('PART', pid)[0]['id'] for pid in pids}
+    assignments = {pid:host.session.card_text(card) for pid, card in cards.items()}
+    bindings = model_bindings(host.session)
+    old = host.session.mesh_view(mutable=True)['cells']
+    keep = [cell for cell in old if cell['part_id'] not in pids]
+    service = ShellEdit(host.session)
+    candidate = service.prepare_delete([cell['id'] for cell in old if cell['part_id'] in pids], delete_orphans=True)
+    assert candidate.admissible, candidate.blocked
+    service.commit(candidate)
+    assert not any(cell['part_id'] in pids for cell in host.session.mesh_view()['cells'])
+    path = cad_sources / 'empty-parts.caeprep'; host.session.save_project(path)
+    dialog.close(); host.session.open_project(path); host.refresh_document(rebuild_viewport=False)
+    before = host.session.document.tokens()
+    dialog = CadMeshingDialog(host, source=cad_sources / 'bodies.step', enable_preview=False)
+    dialog.surface_mode.setCurrentIndex(dialog.surface_mode.findData(mode));dialog.size.setValue(.6)
+    dialog.start(); assert dialog.task is None and set(dialog._pending_replacement['parts']) == pids
+    assert dialog._pending_replacement['check']['element_count'] == 0
+    dialog.replace_cancel.click(); assert host.session.document.tokens() == before and dialog.task is None
+    dialog.start(); dialog.replace_confirm.click(); wait_mesh(dialog)
+    restored = dialog.adopt(); assert restored, dialog.status.text()
+    assert {row['part_id'] for row in restored['parts']} == pids
+    assert {row['native_part_id'] for row in model_bindings(host.session)} == pids
+    for pid, card in cards.items():assert host.session.card_text(card) == assignments[pid]
+    assert all(cell in host.session.mesh_view(mutable=True)['cells'] for cell in keep)
+    for binding in bindings:
+        assert {row['face_id'] for row in exact_part_face_map(host.session, binding).values()} == set(binding['face_ids'])
+    host.session.undo(); assert host.session.document.tokens() == before
+    cleanup(host, dialog)

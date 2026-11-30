@@ -63,11 +63,17 @@ def test_worker_rejects_boundary_from_different_source_before_meshing(tmp_path):
 
 def test_same_source_bytes_do_not_authorize_interface_between_distinct_cad_bodies(tmp_path):
     from copy import deepcopy
+    from caelab_prep.application.feature_archives import load_feature, store_feature
     from caelab_prep.cae_core import PrepError
     from caelab_prep.reconstruction.adoption import adopt_generated_parts
     from caelab_prep.reconstruction.cad_boundary_constraints import native_boundary_constraints
     from test_cad_mesh_ancestry import fixture
     session, _, points, template, _ = fixture(tmp_path, adopt=False)
+    cad = load_feature(session, 'cad-document')
+    second = deepcopy(cad['data']['bodies'][0])
+    second['uid'] = 'different-body'
+    cad['data']['bodies'].append(second)
+    store_feature(session, 'cad-document', cad['data'], cad['files'])
     rows = []
     for face, family, indices, identity in [(0, 'triangle', [[0, 1, 2], [0, 2, 3]], 'cad-body'),
                                            (1, 'quad', [[1, 4, 5, 2]], 'different-body')]:

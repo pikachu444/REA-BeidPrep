@@ -24,6 +24,19 @@ from .cad_bindings import PREFIX, validate_binding
 _FAMILIES = {'triangle': ('SH3N', 3), 'quad': ('SHELL', 4)}
 
 
+def verify_current_cad_source(session, cad_uid, source_sha256):
+    """A known document UID must still denote the exact archived CAD bytes."""
+    if cad_uid is None:
+        return
+    archive = load_feature(session, 'cad-document') or {'data': {}, 'files': {}}
+    try:
+        bodies = [body for body in archive['data'].get('bodies', ()) if body.get('uid') == cad_uid]
+        if len(bodies) != 1 or sha256(archive['files'][bodies[0]['brep']]).hexdigest() != source_sha256:
+            raise ValueError('CAD body identity changed.')
+    except (KeyError, TypeError, ValueError) as exc:
+        raise PrepError('cad_source_changed', 'The current archived CAD body does not match this source. Remesh the current geometry with its current face mapping.') from exc
+
+
 def ancestry_spec(part, blocks, element_ids, binding):
     """Validate mesher face tags before any native document mutation."""
     tags = part.get('cad_face_ids')
@@ -52,6 +65,7 @@ def exact_part_face_map(session, binding, *, include_deleted=False):
     Missing recorded rows are permitted (explicit deletion); changed, new,
     ambiguous or moved rows cannot authorize a partial replacement.
     """
+    verify_current_cad_source(session, binding.get('cad_uid'), binding['shape_sha256'])
     pid = binding['native_part_id']
     parts = session._native_matches('PART', pid)
     if len(parts) != 1:
