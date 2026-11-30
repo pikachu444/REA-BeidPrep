@@ -188,10 +188,23 @@ def test_actual_fast_engine_live_cache_opens_in_qt_before_stop(app,tmp_path):
         for name,field in native.fields.items():np.testing.assert_array_equal(result.frame.fields[name].values,field.values)
         result.field.setCurrentIndex(result.field.findData('Von Mises'));result.warp.setValue(3);result.render_frame()
         assert result._render_error is None
+        initial_frames=len(result.paths);selected=result.frame
+        wait_for(lambda:len(result.paths)>initial_frames)
+        assert d.result_dialog is result and result.frame is selected and result.frame_index==1
+        assert d.service.snapshot()['state']=='running'
+        result.live_results.follow.setChecked(True)
+        wait_for(lambda:result.frame_index==len(result.paths)-1 and result.frame_index>1)
+        followed_frames=len(result.paths)
+        wait_for(lambda:len(result.paths)>followed_frames and result.frame_index==len(result.paths)-1)
+        assert result.field.currentData()=='Von Mises' and result.warp.value()==3 and result._render_error is None
         d.grab().save(str(tmp_path/'live-runner.png'));result.grab().save(str(tmp_path/'live-result.png'))
         QTest.mouseClick(d.stop_button,Qt.MouseButton.LeftButton)
         wait_for(lambda:d.service.snapshot()['state'] in {'user_stopped','completed','failed'})
         terminal=d.service.snapshot();assert terminal['state']=='user_stopped' and terminal['results_file']['state']=='ready'
         assert terminal['results_file']['files']>=during['results_file']['files']
-        (tmp_path/'live-qt-receipt.json').write_text(json.dumps({'during':during['results_file'],'during_state':during['state'],'native_time':native.time,'terminal':terminal['results_file'],'seconds':time.monotonic()-started},indent=2))
+        wait_for(lambda:len(result.paths)==terminal['results_file']['files'] and result.frame_index==len(result.paths)-1)
+        final_native=read_animation(result._series_source.manifest[-1]['path'],units=terminal['request']['units'])
+        np.testing.assert_array_equal(result.frame.points,final_native.points)
+        for name,field in final_native.fields.items():np.testing.assert_array_equal(result.frame.fields[name].values,field.values)
+        (tmp_path/'live-qt-receipt.json').write_text(json.dumps({'during':during['results_file'],'during_state':during['state'],'native_time':native.time,'initial_view_frames':initial_frames,'followed_while_running':followed_frames,'final_view_frames':len(result.paths),'same_open_dialog':d.result_dialog is result,'terminal':terminal['results_file'],'seconds':time.monotonic()-started},indent=2))
     finally:d.close();app.processEvents()

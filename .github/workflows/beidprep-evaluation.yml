@@ -18,14 +18,46 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  select:
+    runs-on: ubuntu-24.04
+    outputs:
+      applications: ${{ steps.paths.outputs.applications }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: paths
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python - <<'PYCODE'
+          import json, os, subprocess
+          applications = ['original', 'replica', 'geometry']
+          before = os.environ.get('BEFORE', '')
+          if os.environ['EVENT'] == 'push' and before and set(before) != {'0'}:
+              changed = subprocess.check_output(['git','diff','--name-only',before,'HEAD'],text=True).splitlines()
+              shared = {'.github/workflows/beidprep-evaluation.yml','scripts/evaluation/windows_public_inputs.py'}
+              if not shared.intersection(changed):
+                  selected = [name for name, path in {
+                      'original':'scripts/evaluation/beidprep_windows_trial.py',
+                      'replica':'scripts/evaluation/replica_windows_workflow.py',
+                      'geometry':'scripts/evaluation/geometry_windows_workflow.py',
+                  }.items() if path in changed]
+                  applications = selected or applications
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write('applications=' + json.dumps(applications) + '\n')
+          PYCODE
   evaluate:
     name: Windows ${{ matrix.application }}
+    needs: select
     runs-on: windows-2022
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        application: [original, replica, geometry]
+        application: ${{ fromJSON(needs.select.outputs.applications) }}
     env:
       PYTHONUNBUFFERED: '1'
       PYTHONFAULTHANDLER: '1'

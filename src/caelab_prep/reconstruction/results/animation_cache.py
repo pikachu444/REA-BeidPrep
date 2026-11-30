@@ -8,10 +8,11 @@ back appended extents, and interrupted writes require a rebuild.
 from dataclasses import asdict
 from pathlib import Path
 from collections.abc import Mapping
+from contextlib import contextmanager
 import hashlib,json,os,tempfile
 from urllib.parse import quote
 import numpy as np
-from filelock import FileLock
+from filelock import FileLock, Timeout
 from .contracts import Provenance,ResultError,ResultField,ResultFrame
 
 
@@ -39,6 +40,26 @@ def _lock(path):
     key=hashlib.sha256(os.fsencode(os.path.normcase(str(Path(path).resolve())))).hexdigest()
     return FileLock(str(folder/(key+'.lock')))
 def _journal(path):return Path(str(path)+'.incomplete')
+
+
+@contextmanager
+def _read_lock(path,check_cancelled):
+    lock=_lock(path)
+    while True:
+        check_cancelled()
+        try:lock.acquire(timeout=.1);break
+        except Timeout:continue
+    try:
+        check_cancelled();yield
+    finally:lock.release()
+
+
+def _cache_provenance(path,check_cancelled):
+    digest=hashlib.sha256()
+    with open(path,'rb') as stream:
+        for block in iter(lambda:stream.read(1024*1024),b''):
+            check_cancelled();digest.update(block)
+    return Provenance(str(path),digest.hexdigest(),'replica-animation-cache','1')
 
 
 def _text_dataset(group,name,value):
@@ -222,20 +243,47 @@ def update_animation_cache(paths,target,*,units=None,check_cancelled=lambda:None
 
 class AnimationCacheSource:
     """Read committed source semantics under the same mutation lock."""
-    def __init__(self,path):
+    def __init__(self,path,*,check_cancelled=lambda:None):
         self.path=str(Path(path).resolve())
         import h5py
-        with _lock(self.path):
-            self.manifest=cache_manifest(self.path);self.provenance=Provenance.of(self.path,'replica-animation-cache','1')
+        with _read_lock(self.path,check_cancelled):
+            self.manifest=cache_manifest(self.path);self.provenance=_cache_provenance(self.path,check_cancelled)
             with h5py.File(self.path,'r') as handle:self.units=_read_json(handle['Replica'],'units',{})
+            self._signature=file_signature(self.path)
         self.descriptors=[{'step_index':i} for i in range(len(self.manifest))]
     def __len__(self):return len(self.manifest)
-    def frame(self,index,*,expected_sha256=None):
+
+    def refreshed(self,*,check_cancelled=lambda:None):
+        """Return a new committed-prefix snapshot, or None when unchanged/busy.
+
+        Never mutate a snapshot being used by another frame-read worker. A
+        rewritten prefix or unit contract must be explicitly reopened.
+        """
+        import h5py
+        check_cancelled();lock=_lock(self.path)
+        try:lock.acquire(timeout=.1)
+        except Timeout:return None
+        try:
+            check_cancelled()
+            if _journal(self.path).exists():raise ResultError('CACHE_INCOMPLETE','interrupted cache write requires rebuilding')
+            signature=file_signature(self.path)
+            if signature==self._signature:return None
+            manifest=cache_manifest(self.path)
+            if manifest[:len(self.manifest)]!=self.manifest:raise ResultError('SOURCE_CHANGED','animation cache source prefix changed; reopen the result explicitly')
+            with h5py.File(self.path,'r') as handle:units=_read_json(handle['Replica'],'units',{})
+            if units!=self.units:raise ResultError('SOURCE_CHANGED','cache unit declarations changed; reopen the result explicitly')
+            snapshot=object.__new__(type(self));snapshot.path=self.path;snapshot.manifest=manifest;snapshot.units=units
+            snapshot.provenance=_cache_provenance(self.path,check_cancelled);snapshot._signature=signature
+            snapshot.descriptors=[{'step_index':i} for i in range(len(manifest))]
+            check_cancelled();return snapshot
+        finally:lock.release()
+
+    def frame(self,index,*,expected_sha256=None,check_cancelled=lambda:None):
         import h5py
         if not 0<=index<len(self):raise ResultError('FRAME','animation cache frame is outside this snapshot')
-        with _lock(self.path):
+        with _read_lock(self.path,check_cancelled):
             manifest=cache_manifest(self.path)
-            if expected_sha256 is not None and Provenance.of(self.path,'replica-animation-cache','1').sha256!=expected_sha256:raise ResultError('SOURCE_CHANGED','cache changed after the saved run receipt')
+            if expected_sha256 is not None and _cache_provenance(self.path,check_cancelled).sha256!=expected_sha256:raise ResultError('SOURCE_CHANGED','cache changed after the saved run receipt')
             if manifest[:len(self.manifest)]!=self.manifest:raise ResultError('SOURCE_CHANGED','animation cache source prefix changed')
             with h5py.File(self.path,'r') as handle:
                 if _read_json(handle['Replica'],'units',{})!=self.units:raise ResultError('SOURCE_CHANGED','cache unit declarations changed')
@@ -246,8 +294,10 @@ class AnimationCacheSource:
                     return g[group][name][start:start+count]
                 fields={}
                 for name,definition in meta['fields'].items():
+                    check_cancelled()
                     a=definition['association'];v=values(a,definition['array']).astype(definition['dtype'],copy=False);coverage=values(a,'Coverage_'+definition['array']).astype(bool)
                     fields[name]=ResultField(definition['name'],a,v,definition['unit'],definition['quantity'],definition['basis'],tuple(definition['components']),coverage,definition['value_form'])
+                check_cancelled()
                 return ResultFrame(points,cells,types,fields,Provenance(**{**meta['provenance'],'notes':tuple(meta['provenance'].get('notes',()))}),meta['time'],values('node','NativeNodeId') if meta['node_ids'] else None,values('element','NativeElementId') if meta['element_ids'] else None,values('element','PART_ID') if meta['part_ids'] else None,meta['node_id_source'],meta['element_id_source'],meta['length_unit'],meta['time_unit'],meta['geometry_state'],meta['metadata'],
                     element_namespaces=values('element','NativeElementNamespace') if meta.get('element_namespaces') else None,
                     element_namespace_names=tuple(meta.get('element_namespace_names',())),

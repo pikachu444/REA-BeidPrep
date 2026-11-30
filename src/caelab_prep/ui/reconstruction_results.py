@@ -168,6 +168,8 @@ class ResultsDialog(NativeDialog):
         self.reverse=QCheckBox("역방향");self.loop=QCheckBox("반복");row.addWidget(self.reverse);row.addWidget(self.loop)
         self.slider=QSlider(Qt.Orientation.Horizontal);self.slider.setRange(0,0);row.addWidget(self.slider,1)
         self.frame_label=QLabel("프레임 없음");row.addWidget(self.frame_label);outer.addLayout(row)
+        from .reconstruction_results_live import LiveCacheControls
+        self.live_results=LiveCacheControls(self);outer.addWidget(self.live_results)
         splitter=QSplitter();outer.addWidget(splitter,1)
         controls=QWidget();form=QFormLayout(controls)
         self.field=QComboBox();self.component=QComboBox();form.addRow("등고선",self.field);form.addRow("성분",self.component)
@@ -299,6 +301,7 @@ class ResultsDialog(NativeDialog):
         self.load_frames([path],geometry_path=geometry or None)
 
     def _submit(self,kind,work):
+        self.live_results.follow.setChecked(False)
         self._generation+=1;generation=self._generation;self._loading=True
         job={"kind":kind,"done":threading.Event(),"cancel_requested":False,"error":None,"settled":False}
         self._load_jobs[generation]=job
@@ -326,6 +329,7 @@ class ResultsDialog(NativeDialog):
                 source,frame=answer;self._series_source=source;self.paths=[source.path]*len(source)
                 self.slider.blockSignals(True);self.slider.setRange(0,len(source)-1);self.slider.setValue(0);self.slider.blockSignals(False)
                 self.frame_index=0;self._cache[0]=frame;self._times[0]=frame.time;self.set_frame(frame,reset_camera=True)
+                self.live_results.attach(source,pinned=source.path in self._expected_hashes)
             elif kind=="frame":
                 self._cache[self.frame_index]=answer
                 while len(self._cache)>3:self._cache.popitem(last=False)
@@ -350,6 +354,7 @@ class ResultsDialog(NativeDialog):
         return True
 
     def load_frames(self,paths,*,expected_hashes=None,geometry_path=None,file_guard=None):
+        self.live_results.reset();self._generation+=1;self._loading=False
         self.play.setChecked(False)
         self.paths=[str(Path(p).resolve()) for p in paths];self._cache.clear();self._times.clear();self.frame=None
         self._unit_overrides.clear();self._geometry_override=None
@@ -376,6 +381,7 @@ class ResultsDialog(NativeDialog):
 
     def select_frame(self,index):
         if not self.paths or not 0<=index<len(self.paths):return
+        self.live_results.follow.setChecked(False)
         self.frame_index=index;self.slider.blockSignals(True);self.slider.setValue(index);self.slider.blockSignals(False)
         if index in self._cache:
             self._generation+=1;self._loading=False;self.set_frame(self._cache[index]);return
@@ -417,10 +423,7 @@ class ResultsDialog(NativeDialog):
         self.synthetic_steps.setEnabled(synthetic);self.synthetic_slider.setEnabled(synthetic)
         self.synthetic_label.setText("정적 변형 보간 · 물리 시간이 아닙니다." if mode=="static" else "모드의 양·음 방향 진동 · 물리 시간이 아닙니다." if mode=="modal" else "")
         self._components();self.render_frame(reset_camera=reset_camera)
-        t="시간 미상" if frame.time is None else f"t={frame.time:.7g} {frame.time_unit}"
-        self.frame_label.setText(f"{self.frame_index+1}/{max(1,len(self.paths))} · {t}")
-        if "op2" in frame.metadata:
-            op2=frame.metadata["op2"];self.frame_label.setText(f"{self.frame_index+1}/{len(self.paths)} · Case {op2['subcase']} · {op2['step_kind']} {op2['step_value'] if op2['step_value'] is not None else ''}")
+        self._update_frame_label()
         if not self._render_error:
             note=f" · 비공간 요소 {len(frame.metadata.get('nonspatial_elements',{}))}개는 원본 결과 표에 보존" if frame.metadata.get("nonspatial_elements") else ""
             if frame.metadata.get("display_topology_notes"):note+=f" · 중간 절점 생략 요소 {len(frame.metadata['display_topology_notes'])}개는 제공 절점의 다각형으로 표시"
@@ -433,6 +436,14 @@ class ResultsDialog(NativeDialog):
         if self.curves:self.draw_history()
         self.strengths_panel.refresh()
         self.spectral_panel.refresh(frame)
+
+    def _update_frame_label(self):
+        frame=self.frame
+        if frame is None:return
+        t="시간 미상" if frame.time is None else f"t={frame.time:.7g} {frame.time_unit}"
+        self.frame_label.setText(f"{self.frame_index+1}/{max(1,len(self.paths))} · {t}")
+        if "op2" in frame.metadata:
+            op2=frame.metadata["op2"];self.frame_label.setText(f"{self.frame_index+1}/{len(self.paths)} · Case {op2['subcase']} · {op2['step_kind']} {op2['step_value'] if op2['step_value'] is not None else ''}")
 
     def _visibility_controls(self):
         f=self.frame;old_part=self.part_list.currentItem().data(Qt.ItemDataRole.UserRole) if self.part_list.currentItem() is not None else None;self.part_list.blockSignals(True);self.part_list.clear()
@@ -815,6 +826,7 @@ class ResultsDialog(NativeDialog):
         else:self.select_frame(target)
 
     def _toggle_play(self,enabled):
+        if enabled:self.live_results.follow.setChecked(False)
         self.play.setText("일시정지" if enabled else "재생")
         if not enabled:self.play_timer.stop();return
         mode=self._playback_mode()
@@ -1074,6 +1086,7 @@ class ResultsDialog(NativeDialog):
             for p in c.provenance) for c in curves)
 
     def _finish(self,*_):
+        self.live_results.reset()
         for job in self._load_jobs.values():
             if not job["settled"]:job["cancel_requested"]=True
         self._closed=True;self._generation+=1;self.poll.stop();self.play_timer.stop()

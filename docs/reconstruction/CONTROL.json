@@ -30,7 +30,7 @@
   "checkpoint_validation": {
     "product_reconstruction_suite": "Frozen d6e111a reconstruction subset: 2000 passed, 0 skipped; part of the full-tree run, not an additional disjoint test count. Native library built from exact frozen source.",
     "qt_cad_worker": "3 passed including real OCCT subprocess and displayed extracted midsurface",
-    "original_repository": "Existing feature worktree remains clean at 8529bc2123289808a2729d63bc791ce7f6be3aea; local main remains6e4f9e995f374434c05f73304019d7ffeec5488c. No remote mutation this continuation.",
+    "original_repository": "Existing caelab-prep worktree remains clean at8529bc2123289808a2729d63bc791ce7f6be3aea; local main remains6e4f9e995f374434c05f73304019d7ffeec5488c. Publication is confined to the separately authorized REA-BeidPrep repository.",
     "cad_public_dataset": "Completed full436 v8 audit:159 sampled matches,234 differing/error cases with original geometry,39 original geometry absent,3 outer420s timeouts,1 SIGKILL of undetermined cause. All old145 matches retained. Fourteen added matches are audit sampling corrections with identical candidate BREP bytes, not extraction algorithm gains. Four inner300s timeouts are also recorded (one overlaps original-output-absent). v9 offset experiments remain separate.",
     "native_surface": "The two previously differing QMorph front fixtures now match native oriented connectivity and coordinates: hole_front51nodes/12tri/28quad maxerror8.9e-16; sizegrade_front51/0/36 maxerror5.2e-13.84 native and3 actual CAD hole/cylinder tests passed. This closes those measured fixtures, not the complete original front input space.",
     "sph_nasa": "16 original numerical sample arrays compared bit-for-bit, 34320-73828 particles; solver outcomes not implied",
@@ -41,8 +41,8 @@
     "latest_broad_attempt": "Frozen21ffeee full selected run completed with {'tests': 6319, 'failures': 0, 'errors': 0, 'skipped': 21}; 806.05s. Original earlier attempt ended without terminal receipt and is not counted as completed. Later capabilities/fibre/runner/topology edits have their actual workflow evidence separately.",
     "fibre": "130 focused tests pass; constitutive/micromechanics/directional secant numeric oracles included. 12 original directional secant cases match iteration/status, including the 15-probe not-verified case. No commercial solver execution or proprietary profile population equivalence.",
     "automation": "Visible local/structure/full reads and readonly/ask/free changes, exact one-attempt approvals, read-only template and selected-folder boundaries; native results/runner/CAD/cards adapters in integration. PPTX package/editor readback tested; PowerPoint runtime not verified.",
-    "windows_native_build": "Own C++20 kernels cross-compiled to x86_64-windows-gnu DLL with Zig 0.15.2; exports inspected, no Windows runtime execution.",
-    "frozen_commit": "4204bcc5feaa66f23afc356569a5d67f2172fccf",
+    "windows_native_build": "Actual standard Windows2022 job at source7490afe3 installed the replica, built and loaded native kernels and executed native tetra quality. Full Tutorial12 Qt mapping/export/cancel and roundtrip ran. Visible native-child capture remains separately unresolved.",
+    "frozen_commit": "21ffeeeecb8ba057454e32da2994b58fbda018c9",
     "frozen_cad": "Frozen4204bcc exactPythonOCC91passed15.334s;nativeQtCAD/archive/selection51passed17.679s.",
     "latest_working_suite": "Post00ad focused overlapping evidence: support178, isolatedsupportwheel158, Notes17plusindependent14, tooling216plusactualFastMCP1, probesreview71, exactCAD91plusarchive/Qt45, native deferred deletion193plusrelated56. These are targeted contracts, not a new full-tree success.",
     "files_scalability": "Removed fixed 2 GiB and 10k-member archive ceilings; streamed NPZ/private snapshots and added current OS/cgroup memory/disk preflight. Actual 10005-member roundtrips and 20k-node Qt progress/cancel checked. Model remains RAM resident; no whole-product large-model throughput equivalence claim.",
@@ -66,5 +66,35 @@
     "live_rigid_results": "Working40owned and24independent checks overlap. ActualEngine-runningQt opens stable prefix;1024tiny-frame cache append tested. All rigid variants/MPI/Windows/large models remain open."
   },
   "authorized_repository": "https://github.com/pikachu444/REA-BeidPrep",
-  "product_priority": "Real engineering-model end-to-end usability, numeric correctness, responsiveness and deployment; test counts alone are not product acceptance."
+  "product_priority": "Real engineering-model end-to-end usability, numeric correctness, responsiveness and deployment; test counts alone are not product acceptance.",
+  "current_product_checkpoint": {
+    "repository": "https://github.com/pikachu444/REA-BeidPrep",
+    "remote_commit": "7490afe3b3d7212012896547f9a904c2ccc1f2b2",
+    "local_source_commit": "1154b3f97b07a10b2c7bedc77c1dc19b17edc2e3",
+    "complete": false,
+    "actual_workflows": [
+      "Public Tutorial12: 6080 Hex8 / 317948 source tetrahedra orientation mapping, 69 material groups, native solver export; UI remains responsive and cancellation preserves existing files.",
+      "Public Tutorial12: all 61 native animation frames and mixed physical/anonymous rigid identities, physical-only nodal averages and strength coverage.",
+      "Selected curved CAD remesh retains unchanged faces and both circular native-node interfaces after refinement, project reopen and Undo.",
+      "Short .1/.5/1 mm tangent flange midsurfaces retained with connected seams; seven bounded unchanged-original cases compared.",
+      "Saved CAD/Netgen runtime selection used in actual geometry and meshing GUI without environment overrides.",
+      "Open result viewer follows committed growing cache without reopen; current inspected frame/field/camera/probe retained unless Follow latest selected. Final 61-frame replay and actual 30-frame Engine run completed."
+    ],
+    "unresolved": [
+      "Original complete Windows workflow and same-platform performance remain unverified; new standard Windows jobs are configured to execute original, replica and new CAD installation.",
+      "Public fibre load/failure response does not agree with the original.",
+      "Complex midsurface geometry remains incomplete.",
+      "Deleted-face recovery inside an existing partially meshed PART is in current working changes.",
+      "Large engineering-model capacity/performance is not established across the entire product."
+    ],
+    "platform_observations": {
+      "windows_source_commit": "7490afe3b3d7212012896547f9a904c2ccc1f2b2",
+      "windows_run": "https://github.com/pikachu444/REA-BeidPrep/actions/runs/46442677169",
+      "replica_installer_and_native_kernel": "passed on actual Windows",
+      "replica_tutorial": "6080 mapped elements, 69-group complete export, cancellation preserves files, project and native deck reopened; actual Windows job succeeded",
+      "cad_new_install": "PythonOCC installed into a new isolated Windows environment; public STEP trim, Undo/Redo and source-independent archive reopen succeeded",
+      "visible_native_viewport": "Not verified: QWidget capture shows a black native child although Win32 VTK framebuffer has data. Direct native/window/desktop captures are being added.",
+      "original_application": "Installer succeeded; first observation caught Splash instead of main window. No successful original main GUI/model workflow claimed; wait predicate being corrected."
+    }
+  }
 }

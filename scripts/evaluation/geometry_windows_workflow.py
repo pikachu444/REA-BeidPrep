@@ -62,7 +62,12 @@ def main():
             source.write_bytes(body)
             session=PrepSession();session.new_document('Public STEP runtime workflow',{'mass':'kg','length':'mm','time':'s'})
             host=MainWindow(session,enable_viewport=False);host._allow_close=True
-            dialog=CadDocumentDialog(host,enable_preview=True);dialog.show();app.processEvents()
+            dialog=CadDocumentDialog(host,enable_preview=True)
+            available=app.primaryScreen().availableGeometry()
+            dialog.resize(max(640,available.width()-40),max(480,available.height()-60));dialog.move(available.left()+20,available.top()+20)
+            dialog.show();app.processEvents()
+            report['available_screen']=[available.width(),available.height()]
+            report['dialog_size']=[dialog.width(),dialog.height()]
             if dialog.worker.text()!=runtime['python']:raise RuntimeError('CAD window did not use the persisted interpreter')
             dialog.import_files([source]);wait()
             before=load_document(session);bodies=before['data']['bodies']
@@ -98,6 +103,18 @@ def main():
             report['vtk_render_window']=render_window.GetClassName()
             report['framebuffer_range']=list(capture.GetOutput().GetScalarRange())
             if report['framebuffer_range'][0]==report['framebuffer_range'][1]:raise RuntimeError('Native CAD framebuffer is constant')
+            from vtkmodules.vtkIOImage import vtkPNGWriter
+            writer=vtkPNGWriter();writer.SetFileName(str(args.output/'cad-vtk-framebuffer.png'))
+            writer.SetInputData(capture.GetOutput());writer.Write()
+            report['vtk_actors']=dialog.viewport._renderer.GetActors().GetNumberOfItems()
+            screen=app.primaryScreen()
+            if screen is not None:
+                app.processEvents();time.sleep(.15);app.processEvents()
+                screen.grabWindow(dialog.winId()).save(str(args.output/'cad-window-native.png'))
+                screen.grabWindow(0).save(str(args.output/'cad-screen.png'))
+            if os.name=='nt':
+                from PIL import ImageGrab
+                ImageGrab.grab().save(args.output/'cad-desktop.png')
             dialog.grab().save(str(args.output/'cad-trim-reopened.png'))
             report.update(passed=True,import_bodies=len(bodies),import_faces=topology['face_count'],trimmed_faces=trimmed['face_count'],
                 source_volume=volume,trimmed_volume=new_volume,undo_redo=True,archive_reopened_without_source=True,

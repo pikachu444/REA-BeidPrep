@@ -66,7 +66,9 @@ def main():
         REPORT['observed_utc'] = datetime.now(timezone.utc).isoformat()
         session = PrepSession()
         host = MainWindow(session, enable_viewport=True)
-        host.resize(1440, 920); host.show(); app.processEvents()
+        desktop = app.primaryScreen().availableGeometry()
+        window_size = (min(1440, desktop.width()-40), min(920, desktop.height()-60))
+        host.resize(*window_size); host.show(); app.processEvents()
 
         def wait_until(predicate, timeout=300):
             loop = QEventLoop(); beats = []; start = time.monotonic()
@@ -91,7 +93,7 @@ def main():
         REPORT['steps']['native_gui_import'] = opened
         before = model_key(session)
         dialog = FibreDialog(host, enable_preview=True, library_directory=work / 'materials')
-        dialog.resize(1440, 920); dialog.show(); app.processEvents()
+        dialog.resize(*window_size); dialog.move(desktop.topLeft()); dialog.show(); app.processEvents()
         dialog.part.setCurrentIndex(dialog.part.findData(1)); assert dialog.select_part() is not None
         # Same explicit benchmark inputs as the Linux reproduction. No original
         # protected specimen-profile table is supplied or inferred here.
@@ -119,13 +121,26 @@ def main():
         mapped.update(elements=6080, source_nodes=58057, source_tetrahedra=317948,
                       tensor_sha256=__import__('hashlib').sha256(dialog.mapping.tensors.astype('<f4').tobytes()).hexdigest())
         REPORT['steps']['qt_full_mapping'] = mapped
-        render = dialog.preview.widget.GetRenderWindow(); render.Render()
+        from PySide6.QtTest import QTest
+        dialog.raise_(); dialog.activateWindow(); QTest.qWait(250)
+        render = dialog.preview.widget.GetRenderWindow(); render.Render(); app.processEvents()
         framebuffer = vtk.vtkWindowToImageFilter(); framebuffer.SetInput(render); framebuffer.ReadFrontBufferOff(); framebuffer.Update()
         assert framebuffer.GetOutput().GetScalarRange()[1] > framebuffer.GetOutput().GetScalarRange()[0]
         assert 'Win32' in render.GetClassName(), render.GetClassName()
         REPORT['steps']['windows_vtk_render'] = {'render_window': render.GetClassName(),
-            'actors': dialog.preview.renderer.GetActors().GetNumberOfItems(), 'capabilities': render.ReportCapabilities()[:5000]}
-        assert dialog.grab().save(str(OUT / 'tutorial12-fibre.png'))
+            'actors': dialog.preview.renderer.GetActors().GetNumberOfItems(), 'capabilities': render.ReportCapabilities()[:5000],
+            'framebuffer_range': list(framebuffer.GetOutput().GetScalarRange()),
+            'desktop_available': [desktop.width(), desktop.height()], 'dialog_size': [dialog.width(),dialog.height()]}
+        writer = vtk.vtkPNGWriter(); writer.SetFileName(str(OUT / 'tutorial12-vtk-framebuffer.png'))
+        writer.SetInputData(framebuffer.GetOutput()); writer.Write()
+        # QWidget.grab does not include a native OpenGL child on Windows. Keep
+        # actual screen/window captures separately; never paste a framebuffer
+        # over the widget capture and describe that composite as a real screen.
+        assert dialog.grab().save(str(OUT / 'tutorial12-qt-widget.png'))
+        screen_capture = dialog.screen().grabWindow(int(dialog.winId()))
+        if not screen_capture.isNull(): screen_capture.save(str(OUT / 'tutorial12-native-window.png'))
+        from PIL import ImageGrab
+        ImageGrab.grab(all_screens=True).save(OUT / 'tutorial12-desktop.png', optimize=True)
         target = work / 'native' / 'test_bar_0000.rad'
         dialog.export_async(target)
         exported = wait_until(lambda: not dialog._jobs)
@@ -134,6 +149,13 @@ def main():
         assert report['elements'] == 6080 and sum(part['groups'] for part in report['parts']) == 69
         exported.update(elements=6080, groups=69, files={Path(p).name:digest(p) for p in report['files']})
         REPORT['steps']['qt_full_export'] = exported
+        # Small compressed generated decks allow cross-platform field comparison.
+        # Original installer/application and large input/archive files are excluded.
+        import gzip
+        for filename in report['files']:
+            native_path = Path(filename)
+            with gzip.open(OUT / (native_path.name + '.gz'), 'wb') as saved_output:
+                saved_output.write(native_path.read_bytes())
         existing = {Path(p):Path(p).read_bytes() for p in report['files']}
         dialog.export_async(target); QTimer.singleShot(200, dialog.cancel)
         cancelled = wait_until(lambda: not dialog._jobs)

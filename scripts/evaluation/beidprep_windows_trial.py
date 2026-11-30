@@ -85,15 +85,22 @@ def click_observed(pattern, kind='Button', *, required=True, scope=None):
     return True
 
 
-def find_main(timeout=60):
+def find_main(timeout=120):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         matches = [w for w in owned_windows('win32')
-                   if 'beidprep' in w.window_text().lower() and w.rectangle().width() > 600
-                   and w.rectangle().height() > 400]
+                   if 'beidprep' in w.window_text().lower()
+                   and w.class_name().lower().startswith('qt')
+                   and w.rectangle().width() > 600 and w.rectangle().height() > 400]
         if matches:
             main = max(matches, key=lambda w: w.rectangle().width() * w.rectangle().height())
-            time.sleep(2)
+            # The PyInstaller splash is also a large BeidPrep-titled window.
+            # Only a real Qt window with accessible application controls counts.
+            from pywinauto import Desktop
+            qt = Desktop(backend='uia').window(handle=main.handle).wrapper_object()
+            if not qt.descendants(control_type='Button') and not qt.descendants(control_type='MenuBar'):
+                time.sleep(.5)
+                continue
             return main
         time.sleep(.5)
     raise RuntimeError('The normal application did not expose a main window; inspect recorded startup UI/logs')
@@ -218,7 +225,7 @@ def main():
             process = subprocess.Popen([str(executable)], cwd=executable.parent, env=env, stdout=stream, stderr=subprocess.STDOUT)
             PIDS.add(process.pid)
             window = find_main()
-            RESULT['steps']['launch'] = {'status': 'passed', 'title': window.window_text(), 'sha256': digest(executable)}
+            RESULT['steps']['launch'] = {'status': 'passed', 'title': window.window_text(), 'class': window.class_name(), 'sha256': digest(executable)}
             snapshot('01-launched', window)
             import_model(window, source)
             target = export_model(window, work / 'observed_tutorial')

@@ -7,10 +7,11 @@
   "acceptance_state": "IN_PROGRESS",
   "baseline_immutable": "docs/reconstruction/BASELINE_GAPS.json",
   "code_snapshot": {
-    "base_head": "4204bcc5feaa66f23afc356569a5d67f2172fccf",
+    "base_head": "1154b3f97b07a10b2c7bedc77c1dc19b17edc2e3",
     "working_tree_mutable": true,
     "next_checkpoint_preparation": true,
-    "previous_snapshot_note": "Historical hashes/results remain in git history and frozen validation receipts."
+    "previous_snapshot_note": "Historical hashes/results remain in git history and frozen validation receipts.",
+    "published_remote_head": "7490afe3b3d7212012896547f9a904c2ccc1f2b2"
   },
   "classification": {
     "bounded_workflow": "Executable connected workflow with bounded tests; not full original equivalence.",
