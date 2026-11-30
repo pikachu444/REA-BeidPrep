@@ -67,8 +67,8 @@ class CadDocumentDialog(NativeDialog):
         button=QPushButton('Run geometry operation');button.clicked.connect(self.run_selected);form.addRow(button)
         holes=QWidget();form=QFormLayout(holes);tabs.addTab(holes,'Holes')
         self.hole_workflow=QComboBox();self.hole_workflow.addItems(['Washers','Defeature']);form.addRow('Hole workflow',self.hole_workflow)
-        self.minimum=self._number(4,1e-8,1e9,5);self.maximum=self._number(10,1e-8,1e9,5);self.width=self._number(3,.01,500,4)
-        form.addRow('Minimum diameter',self.minimum);form.addRow('Maximum diameter',self.maximum);form.addRow('Washer width',self.width)
+        self.minimum=self._number(4,1e-8,1e9,5);self.maximum=self._number(10,1e-8,1e9,5);self.washer_width=self._number(3,.01,500,4)
+        form.addRow('Minimum diameter',self.minimum);form.addRow('Maximum diameter',self.maximum);form.addRow('Washer width',self.washer_width)
         self.minimum.valueChanged.connect(self.invalidate_scan);self.maximum.valueChanged.connect(self.invalidate_scan);self.hole_workflow.currentIndexChanged.connect(lambda index:(self.minimum.setValue(.5 if index else 4),self.maximum.setValue(12 if index else 10)))
         button=QPushButton('Scan circular holes');button.clicked.connect(self.scan_holes);form.addRow(button)
         pick_hint=QLabel('After scanning, click a circular hole rim in the viewport or include rows below. Ctrl-click adds another rim.');pick_hint.setWordWrap(True);form.addRow(pick_hint)
@@ -356,7 +356,7 @@ class CadDocumentDialog(NativeDialog):
             if self.scan is None or self.scan['stamp']!=self._stamp() or self.scan['uids']!=self.selected_uids():raise ValueError('Scan the current body and diameter range before editing holes')
             ids=[self.holes.item(row,0).data(Qt.ItemDataRole.UserRole) for row in range(self.holes.rowCount()) if self.holes.item(row,0).checkState()==Qt.CheckState.Checked]
             paths,bodies=self._inputs();params={'minimum_diameter':self.minimum.value(),'maximum_diameter':self.maximum.value(),'source_fingerprint':self.scan['metadata']['source_fingerprint'],'hole_ids':ids}
-            if operation=='washers':params['width']=self.width.value()
+            if operation=='washers':params['width']=self.washer_width.value()
             if operation=='single':operation='remove_holes';params['single']=True
             self.start_job({'operation':operation,'input_files':paths,'parameters':params,'body_metadata':bodies,'quality':self.quality.currentText()},mode='replace',replace_uids=self.selected_uids())
         except Exception as exc:self._error(exc)

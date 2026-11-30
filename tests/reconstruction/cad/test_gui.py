@@ -99,15 +99,21 @@ def test_automation_uses_same_native_import_and_strict_schema(cad_runtime,tmp_pa
 
 def test_gui_exact_rim_selection_washer_and_single_undo(cad_runtime,tmp_path):
     from PySide6.QtCore import Qt
+    import json
     source=tmp_path/'hole.brep';code='from OCC.Core.BRepPrimAPI import BRepPrimAPI_MakeBox,BRepPrimAPI_MakeCylinder;from OCC.Core.BRepAlgoAPI import BRepAlgoAPI_Cut;from OCC.Core.gp import gp_Ax2,gp_Pnt,gp_Dir;from caelab_prep.reconstruction.cad.io import write_brep;import sys;shape=BRepAlgoAPI_Cut(BRepPrimAPI_MakeBox(40,30,3).Shape(),BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(20,15,-1),gp_Dir(0,0,1)),2.5,5).Shape()).Shape();write_brep(shape,sys.argv[1])'
     subprocess.run([str(cad_runtime),'-c',code,str(source)],env={**os.environ,'PYTHONPATH':str(Path(__file__).resolve().parents[3]/'src')},check=True,capture_output=True,timeout=15)
     app,owner=host();dialog=CadDocumentDialog(owner,worker=str(cad_runtime),enable_preview=False)
     try:
+        assert dialog.width()==dialog.size().width() and dialog.height()==dialog.size().height()
+        assert not dialog.grab().isNull()
+        dialog.washer_width.setValue(2.25)
         dialog.import_files([source]);wait(app,dialog);before=load_document(owner.session);dialog.scan_holes();wait(app,dialog)
         hole=dialog.scan['metadata']['holes'][0];assert dialog.select_edge(hole['edge_indices'][0])==hole['id']
         assert sum(dialog.holes.item(row,0).checkState()==Qt.CheckState.Checked for row in range(dialog.holes.rowCount()))==1
         dialog.edit_holes('washers');wait(app,dialog);after=load_document(owner.session)
         assert dialog.job_status()['state']=='adopted',dialog.status.text()
+        request=json.loads((dialog.jobs[dialog.latest_job]['folder']/'request.json').read_text())
+        assert request['parameters']['width']==2.25
         assert after['data']['bodies'][0]['topology']['face_count']==before['data']['bodies'][0]['topology']['face_count']+1
         owner.session.undo();assert load_document(owner.session)==before
     finally:dialog.reject();owner.close();app.processEvents()

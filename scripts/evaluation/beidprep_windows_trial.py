@@ -6,6 +6,7 @@ Only observations are uploaded; installed binaries and public models stay in TEM
 """
 from __future__ import annotations
 import contextlib
+import hashlib
 from datetime import datetime, timezone
 import os
 from pathlib import Path
@@ -39,6 +40,42 @@ def owned_windows(backend='uia'):
         with contextlib.suppress(psutil.Error):
             PIDS.update(p.pid for p in psutil.Process(pid).children(recursive=True))
     return [w for w in Desktop(backend=backend).windows(visible_only=True) if w.process_id() in PIDS]
+
+
+def ui_windows():
+    """Qt exposes owned modal dialogs below its main UIA window, not always at Desktop level."""
+    result = {}
+    for top in owned_windows():
+        for window in [top, *top.descendants(control_type='Window')]:
+            if window.is_visible():
+                key = window.handle or tuple(window.element_info.runtime_id)
+                result[key] = window
+    return list(result.values())
+
+
+def accept_standard_onboarding(main):
+    dialogs = [w for w in ui_windows() if w.window_text() == 'BeidPrep -- before you start']
+    if dialogs:
+        if len(dialogs) != 1:
+            raise RuntimeError('Ambiguous first-run onboarding window')
+        dialog = dialogs[0]
+        text = next((c.window_text() for c in dialog.descendants(control_type='Text')
+                     if c.window_text().startswith('BEIDPREP END-USER LICENCE AGREEMENT')), '')
+        if not text:
+            raise RuntimeError('Expected public first-run licence agreement was not displayed')
+        snapshot('01a-standard-onboarding', dialog)
+        click_observed(r'I accept', scope=dialog)
+        RESULT['steps']['normal_onboarding'] = {
+            'status':'accepted_displayed_standard_terms',
+            'licence_text_sha256':hashlib.sha256(text.encode()).hexdigest(),
+            'credentials_supplied':False, 'licence_or_clock_modified':False,
+        }
+    deadline = time.monotonic() + 15
+    while not main.is_enabled() and time.monotonic() < deadline:
+        time.sleep(.2)
+    if not main.is_enabled():
+        snapshot('startup-modal-unresolved', main)
+        raise RuntimeError('An unhandled normal startup dialog still disables the main window')
 
 
 def snapshot(name, main=None):
@@ -110,7 +147,7 @@ def fill_file_dialog(main, filename, *, timeout=12):
     from pywinauto import keyboard
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
-        for window in owned_windows():
+        for window in ui_windows():
             if window.handle == main.handle:
                 continue
             edits = [e for e in window.descendants(control_type='Edit') if e.is_visible() and e.is_enabled()]
@@ -146,7 +183,7 @@ def import_model(main, source):
     main.set_focus(); main.type_keys('^i', set_foreground=True)
     time.sleep(1)
     snapshot('02-import-dialog', main)
-    dialogs = [w for w in owned_windows() if w.handle != main.handle and 'import' in w.window_text().lower()]
+    dialogs = [w for w in ui_windows() if w.handle != main.handle and 'import' in w.window_text().lower()]
     if len(dialogs) != 1:
         raise RuntimeError('Import Model did not expose one owned dialog')
     import_dialog = dialogs[0]
@@ -227,6 +264,7 @@ def main():
             window = find_main()
             RESULT['steps']['launch'] = {'status': 'passed', 'title': window.window_text(), 'class': window.class_name(), 'sha256': digest(executable)}
             snapshot('01-launched', window)
+            accept_standard_onboarding(window)
             import_model(window, source)
             target = export_model(window, work / 'observed_tutorial')
             inventory = mesh_inventory(target)
@@ -240,6 +278,7 @@ def main():
             stop(process)
             process = subprocess.Popen([str(executable)], cwd=executable.parent, env=env, stdout=stream, stderr=subprocess.STDOUT)
             PIDS.add(process.pid); window = find_main()
+            accept_standard_onboarding(window)
             window.set_focus(); window.type_keys('^o', set_foreground=True)
             fill_file_dialog(window, saved); time.sleep(5)
             reopened = export_model(window, work / 'reopened_tutorial')
