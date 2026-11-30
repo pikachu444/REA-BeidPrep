@@ -25,19 +25,23 @@ def native_boundary_constraints(session, face_ids_by_part):
     archive = load_feature(session, 'cad-mesh-sources') or {'data': {}}
     ancestry = archive['data'].get('face_ancestry', {})
 
-    def origin(cell):
-        pid = cell['part_id']
+    def mapping(pid):
         if pid not in maps:
             if len(bindings[pid]) != 1:
                 raise PrepError('invalid_face_ancestry', 'A locked CAD boundary needs unique source ownership.')
             parts = session._native_matches('PART', pid)
             if len(parts) == 1 and parts[0]['id'] not in ancestry:
                 raise PrepError('missing_boundary_ancestry', 'This legacy mesh has no recorded per-element face map for automatic boundary seeding.')
-            maps[pid] = exact_part_face_map(session, bindings[pid][0])
+            maps[pid] = exact_part_face_map(session, bindings[pid][0], include_deleted=True)
+        return maps[pid]
+
+    def origin(cell):
+        pid = cell['part_id']
         key = (cell['resource_id'], cell['formulation'], cell['id'])
-        return maps[pid][key]['face_id']
+        return mapping(pid)[key]['face_id']
 
     selected, outside = defaultdict(list), defaultdict(list)
+    present_nodes = set(map(int, view['node_ids']))
     for cell in view['cells']:
         if cell['type'] not in {'triangle', 'quad'}:
             continue
@@ -49,6 +53,18 @@ def native_boundary_constraints(session, face_ids_by_part):
         nodes = cell['nodes']
         for i in range(len(nodes)):
             edges[tuple(sorted((nodes[i], nodes[(i + 1) % len(nodes)])))].append(cell)
+    for pid, faces in face_ids_by_part.items():
+        parts = session._native_matches('PART', pid)
+        if len(parts) != 1 or parts[0]['id'] not in ancestry:
+            continue  # Legacy whole-PART review keeps its existing seam gate.
+        for value in mapping(pid).values():
+            if not value.get('deleted'):
+                continue
+            cell = value['cell']; nodes = cell['nodes']
+            for i in range(len(nodes)):
+                edge = tuple(sorted((nodes[i], nodes[(i + 1) % len(nodes)])))
+                if value['face_id'] in faces:selected[edge].append(cell)
+                elif set(edge) <= present_nodes:outside[edge].append(cell)
     segments, sources, uids = [], set(), set()
     for edge in sorted(selected.keys() & outside.keys()):
         if len(selected[edge]) != 1 or len(outside[edge]) != 1:

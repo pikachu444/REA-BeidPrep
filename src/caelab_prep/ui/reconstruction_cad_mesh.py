@@ -232,9 +232,12 @@ class CadMeshingDialog(NativeDialog):
             options=self._options();review=self._existing_replacement(options)
             if review is not None and review['signature']!=confirmed:
                 self._pending_replacement=review;self.mesh=None;self.regions.setRowCount(0)
-                self.replacement_note.setText(f"Existing mesh: {review['check']['element_count']:,} elements in "
+                restoring=review['check']['element_count']==0 and review['check']['deleted_element_count']>0
+                self.replace_confirm.setText('Mesh missing faces' if restoring else 'Replace existing mesh')
+                self.replacement_note.setText(('Restore missing mesh in ' if restoring else f"Existing mesh: {review['check']['element_count']:,} elements in ")
                     +', '.join(f"PART {pid} / faces {faces}" for pid,faces in review['parts'].items())
-                    +'. Replace these exact faces? Other native faces and their references are retained.'+review['boundary_note'])
+                    +('. Mesh these exact faces?' if restoring else '. Replace these exact faces?')
+                    +' Other native faces and their references are retained.'+review['boundary_note'])
                 self.replacement_bar.show();self.status.setText('Choose Replace or Cancel before generating a replacement preview.');self._buttons();return
             if confirmed is not None and review is None:raise ValueError('The reviewed existing mesh changed. Generate a fresh preview.')
             self._replacement_parts=review['parts'] if review else {}

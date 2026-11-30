@@ -83,7 +83,8 @@ def test_real_one_face_subset_retains_other_source_faces_and_native_card_ids(cad
 
 @pytest.mark.parametrize('mode', ['tri-only', 'quad-dom'])
 @pytest.mark.parametrize('model_unit', ['mm', 'm'])
-def test_real_curved_subset_refines_interior_and_preserves_old_circle_partitions(cad_sources, mode, model_unit):
+@pytest.mark.parametrize('missing', [False, True])
+def test_real_curved_subset_refines_interior_and_preserves_old_circle_partitions(cad_sources, mode, model_unit, missing):
     host = MainWindow(enable_viewport=False); opened_grid(cad_sources / 'model')
     model = cad_sources / 'model/model/morph_0000.rad'
     if model_unit == 'm':model.write_bytes(model.read_bytes().replace(b'                  mm', b'                   m'))
@@ -107,6 +108,13 @@ def test_real_curved_subset_refines_interior_and_preserves_old_circle_partitions
         node for row in old_map.values() if row['face_id'] == curved for node in row['cell']['nodes']}
     old_view = host.session.mesh_view(mutable=True)
     positions = dict(zip(old_view['node_ids'], old_view['points']))
+    if missing:
+        from caelab_prep.reconstruction.shell_session import ShellEdit
+        service = ShellEdit(host.session)
+        candidate = service.prepare_delete([row['cell']['id'] for row in old_map.values() if row['face_id'] == curved], delete_orphans=True)
+        assert candidate.admissible, candidate.blocked
+        service.commit(candidate)
+        assert not any(row['face_id'] == curved for row in exact_part_face_map(host.session, binding).values())
     path = cad_sources / 'curved.caeprep'; host.session.save_project(path)
     dialog.close(); host.session.open_project(path); host.refresh_document(rebuild_viewport=False)
     before = host.session.document.tokens()
@@ -114,6 +122,9 @@ def test_real_curved_subset_refines_interior_and_preserves_old_circle_partitions
     dialog.surface_mode.setCurrentIndex(dialog.surface_mode.findData(mode))
     dialog.faces.setText(str(curved)); dialog.size.setValue(1.1); dialog.start()
     assert dialog.task is None and dialog._pending_replacement['boundary']['segments']
+    if missing:
+        assert dialog._pending_replacement['check']['element_count'] == 0
+        assert dialog.replace_confirm.text() == 'Mesh missing faces'
     dialog.replace_confirm.click(); wait_mesh(dialog)
     assert len(dialog.mesh.report['preserved_edge_partitions']) == 2
     replaced = dialog.adopt(); assert replaced, dialog.status.text()

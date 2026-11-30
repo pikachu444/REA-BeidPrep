@@ -67,7 +67,7 @@ def main():
             dialog.resize(max(640,available.width()-40),max(480,available.height()-60));dialog.move(available.left()+20,available.top()+20)
             dialog.show();app.processEvents()
             report['available_screen']=[available.width(),available.height()]
-            report['dialog_size']=[dialog.width(),dialog.height()]
+            report['dialog_size']=[dialog.rect().width(),dialog.rect().height()]
             if dialog.worker.text()!=runtime['python']:raise RuntimeError('CAD window did not use the persisted interpreter')
             dialog.import_files([source]);wait()
             before=load_document(session);bodies=before['data']['bodies']

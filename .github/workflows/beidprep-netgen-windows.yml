@@ -6,13 +6,15 @@ on:
     paths:
       - '.github/workflows/beidprep-netgen-windows.yml'
       - 'scripts/evaluation/netgen_windows_workflow.py'
+      - 'scripts/reconstruction/netgen-edge-parameters/fetch_sources.py'
+      - 'scripts/reconstruction/netgen-edge-parameters/build.py'
 
 permissions:
   contents: read
 
 concurrency:
   group: netgen-windows-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   netgen:

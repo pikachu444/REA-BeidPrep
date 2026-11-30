@@ -43,6 +43,42 @@ def wait_job(app,adapter,policy,job):
     raise AssertionError("result job did not settle")
 
 
+def test_delivered_cache_can_be_inspected_without_original_animation_files(tmp_path,qt_widgets):
+    from test_animation_identity import animation
+    from caelab_prep.reconstruction.results.animation_cache import update_animation_cache
+    original=tmp_path/'original';delivery=tmp_path/'delivery';original.mkdir();delivery.mkdir()
+    paths=[original/'ownA001',original/'ownA002'];frames=[animation(path,index*.1) for index,path in enumerate(paths)]
+    target=delivery/'delivered.vtkhdf';update_animation_cache(paths,target,units={'length':'mm','time':'ms'})
+    for path in paths:path.unlink()
+    app=QApplication.instance();host=QMainWindow();host.command_menus={'View':host.menuBar().addMenu('View')};install_results_actions(host)
+    policy=AutomationPolicy(working=delivery);policy.configure(read_level='full',write_mode='free');adapter=ResultsAutomation(host,policy)
+    try:
+        job=invoke(adapter,policy,'results.open',{'files':[target.name]})
+        assert wait_job(app,adapter,policy,job)['state']=='completed'
+        fields=invoke(adapter,policy,'results.fields',{})
+        assert any(row['name']=='Own scalar' for row in fields['fields'])
+        assert invoke(adapter,policy,'results.contour',{'field':'Own scalar'})=={'view_updated':True}
+        job=invoke(adapter,policy,'results.frame',{'index':1});assert wait_job(app,adapter,policy,job)['state']=='completed'
+        peak=invoke(adapter,policy,'results.peak',{'field':'Own scalar'})
+        assert peak['entity_id']==7 and peak['entity_namespace']=='radioss:SPH' and peak['value']==pytest.approx(30.1)
+        dialog=host.reconstruction_results_dialog;assert dialog._render_error is None
+        np.testing.assert_array_equal(dialog.frame.element_ids,frames[1].element_ids)
+        assert all(str(path) not in adapter._allowed for path in paths)
+        assert invoke(adapter,policy,'results.parts',{})['available']
+        # Container authorization must not cover a substituted unrelated frame.
+        from dataclasses import replace
+        from caelab_prep.reconstruction.results import Provenance
+        selected=dialog.frame;dialog.set_frame(replace(selected,provenance=Provenance('foreign-native-input','different','own','1')))
+        with pytest.raises(ResultError,match='SCOPE'):invoke(adapter,policy,'results.fields',{})
+        dialog.set_frame(selected)
+        policy.working=original
+        for action,params in [('results.fields',{}),('results.frame',{'index':0}),('results.series',{})]:
+            with pytest.raises(ResultError,match='SCOPE'):invoke(adapter,policy,action,params)
+    finally:
+        if host.reconstruction_results_dialog:host.reconstruction_results_dialog.close()
+        host.close();app.processEvents()
+
+
 def test_mixed_native_op2_table_gui_clipboard_and_full_access_pagination(context):
     from PySide6.QtCore import Qt
     app,host,p,a=context

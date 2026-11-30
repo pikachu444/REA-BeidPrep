@@ -78,6 +78,19 @@ class ResultsAutomation:
         try:return self.policy.resolve_file(grant[0],model=grant[1])==Path(path)
         except Exception:return False
 
+    def _frame_permitted(self,dialog):
+        frame=dialog.frame
+        if frame is None:return True
+        from .animation_cache import AnimationCacheSource
+        source=dialog._series_source
+        if isinstance(source,AnimationCacheSource):
+            # Native provenance describes the animation used to build this
+            # self-contained cache; it is not an additional file read grant.
+            if not self._permitted(source.path) or not 0<=dialog.frame_index<len(source):return False
+            row=source.manifest[dialog.frame_index]
+            return frame.provenance.path==row['path'] and frame.provenance.sha256==row['sha256']
+        return all(self._permitted(item.path) for item in (frame.provenance,*frame.metadata.get('dependencies',())))
+
     def dispatch(self,action,params):
         if action not in self.actions:raise ResultError("ACTION","unknown result action")
         validate(params,self.schemas[action])
@@ -159,7 +172,7 @@ class ResultsAutomation:
         if p.get("cancel") or p.get("cancel_token"):raise ResultError("PARAMS","job_id is required for cancellation")
         d=self._dialog()
         if any(not self._permitted(str(Path(path).resolve())) for path in d.paths) or any(not curve.provenance or any(not self._permitted(source.path) for source in curve.provenance) for curve in d.curves):raise ResultError("SCOPE","open the result through allowed file paths first")
-        if d.frame is not None and any(not self._permitted(source.path) for source in d.frame.metadata.get("dependencies",())):raise ResultError("SCOPE","paired geometry is outside the current allowed folder")
+        if not self._frame_permitted(d):raise ResultError("SCOPE","result data is outside the current allowed folder")
         return {"loading":d._loading,"frame_count":len(d.paths),"loaded_frames":sorted(d._cache),"current_frame":d.frame_index,
                 "history_curve_count":len(d.curves),"view_tab":d.tabs.currentIndex()}
 
@@ -167,7 +180,7 @@ class ResultsAutomation:
         d=self._dialog()
         if d._loading:raise ResultError("BUSY","result loading is in progress")
         if d.frame is None:raise ResultError("FRAME","no frame is loaded")
-        if not all(self._permitted(source.path) for source in (d.frame.provenance,*d.frame.metadata.get("dependencies",()))):raise ResultError("SCOPE","open the result through an allowed file path first")
+        if not self._frame_permitted(d):raise ResultError("SCOPE","open the result through an allowed file path first")
         return d,d.frame
 
     def _fields(self,p):
@@ -242,7 +255,7 @@ class ResultsAutomation:
     def _frame(self,p):
         d=self._dialog()
         if any(not self._permitted(str(Path(path).resolve())) for path in d.paths):raise ResultError("SCOPE","open this series through allowed file paths first")
-        if d.frame is not None and any(not self._permitted(source.path) for source in d.frame.metadata.get("dependencies",())):raise ResultError("SCOPE","paired geometry is outside the current allowed folder")
+        if not self._frame_permitted(d):raise ResultError("SCOPE","result data is outside the current allowed folder")
         if not 0<=p["index"]<len(d.paths):raise ResultError("FRAME","frame index outside the series")
         if d._loading:raise ResultError("BUSY","result loading is in progress")
         d.select_frame(p["index"]);d.tabs.setCurrentIndex(0)

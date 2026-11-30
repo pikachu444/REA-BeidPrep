@@ -19,6 +19,9 @@ def git(directory, *args):
 def checkout(destination, specification):
     destination.mkdir()
     git(destination, 'init', '--quiet')
+    # Pinned patch hashes must survive Git for Windows' user autocrlf setting.
+    git(destination, 'config', 'core.autocrlf', 'false')
+    git(destination, 'config', 'core.eol', 'lf')
     git(destination, 'remote', 'add', 'origin', specification['url'])
     git(destination, 'fetch', '--depth', '1', 'origin', specification['commit'])
     git(destination, 'checkout', '--quiet', '--detach', 'FETCH_HEAD')

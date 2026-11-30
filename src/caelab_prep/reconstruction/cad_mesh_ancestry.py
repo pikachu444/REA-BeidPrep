@@ -46,7 +46,7 @@ def ancestry_spec(part, blocks, element_ids, binding):
     return spec
 
 
-def exact_part_face_map(session, binding):
+def exact_part_face_map(session, binding, *, include_deleted=False):
     """Resolve every current shell row to its recorded face, never proximity.
 
     Missing recorded rows are permitted (explicit deletion); changed, new,
@@ -73,7 +73,7 @@ def exact_part_face_map(session, binding):
         all_keys[key].append(cell)
         if cell.get('part_id') == pid: current[key].append(cell)
     counts = session._raw_node_counts()
-    result = {}
+    result, recorded = {}, set()
     try:
         raw = archive['files'][entry['asset']]
         if entry.get('schema') not in {1, 2} or sha256(raw).hexdigest() != entry['sha256']:
@@ -93,9 +93,17 @@ def exact_part_face_map(session, binding):
                     eid, face = map(int, row[:2])
                     if face not in binding['face_ids']: raise ValueError('Face outside bound source.')
                     key = (descriptor['resource_id'], family, eid)
+                    if key in recorded: raise ValueError('Repeated recorded native element identity.')
+                    recorded.add(key)
                     found = current.get(key, ())
                     if not found:
                         if all_keys.get(key): raise ValueError('Recorded element moved outside its PART.')
+                        if include_deleted:
+                            result[key] = {'face_id': face, 'deleted': True, 'cell': {
+                                'id': eid, 'part_id': pid, 'formulation': family,
+                                'type': 'triangle' if family == 'SH3N' else 'quad',
+                                'resource_id': descriptor['resource_id'], 'card_id': descriptor['card_id'],
+                                'nodes': list(map(int, row[2:]))}}
                         continue
                     if (key in result or len(found) != 1 or len(all_keys[key]) != 1
                             or found[0]['card_id'] != descriptor['card_id']
@@ -104,7 +112,8 @@ def exact_part_face_map(session, binding):
                             or any(len(view['node_resources'].get(int(n), ())) != 1 or counts.get(int(n)) != 1 for n in row[2:])):
                         raise ValueError('Recorded native identity, connectivity or node ownership changed.')
                     result[key] = {'face_id': face, 'cell': found[0]}
-        if set(current) != set(result): raise ValueError('The PART contains unrecorded native elements.')
+        if set(current) != {key for key, value in result.items() if not value.get('deleted')}:
+            raise ValueError('The PART contains unrecorded native elements.')
     except ResourceCapacityError:
         raise
     except (KeyError, ValueError, TypeError, OSError, EOFError, BadZipFile) as exc:
@@ -163,6 +172,11 @@ def stage_ancestry(session, states, archive, specs):
             old, face = retained['cell'], retained['face_id']
             family, eid = old['formulation'], old['id']
             matches = cells[(pid, family, eid)]
+            if retained.get('deleted'):
+                if matches:
+                    raise PrepError('invalid_face_ancestry', 'An untouched deleted face element identity was reused during replacement.')
+                chunks[(family, old['resource_id'], old['card_id'])].append((eid, face, *old['nodes']))
+                continue
             if (len(matches) != 1 or matches[0]['resource_id'] != old['resource_id']
                     or matches[0]['card_id'] != old['card_id']
                     or tuple(matches[0]['nodes']) != tuple(old['nodes']) or matches[0].get('parse_error')):
