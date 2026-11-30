@@ -73,6 +73,26 @@ def test_windows_bundle_notice_uses_visible_exact_application_dialog(monkeypatch
     assert clicked == []
 
 
+def test_windows_bundle_hides_real_qualified_parts_across_pages(monkeypatch):
+    monkeypatch.setattr(sys, 'path', list(sys.path))
+    workflow = runpy.run_path(str(Path(__file__).parents[1] / 'scripts/packaging/windows_bundle_workflow.py'))
+    parts = [{'document_id':'opened', 'resource_id':name, 'native_scope':'/PART/1'}
+             for name in ('first-include', 'second-include')]
+    calls = []
+    def request(method, params):
+        assert method == 'automation.call' and params['handle'] == {'document_id':'opened'}
+        args = params['arguments']; calls.append(params)
+        if params['action'] == 'model.parts':
+            index = 0 if args['offset'] == 0 else 1
+            return {'result':{'items':[{'reference':parts[index]}],
+                              'next_offset':200 if index == 0 else None}}
+        assert params['action'] == 'view.parts'
+        assert args == {'mode':'hide', 'parts':parts}
+        return {'result':{'applied':True}}
+    workflow['hide_document_parts'](request, {'document_id':'opened'})
+    assert [call['action'] for call in calls] == ['model.parts', 'model.parts', 'view.parts']
+
+
 def test_committed_snapshot_contains_frozen_geometry_installer_assets(tmp_path):
     import io
     import tarfile

@@ -74,6 +74,21 @@ def acknowledge_product_notice(application):
     return False
 
 
+def hide_document_parts(request, handle):
+    """Hide the model's qualified parts; isolating an empty selection is a no-op."""
+    references = []
+    offset = 0
+    while offset is not None:
+        page = request('automation.call', {'handle':handle, 'action':'model.parts',
+                                           'arguments':{'offset':offset, 'limit':200}})['result']
+        references.extend(item['reference'] for item in page['items'])
+        offset = page['next_offset']
+    if not references:
+        raise RuntimeError('The public model has no parts to hide for the native image check')
+    request('automation.call', {'handle':handle, 'action':'view.parts',
+                                'arguments':{'mode':'hide', 'parts':references}})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive', required=True, type=Path)
@@ -170,8 +185,7 @@ def main():
             assert min(image.size) > 100 and image.convert('RGB').getcolors(32) is None
             (out / f'{phase}-viewport.png').write_bytes(raw)
             # A gradient and axes alone are not evidence of visible model data.
-            request('automation.call', {'handle':handle, 'action':'view.parts',
-                                        'arguments':{'mode':'only', 'parts':[]}})
+            hide_document_parts(request, handle)
             hidden = request('automation.call', {'handle':handle, 'action':'view.capture', 'arguments':{}})['result']
             assert hidden['framebuffer_rgb_sha256'] != capture['framebuffer_rgb_sha256'], 'The native image did not contain visible model geometry'
             request('automation.call', {'handle':handle, 'action':'view.parts', 'arguments':{'mode':'all'}})
