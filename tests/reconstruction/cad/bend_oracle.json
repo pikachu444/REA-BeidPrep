@@ -1,0 +1,1022 @@
+{
+  "provenance": "Own authored tube/plate inputs executed by unchanged original CAD callable. Numeric geometry and ownership observations only; no original code or CAD assets.",
+  "cases": [
+    {
+      "name": "own_tangent_rib_20261130",
+      "parameters": [
+        9.0,
+        2.0,
+        25.0,
+        30.0,
+        false
+      ],
+      "area": 2341.4027776289236,
+      "faces": [
+        {
+          "centre": [
+            -1.909859317102737,
+            -1.9098593171027416,
+            14.999999999999996
+          ],
+          "normal": [
+            -0.7071067811865464,
+            -0.7071067811865487,
+            0.0
+          ],
+          "area": 1272.3450247038672,
+          "thickness": 2.0,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            15.500000000000137,
+            9.0,
+            14.999999999999998
+          ],
+          "normal": [
+            0.0,
+            -1.0,
+            -0.0
+          ],
+          "area": 569.9999999999919,
+          "thickness": 2.0000000000000004,
+          "source_pair": [
+            3,
+            5
+          ]
+        },
+        {
+          "centre": [
+            7.764517556249796,
+            3.8822587781248976,
+            15.0
+          ],
+          "normal": [
+            0.8944271909999159,
+            0.4472135954999579,
+            -0.0
+          ],
+          "area": 250.36970886043537,
+          "thickness": 2.0000000000000004,
+          "source_pair": [
+            6,
+            9
+          ]
+        },
+        {
+          "centre": [
+            2.797197977444705,
+            8.391593932334112,
+            15.0
+          ],
+          "normal": [
+            -0.316227766016838,
+            -0.9486832980505138,
+            0.0
+          ],
+          "area": 173.7452993741868,
+          "thickness": 2.0,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            5.279450217931202,
+            8.2401832606896,
+            15.000000000000002
+          ],
+          "normal": [
+            -0.948683298050514,
+            0.3162277660168373,
+            0.0
+          ],
+          "area": 74.94274469044252,
+          "thickness": 2.0000000000000004,
+          "source_pair": [
+            3,
+            5
+          ]
+        }
+      ],
+      "topology": {
+        "face_count": 5,
+        "unique_edge_count": 15,
+        "edge_counts": {
+          "boundary": 11,
+          "two_face_interface": 3,
+          "branch_interface": 1
+        },
+        "edge_lengths": {
+          "boundary": 186.09361476892934,
+          "two_face_interface": 90.0,
+          "branch_interface": 30.0
+        },
+        "components_by_shared_edges": 1,
+        "limitation": "Face partition can differ while geometry agrees. Shared-edge connectivity is measured, not inferred from coincidence."
+      }
+    },
+    {
+      "name": "own_mixed_variant_0_0",
+      "parameters": [
+        5.0,
+        1.0,
+        12.0,
+        18.0,
+        false
+      ],
+      "area": 747.3270203798835,
+      "faces": [
+        {
+          "centre": [
+            -1.0610329539459693,
+            -1.061032953945967,
+            9.0
+          ],
+          "normal": [
+            -0.7071067811865464,
+            -0.7071067811865487,
+            0.0
+          ],
+          "area": 424.11500823462217,
+          "thickness": 0.9999999999999998,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            7.58113883008433,
+            5.0,
+            9.0
+          ],
+          "normal": [
+            0.0,
+            -1.0,
+            -0.0
+          ],
+          "area": 159.07900211696412,
+          "thickness": 1.0000000000000002,
+          "source_pair": [
+            3,
+            5
+          ]
+        },
+        {
+          "centre": [
+            4.269183408646037,
+            2.2178145393845217,
+            9.0
+          ],
+          "normal": [
+            0.8874005788188525,
+            0.46099914610763176,
+            -0.0
+          ],
+          "area": 86.2417429610002,
+          "thickness": 1.0000000000000004,
+          "source_pair": [
+            6,
+            9
+          ]
+        },
+        {
+          "centre": [
+            1.4840974237755347,
+            4.693128128718815,
+            9.0
+          ],
+          "normal": [
+            -0.3015113445777636,
+            -0.9534625892455924,
+            0.0
+          ],
+          "area": 55.129926450540516,
+          "thickness": 1.0,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            2.8028166661775415,
+            4.613671547099915,
+            9.0
+          ],
+          "normal": [
+            -0.9534625892455926,
+            0.3015113445777629,
+            0.0
+          ],
+          "area": 22.761340616756467,
+          "thickness": 1.0000000000000004,
+          "source_pair": [
+            3,
+            5
+          ]
+        }
+      ],
+      "topology": {
+        "face_count": 5,
+        "unique_edge_count": 15,
+        "edge_counts": {
+          "boundary": 11,
+          "two_face_interface": 3,
+          "branch_interface": 1
+        },
+        "edge_lengths": {
+          "boundary": 101.03639124235187,
+          "two_face_interface": 54.0,
+          "branch_interface": 18.0
+        },
+        "components_by_shared_edges": 1,
+        "limitation": "Face partition can differ while geometry agrees. Shared-edge connectivity is measured, not inferred from coincidence."
+      }
+    },
+    {
+      "name": "own_mixed_variant_0_1",
+      "parameters": [
+        5.0,
+        1.0,
+        12.0,
+        18.0,
+        true
+      ],
+      "area": 747.3270203798642,
+      "faces": [
+        {
+          "centre": [
+            172.43075890449998,
+            -82.1124460684721,
+            53.53701145686881
+          ],
+          "normal": [
+            -0.31332689408152803,
+            -0.9491677426720614,
+            0.03011401195533576
+          ],
+          "area": 424.1150082346047,
+          "thickness": 1.0000000000004126,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            177.31868169524913,
+            -72.80149140394322,
+            52.62181331424054
+          ],
+          "normal": [
+            0.4100826195843408,
+            -0.8870721251159062,
+            -0.21197945645084276
+          ],
+          "area": 159.07900211696418,
+          "thickness": 0.9999999999999825,
+          "source_pair": [
+            3,
+            5
+          ]
+        },
+        {
+          "centre": [
+            175.63386788935944,
+            -76.77727076310963,
+            52.87516204142486
+          ],
+          "normal": [
+            0.5680769013588846,
+            0.8129319508117815,
+            -0.12818064398277718
+          ],
+          "area": 86.24174296099723,
+          "thickness": 1.000000000000344,
+          "source_pair": [
+            6,
+            9
+          ]
+        },
+        {
+          "centre": [
+            172.2425668176153,
+            -75.84940997019031,
+            54.10886893465935
+          ],
+          "normal": [
+            0.13375083771134536,
+            -0.983054261438091,
+            -0.1253596126347023
+          ],
+          "area": 55.1299264505387,
+          "thickness": 1.0000000000003784,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            173.40027361305357,
+            -75.31954178283554,
+            53.756323237664894
+          ],
+          "normal": [
+            -0.9371328960839587,
+            -0.16660512868628902,
+            0.306634417788867
+          ],
+          "area": 22.761340616759362,
+          "thickness": 1.0000000000001632,
+          "source_pair": [
+            3,
+            5
+          ]
+        }
+      ],
+      "topology": {
+        "face_count": 5,
+        "unique_edge_count": 15,
+        "edge_counts": {
+          "boundary": 11,
+          "two_face_interface": 3,
+          "branch_interface": 1
+        },
+        "edge_lengths": {
+          "boundary": 101.03639124234977,
+          "two_face_interface": 54.0,
+          "branch_interface": 18.0
+        },
+        "components_by_shared_edges": 1,
+        "limitation": "Face partition can differ while geometry agrees. Shared-edge connectivity is measured, not inferred from coincidence."
+      }
+    },
+    {
+      "name": "own_mixed_variant_1_0",
+      "parameters": [
+        15.0,
+        4.0,
+        40.0,
+        30.0,
+        false
+      ],
+      "area": 3845.282717430798,
+      "faces": [
+        {
+          "centre": [
+            -3.183098861837907,
+            -3.183098861837907,
+            15.0
+          ],
+          "normal": [
+            -0.7071067811865462,
+            -0.7071067811865487,
+            0.0
+          ],
+          "area": 2120.57504117311,
+          "thickness": 4.0,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            25.47722557505125,
+            15.0,
+            15.0
+          ],
+          "normal": [
+            0.0,
+            -1.0,
+            -0.0
+          ],
+          "area": 871.366465496925,
+          "thickness": 4.0,
+          "source_pair": [
+            3,
+            5
+          ]
+        },
+        {
+          "centre": [
+            13.175728101336475,
+            6.127269836122393,
+            15.0
+          ],
+          "normal": [
+            0.9067467891913943,
+            0.42167553911876055,
+            -0.0
+          ],
+          "area": 391.76314706729426,
+          "thickness": 4.0,
+          "source_pair": [
+            6,
+            9
+          ]
+        },
+        {
+          "centre": [
+            5.040493457741592,
+            13.80395983881245,
+            14.999999999999996
+          ],
+          "normal": [
+            -0.34299717028499493,
+            -0.9393364366277325,
+            0.0
+          ],
+          "area": 315.09519999040907,
+          "thickness": 4.0,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            9.508789565966831,
+            13.527880973433668,
+            15.0
+          ],
+          "normal": [
+            -0.939336436627662,
+            0.3429971702851883,
+            0.0
+          ],
+          "area": 146.48286370306107,
+          "thickness": 4.0,
+          "source_pair": [
+            3,
+            5
+          ]
+        }
+      ],
+      "topology": {
+        "face_count": 5,
+        "unique_edge_count": 15,
+        "edge_counts": {
+          "boundary": 11,
+          "two_face_interface": 3,
+          "branch_interface": 1
+        },
+        "edge_lengths": {
+          "boundary": 286.3523281402673,
+          "two_face_interface": 90.0,
+          "branch_interface": 30.0
+        },
+        "components_by_shared_edges": 1,
+        "limitation": "Face partition can differ while geometry agrees. Shared-edge connectivity is measured, not inferred from coincidence."
+      }
+    },
+    {
+      "name": "own_mixed_variant_1_1",
+      "parameters": [
+        15.0,
+        4.0,
+        40.0,
+        30.0,
+        true
+      ],
+      "area": 3845.2827174308004,
+      "faces": [
+        {
+          "centre": [
+            173.42439080742787,
+            -85.41974612633729,
+            59.28860161991099
+          ],
+          "normal": [
+            -0.3133268940815281,
+            -0.9491677426720615,
+            0.030114011955335782
+          ],
+          "area": 2120.5750411731115,
+          "thickness": 3.999999999999993,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            190.42062803910292,
+            -56.24230524169888,
+            55.84706933978202
+          ],
+          "normal": [
+            0.4100826195843408,
+            -0.8870721251159062,
+            -0.21197945645084276
+          ],
+          "area": 871.3664654969244,
+          "thickness": 4.000000000000011,
+          "source_pair": [
+            3,
+            5
+          ]
+        },
+        {
+          "centre": [
+            183.56361955173435,
+            -69.71335993962042,
+            57.09778936702922
+          ],
+          "normal": [
+            0.6007088951451665,
+            0.7868565103913151,
+            -0.14144134949962717
+          ],
+          "area": 391.7631470672929,
+          "thickness": 4.0000000000001155,
+          "source_pair": [
+            6,
+            9
+          ]
+        },
+        {
+          "centre": [
+            173.47461095007944,
+            -66.60717846265061,
+            60.796053036862745
+          ],
+          "normal": [
+            0.09256250030932492,
+            -0.98940992375127,
+            -0.11180423211574891
+          ],
+          "area": 315.09519999040856,
+          "thickness": 4.000000000000054,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            177.4001484636199,
+            -64.81787168178035,
+            59.60004880425829
+          ],
+          "normal": [
+            -0.9420931668618022,
+            -0.12337322488548035,
+            0.3118325068585013
+          ],
+          "area": 146.4828637030641,
+          "thickness": 4.000000000000063,
+          "source_pair": [
+            3,
+            5
+          ]
+        }
+      ],
+      "topology": {
+        "face_count": 5,
+        "unique_edge_count": 15,
+        "edge_counts": {
+          "boundary": 11,
+          "two_face_interface": 3,
+          "branch_interface": 1
+        },
+        "edge_lengths": {
+          "boundary": 286.35232814026733,
+          "two_face_interface": 90.0,
+          "branch_interface": 30.0
+        },
+        "components_by_shared_edges": 1,
+        "limitation": "Face partition can differ while geometry agrees. Shared-edge connectivity is measured, not inferred from coincidence."
+      }
+    },
+    {
+      "name": "own_mixed_variant_2_0",
+      "parameters": [
+        8.0,
+        1.0,
+        20.0,
+        12.0,
+        false
+      ],
+      "area": 764.0596971510265,
+      "faces": [
+        {
+          "centre": [
+            -1.6976527263135512,
+            -1.6976527263135521,
+            6.0
+          ],
+          "normal": [
+            -0.7071067811865464,
+            -0.7071067811865487,
+            0.0
+          ],
+          "area": 452.3893421169302,
+          "thickness": 1.0,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            12.000000000000085,
+            8.0,
+            6.0
+          ],
+          "normal": [
+            0.0,
+            -1.0,
+            -0.0
+          ],
+          "area": 191.99999999999795,
+          "thickness": 1.0000000000000002,
+          "source_pair": [
+            3,
+            5
+          ]
+        },
+        {
+          "centre": [
+            6.530874187439075,
+            3.918524512463445,
+            6.0
+          ],
+          "normal": [
+            0.8574929257125438,
+            0.5144957554275272,
+            -0.0
+          ],
+          "area": 103.76054405195218,
+          "thickness": 1.0,
+          "source_pair": [
+            6,
+            9
+          ]
+        },
+        {
+          "centre": [
+            3.645058483485956,
+            7.5887353791285115,
+            6.000000000000001
+          ],
+          "normal": [
+            -0.9701425001453319,
+            0.24253562503633277,
+            0.0
+          ],
+          "area": 15.909810982146201,
+          "thickness": 1.0,
+          "source_pair": [
+            3,
+            5
+          ]
+        }
+      ],
+      "topology": {
+        "face_count": 4,
+        "unique_edge_count": 13,
+        "edge_counts": {
+          "boundary": 10,
+          "two_face_interface": 3,
+          "branch_interface": 0
+        },
+        "edge_lengths": {
+          "boundary": 151.34338029929756,
+          "two_face_interface": 36.0,
+          "branch_interface": 0.0
+        },
+        "components_by_shared_edges": 1,
+        "limitation": "Face partition can differ while geometry agrees. Shared-edge connectivity is measured, not inferred from coincidence."
+      }
+    },
+    {
+      "name": "own_mixed_variant_2_1",
+      "parameters": [
+        8.0,
+        1.0,
+        20.0,
+        12.0,
+        true
+      ],
+      "area": 764.0596971510262,
+      "faces": [
+        {
+          "centre": [
+            171.18169411294951,
+            -82.73759925420003,
+            50.73351540550329
+          ],
+          "normal": [
+            -0.3133268940815281,
+            -0.9491677426720615,
+            0.03011401195533579
+          ],
+          "area": 452.38934211692924,
+          "thickness": 1.0000000000000373,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            178.8916071481695,
+            -67.89917380415655,
+            49.302246820047905
+          ],
+          "normal": [
+            0.4100826195843408,
+            -0.8870721251159062,
+            -0.21197945645084276
+          ],
+          "area": 191.99999999999804,
+          "thickness": 0.9999999999999967,
+          "source_pair": [
+            3,
+            5
+          ]
+        },
+        {
+          "centre": [
+            175.89912527743883,
+            -74.00957708074004,
+            49.829317365469
+          ],
+          "normal": [
+            0.520621848584279,
+            0.8467717299129953,
+            -0.10922695728089045
+          ],
+          "area": 103.7605440519506,
+          "thickness": 1.0000000000002431,
+          "source_pair": [
+            6,
+            9
+          ]
+        },
+        {
+          "centre": [
+            171.9318756320377,
+            -72.0676138050405,
+            51.341960406595334
+          ],
+          "normal": [
+            -0.92717917446376,
+            -0.22651443786284686,
+            0.29837893337227883
+          ],
+          "area": 15.90981098214835,
+          "thickness": 1.00000000000012,
+          "source_pair": [
+            3,
+            5
+          ]
+        }
+      ],
+      "topology": {
+        "face_count": 4,
+        "unique_edge_count": 13,
+        "edge_counts": {
+          "boundary": 10,
+          "two_face_interface": 3,
+          "branch_interface": 0
+        },
+        "edge_lengths": {
+          "boundary": 151.34338029929754,
+          "two_face_interface": 36.0,
+          "branch_interface": 0.0
+        },
+        "components_by_shared_edges": 1,
+        "limitation": "Face partition can differ while geometry agrees. Shared-edge connectivity is measured, not inferred from coincidence."
+      }
+    },
+    {
+      "name": "own_mixed_chord_7_0",
+      "parameters": [
+        7.0,
+        1.0,
+        20.0,
+        12.0,
+        false
+      ],
+      "area": 738.6033433682866,
+      "faces": [
+        {
+          "centre": [
+            -1.4854461355243567,
+            -1.4854461355243576,
+            6.0
+          ],
+          "normal": [
+            -0.7071067811865464,
+            -0.7071067811865487,
+            0.0
+          ],
+          "area": 395.84067435231395,
+          "thickness": 0.9999999999999996,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            11.87082869338679,
+            6.999999999999999,
+            6.0
+          ],
+          "normal": [
+            0.0,
+            -1.0,
+            -0.0
+          ],
+          "area": 195.10011135871707,
+          "thickness": 1.0000000000000002,
+          "source_pair": [
+            3,
+            5
+          ]
+        },
+        {
+          "centre": [
+            5.786145618974064,
+            3.345587330172724,
+            5.999999999999999
+          ],
+          "normal": [
+            0.8657042368990155,
+            0.5005558652289402,
+            -0.0
+          ],
+          "area": 88.07244641906729,
+          "thickness": 0.9999999999999997,
+          "source_pair": [
+            6,
+            9
+          ]
+        },
+        {
+          "centre": [
+            1.7869171893418454,
+            6.686031901054893,
+            6.000000000000001
+          ],
+          "normal": [
+            -0.2581988897471378,
+            -0.9660917830793021,
+            0.0
+          ],
+          "area": 43.87444503170403,
+          "thickness": 0.9999999999999996,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            3.385325379251186,
+            6.595233734863758,
+            6.000000000000001
+          ],
+          "normal": [
+            -0.9660917830792088,
+            0.2581988897474872,
+            0.0
+          ],
+          "area": 15.715666206484379,
+          "thickness": 1.0,
+          "source_pair": [
+            3,
+            5
+          ]
+        }
+      ],
+      "topology": {
+        "face_count": 5,
+        "unique_edge_count": 15,
+        "edge_counts": {
+          "boundary": 11,
+          "two_face_interface": 3,
+          "branch_interface": 1
+        },
+        "edge_lengths": {
+          "boundary": 135.10064145721802,
+          "two_face_interface": 36.0,
+          "branch_interface": 12.0
+        },
+        "components_by_shared_edges": 1,
+        "limitation": "Face partition can differ while geometry agrees. Shared-edge connectivity is measured, not inferred from coincidence."
+      }
+    },
+    {
+      "name": "own_mixed_chord_7_05",
+      "parameters": [
+        7.05,
+        1.0,
+        20.0,
+        12.0,
+        false
+      ],
+      "area": 698.1859533241046,
+      "faces": [
+        {
+          "centre": [
+            -1.4960564650638162,
+            -1.4960564650638166,
+            6.0
+          ],
+          "normal": [
+            -0.7071067811865464,
+            -0.7071067811865487,
+            0.0
+          ],
+          "area": 398.6681077405448,
+          "thickness": 0.9999999999999999,
+          "source_pair": [
+            7,
+            8
+          ]
+        },
+        {
+          "centre": [
+            11.877498335551804,
+            7.049999999999999,
+            5.999999999999999
+          ],
+          "normal": [
+            0.0,
+            -1.0,
+            -0.0
+          ],
+          "area": 194.9400399467567,
+          "thickness": 1.0000000000000002,
+          "source_pair": [
+            3,
+            5
+          ]
+        },
+        {
+          "centre": [
+            5.82356661590249,
+            3.374115220366348,
+            6.0
+          ],
+          "normal": [
+            0.8652602361324747,
+            0.5013229735090684,
+            -0.0
+          ],
+          "area": 88.85150340577655,
+          "thickness": 1.0,
+          "source_pair": [
+            6,
+            9
+          ]
+        },
+        {
+          "centre": [
+            3.398737217983594,
+            6.644876103582669,
+            6.000000000000002
+          ],
+          "normal": [
+            -0.9663202545931836,
+            0.2573425063275888,
+            0.0
+          ],
+          "area": 15.726302231026603,
+          "thickness": 1.0,
+          "source_pair": [
+            3,
+            5
+          ]
+        }
+      ],
+      "topology": {
+        "face_count": 4,
+        "unique_edge_count": 13,
+        "edge_counts": {
+          "boundary": 10,
+          "two_face_interface": 3,
+          "branch_interface": 0
+        },
+        "edge_lengths": {
+          "boundary": 140.3644104615268,
+          "two_face_interface": 36.0,
+          "branch_interface": 0.0
+        },
+        "components_by_shared_edges": 1,
+        "limitation": "Face partition can differ while geometry agrees. Shared-edge connectivity is measured, not inferred from coincidence."
+      }
+    }
+  ]
+}

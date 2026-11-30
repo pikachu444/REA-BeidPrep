@@ -146,7 +146,42 @@ thickness. This does not lower the global thickness/width threshold. Authored
 rigid transformations; the 0.5 and 1 mm cases also match original geometry.
 Cylinder/plane angular splitting handles machine-precision tangency before
 `acos`, preventing false narrow bands from disappearing during imprinting.
-Mixed plane/cylinder skins with bend bridges remain under investigation.
+Mixed plane/cylinder groups can retain their constant analytic portions when
+every source face belongs to a reciprocal, parallel-plane or coaxial-cylinder
+pair. Physical openings are retained on the medial support. Source-connected axial free edges can
+receive rational quadratic round bands; existing chord, length and thickness
+admission checks remain effective. The proposed band is also sampled against the
+source solid before construction. Unsupported mixtures stay on the fitting or
+explicit unresolved-region path. These checks are not a continuous coverage
+certificate.
+
+The 0.5 mm minimum edge length, 0.02 mm minimum chord and maximum chord of
+3.625 times thickness are observed original callable defaults. CAD import
+normalizes length units to mm. The last threshold is additionally bracketed by
+authored original inputs; the two dimensional boundaries are not yet bracketed.
+These admission observations are distinct from the exact rational-arc formula.
+Disjoint axial edge fragments are matched separately within each wall pair, so
+splitting a native face does not remove half its bend band. More general branching
+still requires the complex corpus review.
+
+Imprinting carries native face ancestry into output ownership, so a bend band
+retains its source wall and nominal thickness even beside another wall on the
+same cylindrical support. Nine authored original comparisons include different
+radii, thicknesses, heights, rigid transformations and both sides of the round
+band admission boundary. They check geometry, normals, shared topology, source
+ownership, worker output and reopened BREP. General curved junctions, variable
+wall bands and the full original corpus remain open.
+
+Nonrectangular cylindrical walls are intersected with the exact source solid at
+the medial radius. This preserves physical holes while retaining material at rib
+attachments; projecting a single skin’s attachment notches would wrongly remove
+that material. Axial edges represented by the kernel as splines remain eligible
+only when their complete positive-weight control polygon proves a straight
+ordered line. Independent through-window checks retain both the opening and the
+connected bend bands. A seam-window case retains a partial status when another
+proposed band across its opening is correctly refused. The original callable
+produced invalid topology for that authored window input, so its output is not
+accepted as a valid parity reference.
 
 The geometry audit requires interior samples on every face. Narrow trimmed faces
 use denser UV grids, classified inward boundary offsets, then copied tessellation

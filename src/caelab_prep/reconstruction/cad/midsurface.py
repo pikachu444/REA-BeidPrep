@@ -108,6 +108,8 @@ class _Wall:
     normal:np.ndarray|None=None
     constant:float|None=None
     cylinder:Any=None
+    support_faces:tuple[int,...]=()
+    preserve_extent:bool=False
 
 
 class ExtractionCancelled(RuntimeError):pass
@@ -284,6 +286,18 @@ def _group(skins,config,edge_owners=None):
     walls=[]
     for members in groups.values():
         if len(members)<2:continue
+        from .bends import partition_mixed_wall
+        fragments=partition_mixed_wall(skins,members)
+        if fragments is not None:
+            for fragment in fragments:
+                skin=skins[fragment.source]
+                wall=_Wall(len(walls),[fragment.source],[fragment.source],fragment.thickness,fragment.kind,
+                           support_faces=(fragment.opposite,),preserve_extent=True)
+                if fragment.kind=='plane':
+                    wall.normal=skin.normal.copy()
+                    wall.constant=float(np.dot(skin.normal,skin.centre)-fragment.thickness/2)
+                walls.append(wall)
+            continue
         largest=max(members,key=lambda i:skins[i].area)
         n=skins[largest].normal
         if all(skins[i].kind==int(GeomAbs_Plane) and abs(float(np.dot(skins[i].normal,n)))>.999999 for i in members):
@@ -326,7 +340,7 @@ def _group(skins,config,edge_owners=None):
         elif kinds=={int(GeomAbs_Cone)}:
             wall.kind='cone'
         walls.append(wall)
-    paired={i:wall for wall in walls for i in wall.members}
+    paired={i:wall for wall in walls for i in (*wall.members,*wall.support_faces)}
     for i in sorted(eligible-set(paired)):
         skin=skins[i]
         if skin.kind!=int(GeomAbs_Plane) or not skin.hits:continue
@@ -424,6 +438,9 @@ def _plane_face(skin,wall,skins,walls,edges,owners,junctions):
     from OCC.Core.gp import gp_Pnt,gp_Dir,gp_Pln,gp_GTrsf,gp_Mat,gp_XYZ,gp_Trsf,gp_Vec
     from OCC.Core.GeomAbs import GeomAbs_Plane
     from OCC.Core.ShapeFix import ShapeFix_Face
+    if wall.preserve_extent:
+        transform=gp_Trsf();transform.SetTranslation(gp_Vec(*(-skin.normal*wall.thickness/2)))
+        return topods.Face(BRepBuilderAPI_Transform(skin.shape,transform,True).Shape())
     n=skin.normal;m=wall.normal;dot=float(np.dot(m,n))
     if abs(dot)<.1:raise ValueError('unstable planar medial projection')
     matrix=np.eye(3)-np.outer(n,m)/dot+np.outer(n,n)
@@ -496,20 +513,28 @@ def _plane_face(skin,wall,skins,walls,edges,owners,junctions):
     return fixed.Face()
 
 
-def _cylinder_face(wall,skins,walls,edges,owners):
+def _cylinder_face(wall,skins,walls,edges,owners,solid=None):
     from OCC.Core.Geom import Geom_CylindricalSurface
     from OCC.Core.BRepBuilderAPI import BRepBuilderAPI_MakeFace
     from OCC.Core.BRepTools import breptools
     from OCC.Core.TopAbs import TopAbs_EDGE
     from OCC.Core.TopExp import TopExp_Explorer
     from OCC.Core.BRepAdaptor import BRepAdaptor_Curve
-    source=skins[max(wall.members,key=lambda i:skins[i].area)]
+    from .curved_trims import has_nonrectangular_trims,clip_cylinder_to_solid
+    source=skins[max(wall.sources if wall.preserve_extent else wall.members,key=lambda i:skins[i].area)]
     cylinder=source.adaptor.Cylinder();axis=_point(cylinder.Axis().Direction());origin=_point(cylinder.Location())
-    cylinders=[skins[i].adaptor.Cylinder() for i in wall.members]
+    cylinders=[skins[i].adaptor.Cylinder() for i in (*wall.members,*wall.support_faces)]
     if any(abs(float(np.dot(_point(c.Axis().Direction()),axis)))<.999999 for c in cylinders):raise ValueError('non-coaxial cylinder pair')
     radius=(min(c.Radius() for c in cylinders)+max(c.Radius() for c in cylinders))/2
     cylinder.SetRadius(radius);wall.cylinder=cylinder
     u0,u1,v0,v1=breptools.UVBounds(source.shape)
+    preserve_trims=any(has_nonrectangular_trims(skins[i].shape) for i in (*wall.members,*wall.support_faces))
+    if wall.preserve_extent:
+        maker=BRepBuilderAPI_MakeFace(Geom_CylindricalSurface(cylinder),u0,u1,v0,v1,1e-7)
+        if not maker.IsDone():raise ValueError('analytic cylindrical wall fragment could not be offset')
+        faces=clip_cylinder_to_solid(maker.Face(),solid) if preserve_trims else [maker.Face()]
+        if not faces:raise ValueError('Cylindrical wall contains no remaining material faces')
+        return faces
     it=TopExp_Explorer(source.shape,TopAbs_EDGE)
     endpoints=[v0,v1]
     while it.More():
@@ -554,7 +579,8 @@ def _cylinder_face(wall,skins,walls,edges,owners):
     for first,last in zip(levels,levels[1:]):
         face=BRepBuilderAPI_MakeFace(Geom_CylindricalSurface(cylinder),first,last,min(endpoints),max(endpoints),1e-7)
         if not face.IsDone():raise ValueError('cylindrical medial face failed')
-        faces.append(face.Face())
+        faces.extend(clip_cylinder_to_solid(face.Face(),solid) if preserve_trims else [face.Face()])
+    if not faces:raise ValueError('Cylindrical wall contains no remaining trimmed faces')
     return faces
 
 
@@ -619,18 +645,27 @@ def _offset_face(skin,wall):
     return _faces(converted)
 
 
-def _imprint(faces,tolerance):
+def _imprint(faces,tolerance,history=None):
     from OCC.Core.BOPAlgo import BOPAlgo_Builder
-    from OCC.Core.TopTools import TopTools_ListOfShape
+    from OCC.Core.TopTools import TopTools_ListOfShape,TopTools_ListIteratorOfListOfShape
     from OCC.Core.BRep import BRep_Builder
     from OCC.Core.TopoDS import TopoDS_Compound
-    if len(faces)==1:return faces[0]
+    if len(faces)==1:
+        if history is not None:history.append((faces[0],0))
+        return faces[0]
     arguments=TopTools_ListOfShape()
     for face in faces:arguments.Append(face)
     op=BOPAlgo_Builder();op.SetArguments(arguments);op.SetFuzzyValue(tolerance);op.SetRunParallel(False);op.Perform()
     if op.HasErrors():raise ValueError('mid-surface intersection/imprinting failed')
     shape=op.Shape()
     if shape.IsNull():raise ValueError('imprinting returned an empty shape')
+    if history is not None:
+        for index,face in enumerate(faces):
+            history.append((face,index))
+            iterator=TopTools_ListIteratorOfListOfShape(op.Modified(face))
+            while iterator.More():
+                child=iterator.Value();iterator.Next()
+                history.extend((part,index) for part in _faces(child))
     return shape
 
 
@@ -699,9 +734,12 @@ def extract_midsurface(shape,config=None,cancel:Callable[[],bool]|None=None):
     _sample_walls(shape,skins,config,deadline,cancel)
     edges,owners=_edge_adjacency(skins)
     walls=_group(skins,config,owners);result.wall_count=len(walls);result.timing['sampling_seconds']=time.monotonic()-started
-    mapping={i:wall.index for wall in walls for i in wall.members}
+    mapping=defaultdict(set)
+    for wall in walls:
+        for index in (*wall.members,*wall.support_faces):mapping[index].add(wall.index)
     for skin in skins:
-        result.source_face_audit.append({'index':skin.index,'surface_type':skin.kind,'area':skin.area,'normal_ray_hits':len(skin.hits),'normal_ray_samples':skin.sample_count,'ray_kernel_fallbacks':skin.ray_kernel_fallbacks,'median_thickness':skin.thickness if math.isfinite(skin.thickness) else None,'wall_id':mapping.get(skin.index),'classification':'paired_wall_skin' if skin.index in mapping else 'unpaired_requires_cap_or_transition_audit'})
+        wall_ids=sorted(mapping.get(skin.index,()))
+        result.source_face_audit.append({'index':skin.index,'surface_type':skin.kind,'area':skin.area,'normal_ray_hits':len(skin.hits),'normal_ray_samples':skin.sample_count,'ray_kernel_fallbacks':skin.ray_kernel_fallbacks,'median_thickness':skin.thickness if math.isfinite(skin.thickness) else None,'wall_id':wall_ids[0] if len(wall_ids)==1 else None,'wall_ids':wall_ids,'classification':('shared_wall_support' if len(wall_ids)>1 else 'paired_wall_skin') if wall_ids else 'unpaired_requires_cap_or_transition_audit'})
     fallback_count=sum(skin.ray_kernel_fallbacks for skin in skins)
     if fallback_count:result.diagnostics.append(f'{fallback_count} failed trimmed-face ray intersections were recovered by exact support intersections and face trim classification.')
     built=[];built_walls=[]
@@ -709,7 +747,7 @@ def extract_midsurface(shape,config=None,cancel:Callable[[],bool]|None=None):
     cylinder_faces={}
     for wall in walls:
         if wall.kind=='cylinder':
-            try:cylinder_faces[wall.index]=_cylinder_face(wall,skins,walls,edges,owners)
+            try:cylinder_faces[wall.index]=_cylinder_face(wall,skins,walls,edges,owners,shape)
             except (ValueError,RuntimeError):pass
     for wall in walls:
         _check_deadline(deadline,cancel)
@@ -719,7 +757,7 @@ def extract_midsurface(shape,config=None,cancel:Callable[[],bool]|None=None):
                     face=_plane_face(skins[index],wall,skins,walls,edges,owners,result.junctions)
                     built.append(face);built_walls.append(wall)
             elif wall.kind=='cylinder':
-                faces=cylinder_faces[wall.index] if wall.index in cylinder_faces else _cylinder_face(wall,skins,walls,edges,owners)
+                faces=cylinder_faces[wall.index] if wall.index in cylinder_faces else _cylinder_face(wall,skins,walls,edges,owners,shape)
                 built.extend(faces);built_walls.extend([wall]*len(faces))
             elif wall.kind=='cone':
                 built.append(_cone_face(wall,skins));built_walls.append(wall)
@@ -757,7 +795,16 @@ def extract_midsurface(shape,config=None,cancel:Callable[[],bool]|None=None):
         return result
     bridges,bridge_owners=_step_bridges(built,built_walls,config.sewing_tolerance)
     built.extend(bridges);built_walls.extend(bridge_owners)
-    result.shape=_imprint(built,config.sewing_tolerance)
+    from .bends import bend_bridges
+    def check_bend_work():
+        _check_deadline(deadline,cancel)
+        return False
+    bridges,bridge_owners,unresolved=bend_bridges(built,built_walls,skins,owners,shape,config.sewing_tolerance,cancel=check_bend_work)
+    built.extend(bridges);built_walls.extend(bridge_owners)
+    for a,b,reason in unresolved:
+        indices=sorted(set(a.members+b.members));centre=np.mean([skins[i].centre for i in indices],axis=0)
+        result.regions.append(OmittedRegion(indices,reason,sum(skins[i].area for i in indices),tuple(centre)))
+    history=[];result.shape=_imprint(built,config.sewing_tolerance,history)
     for face in _faces(result.shape):
         props=GProp_GProps();brepgprop.SurfaceProperties(face,props);centre=_point(props.CentreOfMass());adaptor=BRepAdaptor_Surface(face)
         def distance(w):
@@ -771,8 +818,9 @@ def extract_midsurface(shape,config=None,cancel:Callable[[],bool]|None=None):
             vertex=BRepBuilderAPI_MakeVertex(gp_Pnt(*centre)).Vertex()
             return min((BRepExtrema_DistShapeShape(vertex,source).Value() for source,owner in zip(built,built_walls) if owner.index==w.index),default=math.inf)
         candidates=[w for w in built_walls if (w.kind=='plane' and adaptor.GetType()==GeomAbs_Plane) or (w.kind=='cylinder' and adaptor.GetType()==GeomAbs_Cylinder) or w.kind in ('offset','fitted')]
-        wall=min(candidates or built_walls,key=distance)
-        result.faces.append(MidFace(face,wall.index,wall.thickness,tuple(wall.members)))
+        exact_owners={built_walls[index].index:built_walls[index] for child,index in history if child.IsSame(face)}
+        wall=next(iter(exact_owners.values())) if len(exact_owners)==1 else min(candidates or built_walls,key=distance)
+        result.faces.append(MidFace(face,wall.index,wall.thickness,tuple(dict.fromkeys((*wall.members,*wall.support_faces)))))
     from .thickness import analytic_constant_thickness,planar_variable_supports
     field_walls={info['wall_id'] for info in result.thickness_field_info}
     for face in result.faces:
