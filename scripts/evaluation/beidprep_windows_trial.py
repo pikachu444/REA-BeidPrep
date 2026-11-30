@@ -23,7 +23,7 @@ from windows_public_inputs import (APPLICATION_SHA256, INSTALLER_SHA256, INSTALL
 OUT = Path('evaluation-output/original').resolve()
 RESULT = {'application': 'BeidPrep 2.0.1-beta', 'steps': {}, 'full_product_equivalence': False,
           'credentials_entered': False, 'system_clock_changed': False,
-          'scope': 'Normal public application launch, full Tutorial12 native model import, project save/reopen and native export.'}
+          'scope': 'Normal public application launch, full Tutorial12 native model import, project save/reopen/native export, and actual Fibre calibration form observation.'}
 PIDS = set()
 
 
@@ -86,7 +86,9 @@ def snapshot(name, main=None):
         with contextlib.suppress(Exception):
             for child in window.descendants()[:1500]:
                 entry['controls'].append({'name': child.window_text(), 'type': child.element_info.control_type,
-                    'class': child.class_name(), 'visible': child.is_visible(), 'enabled': child.is_enabled()})
+                    'class': child.class_name(), 'visible': child.is_visible(), 'enabled': child.is_enabled(),
+                    'automation_id': getattr(child.element_info, 'automation_id', ''),
+                    'rectangle': str(child.rectangle()), 'parent_name': child.parent().window_text()[:160]})
         observations.append(entry)
     write_json(OUT / (name + '-controls.json'), observations)
     if main is None:
@@ -213,6 +215,50 @@ def export_model(main, base):
     return target
 
 
+def observe_fibre_inputs(main):
+    """Follow the public Tutorial12 entry and capture the actual calibration form."""
+    main.set_focus()
+    click_observed(r'Model', kind='MenuItem')
+    time.sleep(.5)
+    snapshot('07-model-menu', main)
+    pattern = r'Fibre(?:\s+module)?(?:\s+Pro\+)?(?:\.{3}|…)?'
+    if not click_observed(pattern, kind='MenuItem', required=False):
+        click_observed(pattern, kind='Button')
+    time.sleep(1)
+    snapshot('08-fibre-part', main)
+    # The public Tutorial12 deck labels its one solid specimen "test bar".
+    cells = [c for c in controls() if c.element_info.control_type in {'DataItem', 'Text', 'ListItem'}
+             and c.window_text().strip().lower() == 'test bar']
+    if len(cells) != 1:
+        raise RuntimeError(f'Fibre panel did not expose one public test bar row: {len(cells)}')
+    cells[0].click_input()
+    click_observed(r'Next(?:\s*[→›»])?')
+    time.sleep(.5)
+    snapshot('09-fibre-material', main)
+    pattern = r'Calibrate a new material'
+    if not click_observed(pattern, kind='RadioButton', required=False):
+        click_observed(pattern, kind='Button')
+    time.sleep(.5)
+    snapshot('10-fibre-calibration-inputs', main)
+    RESULT['steps']['fibre_calibration_inputs'] = {'status':'actual_form_observed',
+        'calibration_run':False, 'mapping_run':False, 'fibre_export_run':False}
+
+
+def close_application(main, process):
+    """Close normally before testing a fresh launch; force-stop is cleanup only."""
+    main.post_message(0x0010)  # WM_CLOSE uses the application's ordinary close handler.
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        if not owned_windows('win32'):
+            process.wait(timeout=10)
+            PIDS.clear()
+            RESULT['steps']['normal_close'] = {'status':'passed'}
+            return
+        time.sleep(.2)
+    snapshot('normal-close-unresolved', main)
+    raise RuntimeError('The normal application close did not finish; observation preserved')
+
+
 def stop(process):
     owned_windows()  # Refresh ordinary child-process ownership before shutdown.
     for pid in sorted(PIDS, reverse=True):
@@ -275,7 +321,7 @@ def main():
             fill_file_dialog(window, saved); wait_file(saved)
             RESULT['steps']['save_project'] = {'status': 'passed', 'bytes': saved.stat().st_size, 'sha256': digest(saved)}
             snapshot('05-saved-project', window)
-            stop(process)
+            close_application(window, process)
             process = subprocess.Popen([str(executable)], cwd=executable.parent, env=env, stdout=stream, stderr=subprocess.STDOUT)
             PIDS.add(process.pid); window = find_main()
             accept_standard_onboarding(window)
@@ -285,6 +331,7 @@ def main():
             assert mesh_inventory(reopened) == expected
             RESULT['steps']['reopen_export'] = {'status': 'passed', 'inventory': mesh_inventory(reopened), 'sha256': digest(reopened)}
             snapshot('06-reopened-project', window)
+            observe_fibre_inputs(window)
         RESULT['status'] = 'passed_document_workflow'
         return 0
     except Exception as exc:

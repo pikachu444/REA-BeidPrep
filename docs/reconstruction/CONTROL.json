@@ -16,7 +16,7 @@
     "native_bcc": "60 product_tier/beta_status/ship_key functions remain unmodeled; commercial licensing not substituted",
     "native_ghidra": "headless full native inventories and decompilation used for semantic analysis",
     "native_execution": "Unicorn plus W^X same-CPU PE numeric calls; whole smoothing, quad, raw Delaunay, constrained-recovery stages observed",
-    "windows_application": "Unmodified2.0.1-beta actual Qt main window and Mesa viewport launched on standard Windows2022; first-use onboarding observed. Full original model import/export/archive workflow remains pending; no licence/key/clock modification."
+    "windows_application": "Unmodified2.0.1-beta actual Windows2022 Qt main GUI imported8417nodes/6080solids, exported native deck, saved.beid and reopened in fresh process then re-exported with unchanged native mesh data. Run46447038771. Original full Fibre/material calibration flow and whole-product throughput remain open."
   },
   "completion_requires": [
     "every documented feature retains a corresponding implementation and original-input comparison",
@@ -81,10 +81,10 @@
       "Open result viewer follows committed growing cache without reopen; current inspected frame/field/camera/probe retained unless Follow latest selected. Final 61-frame replay and actual 30-frame Engine run completed."
     ],
     "unresolved": [
-      "Original full model workflow and same-platform whole-product performance remain unverified. Replica Windows full6080 workflow succeeded; patched Netgen Windows source installation remains under active execution.",
+      "Original full Fibre workflow and same-platform whole-product performance remain unverified. Replica Windows full6080 workflow and CAD installation succeeded. Patched Netgen Windows source installation remains under active execution.",
       "Public fibre load/failure response does not agree with the original.",
       "All eight recent complex public CAD inputs remain partial and differ from original geometry/normal/seam comparisons. New mixed-bend path is held locally while through-window trim and disjoint branch defects are fixed.",
-      "Restoring a missing face in an otherwise meshed PART is implemented. Complete empty-PART UI discovery and authoritative changed-CAD-source detection are in working changes.",
+      "Deleted faces and completely empty CAD PARTs now restore into their existing PARTs and preserve assigned material/property cards; archived current geometry is checked. Automation replacement-review continuation remains a separate open workflow.",
       "Large engineering-model capacity/performance is not established across the entire product."
     ],
     "platform_observations": {
@@ -94,9 +94,10 @@
       "replica_tutorial": "6080 mapped elements, 69-group complete export, cancellation preserves files, project and native deck reopened; actual Windows job succeeded",
       "cad_new_install": "PythonOCC installed into a new isolated Windows environment; public STEP trim, Undo/Redo and source-independent archive reopen succeeded",
       "visible_native_viewport": "Verified on actual Windows desktop/native-window captures in run46444641071: complete specimen, weld lines and calibration curves visible. QWidget.grab black child was a capture limitation.",
-      "original_application": "Unmodified actual main Qt window launched with original Pro+ beta title; first-use EULA onboarding observed and handling added. Full model workflow still pending.",
-      "cross_platform_numeric": "All6080 mapped float32 tensors identical; Engine byte-identical. Starter41083lines align; MAT/FAIL/ORTHO numeric differences within atol1e-10/rtol1e-10 (max relative9.89e-13)."
+      "original_application": "Actual normal UI full Tutorial12 model import/export, native project save and fresh-process reopen/re-export succeeded in run46447038771. Export hashes match before/after reopen; node/element data match public source. Fibre calibration/mapping GUI observation continues.",
+      "cross_platform_numeric": "All6080 mapped float32 tensors identical; Engine byte-identical. Starter41083lines align; MAT/FAIL/ORTHO numeric differences within atol1e-10/rtol1e-10 (max relative9.89e-13).",
+      "windows_cad_visual": "Fresh PythonOCC install and public STEP trim/Undo/Redo/archive reopen passed in run46446424089; actual desktop, native window and VTK screenshots show the trimmed solid."
     }
   },
-  "original_windows_model_workflow_verified": false
+  "original_windows_model_workflow_verified": true
 }
