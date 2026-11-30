@@ -42,7 +42,8 @@ def isolated_environment(executable, mesa):
     for name in ('PYTHONPATH', 'PYTHONHOME', 'PYTHONUSERBASE', 'QT_PLUGIN_PATH',
                  'QT_QPA_PLATFORM_PLUGIN_PATH', 'VTK_DEFAULT_OPENGL_WINDOW'):
         env.pop(name, None)
-    windows = Path(env['SystemRoot'])
+    # os.environ is case-insensitive on Windows; its copied plain dict is not.
+    windows = Path(env['SYSTEMROOT'])
     env['PATH'] = os.pathsep.join(map(str, (executable.parent, mesa, windows / 'System32', windows)))
     env.update(QT_QPA_PLATFORM='windows', QT_OPENGL='software', GALLIUM_DRIVER='llvmpipe',
                QT_OPENGL_DLL=str(mesa / 'opengl32.dll'), PYTHONNOUSERSITE='1')

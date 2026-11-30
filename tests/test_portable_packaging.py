@@ -19,6 +19,19 @@ builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
 
 
+def test_windows_bundle_launch_uses_copied_uppercase_system_root(tmp_path, monkeypatch):
+    workflow_path = Path(__file__).parents[1] / 'scripts/packaging/windows_bundle_workflow.py'
+    monkeypatch.setattr(sys, 'path', list(sys.path))
+    workflow = runpy.run_path(str(workflow_path))
+    monkeypatch.setattr(builder.os, 'environ', {'SYSTEMROOT': str(tmp_path / 'Windows'),
+                                              'PYTHONPATH': 'foreign source', 'PATH': 'foreign dlls'})
+    executable = tmp_path / 'bundle/beidprep-replica.exe'; mesa = tmp_path / 'runner-mesa'
+    environment = workflow['isolated_environment'](executable, mesa)
+    assert environment['SYSTEMROOT'] == str(tmp_path / 'Windows')
+    assert str(tmp_path / 'Windows/System32') in environment['PATH'].split(builder.os.pathsep)
+    assert 'foreign' not in environment['PATH'] and 'PYTHONPATH' not in environment
+
+
 def test_committed_snapshot_contains_frozen_geometry_installer_assets(tmp_path):
     import io
     import tarfile
