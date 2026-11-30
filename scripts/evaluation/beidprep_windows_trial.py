@@ -23,7 +23,7 @@ from windows_public_inputs import (APPLICATION_SHA256, INSTALLER_SHA256, INSTALL
 OUT = Path('evaluation-output/original').resolve()
 RESULT = {'application': 'BeidPrep 2.0.1-beta', 'steps': {}, 'full_product_equivalence': False,
           'credentials_entered': False, 'system_clock_changed': False,
-          'scope': 'Normal public application launch, full Tutorial12 native model import, project save/reopen/native export, and actual Fibre calibration form observation.'}
+          'scope': 'Normal public application launch, full Tutorial12 native model import, project save/reopen/native export, and normal three-curve Fibre calibration/full-part mapping.'}
 PIDS = set()
 
 
@@ -215,8 +215,100 @@ def export_model(main, base):
     return target
 
 
-def observe_fibre_inputs(main):
-    """Follow the public Tutorial12 entry and capture the actual calibration form."""
+def fibre_controls(kind=None):
+    return [c for c in controls(kind)
+            if c.element_info.automation_id.startswith('QApplication.fibre_panel.')]
+
+
+def reveal_fibre_control(control):
+    """Scroll the real clipped Qt form before using an actual input click."""
+    from pywinauto import mouse
+    viewports = [c for c in fibre_controls('Group') if c.element_info.automation_id ==
+                 'QApplication.fibre_panel.QScrollArea.qt_scrollarea_viewport']
+    if not viewports:
+        return
+    viewport = viewports[0]
+    bars = [c for c in fibre_controls('ScrollBar') if c.element_info.automation_id ==
+            'QApplication.fibre_panel.QScrollArea.qt_scrollarea_vcontainer.QScrollBar']
+    for _ in range(20):
+        target, bounds = control.rectangle(), viewport.rectangle()
+        if target.top >= bounds.top + 3 and target.bottom <= bounds.bottom - 3:
+            return
+        delta = (target.top + target.bottom - bounds.top - bounds.bottom) / 2
+        try:
+            value = bars[0].iface_range_value
+            value.SetValue(max(value.CurrentMinimum, min(value.CurrentMaximum, value.CurrentValue + delta)))
+        except Exception:
+            mouse.scroll(coords=(bounds.right - 25, (bounds.top + bounds.bottom) // 2),
+                         wheel_dist=-3 if delta > 0 else 3)
+        time.sleep(.15)
+    raise RuntimeError('Could not reveal the requested Fibre input inside its actual scroll viewport')
+
+
+def fibre_row_control(label_pattern, kind):
+    labels = [c for c in fibre_controls('Text')
+              if re.search(label_pattern, c.window_text().split('\n')[0], re.I)]
+    matches = []
+    for label in labels:
+        left = label.rectangle()
+        for control in fibre_controls(kind):
+            right = control.rectangle()
+            if right.left >= left.right - 4 and abs((right.top + right.bottom - left.top - left.bottom) / 2) <= max(18, left.height()/2):
+                matches.append(control)
+    if len(matches) != 1:
+        raise RuntimeError(f'Expected one {kind} beside {label_pattern!r}; found {len(matches)}')
+    return matches[0]
+
+
+def select_fibre_combo(main, label, choice_pattern, name):
+    combo = fibre_row_control(label, 'ComboBox')
+    reveal_fibre_control(combo)
+    combo.click_input()
+    time.sleep(.25)
+    snapshot('12-choice-' + name, main)
+    choices = []
+    for kind in ('ListItem', 'DataItem', 'Text'):
+        choices = [c for c in controls(kind) if re.search(choice_pattern, c.window_text(), re.I)]
+        if choices:
+            break
+    if len(choices) != 1:
+        raise RuntimeError(f'Expected one visible choice for {label!r}: {choice_pattern!r}; found {len(choices)}')
+    chosen = choices[0].window_text()
+    choices[0].click_input()
+    time.sleep(.2)
+    RESULT['steps'].setdefault('fibre_input_choices', {})[name] = chosen
+
+
+def expand_fibre_section(suffix):
+    sections = [c for c in fibre_controls('Button') if c.element_info.automation_id.endswith('.' + suffix)]
+    for section in sections:
+        if any(c.window_text() == '[+]' for c in section.descendants(control_type='Text')):
+            reveal_fibre_control(section)
+            section.click_input()
+            time.sleep(.2)
+
+
+def load_fibre_file(main, label, path, name):
+    button = fibre_row_control(label, 'Button')
+    reveal_fibre_control(button)
+    button.click_input()
+    fill_file_dialog(main, path)
+    time.sleep(.5)
+    snapshot('13-loaded-' + name, main)
+
+
+def wait_fibre_button(pattern, *, timeout):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        found = [c for c in fibre_controls('Button') if re.fullmatch(pattern, c.window_text(), re.I)]
+        if len(found) == 1:
+            return found[0]
+        time.sleep(.3)
+    raise RuntimeError(f'The original Fibre operation did not enable {pattern!r}')
+
+
+def observe_fibre_inputs(main, root):
+    """Run the public three-curve calibration and full specimen mapping through UI."""
     main.set_focus()
     click_observed(r'Model', kind='MenuItem')
     time.sleep(.5)
@@ -246,20 +338,56 @@ def observe_fibre_inputs(main):
         click_observed(pattern, kind='Button')
     time.sleep(.5)
     snapshot('10-fibre-calibration-inputs', main)
-    options = []
-    for combo in controls('ComboBox'):
-        entry = {'automation_id': combo.element_info.automation_id,
-                 'rectangle': str(combo.rectangle()), 'name': combo.window_text()}
-        try:
-            entry['choices'] = combo.texts()
-        except Exception as exc:
-            entry['observation_error'] = str(exc)
-        finally:
-            with contextlib.suppress(Exception): combo.collapse()
-        options.append(entry)
-    write_json(OUT / '11-fibre-combo-options.json', options)
-    RESULT['steps']['fibre_calibration_inputs'] = {'status':'actual_form_observed',
-        'calibration_run':False, 'mapping_run':False, 'fibre_export_run':False}
+    for label, choice, name in (
+        (r'^Matrix$', r'\bPA6\b', 'matrix'),
+        (r'^Fibre$', r'^glass', 'fibre'),
+        (r'^Fibre content', r'^50(?:\s*(?:wt\s*)?%)?$', 'weight'),
+        (r'^Moisture state', r'^dry', 'moisture'),
+        (r'^Specimen type', r'plate', 'specimen'),
+        (r'^Strain measurement', r'extensometer', 'measurement'),
+        (r'^Strain in the files', r'percent|%', 'strain_unit'),
+        (r'^Stress.strain in the files', r'engineering', 'stress_measure'),
+    ):
+        select_fibre_combo(main, label, choice, name)
+    temperature = fibre_row_control(r'^Test temperature', 'Edit')
+    reveal_fibre_control(temperature)
+    temperature.set_edit_text('23')
+    load_fibre_file(main, r'^0° curve', root / 'curves/PA6_GF50_00deg.csv', 'curve-00')
+    expand_fibre_section('fold_rec')
+    load_fibre_file(main, r'^45° curve', root / 'curves/PA6_GF50_45deg.csv', 'curve-45')
+    load_fibre_file(main, r'^90° curve', root / 'curves/PA6_GF50_90deg.csv', 'curve-90')
+    snapshot('14-calibration-ready', main)
+    calibrate = wait_fibre_button(r'Calibrate and add to library', timeout=10)
+    reveal_fibre_control(calibrate)
+    started = time.monotonic()
+    calibrate.click_input()
+    next_step = wait_fibre_button(r'Next: Orientation', timeout=120)
+    RESULT['steps']['fibre_calibration'] = {'status':'completed_through_normal_ui',
+        'elapsed_s':time.monotonic()-started, 'curves_degrees':[0,45,90],
+        'displayed_results':[c.window_text() for c in fibre_controls('Text')
+                             if '.card.' in c.element_info.automation_id]}
+    snapshot('15-calibrated-material', main)
+    next_step.click_input()
+    time.sleep(.5)
+    snapshot('16-orientation-inputs', main)
+    load_fibre_file(main, r'^(?:Moldflow )?mesh|^Patran', root / 'moldflow/plate_mesh.pat', 'pat')
+    load_fibre_file(main, r'^(?:Fibre )?orientation(?: result)?', root / 'moldflow/orientation_4009.xml', 'xml')
+    expand_fibre_section('fold_rec')
+    expand_fibre_section('fold_opt')
+    load_fibre_file(main, r'^Weld.line', root / 'moldflow/weld_lines_1722.nod', 'weld')
+    mapping = wait_fibre_button(r'Map onto this part', timeout=10)
+    reveal_fibre_control(mapping)
+    started = time.monotonic()
+    mapping.click_input()
+    next_step = wait_fibre_button(r'Next: Export(?: for solver)?', timeout=180)
+    RESULT['steps']['fibre_mapping'] = {'status':'completed_through_normal_ui',
+        'elapsed_s':time.monotonic()-started, 'public_target_solids':6080,
+        'displayed_results':[c.window_text() for c in fibre_controls('Text')]}
+    snapshot('17-mapped-fibre', main)
+    next_step.click_input()
+    time.sleep(.5)
+    snapshot('18-fibre-export-controls', main)
+    RESULT['steps']['fibre_export'] = {'status':'controls_observed_export_not_yet_run'}
 
 
 def close_application(main, process):
@@ -358,8 +486,8 @@ def main():
             window.set_focus(); window.type_keys('^o', set_foreground=True)
             fill_file_dialog(window, source); time.sleep(5)
             snapshot('06a-opened-native-for-fibre', window)
-            observe_fibre_inputs(window)
-        RESULT['status'] = 'passed_document_workflow'
+            observe_fibre_inputs(window, tutorial_root / '12_Fibre_module')
+        RESULT['status'] = 'passed_document_calibration_mapping_export_pending'
         return 0
     except Exception as exc:
         RESULT.update(status='incomplete', error=str(exc))
