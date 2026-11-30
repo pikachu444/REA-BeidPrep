@@ -9,6 +9,7 @@ on:
       - 'scripts/evaluation/solver_tutorial12_linux.json'
       - 'src/caelab_prep/reconstruction/runtime_install.py'
       - 'src/caelab_prep/reconstruction/runner/_windows.py'
+      - 'src/caelab_prep/reconstruction/runner/service.py'
 
 permissions:
   contents: read

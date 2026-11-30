@@ -353,7 +353,9 @@ class RunService:
         stage = {"name": phase,"run_number":run_number if phase=="engine" else 0,"input":argv[argv.index("-i")+1], "argv": argv, "state": "running", "started_at": _now(), "log": log.name}
         self._save(stages=[*self._record["stages"], stage])
         with log.open("wb") as stream:
-            flags = subprocess.CREATE_SUSPENDED if os.name == "nt" else 0
+            # Win32 CREATE_SUSPENDED is not exported by Python's subprocess.
+            # Keep the solver suspended until its Job Object owns the process.
+            flags = 0x00000004 if os.name == "nt" else 0
             self._process = subprocess.Popen(argv, cwd=folder, env=runtime_environment(request), stdin=subprocess.DEVNULL,
                                              stdout=stream, stderr=subprocess.STDOUT, start_new_session=os.name != "nt", creationflags=flags)
             if os.name == "nt":
