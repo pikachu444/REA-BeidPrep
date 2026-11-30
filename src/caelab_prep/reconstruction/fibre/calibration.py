@@ -222,22 +222,20 @@ class CalibratedMaterial:
         if check_cancelled:
             check_cancelled()
         if self.request.profile:
-            # Layer fractions and all three supplied eigenvalues define this
-            # reference. The fitted-profile thickness parameter must not replace
-            # an explicit layer's transverse orientation (or create an invalid
-            # spectrum for an isotropic/weakly aligned supplied profile).
-            reference_lam = sum(
-                w * np.linalg.eigvalsh(tensor)[::-1]
-                for w, tensor in self.request.profile
-            )
+            # Profiles share the specimen coordinate frame used in calibration.
+            # Average tensors before finding principal values: averaging each
+            # layer's ordered values would erase transverse layers (equal 0/90
+            # layers would incorrectly look like one fully aligned layer).
+            reference_tensor = sum(w * np.asarray(tensor, float) for w, tensor in self.request.profile)
         else:
             core = self.candidate.core_fraction
             reference_a11 = (1 - core) * self.candidate.alignment + core * 0.15
-            reference_lam = np.sort(
+            reference_tensor = np.diag(
                 [reference_a11,
                  1 - reference_a11 - self.request.thickness_alignment,
                  self.request.thickness_alignment]
-            )[::-1]
+            )
+        reference_lam = np.linalg.eigvalsh(reference_tensor)[::-1]
         reference_a11 = float(reference_lam[0])
         reference_material = constants_from_stiffness(
             oriented_stiffness(self.ud_stiffness, np.diag(reference_lam)), self.density
@@ -361,23 +359,36 @@ def calibrate(request):
         )
         candidates.append(candidate)
 
-    if len(angles) == 1:
+    if request.profile:
+        # A supplied profile remains the specimen model for every curve set.
+        # Additional measured directions constrain the same constituent fit;
+        # they must not silently replace the profile with fitted skin/core layers.
+        def profile_parameters(log_value):
+            value = np.exp(log_value)
+            if request.fit_matrix_modulus:
+                return (8.0 if request.recycled else 15.0), value
+            return value, request.matrix.young[0]
+
+        def profile_error(log_value):
+            aspect, em = profile_parameters(log_value)
+            prediction = evaluate(None, aspect, 1, em)[1]
+            residual = np.log([prediction[angle] / observed[angle] for angle in angles])
+            return float(residual @ residual)
+
         fit = minimize_scalar(
-            lambda logar: np.log(
-                evaluate(None, np.exp(logar), 1, request.matrix.young[0])[1][0]
-                / observed[0]
-            )
-            ** 2,
-            bounds=(np.log(1.5), np.log(500)),
+            profile_error,
+            bounds=(np.log(20), np.log(20000)) if request.fit_matrix_modulus
+                   else (np.log(1.5), np.log(500)),
             method="bounded",
             options={"xatol": 1e-9},
         )
+        aspect, em = profile_parameters(fit.x)
         add(
             "explicit specimen profile",
             None,
-            np.exp(fit.x),
+            aspect,
             1,
-            request.matrix.young[0],
+            em,
             0,
         )
     else:

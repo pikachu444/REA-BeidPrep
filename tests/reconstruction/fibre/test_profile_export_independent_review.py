@@ -67,13 +67,13 @@ def test_valid_explicit_profiles_retain_all_eigenvalues_and_export(tmp_path, spe
 
 
 def test_layer_profile_weights_and_thickness_are_not_replaced_by_fit_parameter():
-    # Rotated layers retain their ordered spectra; the explicit tensors, not
-    # the fitted-profile a33 parameter, define this reference distribution.
+    # Layers share a global frame: average their tensors before extracting the
+    # spectrum. The fitted-profile a33 parameter must not replace these values.
     first = np.diag([.55, .30, .15])
     second = np.diag([.20, .70, .10])
     profile = ((.25, first), (.75, second))
     material = calibrated_profile(profile)
-    expected = np.array([.6625, .225, .1125])
+    expected = np.array([.6, .2875, .1125])
     original = material.element_properties(np.array([first, second]))
     assert original['failure_reference_spectrum'] == pytest.approx(expected)
     changed = replace(material, request=replace(material.request, thickness_alignment=.2))

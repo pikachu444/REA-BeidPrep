@@ -44,11 +44,19 @@ def request(angles=(0, 45, 90)):
     )
 
 
-def test_three_direction_microstructure_fit_and_element_materials():
-    result = calibrate(request())
+@pytest.mark.parametrize('explicit_profile', [True, False])
+def test_three_direction_microstructure_fit_and_element_materials(explicit_profile):
+    inputs = request()
+    if not explicit_profile:
+        inputs = replace(inputs, profile=(), profile_source='')
+    result = calibrate(inputs)
     assert result.candidate.worst_relative_error < 1e-5
     assert result.candidate.aspect_ratio == pytest.approx(20, rel=0.01)
-    assert result.candidate.alignment == pytest.approx(0.73, abs=0.001)
+    if explicit_profile:
+        assert result.candidate.model == 'explicit specimen profile'
+        assert result.candidate.alignment is None
+    else:
+        assert result.candidate.alignment == pytest.approx(0.73, abs=0.001)
     assert result.candidate.shear_factor == pytest.approx(1, rel=0.01)
     assert result.confidence == "high"
     assert result.yield_ratios[45] == pytest.approx(0.7, rel=0.02)
