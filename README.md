@@ -71,7 +71,7 @@ CAD·메시 엔진은 **Tools → CAD and meshing runtime setup**에서 설치�
 | 섬유 배향 | 배향 가져오기·매핑, 재료 보정, 모델 적용·해석 입력 내보내기 |
 | 작업 편의 | Undo/Redo, 선택·가시성, 측정·주석, 로컬 자동화 |
 
-복잡한 CAD의 중립면 연결·방향, 섬유 모델의 하중·파단 응답, Windows 포터블 전체 작업과 대형 모델 성능은 계속 보완 중입니다. 기능별 구체적인 한계는 [현재 상태](docs/reconstruction/PRODUCT_STATUS.md)에 있습니다.
+복잡한 CAD의 중립면 연결·방향, 섬유 모델의 하중·파단 응답, 설치·업데이트·제거와 대형 모델 성능은 계속 보완 중입니다. Windows 포터블에서는 모델 열기·저장과 원본 파일 삭제 후 프로젝트 재열기를 확인했습니다. 기능별 구체적인 한계는 [현재 상태](docs/reconstruction/PRODUCT_STATUS.md)에 있습니다.
 
 ## 개발
 
