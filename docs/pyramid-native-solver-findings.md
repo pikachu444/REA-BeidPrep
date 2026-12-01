@@ -1,6 +1,6 @@
 # Pyramid5 native 해석 차단의 소스 원인
 
-2026-12-01 · **기존 OpenCourant `latest-20261011`에 대한 Pyramid5 native 채택·내보내기 차단은 유지합니다.** 설정 변경으로는 해결되지 않았습니다. 후속으로 별도 소스 수정본을 실제 빌드했고, 아래의 작은 아핀·자유진동 사례에서는 질량 분포·체적·평균장을 고쳤습니다. 실험 solver는 제품에 배포하거나 연결하지 않았습니다. 원래 [실행 기록](../tests/data/solver_gates/generated_mixed_pyramid_20261011.json), [배포본 원인 조사](../tests/data/solver_gates/generated_mixed_pyramid_source_20261201.json), [소스 수정본 실제 결과](../tests/data/solver_gates/generated_mixed_pyramid_experimental_20261201.json)를 분리했습니다.
+2026-12-01 · **기존 OpenCourant `latest-20261011`에 대한 Pyramid5 native 채택·내보내기 차단은 유지합니다.** 설정 변경으로는 해결되지 않았습니다. 후속으로 별도 소스 수정본을 실제 빌드했고, 아래의 작은 아핀·자유진동 사례에서는 질량 분포·체적·평균장을 고쳤습니다. 실험 solver를 제품 실행 창에서 명시적으로 선택하는 별도 프로필을 연결했습니다. 생성 메시의 채택·저장 연결은 아직 작업 중이며 solver 바이너리를 제품에 배포하지 않습니다. 원래 [실행 기록](../tests/data/solver_gates/generated_mixed_pyramid_20261011.json), [배포본 원인 조사](../tests/data/solver_gates/generated_mixed_pyramid_source_20261201.json), [소스 수정본 실제 결과](../tests/data/solver_gates/generated_mixed_pyramid_experimental_20261201.json)를 분리했습니다.
 
 Hybrid의 `mesh.msh`와 후보 패키지는 Hex8·Pyramid5·Tet4의 실제 연결과 소유 관계를 보존하는 중립 메시입니다. 이 파일을 생성·검토·보관할 수 있다는 사실은 OpenCourant에서 혼합 요소를 해석할 수 있다는 뜻이 아닙니다. 5절점 Pyramid를 서로 다른 8절점 Hex라고 표시하거나, 요소를 삭제하거나, 출력 모델을 Tet으로 바꾸지 않았습니다.
 
@@ -98,7 +98,26 @@ TH 출력에 상수 보정이나 후처리를 넣지 않았습니다. 물리 상
 
 실제 해석으로 확인한 범위는 **LAW1·Isolid17·Ismstr4·구조 Lagrange·한 process/thread**입니다. Isolid18, 다른 적분/strain 옵션, 큰 변형·소성·접촉·파괴, 일반 왜곡 요소의 안정 시간간격, MPI·single precision·Windows는 미확인입니다. 특히 erosion mass restoration의 `MSSA`는 기존 단일 corner 질량 스칼라이며, ALE/Eulerian의 `MSSF`에도 균등 corner 배분 경로가 남아 있습니다. 이 옵션들을 검증된 지원으로 포함하려면 해당 저장·복구·조립 계약을 추가로 수정해야 합니다. 현 패치는 검증된 조건의 solver 실증이며 범용 Pyramid 지원 완료가 아닙니다.
 
-다음 제품 연결은 기존 `20261011` 프로필을 바꾸지 않고 실험 프로필을 따로 만들어야 합니다. 실제 사용자가 선택한 Starter·Engine의 해시 쌍과 해당 검증 기록을 연결하고, 내보내기·실행·재시작에서 동일성을 확인해야 합니다. 검증되지 않은 재빌드·다른 Engine과의 혼합·선택 후 파일 변경은 이 실험 결과를 계승하지 않습니다. 상세 파일 계약은 [재개 안내](research/pyramid5-native-20261201/README.md)에 있습니다.
+열질량 분배는 helper 검사만 했으며 실제 열해석을 검증하지 않았습니다. 자유진동 TH의 절점 속도와 전역 운동량은 반 시간간격의 출력 시점 차이가 있으므로 같은 CSV 행의 속도 제곱으로 전역 KE가 일치한다고 주장하지 않습니다. 독립 검토의 5×5×5 적분도 96조건 58필드와 일치했고, 확인한 작은 구조 사례에서 추가 물리 결함은 발견되지 않았습니다.
+
+### 제품 실행 프로필의 첫 연결
+
+실행 창의 **요소 해석 프로필 → 실험 Pyramid5**에서 검증된 Starter·Engine을 직접 선택합니다. 기본 선택은 기존 solver입니다. 선택·실행 시작·각 단계 직전에 두 실행 파일의 SHA-256 쌍을 다시 확인하며, 프로필 이름이나 source SHA만 같은 재빌드는 인정하지 않습니다. Linux 배정도·LAW1·Isolid17·Ismstr4·1 process/thread의 실제 카드와 옵션을 확인하고, 추가 실행 인자·MPI·미확인 물리 카드는 거부합니다. 작은 변형의 적합성 판단이나 일반 왜곡 요소의 안정 시간간격을 자동으로 보장하는 기능은 아닙니다.
+
+모델의 `# REA solver requirement` 주석은 경로 없는 요구조건이며 필수 `#RADIOSS STARTER` 줄 뒤에 둡니다. 이 요구가 있는 모델을 기본 프로필로 실행할 수 없습니다. 재개에는 동일 프로필의 정상 완료/중지 기록, 원래 모델 사본, 일치하는 RST가 필요합니다. 입력과 재시작 파일은 실행 직전 다시 확인하고, 단계가 생성한 RST도 해시를 남겨 다음 Engine과 연결합니다.
+
+실제 Hex8·Pyramid5·Tet4가 면을 공유하는 3요소를 제품 Runner로 Starter→Engine1→Engine2 실행한 뒤 Engine2를 별도로 재개했습니다. 제품 TH reader가 읽은 **117개 곡선의 시간·값이 모두 동일**합니다. 마지막 시간의 응력 상대 오차 1.54×10⁻⁴, 전체 내부에너지 1.03×10⁻⁴, 질량 3.44×10⁻⁸이며, 세 요소 체적과 Starter COM도 기존 2×10⁻⁴ 기준을 통과했습니다. 이 값은 생성 메시 채택 검증을 대신하지 않습니다.
+
+원시는 `/workspace/scratch/e9195aa3637a/pyramid-profile-validation/runner-v2/`의 `summary.json`, `history-oracle.npz`, 두 `runs/*/run.json`과 native 입력·출력입니다. 최초 `runner-v1`은 요구 주석을 필수 첫 줄 앞에 둔 설정 오류로 실패했으며 그대로 보존했습니다. 최종 RST 연결 보완은 fake executable 단위검사와 별도 독립 경계 검사로 확인했고, 기존 실제 solver 결과를 재실행하지 않았습니다. [실행/재판독 스크립트](../scripts/reconstruction/probe_pyramid_profile_runner.py)의 `--inspect-existing`는 solver를 실행하지 않습니다.
+
+```bash
+python scripts/reconstruction/probe_pyramid_profile_runner.py \
+  --solver /path/to/OpenCourant-pyramid --output /path/to/new-runner-results
+python scripts/reconstruction/probe_pyramid_profile_runner.py \
+  --output /path/to/runner-v2 --inspect-existing
+```
+
+TH 판독에는 `meshioplusplus`가 필요합니다. 이번에는 20.0.0을 별도 의존성 폴더에서 사용했습니다. 프로필/단계 불변성/재개와 Qt 선택·다시 열기 단위검사 17개가 통과했습니다. 실제 CAD 후보 채택·프로젝트 재열기·내보내기 연결은 다음 변경이며, 상세 소유 경계는 [재개 안내](research/pyramid5-native-20261201/README.md)에 있습니다.
 
 ## 재현
 

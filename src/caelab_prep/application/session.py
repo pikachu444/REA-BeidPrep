@@ -801,7 +801,8 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                     raise PrepError("native_precision", "Native field rounding would violate the structured mesh admission limits.",
                                     {"reason": exc.code, **exc.details}) from exc
             elif generated_solid:
-                GeneratedSolidAdmission.read(native_mesh).validate_coordinates(encoded_coordinates)
+                generated_admission = GeneratedSolidAdmission.read(native_mesh)
+                generated_admission.validate_coordinates(encoded_coordinates)
             elif tetra10:
                 from .tet10_geometry import assess_straight_tet10
                 for cell in native_mesh.elements:
@@ -881,6 +882,13 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
             part_map = {key: card_ids[position] for key, position in part_positions.items()}
             group_map = {key: card_ids[position] for key, position in group_positions.items()}
             protected_sources = {str(Path(asset.path).resolve()) for asset in native_mesh.assets}
+            if generated_solid:
+                # Keep foreign absolute paths as recorded when a portable
+                # project moves between Windows and POSIX, as well as the
+                # current host's canonical spelling.
+                protected_sources.update(generated_admission.original_input_paths)
+                protected_sources.update(str(Path(path).expanduser().resolve())
+                                         for path in generated_admission.original_input_paths)
             if native_mesh.source_kind in ("standalone_msh", "cad_gmsh", "revolved_hex_sweep"):
                 metadata = next(asset for asset in native_mesh.assets if asset.kind == "metadata")
                 raw = Path(metadata.path).read_bytes()

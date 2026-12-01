@@ -13,6 +13,15 @@ on:
       - 'src/caelab_prep/reconstruction/meshing_process.py'
       - 'src/caelab_prep/reconstruction/netgen_fill.py'
       - 'src/caelab_prep/ui/reconstruction_cad_mesh.py'
+      - 'src/caelab_prep/application/netgen_hybrid.py'
+      - 'src/caelab_prep/application/generated_mesh_adoption.py'
+      - 'src/caelab_prep/adapters/netgen_hybrid*.py'
+      - 'src/caelab_prep/adapters/hybrid_boundary_checkpoint.py'
+      - 'src/caelab_prep/ui/netgen_hybrid_workflow.py'
+      - 'src/caelab_prep/ui/mesh_workflow.py'
+      - 'src/caelab_prep/ui/native_commands.py'
+      - 'tests/test_netgen_hybrid*.py'
+      - 'tests/test_generated_boundary_source_protection.py'
 
 permissions:
   contents: read
@@ -70,6 +79,16 @@ jobs:
       - name: Exercise native surface volume and exact edge workflows
         timeout-minutes: 10
         run: .\.venv-beidprep-replica\Scripts\python.exe scripts/evaluation/netgen_windows_workflow.py --output evaluation-output/netgen
+      - name: Reuse saved boundaries through the configured native runtime and real menus
+        timeout-minutes: 5
+        shell: pwsh
+        run: |
+          & .\.venv-beidprep-replica\Scripts\python.exe -m pip install 'pytest>=8,<9'
+          if ($LASTEXITCODE -ne 0) { throw 'Test dependency installation failed' }
+          & .\.venv-beidprep-replica\Scripts\python.exe -c "from caelab_prep.reconstruction.geometry_runtime import load_configuration, netgen_runtime; assert load_configuration().get('netgen'); netgen_runtime()"
+          if ($LASTEXITCODE -ne 0) { throw 'Configured Netgen runtime is required; native tests must not all skip' }
+          & .\.venv-beidprep-replica\Scripts\python.exe -m pytest -q -ra tests/test_netgen_hybrid_boundary.py tests/test_netgen_hybrid_source_recovery.py tests/test_netgen_hybrid_ui.py tests/test_generated_boundary_source_protection.py
+          if ($LASTEXITCODE -ne 0) { throw 'Saved-boundary workflow regression failed' }
       - name: Retain small build diagnostics and screenshots
         if: always()
         shell: pwsh

@@ -19,7 +19,116 @@ def save(path,value):
     path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
 
 
-def junction_surfaces(shape,indices,folder):
+def edge_consistency(shape,count=101):
+    import numpy as np
+    from OCC.Core.BRep import BRep_Tool
+    from OCC.Core.BRepAdaptor import BRepAdaptor_Curve
+    from OCC.Core.TopExp import TopExp_Explorer
+    from OCC.Core.TopAbs import TopAbs_EDGE
+    from OCC.Core.TopoDS import topods
+    from caelab_prep.reconstruction.cad.midsurface import _faces
+    from caelab_prep.reconstruction.cad.audit import surface_area
+    records=[]
+    for face_index,face in enumerate(_faces(shape)):
+        surface=BRep_Tool.Surface(face);edges=[];explorer=TopExp_Explorer(face,TopAbs_EDGE)
+        while explorer.More():
+            edge=topods.Edge(explorer.Current());explorer.Next()
+            if any(edge.IsSame(old) for old in edges):continue
+            edges.append(edge)
+        for index,edge in enumerate(edges):
+            if BRep_Tool.Degenerated(edge):continue
+            curve=BRepAdaptor_Curve(edge);lo,hi=curve.FirstParameter(),curve.LastParameter()
+            pcurve,first,last=BRep_Tool.CurveOnSurface(edge,face)
+            errors=[]
+            if pcurve is not None:
+                for parameter in np.linspace(lo,hi,count):
+                    uv=pcurve.Value(float(parameter))
+                    errors.append(curve.Value(float(parameter)).Distance(surface.Value(uv.X(),uv.Y())))
+            records.append(dict(face=face_index,edge=index,curve_range=[lo,hi],pcurve_range=[first,last],
+                same_parameter=BRep_Tool.SameParameter(edge),same_range=BRep_Tool.SameRange(edge),
+                tolerance=BRep_Tool.Tolerance(edge),surface_type=surface.DynamicType().Name(),
+                face_tolerance=BRep_Tool.Tolerance(face),maximum_same_parameter_distance=max(errors,default=None)))
+    return dict(area=surface_area(shape),edges=records)
+
+
+def uv_footprint(face,parameter_bounds=None):
+    from caelab_prep.reconstruction.cad.curved_junctions import parameter_footprint
+    return parameter_footprint(face,parameter_bounds)
+
+
+def partition_probe(source,candidate,indices,fit_checkpoint=None,anchor_owners=None):
+    import numpy as np
+    from collections import Counter
+    from OCC.Core.BRepBuilderAPI import BRepBuilderAPI_MakeVertex
+    from OCC.Core.BRepExtrema import BRepExtrema_DistShapeShape
+    from OCC.Core.BRep import BRep_Tool
+    from OCC.Core.BRepTools import breptools
+    from OCC.Core.GeomAPI import GeomAPI_ProjectPointOnSurf
+    from OCC.Core.BRepClass import BRepClass_FaceClassifier
+    from OCC.Core.TopAbs import TopAbs_IN,TopAbs_ON
+    from OCC.Core.gp import gp_Pnt2d
+    from caelab_prep.reconstruction.cad.midsurface import _faces,_measure
+    from caelab_prep.reconstruction.cad.audit import surface_sample_report
+    targets=[_faces(source)[i] for i in indices];records=[]
+    source_bounds={index:list(breptools.UVBounds(face)) for index,face in zip(indices,targets)}
+    fit_bounds=None
+    if fit_checkpoint:
+        manifest=json.loads(Path(fit_checkpoint).read_text())
+        fit_bounds=manifest['fingerprint']['parameter_bounds'][2]
+    for index,face in enumerate(_faces(candidate)):
+        skin=_measure(face,index);points,sampling=surface_sample_report(face,5)
+        distances=[];locations=[];anchor_records=[]
+        for point in points:
+            vertex=BRepBuilderAPI_MakeVertex(point).Vertex();row=[]
+            for target in targets:
+                query=BRepExtrema_DistShapeShape(vertex,target)
+                if not query.IsDone():raise ValueError('Source-skin ownership distance failed')
+                row.append(query.Value())
+            distances.append(row);locations.append(list(point.Coord()))
+            if anchor_owners:
+                owner=anchor_owners[index];target=targets[indices.index(owner)]
+                projection=GeomAPI_ProjectPointOnSurf(point,BRep_Tool.Surface(face))
+                if not projection.NbPoints():raise ValueError('Candidate self projection failed')
+                u,v=projection.LowerDistanceParameters()
+                if owner==indices[0] and fit_bounds:
+                    u=fit_bounds[0]+u*(fit_bounds[1]-fit_bounds[0])
+                    v=fit_bounds[2]+v*(fit_bounds[3]-fit_bounds[2])
+                classifier=BRepClass_FaceClassifier(target,gp_Pnt2d(u,v),1e-7)
+                anchor_records.append(dict(uv=[u,v],state=int(classifier.State()),
+                    in_source_trim=classifier.State() in (TopAbs_IN,TopAbs_ON)))
+        values=np.asarray(distances)
+        labels=[f'{indices[int(np.argmin(row[:2]))]}/{indices[2+int(np.argmin(row[2:]))]}' for row in values]
+        uv=list(breptools.UVBounds(face));anchor_bounds=None
+        if fit_bounds:
+            anchor_bounds=[fit_bounds[0]+uv[0]*(fit_bounds[1]-fit_bounds[0]),
+                           fit_bounds[0]+uv[1]*(fit_bounds[1]-fit_bounds[0]),
+                           fit_bounds[2]+uv[2]*(fit_bounds[3]-fit_bounds[2]),
+                           fit_bounds[2]+uv[3]*(fit_bounds[3]-fit_bounds[2])]
+        footprint_record=None
+        if anchor_owners:
+            try:
+                owner=anchor_owners[index]
+                source_footprint=uv_footprint(targets[indices.index(owner)])
+                child_footprint=uv_footprint(face,fit_bounds if owner==indices[0] else None)
+                query=BRepExtrema_DistShapeShape(source_footprint,child_footprint)
+                footprint_record=dict(done=query.IsDone(),distance=query.Value() if query.IsDone() else None)
+            except (ValueError,RuntimeError) as exc:
+                footprint_record=dict(done=False,error=str(exc))
+        records.append(dict(face=index,area=skin.area,centre=skin.centre.tolist(),sample_count=len(points),
+            uv_bounds=uv,support_bounds=list(BRep_Tool.Surface(face).Bounds()),
+            normalized_fit_anchor_bounds=anchor_bounds,
+            anchor_owner=None if not anchor_owners else anchor_owners[index],
+            source_trim_anchor_classifications=anchor_records,
+            exact_pcurve_footprint_distance=footprint_record,
+            sampling=sampling,nearest_outer_inner_pairs=dict(Counter(labels)),
+            outer_gap_range=[float(np.min(values[:,0]-values[:,1])),float(np.max(values[:,0]-values[:,1]))],
+            inner_gap_range=[float(np.min(values[:,2]-values[:,3])),float(np.max(values[:,2]-values[:,3]))],
+            positions=locations,distances=distances))
+    return dict(source_faces=indices,source_uv_bounds=source_bounds,fit_parameter_bounds=fit_bounds,faces=records,
+        limitation='Finite exact trimmed-source-face distance samples; ownership observations, not deletion or a coverage proof')
+
+
+def junction_surfaces(shape,indices,folder,domain='trimmed'):
     """Isolate support intersection accuracy; these are not replacement faces."""
     import numpy as np
     from OCC.Core.BRep import BRep_Tool
@@ -27,15 +136,24 @@ def junction_surfaces(shape,indices,folder):
     from OCC.Core.BRepBuilderAPI import BRepBuilderAPI_MakeFace
     from OCC.Core.BRepAlgoAPI import BRepAlgoAPI_Section
     from OCC.Core.BRepAdaptor import BRepAdaptor_Curve
+    from OCC.Core.BRepExtrema import BRepExtrema_DistShapeShape
     from OCC.Core.TopExp import TopExp_Explorer
     from OCC.Core.TopAbs import TopAbs_EDGE
     from OCC.Core.TopoDS import topods
     from caelab_prep.reconstruction.cad.midsurface import _faces
     from caelab_prep.reconstruction.cad.io import write_brep
-    all_faces=_faces(shape);faces=[]
+    all_faces=_faces(shape);faces=[];domains=[]
     for index in indices:
         face=all_faces[index]
-        faces.append(BRepBuilderAPI_MakeFace(BRep_Tool.Surface(face),*breptools.UVBounds(face),1e-7).Face())
+        surface=BRep_Tool.Surface(face);trimmed=breptools.UVBounds(face);support=surface.Bounds()
+        selected=trimmed if domain=='trimmed' else support
+        if not np.isfinite(selected).all() or max(abs(value) for value in selected)>1e50:
+            raise ValueError('Support extension requires an existing finite surface domain')
+        domains.append(dict(index=index,trimmed=trimmed,support=support,selected=selected))
+        faces.append(BRepBuilderAPI_MakeFace(surface,*selected,1e-7).Face())
+    save(folder/'junction-domains.json',dict(domain=domain,faces=domains))
+    distance=BRepExtrema_DistShapeShape(faces[0],faces[1])
+    save(folder/'junction-distance.json',dict(done=distance.IsDone(),minimum_distance=distance.Value() if distance.IsDone() else None))
     records=[]
     for approximation in (True,False):
         started=time.monotonic();name='approximate' if approximation else 'unapproximated'
@@ -67,6 +185,78 @@ def junction_surfaces(shape,indices,folder):
         records.append(record);save(folder/'junction-sections.json',records)
 
 
+def replay_junctions(shape,skins,walls,edge_owners,request,folder):
+    """Rebuild only changed junction participants; retain saved other faces."""
+    import numpy as np
+    from OCC.Core.BRep import BRep_Tool,BRep_Builder
+    from OCC.Core.BRepTools import breptools
+    from OCC.Core.BRepCheck import BRepCheck_Analyzer
+    from OCC.Core.TopoDS import TopoDS_Compound
+    from caelab_prep.reconstruction.cad.midsurface import _faces,_offset_face,_imprint
+    from caelab_prep.reconstruction.cad.curved_junctions import ParameterAnchor,extend_offset_junctions,filter_external_extensions
+    from caelab_prep.reconstruction.cad.freeform import _support_bounds,_SupportProjector,_xyz,_boundary_samples
+    from caelab_prep.reconstruction.cad.audit import topology_summary,surface_samples,surface_area
+    from caelab_prep.reconstruction.cad.io import read_shape,write_brep
+    write_brep(shape,folder/'original-before.brep')
+    saved=read_shape(request['midsurface']);saved_faces=_faces(saved)
+    properties=json.loads(Path(request['replay_whole']).read_text())['solids'][0]['face_properties']
+    if len(saved_faces)!=len(properties):raise ValueError('Saved whole BREP and ownership table do not agree')
+    source_index=request['fit_source_faces'][0]
+    fitted_wall=next(wall for wall in walls if source_index in wall.sources)
+    replacement_ids=set(request['replace_offset_walls'])|{fitted_wall.index}
+    built=[];built_walls=[];anchors={}
+    for face,record in zip(saved_faces,properties):
+        if record['wall_id'] in replacement_ids:continue
+        built.append(face);built_walls.append(walls[record['wall_id']])
+    fit_bounds=tuple(json.loads(Path(request['fit_checkpoint']).read_text())['fingerprint']['parameter_bounds'][2])
+    fitted_wall.kind='fitted'
+    for face in _faces(read_shape(request['pair_midsurface'])):
+        anchors[len(built)]=ParameterAnchor(skins[source_index].shape,source_index,fit_bounds)
+        built.append(face);built_walls.append(fitted_wall)
+    for wall_index in request['replace_offset_walls']:
+        wall=walls[wall_index]
+        if len(wall.sources)!=1:raise ValueError('Changed offset wall must have one source anchor')
+        source=skins[wall.sources[0]]
+        for face in _offset_face(source,wall):
+            anchors[len(built)]=ParameterAnchor(source.shape,source.index)
+            built.append(face);built_walls.append(wall)
+    built,provenance,active,extensions=extend_offset_junctions(built,built_walls,anchors,skins,edge_owners,shape,lambda:None)
+    built_walls=[built_walls[index] for index in provenance]
+    save(folder/'replay-preparation.json',dict(replaced_wall_ids=sorted(replacement_ids),
+        input_faces=len(saved_faces),built_faces=len(built),extensions=extensions,
+        purpose='Saved-whole topology replay with only changed junction participants rebuilt; no midpoint fit'))
+    history=[];joined=_imprint(built,1e-6,history)
+    write_brep(joined,folder/'replay-before-filter.brep')
+    kept,exclusions=filter_external_extensions(_faces(joined),history,active)
+    output=TopoDS_Compound();builder=BRep_Builder();builder.MakeCompound(output)
+    for face in kept:builder.Add(output,face)
+    write_brep(output,folder/'replay-midsurface.brep')
+    save(folder/'replay-consistency.json',edge_consistency(output))
+    projectors=[]
+    for index in request['fit_source_faces']:
+        face=skins[index].shape;surface=BRep_Tool.Surface(face)
+        projectors.append(_SupportProjector(surface,_support_bounds(surface,breptools.UVBounds(face),.25)))
+    records=[];fitted_audits=[]
+    for index,face in enumerate(_faces(output)):
+        owner_indices={owner for child,owner in history if child.IsSame(face)}
+        owner_ids=sorted({built_walls[owner].index for owner in owner_indices})
+        records.append(dict(face=index,wall_ids=owner_ids,area=surface_area(face)))
+        if owner_ids!=[fitted_wall.index]:continue
+        record=dict(face=index,wall_id=fitted_wall.index)
+        for tag,points in [('interior',surface_samples(face,51)),('boundary',_boundary_samples(face,101))]:
+            errors=[]
+            for point in points:
+                xyz=_xyz(point)
+                errors.append(abs(float(np.linalg.norm(xyz-projectors[0](xyz)))-float(np.linalg.norm(xyz-projectors[1](xyz)))))
+            record[tag]=dict(samples=len(errors),max_balance_error=max(errors,default=None),above_1e4=sum(value>1e-4 for value in errors))
+        fitted_audits.append(record)
+    write_brep(shape,folder/'original-after.brep')
+    save(folder/'replay-result.json',dict(valid=BRepCheck_Analyzer(output).IsValid(),area=surface_area(output),
+        topology=topology_summary(output),face_ownership=records,exclusions=exclusions,
+        fitted_audits=fitted_audits,original_brep_identical=(folder/'original-before.brep').read_bytes()==(folder/'original-after.brep').read_bytes(),
+        limitation='Local junction algorithm replay on a saved partial whole output. Missing walls, total coverage, normal direction and non-fitted thickness remain open.'))
+
+
 def worker(request):
     import faulthandler
     import numpy as np
@@ -87,8 +277,63 @@ def worker(request):
     faulthandler.register(signal.SIGUSR1,file=fault);faulthandler.dump_traceback_later(5,repeat=True,file=fault)
     try:
         shape=read_shape(request['source'])
+        if request.get('refilter_replay'):
+            from caelab_prep.reconstruction.cad.curved_junctions import ParameterAnchor,filter_external_extensions
+            from caelab_prep.reconstruction.cad.io import write_brep
+            from caelab_prep.reconstruction.cad.audit import topology_summary
+            from OCC.Core.BRep import BRep_Builder
+            from OCC.Core.TopoDS import TopoDS_Compound
+            previous=Path(request['refilter_replay'])
+            report=json.loads((previous/'replay-result.json').read_text())
+            original=_faces(shape);faces=_faces(read_shape(previous/'replay-before-filter.brep'))
+            fit_bounds=tuple(json.loads(Path(request['fit_checkpoint']).read_text())['fingerprint']['parameter_bounds'][2])
+            history=[];anchors={}
+            for record in report['exclusions']:
+                owner=record['owner'];source=record['source_face']
+                history.append((faces[record['face']],owner))
+                anchors[owner]=ParameterAnchor(original[source],source,fit_bounds if source==request['fit_source_faces'][0] else None)
+            write_brep(shape,folder/'original-before.brep')
+            retained,evidence=filter_external_extensions(faces,history,anchors)
+            joined=TopoDS_Compound();builder=BRep_Builder();builder.MakeCompound(joined)
+            for face in retained:builder.Add(joined,face)
+            write_brep(joined,folder/'refiltered-midsurface.brep')
+            write_brep(shape,folder/'original-after.brep')
+            save(folder/'refilter-result.json',dict(valid=BRepCheck_Analyzer(joined).IsValid(),
+                topology=topology_summary(joined),area=surface_area(joined),evidence=evidence,
+                original_brep_identical=(folder/'original-before.brep').read_bytes()==(folder/'original-after.brep').read_bytes()))
+            save(folder/'worker-result.json',dict(status='completed',seconds=time.monotonic()-started,
+                 python=sys.version,pythonocc=OCC.VERSION,numpy=np.__version__))
+            return
+        if request.get('inspect_partition'):
+            candidate=read_shape(request['inspect_partition'])
+            save(folder/'partition-probe.json',partition_probe(shape,candidate,request['partition_sources'],request.get('partition_fit_checkpoint'),request.get('partition_anchor_owners')))
+            if request.get('filter_partition'):
+                from caelab_prep.reconstruction.cad.curved_junctions import ParameterAnchor,filter_external_extensions
+                from caelab_prep.reconstruction.cad.io import write_brep
+                from caelab_prep.reconstruction.cad.audit import topology_summary
+                from OCC.Core.BRep import BRep_Builder
+                from OCC.Core.TopoDS import TopoDS_Compound
+                write_brep(shape,folder/'original-before.brep')
+                fit_bounds=tuple(json.loads(Path(request['partition_fit_checkpoint']).read_text())['fingerprint']['parameter_bounds'][2])
+                faces=_faces(candidate);source_faces=_faces(shape);history=[];anchors={}
+                for face,source_index in zip(faces,request['partition_anchor_owners']):
+                    owner=request['partition_sources'].index(source_index)
+                    anchors[owner]=ParameterAnchor(source_faces[source_index],source_index,fit_bounds if owner==0 else None)
+                    history.append((face,owner))
+                retained,evidence=filter_external_extensions(faces,history,anchors)
+                joined=TopoDS_Compound();builder=BRep_Builder();builder.MakeCompound(joined)
+                for face in retained:builder.Add(joined,face)
+                write_brep(joined,folder/'filtered-junction.brep')
+                save(folder/'filtered-consistency.json',edge_consistency(joined))
+                write_brep(shape,folder/'original-after.brep')
+                save(folder/'filter-result.json',dict(evidence=evidence,valid=BRepCheck_Analyzer(joined).IsValid(),
+                    area=surface_area(joined),topology=topology_summary(joined),
+                    original_brep_identical=(folder/'original-before.brep').read_bytes()==(folder/'original-after.brep').read_bytes()))
+            save(folder/'worker-result.json',dict(status='completed',seconds=time.monotonic()-started,
+                 python=sys.version,pythonocc=OCC.VERSION,numpy=np.__version__))
+            return
         if request.get('junction_faces'):
-            junction_surfaces(shape,request['junction_faces'],folder)
+            junction_surfaces(shape,request['junction_faces'],folder,request.get('junction_domain','trimmed'))
             save(folder/'worker-result.json',dict(status='completed',seconds=time.monotonic()-started,
                  python=sys.version,pythonocc=OCC.VERSION,numpy=np.__version__))
             return
@@ -111,6 +356,102 @@ def worker(request):
         wall_records=[dict(index=w.index,members=w.members,sources=w.sources,support_faces=w.support_faces,
                            kind=w.kind,thickness=w.thickness) for w in walls]
         save(folder/'source-walls.json',dict(faces=records,walls=wall_records,seconds=time.monotonic()-started))
+        if request.get('replay_whole'):
+            replay_junctions(shape,skins,walls,owners,request,folder)
+            save(folder/'worker-result.json',dict(status='completed',seconds=time.monotonic()-started,
+                 python=sys.version,pythonocc=OCC.VERSION,numpy=np.__version__))
+            return
+        if request.get('offset_wall') is not None:
+            from OCC.Core.ShapeCustom import shapecustom
+            from caelab_prep.reconstruction.cad import midsurface
+            from caelab_prep.reconstruction.cad.io import write_brep
+            wall=walls[request['offset_wall']]
+            if len(wall.sources)!=1:raise ValueError('This diagnostic expects one source skin')
+            source=skins[wall.sources[0]]
+            write_brep(shape,folder/'original-before.brep')
+            save(folder/'source-consistency.json',edge_consistency(source.shape))
+            original=shapecustom.ConvertToBSpline;converted_outputs=[]
+            def convert(candidate,*flags):
+                write_brep(candidate,folder/'offset-before-conversion.brep')
+                save(folder/'offset-before-conversion.json',edge_consistency(candidate))
+                converted=original(candidate,*flags)
+                converted_outputs.append(converted)
+                write_brep(converted,folder/'offset-after-conversion.brep')
+                save(folder/'offset-after-conversion.json',edge_consistency(converted))
+                return converted
+            shapecustom.ConvertToBSpline=convert
+            try:midsurface._offset_face(source,wall)
+            finally:shapecustom.ConvertToBSpline=original
+            write_brep(shape,folder/'original-after.brep')
+            extension=None
+            if request.get('extend_offset'):
+                from caelab_prep.reconstruction.cad.freeform import _trim_medial_surface,_SupportProjector,_support_bounds,_xyz,_boundary_samples
+                from caelab_prep.reconstruction.cad.audit import topology_summary,surface_samples
+                converted=converted_outputs[0]
+                if len(_faces(converted))!=1:raise ValueError('Local extension diagnostic expects one offset support')
+                surface=BRep_Tool.Surface(_faces(converted)[0])
+                extended=_trim_medial_surface(surface,shape)
+                write_brep(extended,folder/'extended-offset-solid-trim.brep')
+                save(folder/'extended-offset-consistency.json',edge_consistency(extended))
+                extension=dict(valid=BRepCheck_Analyzer(extended).IsValid(),area=surface_area(extended),
+                               faces=len(_faces(extended)),support_bounds=surface.Bounds())
+                if request.get('pair_midsurface'):
+                    paired=read_shape(request['pair_midsurface']);paired_faces=_faces(paired)
+                    built=paired_faces+_faces(extended);history=[];active_anchors=None
+                    if request.get('fit_checkpoint'):
+                        from caelab_prep.reconstruction.cad.curved_junctions import ParameterAnchor,extend_offset_junctions,filter_external_extensions
+                        fit_bounds=tuple(json.loads(Path(request['fit_checkpoint']).read_text())['fingerprint']['parameter_bounds'][2])
+                        fit_source=request['fit_source_faces'][0]
+                        fitted_wall=next(candidate for candidate in walls if fit_source in candidate.sources)
+                        fitted_wall.kind='fitted'
+                        offset_faces=_faces(converted)
+                        original_built=paired_faces+offset_faces
+                        original_walls=[fitted_wall]*len(paired_faces)+[wall]*len(offset_faces)
+                        anchors={i:ParameterAnchor(skins[fit_source].shape,fit_source,fit_bounds) for i in range(len(paired_faces))}
+                        anchors.update({i:ParameterAnchor(source.shape,source.index) for i in range(len(paired_faces),len(original_built))})
+                        built,provenance,active_anchors,preparation=extend_offset_junctions(original_built,original_walls,anchors,skins,owners,shape,lambda:None)
+                        extension['product_preparation']=preparation
+                    joined=midsurface._imprint(built,1e-6,history)
+                    if active_anchors is not None:
+                        from OCC.Core.BRep import BRep_Builder
+                        from OCC.Core.TopoDS import TopoDS_Compound
+                        write_brep(joined,folder/'product-before-filter.brep')
+                        retained,evidence=filter_external_extensions(_faces(joined),history,active_anchors)
+                        compound=TopoDS_Compound();builder=BRep_Builder();builder.MakeCompound(compound)
+                        for face in retained:builder.Add(compound,face)
+                        joined=compound;extension['product_filter']=evidence
+                    write_brep(joined,folder/'local-imprint.brep')
+                    save(folder/'local-imprint-consistency.json',edge_consistency(joined))
+                    source_faces=_faces(shape)
+                    projectors=[]
+                    for index in request['fit_source_faces']:
+                        face=source_faces[index];surface=BRep_Tool.Surface(face)
+                        projectors.append(_SupportProjector(surface,_support_bounds(surface,breptools.UVBounds(face),.25)))
+                    audits=[]
+                    for index,face in enumerate(_faces(joined)):
+                        owners={owner for child,owner in history if child.IsSame(face)}
+                        if not owners:continue
+                        record=dict(face=index,owners=sorted(owners))
+                        if not owners<=set(range(len(paired_faces))):
+                            record['scope']='offset wall; the original one-pair fitted balance contract does not apply'
+                            audits.append(record);continue
+                        for tag,points in [('interior',surface_samples(face,51)),('boundary',_boundary_samples(face,101))]:
+                            errors=[]
+                            for point in points:
+                                xyz=_xyz(point)
+                                errors.append(abs(float(np.linalg.norm(xyz-projectors[0](xyz)))-float(np.linalg.norm(xyz-projectors[1](xyz)))))
+                            record[tag]=dict(samples=len(errors),max_balance_error=max(errors,default=None),
+                                             above_1e4=sum(error>1e-4 for error in errors))
+                        audits.append(record)
+                    extension['local_imprint']=dict(valid=BRepCheck_Analyzer(joined).IsValid(),
+                        area=surface_area(joined),topology=topology_summary(joined),fitted_face_audits=audits)
+                write_brep(shape,folder/'original-after-extension.brep')
+                extension['original_brep_identical']=(folder/'original-before.brep').read_bytes()==(folder/'original-after-extension.brep').read_bytes()
+            save(folder/'worker-result.json',dict(status='completed',seconds=time.monotonic()-started,
+                python=sys.version,pythonocc=OCC.VERSION,numpy=np.__version__,wall=wall_records[wall.index],
+                original_brep_identical=(folder/'original-before.brep').read_bytes()==(folder/'original-after.brep').read_bytes(),
+                extension=extension))
+            return
         if request.get('midsurface'):
             shape=read_shape(request['midsurface']);faces=_faces(shape)
             skins=[_measure(face,i) for i,face in enumerate(faces)]
@@ -149,13 +490,33 @@ def execute(args):
     request=dict(source=str(args.source.resolve()),work=str(folder),faces=args.faces,samples=args.samples,
                  timeout=args.timeout,memory_mib=args.memory_mib,mesh_faces=args.mesh_faces,deflection=args.deflection)
     if args.junction_faces:request['junction_faces']=args.junction_faces
+    request['junction_domain']=args.junction_domain
+    if args.offset_wall is not None:request['offset_wall']=args.offset_wall
+    if args.extend_offset:request['extend_offset']=True
+    if args.pair_midsurface:
+        request['pair_midsurface']=str(args.pair_midsurface.resolve());request['fit_source_faces']=args.fit_source_faces
+        if args.fit_checkpoint:request['fit_checkpoint']=str(args.fit_checkpoint.resolve())
+    if args.inspect_partition:
+        request['inspect_partition']=str(args.inspect_partition.resolve());request['partition_sources']=args.partition_sources
+        if args.partition_fit_checkpoint:request['partition_fit_checkpoint']=str(args.partition_fit_checkpoint.resolve())
+        if args.partition_anchor_owners:request['partition_anchor_owners']=args.partition_anchor_owners
+        if args.filter_partition:request['filter_partition']=True
     if args.midsurface:request['midsurface']=str(args.midsurface.resolve())
+    if args.replay_whole:
+        request['replay_whole']=str(args.replay_whole.resolve());request['replace_offset_walls']=args.replace_offset_walls
+    if args.refilter_replay:
+        request['refilter_replay']=str(args.refilter_replay.resolve())
+        request['fit_checkpoint']=str(args.fit_checkpoint.resolve());request['fit_source_faces']=args.fit_source_faces
     request['input_sha256']={key:hashlib.sha256(Path(request[key]).read_bytes()).hexdigest()
-                              for key in ('source','midsurface') if key in request}
+                              for key in ('source','midsurface','inspect_partition','partition_fit_checkpoint','pair_midsurface','fit_checkpoint','replay_whole') if key in request}
     save(folder/'request.json',request)
     save(folder/'code.json',dict(head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
          diff=subprocess.check_output(['git','diff'],cwd=ROOT,text=True)))
     (folder/Path(__file__).name).write_bytes(Path(__file__).read_bytes())
+    snapshot=folder/'product-snapshot';snapshot.mkdir()
+    for name in ('midsurface.py','freeform.py','curved_junctions.py'):
+        path=ROOT/'src/caelab_prep/reconstruction/cad'/name
+        if path.exists():(snapshot/name).write_bytes(path.read_bytes())
     env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONNOUSERSITE='1')
     for key in ('PYTHONPATH','PYTHONHOME','PYTHONUSERBASE'):env.pop(key,None)
     started=time.monotonic();peak=0;reason=None
@@ -195,5 +556,19 @@ if __name__=='__main__':
         parser.add_argument('--faces',nargs='+',type=int,default=[63,67,80,82]);parser.add_argument('--samples',type=int,default=5)
         parser.add_argument('--mesh-faces',nargs='*',type=int,default=[]);parser.add_argument('--deflection',type=float,default=.1)
         parser.add_argument('--junction-faces',nargs=2,type=int)
+        parser.add_argument('--junction-domain',choices=['trimmed','support'],default='trimmed')
+        parser.add_argument('--offset-wall',type=int)
+        parser.add_argument('--extend-offset',action='store_true')
+        parser.add_argument('--pair-midsurface',type=Path)
+        parser.add_argument('--fit-checkpoint',type=Path)
+        parser.add_argument('--fit-source-faces',nargs=2,type=int,default=[80,63])
+        parser.add_argument('--inspect-partition',type=Path)
+        parser.add_argument('--partition-sources',nargs=4,type=int,default=[80,81,63,65])
+        parser.add_argument('--partition-fit-checkpoint',type=Path)
+        parser.add_argument('--partition-anchor-owners',type=int,nargs='+')
+        parser.add_argument('--filter-partition',action='store_true')
+        parser.add_argument('--replay-whole',type=Path)
+        parser.add_argument('--replace-offset-walls',type=int,nargs='+',default=[])
+        parser.add_argument('--refilter-replay',type=Path)
         parser.add_argument('--timeout',type=float,default=40);parser.add_argument('--memory-mib',type=float,default=512)
         execute(parser.parse_args())

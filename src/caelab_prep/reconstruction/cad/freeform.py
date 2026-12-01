@@ -25,6 +25,7 @@ class FittedMedialSurface:
     solved_points: int = 0
     coverage_verified: bool = False
     junctions_verified: bool = False
+    source_parameter_bounds: tuple[float, float, float, float] | None = None
 
 
 def _xyz(point):
@@ -396,7 +397,8 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
                 return FittedMedialSurface(shape,samples,max(max(errors),preflight_max),grid,time.monotonic()-started,
                                           balance_tolerance=balance_tolerance,
                                           checkpoint_reused_points=reused_points,
-                                          checkpoint_reclassified_points=reused_points,solved_points=solved_points)
+                                          checkpoint_reclassified_points=reused_points,solved_points=solved_points,
+                                          source_parameter_bounds=(u0,u1,v0,v1))
         last_error=max(errors)
         if observer:observer('balance_result',grid=grid,u_values=u_values,v_values=v_values,
                              maximum_balance_error=last_error,bad_u_intervals=len(bad_u),bad_v_intervals=len(bad_v))

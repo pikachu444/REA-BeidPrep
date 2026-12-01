@@ -13,12 +13,13 @@ from caelab_prep.application.netgen_hybrid import generate_hybrid_from_netgen_bo
 from caelab_prep.cae_core.errors import PrepError
 from caelab_prep.reconstruction.cad_mesh_archive import CadMeshArchive
 from caelab_prep.reconstruction.cad_meshing import mesh_cad
-from caelab_prep.reconstruction.geometry_runtime import netgen_runtime
+from caelab_prep.reconstruction.geometry_runtime import load_configuration, netgen_runtime
 
 
 @pytest.fixture
 def original_shapes(tmp_path):
-    if not os.environ.get("CAELAB_NETGEN_ROOT"):
+    if not (os.environ.get("CAELAB_NETGEN_ROOT") or os.environ.get("CAELAB_NETGEN_PYTHON")
+            or load_configuration().get("netgen")):
         pytest.skip("A separately installed public Netgen OCC runtime is required.")
     pytest.importorskip("gmsh")
     python, env, _ = netgen_runtime()
@@ -76,11 +77,34 @@ def test_original_owned_boundary_fills_two_bodies_without_cad_remeshing(original
         assert report["interface_checks"]["shared_surface_count"] == 1
     # The committed complete preparation is reused; the new Tet fill is still
     # independently audited, and the saved input boundary never gets regenerated.
-    second = generate_hybrid_from_netgen_boundary(moved, original_shapes / "output",
+    relocated = original_shapes / "relocated-again"
+    moved.rename(relocated)
+    second = generate_hybrid_from_netgen_boundary(relocated, original_shapes / "output",
         core_size=100., allow_tet_fallback=True, interface_policy=policy, timeout=40.)
     assert second.report["boundary_reuse"]["prepared_checkpoint_reused"]
     assert Counter(cell.element_type for cell in second.native.elements) == Counter(
         cell.element_type for cell in candidate.native.elements)
+
+
+def test_preparation_signature_ignores_input_locations_but_not_contents_or_settings():
+    from copy import deepcopy
+    from caelab_prep.application.netgen_hybrid import _preparation_signature
+    request = {"core_size": 3., "tet_size": 3., "timeout": 180., "interface_policy": "independent",
+        "original_input_paths": ["/old/source.step"],
+        "boundary_input_files": [{"role": "cad", "path": "/old/source.step", "sha256": "a" * 64}],
+        "boundary_input_sha256": {"source.step": "a" * 64}}
+    first = _preparation_signature(request, {"code.py": "code-a"})
+    relocated = deepcopy(request)
+    relocated["original_input_paths"] = ["/new/source.step"]
+    relocated["boundary_input_files"][0]["path"] = "/new/source.step"
+    relocated["timeout"] = 400.
+    assert _preparation_signature(relocated, {"code.py": "code-a"}) == first
+    for key, value in (("core_size", 2.), ("interface_policy", "conformal"),
+                       ("boundary_input_sha256", {"source.step": "b" * 64})):
+        changed = deepcopy(relocated)
+        changed[key] = value
+        assert _preparation_signature(changed, {"code.py": "code-a"}) != first
+    assert _preparation_signature(relocated, {"code.py": "code-b"}) != first
 
 
 def test_original_solid_classifier_excludes_void_and_boundary_by_clearance(original_shapes):

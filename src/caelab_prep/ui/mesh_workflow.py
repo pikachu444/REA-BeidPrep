@@ -2911,6 +2911,8 @@ class MeshWorkflow(QObject):
         self.mesh_action = host._action("mesh", "CAD / mesh candidate…", self.mesh, action_id="mesh.candidate")
         self.structured_mesh_action = host._action("mesh", "Structured quad / sweep hex…", self.structured_mesh,
                                                    action_id="mesh.structured_builder")
+        self.netgen_boundary_action = host._action("mesh", "Hybrid from saved CAD boundary…", self.netgen_boundary_mesh,
+                                                   action_id="mesh.netgen_boundary_hybrid")
         self.features_action = host._action("mesh", "Inspect geometry features…", self.geometry_features,
                                             action_id="mesh.geometry_features")
         self.export_action = host._action("export", "Export Starter and Engine…", self.export, action_id="file.export_solver")
@@ -2985,6 +2987,19 @@ class MeshWorkflow(QObject):
             theme_mode=getattr(self.host, "theme_mode", "light"),
             initial_source_kind="structured_recipe",
         )
+        if self.dialog.exec():
+            self.host.refresh_document(rebuild_viewport=True)
+
+    def netgen_boundary_mesh(self):
+        if self.host._busy or not self.host._finish_pending_edits():
+            return
+        if not self.host.session.describe().get("document_id"):
+            self.host.statusBar().showMessage("Create or open a model and prepare its material and solid property first.")
+            return
+        from .netgen_hybrid_workflow import NetgenBoundaryHybridDialog
+        self.dialog = NetgenBoundaryHybridDialog(self.host.session, self.host,
+            enable_viewport=self.host.viewport is not None, language=getattr(self.host, "ui_language", "en"),
+            theme_mode=getattr(self.host, "theme_mode", "light"))
         if self.dialog.exec():
             self.host.refresh_document(rebuild_viewport=True)
 

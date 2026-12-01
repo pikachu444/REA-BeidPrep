@@ -1,0 +1,697 @@
+{
+  "schema": "rea-framework-saved-boundary-followup/1",
+  "date": "2026-12-01",
+  "original_source_sha256": "5b2a62f7a61d026548a2581c44e2f52adf5792c2d7d00796d73b4ee5aadbb1c8",
+  "original_tri_npz_sha256": "1e7598c29386e0e8e0e24b6cf4ac91fa062ecb273784ebec24c09bdbf7f0db89",
+  "original_scope": {
+    "solids": 15,
+    "faces": 1875,
+    "fixed_triangles": 183552,
+    "boundary_points": 91422
+  },
+  "new_fill_settings": {
+    "core_size_mm": 3,
+    "tet_interior_size_limit_mm": 3,
+    "safety_margin_mm": 0,
+    "allow_tet_fallback": true,
+    "interface_policy": "independent",
+    "threads": 1
+  },
+  "preparation_and_fill_runs": [
+    {
+      "status": "timeout",
+      "reason": "Saved-boundary hybrid prepare exceeded its worker time limit.",
+      "api_seconds": 400.2149314800008,
+      "seconds": 400.45912374699765,
+      "peak_tree_rss_bytes": 346357760,
+      "classification": null,
+      "source_stable": true,
+      "product_stable": true,
+      "product_identity": "a42d2b4d864015cb7cc774ef504bed3afe96ea58d056b795784543a4bd68438e",
+      "api_timeout_seconds": 400.0,
+      "wall_timeout_seconds": 420.0
+    },
+    {
+      "status": "timeout",
+      "reason": "Saved-boundary hybrid fill exceeded its worker time limit.",
+      "api_seconds": 400.1951916589969,
+      "seconds": 400.4547228629999,
+      "peak_tree_rss_bytes": 840056832,
+      "classification": null,
+      "source_stable": true,
+      "product_stable": true,
+      "product_identity": "9bd2133a5911ac3bb79e3f9052d090a6369113fe05ceb2b13687c445cbed5024",
+      "api_timeout_seconds": 400.0,
+      "wall_timeout_seconds": 420.0
+    },
+    {
+      "status": "generated",
+      "reason": null,
+      "api_seconds": 70.95370242699937,
+      "seconds": 76.62875965099738,
+      "peak_tree_rss_bytes": 1044291584,
+      "classification": "tet_only",
+      "source_stable": true,
+      "product_stable": true,
+      "product_identity": "9bd2133a5911ac3bb79e3f9052d090a6369113fe05ceb2b13687c445cbed5024",
+      "api_timeout_seconds": 400.0,
+      "wall_timeout_seconds": 420.0
+    }
+  ],
+  "completed_result": {
+    "nodes": 104836,
+    "Tet4": 336930,
+    "Hex8": 0,
+    "Pyramid5": 0,
+    "classification": "tet_only",
+    "cad_volume_mm3": 239023.99408573113,
+    "mesh_volume_mm3": 239632.9566833683,
+    "min_corner_scaled_jacobian": 0.026371856270548284,
+    "min_tet_sicn": 0.08315604158176113,
+    "max_part_relative_volume_error": 0.015416630463885039,
+    "interface_checks": {
+      "policy": "independent",
+      "shared_surface_count": 0,
+      "separate_nodes_at_coincident_coordinates": 31,
+      "independent_node_ids_verified": true,
+      "overlap_resolution_performed": false,
+      "contact_conditions_created": false
+    },
+    "face_audit": {
+      "external_triangle_faces": 183552,
+      "hex_pyramid_faces": 0,
+      "pyramid_tet_faces": 0
+    },
+    "part_quality": {
+      "1": {
+        "quality": {
+          "tet4": {
+            "count": 37299,
+            "minimum_scaled_jacobian": 0.051441161348431824,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.32799509878313504,
+            "minimum_determinant": 0.009148656607085939,
+            "volume": 42449.09191996853,
+            "max_edge_aspect_ratio": 4.986872924207013,
+            "max_face_skewness": 0.7993951874575733,
+            "min_dihedral_degrees": 11.380808648958293
+          }
+        },
+        "cad_volume": 42346.80218213864,
+        "mesh_volume": 42449.09191996853,
+        "faceted_volume": 42449.09191995994,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 25338,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "core_audit": {},
+        "mesh_bbox": [
+          -74.515,
+          -6.03,
+          9.0168,
+          70.775,
+          5.75,
+          138.8468
+        ],
+        "source_backend_tag": 1
+      },
+      "2": {
+        "quality": {
+          "tet4": {
+            "count": 25849,
+            "minimum_scaled_jacobian": 0.04015794751843228,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.29916308089612115,
+            "minimum_determinant": 0.0009947894125841958,
+            "volume": 25475.763892409777,
+            "max_edge_aspect_ratio": 5.202613450014337,
+            "max_face_skewness": 0.813026244147098,
+            "min_dihedral_degrees": 12.268825335745845
+          }
+        },
+        "cad_volume": 25438.10249364166,
+        "mesh_volume": 25475.763892409777,
+        "faceted_volume": 25475.763892404688,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 17194,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "core_audit": {},
+        "mesh_bbox": [
+          71.075,
+          -10.25,
+          4.0168,
+          149.815,
+          5.750000000439,
+          138.8468
+        ],
+        "source_backend_tag": 2
+      },
+      "3": {
+        "quality": {
+          "tet4": {
+            "count": 19977,
+            "minimum_scaled_jacobian": 0.05788123449286997,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.33110589901265997,
+            "minimum_determinant": 0.007315197483148952,
+            "volume": 24176.499490120077,
+            "max_edge_aspect_ratio": 5.59671671646514,
+            "max_face_skewness": 0.794429643183059,
+            "min_dihedral_degrees": 12.36445966071085
+          }
+        },
+        "cad_volume": 24130.904167413635,
+        "mesh_volume": 24176.499490120077,
+        "faceted_volume": 24176.49949011525,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 13898,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "core_audit": {},
+        "mesh_bbox": [
+          -149.815,
+          -10.25,
+          9.016799999999918,
+          -74.815,
+          5.750000000141,
+          138.8468
+        ],
+        "source_backend_tag": 3
+      },
+      "4": {
+        "quality": {
+          "tet4": {
+            "count": 117278,
+            "minimum_scaled_jacobian": 0.029883515649101147,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.08315604158176113,
+            "minimum_determinant": 8.893580244493025e-05,
+            "volume": 75492.5242479202,
+            "max_edge_aspect_ratio": 14.231256618249859,
+            "max_face_skewness": 0.9362241782920803,
+            "min_dihedral_degrees": 3.3434353043053022
+          }
+        },
+        "cad_volume": 75272.65772996696,
+        "mesh_volume": 75492.5242479202,
+        "faceted_volume": 75492.52424790486,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 57956,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "Gmsh constrained fill rejected. algorithm 10: tet4 worst min_scaled_jacobian=0.0124678 is below the quality floor 0.025. | algorithm 1: tet4 worst min_scaled_jacobian=0.000825464 is below the quality floor 0.025.",
+        "core_audit": {
+          "grid_voxels": 9288,
+          "cad_clear_voxels": 22,
+          "skin_trimmed": 0,
+          "component_trimmed": 16,
+          "pinch_trimmed": 0,
+          "channel_trimmed": 0,
+          "channels": 0,
+          "restored_voxels": 0,
+          "seeded_from_single_cell": false,
+          "core_voxels": 6,
+          "clearance": 2.598076311353316
+        },
+        "mesh_bbox": [
+          -149.815,
+          -14.75000000159,
+          9.016799999999,
+          15.0,
+          -2.25,
+          138.84680000000427
+        ],
+        "source_backend_tag": 4
+      },
+      "5": {
+        "quality": {
+          "tet4": {
+            "count": 123630,
+            "minimum_scaled_jacobian": 0.026371856270548284,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.08688809999316251,
+            "minimum_determinant": 6.447433770588574e-05,
+            "volume": 70953.72363102075,
+            "max_edge_aspect_ratio": 15.441225052696462,
+            "max_face_skewness": 0.9515983200236613,
+            "min_dihedral_degrees": 3.049951025240034
+          }
+        },
+        "cad_volume": 70734.91063341772,
+        "mesh_volume": 70953.72363102075,
+        "faceted_volume": 70953.72363100655,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 59798,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "Gmsh constrained fill rejected. algorithm 10: tet4 worst min_scaled_jacobian=0.00973143 is below the quality floor 0.025. | algorithm 1: tet4 worst min_sicn=0.0535814 is below the quality floor 0.08.",
+        "core_audit": {
+          "grid_voxels": 8448,
+          "cad_clear_voxels": 24,
+          "skin_trimmed": 0,
+          "component_trimmed": 16,
+          "pinch_trimmed": 0,
+          "channel_trimmed": 0,
+          "channels": 0,
+          "restored_voxels": 0,
+          "seeded_from_single_cell": false,
+          "core_voxels": 8,
+          "clearance": 2.598076311353316
+        },
+        "mesh_bbox": [
+          5.35,
+          -14.75000000159,
+          4.0168,
+          149.815,
+          -2.25,
+          138.8468
+        ],
+        "source_backend_tag": 5
+      },
+      "6": {
+        "quality": {
+          "tet4": {
+            "count": 1215,
+            "minimum_scaled_jacobian": 0.030577682231310688,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.17140617126457544,
+            "minimum_determinant": 0.0012279211828954513,
+            "volume": 108.48266051726412,
+            "max_edge_aspect_ratio": 9.68874325598572,
+            "max_face_skewness": 0.9128010741880721,
+            "min_dihedral_degrees": 5.606723498623666
+          }
+        },
+        "cad_volume": 110.06168791525066,
+        "mesh_volume": 108.48266051726412,
+        "faceted_volume": 108.48266051724245,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 912,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "core_audit": {},
+        "mesh_bbox": [
+          109.715,
+          -7.25,
+          131.6467999999976,
+          114.915,
+          2.75,
+          135.0468
+        ],
+        "source_backend_tag": 6
+      },
+      "7": {
+        "quality": {
+          "tet4": {
+            "count": 1187,
+            "minimum_scaled_jacobian": 0.040018037355483774,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.16026414173989506,
+            "minimum_determinant": 0.002121683107207841,
+            "volume": 108.36490754442977,
+            "max_edge_aspect_ratio": 10.054909728203228,
+            "max_face_skewness": 0.9218676058051503,
+            "min_dihedral_degrees": 5.351336780044221
+          }
+        },
+        "cad_volume": 110.06168791525063,
+        "mesh_volume": 108.36490754442977,
+        "faceted_volume": 108.36490754440808,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 892,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "core_audit": {},
+        "mesh_bbox": [
+          109.715,
+          -7.45,
+          13.816799999998356,
+          114.915,
+          2.55,
+          17.216800000003467
+        ],
+        "source_backend_tag": 7
+      },
+      "8": {
+        "quality": {
+          "tet4": {
+            "count": 1259,
+            "minimum_scaled_jacobian": 0.0532835704326467,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.20671761257081214,
+            "minimum_determinant": 0.001394238113324436,
+            "volume": 108.51425766689022,
+            "max_edge_aspect_ratio": 9.554081631036293,
+            "max_face_skewness": 0.9063896098215578,
+            "min_dihedral_degrees": 6.567498967384353
+          }
+        },
+        "cad_volume": 110.06168791525063,
+        "mesh_volume": 108.51425766689022,
+        "faceted_volume": 108.51425766686852,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 898,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "core_audit": {},
+        "mesh_bbox": [
+          46.550000000000004,
+          -7.45,
+          13.816799999998324,
+          51.75000000000001,
+          2.55,
+          17.216800000003467
+        ],
+        "source_backend_tag": 8
+      },
+      "9": {
+        "quality": {
+          "tet4": {
+            "count": 1208,
+            "minimum_scaled_jacobian": 0.053925343728224766,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.2175045163930882,
+            "minimum_determinant": 0.0015016344782102905,
+            "volume": 108.40901259093545,
+            "max_edge_aspect_ratio": 9.63905657543205,
+            "max_face_skewness": 0.9005342265049665,
+            "min_dihedral_degrees": 6.912079294630956
+          }
+        },
+        "cad_volume": 110.06168791525064,
+        "mesh_volume": 108.40901259093545,
+        "faceted_volume": 108.40901259091376,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 904,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "core_audit": {},
+        "mesh_bbox": [
+          46.550000000000004,
+          -7.45,
+          131.6467999999983,
+          51.75000000000001,
+          2.55,
+          135.04680000000346
+        ],
+        "source_backend_tag": 9
+      },
+      "10": {
+        "quality": {
+          "tet4": {
+            "count": 1237,
+            "minimum_scaled_jacobian": 0.05070359179455952,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.2138818721756003,
+            "minimum_determinant": 0.0012441269703991377,
+            "volume": 108.61623236432071,
+            "max_edge_aspect_ratio": 9.908598645122098,
+            "max_face_skewness": 0.9035452303950101,
+            "min_dihedral_degrees": 6.968685893269424
+          }
+        },
+        "cad_volume": 110.06168791525064,
+        "mesh_volume": 108.61623236432071,
+        "faceted_volume": 108.616232364299,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 934,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "core_audit": {},
+        "mesh_bbox": [
+          21.549999999999997,
+          -7.25,
+          13.81679999999779,
+          26.75,
+          2.75,
+          17.216799999999992
+        ],
+        "source_backend_tag": 10
+      },
+      "11": {
+        "quality": {
+          "tet4": {
+            "count": 1529,
+            "minimum_scaled_jacobian": 0.06383665893786394,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.19918442737834796,
+            "minimum_determinant": 0.0012042779876768302,
+            "volume": 108.65395258942343,
+            "max_edge_aspect_ratio": 9.191154104611552,
+            "max_face_skewness": 0.8908597305916114,
+            "min_dihedral_degrees": 7.107176742029253
+          }
+        },
+        "cad_volume": 110.06168791525067,
+        "mesh_volume": 108.65395258942343,
+        "faceted_volume": 108.6539525894017,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 1022,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "core_audit": {},
+        "mesh_bbox": [
+          -0.5999999999999943,
+          -7.25,
+          131.64679999999777,
+          4.6000000000000085,
+          2.75,
+          135.04679999999996
+        ],
+        "source_backend_tag": 11
+      },
+      "12": {
+        "quality": {
+          "tet4": {
+            "count": 1381,
+            "minimum_scaled_jacobian": 0.051349473810145395,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.21274395390627746,
+            "minimum_determinant": 0.0016131946256521222,
+            "volume": 108.57507987207501,
+            "max_edge_aspect_ratio": 10.97338573989285,
+            "max_face_skewness": 0.9023303517797051,
+            "min_dihedral_degrees": 6.809646462388287
+          }
+        },
+        "cad_volume": 110.06168791525067,
+        "mesh_volume": 108.57507987207501,
+        "faceted_volume": 108.57507987205331,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 974,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "core_audit": {},
+        "mesh_bbox": [
+          -0.5999999999999943,
+          -7.25,
+          13.81679999999779,
+          4.6000000000000085,
+          2.75,
+          17.216799999999992
+        ],
+        "source_backend_tag": 12
+      },
+      "13": {
+        "quality": {
+          "tet4": {
+            "count": 1294,
+            "minimum_scaled_jacobian": 0.03788589172670512,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.1835647928174688,
+            "minimum_determinant": 0.0015314798207260818,
+            "volume": 108.55784086972957,
+            "max_edge_aspect_ratio": 9.90859864512209,
+            "max_face_skewness": 0.9048814721924262,
+            "min_dihedral_degrees": 7.935399821261342
+          }
+        },
+        "cad_volume": 110.06168791525064,
+        "mesh_volume": 108.55784086972957,
+        "faceted_volume": 108.55784086970786,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 946,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "core_audit": {},
+        "mesh_bbox": [
+          21.549999999999997,
+          -7.25,
+          131.6467999999978,
+          26.75,
+          2.75,
+          135.0468
+        ],
+        "source_backend_tag": 13
+      },
+      "14": {
+        "quality": {
+          "tet4": {
+            "count": 1313,
+            "minimum_scaled_jacobian": 0.042348423827989784,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.20371626560377298,
+            "minimum_determinant": 0.00159659303093955,
+            "volume": 108.58312392618605,
+            "max_edge_aspect_ratio": 9.908598645122087,
+            "max_face_skewness": 0.9035452303950111,
+            "min_dihedral_degrees": 7.4824223781912735
+          }
+        },
+        "cad_volume": 110.06168791525064,
+        "mesh_volume": 108.58312392618605,
+        "faceted_volume": 108.58312392616433,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 950,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "core_audit": {},
+        "mesh_bbox": [
+          -114.755,
+          -7.25,
+          131.64679999999777,
+          -109.55499999999999,
+          2.75,
+          135.04679999999996
+        ],
+        "source_backend_tag": 14
+      },
+      "15": {
+        "quality": {
+          "tet4": {
+            "count": 1274,
+            "minimum_scaled_jacobian": 0.05070359179455965,
+            "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+            "minimum_sicn": 0.2138818721756285,
+            "minimum_determinant": 0.0012666098063751313,
+            "volume": 108.59643398772798,
+            "max_edge_aspect_ratio": 9.908598645122087,
+            "max_face_skewness": 0.9035452303950111,
+            "min_dihedral_degrees": 7.067261000703326
+          }
+        },
+        "cad_volume": 110.06168791525063,
+        "mesh_volume": 108.59643398772798,
+        "faceted_volume": 108.59643398770628,
+        "tet_algorithm": 10,
+        "face_audit": {
+          "external_triangle_faces": 936,
+          "hex_pyramid_faces": 0,
+          "pyramid_tet_faces": 0
+        },
+        "fallback_reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "core_audit": {},
+        "mesh_bbox": [
+          -114.755,
+          -7.25,
+          13.81679999999779,
+          -109.55499999999999,
+          2.75,
+          17.216799999999992
+        ],
+        "source_backend_tag": 15
+      }
+    }
+  },
+  "gui_before_memory_fix": {
+    "status": "failed",
+    "process_seconds": 81.58443228499891,
+    "peak_tree_rss_bytes": 2693738496,
+    "supervisor_stop": "tree_rss_limit"
+  },
+  "gui_after_memory_fix": {
+    "status": "passed",
+    "versions": {
+      "numpy": "2.3.5",
+      "PySide6": "6.12.0",
+      "vtk": "9.7.2",
+      "gmsh": "4.15.2"
+    },
+    "product_commit": "c6cfe97",
+    "driver_commit": "b2fa8bb",
+    "changed_product_files": [],
+    "workers": [
+      {
+        "worker": "gui",
+        "status": "passed",
+        "process_seconds": 104.87959861700074,
+        "peak_tree_rss_bytes": 2622681088,
+        "supervisor_stop": null
+      },
+      {
+        "worker": "reopen",
+        "status": "passed",
+        "process_seconds": 40.00587700699907,
+        "peak_tree_rss_bytes": 2089119744,
+        "supervisor_stop": null
+      }
+    ],
+    "stage_seconds": {
+      "copy_original_packages_without_editing_them": 0.14459427600013441,
+      "gui_startup": 2.512242848999449,
+      "actual_boundary_file_picker_and_loader": 0.5623742299976584,
+      "actual_result_file_picker_sdk_check_and_vtk_preview": 33.559696340998926,
+      "review_each_original_part": 8.537714822999988,
+      "gui_whole_candidate_adopt": 47.993157992001215,
+      "adopted_workspace_render": 0.3253265610001108,
+      "original_selected_and_captured_source_protection": 0.013714176002395106,
+      "gui_undo": 0.21029305000047316,
+      "gui_redo": 5.64833095799986,
+      "save_project_and_move_completed_bundle": 3.427804015998845,
+      "fresh_process_reopen_project_and_protected_paths": 4.234269347998634,
+      "fresh_process_reopen_moved_candidate_and_boundary": 25.24118043499766,
+      "fresh_process_vtk_render": 4.374429399002111,
+      "native_rad_export_and_readback": 4.534729540999251
+    }
+  },
+  "scope_notes": [
+    "The 76.63-second generation observation reused the completed CAD boundary and core certification; it is not a cold CAD-to-mesh time.",
+    "The GUI measurements read existing fixed results. They do not remesh or execute a solver.",
+    "real_mesh_menu_entry includes nested modal loading, review and adoption. Do not add it to its child stages.",
+    "No Gmsh CAD import or XAO was created. Original Netgen CadTopology indices map explicitly to discrete MSH entity tags.",
+    "Generated-solid project adoption preserves native records and protected source paths. CAD and reusable boundary bytes remain in the separate portable completed-result bundle.",
+    "Linux offscreen Qt/VTK was observed. Windows and larger meshes were not measured in this follow-up."
+  ],
+  "frozen_original_assets_unchanged_after_gui": true
+}

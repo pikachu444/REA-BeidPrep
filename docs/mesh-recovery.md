@@ -53,6 +53,27 @@ python scripts/reconstruction/mesh_checkpoint.py restore \
 
 실험 솔버를 다시 선택할 때는 복원한 `opencourant-pyramid-native/exec`와 `hm_cfg_files`, `extlib/hm_reader/linux64`, `extlib/h3d/lib/linux64`, `experimental-solver-runtime/lib`를 사용합니다. 실행 권한과 라이브러리 검색 경로는 해당 OS에서 명시적으로 설정하며, 기존 설치 솔버를 덮어쓰지 않습니다. 소스·조건·제약은 [실험 솔버 재개 안내](research/pyramid5-native-20261201/README.md)를 따릅니다.
 
+Linux에서 복원한 실험 바이너리를 사용할 때는 앱을 시작할 같은 터미널에서 다음과 같이 준비합니다. 첫 경로를 실제 복원 위치로 바꾸십시오.
+
+```bash
+REA_CHECKPOINT_ORIGINAL=/path/to/new-continuation/original
+REA_CHECKPOINT_SOLVER="$REA_CHECKPOINT_ORIGINAL/opencourant-pyramid-native"
+export LD_LIBRARY_PATH="$REA_CHECKPOINT_ORIGINAL/experimental-solver-runtime/lib:$REA_CHECKPOINT_SOLVER/extlib/hm_reader/linux64:$REA_CHECKPOINT_SOLVER/extlib/h3d/lib/linux64"
+export OPENCOURANT_PATH="$REA_CHECKPOINT_SOLVER"
+export RAD_CFG_PATH="$REA_CHECKPOINT_SOLVER/hm_cfg_files"
+export RAD_H3D_PATH="$REA_CHECKPOINT_SOLVER/extlib/h3d/lib/linux64"
+export OMP_NUM_THREADS=1
+export OMP_STACKSIZE=400m
+chmod u+x "$REA_CHECKPOINT_SOLVER/exec/starter_linux64_gf_db" \
+  "$REA_CHECKPOINT_SOLVER/exec/engine_linux64_gf_db"
+ldd "$REA_CHECKPOINT_SOLVER/exec/starter_linux64_gf_db"
+ldd "$REA_CHECKPOINT_SOLVER/exec/engine_linux64_gf_db"
+```
+
+두 `ldd` 출력에서 누락된 라이브러리가 없어야 하며, 보존한 라이브러리가 복원 위치에서 읽히는지 확인합니다. 이 바이너리는 빌드 당시의 절대 `RPATH`를 포함하므로 **옛 빌드 폴더가 남아 있으면 `LD_LIBRARY_PATH`보다 먼저 읽힐 수 있습니다.** 복원본 확인을 위해 기존 폴더를 삭제하거나 바이너리를 고치지 마십시오. 실제 이식 확인은 별도 프로세스의 mount namespace에서 옛 solver·toolchain 경로만 가렸습니다. 호스트 파일과 바이너리 내용은 그대로 유지했습니다.
+
+이 조건에서 복원된 Starter와 Engine으로 기존 Hex/Pyramid/Tet 혼합 3요소 입력을 그대로 실행해 둘 다 정상 종료했습니다(0.93초·0.17초). 이는 복원 실행 파일·설정·공유 라이브러리의 독립 실행 확인이며, 새 환경에서 모든 물리 검증을 다시 수행했다는 뜻은 아닙니다. 앱의 실험 프로필에는 위 `exec/` 안의 두 실행 파일을 함께 선택합니다.
+
 다음 표의 `render/`와 자동 `render_command`는 일반 **비교용 pack 형식**에 해당합니다.
 
 | 복원 내용 | 용도 |

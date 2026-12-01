@@ -655,7 +655,7 @@ def _imprint(faces,tolerance,history=None):
         return faces[0]
     arguments=TopTools_ListOfShape()
     for face in faces:arguments.Append(face)
-    op=BOPAlgo_Builder();op.SetArguments(arguments);op.SetFuzzyValue(tolerance);op.SetRunParallel(False);op.Perform()
+    op=BOPAlgo_Builder();op.SetArguments(arguments);op.SetNonDestructive(True);op.SetFuzzyValue(tolerance);op.SetRunParallel(False);op.Perform()
     if op.HasErrors():raise ValueError('mid-surface intersection/imprinting failed')
     shape=op.Shape()
     if shape.IsNull():raise ValueError('imprinting returned an empty shape')
@@ -779,7 +779,8 @@ def extract_midsurface(shape,config=None,cancel:Callable[[],bool]|None=None,*,ch
                         checkpoint=None if checkpoint_directory is None else Path(checkpoint_directory)/f'wall-{wall.index:04d}'
                         fitted=fit_medial_surface(source.shape,skins[other].shape,shape,time_limit_seconds=None if math.isinf(deadline) else max(1e-6,deadline-time.monotonic()),cancel=cancel,
                                                  checkpoint_directory=checkpoint,input_sha256=input_sha256)
-                        wall.kind='fitted';faces=_faces(fitted.shape);built.extend(faces);built_walls.extend([wall]*len(faces))
+                        wall.kind='fitted';faces=_faces(fitted.shape)
+                        built.extend(faces);built_walls.extend([wall]*len(faces))
                         if fitted.thickness_samples:wall.thickness=float(np.median([sample['thickness'] for sample in fitted.thickness_samples]))
                         result.thickness_samples.extend({'wall_id':wall.index,**sample} for sample in fitted.thickness_samples)
                         result.thickness_field_info.append({'wall_id':wall.index,'max_sampled_balance_error':fitted.maximum_sampled_balance_error,'balance_tolerance':fitted.balance_tolerance,'sampling_grid':fitted.sampling_grid,'periodic':False,'source_faces':list(wall.members),'source_surfaces':(source.shape,skins[other].shape)})

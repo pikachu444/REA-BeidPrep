@@ -1,6 +1,6 @@
 # Pyramid5 solver 소스 실험 재개 안내
 
-이 묶음은 기존 `OpenCourant latest-20261011`의 물리 결함을 고치는 **별도 소스 실험**입니다. REA의 기존 native 지원 gate, writer, GUI, admission은 변경하지 않았습니다. 실제 Linux 빌드·실행 결과와 남은 범위는 [수치 보고서](../../pyramid-native-solver-findings.md), 바이너리/입력/출력 해시는 [실험 기록](../../../tests/data/solver_gates/generated_mixed_pyramid_experimental_20261201.json)에 있습니다.
+이 묶음은 기존 `OpenCourant latest-20261011`의 물리 결함을 고치는 **별도 소스 실험**입니다. 기존 release native 지원 gate는 유지하며, 검증된 바이너리 쌍을 명시적으로 고르는 제품 Runner 프로필을 후속 연결했습니다. 생성 메시 채택·writer 연결은 아직 작업 중입니다. 실제 Linux 빌드·실행 결과와 남은 범위는 [수치 보고서](../../pyramid-native-solver-findings.md), 바이너리/입력/출력 해시는 [실험 기록](../../../tests/data/solver_gates/generated_mixed_pyramid_experimental_20261201.json)에 있습니다.
 
 ## 보존한 소스와 라이선스
 
@@ -91,7 +91,7 @@ python "$REA/scripts/reconstruction/check_pyramid_native_integrals.py" \
 
 별도 solver checkout은 `/workspace/scratch/e9195aa3637a/opencourant-pyramid-native`, compiler는 `/workspace/scratch/e9195aa3637a/pyramid-build-tools/toolchain`입니다. 기존 배포본의 raw/바이너리는 이전 보고서 경로에 그대로 있습니다.
 
-## 다음 제품 연결의 파일 계약 제안 — 아직 구현하지 않음
+## 제품 연결의 파일 계약 — 실행 프로필 구현, 채택 연결 작업 중
 
 기존 release 지원을 해제하지 않고, **검토된 실험 solver 바이너리 쌍과 제한된 formulation**을 선택한 경우만 별도 경로로 연결해야 합니다. `source SHA` 또는 화면의 프로필 이름만으로 실행 파일을 인정하지 않습니다.
 
@@ -107,4 +107,4 @@ python "$REA/scripts/reconstruction/check_pyramid_native_integrals.py" \
 | `ui/mesh_workflow.py` | saved Hybrid 선택·채택 화면에서 같은 검증된 profile을 사용. 중립 preview와 solver adoption 상태를 각각 실제 기능에 연결 |
 | 관련 검사 | 잘못된 쌍/바이너리 교체/속성 변경/재열기/Undo/실행 직전 변경 차단, 진짜 type7의 요소 수·공유 면·part 보존, 같은 바이너리의 실제 native 결과 |
 
-먼저 공용 profile 객체의 값/소유자/저장 위치를 합의해야 합니다. material·property 제한과 재시작 등 미확인 solver 범위를 무시하고 `(7,3,1,5)` 항목만 추가하는 작업은 이 실험의 다음 구현이 아닙니다.
+`solver_capabilities.py`, Runner의 실행 전 재검증·원본 모델/RST 재개 계약, 실행 창의 `SolverProfileSelector`는 구현했습니다. `select_solver_profile()`가 실제 두 파일을 확인해 immutable `SolverSelection`을 반환하며, `requirement_for_selection()`은 경로 없는 모델 요구조건을 만듭니다. 선택 기본값 `None`은 기존 release 동작을 유지합니다. 공유 채택/session/UI 파일은 해당 편집자의 Tet/Hex 수정 이후 같은 계약을 소비하도록 연결할 예정입니다. material·property 제한과 재시작 범위를 무시하고 `(7,3,1,5)` 항목만 추가하지 않습니다.
