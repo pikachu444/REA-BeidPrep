@@ -59,16 +59,40 @@ class ExecutionContext:
     def observe():
         # Resolve the same runtime as mesh_cad in a small disposable process.
         # Its imports/RSS are outside every measured meshing process tree.
+        runtime_probe = '''import sys,json,importlib.metadata as metadata
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+import numpy,scipy
+from scipy.spatial import cKDTree
+from caelab_prep.reconstruction.native import quad,surface,tetra
+native=quad._api()
+tetra._library()
+getattr(native,'caelab_surface_separate_batch')
+import netgen.config,netgen.occ
+names=('numpy','scipy','netgen-mesher','netgen-occt')
+distributions={name:metadata.distribution(name) for name in names}
+files=[str(d.locate_file(f)) for name,d in distributions.items() if name.startswith('netgen-') for f in (d.files or []) if str(f).endswith(('.dll','.pyd','.so')) or '.so.' in str(f)]
+files += [module.__file__ for name,module in list(sys.modules.items()) if name.startswith(('numpy.','scipy.')) and getattr(module,'__file__','') and (str(module.__file__).endswith(('.dll','.pyd','.so')) or '.so.' in str(module.__file__))]
+native_path=str(Path(native._name).resolve())
+files.append(native_path)
+print(json.dumps({'version':netgen.config.version,'package_versions':{name:d.version for name,d in distributions.items()},'module_versions':{'numpy':numpy.__version__,'scipy':scipy.__version__},'python_version':sys.version,'native_library':native_path,'files':files}))'''
         probe = '''import sys,json,subprocess
 sys.path.insert(0,sys.argv[1])
 from caelab_prep.reconstruction.netgen_fill import _runtime
 p,e,prefix=_runtime()
-code="import json,netgen.config,importlib.metadata as m; names=('netgen-mesher','netgen-occt'); ds=[m.distribution(n) for n in names]; print(json.dumps({'version':netgen.config.version,'files':[str(d.locate_file(f)) for d in ds for f in (d.files or []) if str(f).endswith(('.dll','.pyd','.so')) or '.so.' in str(f)]}))"
-r=subprocess.run([p,'-c',code],env=e,text=True,capture_output=True,check=True)
-engine=json.loads(r.stdout.strip().splitlines()[-1])
-print(json.dumps({'python':p,'prefix':prefix,'engine':engine,'environment':{k:e.get(k) for k in ('CAELAB_NETGEN_ROOT','CAELAB_NETGEN_PYTHON','CAELAB_NETGEN_PREFIX','PYTHONPATH','PATH','LD_LIBRARY_PATH','DYLD_LIBRARY_PATH')}}))'''
-        process=subprocess.run([sys.executable,"-c",probe,str(ROOT/"src")],text=True,capture_output=True,check=True,timeout=30)
+r=subprocess.run([p,'-c',sys.argv[2],sys.argv[1]],env=e,text=True,capture_output=True,timeout=25)
+print(json.dumps({'python':p,'prefix':prefix,'returncode':r.returncode,'stdout':r.stdout,'stderr':r.stderr,'environment':{k:e.get(k) for k in ('CAELAB_NETGEN_ROOT','CAELAB_NETGEN_PYTHON','CAELAB_NETGEN_PREFIX','CAELAB_RECONSTRUCTION_LIBRARY','PYTHONPATH','PATH','LD_LIBRARY_PATH','DYLD_LIBRARY_PATH')}}))'''
+        try:
+            process=subprocess.run([sys.executable,"-c",probe,str(ROOT/"src"),runtime_probe],text=True,capture_output=True,check=True,timeout=30)
+        except (OSError,subprocess.CalledProcessError,subprocess.TimeoutExpired) as exc:
+            detail=getattr(exc,"stderr",None) or str(exc)
+            raise RuntimeError(f"Mesh runtime preflight could not complete before measurement: {detail}") from exc
         observed=json.loads(process.stdout.strip().splitlines()[-1])
+        returncode=observed.pop("returncode")
+        stdout,stderr=observed.pop("stdout"),observed.pop("stderr")
+        if returncode:
+            raise RuntimeError(f"Mesh runtime preflight failed for {observed['python']} (exit {returncode}); no new case was started. Required scipy.spatial, native reconstruction, and Netgen imports must succeed.\n{stderr or stdout}")
+        observed["engine"]=json.loads(stdout.strip().splitlines()[-1])
         prefix=Path(observed["prefix"])
         binaries=set(observed["engine"].pop("files"))
         binaries.update(str(p) for p in prefix.rglob("*") if p.is_file() and (p.suffix in (".so",".dll",".pyd") or ".so." in p.name))
@@ -637,7 +661,7 @@ class ComparisonRenderer:
             result.append(all_faces[indices[counts == 1]])
         return result
 
-    def render(self, model, rows, suffix="surface", stage="정식 비교 · 충돌 방어 수정 전"):
+    def render(self, model, rows, suffix="surface", stage="복구 후 실측 · 원형과 실제 생성 요소 비교"):
         import numpy as np
         from mpl_toolkits.mplot3d.art3d import Poly3DCollection, Line3DCollection
         source = next(row for row in rows if row["method"] == "source")
@@ -751,7 +775,9 @@ class ComparisonDocument:
         if quads:
             worst=min(quads,key=lambda r:r['metrics']['quad_min_scaled_jacobian'])
             lines += [f"- 사각형이 생성된 결과 중 가장 작은 scaled J는 **{number(worst['metrics']['quad_min_scaled_jacobian'])}**였습니다({worst.get('model_name',worst['model'])}). 작은 요소 수나 높은 사각형 비율만으로 품질을 판단하면 안 됩니다."]
-        lines += ["", "아래는 충돌 방어 수정 전의 동일 구현으로 실행한 정식 비교입니다. 각 모델의 h는 모든 옵션에서 같습니다. 구조화 끔/켬의 결과를 순서대로 표시합니다.", "",
+        counts={status:sum(r["status"]==status for r in attempts) for status in ("generated","failed","timeout","resource_limit","not_applicable","not_run")}
+        lines += ["", f"총 {len(attempts)}조건: 메시 반환 {counts['generated']}건, 실패 {counts['failed']}건, 시간 초과 {counts['timeout']}건, 자원 제한 {counts['resource_limit']}건, 형상 조건 불충족 {counts['not_applicable']}건, 미실행 {counts['not_run']}건입니다. 반환된 메시의 품질·폐경계 경고는 별도로 확인합니다.", "",
+                  "아래는 2026-12-01 복구 작업에서 확보한 실측입니다. 이미 완료된 관측은 재사용하고, 실행 환경 누락의 영향을 받은 조건과 결과가 없던 조건만 다시 실행했습니다. 각 모델의 h는 모든 옵션에서 같습니다. 구조화 끔/켬의 결과를 순서대로 표시합니다.", "",
                   "| 모델 | Tri | Quad-Dom 끔 / 켬 | Quad-Only 끔 / 켬 | Tet | 순수 Hex 블록 / 회전 | Hybrid Hex |", "|---|---|---|---|---|---|---|"]
         for model in models:
             lookup={r['method']:r for r in attempts if r['model']==model.key}
@@ -857,7 +883,8 @@ class ComparisonDocument:
                   ".venv/bin/python scripts/reconstruction/complex_mesh_comparison.py \\",
                   "  --manifest /path/to/complex-inputs/complex_inputs_v1.json --work-directory /path/to/results \\",
                   "  --hex-results /path/to/hex-results/results.json --render-only", "```", "",
-                  "현재 코드는 충돌 방어 수정이 포함되어 있어 재실행 결과가 수정 전 표와 달라질 수 있습니다. 입력·실행 제한·제품 코드·선택한 런타임이 바뀌면 새 작업 폴더를 사용해야 합니다. 내부 실행 식별값이 없는 과거 기록은 `--render-only`로 읽기만 가능합니다.", "",
+                  "측정은 개발 작업과 분리한 고정 소스에서 실행했습니다. 분리된 Netgen 런타임에 SciPy가 누락되어 나온 초기 환경 오류는 이 표에서 제외하고, 의존성을 보완한 뒤 해당 조건만 재실행했습니다. 각 관측의 배치와 원래 실행 환경은 상세 수치에 보존합니다. 입력·실행 제한·제품 코드·선택한 런타임이 바뀌면 새 작업 폴더를 사용해야 합니다. 내부 실행 식별값이 없는 과거 기록은 `--render-only`로 읽기만 가능합니다.", "",
+                  "[중단 후 복원 절차](mesh-recovery.md)로 JSON·실제 메시 배열·원형·이미지를 보존하고 새 경로에서 그림만 다시 만들 수 있습니다. [요구사항 대조](validation-coverage.md)의 조립체·중립면·GUI·대형 성능은 별도 검증 축이며, 이 표의 10종을 전체 제품 완료로 해석하지 않습니다.", "",
                   "저장한 NPZ와 개별 결과 JSON이 있어야 그림을 다시 만들 수 있습니다. 분리 실행한 구조화 결과는 `--additional-work-directory`, 별도 수정 후 결과는 `--supplemental-work-directory`로 지정합니다. 공개 수치 JSON만으로 요소 배치를 재구성하지 않습니다.", ""]
         self.destination.write_text("\n".join(lines),encoding="utf8")
 

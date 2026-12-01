@@ -4,7 +4,7 @@
 
 ## 현재 요청과 보존 원칙
 
-- 복잡한 실제 CAD 10종의 표면·Tet·Hex 비교, 남은 GUI 모델 채택, 이미지·보고서·README 반영을 마칩니다.
+- 복잡한 실제 CAD의 표면·Tet·Hex 비교, 전체 조립체·중립면·실제 큰 메시의 앱 작업 확인, 남은 GUI 모델 채택, 이미지·보고서·README 반영을 진행합니다. 기존 10종은 전체 요구의 완료 기준이 아닙니다.
 - 기존 결과부터 회수하고 회수하지 못한 시험만 다시 실행합니다. 단순 예제의 성공으로 복잡 형상 완료를 대신하지 않습니다.
 - 실행 가능한 변경과 이 진행 기록을 단계마다 원격 브랜치에 푸시합니다. 원시 결과는 별도 복구 압축본으로 보존하며 해당 위치를 이 파일에 기록합니다.
 - 실패·시간초과·형상 부적합도 완료된 관측입니다. 완료 결과를 무조건 재실행하거나 이전 측정값을 새 환경의 결과로 바꾸지 않습니다.
@@ -22,7 +22,7 @@
 | 패치 Netgen | 고정 공개 소스 빌드 완료. 분리 런타임의 SciPy 누락을 확인·설치했으며 환경 오류 조건만 재실행 중 |
 | 복잡 형상 재측정 | 고정 comparison-baseline checkout에서 실행 중. 코드 수정과 실행 환경이 섞이지 않도록 분리 |
 | 회전체·혼합 메시 채택 | 구현 담당 작업 중. 기존의 무조건 비활성화와 세션 검증 경계를 함께 수정 |
-| 복구 압축/재개 도구 | 구현·11개 검사·실제 결과 ZIP 새 폴더 복원 완료. docs/mesh-recovery.md 참조 |
+| 복구 압축/재개 도구 | 구현·11개 검사·실제 결과 ZIP 새 폴더 복원 완료. 실행 런타임 사전 검사 포함 관련 33검사 통과. docs/mesh-recovery.md 참조 |
 | 보고서·README | 실제 측정과 구현 확인 뒤 갱신 예정 |
 
 ## 현재 실행 위치
@@ -44,8 +44,11 @@
 
 ## 복구 파일
 
-- [REA_complex_mesh_checkpoint.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-56d638479a888191bfcd4134dc9e6a67_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal): 최초 부분 백업. 완료 19관측·진행 중 3관측을 보존했으며 이후 결과는 계속 추가합니다. 원형 표시는 메시 생성 건수와 구분합니다.
+- [REA_complex_mesh_checkpoint.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-56d638479a888191bfcd4134dc9e6a67_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal): 부분 백업을 갱신했습니다. 원본 CAD와 완료 75관측·진행 중 5관측, 실제 요소 배열을 보존한 약 42 MB 압축본입니다. 환경 오류와 이전 배치의 중복 관측도 보존하므로 이 수치를 제품 성공률에 사용하지 않습니다. 이후 결과를 계속 추가합니다.
 - 실행 후 `scripts/reconstruction/mesh_checkpoint.py pack/inspect/restore`로 보존·복원합니다. [복구 절차](docs/mesh-recovery.md).
 - 초기 `complex-basic`, `complex-structured`의 SciPy 누락 실패는 제품의 실제 실패율에 합산하지 않습니다. `complex-basic-ready`, `complex-structured-ready`에서 영향 조건과 미실행 조건만 실행하고 기존 정상 Tri/Tet/원형 결과는 재사용합니다.
 - Hex 최초 3조건은 `complex-hex`, 나머지는 `complex-hex-rest`입니다. 최초 배치가 개발 중 코드 변경을 감지하여 다음 형상 전 중단됐으므로, 후속은 고정 checkout으로 실행합니다.
 - 기존 10종은 단일 솔리드입니다. 전체 Framework 15부품·1,875면 및 방사형 엔진 266부품·10,330면의 조립체 검증을 별도 추가합니다. 90조건으로 전체 요구를 완료 처리하지 않습니다.
+- [요구사항 대조](docs/validation-coverage.md)를 먼저 읽으십시오. 기존 대화 전체 원문은 확보하지 못했으며 회수된 요청·저장된 명세·실제 자료를 대조한 상태입니다.
+- 실제 V6 엔진 블록 155,518 Tet 결과를 새 메싱 없이 앱 채택·Undo/Redo·저장·재열기·내보내기 성능 확인에 재사용하고 있습니다. 전체 조립체, 중립면·두께 확인도 별도 진행 중입니다.
+- 혼합 Pyramid5를 반복 절점 BRICK으로 쓰면 실제 솔버 응답이 틀리는 경우를 발견했습니다. 이 경로는 차단하며 순수 Hex8·명시적 Tet fallback의 검증된 적용 경로를 먼저 연결합니다.

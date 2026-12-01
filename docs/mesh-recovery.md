@@ -49,6 +49,8 @@ python scripts/reconstruction/mesh_checkpoint.py restore /path/to/mesh-checkpoin
 
 `missing_cases`에 있는 조건만 **새 작업 폴더**에 실행합니다. 표면/Tet 비교는 `--models`와 `--methods`, Hex 비교는 `--models`와 `--methods`로 대상을 고를 수 있습니다. 같은 형상에서 빠진 방법끼리 묶으면 됩니다.
 
+새 계산 전에 선택한 Netgen 인터프리터에 `scripts/reconstruction/netgen-edge-parameters/requirements.txt`의 의존성을 설치하고 native reconstruction 라이브러리를 빌드합니다. 앱의 Python에만 SciPy가 있어서는 안 됩니다. 표면/Tet 비교는 실제 선택된 런타임의 `scipy.spatial`, Quad/Tet/Surface native 모듈·심볼, Netgen CAD 모듈을 먼저 확인하며 실패하면 해당 조건을 시작하지 않습니다. 실행 기록에는 실제 NumPy·SciPy·Netgen·OCCT 버전과 native 바이너리의 경로·내용 서명을 남깁니다.
+
 ```bash
 python scripts/reconstruction/complex_mesh_comparison.py \
   --manifest /path/to/current-inputs/complex_inputs_v1.json \
