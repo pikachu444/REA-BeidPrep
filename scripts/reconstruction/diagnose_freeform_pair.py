@@ -17,6 +17,10 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 
 
+class PointCheckpointSaved(Exception):
+    pass
+
+
 def save(folder, name, value):
     (folder/name).write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n')
 
@@ -106,6 +110,22 @@ def worker(request):
     solid=read_shape(request['source']);faces=_faces(solid)
     a,b=faces[request['face_a']],faces[request['face_b']]
     save(folder,'source-pair.json',dict(face_count=len(faces),a=surface_info(a),b=surface_info(b)))
+    support_groups=None
+    if request.get('support_groups'):
+        path=Path(request['support_groups']);data=json.loads(path.read_text())
+        source_hash=data.get('source_sha256')
+        if source_hash is None:
+            source_hash=json.loads((path.parent/'request.json').read_text())['input_sha256']['source']
+        if source_hash!=request['source_sha256']:raise ValueError('Face-group provenance does not match the original CAD input')
+        group=data['group']
+        if not group['connected_sides'] or not group['bipartite'] or min(group['sampled_area_overlap'])<.5:
+            raise ValueError('Face-group topology and reciprocal overlap were not established')
+        sides=group['sides'];side=0 if request['face_a'] in sides[0] else 1
+        if request['face_a'] not in sides[side] or request['face_b'] not in sides[1-side]:
+            raise ValueError('Selected fitting anchors do not belong to opposite group sides')
+        support_groups=tuple(tuple(faces[index] for index in sides[s]) for s in (side,1-side))
+        save(folder,'support-groups.json',dict(source_sha256=source_hash,group=group,
+             ordered_sides=[sides[side],sides[1-side]],metric='minimum distance to actual trimmed original CAD face groups'))
     if request.get('trim_surface'):
         from OCC.Core.BRep import BRep_Tool
         from OCC.Core.BRepTools import breptools
@@ -119,8 +139,12 @@ def worker(request):
         mark('resume_brep_saved')
         valid=BRepCheck_Analyzer(result).IsValid();mark('resume_validated',valid=valid)
         supports=[BRep_Tool.Surface(face) for face in (a,b)]
-        projectors=[freeform._SupportProjector(surf,freeform._support_bounds(surf,breptools.UVBounds(face),.25))
-                    for surf,face in zip(supports,(a,b))]
+        if support_groups:
+            from caelab_prep.reconstruction.cad.face_groups import FaceGroupProjector
+            projectors=[FaceGroupProjector(group) for group in support_groups]
+        else:
+            projectors=[freeform._SupportProjector(surf,freeform._support_bounds(surf,breptools.UVBounds(face),.25))
+                        for surf,face in zip(supports,(a,b))]
         records={}
         for tag,points in [('interior',surface_samples(result,51)),('boundary',freeform._boundary_samples(result,101))]:
             errors=[];failures=[]
@@ -151,11 +175,18 @@ def worker(request):
             write_brep(extended,folder/f'grid-{grid}-untrimmed.brep')
         if phase=='common_exit':
             write_brep(state['shape'],folder/f'grid-{grid}-native-trim.brep')
+        if phase=='fit_exit':
+            from OCC.Core.BRepBuilderAPI import BRepBuilderAPI_MakeFace
+            write_brep(BRepBuilderAPI_MakeFace(state['surface'],1e-7).Face(),folder/f'grid-{grid}-fitted-support.brep')
         mark(phase,**record)
+        if phase=='fit_enter' and request.get('stop_after_points'):raise PointCheckpointSaved()
         if phase=='checkpoint_loaded' and request.get('resume_checkpoint') and state['state']!='matched':
             raise ValueError('Requested resume checkpoint did not match; refusing an unplanned full point solve: '+state['state'])
     try:
         options={}
+        if support_groups:
+            options['support_groups']=support_groups
+            options['group_point_method']=request.get('group_point_method','newton')
         if request.get('resume_grid'):
             with np.load(request['resume_grid']) as saved:
                 options['initial_grid']=(saved['u_values'],saved['v_values'])
@@ -167,6 +198,9 @@ def worker(request):
              thickness_samples=result.thickness_samples,seconds=result.elapsed_seconds,
              checkpoint_reused_points=result.checkpoint_reused_points,
              checkpoint_reclassified_points=result.checkpoint_reclassified_points,solved_points=result.solved_points))
+    except PointCheckpointSaved:
+        save(folder,'worker-result.json',dict(status='points_checkpointed',seconds=time.monotonic()-started,
+             scope='Solved points only; no fitted or accepted surface'))
     except BaseException as exc:
         save(folder,'worker-result.json',dict(status='failed',exception=type(exc).__name__,message=str(exc)))
         traceback.print_exc()
@@ -182,6 +216,11 @@ def execute(args):
                  work=str(folder),face_a=args.face_a,face_b=args.face_b,timeout=args.timeout,memory_mib=args.memory_mib,
                  purpose='Identified-pair diagnostic with the unchanged whole solid; not whole-model validation')
     if args.fit_samples:request['fit_samples']=str(args.fit_samples.resolve())
+    if args.support_groups:
+        request['support_groups']=str(args.support_groups.resolve())
+        request['support_groups_sha256']=hashlib.sha256(args.support_groups.read_bytes()).hexdigest()
+        request['group_point_method']=args.group_point_method
+    request['stop_after_points']=args.stop_after_points
     if args.trim_surface:
         request['trim_surface']=str(args.trim_surface.resolve())
         request['trim_surface_sha256']=hashlib.sha256(args.trim_surface.read_bytes()).hexdigest()
@@ -195,7 +234,7 @@ def execute(args):
     save(folder,'request.json',request)
     save(folder,'code.json',dict(head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
          diff=subprocess.check_output(['git','diff','--','src/caelab_prep/reconstruction/cad'],cwd=ROOT,text=True)))
-    for name in ('freeform.py','fit_checkpoint.py'):
+    for name in ('freeform.py','fit_checkpoint.py','face_groups.py','normal_medial.py','trimmed_grid.py','midsurface.py','rays.py'):
         (folder/name).write_bytes((ROOT/'src/caelab_prep/reconstruction/cad'/name).read_bytes())
     (folder/Path(__file__).name).write_bytes(Path(__file__).read_bytes())
     env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONNOUSERSITE='1')
@@ -241,5 +280,8 @@ if __name__=='__main__':
         parser.add_argument('--trim-surface',type=Path)
         parser.add_argument('--resume-grid',type=Path)
         parser.add_argument('--resume-checkpoint',type=Path)
+        parser.add_argument('--support-groups',type=Path)
+        parser.add_argument('--group-point-method',choices=('newton','normal_first_exit'),default='newton')
+        parser.add_argument('--stop-after-points',action='store_true')
         parser.add_argument('--timeout',type=float,default=90);parser.add_argument('--memory-mib',type=float,default=768)
         execute(parser.parse_args())

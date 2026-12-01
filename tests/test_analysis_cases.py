@@ -62,6 +62,8 @@ def test_two_cases_undo_save_fresh_process_and_independent_exports(model, tmp_pa
     assert (a.parent / "mesh.inc").read_bytes() == (source.parent / "mesh.inc").read_bytes()
     assert "\n0.002\n/ANIM/DT\n0 0.00025\n" in a.with_name("load_0001.rad").read_text()
     assert "\n0.003\n/ANIM/DT\n0 0.0005\n" in b.with_name("velocity_0001.rad").read_text()
+    for engine in (a.with_name("load_0001.rad"), b.with_name("velocity_0001.rad")):
+        assert {"/ANIM/VECT/DISP", "/ANIM/VECT/VEL", "/ANIM/ELEM/VONM"} <= set(engine.read_text().splitlines())
     assert native_before == {card["id"]: session.card_text(card["id"]) for card in session.list_cards()}
     assert not session.document.dirty
 

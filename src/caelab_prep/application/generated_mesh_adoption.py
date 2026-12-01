@@ -111,16 +111,21 @@ def _saved_boundary_snapshot_paths(request, report, assets, *, required):
     return paths
 
 
-def require_supported_generated_solid(mesh):
+def require_supported_generated_solid(mesh, *, solver_selection=None):
     from .mesher_solver_gate import require_generated_mesh_support
     if mesh.source_kind not in GENERATED_SOLID_SOURCES or mesh.dimension != 3:
         raise PrepError("invalid_native_mesh", "Expected a generated solid candidate.")
-    if any(cell.element_type == 7 for cell in mesh.elements):
+    if solver_selection is None and any(cell.element_type == 7 for cell in mesh.elements):
         raise PrepError("solver_element_unsupported",
                         "Pyramid5 adoption is blocked: the degenerate /BRICK mapping has not passed "
                         "OpenCourant physical-output checks. No transition cells are omitted. "
                         "Use a verified Hex8 sweep or explicitly generate a pure Tet4 fallback.")
-    require_generated_mesh_support(mesh, solver="opencourant", version="20261011")
+    if solver_selection is not None:
+        from .solver_capabilities import verify_solver_selection
+        solver_selection = verify_solver_selection(solver_selection)
+    require_generated_mesh_support(mesh, solver="opencourant",
+        version=solver_selection.profile_id if solver_selection is not None else "20261011",
+        solver_selection=solver_selection)
 
 
 @dataclass(frozen=True)
@@ -133,7 +138,7 @@ class GeneratedSolidAdmission:
     original_input_paths: tuple[str, ...] = ()
 
     @classmethod
-    def read(cls, native, *, solver_adoption=True):
+    def read(cls, native, *, solver_adoption=True, solver_selection=None):
         if native.source_kind == 'tet4_to_hex8':
             from .tet_hex_conversion import read_native_admission
             try:
@@ -143,7 +148,7 @@ class GeneratedSolidAdmission:
             except (KeyError, TypeError, ValueError, OSError) as error:
                 raise PrepError('invalid_native_mesh', 'Malformed Tet-to-Hex source assets.', {'reason': str(error)}) from error
         if solver_adoption:
-            require_supported_generated_solid(native)
+            require_supported_generated_solid(native, solver_selection=solver_selection)
         elif native.source_kind not in GENERATED_SOLID_SOURCES or native.dimension != 3:
             raise PrepError("invalid_native_mesh", "Expected a generated solid candidate.")
         roles = ({"source", "msh", "metadata", "xao"} if native.source_kind == "revolved_hex_sweep"

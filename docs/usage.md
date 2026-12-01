@@ -347,13 +347,13 @@ STEP/XAO 검사 체적을 비교할 때는 `python scripts/evaluation/geometry_v
 
 ## Starter와 Engine 내보내기
 
-**File → Export Radioss deck…**은 편집된 RAD와 해석한 의존 파일을 내보냅니다. 새 해석 입력은 **File → Export Starter and Engine…**에서 종료 시간·출력 간격과 `model_0000.rad` 경로를 지정합니다. 저장된 활성 케이스를 사용하는지 수동 설정인지 확인하세요. 출력은 `_0000.rad` Starter와 `_0001.rad` Engine으로 나뉩니다.
+**File → Export Radioss deck…**은 편집된 RAD와 해석한 의존 파일을 내보냅니다. 새 해석 입력은 **File → Export Starter and Engine…**에서 종료 시간·출력 간격과 `model_0000.rad` 경로를 지정합니다. 저장된 활성 케이스를 사용하는지 수동 설정인지 확인하세요. 출력은 `_0000.rad` Starter와 `_0001.rad` Engine으로 나뉩니다. 신규 Engine은 지정 간격에 변위·속도·von Mises 등가응력을 요청합니다. 결과 창에서 `Displacement`, `Velocity`, `Von Mises`를 선택할 수 있으며, 기존 입력의 결과에 요청하지 않은 필드를 추가로 만들어 넣지는 않습니다.
 
 내보내기는 솔버 실행이 아닙니다. 검토 대기·미해석 물리 조건·미지원 요소가 출력을 막으면 해당 오류를 해결하세요. 원본 RAD나 이전 계산 폴더와 다른 새 출력 폴더를 사용합니다.
 
 Engine 출력에는 `/BEGIN`의 입력 단위뿐 아니라 두 번째 작업 단위 행도 명시되어 있어야 합니다. 예제 `shell_panels_0000.rad`처럼 작업 단위 행이 없는 RAD는 일반 RAD 내보내기를 할 수 있지만 Engine 출력은 `invalid_units`로 거부합니다. 입력 시간 단위를 작업 시간 단위로 추정하지 않습니다. 새 모델은 **New model…**에서 명시적 단위로 시작하고, 기존 입력은 작업 단위가 명시된 덱을 준비하세요.
 
-Prep에는 솔버 실행 경로나 Intel runtime을 설정하는 기능이 없습니다. 계산은 [CAELab Workbench](https://github.com/pikachu444/caelab-workbench/blob/main/docs/tutorials/workbench_quickstart.md#caelab-prep와-공용-입력-위젯)의 프로그램 연결과 기존 JobManager에서 설정합니다. Workbench 안내에 따라 Starter/Engine, MPI·공유 라이브러리와 실행 환경을 준비하세요. Prep를 설치했다고 솔버가 설치되거나 정상 동작이 확인된 것은 아닙니다. 실제 입력별 실행·오류·경고와 확인 범위는 [Windows 기록](native-windows-validation.md)을 확인하세요.
+**OpenRadioss 해석 실행…**에서 Starter/Engine 입력, 솔버 설치 폴더와 실행 파일을 지정하고 실행합니다. 입력 사본과 단계 기록을 저장하며 완료한 실행의 **결과 등고선 열기**와 **시간이력 열기**로 결과를 확인합니다. 설치·공유 라이브러리는 별도로 준비해야 합니다. 요소 해석 프로필의 기본값은 기존 solver입니다. **실험 Pyramid5**는 [검증된 Linux binary 쌍과 제한된 구조 조건](pyramid-native-solver-findings.md)에서만 명시적으로 선택하며, 일반적인 비선형·접촉·열·MPI·Windows 지원을 뜻하지 않습니다. 기존 [Windows 기록](native-windows-validation.md)의 확인 범위도 별도로 유지합니다.
 
 ## CLI로 편집·저장·재열기하기
 
@@ -449,7 +449,7 @@ assembly = generate_hybrid_assembly("bolted.step", "runs", length_unit="mm",
 - **층 메시.** 일정 단면의 단일 솔리드에서 `prismatic_layers={"face": face_tag, "vector": [0, 0, thickness], "heights": [0.08, 0.28, 0.58, 1.0]}`를 넘깁니다. 벡터는 선택한 평면 벽에서 반대 벽까지의 실제 법선 방향입니다. 누적 두께 분율대로 삼각 단면을 밀어 Wedge6를 만들고 OCC 겹침 체적과 면 대응을 확인합니다. 단면이 바뀌거나 면 분할을 보존할 수 없으면 거부합니다.
 - **Sweep와 구역 분할.** 준비된 공유 CAD 블록에는 `structured_blocks=True`를 사용합니다. 각 블록에 네 모서리 면 6개가 필요합니다. 곡선 가이드와 비틀린·테이퍼 단면은 CAD가 정의합니다. `edge_seeds={tag: (8, "Progression", 1.2)}` 또는 `"Bump"`로 호 간격을 지정합니다. 공유·대향 모서리의 방향과 분할이 맞아야 합니다. `block_partition="revolved"`는 Z축과 평행한 동축 원통·원뿔과 수평 단차로 이루어진 관통 환형 솔리드를 직접 분할합니다. `recipe.advanced.applied.partition`에서 원래 솔리드와 면의 대응을 확인합니다. 2차로 승격하면 tet는 Tet10, mapped hex는 Hex20입니다.
 - **조립체.** tet의 `interface_policy="conformal"`은 원래 각 부품의 소유권을 확인하며 접촉면을 분할합니다. `"independent"`는 CAD와 메시가 이미 별개인지 검사합니다. hybrid 조립체는 한 번 삼각화한 공유 CAD 면의 절점과 facet ID 대응을 보존합니다. 작은 두께·코어 여유·요소 품질로 hybrid가 성립하지 않는 부품을 Tet4로 채우려면 `allow_tet_fallback=True`를 지정합니다. 부품별 이유와 실제 요소 수가 보고서에 있습니다.
-- **후보와 솔버 전달.** hybrid의 `.mesh_path`, `.report_path`에는 재열 수 있는 MSH와 검사 결과가 있습니다. `.to_native_mesh()`는 연결성과 부품을 제공합니다. `application.mesher_solver_gate.write_calculix_mesh_include(candidate, destination, version="2.21")`는 지원 후보의 절점·요소를 새 include에 쓰고 부품별 ELSET 이름을 반환합니다. 재료·단면·하중·경계조건은 해석 덱에서 지정합니다. 다섯 절점 Pyramid5가 들어 있으면 파일 생성 전에 거부합니다. CalculiX 2.21, OpenCourant 20261011, 시험한 OpenRadioss 빌드에서 이 요소 기반 혼합 해석은 불가능했습니다. GUI에서의 후보 검토·채택·Undo 연결은 후속입니다.
+- **후보와 솔버 전달.** hybrid의 `.mesh_path`, `.report_path`에는 재열 수 있는 MSH와 검사 결과가 있습니다. `.to_native_mesh()`는 연결성과 부품을 제공합니다. `application.mesher_solver_gate.write_calculix_mesh_include(candidate, destination, version="2.21")`는 지원 후보의 절점·요소를 새 include에 쓰고 부품별 ELSET 이름을 반환합니다. 재료·단면·하중·경계조건은 해석 덱에서 지정합니다. 다섯 절점 Pyramid5가 들어 있으면 파일 생성 전에 거부합니다. CalculiX 2.21, OpenCourant 20261011, 시험한 OpenRadioss 빌드에서 이 요소 기반 혼합 해석은 불가능했습니다. 별도로 검증된 Linux 실험 Pyramid5 프로필은 실제 후보 검토·채택·Undo·프로젝트 저장/재열기와 제한된 native 해석까지 연결했습니다. 기존 release 차단은 유지하며, 정확한 조건과 실측은 [Pyramid5 보고서](pyramid-native-solver-findings.md)를 확인하세요.
 
 원자료, 입력 형상과 수치 결과는 [메셔 설계](mesher-architecture-v2.md)와 [복잡 형상 검산 기록](mesher-debate-and-qa-log.md)에 있습니다.
 

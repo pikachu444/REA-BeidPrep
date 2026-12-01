@@ -155,15 +155,21 @@ def build_thickness_field(result,geometry_sha256,*,length_unit='mm',cancel=None)
         face=midface.shape;surface=BRep_Tool.Surface(face);bounds=breptools.UVBounds(face)
         supports=info['source_surfaces'];a,b=[BRep_Tool.Surface(s) for s in supports]
         a_bounds,b_bounds=[_support_bounds(surf,breptools.UVBounds(face),.25) for surf,face in zip((a,b),supports)]
-        if info.get('support_kind')!='plane':
+        grouped=info.get('support_groups') is not None
+        planar=info.get('support_kind')=='plane'
+        if grouped:
+            from .face_groups import FaceGroupProjector
+            project_a,project_b=(FaceGroupProjector(group) for group in info['support_groups'])
+        elif not planar:
             project_a,project_b=_SupportProjector(a,a_bounds),_SupportProjector(b,b_bounds)
         points=[(gp_Pnt(*sample['position']),'interior',sample.get('uv')) for sample in result.thickness_samples if sample['wall_id']==midface.wall_id]
-        if info.get('support_kind')=='plane':
+        if planar:
             for u in np.linspace(bounds[0],bounds[1],info['sampling_grid']):
                 for v in np.linspace(bounds[2],bounds[3],info['sampling_grid']):
                     points.append((surface.Value(float(u),float(v)),'interior',(float(u),float(v))))
-            from OCC.Core.BRepAdaptor import BRepAdaptor_Surface
-            planes=[BRepAdaptor_Surface(s).Plane() for s in supports]
+            if not grouped:
+                from OCC.Core.BRepAdaptor import BRepAdaptor_Surface
+                planes=[BRepAdaptor_Surface(s).Plane() for s in supports]
         edge_count=0;iterator=TopExp_Explorer(face,TopAbs_EDGE)
         while iterator.More():
             edge=topods.Edge(iterator.Current());iterator.Next()
@@ -183,7 +189,7 @@ def build_thickness_field(result,geometry_sha256,*,length_unit='mm',cancel=None)
         if not math.isfinite(balance_tolerance) or balance_tolerance<=0:
             raise ValueError('Thickness field requires a positive distance-balance tolerance')
         def support_distances(point):
-            if info.get('support_kind')=='plane':return [plane.Distance(point) for plane in planes]
+            if planar and not grouped:return [plane.Distance(point) for plane in planes]
             xyz=_xyz(point)
             return float(np.linalg.norm(xyz-project_a(xyz))),float(np.linalg.norm(xyz-project_b(xyz)))
         for point,origin,uv in points:
@@ -226,7 +232,8 @@ def build_thickness_field(result,geometry_sha256,*,length_unit='mm',cancel=None)
                         'max_sampled_boundary_balance_error':max(boundary_errors,default=0.),
                         'max_boundary_curve_surface_distance':max(boundary_projection_errors,default=0.),
                         'balance_tolerance':balance_tolerance,'uv_bounds':list(bounds),'periodic':False,
-                        'value_method':info.get('value_method','sum of exact distances to paired source surface supports')})
+                        'value_method':('sum of minimum distances to two trimmed original face groups' if grouped else
+                                        info.get('value_method','sum of exact distances to paired source surface supports'))})
     return {'schema':1,'state':'current','coordinate_space':'cad','length_unit':length_unit,'geometry_sha256':geometry_sha256,
             'samples':samples,'faces':records,'coverage_verified':False,'nominal_face_thickness_is_not_field':True,
             'value_method':'sum of exact distances to paired source surface supports',

@@ -157,10 +157,17 @@ class RunnerDialog(NativeDialog):
         try:
             if getattr(self.host,"_busy",False) or not self.host._finish_pending_edits():return
             from .mesh_workflow import SolverExportDialog
-            dialog=SolverExportDialog(self.host.session,self)
+            dialog=SolverExportDialog(self.host.session,self,solver_selection=self.solver_profile.selection())
             if dialog.exec():
                 self.starter.setText(dialog.result["starter_path"]);self._units=dialog.result.get("units",{})
                 for key,widget in self.unit_fields.items():widget.setCurrentText(self._units.get(key,"unknown"))
+                selected=dialog.result.get("solver_selection")
+                if selected is not None:
+                    self.starter_exe.setText(selected["starter_executable"])
+                    self.engine_exe.setText(selected["engine_executable"])
+                    self.solver_profile.set_profile_id(selected["profile_id"])
+                else:
+                    self.solver_profile.set_profile_id("")
         except Exception as exc:self.status.setText(str(exc))
 
     def _service(self):

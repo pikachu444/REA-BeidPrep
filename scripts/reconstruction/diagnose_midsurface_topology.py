@@ -277,6 +277,51 @@ def worker(request):
     faulthandler.register(signal.SIGUSR1,file=fault);faulthandler.dump_traceback_later(5,repeat=True,file=fault)
     try:
         shape=read_shape(request['source'])
+        if request.get('inspect_group_checkpoint'):
+            from caelab_prep.reconstruction.cad.fit_checkpoint import MedialPointCheckpoint,_brep_digest
+            from caelab_prep.reconstruction.cad.face_groups import FaceGroupProjector
+            from OCC.Core.BRepBuilderAPI import BRepBuilderAPI_MakeVertex
+            from OCC.Core.BRepExtrema import BRepExtrema_DistShapeShape
+            from OCC.Core.BRepClass import BRepClass_FaceClassifier
+            from OCC.Core.gp import gp_Pnt,gp_Pnt2d
+            from OCC.Core.TopAbs import TopAbs_IN,TopAbs_ON
+            directory=Path(request['inspect_group_checkpoint'])
+            manifest=json.loads((directory/'checkpoint.json').read_text());fingerprint=manifest['fingerprint']
+            if fingerprint['solid_brep_sha256']!=_brep_digest(shape):raise ValueError('Checkpoint geometry does not match the original solid')
+            u,v,cache=MedialPointCheckpoint(directory,fingerprint).load()
+            faces=_faces(shape);anchor=faces[fingerprint['pair_indices'][0]]
+            surface=BRep_Tool.Surface(anchor);u0,u1,v0,v1=fingerprint['parameter_bounds'][2]
+            originals=np.array([[list(surface.Value(float(u0+x*(u1-u0)),float(v0+y*(v1-v0))).Coord()) for y in v] for x in u])
+            points=np.array([[cache[float(x),float(y)][0] for y in v] for x in u])
+            groups=fingerprint['support_group_indices'];projectors=[FaceGroupProjector([faces[i] for i in side]) for side in groups]
+            jumps=[]
+            for axis in (0,1):
+                source_lengths=np.linalg.norm(np.diff(originals,axis=axis),axis=2)
+                middle_lengths=np.linalg.norm(np.diff(points,axis=axis),axis=2)
+                ratio=middle_lengths/np.maximum(source_lengths,1e-12)
+                for flat in np.argsort(ratio.ravel())[-4:][::-1]:
+                    index=list(map(int,np.unravel_index(flat,ratio.shape)));other=index.copy();other[axis]+=1
+                    record=dict(axis=axis,index=index,other=other,anchor_distance=float(source_lengths[tuple(index)]),
+                                middle_distance=float(middle_lengths[tuple(index)]),ratio=float(ratio[tuple(index)]),nodes=[])
+                    for node in (index,other):
+                        xyz=points[tuple(node)];uv=[float(u0+u[node[0]]*(u1-u0)),float(v0+v[node[1]]*(v1-v0))]
+                        vertex=BRepBuilderAPI_MakeVertex(gp_Pnt(*xyz)).Vertex();nearest=[]
+                        for side in groups:
+                            distances=[]
+                            for face_index in side:
+                                query=BRepExtrema_DistShapeShape(vertex,faces[face_index]);distances.append((query.Value(),face_index))
+                            nearest.append(min(distances))
+                        record['nodes'].append(dict(index=node,position=xyz.tolist(),source_uv=uv,
+                            anchor_inside_trim=BRepClass_FaceClassifier(anchor,gp_Pnt2d(*uv),1e-7).State() in (TopAbs_IN,TopAbs_ON),
+                            nearest_original_face=nearest,balance_error=abs(nearest[0][0]-nearest[1][0]),
+                            stored_thickness=cache[float(u[node[0]]),float(v[node[1]])][1]))
+                    jumps.append(record)
+            np.savez_compressed(folder/'point-grid.npz',u_values=u,v_values=v,source_positions=originals,medial_points=points)
+            save(folder/'continuity-result.json',dict(grid=[len(u),len(v)],groups=groups,jumps=jumps,
+                 limitation='Largest sampled neighbour displacement ratios and independently recomputed per-face native distances; no new point fitting'))
+            save(folder/'worker-result.json',dict(status='completed',seconds=time.monotonic()-started,
+                 python=sys.version,pythonocc=OCC.VERSION,numpy=np.__version__))
+            return
         if request.get('refilter_replay'):
             from caelab_prep.reconstruction.cad.curved_junctions import ParameterAnchor,filter_external_extensions
             from caelab_prep.reconstruction.cad.io import write_brep
@@ -339,7 +384,7 @@ def worker(request):
             return
         skins=[_measure(f,i) for i,f in enumerate(_faces(shape))]
         config=MidsurfaceConfig(samples_per_direction=request['samples'])
-        _sample_walls(shape,skins,config,started+request['timeout']-2,None)
+        _sample_walls(shape,skins,config,started+request['timeout']-2,None,sample_indices=request.get('sample_faces'))
         edges,owners=_edge_adjacency(skins);walls=_group(skins,config,owners)
         neighbours=defaultdict(set)
         for attached in owners:
@@ -350,12 +395,57 @@ def worker(request):
             records.append(dict(index=skin.index,kind=skin.kind,area=skin.area,width=skin.width,
                 centre=skin.centre.tolist(),normal=skin.normal.tolist(),uv=breptools.UVBounds(skin.shape),
                 support_uv=BRep_Tool.Surface(skin.shape).Bounds(),samples=skin.sample_count,
+                sample_area_measure=skin.sample_area_measure,hit_area_measure=skin.hit_area_measure,
                 hit_counts=dict(Counter(hit[0] for hit in skin.hits)),neighbours=sorted(neighbours[skin.index]),
                 thickness_quantiles=np.quantile(values,[0,.1,.5,.9,1]).tolist() if values else None,
-                hits=skin.hits if skin.index in request['faces'] else None))
+                hits=skin.hits if skin.index in request['faces'] or request.get('group_midpoints') is not None else None))
         wall_records=[dict(index=w.index,members=w.members,sources=w.sources,support_faces=w.support_faces,
                            kind=w.kind,thickness=w.thickness) for w in walls]
         save(folder/'source-walls.json',dict(faces=records,walls=wall_records,seconds=time.monotonic()-started))
+        from caelab_prep.reconstruction.cad.face_groups import opposing_face_groups
+        from dataclasses import asdict
+        face_groups=opposing_face_groups(skins,owners,config.thickness_to_face_width)
+        save(folder/'face-groups.json',[asdict(group) for group in face_groups])
+        if request.get('group_midpoints') is not None:
+            from caelab_prep.reconstruction.cad.face_groups import FaceGroupProjector
+            from caelab_prep.reconstruction.cad.freeform import _middle,_xyz
+            from caelab_prep.reconstruction.cad.io import write_brep
+            from OCC.Core.BRepClass import BRepClass_FaceClassifier
+            from OCC.Core.BRepClass3d import BRepClass3d_SolidClassifier
+            from OCC.Core.TopAbs import TopAbs_IN,TopAbs_ON
+            from OCC.Core.gp import gp_Pnt2d,gp_Pnt
+            source_index=request['group_midpoints']
+            group=next(group for group in face_groups if any(source_index in side for side in group.sides))
+            if not group.bipartite or not group.connected_sides or group.reciprocal_overlap<.5:
+                raise ValueError('The connected face group has not passed reciprocal sampled-area overlap')
+            side=0 if source_index in group.sides[0] else 1
+            a=FaceGroupProjector([skins[i].shape for i in group.sides[side]])
+            b=FaceGroupProjector([skins[i].shape for i in group.sides[1-side]])
+            source=skins[source_index].shape;surface=BRep_Tool.Surface(source)
+            u0,u1,v0,v1=breptools.UVBounds(source);points=[]
+            classifier=BRepClass3d_SolidClassifier();classifier.Load(shape)
+            write_brep(shape,folder/'original-before.brep')
+            for u in u0+(np.arange(request['samples'])+.5)/request['samples']*(u1-u0):
+                for v in v0+(np.arange(request['samples'])+.5)/request['samples']*(v1-v0):
+                    if BRepClass_FaceClassifier(source,gp_Pnt2d(float(u),float(v)),1e-7).State() not in (TopAbs_IN,TopAbs_ON):continue
+                    point=_xyz(surface.Value(float(u),float(v)));record=dict(uv=[float(u),float(v)],source_position=point.tolist())
+                    before=time.monotonic()
+                    try:
+                        middle,thickness=_middle(point,None,None,None,None,1e-7,projectors=(a,b))
+                        da=float(np.linalg.norm(middle-a(middle)));db=float(np.linalg.norm(middle-b(middle)))
+                        classifier.Perform(gp_Pnt(*middle),1e-7)
+                        record.update(status='solved',position=middle.tolist(),thickness=thickness,
+                                      distances=[da,db],balance_error=abs(da-db),inside=classifier.State() in (TopAbs_IN,TopAbs_ON))
+                    except (ValueError,RuntimeError) as exc:record.update(status='failed',reason=str(exc))
+                    record['seconds']=time.monotonic()-before;points.append(record)
+                    save(folder/'group-midpoints.json',dict(source_face=source_index,group=asdict(group),points=points,
+                         limitation='Finite original-CAD face-group midpoint solves only; no fitted surface or coverage claim'))
+            write_brep(shape,folder/'original-after.brep')
+            save(folder/'worker-result.json',dict(status='completed',seconds=time.monotonic()-started,
+                solved=sum(point['status']=='solved' for point in points),attempted=len(points),
+                original_brep_identical=(folder/'original-before.brep').read_bytes()==(folder/'original-after.brep').read_bytes(),
+                python=sys.version,pythonocc=OCC.VERSION,numpy=np.__version__))
+            return
         if request.get('replay_whole'):
             replay_junctions(shape,skins,walls,owners,request,folder)
             save(folder/'worker-result.json',dict(status='completed',seconds=time.monotonic()-started,
@@ -489,6 +579,9 @@ def execute(args):
     folder=args.work.resolve();folder.mkdir(parents=True,exist_ok=False)
     request=dict(source=str(args.source.resolve()),work=str(folder),faces=args.faces,samples=args.samples,
                  timeout=args.timeout,memory_mib=args.memory_mib,mesh_faces=args.mesh_faces,deflection=args.deflection)
+    if args.sample_faces:request['sample_faces']=args.sample_faces
+    if args.group_midpoints is not None:request['group_midpoints']=args.group_midpoints
+    if args.inspect_group_checkpoint:request['inspect_group_checkpoint']=str(args.inspect_group_checkpoint.resolve())
     if args.junction_faces:request['junction_faces']=args.junction_faces
     request['junction_domain']=args.junction_domain
     if args.offset_wall is not None:request['offset_wall']=args.offset_wall
@@ -514,7 +607,7 @@ def execute(args):
          diff=subprocess.check_output(['git','diff'],cwd=ROOT,text=True)))
     (folder/Path(__file__).name).write_bytes(Path(__file__).read_bytes())
     snapshot=folder/'product-snapshot';snapshot.mkdir()
-    for name in ('midsurface.py','freeform.py','curved_junctions.py'):
+    for name in ('midsurface.py','freeform.py','curved_junctions.py','face_groups.py'):
         path=ROOT/'src/caelab_prep/reconstruction/cad'/name
         if path.exists():(snapshot/name).write_bytes(path.read_bytes())
     env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONNOUSERSITE='1')
@@ -554,6 +647,9 @@ if __name__=='__main__':
         parser.add_argument('--source',required=True,type=Path);parser.add_argument('--midsurface',type=Path)
         parser.add_argument('--work',required=True,type=Path);parser.add_argument('--python',required=True,type=Path)
         parser.add_argument('--faces',nargs='+',type=int,default=[63,67,80,82]);parser.add_argument('--samples',type=int,default=5)
+        parser.add_argument('--sample-faces',nargs='+',type=int)
+        parser.add_argument('--group-midpoints',type=int)
+        parser.add_argument('--inspect-group-checkpoint',type=Path)
         parser.add_argument('--mesh-faces',nargs='*',type=int,default=[]);parser.add_argument('--deflection',type=float,default=.1)
         parser.add_argument('--junction-faces',nargs=2,type=int)
         parser.add_argument('--junction-domain',choices=['trimmed','support'],default='trimmed')

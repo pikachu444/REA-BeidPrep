@@ -44,6 +44,8 @@ def assemble(gmsh, part_results, all_skin_ids, *, interface_policy="conformal"):
                              for typ, _, rows in part["cells"]}
         reports[solid] = {key: part[key] for key in ("quality", "cad_volume", "mesh_volume",
                           "faceted_volume", "tet_algorithm", "face_audit", "fallback_reason", "core_audit")}
+        if "tet_optimization" in part:
+            reports[solid]["tet_optimization"] = part["tet_optimization"]
         coordinates = [xyz for _, xyz in part["nodes"]]
         reports[solid]["mesh_bbox"] = [min(p[axis] for p in coordinates) for axis in range(3)] + [
             max(p[axis] for p in coordinates) for axis in range(3)]

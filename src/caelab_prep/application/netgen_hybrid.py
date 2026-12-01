@@ -213,6 +213,9 @@ def generate_hybrid_from_netgen_boundary(package, output_dir, *, core_size, leng
         raise PrepError("invalid_hybrid_request", "Positive core size/timeout and quality/tolerance values at most one are required.")
     if type(allow_tet_fallback) is not bool or interface_policy not in {"conformal", "independent"}:
         raise PrepError("invalid_hybrid_request", "Tet fallback must be explicit; choose conformal or independent interfaces.")
+    from .fixed_boundary_quality import require_fixed_boundary_quality
+    boundary_quality = require_fixed_boundary_quality(archive.mesh,
+        minimum_scaled_jacobian=min_scaled_jacobian, minimum_tet_sicn=min_tet_sicn, cancel=cancel_event)
     selected = Path(package).expanduser().resolve()
     package_folder = selected if selected.is_dir() else selected.parent
     input_metadata = _input_metadata(archive, package_folder)
@@ -267,6 +270,7 @@ def generate_hybrid_from_netgen_boundary(package, output_dir, *, core_size, leng
         report.update(mesh_uuid=str(identifier),
             source_original_path=archive.mesh.report.get("source_original_path", str(source)),
             boundary_snapshot_sha256=request["boundary_snapshot_sha256"],
+            boundary_quality_necessary_conditions=boundary_quality,
             **input_metadata)
         report["boundary_reuse"].update(prepared_checkpoint_reused=prepared["reused"],
             boundary_checkpoint_reused=prepared.get("boundary_reused", prepared["reused"]),

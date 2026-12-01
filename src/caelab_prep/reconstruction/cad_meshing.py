@@ -224,6 +224,7 @@ def _worker(folder):
         CadSurfaceConverter,
         read_netgen_mesh,
     )
+    from caelab_prep.reconstruction.cad_feature_sizing import preserve_trimmed_features
 
     request = json.loads((folder / "request.json").read_text())
     topology = CadTopology(request)
@@ -238,6 +239,7 @@ def _worker(folder):
     if request["dimension"] == 2:
         parameters["perfstepsend"] = MeshingStep.MESHSURFACE
     try:
+        feature_sizing = preserve_trimmed_features(topology, request["size"])
         # Structured planning may itself call Netgen for boundary interval sizes.
         plan.apply()
         generated = topology.geometry.GenerateMesh(**parameters)
@@ -293,6 +295,7 @@ def _worker(folder):
         },
         "surface_mode": request.get("surface_mode", "tri-only"),
         "face_diagnostics": face_diagnostics,
+        "feature_boundary_sizing": feature_sizing,
         "thickness_mapping": thickness_report,
         "remaining_triangle_count": len(arrays["triangles"]),
     }

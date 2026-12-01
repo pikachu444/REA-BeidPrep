@@ -28,7 +28,7 @@ python scripts/reconstruction/mesh_checkpoint.py pack \
 
 라이브러리·가상환경·실행 파일은 포함하지 않습니다. 기본 압축 전 한도는 1 GiB이며 필요할 때 `--max-mib`로 명시합니다. 같은 이름으로 다시 저장할 때도 작성 중 오류가 나면 이전 ZIP을 유지합니다. 실행 중인 파일이 변하면 저장을 중단하므로 해당 조건이 끝난 뒤 다시 묶습니다.
 
-위 자동 비교용 `pack`의 범위와 별도로, `REA_complex_meshing_continuation_checkpoint_20261201.zip`에는 후속 개발의 완전한 후보 패키지·중립면 중간 결과·진단과 고정 실험 솔버를 보관했습니다. revision4는3,822개 파일이며, 실험 솔버는 다시 빌드하는 비용을 줄이기 위해 해당 소스 패치·빌드 설명과 함께 별도 보존한 것입니다. 원제품 실행 파일은 포함하지 않습니다.
+위 자동 비교용 `pack`의 범위와 별도로, `REA_complex_meshing_continuation_checkpoint_20261201.zip`에는 후속 개발의 완전한 후보 패키지·중립면 중간 결과·진단과 고정 실험 솔버를 보관했습니다. 현재 revision6는6,516개 파일(약495MB 압축/1.20GB 원자료)이며, 실험 솔버는 다시 빌드하는 비용을 줄이기 위해 해당 소스 패치·빌드 설명과 함께 별도 보존한 것입니다. 원제품 실행 파일은 포함하지 않습니다. revision6에는 실린더 헤드 혼합 메시·브러시 전체 Tri/Tet·실험 솔버 native 결과와 중립면3,723점 재개자료도 들어 있습니다. 기본1GiB 보호 한도를 유지하므로 이 압축본만 `--max-mib 2048`을 명시합니다.
 
 ## 새 세션에서 복원
 
@@ -45,10 +45,10 @@ python scripts/reconstruction/mesh_checkpoint.py restore /path/to/mesh-checkpoin
 실제 revision4를 새 폴더에 복원해3,822개 파일을 전량 확인했습니다. 복원된 V6 Tet/Hex 배열만으로 절단 그림과 품질 분포를 다시 만들었고, 기존 두 PNG와 파일 내용이 같았습니다. 이 확인에서 CAD 메싱·Tet→Hex 변환·솔버 계산은 실행하지 않았습니다.
 
 ```bash
-python scripts/reconstruction/mesh_checkpoint.py inspect /path/to/REA_complex_meshing_continuation_checkpoint_20261201.zip
+python scripts/reconstruction/mesh_checkpoint.py inspect /path/to/REA_complex_meshing_continuation_checkpoint_20261201.zip --max-mib 2048
 python scripts/reconstruction/mesh_checkpoint.py restore \
   /path/to/REA_complex_meshing_continuation_checkpoint_20261201.zip \
-  --destination /path/to/new-continuation
+  --destination /path/to/new-continuation --max-mib 2048
 ```
 
 실험 솔버를 다시 선택할 때는 복원한 `opencourant-pyramid-native/exec`와 `hm_cfg_files`, `extlib/hm_reader/linux64`, `extlib/h3d/lib/linux64`, `experimental-solver-runtime/lib`를 사용합니다. 실행 권한과 라이브러리 검색 경로는 해당 OS에서 명시적으로 설정하며, 기존 설치 솔버를 덮어쓰지 않습니다. 소스·조건·제약은 [실험 솔버 재개 안내](research/pyramid5-native-20261201/README.md)를 따릅니다.

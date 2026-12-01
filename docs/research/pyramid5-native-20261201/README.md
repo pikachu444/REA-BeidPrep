@@ -1,6 +1,6 @@
 # Pyramid5 solver 소스 실험 재개 안내
 
-이 묶음은 기존 `OpenCourant latest-20261011`의 물리 결함을 고치는 **별도 소스 실험**입니다. 기존 release native 지원 gate는 유지하며, 검증된 바이너리 쌍을 명시적으로 고르는 제품 Runner 프로필을 후속 연결했습니다. 생성 메시 채택·writer 연결은 아직 작업 중입니다. 실제 Linux 빌드·실행 결과와 남은 범위는 [수치 보고서](../../pyramid-native-solver-findings.md), 바이너리/입력/출력 해시는 [실험 기록](../../../tests/data/solver_gates/generated_mixed_pyramid_experimental_20261201.json)에 있습니다.
+이 묶음은 기존 `OpenCourant latest-20261011`의 물리 결함을 고치는 **별도 소스 실험**입니다. 기존 release native 지원 gate는 유지하며, 검증된 바이너리 쌍을 명시적으로 고르는 제품 Runner 프로필을 후속 연결했습니다. 생성 메시 채택·writer·프로젝트 저장/재열기·제한된 native 해석·보존 결과 창까지 연결했습니다. 실제 Linux 빌드·실행 결과와 남은 범위는 [수치 보고서](../../pyramid-native-solver-findings.md), 바이너리/입력/출력 해시는 [실험 기록](../../../tests/data/solver_gates/generated_mixed_pyramid_experimental_20261201.json)에 있습니다.
 
 ## 보존한 소스와 라이선스
 
@@ -14,7 +14,7 @@
 | 4 | `6f85a2442` | Engine context/monitored-volume Python 비활성화 stub 누락 4개 추가 |
 | 5 | `6054eb5d8` | 독립 Fortran 적분·질량 state 검사용 드라이버 |
 
-[patches](patches/)에는 위 순서의 `git format-patch` 원문이 있습니다. 상류 저작권 고지를 유지하고 소스 패치는 **AGPL-3.0-or-later**로 제공합니다. [라이선스 전문](LICENSE.md)과 상류 [저작권 고지](UPSTREAM-COPYRIGHT.md)를 함께 보존했습니다. 이 디렉터리는 solver 연구 자료이며 제품에 연결하거나 정적으로 링크한 모듈이 아닙니다. solver 실행 파일, extlib, CFG 배포본은 이 Git 묶음에 넣지 않았습니다. extlib/CFG에는 별도 고지가 있으므로 AGPL 소스 고지와 혼합해 해석하지 않습니다.
+[patches](patches/)에는 위 순서의 `git format-patch` 원문이 있습니다. 상류 저작권 고지를 유지하고 소스 패치는 **AGPL-3.0-or-later**로 제공합니다. [라이선스 전문](LICENSE.md)과 상류 [저작권 고지](UPSTREAM-COPYRIGHT.md)를 함께 보존했습니다. 이 디렉터리는 solver 연구 자료이며 앱에 정적으로 링크한 모듈이 아닙니다. 제품은 사용자가 준비한 solver를 별도 프로세스로 실행합니다. solver 실행 파일, extlib, CFG 배포본은 이 Git 묶음에 넣지 않았습니다. extlib/CFG에는 별도 고지가 있으므로 AGPL 소스 고지와 혼합해 해석하지 않습니다.
 
 ## 격리 빌드
 
@@ -91,20 +91,40 @@ python "$REA/scripts/reconstruction/check_pyramid_native_integrals.py" \
 
 별도 solver checkout은 `/workspace/scratch/e9195aa3637a/opencourant-pyramid-native`, compiler는 `/workspace/scratch/e9195aa3637a/pyramid-build-tools/toolchain`입니다. 기존 배포본의 raw/바이너리는 이전 보고서 경로에 그대로 있습니다.
 
-## 제품 연결의 파일 계약 — 실행 프로필 구현, 채택 연결 작업 중
+## 구현한 제품 연결 계약
 
-기존 release 지원을 해제하지 않고, **검토된 실험 solver 바이너리 쌍과 제한된 formulation**을 선택한 경우만 별도 경로로 연결해야 합니다. `source SHA` 또는 화면의 프로필 이름만으로 실행 파일을 인정하지 않습니다.
+기존 release 지원을 해제하지 않고, **검토된 실험 solver 바이너리 쌍과 제한된 formulation**을 선택한 경우만 별도 경로로 연결합니다. `source SHA` 또는 화면의 프로필 이름만으로 실행 파일을 인정하지 않습니다.
 
-| 파일/경계 | 다음 변경의 책임 |
+| 파일/경계 | 구현한 책임 |
 |---|---|
 | 신규 `application/solver_capabilities.py` | immutable profile/실제 Starter·Engine 경로와 SHA-256 쌍/검증 자료/허용 material·Isolid·Ismstr·precision·process 조건. 기존 release와 실험 프로필을 분리하고 혼합 쌍·파일 변경을 거부 |
 | `application/mesher_solver_gate.py` | profile 객체를 받아 전체 요소를 확인. 원래 `20261011`은 Pyramid5 차단 유지. 실제 type7만 명시적 실험 매핑 허용하며 반복 ID Hex 위장은 계속 차단 |
-| `application/generated_mesh_adoption.py` | source·CAD·연결·품질 검사를 유지한 채 선택된 profile을 admission에 전달. **다른 담당자의 현재 Tet/Hex 변경 이후 조율 필요** |
-| `application/session.py` | 채택/내보내기 transaction 안에서 profile·속성 조건을 확인하고 실제 Pyramid5→허용된 repeated-apex BRICK 매핑·provenance를 보존. 현 `((5,BRICK),(4,TETRA4))` 출력 루프의 조용한 누락을 금지. **현재 파일 소유자와 조율 필요** |
+| `application/generated_mesh_adoption.py` | source·CAD·연결·품질 검사를 유지한 채 선택된 profile을 admission에 전달. |
+| `application/session.py` | 채택/내보내기 transaction 안에서 profile·속성 조건을 확인하고 실제 Pyramid5→허용된 repeated-apex BRICK 매핑·provenance를 보존. 전체 Hex/Tet/Pyramid 수와 각 연결을 보존. |
 | `reconstruction/runner/service.py` | `RunRequest`에 내보낸 profile requirement를 연결하고 실제 선택된 두 executable을 실행 직전에 재해시. `run.json`·restart에 일치하는 증거를 저장 |
 | `reconstruction/runner/_snapshot.py` | 입력 snapshot과 profile requirement를 연결해 복사·재시작 때 대상 solver 조건이 사라지지 않도록 유지 |
 | `ui/reconstruction_runner.py` | 기존 Starter/Engine 선택을 공용 capability 판정에 연결. 사용자가 고른 바이너리가 일치할 때만 실험 상태 표시·저장 |
 | `ui/mesh_workflow.py` | saved Hybrid 선택·채택 화면에서 같은 검증된 profile을 사용. 중립 preview와 solver adoption 상태를 각각 실제 기능에 연결 |
 | 관련 검사 | 잘못된 쌍/바이너리 교체/속성 변경/재열기/Undo/실행 직전 변경 차단, 진짜 type7의 요소 수·공유 면·part 보존, 같은 바이너리의 실제 native 결과 |
 
-`solver_capabilities.py`, Runner의 실행 전 재검증·원본 모델/RST 재개 계약, 실행 창의 `SolverProfileSelector`는 구현했습니다. `select_solver_profile()`가 실제 두 파일을 확인해 immutable `SolverSelection`을 반환하며, `requirement_for_selection()`은 경로 없는 모델 요구조건을 만듭니다. 선택 기본값 `None`은 기존 release 동작을 유지합니다. 공유 채택/session/UI 파일은 해당 편집자의 Tet/Hex 수정 이후 같은 계약을 소비하도록 연결할 예정입니다. material·property 제한과 재시작 범위를 무시하고 `(7,3,1,5)` 항목만 추가하지 않습니다.
+`solver_capabilities.py`, Runner의 실행 전 재검증·원본 모델/RST 재개 계약, 실행 창의 `SolverProfileSelector`는 구현했습니다. `select_solver_profile()`가 실제 두 파일을 확인해 immutable `SolverSelection`을 반환하며, `requirement_for_selection()`은 경로 없는 모델 요구조건을 만듭니다. 선택 기본값 `None`은 기존 release 동작을 유지합니다. 채택/session/UI도 같은 계약을 소비하며, 기존 Tet/Hex 원본 보호·반올림 좌표·품질 검사를 유지합니다. material·property 제한과 재시작 범위를 무시하고 `(7,3,1,5)` 항목만 추가하지 않습니다.
+
+## 제품 원시 자료와 후속 검증
+
+- `pyramid-profile-validation/runner-v2`: 3요소 아핀 Starter→Engine1→Engine2 및 같은 Engine2 재개, 117 TH 곡선 동일.
+- `pyramid-profile-validation/adoption-v2`: 보존 실제 Hybrid를 Qt로 채택·저장·재열기·내보내고 376절점/1,108요소를 강체 병진. `summary.json`, `geometry-oracle.npz`, `rigid-translation.npz`, 프로젝트, native deck와 `runs/39293372619d4363a56041b663c64890`를 보존.
+- 같은 `results-recovery-v2`: 원 A001–A010 전량과 원 RAD 연결 대조, 별도 cache worker의 5→10프레임 증가, 실제 Runner 결과 버튼, 전체 frame 배열과 PNG. 원 run의 h5py 부재 실패 기록/모든 파일 해시를 변경하지 않음.
+- `pyramid-profile-independent-01`: 별도 검토자의 실행 파일 선택·재개 변조·채택/Undo/재열기/내보내기 확인. reader 후속 검토는 별도 기록.
+
+위 경로의 공통 루트는 `/workspace/scratch/e9195aa3637a`입니다. 원시 데이터와 검증 binary/runtime는 중앙 checkpoint로 별도 보존하며 Git에는 소스·패치·재현 스크립트·요약·작은 화면만 넣습니다. 원래 adoption-v2 애니메이션은 geometry/alive/ID만 포함합니다. 후속 native-fields-v1은 기본 신규 Engine 출력 카드가 포함된 별도 실제 아핀 3요소 실행 1건이며, native 변위·속도·von Mises와 TH 물리를 검증했습니다. 두 배치를 혼합하거나 원시 없는 배열을 만들지 않습니다.
+
+```bash
+python scripts/reconstruction/probe_pyramid_profile_adoption.py \
+  --output /path/to/adoption-v2 --inspect-existing
+QT_QPA_PLATFORM=offscreen python scripts/reconstruction/probe_pyramid_profile_results.py \
+  --adoption /path/to/adoption-v2 --output /path/to/new-results-recovery
+```
+
+후처리 Python에는 정식 `gui` 또는 `reconstruction` extra의 `h5py`와 `meshioplusplus`가 있어야 합니다. worker는 임의 PYTHONPATH를 제거하므로 부모 프로세스의 임시 주입만으로 설치를 대신할 수 없습니다. 이번 격리 Python은 `pyramid-profile-validation/product-runtime.venv/bin/python`이며 설치 로그도 같은 상위 폴더에 있습니다. Windows·실제 GPU·원제품 같은 장면 비교, 열/대변형/접촉/MPI/다른 재료 지원은 이 자료로 통과하지 않습니다.
+
+`native-fields-v1`의 `animation-oracle.json/.npz`, `history-oracle.npz`, `summary.json`과 `runs/7bcd0e8b5eef4dec8b8b31eb6eab1d40`에 새 출력의 근거가 있습니다. `probe_pyramid_profile_fields.py --output <경로> --inspect-existing`로 solver 없이 다시 계산합니다. reader/cache 독립 검토는 `pyramid-profile-independent-01/result-review/final`, 신규 기본 출력의 10프레임 물리·실제 Qt 검토는 `native-fields-review/actual-v2`에서 각각 종결되었습니다. 신규 출력 회귀 57 passed, 확인 범위의 남은 P1/P2 없음이며 추가 solver/메싱은 없었습니다.

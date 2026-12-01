@@ -99,9 +99,10 @@ def test_curved_quad_nodes_remain_on_exact_cylindrical_face(cad_sources):
 
 
 def test_structured_cad_grid_exact_counts_and_shared_boundary(cad_sources):
-    mesh=mesh_cad(cad_sources/'rectangle.step',size=1.1,surface_mode='quad-dom',edge_seeds={0:{'n_nodes':11,'bias':1.05}})
+    # The fixed ten intervals must also meet the original native size minimum.
+    mesh=mesh_cad(cad_sources/'rectangle.step',size=2.5,surface_mode='quad-dom',edge_seeds={0:{'n_nodes':11,'bias':1.05}})
     assert mesh.report['face_diagnostics']['0']['structured'],mesh.report['face_diagnostics']
-    assert len(mesh.quads)==90 and len(mesh.triangles)==0 and len(mesh.points)==110
+    assert len(mesh.quads)==50 and len(mesh.triangles)==0 and len(mesh.points)==66
     assert mesh.report['mesh_area']==pytest.approx(200,abs=1e-8)
     nodes=np.unique(mesh.quads)
     assert len(nodes)==len(mesh.points)
@@ -109,12 +110,36 @@ def test_structured_cad_grid_exact_counts_and_shared_boundary(cad_sources):
                for edge,seed in ((int(key),value) for key,value in mesh.report['effective_edge_seeds'].items()))
 
 
+def test_structured_incompatible_fixed_count_uses_free_mesh_without_changing_seed(cad_sources):
+    mesh=mesh_cad(cad_sources/'rectangle.step',size=1.1,surface_mode='quad-dom',edge_seeds={0:{'n_nodes':11,'bias':1.05}})
+    diagnostic=mesh.report['face_diagnostics']['0']
+    assert not diagnostic['structured']
+    assert 'Opposite side interval totals differ' in diagnostic['structured_reason']
+    assert 'Fixed edge counts are retained' in diagnostic['structured_reason']
+    segments=mesh.boundary_edges[mesh.boundary_edge_ids==0]
+    assert len(segments)==10 and len(np.unique(segments))==11
+    assert mesh.report['mesh_area']==pytest.approx(200,abs=1e-8)
+
+
 def test_local_face_size_controls_structured_counts(cad_sources):
     coarse=mesh_cad(cad_sources/'rectangle.step',size=5,surface_mode='quad-dom')
     fine=mesh_cad(cad_sources/'rectangle.step',size=5,surface_mode='quad-dom',face_sizes={0:1.})
-    assert len(coarse.quads)==8 and len(fine.quads)==200
-    assert fine.report['face_diagnostics']['0']['structured']
-    assert np.ptp(fine.points,axis=0)==pytest.approx([20,10,0])
+    # The native minimum can raise the nominal 4x2 coarse grid (for example,
+    # ceil(20 / 4.999999999999998) is 5). Local sizing must still give the
+    # intended 20x10 unit grid without weakening that native lower bound.
+    assert 8 <= len(coarse.quads) < len(fine.quads) == 200
+    for mesh,target in ((coarse,5.),(fine,1.)):
+        assert mesh.report['face_diagnostics']['0']['structured']
+        assert len(mesh.triangles)==0
+        assert mesh.report['mesh_area']==pytest.approx(200,abs=1e-8)
+        assert np.ptp(mesh.points,axis=0)==pytest.approx([20,10,0])
+        points=mesh.points[mesh.quads]
+        edges=np.linalg.norm(np.roll(points,-1,axis=1)-points,axis=2)
+        assert edges.max() <= target+1e-8
+        if mesh is fine:
+            assert edges==pytest.approx(np.ones_like(edges),abs=1e-8)
+        else:
+            assert edges.max()>1.
 
 
 def _linear_thickness_field(source):

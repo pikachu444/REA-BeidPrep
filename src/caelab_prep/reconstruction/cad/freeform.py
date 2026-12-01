@@ -26,6 +26,9 @@ class FittedMedialSurface:
     coverage_verified: bool = False
     junctions_verified: bool = False
     source_parameter_bounds: tuple[float, float, float, float] | None = None
+    support_groups: tuple | None = None
+    source_parameterization: str = 'affine_original_uv'
+    group_point_method: str | None = None
 
 
 def _xyz(point):
@@ -202,7 +205,7 @@ def _boundary_samples(shape, count):
 def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1e-4,
                        grids=(13, 21, 33, 49), max_grid_size=129,
                        initial_grid=None, checkpoint_directory=None,input_sha256=None,observer=None,
-                       time_limit_seconds=300., cancel=None):
+                       time_limit_seconds=300., cancel=None,support_groups=None,group_point_method='newton'):
     """Fit and trim an equidistant surface between two nonperiodic face supports.
 
     Input geometry remains unchanged. Native kernel calls cannot be interrupted
@@ -217,6 +220,14 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
     ``checkpoint_directory`` enables hash-checked reuse of solved points on
     identical input geometry and point algorithms. Fit and final boundary
     checks always run again. ``observer`` receives explicit stage events.
+    ``support_groups`` selects two groups of original trimmed faces instead
+    of the two rectangular supports. The anchor face still supplies the
+    fitting coordinates; group membership and distance algorithm are bound
+    separately in its checkpoint fingerprint.
+    ``group_point_method='normal_first_exit'`` instead restricts each solve to
+    an inward original normal before the first solid exit. It samples exact
+    original pcurve boundary chains through a four-sided UV map. Holes and
+    unsupported source parameterizations raise rather than changing geometry.
     """
     from OCC.Core.BRep import BRep_Tool
     from OCC.Core.BRepTools import breptools
@@ -238,6 +249,9 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
     if type(max_grid_size) is not int or max_grid_size<5:
         raise ValueError('The adaptive grid limit must be an integer of at least 5')
     if observer is not None and not callable(observer):raise ValueError('The fit observer must be callable')
+    if group_point_method not in {'newton','normal_first_exit'}:raise ValueError('Unknown medial group point method')
+    if group_point_method!='newton' and support_groups is None:
+        raise ValueError('A constrained group point method requires original support groups')
     if initial_grid is None:
         u_values=np.linspace(0.,1.,grids[0]);v_values=np.linspace(0.,1.,grids[0])
     else:
@@ -252,24 +266,42 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
     started = time.monotonic()
     deadline = math.inf if time_limit_seconds is None else started+time_limit_seconds
     a, b = BRep_Tool.Surface(source_face), BRep_Tool.Surface(opposite_face)
-    if any(s.IsUPeriodic() or s.IsVPeriodic() for s in (a, b)):
+    if support_groups is not None:
+        from .face_groups import validate_support_groups
+        support_groups=validate_support_groups(solid,support_groups,(source_face,opposite_face))
+    if any(s.IsUPeriodic() or s.IsVPeriodic() for s in ((a,) if support_groups else (a,b))):
         raise NotImplementedError('Periodic variable-thickness fitting requires seam constraints')
     a_domain, b_domain = breptools.UVBounds(source_face), breptools.UVBounds(opposite_face)
     a_bounds = _support_bounds(a,a_domain,.25)
     b_bounds = _support_bounds(b,b_domain,.25)
-    project_a = _SupportProjector(a, a_bounds)
-    project_b = _SupportProjector(b, b_bounds)
+    if support_groups:
+        from .face_groups import FaceGroupProjector
+        project_a,project_b=(FaceGroupProjector(group) for group in support_groups)
+    else:
+        project_a = _SupportProjector(a, a_bounds)
+        project_b = _SupportProjector(b, b_bounds)
     classifier = BRepClass3d_SolidClassifier()
     classifier.Load(solid)
-    u0, u1, v0, v1 = _support_bounds(a,a_domain,.1)
+    # Finite-group distances already include true trim boundaries. Expanding
+    # anchor coordinates outside that source creates clamped nearest points
+    # and unnecessary interpolation kinks (even for a rectangular plate).
+    u0, u1, v0, v1 = a_domain if support_groups else _support_bounds(a,a_domain,.1)
     # Refine the actual error instead of raising the polynomial degree. Reuse
     # already solved medial points when adding parameter lines.
     cache={};checkpoint=None;reused_points=0;solved_points=0
     point_tolerance=min(1e-7,balance_tolerance/100)
+    normal_solver=None
+    if support_groups and group_point_method=='normal_first_exit':
+        from .normal_medial import NormalMedialSolver
+        from .trimmed_grid import OriginalTrimGrid
+        source_grid=OriginalTrimGrid(source_face)
+        normal_solver=NormalMedialSolver(solid,source_face,support_groups,point_tolerance,
+                                         check=lambda:_check_deadline(deadline,cancel))
     if checkpoint_directory is not None:
         from .fit_checkpoint import MedialPointCheckpoint,point_fingerprint
         signature=point_fingerprint(solid,source_face,opposite_face,point_tolerance,
-                                    (a_bounds,b_bounds,(u0,u1,v0,v1)),input_sha256=input_sha256)
+                                    (a_bounds,b_bounds,(u0,u1,v0,v1)),input_sha256=input_sha256,support_groups=support_groups,
+                                    group_point_method=group_point_method)
         checkpoint=MedialPointCheckpoint(checkpoint_directory,signature)
         saved=checkpoint.load()
         if saved is not None:
@@ -285,24 +317,39 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
                              reclassified_points=reused_points)
     maximum_grid=max(max_grid_size,max(grids),len(u_values),len(v_values))
     last_error = math.inf
+    checkpoint_saved_at=time.monotonic();unsaved_points=0
+    def save_progress():
+        nonlocal checkpoint_saved_at,unsaved_points
+        checkpoint.save(u_values,v_values,cache)
+        checkpoint_saved_at=time.monotonic();unsaved_points=0
+        if observer:observer('checkpoint_saved',grid_shape=[len(u_values),len(v_values)],cached_points=len(cache))
     while True:
         _check_deadline(deadline, cancel)
         grid=max(len(u_values),len(v_values))
         points=np.empty((len(u_values),len(v_values),3))
         samples=[]
-        for i, u in enumerate(u_values):
-            for j, v in enumerate(v_values):
-                _check_deadline(deadline, cancel)
-                key=float(u),float(v)
-                if key not in cache:
-                    centre,thickness=_middle(_xyz(a.Value(float(u0+u*(u1-u0)),float(v0+v*(v1-v0)))),a,b,
-                        a_bounds,b_bounds,point_tolerance,(project_a,project_b))
-                    classifier.Perform(gp_Pnt(*centre),1e-7)
-                    cache[key]=centre,thickness,classifier.State() in (TopAbs_IN,TopAbs_ON)
-                    solved_points+=1
-                centre,thickness,inside=cache[key];points[i,j]=centre
-                if inside:samples.append({'position':centre.tolist(),'thickness':thickness,'uv':[float(u),float(v)]})
-        if checkpoint is not None:checkpoint.save(u_values,v_values,cache)
+        try:
+            for i, u in enumerate(u_values):
+                for j, v in enumerate(v_values):
+                    _check_deadline(deadline, cancel)
+                    key=float(u),float(v)
+                    if key not in cache:
+                        if normal_solver is not None:
+                            try:centre,thickness=normal_solver(*source_grid(float(u),float(v)))
+                            except ValueError as exc:raise ValueError(f'Normal medial anchor ({u:g}, {v:g}): {exc}') from exc
+                        else:
+                            centre,thickness=_middle(_xyz(a.Value(float(u0+u*(u1-u0)),float(v0+v*(v1-v0)))),a,b,
+                                a_bounds,b_bounds,point_tolerance,(project_a,project_b))
+                        classifier.Perform(gp_Pnt(*centre),1e-7)
+                        cache[key]=centre,thickness,classifier.State() in (TopAbs_IN,TopAbs_ON)
+                        solved_points+=1;unsaved_points+=1
+                        if checkpoint is not None and time.monotonic()-checkpoint_saved_at>=5.:save_progress()
+                    centre,thickness,inside=cache[key];points[i,j]=centre
+                    if inside:samples.append({'position':centre.tolist(),'thickness':thickness,'uv':[float(u),float(v)]})
+        except BaseException:
+            if checkpoint is not None and unsaved_points:save_progress()
+            raise
+        if checkpoint is not None:save_progress()
         if observer:observer('fit_enter',grid=grid,u_values=u_values,v_values=v_values,points=points,
                              reused_points=reused_points,solved_points=solved_points)
         surface = _tensor_surface(u_values,v_values,points)
@@ -398,7 +445,10 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
                                           balance_tolerance=balance_tolerance,
                                           checkpoint_reused_points=reused_points,
                                           checkpoint_reclassified_points=reused_points,solved_points=solved_points,
-                                          source_parameter_bounds=(u0,u1,v0,v1))
+                                          source_parameter_bounds=None if normal_solver is not None else (u0,u1,v0,v1),
+                                          support_groups=support_groups,
+                                          source_parameterization='original_trim_coons' if normal_solver is not None else 'affine_original_uv',
+                                          group_point_method=group_point_method if support_groups else None)
         last_error=max(errors)
         if observer:observer('balance_result',grid=grid,u_values=u_values,v_values=v_values,
                              maximum_balance_error=last_error,bad_u_intervals=len(bad_u),bad_v_intervals=len(bad_v))

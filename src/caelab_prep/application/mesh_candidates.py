@@ -502,7 +502,7 @@ def read_mesh_candidate(source: str | os.PathLike[str] | dict, *,
         raise PrepError("invalid_candidate", "Malformed candidate metadata or mesh data.", {"reason": str(exc)}) from exc
 
 
-def validate_native_mesh(native_mesh: NativeMesh) -> NativeMesh:
+def validate_native_mesh(native_mesh: NativeMesh, *, solver_selection=None) -> NativeMesh:
     """Re-admit an untrusted public value immediately before document adoption.
 
     Original candidate assets are required. Reconstructing the neutral value
@@ -527,7 +527,7 @@ def validate_native_mesh(native_mesh: NativeMesh) -> NativeMesh:
         return validate_imported_mesh(native_mesh)
     from .generated_mesh_adoption import GENERATED_SOLID_SOURCES, GeneratedSolidAdmission
     if native_mesh.source_kind in GENERATED_SOLID_SOURCES:
-        return GeneratedSolidAdmission.read(native_mesh).mesh
+        return GeneratedSolidAdmission.read(native_mesh, solver_selection=solver_selection).mesh
     if native_mesh.source_kind != "cad_gmsh" or native_mesh.groups:
         raise PrepError("invalid_native_mesh", "Unrecognised mesh source or unverified source groups.")
     assets = native_mesh.assets

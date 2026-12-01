@@ -550,7 +550,7 @@ class NewDocumentDialog(_FormDialog):
 
 
 class SolverExportDialog(_FormDialog):
-    def __init__(self, session, parent=None):
+    def __init__(self, session, parent=None, *, solver_selection=None):
         super().__init__("Export Starter and Engine", parent)
         self.session = session
         self._stamp = session.describe()
@@ -566,6 +566,10 @@ class SolverExportDialog(_FormDialog):
         self.interval = NumericEdit(minimum=0)
         self.form.addRow("End time", self.end)
         self.form.addRow("Output interval", self.interval)
+        from .solver_profile import SolverExecutableSelection
+        self.solver_selection = SolverExecutableSelection(self)
+        self.solver_selection.set_selection(solver_selection)
+        self.form.addRow("요소 해석 프로필", self.solver_selection)
         self.case = QComboBox()
         self.case.addItem("Manual settings — all native conditions", None)
         cases = session.analysis_cases()
@@ -611,11 +615,13 @@ class SolverExportDialog(_FormDialog):
             current = self.session.describe()
             if any(current.get(key) != self._stamp.get(key) for key in ("document_id", "document_epoch", "revision")):
                 raise ValueError("The model changed while export was open. Close and reopen export to review the current case.")
+            selected = self.solver_selection.selection()
             if self.case.currentData() is not None:
                 self.result = self.session.export_analysis_case(self.path.text(), self.case.currentData(),
-                    expected_revision=self._stamp["revision"], expected_document_id=self._stamp["document_id"])
+                    expected_revision=self._stamp["revision"], expected_document_id=self._stamp["document_id"], solver_selection=selected)
             else:
-                self.result = self.session.export_solver_inputs(self.path.text(), self.end.numeric_value(), self.interval.numeric_value())
+                self.result = self.session.export_solver_inputs(self.path.text(), self.end.numeric_value(), self.interval.numeric_value(), solver_selection=selected)
+            self.result["solver_selection"] = selected.to_dict() if selected is not None else None
         except Exception as exc:
             self.error.setText(str(exc))
             return False
@@ -1268,6 +1274,12 @@ class MeshCandidateDialog(QDialog):
         self._material_label = adopt_form.labelForField(self.material)
         adopt_form.addRow("단면 속성" if self._ko() else "Section", self.section)
         self._section_label = adopt_form.labelForField(self.section)
+        from .solver_profile import SolverExecutableSelection
+        self.solver_selection = SolverExecutableSelection(self)
+        adopt_form.addRow(self.solver_selection)
+        self.experimental_property_button = QPushButton("Isolid17 실험 속성 만들기")
+        self.experimental_property_button.clicked.connect(self._create_experimental_property)
+        adopt_form.addRow(self.experimental_property_button)
         self.replace = QListWidget()
         self.replace.setMaximumHeight(95)
         adopt_form.addRow("교체할 PART\n(선택)" if self._ko() else "Replace parts\n(optional)", self.replace)
@@ -1318,6 +1330,7 @@ class MeshCandidateDialog(QDialog):
         buttons.addWidget(self.close_button)
         layout.addLayout(buttons)
         self.source_kind.currentIndexChanged.connect(self._source_changed)
+        self.solver_selection.changed.connect(self._sync_adoption)
         self.source.textChanged.connect(self._recipe_source_changed)
         for field in (self.size, self.local_size, self.core_size, self.boundary_size, self.safety_margin):
             field.textChanged.connect(self._cad_inputs_changed)
@@ -1642,7 +1655,7 @@ class MeshCandidateDialog(QDialog):
             from ..application.generated_mesh_adoption import require_supported_generated_solid
             from ..cae_core.errors import PrepError
             try:
-                require_supported_generated_solid(self.candidate.native)
+                require_supported_generated_solid(self.candidate.native, solver_selection=self.solver_selection.selection())
             except PrepError:
                 return False
             return True
@@ -1650,6 +1663,8 @@ class MeshCandidateDialog(QDialog):
         return bool(q is not None and getattr(q, "passed", False))
 
     def _sync_adoption(self):
+        self.experimental_property_button.setVisible((self._hybrid() or self._revolved()) and bool(self.solver_selection.selector.profile_id))
+        self.experimental_property_button.setEnabled(not self._running_job and self._task is None)
         replacement = bool(self._selected_parts())
         has_candidate = not self._running_job and self._task is None and self.candidate is not None
         ready = has_candidate and self._candidate_supports_session_adoption()
@@ -1668,14 +1683,28 @@ class MeshCandidateDialog(QDialog):
             from ..application.generated_mesh_adoption import require_supported_generated_solid
             from ..cae_core.errors import PrepError
             try:
-                require_supported_generated_solid(self.candidate.native)
+                selected = self.solver_selection.selection()
+                require_supported_generated_solid(self.candidate.native, solver_selection=selected)
                 explanation = ("재료와 솔리드 속성을 선택하세요. 채택 시 원본 자산과 저장 좌표의 품질을 다시 검사합니다."
                                if self._ko() else "Choose material and solid property. Adoption rechecks source assets and the written coordinates.")
+                if selected is not None:
+                    self.radioss_gate_badge.setText("선택한 실험 OpenCourant: 요소 지원 · LAW1 / Isolid17 / Ismstr4 필요")
+                    self.radioss_gate_badge.setProperty("experimental", True)
+                    self._style_solver_badge(self.radioss_gate_badge, True)
             except PrepError as exc:
                 explanation = str(exc)
-                if self._ko() and any(cell.element_type == 7 for cell in self.candidate.native.elements):
+                if not self.solver_selection.selector.profile_id and self._ko() and any(cell.element_type == 7 for cell in self.candidate.native.elements):
                     explanation = ("Pyramid5 채택 차단: 반복 절점 /BRICK 변환이 OpenCourant 물리량 검증을 통과하지 못했습니다. "
                                    "전이 요소를 생략하지 않습니다. 검증된 Hex8 스윕 또는 명시적 순수 Tet4 대체 메시를 사용하세요.")
+                if self.solver_selection.selector.profile_id:
+                    self.radioss_gate_badge.setText("실험 OpenCourant 선택 확인 필요: " + str(exc))
+                    self.radioss_gate_badge.setProperty("experimental", True)
+                    self._style_solver_badge(self.radioss_gate_badge, False)
+            if not self.solver_selection.selector.profile_id and self.radioss_gate_badge.property("experimental"):
+                info = evaluate_solver_admissibility(self.candidate.native, ko=self._ko())["radioss"]
+                self.radioss_gate_badge.setText(info["text"])
+                self._style_solver_badge(self.radioss_gate_badge, info["passed"])
+                self.radioss_gate_badge.setProperty("experimental", False)
             self.adopt_button.setToolTip(explanation)
         else:
             self.adopt_button.setToolTip("")
@@ -1702,6 +1731,26 @@ class MeshCandidateDialog(QDialog):
         if not self._adopting and any(event.get(key) != self._stamp.get(key)
                 for key in ("document_id", "revision", "document_epoch")):
             self._invalidate_replacement()
+
+    def _create_experimental_property(self):
+        try:
+            current = self.session.describe()
+            if any(current.get(key) != self._stamp.get(key) for key in ("document_id", "revision", "document_epoch")):
+                raise ValueError("The model changed or reopened. Reopen the candidate before creating its experimental property.")
+            selected = self.solver_selection.selection()
+            if selected is None:
+                raise ValueError("실험 solver를 먼저 선택하세요.")
+            result = self.session.create_solid_property("Pyramid5 / Hex8 / Tet4 실험 속성",
+                element_family="pyramid5_experimental", solver_selection=selected,
+                expected_document_id=self._stamp["document_id"], expected_revision=self._stamp["revision"])
+            material = self.material.currentData()
+            self._stamp = self.session.describe()
+            self._fill_references()
+            self.material.setCurrentIndex(max(0, self.material.findData(material)))
+            self.section.setCurrentIndex(self.section.findData(result["card_id"]))
+            self.error.clear()
+        except Exception as exc:
+            self._show_error(exc)
 
     def _finished(self, _):
         self._invalidate_replacement()
@@ -1768,6 +1817,7 @@ class MeshCandidateDialog(QDialog):
             self._sync_source_unit_lock()
 
         show_adopt_refs = cad_gmsh or structured or hybrid or revolved
+        self.solver_selection.setVisible(hybrid or revolved)
         for widget, lbl in (
             (self.length, self._length_label),
             (self.material, self._material_label),
@@ -2839,6 +2889,7 @@ class MeshCandidateDialog(QDialog):
             mesh = self.candidate.to_native_mesh(length_unit=self.length.currentData())
             replaced = self._selected_parts()
             material, section = self.material.currentData(), self.section.currentData()
+            selected_solver = self.solver_selection.selection() if self._hybrid() or self._revolved() else None
             stamp = dict(self._stamp)
         except Exception as exc:
             self._show_error(exc)
@@ -2853,7 +2904,7 @@ class MeshCandidateDialog(QDialog):
         else:
             publish = lambda: self.session.adopt_mesh_candidate(mesh, material_id=material, property_id=section,
                 expected_document_id=stamp["document_id"], expected_revision=stamp["revision"],
-                expected_document_epoch=stamp.get("document_epoch"))
+                expected_document_epoch=stamp.get("document_epoch"), solver_selection=selected_solver)
         self._adopting = True
         self._start(publish)
         self.cancel_job.setEnabled(False)

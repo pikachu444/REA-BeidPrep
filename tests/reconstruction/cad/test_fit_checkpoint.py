@@ -46,6 +46,100 @@ def test_interrupted_points_resume_without_resolving_but_fit_checks_run_again(tm
     assert surface_area(result.shape)==pytest.approx(100.)
 
 
+def test_cancellation_inside_a_grid_preserves_each_completed_point(tmp_path):
+    solid=box(10,10,2);sources=pair(solid);solves=0
+    def profile(frame,event,arg):
+        nonlocal solves
+        if event=='call' and frame.f_code is freeform._middle.__code__:solves+=1
+    previous=sys.getprofile();sys.setprofile(profile)
+    try:
+        with pytest.raises(ExtractionCancelled):
+            freeform.fit_medial_surface(*sources,solid,checkpoint_directory=tmp_path,cancel=lambda:solves>=11)
+    finally:sys.setprofile(previous)
+    manifest=json.loads((tmp_path/'checkpoint.json').read_text())
+    assert manifest['point_layout']=='sparse-v1' and manifest['solved_point_count']==11
+    result,calls=solve_calls(lambda:freeform.fit_medial_surface(*sources,solid,checkpoint_directory=tmp_path))
+    assert result.checkpoint_reused_points==11 and calls==158 and result.solved_points==158
+    assert surface_area(result.shape)==pytest.approx(100.,abs=1e-8)
+
+
+def test_periodic_partial_save_is_durable_before_the_grid_finishes(tmp_path,monkeypatch):
+    solid=box(10,10,2);sources=pair(solid);solves=0
+    def profile(frame,event,arg):
+        nonlocal solves
+        if event=='call' and frame.f_code is freeform._middle.__code__:solves+=1
+    def stop(event,**state):
+        if event=='checkpoint_saved':raise ExtractionCancelled('interrupt immediately after periodic commit')
+    previous=sys.getprofile();sys.setprofile(profile)
+    try:
+        with monkeypatch.context() as context:
+            context.setattr(freeform.time,'monotonic',lambda:float(solves))
+            with pytest.raises(ExtractionCancelled):
+                freeform.fit_medial_surface(*sources,solid,checkpoint_directory=tmp_path,observer=stop,time_limit_seconds=None)
+    finally:sys.setprofile(previous)
+    manifest=json.loads((tmp_path/'checkpoint.json').read_text())
+    assert manifest['point_layout']=='sparse-v1' and manifest['solved_point_count']==5
+    result,calls=solve_calls(lambda:freeform.fit_medial_surface(*sources,solid,checkpoint_directory=tmp_path))
+    assert result.checkpoint_reused_points==5 and calls==164
+
+
+def test_finite_group_checkpoint_is_distinct_and_resumes_its_own_metric(tmp_path):
+    solid=box(10,10,2);sources=pair(solid)
+    groups=((sources[0],),(sources[1],))
+    with pytest.raises(ExtractionCancelled):
+        freeform.fit_medial_surface(*sources,solid,checkpoint_directory=tmp_path,
+                                   support_groups=groups,observer=stop_after_points)
+    manifest=json.loads((tmp_path/'checkpoint.json').read_text())
+    assert manifest['fingerprint']['schema']==2
+    assert manifest['fingerprint']['distance_domain']=='trimmed_original_face_groups'
+    result,calls=solve_calls(lambda:freeform.fit_medial_surface(*sources,solid,checkpoint_directory=tmp_path,support_groups=groups))
+    assert calls==0 and result.checkpoint_reused_points==169
+    assert result.support_groups==groups and surface_area(result.shape)==pytest.approx(100.,abs=1e-8)
+    states=[]
+    def stop(event,**state):
+        if event=='checkpoint_loaded':
+            states.append(state['state'])
+            raise ExtractionCancelled('checked incompatible distance semantics')
+    with pytest.raises(ExtractionCancelled):
+        freeform.fit_medial_surface(*sources,solid,checkpoint_directory=tmp_path,observer=stop)
+    assert states==['fingerprint_mismatch']
+
+
+@pytest.mark.parametrize('checkpoint',[False,True])
+def test_group_membership_is_checked_without_a_checkpoint(tmp_path,checkpoint):
+    from OCC.Core.BRepBuilderAPI import BRepBuilderAPI_MakeFace
+    from OCC.Core.gp import gp_Pln,gp_Pnt,gp_Dir
+    solid=box(10,10,2);sources=pair(solid)
+    interior=BRepBuilderAPI_MakeFace(gp_Pln(gp_Pnt(0,0,1),gp_Dir(0,0,1)),0.,10.,0.,10.).Face()
+    groups=((sources[0],),(sources[1],interior))
+    with pytest.raises(ValueError,match='original solid faces'):
+        freeform.fit_medial_surface(*sources,solid,support_groups=groups,
+                                   checkpoint_directory=tmp_path if checkpoint else None)
+
+
+def test_normal_group_checkpoint_cannot_reuse_unconstrained_newton_points(tmp_path):
+    solid=box(10,10,2);sources=pair(solid);groups=((sources[0],),(sources[1],))
+    with pytest.raises(ExtractionCancelled):
+        freeform.fit_medial_surface(*sources,solid,checkpoint_directory=tmp_path,
+                                   support_groups=groups,observer=stop_after_points)
+    states=[]
+    def observe(event,**state):
+        if event=='checkpoint_loaded':states.append(state['state'])
+        if event=='fit_enter':raise ExtractionCancelled('normal points saved')
+    with pytest.raises(ExtractionCancelled):
+        freeform.fit_medial_surface(*sources,solid,checkpoint_directory=tmp_path,support_groups=groups,
+                                   group_point_method='normal_first_exit',observer=observe)
+    assert states==['fingerprint_mismatch']
+    manifest=json.loads((tmp_path/'checkpoint.json').read_text())
+    assert manifest['fingerprint']['schema']==3
+    assert manifest['fingerprint']['group_point_method']=='normal_first_exit'
+    result=freeform.fit_medial_surface(*sources,solid,checkpoint_directory=tmp_path,support_groups=groups,
+                                      group_point_method='normal_first_exit')
+    assert result.solved_points==0 and result.checkpoint_reused_points==169
+    assert result.source_parameter_bounds is None and result.source_parameterization=='original_trim_coons'
+    assert surface_area(result.shape)==pytest.approx(100.,abs=1e-8)
+
+
 @pytest.mark.parametrize('change',['geometry','input_hash','point_tolerance','payload'])
 def test_mismatched_or_damaged_checkpoint_recomputes_current_geometry(tmp_path,change):
     solid=box(10,10,2);sources=pair(solid);input_hash='a'*64;tolerance=1e-4

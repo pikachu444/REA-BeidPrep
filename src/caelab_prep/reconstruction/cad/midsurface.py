@@ -96,6 +96,8 @@ class _Skin:
     thickness:float=math.nan
     ray_kernel_fallbacks:int=0
     sample_count:int=0
+    sample_area_measure:float=0.
+    hit_area_measure:dict[int,float]=field(default_factory=dict)
 
 
 @dataclass
@@ -135,7 +137,7 @@ def _faces(shape):
     return result
 
 
-def _normal(face,adaptor,u,v):
+def _normal(face,adaptor,u,v,with_density=False):
     from OCC.Core.gp import gp_Pnt,gp_Vec
     from OCC.Core.TopAbs import TopAbs_REVERSED
     point=gp_Pnt();du=gp_Vec();dv=gp_Vec();adaptor.D1(u,v,point,du,dv)
@@ -143,7 +145,7 @@ def _normal(face,adaptor,u,v):
     if length<1e-14:raise ValueError('undefined surface normal')
     n/=length
     if face.Orientation()==TopAbs_REVERSED:n=-n
-    return point,n
+    return (point,n,float(length)) if with_density else (point,n)
 
 
 def _measure(face,index):
@@ -158,7 +160,7 @@ def _measure(face,index):
     return _Skin(index,face,adaptor,int(adaptor.GetType()),a.Mass(),2*a.Mass()/max(p.Mass(),1e-12),_point(a.CentreOfMass()),normal)
 
 
-def _sample_walls(shape,skins,config,deadline,cancel):
+def _sample_walls(shape,skins,config,deadline,cancel,*,sample_indices=None):
     from OCC.Core.BRepClass import BRepClass_FaceClassifier
     from OCC.Core.BRepTools import breptools
     from OCC.Core.IntCurvesFace import IntCurvesFace_ShapeIntersector
@@ -185,6 +187,7 @@ def _sample_walls(shape,skins,config,deadline,cancel):
     hash_buckets=defaultdict(list)
     for face in skins:hash_buckets[face.shape.HashCode(2147483647)].append(face)
     for skin in skins:
+        if sample_indices is not None and skin.index not in sample_indices:continue
         _check_deadline(deadline,cancel)
         u0,u1,v0,v1=breptools.UVBounds(skin.shape)
         from OCC.Core.GeomAbs import GeomAbs_Plane
@@ -207,8 +210,10 @@ def _sample_walls(shape,skins,config,deadline,cancel):
                     classifier=BRepClass_FaceClassifier(skin.shape,gp_Pnt2d(float(u),float(v)),config.ray_tolerance)
                     if classifier.State() not in (TopAbs_IN,TopAbs_ON):continue
                     skin.sample_count+=1
-                    try:point,normal=_normal(skin.shape,skin.adaptor,u,v)
+                    try:point,normal,density=_normal(skin.shape,skin.adaptor,u,v,with_density=True)
                     except ValueError:continue
+                    area_measure=density*abs((u1-u0)*(v1-v0))/len(current_grid)**2
+                    skin.sample_area_measure+=area_measure
                     xyz=_point(point);start=xyz-normal*config.ray_tolerance*10
                     fallbacks_before=intersector.fallback_count
                     intersector.Perform(gp_Lin(gp_Pnt(*start),gp_Dir(*(-normal))),0,maxdist)
@@ -228,6 +233,7 @@ def _sample_walls(shape,skins,config,deadline,cancel):
                     except ValueError:continue
                     if float(np.dot(normal,opposite))>-config.angular_opposition:continue
                     skin.hits.append((index,float(distance),xyz.tolist(),(xyz-normal*distance/2).tolist()))
+                    skin.hit_area_measure[index]=skin.hit_area_measure.get(index,0.)+area_measure
         if skin.hits:skin.thickness=float(np.median([h[1] for h in skin.hits]))
 
 

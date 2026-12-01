@@ -1,6 +1,6 @@
 # Pyramid5 native 해석 차단의 소스 원인
 
-2026-12-01 · **기존 OpenCourant `latest-20261011`에 대한 Pyramid5 native 채택·내보내기 차단은 유지합니다.** 설정 변경으로는 해결되지 않았습니다. 후속으로 별도 소스 수정본을 실제 빌드했고, 아래의 작은 아핀·자유진동 사례에서는 질량 분포·체적·평균장을 고쳤습니다. 실험 solver를 제품 실행 창에서 명시적으로 선택하는 별도 프로필을 연결했습니다. 생성 메시의 채택·저장 연결은 아직 작업 중이며 solver 바이너리를 제품에 배포하지 않습니다. 원래 [실행 기록](../tests/data/solver_gates/generated_mixed_pyramid_20261011.json), [배포본 원인 조사](../tests/data/solver_gates/generated_mixed_pyramid_source_20261201.json), [소스 수정본 실제 결과](../tests/data/solver_gates/generated_mixed_pyramid_experimental_20261201.json)를 분리했습니다.
+2026-12-01 · **기존 OpenCourant `latest-20261011`에 대한 Pyramid5 native 채택·내보내기 차단은 유지합니다.** 설정 변경으로는 해결되지 않았습니다. 별도 소스 수정본을 실제 빌드해 작은 아핀·자유진동 사례의 질량 분포·체적·평균장을 고쳤고, 검증된 실행 파일 쌍을 명시적으로 선택하는 제품 프로필을 연결했습니다. 실제 생성 혼합 메시의 채택·저장·다시 열기·내보내기·제한된 구조 해석과 보존 결과 표시까지 확인했습니다. solver 바이너리는 제품에 배포하지 않습니다. 원래 [실행 기록](../tests/data/solver_gates/generated_mixed_pyramid_20261011.json), [배포본 원인 조사](../tests/data/solver_gates/generated_mixed_pyramid_source_20261201.json), [소스 수정본 실제 결과](../tests/data/solver_gates/generated_mixed_pyramid_experimental_20261201.json)를 분리했습니다.
 
 Hybrid의 `mesh.msh`와 후보 패키지는 Hex8·Pyramid5·Tet4의 실제 연결과 소유 관계를 보존하는 중립 메시입니다. 이 파일을 생성·검토·보관할 수 있다는 사실은 OpenCourant에서 혼합 요소를 해석할 수 있다는 뜻이 아닙니다. 5절점 Pyramid를 서로 다른 8절점 Hex라고 표시하거나, 요소를 삭제하거나, 출력 모델을 Tet으로 바꾸지 않았습니다.
 
@@ -53,7 +53,7 @@ Hybrid의 `mesh.msh`와 후보 패키지는 Hex8·Pyramid5·Tet4의 실제 연�
 |---|---|---|
 | 평균장·체적 수정 | 중심 Jacobian과 적분체적을 분리하고 초기/현재 평균의 정규화를 맞춤. `GBUF`를 사용하는 에너지·밀도·압력·시간간격·출력을 함께 확인 | 중간 이상. TH writer만 수정하는 범위가 아님 |
 | 질량 분포 수정 | 반복 corner를 합친 실제 절점에 형상함수 적분에 따른 질량을 조립하고 `MSS`, nodal mass, part 첫 모멘트와 병렬 합산을 일치시킴 | 높음. 총질량 보존 외에도 동적 응답·시간간격 검증 필요 |
-| 제품 지원 연결 | 별도 검증된 solver 버전 프로필, 명시적 Pyramid native 매핑, 조건 DOF·저장/재열기·결과 읽기와 Linux/Windows 배포 확인 | 별도 구현 작업. 기존 지원표의 type7 추가만으로 끝나지 않음 |
+| 제품 지원 연결 | 별도 검증된 solver 버전 프로필, 명시적 Pyramid native 매핑, 조건 DOF·저장/재열기·결과 읽기 | 아래 Linux Qt/실제 solver 경로 확인. Windows·배포 실행은 미확인 |
 
 위 배포본 조사 단계에서는 Fortran 컴파일러가 없어 소스 원인까지만 좁혔습니다. 후속으로 격리 컴파일러를 확보하고 별도 checkout을 빌드한 결과는 다음 절에 기록합니다. 원래 설치된 solver 바이너리는 변경하지 않았습니다.
 
@@ -117,7 +117,88 @@ python scripts/reconstruction/probe_pyramid_profile_runner.py \
   --output /path/to/runner-v2 --inspect-existing
 ```
 
-TH 판독에는 `meshioplusplus`가 필요합니다. 이번에는 20.0.0을 별도 의존성 폴더에서 사용했습니다. 프로필/단계 불변성/재개와 Qt 선택·다시 열기 단위검사 17개가 통과했습니다. 실제 CAD 후보 채택·프로젝트 재열기·내보내기 연결은 다음 변경이며, 상세 소유 경계는 [재개 안내](research/pyramid5-native-20261201/README.md)에 있습니다.
+TH 판독에는 `meshioplusplus`가 필요합니다. 이번에는 20.0.0을 별도 의존성 폴더에서 사용했습니다. 프로필/단계 불변성/재개와 Qt 선택·다시 열기 단위검사 17개가 통과했습니다. 후속 채택·결과 확인은 다음 절에 분리했습니다.
+
+### 실제 생성 혼합 메시의 제품 경로
+
+보존된 Gmsh Hybrid 후보를 실제 Qt 창에서 열고 검증된 실행 파일을 선택했습니다. Isolid17/Ismstr4 속성 생성 → 전체 채택 → `.caeprep` 저장 → 새 session으로 다시 열기 → SolverExportDialog 내보내기 → Runner의 Starter/Engine 실행을 확인했습니다. 이 단계에서 CAD를 다시 메싱하지 않았습니다.
+
+| 항목 | 실제 결과 |
+|---|---|
+| 원 생성 메시와 native 출력 | 376절점, Hex8 12개 + Pyramid5 32개 + Tet4 1,064개, 1파트. 전체 연결·소유·원본 asset 해시 보존 |
+| 기하 독립 계산 | analytic Tet4 + 3×3×3 Q1/축약 Pyramid 적분. 체적 640 mm³, COM `(5,4,4)` mm |
+| native 조건 | 100 mm/s X방향 강체 병진, 종료 1×10⁻⁶ s, 79 cycles. LAW1·Isolid17·Ismstr4, Linux double, 1 process/thread |
+| 총질량 | 4.992×10⁻⁶ Mg, TH 최대 상대오차 8.36×10⁻⁹ |
+| X 운동량 / 운동에너지 | 최대 상대오차 3.54×10⁻⁸ / 2.72×10⁻⁹ |
+| 불필요한 내부에너지 / 초기 KE | 최대 9.54×10⁻²⁰ |
+| 물리 범위 | 이 큰 쪽 생성 사례는 강체 병진 검증. 변형 응력은 앞의 3요소 아핀·6 source patch 사례 근거와 구별 |
+
+프로필이 있는 모델은 저장 후에도 정확한 실행 파일 쌍을 요구합니다. 기본 선택·다른 Engine·선택 후 실행 파일 변경·지원 밖 카드·바뀐 단계 입력/RST는 실행 전에 거부됩니다. 유효한 모델 단위 requirement 없는 `Pyramid5 element` 주석만으로는 실험 Pyramid를 승인하지 않으며, 원 BRICK와 미검증 진단을 유지합니다. INCLUDE의 정상 requirement는 모델 전체에서 확인합니다. 원문 RAD 보존 내보내기와 생성 메시 지원 승인을 혼동하지 않습니다.
+
+독립 검토는 실제 파일 선택창, property/adopt/export 버튼, 원문 불변성, 전체 연결, Undo/Redo, fresh process `.caeprep`, manual/case export의 requirement를 확인했습니다. 작은 모델과 Linux/offscreen Qt의 결과이며 Windows 실증은 아닙니다.
+
+![보존 혼합 후보의 내부 단면과 명시적 프로필](research/pyramid5-native-20261201/images/candidate-selection-review.png)
+
+위 그림은 **해석 후 읽기 전용으로 다시 연 후보 미리보기**입니다. X 50% 단면에서 파란 Hex·주황 Pyramid·초록 Tet와 선택한 실험 속성·실행 파일 안내를 확인했습니다. 최초 채택 당시 캡처와 구별합니다.
+
+![실제 생성 혼합 모델의 제한된 강체 해석 완료](research/pyramid5-native-20261201/images/completed-run.png)
+
+원시는 `/workspace/scratch/e9195aa3637a/pyramid-profile-validation/adoption-v2/`의 `summary.json`, `geometry-oracle.npz`, `rigid-translation.npz`, `generated.caeprep`, `native/`, `runs/39293372619d4363a56041b663c64890/`입니다. [재현 스크립트](../scripts/reconstruction/probe_pyramid_profile_adoption.py)의 `--inspect-existing`는 보존 기하·Starter COM만 다시 계산합니다. 신규 실행에는 별도 출력 폴더가 필요합니다.
+
+### 보존 애니메이션의 Tet 연결과 캐시
+
+Radioss A파일의 Tet4는 8개 슬롯 `(a,a,d,d,b,c,c,b)`에 저장됩니다. 상류
+[hm_read_solid.F](https://github.com/OpenCourant/OpenCourant/blob/cb760c206e346eff12161a2268b134ef9d48a4ef/starter/source/elements/reader/hm_read_solid.F)의 확장·방향 정리,
+[parsors.F](https://github.com/OpenCourant/OpenCourant/blob/cb760c206e346eff12161a2268b134ef9d48a4ef/engine/source/output/anim/generate/parsors.F)의 8슬롯 출력,
+[dparrws.F](https://github.com/OpenCourant/OpenCourant/blob/cb760c206e346eff12161a2268b134ef9d48a4ef/engine/source/output/anim/generate/dparrws.F)의 네 쌍 인식을 대조했습니다.
+meshioplusplus 20.0.0의 LS-DYNA 공용 collapse 판독이 남긴 이 패턴만 `(a,b,c,d)`로 읽습니다.
+임의의 서로 다른 절점 개수로 일반 Hex를 바꾸지 않습니다. 셀 순서·ID·파트·필드 행은 그대로 유지합니다.
+
+기존 schema 1–3 캐시는 native Radioss provenance가 있는 경우에만 읽는 동안 같은 규칙을 적용하며 파일 바이트와 영수증 해시는 유지합니다.
+캐시 갱신은 판독 계약 버전이 달라지면 원 A파일에서 원자적으로 다시 만들고, 같은 버전의 새 프레임만 이후 추가합니다.
+일반 VTK/cache의 반복 절점 Hex에는 이 규칙을 적용하지 않습니다.
+[후처리 재현 스크립트](../scripts/reconstruction/probe_pyramid_profile_results.py)는 보존 결과만 읽고 별도 폴더에서 실제 cache worker·Qt 결과 창을 확인합니다. solver와 메셔를 실행하지 않습니다.
+
+실제 생성 모델의 최초 cache worker는 시험용 Python에 `h5py`가 없어 실패했습니다. 원 `run.json`의 실패와 모든 원시 결과를 유지하고, 별도 Python 환경에 기존 PySide/NumPy와 h5py 3.16.0·meshioplusplus 20.0.0을 갖춘 뒤 **동일한 A001–A010**으로 복구했습니다. 이 의존성들은 정식 `gui`/`reconstruction` 설치 항목에 이미 포함되어 있습니다.
+
+`adoption-v2/results-recovery-v2/`에서 원시 배열 → 제품 reader → 별도 cache → 실제 저장 Runner의 결과 버튼을 대조했습니다. 10프레임 모두 376절점·1,108셀의 native RAD 연결·ID·파트·좌표·시간·필드와 일치하며 원 run 폴더 모든 파일 해시가 그대로입니다. 별도 live worker의 5→10프레임 증가, 열린 결과 창의 최신 프레임·카메라·고정 색범위 보존도 통과했습니다. 마지막 저장 프레임은 `t=9.018563×10⁻⁷ s`입니다.
+
+![보존된 10번째 프레임의 실제 결과 창](research/pyramid5-native-20261201/images/runner-last-frame.png)
+
+이 A파일은 당시 신규 Engine의 `/ANIM/DT`가 저장한 **형상·활성 상태·material/part/property ID**만 포함합니다. 위 색은 `radioss:alive`이며 응력이나 속도가 아닙니다. 물리량은 TH에서 검사했습니다. 벡터·응력 배열의 reader 보존은 별도 작성 binary fixture로 확인했으며 실제 native animation 출력의 근거로 세지 않습니다. 후속 출력 카드 연결은 별도 변경입니다.
+
+후처리 회귀는 reader/cache 20 passed·4 skipped, live worker/view 23 passed·5 skipped이며, 외부 public fixture 환경이 없는 skipped는 실증으로 세지 않습니다. 첫 후처리 harness는 저장되지 않은 Velocity 필드를 가정해 멈췄고 `results-recovery-v1`과 로그를 남겼습니다. v2는 실제 존재하는 alive 필드의 0–1 색범위로 통과했습니다. 화면은 Linux Qt offscreen 1160×760, DPR 1이며 Windows/GPU·원제품 동일 장면 비교는 미확인입니다.
+
+### 신규 Engine의 실제 변위·속도·등가응력 출력
+
+후속 기본 writer는 `/ANIM/DT`에 `/ANIM/VECT/DISP`, `/ANIM/VECT/VEL`, `/ANIM/ELEM/VONM`을 함께 작성합니다. 공식 [벡터 출력 정의](https://help.altair.com/hwsolvers/rad/topics/solvers/rad/anim_vect_engine_r.htm), [출력 항목 안내](https://help.altair.com/hwsolvers/rad/topics/solvers/rad/model_instrumentation_r.htm), pinned [anim_dcod_key_0.F](https://github.com/OpenCourant/OpenCourant/blob/cb760c206e346eff12161a2268b134ef9d48a4ef/engine/source/output/anim/reader/anim_dcod_key_0.F)의 VECT/ELEM 분기와 대조했습니다. 새로 생성하는 Engine에 적용하며 이미 보존한 Engine이나 결과 파일은 수정하지 않습니다. 일반 내보내기도 이 기본 출력을 요청하지만 추가 물리 지원을 뜻하지 않습니다.
+
+공유 면을 가진 10절점·Hex/Pyramid/Tet 각 1개 아핀 인장 모델을 **실제 SolverExportDialog → Runner로 한 번만 새 실행**했습니다. 종료 10 μs, 출력 간격 1 μs, LAW1/Isolid17/Ismstr4와 검증된 동일 binary 쌍입니다. 0초를 포함한 10개 A파일과 제품 cache에 실제 `Displacement`·`Velocity`·`Von Mises`가 생겼습니다. 원래 강체 1,108요소 실행과 별도 배치입니다.
+
+| 독립 아핀 해 대조 | 관측 최대 오차 |
+|---|---:|
+| 10프레임 절점 변위 | 절대 5.46×10⁻¹² mm |
+| 절점 속도 | 0 mm/s. 0초 초기 상태는 0, 이후 부과 속도와 일치 |
+| 9개 비영시간 프레임의 세 요소 von Mises | 상대 4.53×10⁻⁵ 미만 |
+| TH 평균 SX / 내부에너지 | 상대 7.31×10⁻⁵ / 4.88×10⁻⁵ 미만 |
+| TH 총질량 / 요소 체적 | 상대 3.44×10⁻⁸ / 5.56×10⁻⁸ 미만 |
+
+원래 2×10⁻⁴ 물리 허용오차를 바꾸지 않았습니다. 초기 COM도 해석값과 일치합니다. 마지막 저장 프레임 `9.005861×10⁻⁶ s`에서 등가응력은 해석값 14.547929 MPa에 대해 세 요소 14.547272 MPa입니다. 이 값은 6성분 응력 텐서 출력의 실증이 아니라 실제 scalar von Mises 출력의 검증입니다.
+
+![새 기본 출력의 실제 native von Mises 결과](research/pyramid5-native-20261201/images/native-von-mises.png)
+
+실제 Runner 결과 버튼에서 [변위](research/pyramid5-native-20261201/images/native-displacement.png), [속도](research/pyramid5-native-20261201/images/native-velocity.png), 위 등가응력을 각각 선택하고 단위·필드 행·표시 값을 확인했습니다. cache의 모든 원시 필드와 배열이 동일하며 후처리 전후 run 파일 해시는 불변입니다. Linux/offscreen 화면 검증이고 Windows 검증은 남습니다.
+
+원시는 `/workspace/scratch/e9195aa3637a/pyramid-profile-validation/native-fields-v1/`의 `summary.json`, `animation-oracle.json/.npz`, `history-oracle.npz`, `input/`, `native/`, `runs/7bcd0e8b5eef4dec8b8b31eb6eab1d40/`와 세 PNG입니다. 관련 export/capability/Qt 회귀는 55 passed입니다. [재현 스크립트](../scripts/reconstruction/probe_pyramid_profile_fields.py)의 `--inspect-existing`는 같은 10프레임과 TH를 재판독하며 solver를 재실행하지 않습니다.
+
+별도 검토자는 원 RAD의 좌표·IMPDISP·LAW1을 다시 읽어 10프레임을 독립 계산했고 동일한 변위·속도·von Mises 오차를 확인했습니다. 추가로 TH SX/SY/SZ 전체 최대 상대오차는 1.11×10⁻⁴ 미만이며, TH 응력으로 계산한 von Mises와 A scalar의 최대 차이는 9.54×10⁻⁷ MPa입니다. 실제 Qt 키입력으로 세 필드와 고정 색범위를 선택했고 VTK의 10절점/3셀과 원 run 파일 불변성을 확인했습니다. 이 변경의 독립 회귀 57 passed, 남은 P1/P2 없음입니다. 새 solver/메셔 실행은 없었으며 자료는 `pyramid-profile-independent-01/native-fields-review/actual-v2/`와 `check_v2.py`, `check-v2.log`입니다. reader/cache 독립 검토도 `result-review/final/`에 별도로 종결했습니다.
+
+```bash
+QT_QPA_PLATFORM=offscreen python scripts/reconstruction/probe_pyramid_profile_fields.py \
+  --solver /path/to/OpenCourant-pyramid --output /path/to/new-native-fields
+QT_QPA_PLATFORM=offscreen python scripts/reconstruction/probe_pyramid_profile_fields.py \
+  --output /path/to/native-fields-v1 --inspect-existing
+```
 
 ## 재현
 
