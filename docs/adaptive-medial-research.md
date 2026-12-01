@@ -1,6 +1,6 @@
 # 복잡 중립면 알고리즘 개선과 재개
 
-2026-12-01 23:50 KST 중간 저장. 이 브랜치는 실패 원인 조사에 머무르지 않고 원래 CAD에 적용할 계산 코드를 개발하는 작업이다. **전체 덕트 완료나 제품 기본 알고리즘 교체를 선언한 상태는 아니다.**
+2026-12-02 00:03 KST 중간 저장. 이 브랜치는 실패 원인 조사에 머무르지 않고 원래 CAD에 적용할 계산 코드를 개발하는 작업이다. **전체 덕트 완료나 제품 기본 알고리즘 교체를 선언한 상태는 아니다.**
 
 ## 현재 변경
 
@@ -10,21 +10,21 @@
 | 실제 내부 점의 잘못된 OUT 판정 | 모서리/접선 교차를 제외한 두 독립 CAD ray의 홀짝 교차와 방향 교대를 확인 | 기존 실패점의 중립점 오차 1.18e-8 mm. 관통공 있는 상자에서 독립 해석식과 400점 일치 |
 | 하나의 매끈한 spline이 최근접 면 전환을 가로지름 | 10점 cubic 삼각 패치, 공유 경계의 4점을 보간해 전체 곡선 C0 연결, 오차 기반 국부 분할 | 곡면 제어 사례의 native BREP 8면·공유모서리 연결 성분 1·유효성 확인. 실제 덕트의 344패치 중간 BREP 저장·재열기는 유효하나 정확도 미달 |
 | 주요 최근접 면 전환 | 원래 거리로 전환 곡선 s(t)를 추적하고 chart q=0.5로 정렬 | 실제 덕트 face68 전환을 사용. 원래 face82의 전체 chart를 유지 |
-| 좁은 모서리→면 내부 전환 띠와 pcurve 연결점 | 실제 native support 종류로 경계층을 탐지해 초기 분할에 반영. 원래 pcurve chain break도 초기 t축에 포함 | 구현 후 새로운 표본에서 아래 root crossing 문제를 발견. 아직 합격시키지 않음 |
+| 좁은 모서리→면 내부 전환 띠와 pcurve 연결점 | 실제 native support 종류로 경계층을 탐지해 초기 분할에 반영. 원래 pcurve chain break도 초기 t축에 포함 | 새 표본의 root crossing을 수정. 경계층 포함 전체 면 재계산 진행 중 |
 
 `AdaptiveMidmesh`는 공유 edge 분할을 관리한다. `CubicMedialPatches`는 CAD 곡면 보간과 Bezier/BREP 생성을 담당한다. `NativeMedialOracle`은 원형 거리·normal root·포함 판정을 연결한다. 선형 midmesh와 cubic CAD patch를 구분하며, `patch-corners-display-only.msh`를 해석 메시로 사용하지 않는다.
 
-## 지금 이어서 고칠 위치
+## 현재 실행과 해결한 중단
 
-- 명령 `compare_adaptive_midmesh.py --cubic-patches --transition-face 68 --feature-seeds`의 새 경계층 표본에서 `first_distance_root`가 `The medial search crossed its first distance root`를 발생시킨다.
-- 원래 chart 좌표 **s=0.01112377602275459, t=0.0003662109375**. 거리 projector의 native tolerance 전환과 positive crossing 크기를 측정하고, 원래 첫 solid interval 안에서 bracketed root 보완을 검토한다. 오차 기준을 완화하거나 점/영역을 삭제하지 않는다.
-- `--feature-seeds` 없는 실행은 face82 전체를 계속 세분화했다. 마지막 보존 중간 상태는 861패치, 179패치 미달, 최대 복합 오차 0.0034386 mm이다. 이 최대값은 거리차와 경계 곡선 오차를 함께 검사한 값이며 최종 성공이 아니다.
-- 기존 첫 실패 보고의 원인은 source s≈0.008~0.016에서 CAD EDGE→FACE로 바뀌는 좁은 띠이다. face68 전환 정렬만으로 해결되지 않는다. `OriginalTrimGrid.left`에는 t=0.999609989442의 실제 pcurve 연결점도 있다.
-- `worst-patches.json`에는 최대 오차 패치의 chart 좌표, 내부 거리차, 경계 chord 오차가 따로 남는다. 점 cache에는 수치적 점프가 관찰되지 않았다.
+- 원래 chart **s=0.01112377602275459, t=0.0003662109375**에서 일반 native 거리와 캐시 거리 모두 +3.04703e-5 mm의 영점 초과를 냈다. 마지막 음수/양수 구간 안의 이분법을 추가해 **native 재측정 잔차 2.20262e-9 mm**로 해결했다. 허용오차 1e-7 mm와 첫 solid interval 조건은 유지한다.
+- 이분법은 구간폭만으로 성공시키지 않는다. 거리 함수의 불연속 때문에 잔차가 줄지 않는 경우 거부한다. 정확한 거리의 2-Lipschitz 성질과, 수치 허용오차 때문에 crossing을 회복하는 분기를 구분한다. 후자는 일반적인 다중 근에서 첫 근의 수학적 보장을 주장하지 않는다. 실제 실패 구간의 독립 101표본에서는 비감소와 단일 부호 전환을 확인했다. [원시 기록](research/adaptive-medial-checkpoints/root-bracket-audit.json)에 위치·거리차를 보존했다.
+- `midmesh-duct-cubic-06`은 수정한 root와 실제 native EDGE→FACE 경계층, 원래 pcurve 연결점을 모두 사용해 face82 전체 chart를 계산 중이다. 아직 최종 합격은 아니다. 이전 `-03`은 861패치·179미달·최대 복합 오차 0.0034386 mm까지 보존하고 종료했다.
+- 복합 오차는 중립면 거리차와 실제 경계 곡선의 위치 오차를 함께 제한한 값이다. 필드명을 `maximum_interpolation_error`로 고쳤다. 거리차 하나를 의미하지 않는다.
+- 점 캐시는 60초마다 새 파일을 완성한 뒤 교체한다. 부분적으로 쓰인 파일로 마지막 정상 캐시를 덮어쓰지 않는다. 원래 알고리즘과 일치했던 유한 성공점 15,902개만 호환성 근거를 남겨 재사용했다.
 
 ## 검증과 출력
 
-관련 순수 수치 검사 8개와 별도 실제 PythonOCC 검사 3개를 실행했다. 이것을 실제품 전체 성공 수로 세지 않는다.
+관련 순수 수치 검사 11개와 별도 실제 PythonOCC 검사 3개를 실행했다. 이것을 실제품 전체 성공 수로 세지 않는다.
 
 완성 후보가 나오면 다음을 실행한다. 최종 판정은 `result.json`만으로 끝내지 않고 **`saved-brep-verification.json`의 실제 BREP 연결·면 수·방향·거리**도 확인한다.
 
@@ -52,4 +52,4 @@ CAD runtime은 기존 제품의 PythonOCC 7.7.2 / Python 3.10 환경을 사용�
 
 ## 통합 주의
 
-이 작업은 다른 세션의 `codex/midsurface-continuation-20261201`을 수정하지 않는 독립 브랜치 `codex/adaptive-medial-mesh-20261201`에 있다. 기존 추출기의 기본 선택을 바꾸지 않았다. 알려진 root 실패 수정, 최종 실제 BREP 검증, 두께와 제품 채택 경로 연결 전에는 전체 자동 중립면 완료로 병합하지 않는다. 사용자 지시에 따라 이 중간 코드·상태를 원격에 보존하고 작업을 계속한다.
+이 작업은 다른 세션의 `codex/midsurface-continuation-20261201`을 수정하지 않는 독립 브랜치 `codex/adaptive-medial-mesh-20261201`에 있다. 기존 추출기의 기본 선택을 바꾸지 않았다. 최종 실제 BREP 검증, 두께와 제품 채택 경로 연결 전에는 전체 자동 중립면 완료로 병합하지 않는다. 사용자 지시에 따라 이 중간 코드·상태를 원격에 보존하고 작업을 계속한다.

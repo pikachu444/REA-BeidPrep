@@ -17,10 +17,14 @@ def run(args):
     from caelab_prep.reconstruction.cad.midsurface import _faces
     from caelab_prep.reconstruction.cad.adaptive_midmesh import AdaptiveMidmesh, NativeMedialOracle
     started = time.monotonic()
+    last_checkpoint = started
+    cache_writer = None
     folder = Path(args.output)
     folder.mkdir(parents=True, exist_ok=False)
     def save(name, value):
-        (folder/name).write_text(json.dumps(value, indent=2)+'\n')
+        temporary = folder/(name+'.next')
+        temporary.write_text(json.dumps(value, indent=2)+'\n')
+        temporary.replace(folder/name)
     save('request.json', vars(args))
     shape = read_shape(args.source)
     solids = unique_solids(shape)
@@ -30,6 +34,11 @@ def run(args):
     faces = _faces(solid)
     groups = tuple(tuple(faces[int(i)] for i in side.split(',')) for side in (args.group_a, args.group_b))
     def check():
+        nonlocal last_checkpoint
+        now = time.monotonic()
+        if cache_writer is not None and now-last_checkpoint >= 60:
+            cache_writer()
+            last_checkpoint = now
         if time.monotonic()-started > args.timeout:
             raise TimeoutError('The explicit midmesh run budget was reached')
     write_brep(solid, folder/'source-before.brep')
@@ -53,8 +62,10 @@ def run(args):
                                  for uv, xyz, t in zip(saved['uv'], saved['xyz'], saved['thickness'])})
     def save_points():
         keys = list(oracle.cache)
-        np.savez_compressed(folder/'points.npz', uv=np.array(keys), xyz=np.array([oracle.cache[k][0] for k in keys]),
+        np.savez_compressed(folder/'points.next.npz', uv=np.array(keys), xyz=np.array([oracle.cache[k][0] for k in keys]),
                             thickness=np.array([oracle.cache[k][1] for k in keys]))
+        (folder/'points.next.npz').replace(folder/'points.npz')
+    cache_writer = save_points
     transition = None
     point_function = oracle.point
     if args.transition_face is not None:
@@ -98,7 +109,7 @@ def run(args):
                         coefficients=np.asarray([]) if coefficients is None else coefficients)
     report = dict(converged=result.converged, tolerance=args.tolerance,
                   refinement_tolerance=args.tolerance*.75, nodes=len(result.points),
-                  triangles=len(result.triangles), maximum_element_residual=float(result.errors.max()),
+                  triangles=len(result.triangles), maximum_interpolation_error=float(result.errors.max()),
                   history=result.history, representation='cubic_C0_patches' if args.cubic_patches else 'linear_triangles')
     tris = result.triangles
     uv = result.parameters[tris]
