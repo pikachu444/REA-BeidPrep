@@ -63,6 +63,28 @@ class NativeMedialQueryTests(unittest.TestCase):
         self.assertEqual(topology['face_count'], 8)
         self.assertEqual(topology['components_by_shared_edges'], 1)
 
+    def test_interior_balls_do_not_cross_thin_walls_or_a_hole(self):
+        from OCC.Core.BRepPrimAPI import BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCylinder
+        from OCC.Core.BRepAlgoAPI import BRepAlgoAPI_Cut
+        from OCC.Core.gp import gp_Ax2, gp_Pnt, gp_Dir
+        from OCC.Core.TopAbs import TopAbs_IN
+        from caelab_prep.reconstruction.cad.solid_classification import ConfirmedSolidClassifier
+        from caelab_prep.reconstruction.cad.interior_ball_classifier import InteriorBallClassifier
+        solid = BRepAlgoAPI_Cut(BRepPrimAPI_MakeBox(3., 3., .2).Shape(),
+            BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(1.5, 1.5, -1), gp_Dir(0, 0, 1)), .6, 2.).Shape()).Shape()
+        query = InteriorBallClassifier(solid, ConfirmedSolidClassifier(solid))
+        rng = np.random.default_rng(5721)
+        points = np.column_stack((rng.uniform(-.1, 3.1, (800, 2)), rng.uniform(-.03, .23, 800)))
+        for point in points:
+            expected = bool(np.all(point[:2] > 0) and np.all(point[:2] < 3) and 0 < point[2] < .2
+                            and np.sum((point[:2]-1.5)**2) > .6**2)
+            query.Perform(gp_Pnt(*point), 1e-7)
+            self.assertEqual(query.State() == TopAbs_IN, expected)
+            # An immediate repeated query must reuse a safe interior ball.
+            query.Perform(gp_Pnt(*point), 1e-7)
+            self.assertEqual(query.State() == TopAbs_IN, expected)
+        self.assertGreater(query.hits, 400)
+
 
 if __name__ == '__main__':
     unittest.main()

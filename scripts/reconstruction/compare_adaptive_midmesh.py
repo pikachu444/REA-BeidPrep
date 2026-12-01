@@ -66,6 +66,9 @@ def run(args):
                             thickness=np.array([oracle.cache[k][1] for k in keys]))
         (folder/'points.next.npz').replace(folder/'points.npz')
     cache_writer = save_points
+    if args.cached_containment:
+        from caelab_prep.reconstruction.cad.interior_ball_classifier import InteriorBallClassifier
+        oracle.classifier = InteriorBallClassifier(solid, oracle.classifier)
     transition = None
     point_function = oracle.point
     if args.transition_face is not None:
@@ -139,6 +142,9 @@ def run(args):
     # The validation uses the original general BRep distance implementation,
     # independently of the accelerated projector optionally used to generate.
     from caelab_prep.reconstruction.cad.face_groups import FaceGroupProjector
+    if args.cached_containment:
+        report['containment_cache'] = dict(hits=oracle.classifier.hits, misses=oracle.classifier.misses)
+    oracle.classifier = ConfirmedSolidClassifier(solid)
     oracle.solver.projectors = tuple(FaceGroupProjector(group) for group in groups)
     orientations = []
     for index, triangle in enumerate(tris):
@@ -246,6 +252,7 @@ if __name__ == '__main__':
     parser.add_argument('--audit-grid', type=int, default=31)
     parser.add_argument('--cubic-patches', action='store_true')
     parser.add_argument('--cached-distances', action='store_true')
+    parser.add_argument('--cached-containment', action='store_true')
     parser.add_argument('--resume-points')
     parser.add_argument('--transition-face', type=int)
     parser.add_argument('--feature-seeds', action='store_true')
