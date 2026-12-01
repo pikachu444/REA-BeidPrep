@@ -736,14 +736,17 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                     raise PrepError("incompatible_property", "Tet10 requires explicit SOLID Ismstr=4, Iale=0 and Itetra10=1000.")
             structured = native_mesh.source_kind == "structured_recipe"
             structured_hex = structured and native_mesh.dimension == 3
-            if structured_hex:
+            from .generated_mesh_adoption import GENERATED_SOLID_SOURCES, GeneratedSolidAdmission
+            generated_solid = native_mesh.source_kind in GENERATED_SOLID_SOURCES
+            generated_hex = generated_solid and any(cell.element_type == 5 for cell in native_mesh.elements)
+            if structured_hex or generated_hex:
                 try:
                     rows = property_owner.render().decode("latin1").splitlines()
                     isolid = int(rows[property_card.data[1]][:10].strip() or "0")
                 except (IndexError, ValueError):
                     isolid = None
                 if isolid != 1:
-                    raise PrepError("incompatible_property", "Sweep hex8 adoption requires explicit PROP/SOLID Isolid=1; inherited or other formulations are not substituted.")
+                    raise PrepError("incompatible_property", "Hex8 adoption requires explicit PROP/SOLID Isolid=1; inherited or other formulations are not substituted.")
             if name is not None: title(name)
             # Reserve every native integer in parsed node/element rows, including
             # rows omitted by the display projection because their geometry is bad.
@@ -797,6 +800,8 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                         raise
                     raise PrepError("native_precision", "Native field rounding would violate the structured mesh admission limits.",
                                     {"reason": exc.code, **exc.details}) from exc
+            elif generated_solid:
+                GeneratedSolidAdmission.read(native_mesh).validate_coordinates(encoded_coordinates)
             elif tetra10:
                 from .tet10_geometry import assess_straight_tet10
                 for cell in native_mesh.elements:
@@ -829,6 +834,14 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                     integer(prop[1]) + integer(material[1]) + f"{0:10d}", ""]))
                 keyword = "SHELL" if structured_quad else "BRICK" if structured_hex else "TETRA10" if tetra10 else "SH3N" if native_mesh.dimension == 2 else "TETRA4"
                 cells = cells_by_part.get(part.uuid, [])
+                if generated_solid:
+                    for family, keyword in ((5, "BRICK"), (4, "TETRA4")):
+                        family_cells = [cell for cell in cells if cell.element_type == family]
+                        if family_cells:
+                            rows = [integer(element_map[cell.id]) + "".join(integer(node_map[node]) for node in cell.node_ids)
+                                    for cell in family_cells]
+                            texts.append(newline.join([f"/{keyword}/{identifier}", marker, *rows, ""]))
+                    continue
                 if tetra10:
                     from .tet10_geometry import native_tet10_nodes
                     rows = [row for cell in cells for row in (integer(element_map[cell.id]),
@@ -868,7 +881,7 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
             part_map = {key: card_ids[position] for key, position in part_positions.items()}
             group_map = {key: card_ids[position] for key, position in group_positions.items()}
             protected_sources = {str(Path(asset.path).resolve()) for asset in native_mesh.assets}
-            if native_mesh.source_kind in ("standalone_msh", "cad_gmsh"):
+            if native_mesh.source_kind in ("standalone_msh", "cad_gmsh", "revolved_hex_sweep"):
                 metadata = next(asset for asset in native_mesh.assets if asset.kind == "metadata")
                 raw = Path(metadata.path).read_bytes()
                 if sha256(raw).hexdigest() != metadata.sha256:
@@ -877,6 +890,16 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                 key = "original_path" if native_mesh.source_kind == "standalone_msh" else "path"
                 if key in source:
                     original = source[key]
+                    if not isinstance(original, str) or not original.strip():
+                        raise PrepError("invalid_candidate", "An original source path must be a nonempty string.")
+                    protected_sources.add(str(Path(original).expanduser().resolve()))
+            elif native_mesh.source_kind in ("hybrid_hex_core", "hybrid_assembly"):
+                report_asset = next(asset for asset in native_mesh.assets if asset.kind == "report")
+                raw = Path(report_asset.path).read_bytes()
+                if sha256(raw).hexdigest() != report_asset.sha256:
+                    raise PrepError("candidate_changed", "Generated mesh report changed after validation.")
+                original = json.loads(raw.decode("utf-8")).get("source_original_path")
+                if original is not None:
                     if not isinstance(original, str) or not original.strip():
                         raise PrepError("invalid_candidate", "An original source path must be a nonempty string.")
                     protected_sources.add(str(Path(original).expanduser().resolve()))

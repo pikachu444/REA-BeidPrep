@@ -15,7 +15,7 @@ import hashlib
 import json
 import math
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import subprocess
 import sys
 from uuid import UUID
@@ -349,14 +349,32 @@ def _read_msh(path, timeout):
     return response["mesh"]
 
 
+def _candidate_asset_paths(data, metadata, *, asset_root=None):
+    paths = {name: data["assets"][name] for name in ("msh", "xao")}
+    paths["source"] = data["source"]["captured_path"]
+    if asset_root is not None:
+        root = Path(asset_root).expanduser().resolve()
+        # Candidate bundles keep the original file names. Never follow the old
+        # absolute paths or parent-directory components when recovering a copy.
+        names = {kind: PureWindowsPath(path).name for kind, path in paths.items()}
+        if any(name in ("", ".", "..") for name in names.values()) or len(set(names.values())) != len(names):
+            raise PrepError("invalid_candidate", "Candidate assets need distinct file names for recovery.")
+        paths = {kind: root / name for kind, name in names.items()}
+    else:
+        paths = {kind: Path(path).expanduser().resolve() for kind, path in paths.items()}
+    return {"msh": paths["msh"], "xao": paths["xao"], "metadata": Path(metadata).resolve(), "source": paths["source"]}
+
+
 def read_mesh_candidate(source: str | os.PathLike[str] | dict, *,
                         quality_limits: QualityLimits | None = None,
-                        inspection_timeout: float = 60.0) -> MeshCandidate:
+                        inspection_timeout: float = 60.0, asset_root=None) -> MeshCandidate:
     """Read a worker result dict or its metadata.json; verify every MSH cell.
 
     The candidate is immutable and does not change any document. Invalid assets
     raise PrepError; poor/unsupported mesh quality remains inspectable and blocks
     to_native_mesh. Unknown CAD units remain unknown until explicit adoption.
+    An explicit asset_root recovers a relocated bundle by file name while
+    retaining the persisted source digest and complete independent MSH checks.
     """
     if type(inspection_timeout) not in (int, float) or not math.isfinite(inspection_timeout) or inspection_timeout <= 0:
         raise PrepError("invalid_request", "Inspection timeout must be finite and positive.")
@@ -374,9 +392,7 @@ def read_mesh_candidate(source: str | os.PathLike[str] | dict, *,
             data = json.loads(metadata.read_text(encoding="utf-8"))
         if type(data["schema_version"]) is not int or data["schema_version"] != 1 or data["backend"]["name"] != "gmsh":
             raise PrepError("candidate_version", "Expected Gmsh candidate schema version 1.")
-        paths = {name: Path(data["assets"][name]).expanduser().resolve() for name in ("msh", "xao")}
-        paths["metadata"] = metadata
-        paths["source"] = Path(data["source"]["captured_path"]).expanduser().resolve()
+        paths = _candidate_asset_paths(data, metadata, asset_root=asset_root)
         assets = tuple(AssetDigest(name, str(path), _sha(path)) for name, path in paths.items())
         if next(asset.sha256 for asset in assets if asset.kind == "source") != data["source"]["sha256"]:
             raise PrepError("candidate_mismatch", "Captured CAD content no longer matches its source hash.")
@@ -509,6 +525,9 @@ def validate_native_mesh(native_mesh: NativeMesh) -> NativeMesh:
     if native_mesh.source_kind == "standalone_msh":
         from .external_mesh import validate_imported_mesh
         return validate_imported_mesh(native_mesh)
+    from .generated_mesh_adoption import GENERATED_SOLID_SOURCES, GeneratedSolidAdmission
+    if native_mesh.source_kind in GENERATED_SOLID_SOURCES:
+        return GeneratedSolidAdmission.read(native_mesh).mesh
     if native_mesh.source_kind != "cad_gmsh" or native_mesh.groups:
         raise PrepError("invalid_native_mesh", "Unrecognised mesh source or unverified source groups.")
     assets = native_mesh.assets

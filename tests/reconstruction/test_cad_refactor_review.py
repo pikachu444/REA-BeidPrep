@@ -85,8 +85,15 @@ def test_mapped_and_free_faces_preserve_shared_boundary_direction_and_reference(
         quad_face_ids=np.empty(0, np.int64),
     )
     original = {key: value.copy() for key, value in arrays.items()}
-    face = NS(surf=NS(Normal=lambda u, v: [0.0, 0.0, 1.0]))
-    topology = NS(complete=NS(faces={7: face, 11: face}), chosen=[7, 11])
+    surface = NS(Normal=lambda u, v: [0.0, 0.0, 1.0])
+    topology = NS(
+        complete=NS(faces={
+            7: NS(surf=surface, edges=[0, 1, 2, 3]),
+            11: NS(surf=surface, edges=[1, 4, 5]),
+        }),
+        original_edges={edge: edge for edge in range(6)},
+        chosen=[7, 11],
+    )
     plan = NS(
         request={"surface_mode": "quad-dom", "size": 1.0, "face_sizes": {}},
         candidates=[NS(face_index=7, sides=[])],

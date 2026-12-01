@@ -253,6 +253,7 @@ def _generate(source, output_dir, *, assembly, length_unit, core_size,
         artifact_names = {"source": snapshot.name, "request": "request.json",
                           "msh": "mesh.msh", "report": "report.json"}
         report["mesh_uuid"] = str(identifier)
+        report["source_original_path"] = str(source)
         report["assets"] = {kind: {"name": name, "sha256": _sha(stage / name)}
                             for kind, name in artifact_names.items() if kind != "report"}
         (stage / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False), encoding="utf-8")

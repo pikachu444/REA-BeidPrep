@@ -18,6 +18,8 @@
 | `QuadSurfaceStrategy` / `SmoothSurfaceStrategy` / `TetraVolumeStrategy` | 각 알고리즘 호출과 해당 제약 | 새로운 생성 방법을 추가할 때 |
 | `OwnedMeshingProcess` | 자식 프로세스·로그·취소·시간 제한·종료 회수 | 실행 안정성을 고칠 때 |
 | `CadMeshQualitySummary` | 기존 품질 기준으로 경고 개수와 문제 CAD 면을 요약 | 생성 후 품질 안내를 바꿀 때 |
+| `RevolvedSweepCandidate` | 회전 분할의 원시 결과·부품·경계·실제 Hex8를 GUI와 독립적으로 표현 | 회전체 결과와 파일 회수를 확장할 때 |
+| `GeneratedSolidAdmission` | 생성 자산·요소 소유권·폐경계·솔버 가족과 native 좌표 반올림 후 품질을 재확인 | 생성된 Hex/Tet의 모델 적용을 확장할 때 |
 
 계산식과 배열 연산은 작은 함수로 유지합니다. 수치 함수를 모두 클래스로 감싸거나 알고리즘마다 새 문서·Undo 이력을 만들지 않습니다.
 
@@ -54,6 +56,10 @@ flowchart TD
 | [`cad_mesh_quality.py`](../src/caelab_prep/reconstruction/cad_mesh_quality.py) | 생성 후보의 품질 경고와 문제 면 요약 |
 | [`reconstruction_meshing.py`](../src/caelab_prep/ui/reconstruction_meshing.py) | Native 메시 창과 작업 상태 표시 |
 | [`reconstruction_cad_mesh.py`](../src/caelab_prep/ui/reconstruction_cad_mesh.py) | CAD 메시 창·영역별 재료/속성·적용 |
+| [`revolved_mesh.py`](../src/caelab_prep/application/revolved_mesh.py) | GUI에서 분리한 회전체 후보와 이동한 자산 재결합 |
+| [`generated_mesh_adoption.py`](../src/caelab_prep/application/generated_mesh_adoption.py) | 생성된 솔리드의 회수·검증·native 적용 경계 |
+
+회전체 후보 구성 코드를 창 파일에서 이동했습니다. 창은 후보 열기·선택·표시를, 생성물 검증 객체는 파일과 전체 요소 대조를, 기존 세션은 재료·속성·ID 배정과 단일 Undo 명령을 담당합니다. 파일만 옮겼다는 이유로 원래 CAD나 MSH 검사를 생략하지 않습니다. 순수 Hex8·명시적 Tet fallback은 채택할 수 있으며, Pyramid5 native 변환은 물리 응답 검사가 해결되기 전까지 거부합니다.
 
 이 구조 정리는 메시 알고리즘의 정확도나 상용 프로그램과의 동등성을 새로 보장하지 않습니다. 결과의 실제 차이는 [같은 입력의 옵션 비교](meshing-options.md), 어려운 형상의 처리 방법은 [설정·실패 해결 안내](meshing-guidance.md)에서 확인할 수 있습니다.
 

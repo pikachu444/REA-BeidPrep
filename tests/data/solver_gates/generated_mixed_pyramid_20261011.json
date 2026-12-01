@@ -1,0 +1,424 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-12-01",
+  "decision": "Keep generated Pyramid5 / mixed Hex8+Pyramid5+Tet4 session adoption and native export blocked.",
+  "experiment_scope": "Native solver decks written independently by the test, not output from a supported product adoption path. Linux CPU, one thread. Does not establish nonlinear, contact, arbitrary-cell or Windows support.",
+  "solver": {
+    "name": "OpenCourant",
+    "release": "latest-20261011",
+    "commit": "cb760c206e346eff12161a2268b134ef9d48a4ef",
+    "build": "Oct 11 2026 14:26:59",
+    "binary_sha256": {
+      "starter_linux64_gf": "0bbea37273656b270bea53cf756b115bcd5d9a8875a3c41283922a3b927719d1",
+      "engine_linux64_gf": "54cc9fc2a7cea6f1215afb6da9109d368650ff1fa7985625cb111f47d7e92be4",
+      "th_to_csv_linux64_gf": "704d647331ae4befd329d18b991d644f2af930abd117c5d204c23925f75fc8db"
+    }
+  },
+  "reproducer": {
+    "test": "tests/test_generated_mixed_solver.py",
+    "sha256": "7ae8986a7f9d85f4d33c8e965e7c06251617525b53d7746f9c316ef5d0ee9b4a",
+    "command": "CAELAB_STARTER=/path/to/exec/starter_linux64_gf CAELAB_ENGINE=/path/to/exec/engine_linux64_gf python -m pytest -q tests/test_generated_mixed_solver.py -rx",
+    "optional_environment": [
+      "G3_OPENCOURANT_PATH",
+      "CAELAB_TH_TO_CSV"
+    ],
+    "no_runtime_result": "1 passed, 15 skipped",
+    "actual_runtime_result": "7 passed, 9 xfailed",
+    "xfail_scope": "Strict physical-mismatch failures only. Executable, deck, solver and parsing errors are not accepted as expected physical mismatches."
+  },
+  "native_mapping": {
+    "Pyramid5": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "experimental_BRICK": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      5,
+      5,
+      5
+    ],
+    "base_nodes_mm": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "apex_mm": [
+      0.5,
+      0.5,
+      1
+    ]
+  },
+  "constitutive_model": {
+    "keyword": "/MAT/LAW1",
+    "density_Mg_per_mm3": 7.8e-09,
+    "Young_modulus_MPa": 210000,
+    "Poisson_ratio": 0.3
+  },
+  "property": {
+    "keyword": "/PROP/SOLID",
+    "Isolid_tested": [
+      1,
+      2,
+      14,
+      17,
+      24
+    ],
+    "Ismstr": 4,
+    "Iale": 0,
+    "Icpre": 0,
+    "Itetra10": 0,
+    "Inpts": 0,
+    "Itetra4": 1000,
+    "Iframe": 1,
+    "dn": 0,
+    "qa": 1.1,
+    "qb": 0.05,
+    "h": 0.1
+  },
+  "affine_patch": {
+    "extension": "u_x=10*t*x, u_y=u_z=0",
+    "shear": "u_x=10*t*y, u_y=u_z=0",
+    "duration_s": 1e-05,
+    "output_interval_s": 1e-06,
+    "extension_modulus_MPa": 282692.3076923077,
+    "shear_modulus_MPa": 80769.23076923077,
+    "geometries": [
+      "single pyramid",
+      "connected cube + pyramid + tetrahedron",
+      "same connected mixed mesh with affine geometry determinant 1.7"
+    ],
+    "mass_relative_tolerance": 1e-06,
+    "energy_and_integration_point_stress_relative_tolerance": 0.0002,
+    "tolerance_reason": "TH CSV rounding and Ismstr=4 finite-geometry correction to the infinitesimal-strain oracle, strain <= 1e-4."
+  },
+  "findings": [
+    "Isolid 1, 2 and 24 return normal termination with zero Starter errors/warnings, yet a pyramid of geometric volume 1/3 has mass 1.95e-9 instead of 2.6e-9 (25% deficit).",
+    "Isolid 17 gives correct total mass and affine energy on all six cases. All eight pyramid integration-point stresses match the elastic affine oracle within 2e-4.",
+    "The same Isolid 17 solver reports pyramid TH mean stress approximately 4/3 of the correct integration-point stress and TH VOL approximately 9/16 of physical volume. Hex8 and Tet4 outputs agree with their physical oracle.",
+    "Exploratory Isolid 14 pyramid extension also has correct mass/energy but the same mean-stress and volume-output discrepancy; no support expansion follows.",
+    "REACX/Y/Z histories were recorded but are impulse-like in this build. Instantaneous nodal force correctness is not established by these probes."
+  ],
+  "product_blockers": [
+    "Current hexa8 property profile is Isolid=1; implicit reuse is physically incorrect for repeated-apex pyramids.",
+    "An explicit mixed/full-integration property profile, condition DOF support, degenerate connectivity normalization through save/reopen, and reliable average stress/volume results remain unresolved.",
+    "No pyramid may be dropped or presented as a distinct-eight-node Hex8 to bypass the generated solver gate."
+  ],
+  "primary_references": [
+    {
+      "url": "https://help.altair.com/hwsolvers/rad/topics/solvers/rad/brick_starter_r.htm",
+      "accessed": "2026-12-01"
+    },
+    {
+      "url": "https://help.altair.com/hwsolvers/rad/topics/solvers/rad/prop_type14_solid_starter_r.htm",
+      "accessed": "2026-12-01"
+    },
+    {
+      "url": "https://help.altair.com/hwsolvers/rad/topics/solvers/rad/impdisp_starter_r.htm",
+      "accessed": "2026-12-01"
+    },
+    {
+      "url": "https://help.altair.com/hwsolvers/rad/topics/solvers/rad/th_bric_starter_r.htm",
+      "accessed": "2026-12-01"
+    },
+    {
+      "url": "https://help.altair.com/hwsolvers/rad/topics/solvers/rad/th_node_starter_r.htm",
+      "accessed": "2026-12-01"
+    }
+  ],
+  "cases": [
+    {
+      "kind": "mixed",
+      "mode": "extension",
+      "Isolid": 17,
+      "solver_normal_termination": true,
+      "starter_errors": 0,
+      "starter_warnings": 0,
+      "theoretical_volume_mm3": 1.4583333333333333,
+      "expected_mass_Mg": 1.1375e-08,
+      "observed_mass_Mg": 1.1375e-08,
+      "mass_relative_error_max": 0.0,
+      "last_time_s": 9.005861e-06,
+      "expected_last_internal_energy_Nmm": 0.0016718267786360035,
+      "observed_last_internal_energy_Nmm": 0.001671745,
+      "internal_energy_relative_error_max_t_ge_3us": 4.8915735199606125e-05,
+      "pyramid_mean_stress_MPa": 33.94269,
+      "pyramid_expected_deformed_volume_mm3": 0.33336335287,
+      "pyramid_TH_volume_mm3": 0.1875169,
+      "pyramid_TH_volume_ratio": 0.5625000420280899,
+      "input_sha256": "8f9003edb9f5bd065fe2642923636a51ca0362d5c820d412d4b3639c585c5882",
+      "history_csv_sha256": "50343d088a826e04703df84fc3b9df84209262ede22c98411afaf44d8ea31acf",
+      "pyramid_all_8_integration_point_stresses_MPa": [
+        25.45702,
+        25.45702,
+        25.45702,
+        25.45702,
+        25.45702,
+        25.45702,
+        25.45702,
+        25.45702
+      ],
+      "pyramid_mean_to_integration_point_stress_ratio": 1.3333332023936815,
+      "integration_point_stress_relative_error_max_t_ge_3us": 7.291321268487749e-05
+    },
+    {
+      "kind": "mixed",
+      "mode": "shear",
+      "Isolid": 17,
+      "solver_normal_termination": true,
+      "starter_errors": 0,
+      "starter_warnings": 0,
+      "theoretical_volume_mm3": 1.4583333333333333,
+      "expected_mass_Mg": 1.1375e-08,
+      "observed_mass_Mg": 1.1375e-08,
+      "mass_relative_error_max": 0.0,
+      "last_time_s": 9.005861e-06,
+      "expected_last_internal_energy_Nmm": 0.000477664793896001,
+      "observed_last_internal_energy_Nmm": 0.0004776648,
+      "internal_energy_relative_error_max_t_ge_3us": 2.771776634880041e-07,
+      "pyramid_mean_stress_MPa": 9.698619,
+      "pyramid_expected_deformed_volume_mm3": 0.3333333333333333,
+      "pyramid_TH_volume_mm3": 0.1875,
+      "pyramid_TH_volume_ratio": 0.5625,
+      "input_sha256": "942c3fbe1c8dd990be8fdc13a1f35e6012192f53682fa1a31585ae6ee3971f0f",
+      "history_csv_sha256": "9b08cfaf683dacd68859a648800bf56117e0ae19d22e7eac6f6c83d8ebfded4d",
+      "pyramid_all_8_integration_point_stresses_MPa": [
+        7.273964,
+        7.273964,
+        7.273964,
+        7.273964,
+        7.273964,
+        7.273964,
+        7.273964,
+        7.273964
+      ],
+      "pyramid_mean_to_integration_point_stress_ratio": 1.3333333791588742,
+      "integration_point_stress_relative_error_max_t_ge_3us": 2.8472515056776615e-07
+    },
+    {
+      "kind": "pyramid",
+      "mode": "extension",
+      "Isolid": 17,
+      "solver_normal_termination": true,
+      "starter_errors": 0,
+      "starter_warnings": 0,
+      "theoretical_volume_mm3": 0.3333333333333333,
+      "expected_mass_Mg": 2.6e-09,
+      "observed_mass_Mg": 2.6e-09,
+      "mass_relative_error_max": 0.0,
+      "last_time_s": 9.005861e-06,
+      "expected_last_internal_energy_Nmm": 0.0003821318351168008,
+      "observed_last_internal_energy_Nmm": 0.0003821132,
+      "internal_energy_relative_error_max_t_ge_3us": 4.87661981763976e-05,
+      "pyramid_mean_stress_MPa": 33.94269,
+      "pyramid_expected_deformed_volume_mm3": 0.33336335287,
+      "pyramid_TH_volume_mm3": 0.1875169,
+      "pyramid_TH_volume_ratio": 0.5625000420280899,
+      "input_sha256": "13d0a034005c351ebdff2bfa7a641571813c8597da87c93dd720ea08a90f78c8",
+      "history_csv_sha256": "1df2f129bfbad2688567f00af09830d5ff64adf2b731ab5c0a5742599a280491",
+      "pyramid_all_8_integration_point_stresses_MPa": [
+        25.45702,
+        25.45702,
+        25.45702,
+        25.45702,
+        25.45702,
+        25.45702,
+        25.45702,
+        25.45702
+      ],
+      "pyramid_mean_to_integration_point_stress_ratio": 1.3333332023936815,
+      "integration_point_stress_relative_error_max_t_ge_3us": 7.291321268487749e-05
+    },
+    {
+      "kind": "pyramid",
+      "mode": "shear",
+      "Isolid": 17,
+      "solver_normal_termination": true,
+      "starter_errors": 0,
+      "starter_warnings": 0,
+      "theoretical_volume_mm3": 0.3333333333333333,
+      "expected_mass_Mg": 2.6e-09,
+      "observed_mass_Mg": 2.6e-09,
+      "mass_relative_error_max": 0.0,
+      "last_time_s": 9.005861e-06,
+      "expected_last_internal_energy_Nmm": 0.00010918052431908595,
+      "observed_last_internal_energy_Nmm": 0.0001091805,
+      "internal_energy_relative_error_max_t_ge_3us": 4.1080185786412926e-07,
+      "pyramid_mean_stress_MPa": 9.698619,
+      "pyramid_expected_deformed_volume_mm3": 0.3333333333333333,
+      "pyramid_TH_volume_mm3": 0.1875,
+      "pyramid_TH_volume_ratio": 0.5625,
+      "input_sha256": "c1e4ee386d68e9f061c79ab5dd29627cf6de696a2dc01c0f82a98287fad47d5d",
+      "history_csv_sha256": "1caf973a8c2178f1b7d4f5a2f00f972e9324827048b765ba8bdaebef894bb5b8",
+      "pyramid_all_8_integration_point_stresses_MPa": [
+        7.273964,
+        7.273964,
+        7.273964,
+        7.273964,
+        7.273964,
+        7.273964,
+        7.273964,
+        7.273964
+      ],
+      "pyramid_mean_to_integration_point_stress_ratio": 1.3333333791588742,
+      "integration_point_stress_relative_error_max_t_ge_3us": 2.8472515056776615e-07
+    },
+    {
+      "kind": "skewed_mixed",
+      "mode": "extension",
+      "Isolid": 17,
+      "solver_normal_termination": true,
+      "starter_errors": 0,
+      "starter_warnings": 0,
+      "theoretical_volume_mm3": 2.4791666666666665,
+      "expected_mass_Mg": 1.93375e-08,
+      "observed_mass_Mg": 1.93375e-08,
+      "mass_relative_error_max": 0.0,
+      "last_time_s": 9.011008e-06,
+      "expected_last_internal_energy_Nmm": 0.0028453550735674823,
+      "observed_last_internal_energy_Nmm": 0.002845216,
+      "internal_energy_relative_error_max_t_ge_3us": 4.8877403307057143e-05,
+      "pyramid_mean_stress_MPa": 33.96209,
+      "pyramid_expected_deformed_volume_mm3": 0.5667177290453332,
+      "pyramid_TH_volume_mm3": 0.3187787,
+      "pyramid_TH_volume_ratio": 0.5624999601424152,
+      "input_sha256": "28454defe8db2148e70f5bbcb39043e9e5b7069708dba10f655518a78806bc85",
+      "history_csv_sha256": "ddef69a65b0005f17ceeec74ca0810df535e6d68230b3f0bfdb9c1f7367aef15",
+      "pyramid_all_8_integration_point_stresses_MPa": [
+        25.47157,
+        25.47157,
+        25.47157,
+        25.47157,
+        25.47157,
+        25.47157,
+        25.47157,
+        25.47157
+      ],
+      "pyramid_mean_to_integration_point_stress_ratio": 1.3333332024684776,
+      "integration_point_stress_relative_error_max_t_ge_3us": 7.287835977864976e-05
+    },
+    {
+      "kind": "skewed_mixed",
+      "mode": "shear",
+      "Isolid": 17,
+      "solver_normal_termination": true,
+      "starter_errors": 0,
+      "starter_warnings": 0,
+      "theoretical_volume_mm3": 2.4791666666666665,
+      "expected_mass_Mg": 1.93375e-08,
+      "observed_mass_Mg": 1.93375e-08,
+      "mass_relative_error_max": 0.0,
+      "last_time_s": 9.010529e-06,
+      "expected_last_internal_energy_Nmm": 0.0008128721655318214,
+      "observed_last_internal_energy_Nmm": 0.0008128721,
+      "internal_energy_relative_error_max_t_ge_3us": 2.878638161174507e-07,
+      "pyramid_mean_stress_MPa": 9.703646,
+      "pyramid_expected_deformed_volume_mm3": 0.5666666666666667,
+      "pyramid_TH_volume_mm3": 0.31875,
+      "pyramid_TH_volume_ratio": 0.5625,
+      "input_sha256": "c6c732da9fac45c582f47363f3b7301aa6859c2a0589c1d58c7d8bf5c39898b8",
+      "history_csv_sha256": "389c0d874b8b34380aa054c045571ba4bc89f33bca4011af21c7987a68493b98",
+      "pyramid_all_8_integration_point_stresses_MPa": [
+        7.277734,
+        7.277734,
+        7.277734,
+        7.277734,
+        7.277734,
+        7.277734,
+        7.277734,
+        7.277734
+      ],
+      "pyramid_mean_to_integration_point_stress_ratio": 1.333333424936938,
+      "integration_point_stress_relative_error_max_t_ge_3us": 2.76088930828422e-07
+    },
+    {
+      "kind": "pyramid",
+      "mode": "extension",
+      "Isolid": 1,
+      "solver_normal_termination": true,
+      "starter_errors": 0,
+      "starter_warnings": 0,
+      "theoretical_volume_mm3": 0.3333333333333333,
+      "expected_mass_Mg": 2.6e-09,
+      "observed_mass_Mg": 1.95e-09,
+      "mass_relative_error_max": 0.25,
+      "last_time_s": 9.030702e-06,
+      "expected_last_internal_energy_Nmm": 0.0003842428223103266,
+      "observed_last_internal_energy_Nmm": 0.0002881681,
+      "internal_energy_relative_error_max_t_ge_3us": 0.2500364788408035,
+      "pyramid_mean_stress_MPa": 25.52723,
+      "pyramid_expected_deformed_volume_mm3": 0.3333634356733333,
+      "pyramid_TH_volume_mm3": 0.2500226,
+      "pyramid_TH_volume_ratio": 0.750000069728703,
+      "input_sha256": "b5e4051fbaaf4d073dc5cc069c24e1d6a9d8544bdcee80e490a09968968976a7",
+      "history_csv_sha256": "49e1030a63a91b08fd3eafb901b0b6bf9b8b97440d162315667ed37c2d497c85"
+    },
+    {
+      "kind": "pyramid",
+      "mode": "extension",
+      "Isolid": 2,
+      "solver_normal_termination": true,
+      "starter_errors": 0,
+      "starter_warnings": 0,
+      "theoretical_volume_mm3": 0.3333333333333333,
+      "expected_mass_Mg": 2.6e-09,
+      "observed_mass_Mg": 1.95e-09,
+      "mass_relative_error_max": 0.25,
+      "last_time_s": 9.030702e-06,
+      "expected_last_internal_energy_Nmm": 0.0003842428223103266,
+      "observed_last_internal_energy_Nmm": 0.0002881681,
+      "internal_energy_relative_error_max_t_ge_3us": 0.2500364788408035,
+      "pyramid_mean_stress_MPa": 25.52723,
+      "pyramid_expected_deformed_volume_mm3": 0.3333634356733333,
+      "pyramid_TH_volume_mm3": 0.2500226,
+      "pyramid_TH_volume_ratio": 0.750000069728703,
+      "input_sha256": "c5122332316fdf482b9f5b208f797e522dfa59789ac0cb54b4a621581b4e8043",
+      "history_csv_sha256": "ab880a30e6b073dbd190130546514755607bd558c18cc8e7b40d680655b27c2f"
+    },
+    {
+      "kind": "pyramid",
+      "mode": "extension",
+      "Isolid": 24,
+      "solver_normal_termination": true,
+      "starter_errors": 0,
+      "starter_warnings": 0,
+      "theoretical_volume_mm3": 0.3333333333333333,
+      "expected_mass_Mg": 2.6e-09,
+      "observed_mass_Mg": 1.95e-09,
+      "mass_relative_error_max": 0.25,
+      "last_time_s": 9.030702e-06,
+      "expected_last_internal_energy_Nmm": 0.0003842428223103266,
+      "observed_last_internal_energy_Nmm": 0.000288168,
+      "internal_energy_relative_error_max_t_ge_3us": 0.2500367390928998,
+      "pyramid_mean_stress_MPa": 25.52723,
+      "pyramid_expected_deformed_volume_mm3": 0.3333634356733333,
+      "pyramid_TH_volume_mm3": 0.2500226,
+      "pyramid_TH_volume_ratio": 0.750000069728703,
+      "input_sha256": "f66afc27445b8bd72e6d2d345834630b044fa85c84cc32da509aeb3e3893f47e",
+      "history_csv_sha256": "6c94f78796f6f75f8586e957f081545ec308f399188f6448019127c2bb4b1f4f"
+    }
+  ]
+}

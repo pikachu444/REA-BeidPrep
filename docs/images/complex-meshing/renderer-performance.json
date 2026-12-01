@@ -1,0 +1,207 @@
+{
+  "scope": "Rendering stored CAD arrays only; not meshing performance",
+  "models": 10,
+  "display_facets": [
+    {
+      "model": "v6_engine_block",
+      "triangles": 15258,
+      "quads": 0
+    },
+    {
+      "model": "v6_cylinder_head",
+      "triangles": 42892,
+      "quads": 0
+    },
+    {
+      "model": "v6_exhaust_manifold",
+      "triangles": 32340,
+      "quads": 0
+    },
+    {
+      "model": "radial_16_crankcase",
+      "triangles": 15074,
+      "quads": 0
+    },
+    {
+      "model": "radial_33_came_housing",
+      "triangles": 31474,
+      "quads": 0
+    },
+    {
+      "model": "framework_mainboard_case",
+      "triangles": 20130,
+      "quads": 0
+    },
+    {
+      "model": "framework_psu_duct",
+      "triangles": 12660,
+      "quads": 0
+    },
+    {
+      "model": "oomwoo_brush_housing",
+      "triangles": 21604,
+      "quads": 0
+    },
+    {
+      "model": "oomwoo_dust_bin",
+      "triangles": 92968,
+      "quads": 0
+    },
+    {
+      "model": "oomwoo_suction_mount",
+      "triangles": 293204,
+      "quads": 0
+    }
+  ],
+  "projection_bounds": [
+    {
+      "model": "v6_engine_block",
+      "clipped_display_vertices": 0,
+      "pixel_bounds": [
+        [
+          270.0701943141024,
+          106.57044343867938
+        ],
+        [
+          920.6667919707747,
+          783.2557393237424
+        ]
+      ]
+    },
+    {
+      "model": "v6_cylinder_head",
+      "clipped_display_vertices": 0,
+      "pixel_bounds": [
+        [
+          96.24132501040145,
+          121.75710131281
+        ],
+        [
+          1124.9156536746418,
+          747.0887050962183
+        ]
+      ]
+    },
+    {
+      "model": "v6_exhaust_manifold",
+      "clipped_display_vertices": 0,
+      "pixel_bounds": [
+        [
+          83.5615244468388,
+          307.55431887520206
+        ],
+        [
+          1127.930788936007,
+          603.5033498441344
+        ]
+      ]
+    },
+    {
+      "model": "radial_16_crankcase",
+      "clipped_display_vertices": 0,
+      "pixel_bounds": [
+        [
+          193.05983681078897,
+          153.60977572991732
+        ],
+        [
+          966.7635650582662,
+          804.3548137774349
+        ]
+      ]
+    },
+    {
+      "model": "radial_33_came_housing",
+      "clipped_display_vertices": 0,
+      "pixel_bounds": [
+        [
+          208.26891954579247,
+          253.57261461199408
+        ],
+        [
+          969.3864690423682,
+          690.7208374191428
+        ]
+      ]
+    },
+    {
+      "model": "framework_mainboard_case",
+      "clipped_display_vertices": 0,
+      "pixel_bounds": [
+        [
+          248.48095532095368,
+          64.7608793113144
+        ],
+        [
+          952.6130760261117,
+          806.8358605528972
+        ]
+      ]
+    },
+    {
+      "model": "framework_psu_duct",
+      "clipped_display_vertices": 0,
+      "pixel_bounds": [
+        [
+          225.7308478849322,
+          112.525233104378
+        ],
+        [
+          907.3148330653155,
+          829.945147979108
+        ]
+      ]
+    },
+    {
+      "model": "oomwoo_brush_housing",
+      "clipped_display_vertices": 0,
+      "pixel_bounds": [
+        [
+          261.7910376607816,
+          154.40171775112225
+        ],
+        [
+          993.6093957552933,
+          737.466307653445
+        ]
+      ]
+    },
+    {
+      "model": "oomwoo_dust_bin",
+      "clipped_display_vertices": 0,
+      "pixel_bounds": [
+        [
+          75.37089454929139,
+          195.86464557582647
+        ],
+        [
+          961.106780676104,
+          757.1320017320936
+        ]
+      ]
+    },
+    {
+      "model": "oomwoo_suction_mount",
+      "clipped_display_vertices": 0,
+      "pixel_bounds": [
+        [
+          194.26014318173708,
+          148.80988316359702
+        ],
+        [
+          958.2663696310451,
+          812.1445567758542
+        ]
+      ]
+    }
+  ],
+  "catalog_seconds": 3.4135020600001553,
+  "bbox_projection_control_cameras": 42,
+  "status": "completed",
+  "returncode": 0,
+  "wall_seconds": 3.86182153999971,
+  "peak_tree_rss_bytes": 184721408,
+  "sampling_ms": 50,
+  "wall_limit_seconds": 180,
+  "memory_limit_gib": 2.5
+}

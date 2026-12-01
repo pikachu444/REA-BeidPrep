@@ -1,0 +1,25 @@
+{
+  "verified_utc": "2026-12-01",
+  "scope": "Whole-assembly archive restore and render-only reproduction; no CAD read, generation worker or solver was run during reproduction.",
+  "expected_observations": 10,
+  "source_display_observations": 2,
+  "mesh_observations": 8,
+  "restored_complete_observations": 10,
+  "missing_cases": [],
+  "restored_inputs_included": true,
+  "images": [
+    {
+      "image": "framework_mainboard_case_assembly-assembly.png",
+      "original_sha256": "0b84d4b1026e95e8a30cad81f2cf4c2d40c2668859ca403eba75c564807503f7",
+      "restored_sha256": "0b84d4b1026e95e8a30cad81f2cf4c2d40c2668859ca403eba75c564807503f7",
+      "byte_identical": true
+    },
+    {
+      "image": "radial_engine_assembly-assembly.png",
+      "original_sha256": "8f00c553ebe16e4c045d4400c73e59cbe65ec82cf9354be67bd7dac930f968d0",
+      "restored_sha256": "8f00c553ebe16e4c045d4400c73e59cbe65ec82cf9354be67bd7dac930f968d0",
+      "byte_identical": true
+    }
+  ],
+  "result": "pass"
+}

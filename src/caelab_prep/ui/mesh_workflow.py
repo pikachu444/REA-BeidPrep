@@ -1,9 +1,7 @@
 """Candidate review and adoption UI; the session owns every model mutation."""
 from __future__ import annotations
 
-from collections import Counter
 from copy import deepcopy
-from dataclasses import dataclass
 import json
 import math
 import os
@@ -19,6 +17,7 @@ from PySide6.QtWidgets import (
     QTableWidget, QTableWidgetItem, QTextBrowser, QVBoxLayout, QWidget,
 )
 
+from ..application.revolved_mesh import RevolvedSweepCandidate, build_revolved_sweep_candidate
 from .design import build_stylesheet, tokens_for_theme
 from .shell import FileTask, default_asset_directory
 from .viewport import ELEMENT_FAMILY_ORDER, SOLID_ELEMENT_FAMILIES, ViewportInspectionBar
@@ -141,160 +140,6 @@ def _unwrap_native_mesh(candidate):
     if isinstance(native, NativeMesh):
         return native
     return None
-
-
-@dataclass(frozen=True)
-class RevolvedSweepCandidate:
-    """Verified multi-block Hex8 sweep candidate generated via axisymmetric partition."""
-
-    native: object
-    quality: dict
-    partition: dict
-    cad_volume: float
-    mesh_volume: float
-    metadata_path: Path
-    mesh_path: Path
-    backend_version: str
-    boundary_cells: tuple = ()
-    boundary_parts: tuple = ()
-
-    @property
-    def mesh_uuid(self) -> str:
-        return self.native.mesh_uuid
-
-    @property
-    def geometry_resource_uuid(self) -> str | None:
-        return self.native.geometry_resource_uuid
-
-    @property
-    def dimension(self) -> int:
-        return self.native.dimension
-
-    @property
-    def length_unit(self) -> str:
-        return self.native.length_unit
-
-    @property
-    def nodes(self):
-        return self.native.nodes
-
-    @property
-    def cells(self):
-        return (*self.boundary_cells, *self.native.elements)
-
-    @property
-    def parts(self):
-        return (*self.boundary_parts, *self.native.parts)
-
-    @property
-    def assets(self):
-        return self.native.assets
-
-    def to_native_mesh(self, *, length_unit=None):
-        from ..cae_core.errors import PrepError
-        from ..application.mesh_candidates import _sha
-
-        if length_unit is not None and length_unit != self.native.length_unit:
-            raise PrepError("unit_mismatch", "The candidate's coordinate unit cannot be changed by relabeling.")
-        if any(not Path(asset.path).is_file() or _sha(Path(asset.path)) != asset.sha256 for asset in self.native.assets):
-            raise PrepError("candidate_changed", "A reviewed revolved sweep mesh asset changed.")
-        return self.native
-
-
-def build_revolved_sweep_candidate(raw: dict) -> RevolvedSweepCandidate:
-    """Construct a verified RevolvedSweepCandidate from a GmshBackend worker result."""
-    from ..application.mesh_candidates import (
-        AssetDigest, CellInventory, MeshCell, MeshNode, MeshPart, NativeMesh, _sha,
-    )
-
-    nodes = tuple(
-        MeshNode(int(nid), tuple(float(v) for v in xyz))
-        for nid, xyz in sorted(zip(raw["mesh"]["nodes"]["ids"], raw["mesh"]["nodes"]["coordinates"]))
-    )
-    volume_parts = []
-    surface_parts = []
-    for idx, vol in enumerate(sorted(raw["volumes"], key=lambda item: item["backend_tag"]), 1):
-        volume_parts.append(
-            MeshPart(
-                vol["uuid"],
-                3,
-                int(vol["backend_tag"]),
-                f"Revolved sector {idx}",
-                tuple(int(i) for i in vol["element_ids"]),
-                tuple(vol.get("surface_uuids", ())),
-            )
-        )
-    for idx, surf in enumerate(sorted(raw["surfaces"], key=lambda item: item["backend_tag"]), 1):
-        surface_parts.append(
-            MeshPart(
-                surf["uuid"],
-                2,
-                int(surf["backend_tag"]),
-                f"Boundary surface {idx}",
-                tuple(int(i) for i in surf["facet_ids"]),
-            )
-        )
-    elements_3d = []
-    cells_2d = []
-    inventory_counts = Counter()
-    for block in raw["mesh"]["element_blocks"]:
-        dim = int(block["dimension"])
-        typ = int(block["element_type"])
-        name = str(block["element_name"])
-        order = int(block["order"])
-        owner = str(block["entity_uuid"])
-        inventory_counts[(dim, typ, name, order)] += len(block["ids"])
-        target = elements_3d if dim == 3 else cells_2d
-        for eid, conn in zip(block["ids"], block["connectivity"]):
-            target.append(MeshCell(int(eid), dim, typ, name, order, tuple(int(n) for n in conn), owner))
-    elements_3d.sort(key=lambda c: c.id)
-    cells_2d.sort(key=lambda c: c.id)
-    inventory = tuple(
-        CellInventory(dim, typ, name, order, count, "physical" if dim == 3 else "boundary", True)
-        for (dim, typ, name, order), count in sorted(inventory_counts.items())
-    )
-    asset_paths = {
-        "source": Path(raw["source"]["captured_path"]).resolve(),
-        "xao": Path(raw["assets"]["xao"]).resolve(),
-        "msh": Path(raw["assets"]["msh"]).resolve(),
-        "metadata": Path(raw["assets"]["metadata"]).resolve(),
-    }
-    assets = tuple(AssetDigest(kind, str(path), _sha(path)) for kind, path in asset_paths.items())
-    used_nodes = {nid for cell in elements_3d for nid in cell.node_ids}
-    unused = tuple(node.id for node in nodes if node.id not in used_nodes)
-    native = NativeMesh(
-        nodes=nodes,
-        elements=tuple(elements_3d),
-        parts=tuple(volume_parts),
-        length_unit=str(raw["length_unit"]),
-        geometry_resource_uuid=str(raw["geometry_resource_uuid"]),
-        mesh_uuid=str(raw["mesh_uuid"]),
-        dimension=3,
-        inventory=inventory,
-        omitted_boundary_cells=len(cells_2d),
-        unused_node_ids=unused,
-        assets=assets,
-        source_kind="revolved_hex_sweep",
-    )
-    partition = dict(raw.get("recipe", {}).get("advanced", {}).get("applied", {}).get("partition", {}))
-    quality = dict(raw.get("quality", {}))
-    cad_vol = float(partition.get("original_volume") or sum(v["volume"] for v in raw["volumes"]))
-    mesh_vol = float(
-        sum(metrics.get("measure", 0.0) for key, metrics in quality.get("by_type", {}).items() if key in ("hex8", "hex20"))
-        or sum(v.get("mesh_volume", 0.0) for v in quality.get("by_volume", {}).values())
-    )
-    return RevolvedSweepCandidate(
-        native=native,
-        quality=quality,
-        partition=partition,
-        cad_volume=cad_vol,
-        mesh_volume=mesh_vol,
-        metadata_path=asset_paths["metadata"],
-        mesh_path=asset_paths["msh"],
-        backend_version=str(raw["backend"]["version"]),
-        boundary_cells=tuple(cells_2d),
-        boundary_parts=tuple(surface_parts),
-    )
 
 
 def _format_revolved_failure(exc: BaseException, *, ko: bool = False) -> str:
@@ -434,9 +279,9 @@ def evaluate_solver_admissibility(native_mesh, *, ko: bool = False) -> dict[str,
         rejected = tuple(_unsupported_families(_RAD))
         if pyramid_count > 0:
             reason = (
-                f"Pyramid5 천이 요소({pyramid_count:,}개) 미지원"
+                f"Pyramid5 전이 요소({pyramid_count:,}개) 차단 — OpenCourant 반복 절점 /BRICK의 질량·평균응력 검증 실패"
                 if ko
-                else f"Pyramid5 transition elements ({pyramid_count:,}) unsupported"
+                else f"Pyramid5 transition elements ({pyramid_count:,}) blocked — OpenCourant degenerate /BRICK mass/mean-stress checks failed"
             )
         elif wedge_count > 0:
             reason = (
@@ -1781,7 +1626,13 @@ class MeshCandidateDialog(QDialog):
         if self.candidate is None:
             return False
         if self._hybrid() or self._revolved():
-            return False
+            from ..application.generated_mesh_adoption import require_supported_generated_solid
+            from ..cae_core.errors import PrepError
+            try:
+                require_supported_generated_solid(self.candidate.native)
+            except PrepError:
+                return False
+            return True
         q = getattr(self.candidate, "quality", None)
         return bool(q is not None and getattr(q, "passed", False))
 
@@ -1801,11 +1652,18 @@ class MeshCandidateDialog(QDialog):
         else:
             self.adopt_button.setText("Apply replacement" if replacement else "Adopt candidate")
         if (self._hybrid() or self._revolved()) and has_candidate:
-            self.adopt_button.setToolTip(
-                "중립 MSH 4.1 자산이 생성되었습니다. 아래 솔버 적합성 판정 및 워크스페이스 3D 단면 검사를 확인하세요."
-                if self._ko()
-                else "Neutral MSH 4.1 assets verified. Check solver gate admissibility below or inspect in Workspace 3D."
-            )
+            from ..application.generated_mesh_adoption import require_supported_generated_solid
+            from ..cae_core.errors import PrepError
+            try:
+                require_supported_generated_solid(self.candidate.native)
+                explanation = ("재료와 솔리드 속성을 선택하세요. 채택 시 원본 자산과 저장 좌표의 품질을 다시 검사합니다."
+                               if self._ko() else "Choose material and solid property. Adoption rechecks source assets and the written coordinates.")
+            except PrepError as exc:
+                explanation = str(exc)
+                if self._ko() and any(cell.element_type == 7 for cell in self.candidate.native.elements):
+                    explanation = ("Pyramid5 채택 차단: 반복 절점 /BRICK 변환이 OpenCourant 물리량 검증을 통과하지 못했습니다. "
+                                   "전이 요소를 생략하지 않습니다. 검증된 Hex8 스윕 또는 명시적 순수 Tet4 대체 메시를 사용하세요.")
+            self.adopt_button.setToolTip(explanation)
         else:
             self.adopt_button.setToolTip("")
         self.adopt_button.setEnabled(
@@ -1894,7 +1752,7 @@ class MeshCandidateDialog(QDialog):
         if hybrid or revolved:
             self._sync_source_unit_lock()
 
-        show_adopt_refs = cad_gmsh or structured
+        show_adopt_refs = cad_gmsh or structured or hybrid or revolved
         for widget, lbl in (
             (self.length, self._length_label),
             (self.material, self._material_label),
@@ -1933,7 +1791,7 @@ class MeshCandidateDialog(QDialog):
                 self.form.labelForField(self.local_entity).setText("Refine entity")
 
         self.preview_mode.setVisible(cad_gmsh or revolved)
-        self.open_button.setVisible(cad_gmsh or structured)
+        self.open_button.setVisible(cad_gmsh or structured or hybrid or revolved)
         self.new_recipe_button.setVisible(structured)
         self.load_divisions_button.setVisible(structured)
         self.project_recipe_button.setVisible(structured)
@@ -2162,7 +2020,9 @@ class MeshCandidateDialog(QDialog):
             return False
 
     def _show_error(self, error):
-        if self._revolved():
+        if self._ko() and getattr(error, "code", None) == "original_source_required":
+            self.error.setText("이전 후보에 원본 CAD 경로가 없습니다. 원본 CAD 파일을 지정한 뒤 저장된 후보를 다시 여세요. 원본과 보관된 CAD의 해시가 같아야 채택할 수 있습니다.")
+        elif self._revolved():
             self.error.setText(_format_revolved_failure(error if isinstance(error, BaseException) else RuntimeError(str(error)), ko=self._ko()))
         else:
             self.error.setText(str(error))
@@ -2173,7 +2033,7 @@ class MeshCandidateDialog(QDialog):
             box.clear()
             box.addItem(placeholder, None)
         self.replace.clear()
-        cand_dim = getattr(self.candidate, "dimension", None)
+        cand_dim = getattr(getattr(self.candidate, "native", self.candidate), "dimension", None)
         for card in self.session.list_cards():
             words = card["keyword"].upper().split("/")
             label = f"{card['title'] or card['keyword']}  [{card['keyword']}]"
@@ -2480,7 +2340,17 @@ class MeshCandidateDialog(QDialog):
                     return candidate
                 return self._start(read_recipe_candidate)
             from ..application.mesh_candidates import read_mesh_candidate
-            return self._start(lambda: read_mesh_candidate(path))
+            original_source = self.source.text().strip()
+            def read_saved_candidate():
+                from ..application.generated_mesh_adoption import read_generated_solid_candidate
+                raw = json.loads(Path(path).read_text(encoding="utf-8"))
+                if (raw.get("recipe", {}).get("advanced", {}).get("block_partition") == "revolved"
+                        or {"face_audit", "mesh_uuid", "assets"} <= raw.keys()):
+                    legacy_source = (original_source if original_source and "face_audit" in raw
+                                     and not raw.get("source_original_path") else None)
+                    return read_generated_solid_candidate(path, source_path=legacy_source)
+                return read_mesh_candidate(path)
+            return self._start(read_saved_candidate)
         return False
 
     def _completed(self, candidate):
@@ -2665,6 +2535,15 @@ class MeshCandidateDialog(QDialog):
 
         if hybrid or revolved:
             native = candidate.native
+            self.length.setCurrentIndex(max(0, self.length.findData(native.length_unit)))
+            self.length.setEnabled(False)
+            if hybrid:
+                original = next((a.path for a in native.assets if a.kind == "original_source"), None)
+                if original is None:
+                    original = json.loads(candidate.report_path.read_text(encoding="utf-8")).get("source_original_path")
+                if original:
+                    with QSignalBlocker(self.source):
+                        self.source.setText(original)
             metrics = self._update_readout_card(candidate)
             node_cnt = len(native.nodes)
             elem_cnt = len(native.elements)

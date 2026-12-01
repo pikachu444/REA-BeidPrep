@@ -1,0 +1,233 @@
+"""A fresh workspace can render saved observations without inventing a rerun."""
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import stat
+import sys
+import zipfile
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def load_script(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / f"scripts/reconstruction/{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+checkpoint = load_script("mesh_checkpoint")
+
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value))
+    return path
+
+
+@pytest.fixture
+def observation(tmp_path):
+    old = tmp_path / "old host"
+    work = old / "surface"
+    source = old / "input.step"
+    source.parent.mkdir(parents=True)
+    source.write_bytes(b"public CAD")
+    manifest = write(old / "manifest.json", {"models": [{"id": "part", "name": "Part", "path": str(source), "size_mm": 1.}]})
+    metadata = {"started_utc": "2026-12-01T00:01:00Z", "platform": "original host", "repetitions": 1,
+                "execution_context": {"python": "/old/runtime/python", "product_identity": "original-code"}}
+    write(work / "run-metadata.json", metadata)
+    for method in ("source", "tri"):
+        npz = work / f"part--{method}.npz"
+        np.savez_compressed(npz, points=np.array([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]]),
+                            triangles=np.array([[0, 1, 2]]), quads=np.empty((0, 4), int))
+        row = {"model": "part", "method": method, "status": "generated", "npz_path": str(npz),
+               "actual_source_path": str(source), "seconds": .123, "isolated_process_seconds": .5,
+               "execution_signature": "unchanged-signature", "runtime_configuration": {"python": "/old/runtime/python"},
+               "geometry": {"faces": 1, "solids": 0, "bbox_mm": [0, 0, 0, 1, 1, 0]}, "metrics": {"triangles": 1}}
+        write(work / f"part--{method}.json", row)
+    return old, work, manifest
+
+
+def test_portable_restore_renders_after_old_host_is_deleted(observation, tmp_path):
+    old, work, manifest = observation
+    original = (work / "part--tri.json").read_bytes()
+    original_metadata = (work / "run-metadata.json").read_bytes()
+    archive = tmp_path / "checkpoint.zip"
+    checkpoint.pack(archive, works=[("surface", work)], manifests=[manifest], include_inputs=True)
+    shutil.rmtree(old)
+    destination = tmp_path / "new host"
+    restored = checkpoint.restore(archive, destination)
+    assert (destination / "original/work/surface/part--tri.json").read_bytes() == original
+    assert (destination / "render/work/surface/run-metadata.json").read_bytes() == original_metadata
+    rows = [checkpoint.read_json(destination / f"render/work/surface/part--{method}.json") for method in ("source", "tri")]
+    assert all(Path(row["npz_path"]).is_file() for row in rows)
+    assert Path(rows[1]["actual_source_path"]).read_bytes() == b"public CAD"
+    assert rows[1]["seconds"] == .123 and rows[1]["execution_signature"] == "unchanged-signature"
+    assert rows[1]["runtime_configuration"]["python"] == "/old/runtime/python"
+    report = load_script("complex_mesh_comparison")
+    models = report.Model.read([destination / "render/manifests/000-manifest.json"])
+    output = destination / "images"
+    renderer = report.ComparisonRenderer(output)
+    filename = renderer.render(models[0], rows, stage="Restored observation")
+    assert (output / filename).stat().st_size > 1000
+    assert "--render-only" in restored["render_command"]
+
+
+def test_custom_campaign_does_not_invent_nine_option_requirements(observation, tmp_path):
+    _, work, manifest = observation
+    payload = json.loads(manifest.read_text())
+    payload["models"][0]["expected_methods"] = ["source", "tri", "tet", "hybrid_assembly"]
+    write(manifest, payload)
+    archive = tmp_path / "assembly.zip"
+    result = checkpoint.pack(archive, works=[("surface", work)], manifests=[manifest])
+    assert result["missing_cases"] == [{"model": "part", "method": "tet"},
+                                       {"model": "part", "method": "hybrid_assembly"}]
+    assert result["expected_case_count"] == 4
+    restored = checkpoint.restore(archive, tmp_path / "assembly-restored")
+    assert restored["render_command"] is None
+    assert restored["summary"]["render_profile"] == "custom"
+    assert (tmp_path / "assembly-restored/render/work/surface/part--tri.npz").is_file()
+
+
+def test_postfix_batch_stays_separate_after_portable_restore(observation, tmp_path):
+    old, work, manifest = observation
+    postfix = old / "postfix"
+    write(postfix / "run-metadata.json", {"execution_context": {"product_identity": "fixed-code"}})
+    write(postfix / "part--tri.json", {"model": "part", "method": "tri", "status": "failed",
+                                     "isolated_process_seconds": .5, "execution_signature": "fixed"})
+    archive = tmp_path / "separate.zip"
+    checkpoint.pack(archive, works=[("original", work), ("fixed", postfix)], manifests=[manifest],
+                    supplemental_labels=["fixed"])
+    shutil.rmtree(old)
+    restored = checkpoint.restore(archive, tmp_path / "restored")
+    import shlex
+    argv = shlex.split(restored["render_command"])
+    assert argv[argv.index("--work-directory") + 1].endswith("/work/original")
+    assert argv[argv.index("--supplemental-work-directory") + 1].endswith("/work/fixed")
+    assert "--additional-work-directory" not in argv
+    assert checkpoint.read_json(tmp_path / "restored/render/work/original/measurements.json")[1]["status"] == "generated"
+    assert checkpoint.read_json(tmp_path / "restored/render/work/fixed/measurements.json")[0]["status"] == "failed"
+
+
+def test_timeouts_are_complete_but_worker_partial_results_are_not(observation, tmp_path):
+    _, work, manifest = observation
+    for method, values in {
+        "quad-dom": {"status": "timeout", "isolated_process_seconds": 180., "execution_signature": "sig"},
+        "quad-only": {"status": "generated", "npz_path": "/missing/worker.npz"},
+        "tet": {"status": "generated", "npz_path": "/missing/finalized.npz", "isolated_process_seconds": 1., "execution_signature": "sig"},
+    }.items():
+        write(work / f"part--{method}.json", {"model": "part", "method": method, **values})
+    write(work / "part--quad-dom-structured.request.json", {"model": {"id": "part"}, "method": "quad-dom-structured"})
+    hex_work = tmp_path / "hex"
+    write(hex_work / "run-metadata.json", {"execution_settings": {"worker_python": "/original/python"}})
+    write(hex_work / "part/prepared_hex/result.json", {"model": "part", "method": "prepared_hex", "status": "not_applicable",
+                                                       "wall_seconds": .3, "returncode": 0})
+    archive = tmp_path / "checkpoint.zip"
+    result = checkpoint.pack(archive, works=[("surface", work), ("hex", hex_work)], manifests=[manifest])
+    missing = {(r["model"], r["method"]) for r in result["missing_cases"]}
+    assert ("part", "quad-dom") not in missing
+    assert ("part", "prepared_hex") not in missing
+    assert ("part", "quad-only") in missing and ("part", "tet") in missing
+    assert result["states"] == {"complete": 4, "unfinished": 2, "missing_artifacts": 1}
+    restored = tmp_path / "restored"
+    checkpoint.restore(archive, restored)
+    assert not (restored / "render/work/surface/part--quad-only.json").exists()
+    assert not (restored / "render/work/surface/part--tet.json").exists()
+    assert (restored / "original/work/surface/part--tet.json").is_file()
+    assert checkpoint.read_json(restored / "render/work/hex/results.json")[0]["status"] == "not_applicable"
+
+
+def test_relative_recorded_paths_are_relocated_without_rewriting_originals(observation, tmp_path, monkeypatch):
+    old, work, manifest = observation
+    path = work / "part--tri.json"
+    row = checkpoint.read_json(path)
+    row["npz_path"] = str(Path(row["npz_path"]).relative_to(tmp_path))
+    write(path, row)
+    before = path.read_bytes()
+    monkeypatch.chdir(tmp_path)
+    archive = tmp_path / "relative.zip"
+    checkpoint.pack(archive, works=[("surface", work)], manifests=[manifest])
+    shutil.rmtree(old)
+    destination = tmp_path / "restored"
+    result = checkpoint.restore(archive, destination)
+    assert result["summary"]["states"] == {"complete": 2}
+    assert (destination / "original/work/surface/part--tri.json").read_bytes() == before
+    restored = checkpoint.read_json(destination / "render/work/surface/part--tri.json")
+    assert Path(restored["npz_path"]).is_file()
+
+
+def test_checkpoint_is_deterministic_bounded_and_replaced_atomically(observation, tmp_path):
+    _, work, manifest = observation
+    (work / "engine.so").write_bytes(b"not a result")
+    (work / ".env").write_bytes(b"SECRET=private")
+    archive = tmp_path / "checkpoint.zip"
+    checkpoint.pack(archive, works=[("work", work)], manifests=[manifest])
+    first = archive.read_bytes()
+    checkpoint.pack(archive, works=[("work", work)], manifests=[manifest])
+    assert archive.read_bytes() == first
+    assert all(".env" not in entry["path"] and "engine.so" not in entry["path"] for entry in checkpoint.inspect_archive(archive)["files"])
+    with pytest.raises(ValueError, match="limit"):
+        checkpoint.pack(archive, works=[("work", work)], manifests=[manifest], max_bytes=1)
+    assert archive.read_bytes() == first
+    write(work / "part--tri.json", {"bad": float("nan")})
+    with pytest.raises(ValueError, match="model or method"):
+        checkpoint.pack(archive, works=[("work", work)], manifests=[manifest])
+    assert archive.read_bytes() == first
+
+
+@pytest.mark.parametrize("name", ["../escape", "/absolute", "C:/windows", "work\\escape", "work/../escape"])
+def test_restore_rejects_traversal_before_writing(tmp_path, name):
+    archive = tmp_path / "bad.zip"
+    with zipfile.ZipFile(archive, "w") as output:
+        output.writestr(name, b"untrusted")
+    with pytest.raises(ValueError, match="Unsafe archive"):
+        checkpoint.restore(archive, tmp_path / "new")
+    assert not (tmp_path / "new").exists()
+
+
+def test_restore_rejects_symlinks_and_metadata_path_injection(observation, tmp_path):
+    _, work, manifest = observation
+    archive = tmp_path / "link.zip"
+    info = zipfile.ZipInfo("work/link")
+    info.external_attr = (stat.S_IFLNK | 0o777) << 16
+    with zipfile.ZipFile(archive, "w") as output:
+        output.writestr(info, "../../escape")
+    with pytest.raises(ValueError, match="regular"):
+        checkpoint.restore(archive, tmp_path / "new")
+    good = tmp_path / "good.zip"
+    checkpoint.pack(good, works=[("surface", work)], manifests=[manifest])
+    with zipfile.ZipFile(good) as source, zipfile.ZipFile(archive, "w") as target:
+        for entry in source.infolist():
+            data = source.read(entry.filename)
+            if entry.filename == "checkpoint.json":
+                value = json.loads(data)
+                value["roots"][0]["prefix"] = "../../escape"
+                data = checkpoint.json_bytes(value)
+            target.writestr(entry, data)
+    with pytest.raises(ValueError, match="root"):
+        checkpoint.restore(archive, tmp_path / "new")
+
+
+def test_restoring_does_not_overwrite_and_detects_damaged_payload(observation, tmp_path):
+    _, work, manifest = observation
+    archive = tmp_path / "good.zip"
+    checkpoint.pack(archive, works=[("surface", work)], manifests=[manifest])
+    existing = tmp_path / "existing"
+    existing.mkdir()
+    with pytest.raises(ValueError, match="new directory"):
+        checkpoint.restore(archive, existing)
+    damaged = tmp_path / "damaged.zip"
+    with zipfile.ZipFile(archive) as source, zipfile.ZipFile(damaged, "w") as target:
+        for info in source.infolist():
+            data = source.read(info.filename)
+            if info.filename.endswith("part--tri.npz"):
+                data = bytes([data[0] ^ 1]) + data[1:]
+            target.writestr(info, data)
+    with pytest.raises(ValueError, match="damaged"):
+        checkpoint.restore(damaged, tmp_path / "new")
+    assert not (tmp_path / "new").exists()

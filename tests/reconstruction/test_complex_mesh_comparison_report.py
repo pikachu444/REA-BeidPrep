@@ -129,6 +129,12 @@ def test_native_crash_and_api_timeout_have_distinct_labels():
     assert report.failure_explanation({'status':'timeout','timeout_scope':'api','api_timeout_seconds':165,'wall_timeout_seconds':180})=='165초 API 제한 초과'
 
 
+def test_recovered_hex_file_order_keeps_original_panel_order():
+    rows=[{'model':'part','method':method,'status':'not_applicable'}
+          for method in ('hybrid_hex','prepared_hex','revolved_hex')]
+    assert [r['method'] for r in report.external_rows(rows)]==['prepared_hex','revolved_hex','hybrid_hex']
+
+
 def test_thin_plate_cut_keeps_part_of_the_plate_visible():
     assert report.ComparisonRenderer.default_cut_axis([0,0,0],[144,12.5,135])==0
     assert report.ComparisonRenderer.default_cut_axis([0,0,0],[500,250,500])==1
