@@ -21,6 +21,7 @@ CAD에서 메시를 만들고, 재료·하중·접촉을 지정해 OpenRadioss/O
 | 프로그램에서 어떻게 작업하나요? | [모델 편집·메시·저장 사용법](docs/usage.md) |
 | 어디까지 사용할 수 있나요? | [현재 기능과 남은 문제](docs/reconstruction/PRODUCT_STATUS.md) |
 | 코드를 확장하려면 어디를 고치나요? | [메시 코드의 객체와 역할](docs/meshing-design.md) |
+| 원래 요청한 작업 범위는 무엇인가요? | [원래 대화에서 회수한 지시와 적용 기준](docs/recovered-user-instructions.md), [현재 이행 범위와 남은 작업](docs/validation-coverage.md) |
 | 세션이 끊겨도 작업을 이어갈 수 있나요? | [현재 인계 기록](HANDOFF.md), [결과 백업·복원 절차](docs/mesh-recovery.md) |
 
 ## 설치와 실행

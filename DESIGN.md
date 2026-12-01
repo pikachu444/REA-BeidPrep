@@ -1,5 +1,7 @@
 # CAELab Prep 개발 기준
 
+> 이 문서는 기반 CAELab Prep의 설계 기록이다. 독립 REA-BeidPrep의 현재 요구는 [회수한 사용자 지시](docs/recovered-user-instructions.md)와 [재구현 범위](RECONSTRUCTION.md)를 먼저 따른다. 아래 8제품 GUI·Workbench 목표를 이번 REA 대화에서 새로 지시한 범위로 오인하지 않는다.
+
 <a id="delivery-goals"></a>
 
 ## 달성 목표와 제품 완료 기준 (2026-11-02)

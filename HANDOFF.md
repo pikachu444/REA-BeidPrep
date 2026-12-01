@@ -6,8 +6,8 @@
 
 | 항목 | 확인 결과 |
 |---|---|
-| 기존 대화 분석 | 전체 대화 원문은 확보하지 못했습니다. 회수된 요청·저장된 명세·실제 자료를 대조했습니다. [요구사항 대조](docs/validation-coverage.md) 참조 |
-| 이전 22장·90조건 원시 결과 회수 | 접근 가능한 대화·파일·원격 저장소에서 찾지 못했습니다. 이미 저장된 소형 비교와 과거 중립면 결과는 재사용했습니다 |
+| 기존 대화 분석 | 원래 세션을 직접 열어 현재 대화 분기의 사용자 발언 12건을 처음부터 끝까지 회수·보존했습니다. [원래 지시와 적용 기준](docs/recovered-user-instructions.md)을 먼저 읽습니다. 10종·90조건은 사용자 지정 완료 기준이 아닙니다 |
+| 이전 22장·90조건 원시 결과 회수 | 해당 이미지·측정 원시 파일은 찾지 못했습니다. 사용자 대화 원문 회수와 별개입니다. 이미 저장된 소형 비교와 과거 중립면 결과는 재사용했습니다 |
 | 복잡 CAD 10종·90조건 | 미실행 0. 메시 반환 20, 실패 31, 시간 초과 19, 형상 조건 불충족 20. 반환된 표면 15건 중 5건에 폐경계 결함이 있어 해석 적합 판정과 구분합니다 |
 | 전체 조립체 | Framework 15솔리드·1,875면에서 Tri 183,552 / Tet 476,248 생성. 방사형 엔진 266솔리드·10,330면은 표면/Tet 실패, Hybrid 메모리 제한. [별도 보고서](docs/assembly-meshing-comparison.md) |
 | 실제 앱 작업 | V6 155,518 Tet와 Framework 476,248 Tet를 실제 Qt/VTK 화면에서 채택·Undo/Redo·저장·새 프로세스 재열기·native 출력/재독해 확인. 최대 RSS 946.1 / 1,841.4 MiB. [측정](docs/complex-mesh-session-check.md) |
@@ -18,7 +18,7 @@
 
 ## 중단 시 잃지 않기 위한 작업 방식
 
-- 실행 가능한 작은 변경과 이 인계 기록을 단계마다 원격 브랜치 `codex/complex-mesh-recovery-20261201`에 커밋·푸시합니다. 장시간 계산 전에 입력·명령·남은 조건을 저장하고, 조건 종료마다 결과를 원자적으로 기록합니다.
+- 실행 가능한 작은 변경과 이 인계 기록을 단계마다 해당 작업의 원격 브랜치에 커밋·푸시합니다. 메시 복구 작업은 PR #1로 main에 반영했습니다. 원문 회수 기록의 브랜치는 `codex/recover-original-instructions-20261201`입니다. 장시간 계산 전에 입력·명령·남은 조건을 저장하고, 조건 종료마다 결과를 원자적으로 기록합니다.
 - 메시 작업은 별도 프로세스에서 시간·메모리 제한을 적용합니다. 병렬 측정은 최대 3개 순차 실행 작업으로 제한했습니다. 무제한 재시도하지 않습니다.
 - 실패·시간 초과·형상 부적합도 완료된 관측입니다. 누락 조건만 새 배치에 실행하고 원래 측정과 실행 환경 기록을 바꾸지 않습니다.
 - 원시 배열·CAD·실행 기록은 아래 복구 압축본에 따로 보존합니다. 로컬 ZIP 생성이나 로컬 커밋만으로 백업 완료라고 판단하지 않습니다.
@@ -33,6 +33,9 @@
 
 | 파일 | 보존 내용 |
 |---|---|
+| [REA_original_user_instructions_20261201.md](https://chatgpt.com/library?file_id=libfile_fde3_f-076da509771c819195b8fd78411fc370_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 원래 대화의 사용자 발언 12건. 오타를 포함한 본문을 그대로 보존 |
+| [REA_original_user_instructions_20261201.json](https://chatgpt.com/library?file_id=libfile_fde3_f-35b8c783ece08191aefcbb8e8ce96976_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 같은 원문의 발언 순서·식별자·출처와 회수 범위 |
+| [REA_original_instruction_recovery_20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-64cdc7be7b2c8191b23648dff66d3d3a_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 위 원문 2개와 과거 Git·이전 백업·복구 방법 조사 자료. 보조 문서의 계획 수치는 사용자 직접 지시와 구별 |
 | [REA_complex_mesh_checkpoint.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-56d638479a888191bfcd4134dc9e6a67_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 10종 원본 CAD, 전체 90조건의 완료 결과, 초기 배치, 수정 후 경계 검사 1건, 실제 요소 배열·그림·보고서 |
 | [assembly-checkpoint-20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-c86a55c1fddc8191a3f64e5aeb4b37cd_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 전체 조립체 2종의 원본·표시·Tri/Tet·Hybrid 관측. 새 폴더 복원 뒤 그림 2장 동일 재생성 확인 |
 | [complex-mesh-session-evidence.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-703a6582830481919b5165ad14f18aa3_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 실제 GUI 화면·측정·작업 문서 2개·native 출력·실패 기록. 입력 배열은 앞의 두 압축본 참조 |
@@ -40,7 +43,7 @@
 
 ## 새 세션에서 재개
 
-1. 저장소 최신 상태와 `AGENTS.md`, 이 문서, [요구사항 대조](docs/validation-coverage.md)를 읽습니다. 원격 브랜치와 main, 미커밋 변경을 확인하고 기존 작업을 덮어쓰지 않습니다.
+1. 저장소 최신 상태와 `AGENTS.md`, [원래 지시와 적용 기준](docs/recovered-user-instructions.md), 이 문서, [요구사항 대조](docs/validation-coverage.md)를 읽습니다. 원격 브랜치와 main, 미커밋 변경을 확인하고 기존 작업을 덮어쓰지 않습니다. U09에 따라 되는 기능부터 완료하되, 어려운 기능은 매뉴얼·기술문서·논문을 재조사해 해결 대상으로 유지합니다.
 2. 최신 압축본을 확보하고 새 디렉터리에 복원합니다. [복구 절차](docs/mesh-recovery.md)의 `mesh_checkpoint.py inspect/restore`를 사용합니다.
 3. 10종 비교는 `recovery.json`의 `render_command`로 메시 계산 없이 보고서를 재생성합니다. `--supplemental-work-directory`가 포함돼 수정 후 관측이 원래 결과와 분리됩니다.
 4. 조립체는 `expected_methods`가 다른 별도 캠페인입니다. 복원된 `surface`, `hybrid`, `inventory` 폴더와 manifest를 [assembly_mesh_comparison.py](scripts/reconstruction/assembly_mesh_comparison.py)의 `--render-only`에 지정합니다. 일반 9옵션 스크립트를 적용하지 않습니다.
