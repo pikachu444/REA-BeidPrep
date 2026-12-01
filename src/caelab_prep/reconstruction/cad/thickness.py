@@ -178,8 +178,25 @@ def build_thickness_field(result,geometry_sha256,*,length_unit='mm',cancel=None)
                 points.append((curve.Value(float(parameter)),'boundary',uv))
             edge_count+=1
         seen=set();face_samples=[];skipped=0;errors=[];query=None
+        boundary_errors=[];boundary_projection_errors=[]
+        balance_tolerance=info.get('balance_tolerance',1e-4)
+        if not math.isfinite(balance_tolerance) or balance_tolerance<=0:
+            raise ValueError('Thickness field requires a positive distance-balance tolerance')
+        def support_distances(point):
+            if info.get('support_kind')=='plane':return [plane.Distance(point) for plane in planes]
+            xyz=_xyz(point)
+            return float(np.linalg.norm(xyz-project_a(xyz))),float(np.linalg.norm(xyz-project_b(xyz)))
         for point,origin,uv in points:
             _check_deadline(math.inf,cancel)
+            # Boolean intersection edges can carry a loose 3D approximation
+            # while their p-curves lie accurately on the surface. Projection
+            # must not hide that error in the final BREP boundary.
+            if origin=='boundary':
+                da,db=support_distances(point);error=abs(da-db)
+                boundary_errors.append(error)
+                if error>balance_tolerance:
+                    raise ValueError(f'Face {face_id} has a 3D boundary distance balance {error:g} '
+                                     f'exceeding {balance_tolerance:g}; projecting the edge is not a repair')
             # Interpolation nodes and edge p-curves already carry parameters.
             # Check their 3D position before using them after splitting/imprint.
             # Legacy samples and changed parameterizations use one cached query.
@@ -192,20 +209,23 @@ def build_thickness_field(result,geometry_sha256,*,length_unit='mm',cancel=None)
                 query.Perform(point)
                 if not query.NbPoints():skipped+=1;continue
                 u,v=query.LowerDistanceParameters();p=query.NearestPoint()
+            if origin=='boundary':boundary_projection_errors.append(point.Distance(p))
             if BRepClass_FaceClassifier(face,gp_Pnt2d(u,v),1e-7).State() not in (TopAbs_IN,TopAbs_ON):skipped+=1;continue
             key=(round(float(u),12),round(float(v),12))
             if key in seen:continue
             seen.add(key);xyz=_xyz(p)
-            if info.get('support_kind')=='plane':
-                da,db=[plane.Distance(p) for plane in planes]
-            else:
-                da=float(np.linalg.norm(xyz-project_a(xyz)));db=float(np.linalg.norm(xyz-project_b(xyz)))
+            da,db=support_distances(p)
             if not math.isfinite(da+db) or min(da,db)<=0:raise ValueError('Thickness field has an invalid paired-support distance')
+            if abs(da-db)>balance_tolerance:
+                raise ValueError(f'Face {face_id} sampled distance balance {abs(da-db):g} exceeds {balance_tolerance:g}')
             errors.append(abs(da-db));face_samples.append({'face_id':face_id,'position':xyz.tolist(),'uv':[float(u),float(v)],'thickness':da+db,'sample_kind':origin})
         if len(face_samples)<3:raise ValueError('A fitted face has insufficient thickness field samples')
         samples.extend(face_samples)
         records.append({'face_id':face_id,'wall_id':midface.wall_id,'value_kind':'samples','sample_count':len(face_samples),'boundary_sample_count':sum(s['sample_kind']=='boundary' for s in face_samples),
-                        'boundary_edge_count':edge_count,'skipped_projection_count':skipped,'max_sampled_balance_error':max(errors),'uv_bounds':list(bounds),'periodic':False,
+                        'boundary_edge_count':edge_count,'skipped_projection_count':skipped,'max_sampled_balance_error':max(errors+boundary_errors),
+                        'max_sampled_boundary_balance_error':max(boundary_errors,default=0.),
+                        'max_boundary_curve_surface_distance':max(boundary_projection_errors,default=0.),
+                        'balance_tolerance':balance_tolerance,'uv_bounds':list(bounds),'periodic':False,
                         'value_method':info.get('value_method','sum of exact distances to paired source surface supports')})
     return {'schema':1,'state':'current','coordinate_space':'cad','length_unit':length_unit,'geometry_sha256':geometry_sha256,
             'samples':samples,'faces':records,'coverage_verified':False,'nominal_face_thickness_is_not_field':True,

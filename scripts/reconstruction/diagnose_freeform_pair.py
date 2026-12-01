@@ -49,14 +49,14 @@ def compare_fits(request, solid, a, b, folder):
     from OCC.Core.BRepBuilderAPI import BRepBuilderAPI_MakeFace
     from OCC.Core.BRepClass3d import BRepClass3d_SolidClassifier
     from OCC.Core.TopAbs import TopAbs_IN,TopAbs_ON
-    from caelab_prep.reconstruction.cad.freeform import _SupportProjector,_expanded,_xyz
+    from caelab_prep.reconstruction.cad.freeform import _SupportProjector,_support_bounds,_xyz
     from caelab_prep.reconstruction.cad.io import write_brep
-    values=np.load(request['fit_samples'])['points'];grid=len(values)
-    points=TColgp_Array2OfPnt(1,grid,1,grid)
-    for i in range(grid):
-        for j in range(grid):points.SetValue(i+1,j+1,gp_Pnt(*values[i,j]))
-    pa=_SupportProjector(BRep_Tool.Surface(a),_expanded(breptools.UVBounds(a),.25))
-    pb=_SupportProjector(BRep_Tool.Surface(b),_expanded(breptools.UVBounds(b),.25))
+    values=np.load(request['fit_samples'])['points'];nu,nv=values.shape[:2]
+    points=TColgp_Array2OfPnt(1,nu,1,nv)
+    for i in range(nu):
+        for j in range(nv):points.SetValue(i+1,j+1,gp_Pnt(*values[i,j]))
+    pa=_SupportProjector(BRep_Tool.Surface(a),_support_bounds(BRep_Tool.Surface(a),breptools.UVBounds(a),.25))
+    pb=_SupportProjector(BRep_Tool.Surface(b),_support_bounds(BRep_Tool.Surface(b),breptools.UVBounds(b),.25))
     classifier=BRepClass3d_SolidClassifier();classifier.Load(solid)
     records=[]
     methods=[('chord8',Approx_ChordLength,8,False),('iso8',Approx_IsoParametric,8,False),
@@ -69,7 +69,7 @@ def compare_fits(request, solid, a, b, folder):
             fit=GeomAPI_PointsToBSplineSurface();fit.Interpolate(points,param,False)
         else:fit=GeomAPI_PointsToBSplineSurface(points,param,3,degree,GeomAbs_C2,1e-5)
         surface=fit.Surface();face=BRepBuilderAPI_MakeFace(surface,1e-7).Face()
-        record=dict(name=name,grid=grid,surface=surface_info(face),fit_seconds=time.monotonic()-started)
+        record=dict(name=name,uv_shape=[nu,nv],surface=surface_info(face),fit_seconds=time.monotonic()-started)
         write_brep(face,folder/f'{name}.brep')
         errors=[];xyz=[]
         for u in (np.arange(25)+.5)/25:
@@ -133,6 +133,12 @@ def worker(request):
         if key in observed:return trace
         observed.add(key)
         record=dict(grid=grid,uv_shape=uv_shape,line=frame.f_lineno)
+        if phase=='fit_enter' and isinstance(frame.f_locals.get('points'),np.ndarray):
+            # Preserve solved points even if later native fitting/trimming is
+            # interrupted, together with the nonuniform rectangular grid.
+            np.savez_compressed(folder/f'grid-{uv_shape[0]}x{uv_shape[1]}-solved-points.npz',
+                                points=frame.f_locals['points'],u_values=frame.f_locals['u_values'],
+                                v_values=frame.f_locals['v_values'])
         if phase=='common_enter':
             extended=frame.f_locals.get('extended')
             if extended is None:
@@ -143,7 +149,9 @@ def worker(request):
             p=frame.f_locals['points']
             points=p if isinstance(p,np.ndarray) else np.array([[[p.Value(i,j).X(),p.Value(i,j).Y(),p.Value(i,j).Z()]
                               for j in range(1,grid+1)] for i in range(1,grid+1)])
-            np.savez_compressed(folder/f'grid-{grid}-points.npz',points=points)
+            np.savez_compressed(folder/f'grid-{grid}-points.npz',points=points,
+                                u_values=frame.f_locals.get('u_values',np.linspace(0,1,len(points))),
+                                v_values=frame.f_locals.get('v_values',np.linspace(0,1,points.shape[1])))
         if phase=='balance_result':
             record['maximum_balance_error']=frame.f_locals['last_error']
             record['bad_u_intervals']=len(frame.f_locals.get('bad_u',{}))

@@ -779,7 +779,7 @@ def extract_midsurface(shape,config=None,cancel:Callable[[],bool]|None=None):
                         wall.kind='fitted';faces=_faces(fitted.shape);built.extend(faces);built_walls.extend([wall]*len(faces))
                         if fitted.thickness_samples:wall.thickness=float(np.median([sample['thickness'] for sample in fitted.thickness_samples]))
                         result.thickness_samples.extend({'wall_id':wall.index,**sample} for sample in fitted.thickness_samples)
-                        result.thickness_field_info.append({'wall_id':wall.index,'max_sampled_balance_error':fitted.maximum_sampled_balance_error,'sampling_grid':fitted.sampling_grid,'periodic':False,'source_faces':list(wall.members),'source_surfaces':(source.shape,skins[other].shape)})
+                        result.thickness_field_info.append({'wall_id':wall.index,'max_sampled_balance_error':fitted.maximum_sampled_balance_error,'balance_tolerance':fitted.balance_tolerance,'sampling_grid':fitted.sampling_grid,'periodic':False,'source_faces':list(wall.members),'source_surfaces':(source.shape,skins[other].shape)})
                         result.timing['freeform_fitting_seconds']=result.timing.get('freeform_fitting_seconds',0.)+fitted.elapsed_seconds
                         result.diagnostics.append(f'Wall {wall.index}: fitted variable-thickness surface; nominal face thickness is not a substitute for its spatial thickness field. Junction coverage remains unverified.')
                     else:

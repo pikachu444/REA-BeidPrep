@@ -6,8 +6,7 @@ on:
     paths:
       - '.github/workflows/beidprep-netgen-windows.yml'
       - 'scripts/evaluation/netgen_windows_workflow.py'
-      - 'scripts/reconstruction/netgen-edge-parameters/fetch_sources.py'
-      - 'scripts/reconstruction/netgen-edge-parameters/build.py'
+      - 'scripts/reconstruction/netgen-edge-parameters/**'
       - 'src/caelab_prep/reconstruction/cad_meshing.py'
       - 'src/caelab_prep/reconstruction/cad_mesh_job.py'
       - 'src/caelab_prep/reconstruction/cad_mesh_pipeline.py'
@@ -63,7 +62,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Replica installation failed' }
           Get-ChildItem $env:BEIDPREP_MESA_DIR -File -Filter '*.dll' |
             Copy-Item -Destination .\.venv-beidprep-replica\Scripts
-      - name: Build and select pinned public Netgen with all nine patches
+      - name: Build and select pinned public Netgen with the locked patches
         shell: pwsh
         run: |
           & .\.venv-beidprep-replica\Scripts\python.exe -I -m beidprep_replica_bootstrap geometry-setup --install netgen --destination "$env:RUNNER_TEMP\beidprep-netgen"

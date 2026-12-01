@@ -81,6 +81,31 @@ def _geometry(kind):
     return nodes, bricks, tetrahedra, volumes
 
 
+def _mass_center(kind):
+    """Analytic first volume moment, independent of repeated BRICK corners."""
+    if kind == "pyramid":
+        return (.5, .5, .25)
+    volumes = (1., 1 / 3, 1 / 8)
+    centers = ((.5, .5, -.5), (.5, .5, .25), (.5, 0., .375))
+    x, y, z = (sum(v * c[axis] for v, c in zip(volumes, centers)) / sum(volumes)
+               for axis in range(3))
+    return (x + .3*y + .2*z, y + .1*z, 1.7*z) if kind == "skewed_mixed" else (x, y, z)
+
+
+def _starter_mass_center(text):
+    section = text.split("TOTAL MASS AND MASS CENTER", 1)[1].split("TOTAL INERTIA", 1)[0]
+    values = []
+    for line in section.splitlines():
+        fields = line.split()
+        if len(fields) == 4:
+            try:
+                values.append(tuple(float(field.replace("D", "E")) for field in fields))
+            except ValueError:
+                pass
+    assert len(values) == 1, "Expected exactly one Starter total mass/center row."
+    return values[0]
+
+
 def _deck(kind, mode, isolid):
     nodes, bricks, tetrahedra, volumes = _geometry(kind)
     lines = ["#RADIOSS STARTER\n/BEGIN\nDegenerate pyramid physical probe\n",
@@ -134,7 +159,7 @@ def actual_solver():
 
 def _run(folder, actual_solver, kind="pyramid", mode="extension", isolid=17):
     installation, binaries = actual_solver
-    deck, volumes, bricks = _deck(kind, mode, isolid)
+    deck, _, _ = _deck(kind, mode, isolid)
     (folder / "patch_0000.rad").write_text(deck)
     (folder / "patch_0001.rad").write_text(
         "#RADIOSS ENGINE\n/RUN/patch/1\n1e-5\n/TFILE/4\n1e-6\n")
@@ -156,14 +181,24 @@ def _run(folder, actual_solver, kind="pyramid", mode="extension", isolid=17):
     assert "NORMAL TERMINATION" in outputs[0] and "0 ERROR(S)" in outputs[0]
     assert "0 WARNING(S)" in outputs[0] and "NORMAL TERMINATION" in outputs[1]
     assert int(re.search(r"TOTAL NUMBER OF CYCLES\s*:\s*(\d+)", outputs[1])[1]) > 1
+    result = _read_patch_result(folder, kind, mode, isolid)
+    (folder / "physical-oracle.json").write_text(json.dumps(result[3], indent=2) + "\n")
+    return result
+
+
+def _read_patch_result(folder, kind, mode, isolid):
+    """Read an executed patch, also usable to recheck preserved raw outputs."""
+    _, bricks, _, volumes = _geometry(kind)
     with (folder / "patchT01.csv").open() as stream:
         rows = [{k: float(v) for k, v in row.items() if k and v} for row in csv.DictReader(stream)]
     assert len(rows) >= 8 and rows[-1]["time"] >= .8 * _DURATION
+    starter_mass, *center = _starter_mass_center((folder / "patch_0000.out").read_text())
     report = {"kind": kind, "mode": mode, "isolid": isolid, "expected_volumes": volumes,
               "expected_mass": sum(volumes.values()) * _RHO, "observed": rows[-1],
+              "starter_mass": starter_mass, "starter_mass_center": center,
+              "expected_mass_center": _mass_center(kind),
               "scope": "Native solver experiment; generated mixed adoption remains blocked."}
-    (folder / "physical-oracle.json").write_text(json.dumps(report, indent=2) + "\n")
-    return rows, volumes, bricks
+    return rows, volumes, bricks, report
 
 
 def _variables(row, group, identifier):
@@ -182,7 +217,7 @@ def full_integration_patch(request, actual_solver, tmp_path_factory):
 
 
 def test_isolid17_mass_energy_and_all_integration_point_stresses(full_integration_patch):
-    mode, (rows, volumes, bricks) = full_integration_patch
+    mode, (rows, volumes, bricks, _) = full_integration_patch
     volume = sum(volumes.values())
     modulus = _E * (1 - _NU) / ((1 + _NU) * (1 - 2 * _NU)) if mode == "extension" else _E / (2 * (1 + _NU))
     for row in rows:
@@ -201,7 +236,7 @@ def test_isolid17_mass_energy_and_all_integration_point_stresses(full_integratio
 
 @pytest.mark.xfail(strict=True, raises=_PhysicalMismatch, reason="OpenCourant 20261011 repeated-apex BRICK mean TH stress is 4/3 of the affine oracle; mixed adoption remains blocked.")
 def test_isolid17_pyramid_mean_stress_matches_physical_stress(full_integration_patch):
-    mode, (rows, _, bricks) = full_integration_patch
+    mode, (rows, _, bricks, _) = full_integration_patch
     pyramid_id = next(eid for eid, conn in bricks if len(set(conn)) == 5)
     row = rows[-1]
     component = 0 if mode == "extension" else 3
@@ -212,10 +247,41 @@ def test_isolid17_pyramid_mean_stress_matches_physical_stress(full_integration_p
         raise _PhysicalMismatch(f"Pyramid mean stress {mean}, integration-point mean {expected}")
 
 
+@pytest.mark.xfail(strict=True, raises=_PhysicalMismatch, reason="OpenCourant 20261011 repeated-apex BRICK TH volume is 9/16 of geometric volume; native adoption remains blocked.")
+def test_isolid17_pyramid_volume_matches_deformed_geometry(full_integration_patch):
+    mode, (rows, volumes, bricks, _) = full_integration_patch
+    pyramid_id = next(eid for eid, conn in bricks if len(set(conn)) == 5)
+    for row in rows:
+        expected = volumes[pyramid_id] * (1 + _STRAIN_RATE * row["time"] if mode == "extension" else 1)
+        observed = _variables(row, "Solids", pyramid_id)[5]
+        if observed != pytest.approx(expected, rel=2e-4):
+            raise _PhysicalMismatch(f"Pyramid TH volume {observed}, geometric volume {expected}")
+
+
+@pytest.mark.xfail(strict=True, raises=_PhysicalMismatch, reason="OpenCourant 20261011 equal BRICK corner masses overweight the repeated apex; native adoption remains blocked.")
+def test_isolid17_initial_mass_center_matches_geometry(full_integration_patch):
+    _, (_, _, _, report) = full_integration_patch
+    observed, expected = report["starter_mass_center"], report["expected_mass_center"]
+    if observed != pytest.approx(expected, rel=1e-6, abs=1e-10):
+        raise _PhysicalMismatch(f"Starter mass center {observed}, uniform-density geometry {expected}")
+
+
+@pytest.mark.xfail(strict=True, raises=_PhysicalMismatch, reason="OpenCourant 20261011 repeated-apex BRICK TH internal-energy density is 4/3 of the affine oracle.")
+def test_isolid17_pyramid_internal_energy_density_matches_physical_density(full_integration_patch):
+    mode, (rows, _, bricks, _) = full_integration_patch
+    pyramid_id = next(eid for eid, conn in bricks if len(set(conn)) == 5)
+    row = rows[-1]
+    modulus = _E * (1 - _NU) / ((1 + _NU) * (1 - 2 * _NU)) if mode == "extension" else _E / (2 * (1 + _NU))
+    expected = .5 * modulus * (_STRAIN_RATE * row["time"])**2
+    observed = _variables(row, "Solids", pyramid_id)[4]
+    if observed != pytest.approx(expected, rel=2e-4):
+        raise _PhysicalMismatch(f"Pyramid TH energy density {observed}, physical density {expected}")
+
+
 @pytest.mark.parametrize("isolid", [1, 2, 24])
 @pytest.mark.xfail(strict=True, raises=_PhysicalMismatch, reason="One-point degenerate Pyramid5 loses 25% of physical mass despite normal solver termination.")
 def test_one_point_pyramid_mass_matches_geometry(actual_solver, tmp_path, isolid):
-    rows, volumes, _ = _run(tmp_path, actual_solver, isolid=isolid)
+    rows, volumes, _, _ = _run(tmp_path, actual_solver, isolid=isolid)
     expected = sum(volumes.values()) * _RHO
     if rows[0]["MASS"] != pytest.approx(expected, rel=1e-6):
         raise _PhysicalMismatch(f"Pyramid mass {rows[0]['MASS']}, geometric mass {expected}")

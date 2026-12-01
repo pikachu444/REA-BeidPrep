@@ -11,6 +11,7 @@ from uuid import uuid4
 import numpy as np
 
 from .hybrid_hex_core_geometry import require
+from .hybrid_boundary_sizing import collapsed_pole
 
 
 def _sha(path):
@@ -44,10 +45,12 @@ def _mesh(gmsh, dimension):
     for _, tag in gmsh.model.getEntities(dimension):
         kinds, identifiers, connectivity = gmsh.model.mesh.getElements(dimension, tag)
         if dimension == 1 and not len(kinds):
-            length = gmsh.model.occ.getMass(1, tag)
-            # OCC poles can carry a tiny numerical length despite being a
-            # degenerate, unmeshed edge. Preserve that original entity as empty.
-            if length == 0 or (gmsh.model.getType(1, tag) == "Unknown" and 0 < length <= 1e-7):
+            pole = collapsed_pole(gmsh, tag)
+            if pole is not None:
+                point_nodes = gmsh.model.mesh.getNodes(0, pole["vertex"])[0]
+                interior = gmsh.model.mesh.getNodes(1, tag)[0]
+                require(len(point_nodes) == 1 and not len(interior),
+                        f"Collapsed CAD curve {tag} has inconsistent native node ownership.")
                 faces[str(tag)] = 0
                 continue
         require(tuple(kinds) == (expected,) and len(identifiers[0]) > 0,
@@ -67,13 +70,14 @@ class BoundaryCheckpoint:
         self.dimension = dimension
         self.started = time.monotonic()
         self.signature = {
-            "schema_version": 2, "dimension": dimension, "source_sha256": _sha(source),
+            "schema_version": 3, "dimension": dimension, "source_sha256": _sha(source),
             "source_suffix": self.source.suffix.lower(),
             "interface_policy": request.get("interface_policy", "conformal"),
             "length_unit": request["length_unit"], "boundary_size": request["boundary_size"],
             "curvature_points": 24,
             "gmsh_version": gmsh.__version__,
             "gmsh_build": gmsh.option.getString("General.BuildInfo"),
+            "numeric_policy": request.get("boundary_numeric_policy"),
         }
         if dimension == 2:
             self.signature["surface_algorithm"] = 6
@@ -93,11 +97,20 @@ class BoundaryCheckpoint:
         _write(self.run / "progress.json", {"stage": stage,
                "seconds": time.monotonic() - self.started, **details})
 
-    def restore(self):
-        for folder in sorted(self.cache.glob("complete-*")):
+    def restore(self, *, previous_uncapped_curves=False):
+        expected_signature = self.signature
+        if previous_uncapped_curves:
+            require(self.dimension == 1, "Only complete curve checkpoints can receive a new sizing policy.")
+            expected_signature = {k: v for k, v in self.signature.items() if k != "numeric_policy"}
+            expected_signature["schema_version"] = 2
+            key = hashlib.sha256(json.dumps(expected_signature, sort_keys=True).encode()).hexdigest()
+            cache = self.cache.parent / key
+        else:
+            cache = self.cache
+        for folder in sorted(cache.glob("complete-*")):
             try:
                 record = json.loads((folder / "boundary.json").read_text(encoding="utf-8"))
-                valid = (record["signature"] == self.signature
+                valid = (record["signature"] == expected_signature
                          and record["preparation"] == self.preparation
                          and record["geometry"] == self.geometry
                          and record["source_sha256"] == _sha(folder / ("source" + self.source.suffix.lower()))
@@ -126,7 +139,8 @@ class BoundaryCheckpoint:
                             "Restored curve mesh changed parametric coordinates.")
             self.progress("boundary_restored" if self.dimension == 2 else "curves_restored",
                           checkpoint=str(folder), **record["mesh"])
-            return {"reused": True, "dimension": self.dimension, "path": str(folder), **record["mesh"]}
+            return {"reused": True, "dimension": self.dimension, "path": str(folder),
+                    "requires_numeric_policy": previous_uncapped_curves, **record["mesh"]}
         return None
 
     def save(self):

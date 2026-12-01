@@ -1077,8 +1077,10 @@ def main():
             published.append(public_value(clean))
         inputs=[public_value(model.data) for model in models]
         batches={args.work_directory.name:metadata}
-        for folder in args.additional_work_directory:
-            batches[folder.name]=json.loads((folder/"run-metadata.json").read_text())
+        for folder in args.additional_work_directory + args.supplemental_work_directory:
+            batch_metadata=folder/"run-metadata.json"
+            if batch_metadata.exists():
+                batches[folder.name]=json.loads(batch_metadata.read_text())
         extra_public=[]
         for row in supplements:
             clean=dict(row)

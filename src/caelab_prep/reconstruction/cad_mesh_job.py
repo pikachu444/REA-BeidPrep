@@ -218,6 +218,32 @@ class CadMeshJob:
         except subprocess.TimeoutExpired as exc:
             raise TimeoutError("CAD meshing exceeded the requested time limit.") from exc
         if process.returncode != 0:
+            failure_path = log_path.parent / "failure.json"
+            if failure_path.is_file():
+                from .cad_meshing import CadMeshingError
+
+                try:
+                    details = json.loads(failure_path.read_text(encoding="utf8"))
+                    faces = details.get("failed_face_ids")
+                    count = details.get("face_count")
+                    valid = (
+                        details.get("schema_version") == 1
+                        and details.get("kind") == "cad_triangulation_failed"
+                        and details.get("face_id_base") == 0
+                        and details.get("source_sha256") == self.request.source_hash
+                        and type(count) is int and count > 0
+                        and isinstance(faces, list) and bool(faces)
+                        and all(type(i) is int and 0 <= i < count for i in faces)
+                        and isinstance(details.get("occt_reasons"), list)
+                        and all(isinstance(reason, str) for reason in details["occt_reasons"])
+                    )
+                except (ValueError, TypeError, AttributeError, OSError):
+                    valid = False
+                if valid:
+                    details.update(source_path=str(self.request.source),
+                                   elapsed_seconds=worker.elapsed_seconds,
+                                   exit_code=process.returncode)
+                    raise CadMeshingError(details, worker_output=process.stdout)
             raise RuntimeError(f"CAD meshing failed (exit {process.returncode}):\n{process.stdout}")
         return worker.elapsed_seconds
 

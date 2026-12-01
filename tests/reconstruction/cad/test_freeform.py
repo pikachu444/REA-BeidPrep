@@ -128,3 +128,29 @@ def test_known_v_only_error_cannot_return_a_medial_candidate(monkeypatch):
     solid=box(10,10,2)
     with pytest.raises(ValueError,match='distance balance'):
         freeform.fit_medial_surface(*paired_faces(solid),solid,grids=(13,),max_grid_size=13)
+
+
+def test_local_cell_probe_rejects_mixed_error_between_all_global_probes(monkeypatch):
+    from fixture_geometry import box
+    from caelab_prep.reconstruction.cad import freeform
+    from OCC.Core.Geom import Geom_BSplineSurface
+    from OCC.Core.TColgp import TColgp_Array2OfPnt
+    from OCC.Core.TColStd import TColStd_Array1OfReal,TColStd_Array1OfInteger
+    from OCC.Core.gp import gp_Pnt
+    # Both axes contain a compact cubic bump inside the first interpolation
+    # cell. Node lines, axis midpoint probes, the 19x19 grid and boundaries
+    # all miss it; a local cell Gauss point measures the actual deviation.
+    knots=[0.]*4+[.013,.014,.015,.018,.019,.020]+[1.]*4
+    poles=TColgp_Array2OfPnt(1,10,1,10)
+    for i in range(10):
+        for j in range(10):
+            poles.SetValue(i+1,j+1,gp_Pnt(10.*sum(knots[i+1:i+4])/3,
+                10.*sum(knots[j+1:j+4])/3,1.+(.01 if i==4 and j==4 else 0.)))
+    positions=TColStd_Array1OfReal(1,8);multiplicities=TColStd_Array1OfInteger(1,8)
+    for i,(value,count) in enumerate(zip([0.,.013,.014,.015,.018,.019,.020,1.],[4,1,1,1,1,1,1,4]),1):
+        positions.SetValue(i,value);multiplicities.SetValue(i,count)
+    bad=Geom_BSplineSurface(poles,positions,positions,multiplicities,multiplicities,3,3,False,False)
+    monkeypatch.setattr(freeform,'_tensor_surface',lambda *args:bad)
+    solid=box(10,10,2)
+    with pytest.raises(ValueError,match='distance balance'):
+        freeform.fit_medial_surface(*paired_faces(solid),solid,grids=(13,),max_grid_size=13)

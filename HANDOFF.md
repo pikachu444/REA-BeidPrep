@@ -8,13 +8,14 @@
 
 | 작업 | 현재 확인 | 다음 동작 |
 |---|---|---|
-| 구조화 곡면 경계 | 고정 20표본을 제거하고 native 1D 메시의 가장 짧은 분할을 보존하도록 바꿨습니다. 지적은 독립 재검토로 종결했습니다. V6 380면/캠 하우징223면을 모두 유지하며 열린 경계·비다양체·중복 요소가 없습니다. 22.118/25.626초, 350.8/283.4MiB입니다 | 새 CAD 투영 모듈과의 통합 영향 확인. 더 촘촘한 메시 비용과 V6의 작은 삼각형151개·캠 하우징의 낮은 scaled J 사각형1개를 함께 보고합니다 |
-| 독립 Hybrid 조립체 | 원본 부품을 합치지 않는 명시 선택·영역 검사·GUI 채택 경로와 2부품 저장/재열기를 확인했습니다. 실제 Framework는 같은 3 mm·곡률24·1thread로 API400초에서도 시간 초과했습니다. 1D 완료143.936초 뒤 원뿔면318의 경계 교차 분할에서 정체했습니다 | 완료1D 저장과 문제 원뿔면의 경계/매개화 수정. 저장 후보 재채택의 원형 보존 검사 누락 지적도 공통 검사로 수정 중입니다 |
-| 조립체 계산 재개 | 완료한 1D/2D 경계를 source/settings/Gmsh/원형 매핑과 묶어 원자 저장합니다. 실제 Framework의1D 57,858절점·59,646선을 새 프로세스에서 재생성 없이 읽고 좌표·매개좌표를 독립 대조했습니다 | `.hybrid-recovery`를 후보 폴더와 함께 보관. 1D는2D/체적 후보가 아닙니다. 비어 있는 짧은 Unknown 곡선을 실제 퇴화로 판정하는 조건의 검토 지적은 보강 중입니다 |
-| Quad의 CAD 투영 | 실제 V6/Framework 덮개의 Quad-Only가28.91/34.13초에 생성됐고 380/481면 모두 보존·열린 경계0·뒤집힌 사각형0입니다. callback 인터럽트 지적도 수정·재검토했습니다 | 잔여 Tri 및 기존 Netgen 고정경계의 CAD 미세오차를 별도로 보고. 실제100% Quad나 전체 조립체 Hex 성공이 아닙니다 |
-| 자동 중립면 | cubic 적응 적합으로 전체 PSU duct가81.95초·290.7MiB에24면의 partial BREP를 반환했습니다. V방향 수용검사 누락은 수정·재검토했습니다 | 더 촘촘한 독립 검사에서 내부 표본 사이 오류와 3D edge/pcurve 불일치를 발견해 수정 중. 2개 연결성분·일대다 벽 대응·표시 누락2면도 남아 있으며 정확도/전체 추출 성공으로 세지 않습니다 |
+| 구조화 곡면 경계 | native 1D 분할 보존과 CAD 투영을 통합한 같은 원본 재측정: V6 380면/캠 하우징223면 유지, 열린 경계·비다양체·중복 요소0. 20.848/29.140초, 343.0/286.4MiB. 최소 Quad scaled J는0.403/0.305입니다 | 통합 확인 완료. 10° 미만 Tri 87/30개와 촘촘한 메시 비용은 남습니다. 이전 native-sizing만의22.118/25.626초와 다른 배치입니다 |
+| 독립 Hybrid 조립체 | 명시 선택·원본 소유 검사·2부품 저장/재열기와 후보 재채택 보호를 확인했습니다. Framework 전체의400초 실패 원인은 원뿔 극점의 과분할입니다. 원래 vertex 허용오차 범위의 국부 하한으로 해당 면을 개선했습니다 | 전체 후속은 다른 원뿔면에서 실패했습니다. 실험 브랜치의 면별 Delaunay도128.90초에 native crash로 종료됐으며 체적 후보는 없습니다. 동일 Netgen CAD·완료 경계 재사용 경로를 조사·구현 중입니다 |
+| 조립체 계산 재개 | 완료1D/2D를 source/settings/Gmsh/원형 소유와 원자 저장합니다. 실제 Framework1D 57,858절점·59,646선을 새 프로세스에서 읽고 좌표·매개좌표를 독립 대조했습니다. 짧은 Unknown 곡선 판정도 전체 곡선이 원래 vertex 허용영역 안에 있는 실제 퇴화만 허용하도록 보강·재검토했습니다 | `.hybrid-recovery` 전체를 보존합니다. 수치하한 변경 뒤 새1D도 별도 캐시에 보관합니다. 1D는2D/체적 후보가 아닙니다 |
+| Quad의 CAD 투영 | V6/Framework 덮개의 Quad-Only28.91/34.13초, Quad-Dom25.10/21.61초. 네 조건 모두 전체380/481면 보존·열린 경계0·뒤집힌 Quad0입니다. callback 인터럽트도 수정·재검토했습니다 | 잔여 Tri와 기존 Netgen 고정경계의 CAD 미세오차를 별도로 보고합니다. Framework Quad-Only 및 V6 Quad-Dom에는 scaled J<0.1 Quad가 각각1개 남습니다 |
+| 자동 중립면 | cubic 적응 적합으로 전체 PSU duct가81.95초·290.7MiB에24면의 partial BREP를 반환했습니다. 새 cell 내부/3D 경계 검사로 기존 후보의 기준 초과를 거부합니다. V방향 검사 누락과 projection pruning은 수정·독립 재검토했습니다 | 2개 연결성분·일대다 벽 대응·표시 누락2면이 남습니다. 더 촘촘한 벽쌍은 저장 pre-trim BREP로 native crash 뒤 재개했으나 독립 내부1표본이1e-4mm를 초과했습니다. 새14,448점 checkpoint를 재사용해136.83초 작업을41.21초에 재개, 신규중앙점풀이0·동일BREP를 확인했습니다. 재개계약과 촘촘한 정확도 독립검토는 진행 중입니다 |
+| CAD 실패 위치 | OCCT 삼각분할 실패의 정확한 원래 face ID·상태를 worker에서 GUI로 전달합니다. 실제 흡입 팬 마운트의 face206은 SelfIntersectingWire로 실패하며 원형을 수정하거나 부분 메시로 성공 처리하지 않습니다 | bbox Locate의 실제 Qt/VTK 확인과 독립 검토를 별도 변경으로 통합 중입니다. 오류 위치 표시와 CAD 수리는 다른 기능입니다 |
 
-중간 검증의 원시 자료는 `structured-curvature-v6-20261201`, `quad-projection-diagnostic`, `complex-midsurface-native-diagnostic-20261201` 및 별도 worktree의 `evaluation-output/assembly-continuation`에 있습니다. 장시간 계산을 다시 시작하기 전에 기존 배열·단계 기록을 먼저 읽습니다. 보관 완료한 파일의 링크는 아래 복구 표를 갱신합니다.
+최신 표면 배치는 `structured-integrated-cad-projection-20261201`, `cad-quad-constrained-v1-20261201`, `cad-quad-constrained-dom-v1-20261201`입니다. 중립면은 `midsurface-duct-adaptive-full-01`과 `midsurface-pair-8063-cell-feedback-*`, 조립체는 별도 worktree의 `evaluation-output/assembly-continuation`에 있습니다. 장시간 계산 전에 기존 배열·완료 단계와 각 배치의 실제 코드 기준을 먼저 읽습니다. PR #4는 진행 중이며 이전 체크포인트의 CI 통과를 이후 변경의 통과로 읽지 않습니다.
 
 ## 이전 복구 단계에서 확인한 상태
 
@@ -55,7 +56,7 @@
 | [assembly-checkpoint-20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-c86a55c1fddc8191a3f64e5aeb4b37cd_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 전체 조립체 2종의 원본·표시·Tri/Tet·Hybrid 관측. 새 폴더 복원 뒤 그림 2장 동일 재생성 확인 |
 | [complex-mesh-session-evidence.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-703a6582830481919b5165ad14f18aa3_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 실제 GUI 화면·측정·작업 문서 2개·native 출력·실패 기록. 입력 배열은 앞의 두 압축본 참조 |
 | [REA_saved_mesh_recovery_20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-6b58d941d8e8819183b147d8630d814a_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 새 Open saved mesh의 두 대형 GUI 복구, `.caeprep`·RAD·완전한 후보 패키지·화면·측정·초기 검사기 오류와 진단. 최종 배치는 `saved-mesh-ui-v6-reviewed`, `saved-mesh-ui-framework-reviewed`. 원시 115파일 보존 후 ZIP 전체 읽기와 내용 일치 확인 |
-| [REA_complex_meshing_continuation_checkpoint_20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-63a45f9dc6788191be0ae38d07214480_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 후속 원시521파일: 구조화/Quad 실제 개선 배치·독립 검사, 중간면 초기 벽쌍과 전체 partial BREP, Framework400초 종료 및 완성1D checkpoint, 실제 저장 후보. 더 촘촘한 중간면 검사에서 발견한 기준 초과를 checkpoint.json에 명시했으며 전체 제품 합격 자료로 사용하지 않음 |
+| [REA_complex_meshing_continuation_checkpoint_20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-63a45f9dc6788191be0ae38d07214480_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 후속 원시873파일: 통합 구조화/Quad6조건과 CAD 오차 감사, 중간면 partial·14,448점 저장/재개·비정상 종료와 정확도 진단, Framework 완료1D/후속native crash, 실제 CAD 실패면GUI, Pyramid 물리 응답 진단. 최신 압축본 revision3을 보관했으며 checkpoint.json에 미해결 정확도와 범위를 명시 |
 | [REA_midsurface_checkpoint.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-721ed4eecd908191979b42f762979b5f_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 실제 덕트의 중립면 시도·단계별 메모리 진단·원형 BREP/배열·로그. 최종 중립면은 생성되지 않음 |
 | [REA_midsurface_native_diagnostic_20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-78a09dddaa7c8191b536e49e918dcc3f_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 동일 덕트의 15초 호출 위치 진단, 원형·수정 전후 코드·환경·로그와 기존 곡면/관통공 검사 결과. 기존 2.5 GiB 문제 해결로 세지 않음 |
 

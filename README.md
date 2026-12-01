@@ -68,6 +68,10 @@ CAD·메시 엔진은 **Tools → CAD and meshing runtime setup**에서 설치�
 
 구조화 면의 자동 분할은 곡률에 필요한 원래 경계 해상도를 보존하도록 보강했습니다. 실제 V6 엔진 블록과 캠 하우징에서 이전에 열린 경계가 생기던 문제가 없어졌으며, 모든 CAD 면을 유지했습니다. 분할이 촘촘해지면서 요소 수와 계산 시간도 늘었습니다. [복잡 CAD의 수정 전후 이미지·품질·시간](docs/complex-meshing-comparison.md)에서 남은 작은 각도 요소까지 함께 확인할 수 있습니다.
 
+Quad 변환 중 새 절점을 CAD 곡면에 투영하고 뒤집힘을 검사하도록 개선했습니다. 실제 V6 블록과 Framework 덮개의 Quad-Dom·Quad-Only 네 조건에서 모든 면을 유지하고 열린 경계와 뒤집힌 사각형이 없음을 확인했습니다. 삼각형과 일부 낮은 품질의 사각형은 남아 있으며, Quad-Only도 100% 사각형을 보장하지 않습니다.
+
+경계 삼각분할 실패 시 원래 면 번호와 원인을 표시합니다. **Locate failed CAD faces**로 같은 CAD 화면에서 문제 영역을 찾을 수 있습니다. [실제 실패면 위치와 사용법](docs/meshing-guidance.md#실패한-cad-면의-위치-찾기)을 참고하십시오.
+
 ### 저장한 Netgen CAD 메시 다시 열기
 
 CAD 메시 창의 **Save mesh and source…**는 선택한 폴더 아래에 새 패키지 폴더를 만듭니다. `archive.json`, `report.json`, `mesh.npz`, `source.*`를 함께 보관하십시오. **Mesh → CAD analysis mesh · surface / solid… → Open saved mesh…**에서 `archive.json` 또는 `report.json`을 선택하면 폴더를 옮겼어도 저장된 좌표·요소·CAD 소유 관계를 읽으며, 메시를 다시 생성하지 않습니다.
@@ -80,7 +84,7 @@ CAD 메시 창의 **Save mesh and source…**는 선택한 폴더 아래에 새 
 
 메시 생성 창의 **스윕 Hex8**와 **회전 다중 블록 스윕**은 준비된 블록 또는 축대칭 형상 조건이 필요합니다. 임의의 엔진·가전 CAD를 자동으로 순수 Hex로 바꾸는 기능은 아닙니다. 조건을 만족하는 순수 Hex8는 재료와 SOLID 속성을 선택해 채택하고 Undo/Redo·프로젝트 저장·재열기·내보내기를 할 수 있습니다.
 
-**Hybrid Hex-Core**는 Hex/Pyramid/Tet 혼합 경로입니다. **코어 배치 불가 시 순수 Tet4 대체 허용**을 직접 선택해 생성한 순수 Tet4도 채택할 수 있습니다. 현재 Pyramid5가 포함된 결과는 OpenCourant의 물리 응답 검증을 통과하지 못해 native 채택을 차단합니다. 해당 요소를 삭제하거나 다른 요소로 몰래 바꾸지 않습니다.
+**Hybrid Hex-Core**는 Hex/Pyramid/Tet 혼합 경로입니다. **코어 배치 불가 시 순수 Tet4 대체 허용**을 직접 선택해 생성한 순수 Tet4도 채택할 수 있습니다. 현재 Pyramid5가 포함된 결과는 OpenCourant의 물리 응답 검증을 통과하지 못해 native 채택을 차단합니다. 해당 요소를 삭제하거나 다른 요소로 몰래 바꾸지 않습니다. [실제 체적·응력·무게중심 문제와 수정 범위](docs/pyramid-native-solver-findings.md)를 별도로 기록했습니다.
 
 여러 부품을 별도 영역으로 유지하려면 **하이브리드 위상 → 다중 솔리드 독립 어셈블리**를 직접 선택합니다. 부품별 절점을 분리하고 원래 면·체적 소유 관계를 검사합니다. 부품의 겹침을 제거하거나 접촉 조건을 자동으로 만들지는 않습니다. 기본 자동 모드는 기존 정합 방식을 유지합니다. 작은 2부품의 생성·채택·저장·재열기를 확인했으며, Framework 15부품의 이 경로는 현재 실증 중입니다.
 

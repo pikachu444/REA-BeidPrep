@@ -8,10 +8,76 @@ also permits cancellation while OCCT or the mesher is executing native code.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from copy import deepcopy
 import json
 from pathlib import Path
+import re
 import sys
 import numpy as np
+
+
+class CadMeshingError(RuntimeError):
+    """A failed native operation tied to the exact input and original face IDs."""
+
+    def __init__(self, diagnostics, *, worker_output=""):
+        self.diagnostics = deepcopy(diagnostics)
+        self.worker_output = worker_output
+        faces = ", ".join(map(str, diagnostics["failed_face_ids"]))
+        reasons = diagnostics.get("occt_reasons", [])
+        if "SelfIntersectingWire" in reasons:
+            cause = "OCCT detected an intersecting trimming-wire discretization."
+        elif "OpenWire" in reasons:
+            cause = "OCCT detected an open trimming wire."
+        else:
+            cause = "OCCT could not triangulate the CAD boundary for curvature sizing."
+        super().__init__(
+            f"CAD meshing stopped at original face ID {faces} (zero-based). {cause} "
+            "Inspect the boundary curves in the source CAD before an explicit repair. "
+            "No face was omitted and no geometry or tolerance was changed."
+        )
+
+
+def _triangulation_failure(error, topology):
+    """Translate Netgen's current one-based face through the actual subshape map."""
+    message = str(error)
+    match = re.search(r"OCC-Triangulation could not be built for face ([1-9]\d*)\b", message)
+    if match is None:
+        return None
+    native_face = int(match.group(1))
+    if native_face > len(topology.face_map):
+        return None  # Never guess an original face from an unfamiliar native error.
+    status = re.search(r"\[occt_status=(\d+); occt_reasons=([A-Za-z|]+)\]", message)
+    return {
+        "schema_version": 1,
+        "kind": "cad_triangulation_failed",
+        "stage": "curvature_sizing",
+        "native_face_id": native_face,
+        "native_face_id_base": 1,
+        "failed_face_ids": [int(topology.face_map[native_face - 1])],
+        "face_id_base": 0,
+        "face_count": topology.face_count,
+        "selected_face_ids": [int(i) for i in topology.chosen],
+        "occt_status": int(status.group(1)) if status else None,
+        "occt_reasons": status.group(2).split("|") if status else [],
+        "native_message": message,
+        "geometry_changed": False,
+        "tolerance_changed": False,
+    }
+
+
+def _failure_face_bounds(topology, face_ids):
+    """Original CAD bounds can locate a face even without display triangles."""
+    bounds = {}
+    for face_id in face_ids:
+        try:
+            low, high = topology.complete.faces[face_id].bounding_box
+            values = np.asarray([[point.x, point.y, point.z] for point in (low, high)], float)
+            if np.isfinite(values).all() and np.all(values[0] <= values[1]) and np.any(values[0] < values[1]):
+                bounds[str(face_id)] = values.tolist()
+        except Exception:
+            # A diagnostic failure must not replace the original native error.
+            continue
+    return bounds
 
 
 @dataclass(frozen=True)
@@ -42,7 +108,7 @@ class CadMesh:
 
 
 def _digest(path):
-    from .cad_mesh_job import source_digest
+    from caelab_prep.reconstruction.cad_mesh_job import source_digest
 
     return source_digest(path)
 
@@ -162,7 +228,6 @@ def _worker(folder):
     request = json.loads((folder / "request.json").read_text())
     topology = CadTopology(request)
     plan = CadSurfacePlan(request, topology)
-    plan.apply()
     parameters = dict(
         maxh=request["size"],
         grading=request["grading"],
@@ -172,7 +237,18 @@ def _worker(folder):
     )
     if request["dimension"] == 2:
         parameters["perfstepsend"] = MeshingStep.MESHSURFACE
-    generated = topology.geometry.GenerateMesh(**parameters)
+    try:
+        # Structured planning may itself call Netgen for boundary interval sizes.
+        plan.apply()
+        generated = topology.geometry.GenerateMesh(**parameters)
+    except Exception as exc:
+        failure = _triangulation_failure(exc, topology)
+        if failure is not None:
+            failure["source_sha256"] = _digest(request["path"])
+            failure["failed_face_bounds"] = _failure_face_bounds(topology, failure["failed_face_ids"])
+            failure["coordinate_unit"] = request["coordinate_unit"]
+            (folder / "failure.json").write_text(json.dumps(failure, indent=2), encoding="utf8")
+        raise
     reference, uv_rows = read_netgen_mesh(generated, topology)
     arrays, face_diagnostics = CadSurfaceConverter(topology, plan).convert(reference, uv_rows)
     thickness_report = None

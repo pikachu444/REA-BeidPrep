@@ -272,7 +272,7 @@ def render_and_report(args, result):
                 norm = matplotlib.colors.Normalize(vmin=float(finite.min()), vmax=max(float(finite.max()), float(finite.min())+.01))
                 colors = plt.cm.viridis(norm(thickness))
                 colors[~np.isfinite(thickness)] = (.65, .65, .65, 1.)
-                fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap="viridis"), ax=ax, shrink=.55, label="후보 두께 [mm]", pad=0)
+                fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap="viridis"), ax=ax, shrink=.55, label="검증 전 후보 두께 [mm]", pad=0)
             ax.add_collection3d(Poly3DCollection(points[triangles], facecolors=colors, edgecolor="none", shade=True,
                                                 lightsource=matplotlib.colors.LightSource(315, 45)))
             if index:
@@ -293,13 +293,22 @@ def render_and_report(args, result):
         else:
             ax.text2D(.5, .5, "추출 결과 없음\n" + label, ha="center", color="#af2b2b", transform=ax.transAxes)
         caption = "원본 좌표·전체 형상 유지" if index == 0 else (f"상태: {solid.get('status', result['status'])} · {solid.get('output_face_count', '미확인')}면\n누락·연결·방향 검증은 아래 보고서 참조" if solid else "추출 완료 전 자원 제한으로 중단\n후보 두께·연결·방향은 미측정")
+        if index and solid:
+            missing = solid.get("previews", {}).get("midsurface", {}).get("missing_face_ids", [])
+            if missing:
+                caption += f"\n표시 실패 {len(missing)}면 (ID: {', '.join(map(str, missing))}) · 전체 후보가 보이지 않습니다"
         ax.text2D(.5, .02, caption, ha="center", transform=ax.transAxes)
     fig.suptitle("Framework Desktop PSU duct · 자동 중립면 추출 확인", fontsize=19, fontweight="bold")
     fig.text(.5, .025, "CAD 표시용 테셀레이션이며 해석 메시가 아닙니다. 빨간 화살표: 후보 면 법선 · 회색 후보: 두께 미정", ha="center", fontsize=10)
-    fig.subplots_adjust(left=0, right=1, bottom=.08, top=.85)
+    fig.subplots_adjust(left=0, right=1, bottom=.15, top=.85)
     fig.savefig(output / "framework-psu-duct.png", dpi=140)
     plt.close(fig)
-    clean = dict(result)
+    clean = json.loads(json.dumps(result))
+    for public_solid in clean.get("report", {}).get("solids", []):
+        field = public_solid.get("thickness_field", {})
+        if "samples" in field:
+            field["preserved_sample_count"] = len(field.pop("samples"))
+            field["sample_storage"] = "Full samples remain in the unchanged raw result.json recovery dataset."
     if (args.work / "source-info.json").exists():
         clean["source_geometry"] = json.loads((args.work / "source-info.json").read_text())
     clean["request"] = {k:v for k,v in result["request"].items() if k not in {"source", "work", "python", "source_sha256"}}

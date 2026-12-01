@@ -19,6 +19,7 @@ class FittedMedialSurface:
     maximum_sampled_balance_error: float
     sampling_grid: int
     elapsed_seconds: float
+    balance_tolerance: float = 1e-4
     coverage_verified: bool = False
     junctions_verified: bool = False
 
@@ -46,26 +47,50 @@ class _SupportProjector:
 
     def __init__(self, surface, bounds):
         from OCC.Core.GeomAPI import GeomAPI_ProjectPointOnSurf,GeomAPI_ProjectPointOnCurve
+        from OCC.Core.Bnd import Bnd_Box
+        from OCC.Core.BndLib import BndLib_Add3dCurve
+        from OCC.Core.GeomAdaptor import GeomAdaptor_Curve
+        from OCC.Core.GeomAbs import (GeomAbs_Line,GeomAbs_Circle,GeomAbs_Ellipse,
+            GeomAbs_Parabola,GeomAbs_Hyperbola,GeomAbs_BezierCurve,GeomAbs_BSplineCurve)
         self.query = GeomAPI_ProjectPointOnSurf()
         self.query.Init(surface, *bounds, 1e-9)
         u0,u1,v0,v1=bounds
-        self.corners=tuple(_xyz(surface.Value(u,v)) for u in (u0,u1) for v in (v0,v1))
+        self.corners=tuple(surface.Value(u,v) for u in (u0,u1) for v in (v0,v1))
         self.boundaries=[]
         for curve,first,last in ((surface.UIso(u0),v0,v1),(surface.UIso(u1),v0,v1),
                                  (surface.VIso(v0),u0,u1),(surface.VIso(v1),u0,u1)):
             query=GeomAPI_ProjectPointOnCurve();query.Init(curve,first,last)
-            self.boundaries.append(query)
+            adaptor=GeomAdaptor_Curve(curve);curve_bounds=None
+            if adaptor.GetType() in (GeomAbs_Line,GeomAbs_Circle,GeomAbs_Ellipse,GeomAbs_Parabola,
+                                      GeomAbs_Hyperbola,GeomAbs_BezierCurve,GeomAbs_BSplineCurve):
+                box=Bnd_Box();BndLib_Add3dCurve.Add(adaptor,first,last,1e-9,box)
+                curve_bounds=box.Get()
+            # Unknown curve types use sampled native boxes, which are not
+            # conservative bounds; retain their exact projection every time.
+            self.boundaries.append((query,curve_bounds))
 
     def __call__(self, point):
         from OCC.Core.gp import gp_Pnt
         target=gp_Pnt(*map(float,point))
         self.query.Perform(target)
-        candidates=list(self.corners)
-        if self.query.NbPoints():candidates.append(_xyz(self.query.NearestPoint()))
-        for query in self.boundaries:
+        nearest=min(self.corners,key=target.SquareDistance)
+        best=target.SquareDistance(nearest)
+        if self.query.NbPoints():
+            candidate=self.query.NearestPoint();distance=target.SquareDistance(candidate)
+            if distance<best:nearest,best=candidate,distance
+        for query,bounds in self.boundaries:
+            # The conservative native curve box supplies only a lower bound.
+            # Skip a boundary projection only when it cannot beat an already
+            # observed point; no closest point or support domain is changed.
+            if bounds is not None:
+                lower=sum(max(low-value,0.,value-high)**2
+                          for value,low,high in zip(point,bounds[:3],bounds[3:]))
+                if lower>best:continue
             query.Perform(target)
-            if query.NbPoints():candidates.append(_xyz(query.NearestPoint()))
-        return min(candidates,key=lambda p:float(np.dot(p-point,p-point))).copy()
+            if query.NbPoints():
+                candidate=query.NearestPoint();distance=target.SquareDistance(candidate)
+                if distance<best:nearest,best=candidate,distance
+        return _xyz(nearest)
 
 
 def _expanded(bounds, margin):
@@ -239,20 +264,27 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
                 centre,thickness,inside=cache[key];points[i,j]=centre
                 if inside:samples.append({'position':centre.tolist(),'thickness':thickness,'uv':[float(u),float(v)]})
         surface = _tensor_surface(u_values,v_values,points)
-        bad_u={};bad_v={};errors=[]
+        bad_u={};bad_v={};errors=[];preflight_max=0.
         def record_error(u,v,error):
             i=int(np.clip(np.searchsorted(u_values,u)-1,0,len(u_values)-2))
             j=int(np.clip(np.searchsorted(v_values,v)-1,0,len(v_values)-2))
             bad_u[i]=max(bad_u.get(i,0.),error);bad_v[j]=max(bad_v.get(j,0.),error)
         def inside_error(u,v):
+            nonlocal preflight_max
             _check_deadline(deadline,cancel)
             point=surface.Value(float(u),float(v));p=_xyz(point)
             error=abs(float(np.linalg.norm(p-project_a(p)))-float(np.linalg.norm(p-project_b(p))))
-            if error>balance_tolerance:
+            if error>preflight_max:
                 classifier.Perform(point,1e-7)
                 if classifier.State() in (TopAbs_IN,TopAbs_ON):
-                    errors.append(error)
-                    return error
+                    preflight_max=max(preflight_max,error)
+                    if error>balance_tolerance:
+                        errors.append(error)
+                        return error
+            elif error>balance_tolerance:
+                classifier.Perform(point,1e-7)
+                if classifier.State() in (TopAbs_IN,TopAbs_ON):
+                    errors.append(error);return error
             return 0.
         # Do not intersect a surface already known to violate distance balance.
         # Probe each axis along existing node lines first. A narrow bad strip
@@ -277,6 +309,29 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
                 error=inside_error(u,v)
                 if error and i not in bad_u and j not in bad_v:record_error(u,v,error)
         if not bad_u and not bad_v:
+            # A fixed global grid can miss a short high-curvature interval as
+            # adaptive knot lines accumulate. Check inside *every* local cell,
+            # away from the interpolation nodes and the interval midpoint.
+            # Two Gauss locations per axis detect mixed U/V deviations; the
+            # observed error drives the same local refinement as above.
+            fractions=(.5-math.sqrt(3.)/6,.5+math.sqrt(3.)/6)
+            for i,(left,right) in enumerate(zip(u_values[:-1],u_values[1:])):
+                for j,(bottom,top) in enumerate(zip(v_values[:-1],v_values[1:])):
+                    for fraction_u in fractions:
+                        for fraction_v in fractions:
+                            u=left+fraction_u*(right-left);v=bottom+fraction_v*(top-bottom)
+                            error=inside_error(u,v)
+                            if error:
+                                # Distinguish a one-direction interpolation
+                                # error from a mixed error. Refining both axes
+                                # for a purely U-dependent bend needlessly
+                                # doubles the straight V direction each time.
+                                error_u=max(inside_error(u,bottom),inside_error(u,top))
+                                error_v=max(inside_error(left,v),inside_error(right,v))
+                                if error_u:bad_u[i]=max(bad_u.get(i,0.),error,error_u)
+                                if error_v:bad_v[j]=max(bad_v.get(j,0.),error,error_v)
+                                if not error_u and not error_v:record_error(u,v,error)
+        if not bad_u and not bad_v:
             shape = _trim_medial_surface(surface,solid)
             if not BRepCheck_Analyzer(shape).IsValid() or surface_area(shape)<=1e-12:
                 raise ValueError('Trimmed medial surface has invalid or empty topology')
@@ -293,7 +348,8 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
                     u,v=uv_query.LowerDistanceParameters();record_error(u,v,error)
             if not errors:raise ValueError('No interior points are available to verify the fitted surface')
             if not bad_u and not bad_v and max(errors)<=balance_tolerance:
-                return FittedMedialSurface(shape,samples,max(errors),grid,time.monotonic()-started)
+                return FittedMedialSurface(shape,samples,max(max(errors),preflight_max),grid,time.monotonic()-started,
+                                          balance_tolerance=balance_tolerance)
         last_error=max(errors)
         def refined(values,failures):
             available=maximum_grid-len(values)

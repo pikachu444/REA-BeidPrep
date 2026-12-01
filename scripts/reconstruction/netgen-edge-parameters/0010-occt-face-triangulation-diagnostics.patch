@@ -1,0 +1,61 @@
+--- a/libsrc/occ/occgenmesh.cpp
++++ b/libsrc/occ/occgenmesh.cpp
+@@ -11,6 +11,8 @@
+ #include <BRepGProp.hxx>
+ #include <BRepLProp_CLProps.hxx>
+ #include <BRepLProp_SLProps.hxx>
++#include <BRepMesh_IncrementalMesh.hxx>
++#include <IMeshData_Status.hxx>
+ #include <BRepTools.hxx>
+ #include <GProp_GProps.hxx>
+ #include <Quantity_Color.hxx>
+@@ -644,7 +646,48 @@
+                 if (geom.shape.Infinite())
+                   throw Exception("Cannot generate mesh for an infinite geometry");
+                 else
+-                  throw Exception("OCC-Triangulation could not be built for face " + to_string(i));
++                  {
++                    // Diagnose only the missing face: the shape-wide status combines
++                    // all faces and must not be attributed to this particular face.
++                    // This repeats display tessellation only; it never heals CAD,
++                    // changes tolerances, or substitutes an analysis element.
++                    int status = 0;
++                    try
++                      {
++                        IMeshTools_Parameters diagnostics;
++                        diagnostics.Deflection = 0.01;
++                        diagnostics.Angle = 0.5;
++                        diagnostics.Relative = Standard_True;
++                        diagnostics.InParallel = Standard_False;
++                        diagnostics.MinSize = Precision::Confusion();
++                        diagnostics.InternalVerticesMode = Standard_True;
++                        diagnostics.ControlSurfaceDeflection = Standard_True;
++                        BRepMesh_IncrementalMesh probe(face, diagnostics);
++                        status = probe.GetStatusFlags();
++                      }
++                    catch (Standard_Failure const&)
++                      {
++                        status = IMeshData_Failure;
++                      }
++                    string reasons;
++                    auto add_reason = [&] (int flag, const char * name)
++                      {
++                        if (status & flag)
++                          reasons += (reasons.empty() ? "" : "|") + string(name);
++                      };
++                    add_reason(IMeshData_OpenWire, "OpenWire");
++                    add_reason(IMeshData_SelfIntersectingWire, "SelfIntersectingWire");
++                    add_reason(IMeshData_Failure, "Failure");
++                    add_reason(IMeshData_UnorientedWire, "UnorientedWire");
++                    add_reason(IMeshData_TooFewPoints, "TooFewPoints");
++                    add_reason(IMeshData_UserBreak, "UserBreak");
++                    if (reasons.empty()) reasons = "MissingTriangulation";
++                    throw Exception("OCC-Triangulation could not be built for face " +
++                      to_string(i) + " [occt_status=" + to_string(status) +
++                      "; occt_reasons=" + reasons + "]. Inspect the CAD trimming "
++                      "curves before an explicit repair; source geometry and "
++                      "tolerances were not changed.");
++                  }
+               }
+             
+             BRepAdaptor_Surface sf(face, Standard_True);

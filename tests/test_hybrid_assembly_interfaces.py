@@ -194,3 +194,63 @@ def test_completed_curves_survive_surface_failure_and_reopen_with_parameters(tmp
     assert candidate.report['curve_checkpoint']['reused'] is True
     assert candidate.report['boundary_checkpoint']['reused'] is False
     assert len(candidate.native.parts) == 2 and candidate.report['sdk_reopen_verified']
+
+
+def test_pole_size_floor_is_limited_to_its_original_incident_entities():
+    from caelab_prep.adapters.gmsh_worker import _entity_closure
+    from caelab_prep.adapters.hybrid_boundary_sizing import pole_size_policy
+    gmsh = pytest.importorskip('gmsh')
+    gmsh.initialize(readConfigFiles=False, interruptible=False)
+    try:
+        gmsh.option.setNumber('General.Terminal', 0)
+        gmsh.model.add('box and cone')
+        box = gmsh.model.occ.addBox(0, 0, 0, 1, 1, 1)
+        gmsh.model.occ.addCone(4, 0, 0, 0, 0, 2, 1, 0)
+        gmsh.model.occ.synchronize()
+        before = [(tag, gmsh.model.occ.getMass(3, tag)) for _, tag in gmsh.model.getEntities(3)]
+        policy = pole_size_policy(gmsh)
+        assert len(policy['poles']) == 1
+        changed = {(row['dimension'], row['tag']) for row in policy['entities']}
+        assert changed and not (changed & _entity_closure(gmsh, (3, box)))
+        pole = policy['poles'][0]
+        ends = gmsh.model.getBoundary([(1, pole['curve'])], combined=False, oriented=False)
+        assert ends == [(0, pole['vertex'])] * 2
+        assert pole['support_radius_bound'] <= pole['minimum_size']
+        assert before == [(tag, gmsh.model.occ.getMass(3, tag)) for _, tag in gmsh.model.getEntities(3)]
+    finally:
+        gmsh.finalize()
+
+
+def test_pole_size_callback_does_not_spread_larger_part_tolerance():
+    from types import SimpleNamespace
+    from caelab_prep.adapters.hybrid_boundary_sizing import install_pole_size_policy
+    callbacks = []
+    gmsh = SimpleNamespace(model=SimpleNamespace(mesh=SimpleNamespace(setSizeCallback=callbacks.append)))
+    install_pole_size_policy(gmsh, {'entities': [
+        {'dimension': 1, 'tag': 10, 'minimum_size': 1e-4},
+        {'dimension': 1, 'tag': 20, 'minimum_size': 1e-7},
+    ]})
+    size = callbacks[0]
+    assert size(1, 10, 0, 0, 0, 1e-9) == 1e-4
+    assert size(1, 20, 0, 0, 0, 1e-9) == 1e-7
+    assert size(1, 30, 0, 0, 0, 1e-9) == 1e-9
+    assert size(1, 10, 0, 0, 0, .1) == .1
+
+
+@pytest.mark.parametrize('closed', [False, True])
+def test_short_unknown_unmeshed_curve_is_not_accepted_without_collapsed_original_support(closed):
+    import numpy as np
+    from types import SimpleNamespace
+    from caelab_prep.adapters.hybrid_boundary_checkpoint import _mesh
+    mesh = SimpleNamespace(
+        getNodes=lambda *args: (np.array([1], dtype=np.uint64), np.zeros(3), np.empty(0)),
+        getElements=lambda *args: (np.empty(0, dtype=int), [], []))
+    model = SimpleNamespace(mesh=mesh,
+        getEntities=lambda dim: [(1, 10)], getType=lambda *args: 'Unknown',
+        getBoundary=lambda *args, **kwargs: [(0, 1), (0, 1 if closed else 2)],
+        getValue=lambda dim, tag, parameters: [0., 0., 0.] if dim == 0 else [1., 0., 0.],
+        getParametrizationBounds=lambda *args: ([0.], [1.]),
+        occ=SimpleNamespace(getMass=lambda *args: 1e-8,
+                            getBoundingBox=lambda *args: [-1e-7] * 3 + [1e-7] * 3))
+    with pytest.raises(PrepError, match='lacks a complete mesh'):
+        _mesh(SimpleNamespace(model=model), 1)

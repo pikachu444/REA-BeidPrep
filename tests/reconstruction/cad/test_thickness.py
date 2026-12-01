@@ -49,6 +49,30 @@ def test_stale_uv_hints_fall_back_to_projection_on_the_current_surface(fitted):
     assert np.allclose(actual,expected,rtol=0,atol=1e-6)
 
 
+def test_field_projection_does_not_hide_an_inaccurate_3d_boundary():
+    from OCC.Core.BRep import BRep_Builder,BRep_Tool
+    from OCC.Core.BRepBuilderAPI import BRepBuilderAPI_MakeFace
+    from OCC.Core.TopExp import TopExp_Explorer
+    from OCC.Core.TopAbs import TopAbs_EDGE
+    from OCC.Core.TopoDS import topods
+    from OCC.Core.Geom import Geom_Curve
+    from OCC.Core.gp import gp_Pln,gp_Pnt,gp_Dir,gp_Vec
+    from caelab_prep.reconstruction.cad.midsurface import MidsurfaceResult,MidFace
+    planes=[BRepBuilderAPI_MakeFace(gp_Pln(gp_Pnt(0,0,z),gp_Dir(0,0,1)),0.,10.,0.,10.).Face() for z in (0.,1.,2.)]
+    middle=planes[1]
+    edge=topods.Edge(TopExp_Explorer(middle,TopAbs_EDGE).Current())
+    curve,_,_=BRep_Tool.Curve(edge)
+    curve=Geom_Curve.DownCast(curve.Copy());curve.Translate(gp_Vec(0,0,.001))
+    # The face p-curve stays exactly on z=1, as can happen when a Boolean's
+    # accepted 3D intersection approximation has a larger edge tolerance.
+    BRep_Builder().UpdateEdge(edge,curve,.002)
+    result=MidsurfaceResult(shape=middle,faces=[MidFace(middle,0,2.,(0,1))],
+        thickness_field_info=[dict(wall_id=0,source_surfaces=(planes[0],planes[2]),
+                                   support_kind='plane',sampling_grid=5)])
+    with pytest.raises(ValueError,match='3D boundary distance balance'):
+        build_thickness_field(result,'0'*64)
+
+
 def test_display_uses_spatial_values_and_marks_stale_geometry_unknown(fitted,tmp_path):
     from caelab_prep.reconstruction.cad.preview import write_preview
     result,field=fitted

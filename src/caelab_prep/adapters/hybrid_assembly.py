@@ -4,6 +4,7 @@ from itertools import chain
 from pathlib import Path
 
 from .gmsh_worker import _prepare_interfaces
+from .hybrid_boundary_sizing import install_pole_size_policy, pole_size_policy
 from .hybrid_hex_core_geometry import audit_assembly_faces, require, same_cycle
 from .hybrid_hex_core_worker import _coordinates, generate_checked, mesh_solid, read_solid_skin
 
@@ -118,6 +119,8 @@ def generate_assembly(request):
         gmsh.option.setNumber("Mesh.MeshSizeMax", request["boundary_size"])
         gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 24)
         gmsh.option.setNumber("Mesh.Algorithm", 6)
+        numeric_policy = pole_size_policy(gmsh)
+        request = {**request, "boundary_numeric_policy": numeric_policy}
         checkpoint, boundary, curves = None, None, None
         if request.get("boundary_checkpoint_root"):
             from .hybrid_boundary_checkpoint import BoundaryCheckpoint
@@ -128,11 +131,31 @@ def generate_assembly(request):
                 curve_checkpoint = BoundaryCheckpoint(gmsh, source, request, preparation,
                                                        dimension=1, run=checkpoint.run)
                 curves = curve_checkpoint.restore()
+                previous_curves = None
+                if curves is None and numeric_policy["entities"]:
+                    previous_curves = curve_checkpoint.restore(previous_uncapped_curves=True)
+                    if previous_curves:
+                        affected = [(1, row["tag"]) for row in numeric_policy["entities"]
+                                    if row["dimension"] == 1]
+                        gmsh.model.mesh.clear(affected)
+                if numeric_policy["entities"]:
+                    install_pole_size_policy(gmsh, numeric_policy)
                 if curves is None:
                     checkpoint.progress("curves_meshing", solids=len(solids))
-                    generate_checked(gmsh, 1)
+                    previous = gmsh.option.getNumber("Mesh.MeshOnlyEmpty")
+                    try:
+                        if previous_curves:
+                            gmsh.option.setNumber("Mesh.MeshOnlyEmpty", 1)
+                        generate_checked(gmsh, 1)
+                    finally:
+                        gmsh.option.setNumber("Mesh.MeshOnlyEmpty", previous)
                     curves = curve_checkpoint.save()
+                    if previous_curves:
+                        curves["previous_uncapped_checkpoint"] = previous_curves["path"]
+                        curves["remeshed_curves"] = [tag for dim, tag in affected]
                 checkpoint.progress("boundary_meshing", solids=len(solids))
+            elif numeric_policy["entities"]:
+                install_pole_size_policy(gmsh, numeric_policy)
             previous = gmsh.option.getNumber("Mesh.MeshOnlyEmpty")
             try:
                 if checkpoint:
@@ -140,6 +163,8 @@ def generate_assembly(request):
                 generate_checked(gmsh, 2)
             finally:
                 gmsh.option.setNumber("Mesh.MeshOnlyEmpty", previous)
+                if numeric_policy["entities"]:
+                    gmsh.model.mesh.removeSizeCallback()
             if checkpoint:
                 boundary = checkpoint.save()
         all_ids = _coordinates(model).keys()
@@ -161,6 +186,7 @@ def generate_assembly(request):
             checkpoint.progress("assembly_written", solids=len(solids))
         return {**result, "schema_version": 1, "backend_version": gmsh.__version__,
                 "mesh_path": str(output), "preparation": preparation,
-                "boundary_checkpoint": boundary, "curve_checkpoint": curves}
+                "boundary_checkpoint": boundary, "curve_checkpoint": curves,
+                "boundary_numeric_policy": numeric_policy}
     finally:
         gmsh.finalize()
