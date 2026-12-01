@@ -11,7 +11,6 @@ import numpy as np
 
 class MedialTransitionChart:
     def __init__(self, oracle, selected_face):
-        from .cached_face_distance import CachedFaceDistance
         opposing = oracle.solver.groups[1]
         if not any(selected_face.IsSame(face) for face in opposing):
             raise ValueError('The transition face must belong to the opposing original skin')
@@ -19,8 +18,9 @@ class MedialTransitionChart:
         if not others:
             raise ValueError('A transition requires two competing original faces')
         self.oracle = oracle
-        self.selected = CachedFaceDistance((selected_face,))
-        self.others = CachedFaceDistance(others)
+        distance_type = type(oracle.solver.projectors[1])
+        self.selected = distance_type((selected_face,))
+        self.others = distance_type(others)
         self.rows = {}
 
     def seam(self, t):

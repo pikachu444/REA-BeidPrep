@@ -37,6 +37,9 @@ def verify(folder):
     faces = _faces(source)
     groups = tuple(tuple(faces[int(i)] for i in side.split(',')) for side in (args['group_a'], args['group_b']))
     oracle = NativeMedialOracle(source, faces[args['face']], groups)
+    if args.get('parametric_boundaries'):
+        from caelab_prep.reconstruction.cad.parametric_face_distance import ParametricFaceDistance
+        oracle.solver.projectors = tuple(ParametricFaceDistance(group) for group in groups)
     native = read_shape(folder/'medial-patches.brep')
     actual_faces = _faces(native)
     surfaces = [BRep_Tool.Surface(face) for face in actual_faces]
@@ -76,7 +79,8 @@ def verify(folder):
                     nonmanifold_edges=sum(len(owner) > 2 for owner in owners),
                     same_direction_interfaces=sum(len(owner) == 2 and len(set(direction)) != 2
                                                   for owner, direction in zip(owners, orientations)))
-    report = dict(topology=topology, brep_valid=bool(BRepCheck_Analyzer(native).IsValid()))
+    report = dict(topology=topology, brep_valid=bool(BRepCheck_Analyzer(native).IsValid()),
+                  distance_representation='original_surface_pcurves' if args.get('parametric_boundaries') else 'original_native_brep')
     # Match whole saved surfaces one-to-one by their parametric centroids.
     # Sewing preserves the underlying Bezier parameterization. Evaluating
     # saved surfaces directly is stronger than checking only a polynomial

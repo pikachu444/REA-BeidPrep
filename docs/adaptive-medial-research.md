@@ -25,7 +25,7 @@
 
 ## 검증과 출력
 
-관련 순수 수치 검사 11개와 별도 실제 PythonOCC 검사 4개를 실행했다. 이것을 실제품 전체 성공 수로 세지 않는다.
+관련 순수 수치 검사 11개와 별도 실제 PythonOCC 검사 5개를 실행했다. 이것을 실제품 전체 성공 수로 세지 않는다.
 
 완성 후보가 나오면 다음을 실행한다. 최종 판정에서는 선택한 내부 판정 캐시도 해제한다. `result.json`만으로 끝내지 않고 **`saved-brep-verification.json`의 실제 BREP 연결·면 수·방향·거리**도 확인한다.
 
@@ -58,3 +58,20 @@ CAD runtime은 기존 제품의 PythonOCC 7.7.2 / Python 3.10 환경을 사용�
 ## 계산 복구 파일
 
 원형·비교 기준·완료 점·재개 명령은 [REA_adaptive_medial_checkpoint.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-0568565217008191bb7fdca8f6366e36_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal)에 보존했다. 이 중간 보존 시점에는 최종 기준을 통과한 전체 면 BREP가 아직 없었다. 후속 결과는 위 현재 실행 기록과 비교한다.
+
+## native 거리 불연속의 추가 원인과 수정
+
+`-06`은 round4의 1,869패치에서 최대0.00138354 mm였으며, 다른 root `(s=.4541776998414355,t=.9372074920815665)`의 불연속 때문에 종료했다. 계산된 원형 점은 보존됐다. 이를 단순 분할로 계속 반복하지 않고 두 원인을 분리했다.
+
+1. 원형 3D edge와 원형 surface의 pcurve가 수입 CAD 허용오차만큼 다를 수 있다. 기존 경계/내부 후보를 섞으면 첫 문제구간에서 거리차가 약0.00155 mm 뛰었다. 원형 surface 위의 pcurve로 경계 후보를 구하는 `ParametricFaceDistance`는 같은 구간의 영점을2.92e-10 mm 잔차로 계산했다. 균등한 depth 61표본의 최대 거리차 증가도 2-Lipschitz 규모인6.67e-5 mm로 줄었다. 원형은 변경하지 않았다. 원래 kernel의 별도3D edge 거리와 이 표현을 같은 지표로 가장하지 않는다.
+2. 두 번째 좌표에서는 1e-14 mm 수준으로 다른 질의점에서 `GeomAPI_ProjectPointOnSurf` Grad 탐색이 최소거리 극값을 4개 중1개 누락했다. 같은 face60의 반환 거리가0.864055↔0.864233 mm로 바뀌었다. 공식 Tree 탐색을 추가하는 방향을 검증 중이다.
+
+[OCCT BRepAdaptor_Curve](https://dev.opencascade.org/doc/refman/html/class_b_rep_adaptor___curve.html)의 edge+face 구성은 그 face상의 pcurve를 사용한다. `Extrema_ExtPC`로 해당 원래 경계곡선의 거리 극값과 양 끝점을 함께 검사한다. 이 수정은 아직 전체 자동 추출의 통과 결과가 아니다.
+
+### 거리 수정 후 재개
+
+두 번째 실패좌표도 Grad+Tree 후보를 합쳐 잔차8.67e-8 mm로 회복했다. 해당 face60의 최단거리는 독립적인65×65 UV격자 탐색과16개 L-BFGS-B 시작점으로 확인했으며 새 거리와차이는1.77e-14 mm였다. 원래의Grad query에남은다른국소극값도버리지않는다.
+
+`--parametric-boundaries`에서만 새 표현을 쓴다. 새 `-08` 실행은 이 옵션과 `--cached-containment`를 명시했고, 기존 완료점은 정의가 달라 재사용하지 않았다. 실제 저장 BREP에대한독립위치/법선/인접검사와독립표본을수행하며, 이검사가거리알고리즘자체의독립증명이라는주장은하지않는다. 원래native값은`legacy_native_probes`에별도로남긴다.
+
+기본평면·구멍과구의극점/이음부회귀에서, 범위밖수직foot을가진직선은정확한clamped선분투영으로처리하고원의축상점은일정한거리라는해석식으로처리한다. 임의비선형곡선의실패를끝점으로조용히대체하지않는다. Grad/Tree가모두0후보면UV직사각형의다중시작유계최적화를추가하며, 이마저실패하면명시적으로거부한다.

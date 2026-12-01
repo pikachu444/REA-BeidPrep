@@ -47,11 +47,17 @@ def run(args):
     from caelab_prep.reconstruction.cad.trimmed_grid import OriginalTrimGrid
     from caelab_prep.reconstruction.cad.solid_classification import ConfirmedSolidClassifier
     from caelab_prep.reconstruction.cad.cached_face_distance import CachedFaceDistance
+    from caelab_prep.reconstruction.cad.parametric_face_distance import (
+        ParametricFaceDistance, ParametricBoundaryProjector, SurfaceProjectionCandidates)
+    if args.parametric_boundaries:
+        oracle.solver.projectors = tuple(ParametricFaceDistance(group) for group in groups)
     fingerprint = dict(source_sha256=hashlib.sha256(Path(args.source).read_bytes()).hexdigest(),
                        face=args.face, groups=[args.group_a, args.group_b], cached=args.cached_distances,
+                       parametric_boundaries=args.parametric_boundaries,
                        algorithm=hashlib.sha256('\n'.join(inspect.getsource(cls) for cls in
                            (NativeMedialOracle, NormalMedialSolver, first_distance_root, OriginalTrimGrid,
-                            ConfirmedSolidClassifier, CachedFaceDistance)).encode()).hexdigest())
+                            ConfirmedSolidClassifier, CachedFaceDistance, ParametricFaceDistance,
+                            ParametricBoundaryProjector, SurfaceProjectionCandidates)).encode()).hexdigest())
     save('point-fingerprint.json', fingerprint)
     if args.resume_points:
         previous = Path(args.resume_points)
@@ -113,7 +119,8 @@ def run(args):
     report = dict(converged=result.converged, tolerance=args.tolerance,
                   refinement_tolerance=args.tolerance*.75, nodes=len(result.points),
                   triangles=len(result.triangles), maximum_interpolation_error=float(result.errors.max()),
-                  history=result.history, representation='cubic_C0_patches' if args.cubic_patches else 'linear_triangles')
+                  history=result.history, representation='cubic_C0_patches' if args.cubic_patches else 'linear_triangles',
+                  distance_representation='original_surface_pcurves' if args.parametric_boundaries else 'original_native_brep')
     tris = result.triangles
     uv = result.parameters[tris]
     uv_area = np.cross(uv[:, 1]-uv[:, 0], uv[:, 2]-uv[:, 0])/2
@@ -145,7 +152,9 @@ def run(args):
     if args.cached_containment:
         report['containment_cache'] = dict(hits=oracle.classifier.hits, misses=oracle.classifier.misses)
     oracle.classifier = ConfirmedSolidClassifier(solid)
-    oracle.solver.projectors = tuple(FaceGroupProjector(group) for group in groups)
+    validation_distance = ParametricFaceDistance if args.parametric_boundaries else FaceGroupProjector
+    oracle.solver.projectors = tuple(validation_distance(group) for group in groups)
+    legacy_projectors = tuple(FaceGroupProjector(group) for group in groups) if args.parametric_boundaries else None
     orientations = []
     for index, triangle in enumerate(tris):
         check()
@@ -207,10 +216,19 @@ def run(args):
             scale = np.linalg.norm(normal)*np.linalg.norm(gradient)
             probe_normals.append(float(np.dot(normal, gradient)/scale) if scale > 1e-15 else 0.)
             previous = oracle.error(np.array(baseline.Value(float(u), float(v)).Coord())) if baseline is not None else None
-            probes.append(dict(uv=[float(u), float(v)], chart_uv=q.tolist(), error=error, baseline_error=previous))
+            legacy_error = None
+            if legacy_projectors:
+                distances = [np.linalg.norm(found[1]-project(found[1])) for project in legacy_projectors]
+                legacy_error = float(abs(distances[0]-distances[1]))
+            probes.append(dict(uv=[float(u), float(v)], chart_uv=q.tolist(), error=error,
+                               baseline_error=previous, legacy_native_error=legacy_error))
     errors = np.array([p['error'] for p in probes])
     report['independent_probes'] = dict(count=len(errors), maximum_error=float(errors.max()),
                                        failures=int((errors > args.tolerance).sum()))
+    if legacy_projectors:
+        legacy_errors = np.array([p['legacy_native_error'] for p in probes])
+        report['legacy_native_probes'] = dict(count=len(legacy_errors), maximum_error=float(legacy_errors.max()),
+                                             failures=int((legacy_errors > args.tolerance).sum()))
     normals = np.array(probe_normals)
     report['independent_normals'] = dict(positive=int((normals > 1e-6).sum()), negative=int((normals < -1e-6).sum()),
                                         degenerate=int((np.abs(normals) <= 1e-6).sum()))
@@ -253,6 +271,7 @@ if __name__ == '__main__':
     parser.add_argument('--cubic-patches', action='store_true')
     parser.add_argument('--cached-distances', action='store_true')
     parser.add_argument('--cached-containment', action='store_true')
+    parser.add_argument('--parametric-boundaries', action='store_true')
     parser.add_argument('--resume-points')
     parser.add_argument('--transition-face', type=int)
     parser.add_argument('--feature-seeds', action='store_true')

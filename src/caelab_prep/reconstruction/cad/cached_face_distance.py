@@ -10,6 +10,8 @@ import numpy as np
 
 
 class CachedFaceDistance:
+    native_boundary_fallback = True
+
     def __init__(self, faces):
         from OCC.Core.BRep import BRep_Tool
         from OCC.Core.BRepTools import breptools
@@ -106,9 +108,11 @@ class CachedFaceDistance:
                         nearest, best, self.last = candidate, distance, index
         if nearest is None:
             raise ValueError('The original face group has no valid projection')
+        if not self.native_boundary_fallback and any(lower < best for lower in unresolved_bounds):
+            raise ValueError('Unresolved surface projection could improve the boundary distance')
         # Imported trims may disagree with the 3D edge by their stored native
         # tolerance. Preserve BRepExtrema's boundary treatment in that band.
-        if (np.sqrt(boundary_best)-np.sqrt(best) <= self.margin
+        if self.native_boundary_fallback and (np.sqrt(boundary_best)-np.sqrt(best) <= self.margin
                 or any(lower <= best for lower in unresolved_bounds)):
             return self.native(xyz)
         return np.asarray(nearest.Coord())

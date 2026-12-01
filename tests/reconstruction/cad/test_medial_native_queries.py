@@ -19,6 +19,7 @@ class NativeMedialQueryTests(unittest.TestCase):
         from caelab_prep.reconstruction.cad.midsurface import _faces
         from caelab_prep.reconstruction.cad.face_groups import FaceGroupProjector
         from caelab_prep.reconstruction.cad.cached_face_distance import CachedFaceDistance
+        from caelab_prep.reconstruction.cad.parametric_face_distance import ParametricFaceDistance
         plane = gp_Pln(gp_Pnt(0, 0, 0), gp_Dir(0, 0, 1))
         face = _faces(BRepAlgoAPI_Cut(BRepBuilderAPI_MakeFace(plane, 0., 10., 0., 10.).Face(),
                                       BRepBuilderAPI_MakeFace(plane, 4., 6., 4., 6.).Face()).Shape())[0]
@@ -28,6 +29,18 @@ class NativeMedialQueryTests(unittest.TestCase):
         for point in points:
             self.assertAlmostEqual(np.linalg.norm(point-exact(point)), np.linalg.norm(point-cached(point)), delta=1e-9)
         self.assertAlmostEqual(np.linalg.norm(np.array((5., 5., 0.))-cached(np.array((5., 5., 0.)))), 1.)
+        parametric = ParametricFaceDistance((face,))
+        for point in points:
+            self.assertAlmostEqual(np.linalg.norm(point-exact(point)), np.linalg.norm(point-parametric(point)), delta=1e-8)
+
+    def test_parametric_sphere_keeps_seam_and_degenerate_pole_edges(self):
+        from OCC.Core.BRepPrimAPI import BRepPrimAPI_MakeSphere
+        from caelab_prep.reconstruction.cad.midsurface import _faces
+        from caelab_prep.reconstruction.cad.parametric_face_distance import ParametricFaceDistance
+        query = ParametricFaceDistance(_faces(BRepPrimAPI_MakeSphere(5.).Shape()))
+        points = np.row_stack((np.zeros(3), np.random.default_rng(821).uniform(-8, 8, (50, 3))))
+        for point in points:
+            self.assertAlmostEqual(np.linalg.norm(point-query(point)), abs(np.linalg.norm(point)-5.), delta=1e-7)
 
     def test_negative_classifications_are_confirmed_against_a_through_hole(self):
         from OCC.Core.BRepPrimAPI import BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCylinder

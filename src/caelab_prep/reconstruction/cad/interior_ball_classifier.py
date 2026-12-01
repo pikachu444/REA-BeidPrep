@@ -9,9 +9,10 @@ class InteriorBallClassifier:
     """A ball around an interior point cannot exit without crossing a skin.
 
     A new ball uses half the measured clearance to *all* original faces,
-    reduced by four times the largest stored edge/face tolerance. Only native
+    reduced by four times the largest stored vertex/edge/face tolerance. Only native
     IN points are cached. ON/OUT/unknown results retain the original query.
     This wrapper does not replace the fallback's treatment of CAD ambiguity.
+    The original solid must remain unchanged for this wrapper's lifetime.
     """
 
     def __init__(self, solid, fallback):
@@ -19,7 +20,7 @@ class InteriorBallClassifier:
         from OCC.Core.Bnd import Bnd_Box
         from OCC.Core.BRepBndLib import brepbndlib
         from OCC.Core.TopExp import TopExp_Explorer
-        from OCC.Core.TopAbs import TopAbs_EDGE
+        from OCC.Core.TopAbs import TopAbs_EDGE, TopAbs_VERTEX
         from OCC.Core.TopoDS import topods
         from .midsurface import _faces
         from .face_groups import FaceGroupProjector
@@ -31,6 +32,10 @@ class InteriorBallClassifier:
         while edges.More():
             margin = max(margin, BRep_Tool.Tolerance(topods.Edge(edges.Current())))
             edges.Next()
+        vertices = TopExp_Explorer(solid, TopAbs_VERTEX)
+        while vertices.More():
+            margin = max(margin, BRep_Tool.Tolerance(topods.Vertex(vertices.Current())))
+            vertices.Next()
         self.margin = 4*max(margin, 1e-7)
         box = Bnd_Box()
         brepbndlib.Add(solid, box)
