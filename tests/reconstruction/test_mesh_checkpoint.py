@@ -94,6 +94,26 @@ def test_custom_campaign_does_not_invent_nine_option_requirements(observation, t
     assert (tmp_path / "assembly-restored/render/work/surface/part--tri.npz").is_file()
 
 
+def test_postfix_batch_stays_separate_after_portable_restore(observation, tmp_path):
+    old, work, manifest = observation
+    postfix = old / "postfix"
+    write(postfix / "run-metadata.json", {"execution_context": {"product_identity": "fixed-code"}})
+    write(postfix / "part--tri.json", {"model": "part", "method": "tri", "status": "failed",
+                                     "isolated_process_seconds": .5, "execution_signature": "fixed"})
+    archive = tmp_path / "separate.zip"
+    checkpoint.pack(archive, works=[("original", work), ("fixed", postfix)], manifests=[manifest],
+                    supplemental_labels=["fixed"])
+    shutil.rmtree(old)
+    restored = checkpoint.restore(archive, tmp_path / "restored")
+    import shlex
+    argv = shlex.split(restored["render_command"])
+    assert argv[argv.index("--work-directory") + 1].endswith("/work/original")
+    assert argv[argv.index("--supplemental-work-directory") + 1].endswith("/work/fixed")
+    assert "--additional-work-directory" not in argv
+    assert checkpoint.read_json(tmp_path / "restored/render/work/original/measurements.json")[1]["status"] == "generated"
+    assert checkpoint.read_json(tmp_path / "restored/render/work/fixed/measurements.json")[0]["status"] == "failed"
+
+
 def test_timeouts_are_complete_but_worker_partial_results_are_not(observation, tmp_path):
     _, work, manifest = observation
     for method, values in {

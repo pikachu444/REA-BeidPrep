@@ -1,58 +1,75 @@
 # 중단 후 이어서 작업하기
 
-갱신일: 2026-12-01. 이 파일은 진행 기록이며 제품 완료 보고서가 아닙니다.
+갱신일: 2026-12-01. 이 기록의 완료 표시는 아래에 명시한 작업 범위에만 적용됩니다. BeidPrep 전체 동등 구현 완료를 뜻하지 않습니다.
 
-## 현재 요청과 보존 원칙
+## 먼저 확인할 상태
 
-- 복잡한 실제 CAD의 표면·Tet·Hex 비교, 전체 조립체·중립면·실제 큰 메시의 앱 작업 확인, 남은 GUI 모델 채택, 이미지·보고서·README 반영을 진행합니다. 기존 10종은 전체 요구의 완료 기준이 아닙니다.
-- 기존 결과부터 회수하고 회수하지 못한 시험만 다시 실행합니다. 단순 예제의 성공으로 복잡 형상 완료를 대신하지 않습니다.
-- 실행 가능한 변경과 이 진행 기록을 단계마다 원격 브랜치에 푸시합니다. 원시 결과는 별도 복구 압축본으로 보존하며 해당 위치를 이 파일에 기록합니다.
-- 실패·시간초과·형상 부적합도 완료된 관측입니다. 완료 결과를 무조건 재실행하거나 이전 측정값을 새 환경의 결과로 바꾸지 않습니다.
-
-## 상태
-
-| 항목 | 상태 |
+| 항목 | 확인 결과 |
 |---|---|
-| 작업 브랜치 | `codex/complex-mesh-recovery-20261201` |
-| 시작 기준 | main의 복잡 CAD 비교 실행 코드까지 반영된 상태 |
-| 이전 22장·90조건 원시 결과 회수 | 대화 기록·원격 파일·저장된 파일·접근 가능한 작업 폴더에서 발견하지 못함 |
-| 기존 소형 형상 비교 | 저장소에 보존됨. 다시 실행하지 않음 |
-| 복잡 CAD 입력 10종 | 고정 공개 입력 다운로드 및 전체/선택 부품 확인 완료 |
-| 애플리케이션 실행 환경 | Python 3.12, Gmsh 4.15.2, Qt, 테스트 의존성 및 자체 C++ 모듈 준비 완료 |
-| 패치 Netgen | 고정 공개 소스 빌드 완료. 분리 런타임의 SciPy 누락을 확인·설치했으며 환경 오류 조건만 재실행 중 |
-| 복잡 형상 재측정 | 고정 comparison-baseline checkout에서 실행 중. 코드 수정과 실행 환경이 섞이지 않도록 분리 |
-| 회전체·혼합 메시 채택 | 순수 회전체 Hex8와 명시적 pure Tet fallback의 회수·채택·Undo/Redo·저장·재열기·내보내기 구현/관련 검사 완료. Pyramid 혼합은 수치 응답 문제로 차단 |
-| 복구 압축/재개 도구 | 구현·11개 검사·실제 결과 ZIP 새 폴더 복원 완료. 실행 런타임 사전 검사 포함 관련 33검사 통과. docs/mesh-recovery.md 참조 |
-| 보고서·README | 실제 측정과 구현 확인 뒤 갱신 예정 |
+| 기존 대화 분석 | 전체 대화 원문은 확보하지 못했습니다. 회수된 요청·저장된 명세·실제 자료를 대조했습니다. [요구사항 대조](docs/validation-coverage.md) 참조 |
+| 이전 22장·90조건 원시 결과 회수 | 접근 가능한 대화·파일·원격 저장소에서 찾지 못했습니다. 이미 저장된 소형 비교와 과거 중립면 결과는 재사용했습니다 |
+| 복잡 CAD 10종·90조건 | 미실행 0. 메시 반환 20, 실패 31, 시간 초과 19, 형상 조건 불충족 20. 반환된 표면 15건 중 5건에 폐경계 결함이 있어 해석 적합 판정과 구분합니다 |
+| 전체 조립체 | Framework 15솔리드·1,875면에서 Tri 183,552 / Tet 476,248 생성. 방사형 엔진 266솔리드·10,330면은 표면/Tet 실패, Hybrid 메모리 제한. [별도 보고서](docs/assembly-meshing-comparison.md) |
+| 실제 앱 작업 | V6 155,518 Tet와 Framework 476,248 Tet를 실제 Qt/VTK 화면에서 채택·Undo/Redo·저장·새 프로세스 재열기·native 출력/재독해 확인. 최대 RSS 946.1 / 1,841.4 MiB. [측정](docs/complex-mesh-session-check.md) |
+| 순수 Hex8/Tet4 채택 | 회전체 Hex8와 명시적 pure Tet fallback의 회수·채택·Undo/Redo·저장·재열기·출력 구현. 다른 폴더로 옮겨 예전 경로를 없애도 회수 확인. 직접 만든 제어 CAD의 성공이며 복잡 10종 Hex 성공 수는 0입니다 |
+| 불완전 표면 거부 | 면별 내부 열린 경계·경계 사용 불일치 검사 추가. V6 구조화 Quad-Dom의 문제를 3.03초에 거부. 별도 추가 관측 1건이며 원래 90조건 결과를 덮어쓰지 않았습니다 |
+| 자동 중립면 | 실제 Framework PSU duct에서 2.5 GiB 제한 종료. 진단 1회도 같은 결과. 최종 후보·두께/연결/방향 검증은 미완료. [진단](docs/complex-midsurface-check.md) |
+| README·이미지·설계/성능 문서 | 위 결과와 한계를 반영했습니다. [복잡 CAD 비교](docs/complex-meshing-comparison.md)에서 실제 원형·표면·절단 체적 메시를 확인합니다 |
 
-## 현재 실행 위치
+## 중단 시 잃지 않기 위한 작업 방식
 
-현재 세션에서만 유효할 수 있는 경로입니다. 새 세션에서는 복구 압축본을 새 폴더에 풀고 경로를 지정합니다.
+- 실행 가능한 작은 변경과 이 인계 기록을 단계마다 원격 브랜치 `codex/complex-mesh-recovery-20261201`에 커밋·푸시합니다. 장시간 계산 전에 입력·명령·남은 조건을 저장하고, 조건 종료마다 결과를 원자적으로 기록합니다.
+- 메시 작업은 별도 프로세스에서 시간·메모리 제한을 적용합니다. 병렬 측정은 최대 3개 순차 실행 작업으로 제한했습니다. 무제한 재시도하지 않습니다.
+- 실패·시간 초과·형상 부적합도 완료된 관측입니다. 누락 조건만 새 배치에 실행하고 원래 측정과 실행 환경 기록을 바꾸지 않습니다.
+- 원시 배열·CAD·실행 기록은 아래 복구 압축본에 따로 보존합니다. 로컬 ZIP 생성이나 로컬 커밋만으로 백업 완료라고 판단하지 않습니다.
+- 실행 코드와 측정 코드를 분리한 고정 checkout에서 비교했습니다. 코드 변경을 감지해 중단된 Hex 작업은 후속 배치에서 빠진 조건만 실행했습니다.
+- 그림 생성도 계산과 분리했습니다. 모든 면을 그리는 경량 렌더러로 10종 원형 개요를 3.41초/176.2 MiB에 재생성했습니다. 면 생략·샘플링은 하지 않았습니다.
 
-- 저장소: `/workspace/scratch/e9195aa3637a/rea-beidprep`
-- 입력 및 manifest: `/workspace/scratch/e9195aa3637a/complex-inputs/complex_inputs_v1.json`
-- 패치 런타임: `/workspace/scratch/e9195aa3637a/netgen-runtime`
-- Netgen 빌드 로그: `/workspace/scratch/e9195aa3637a/netgen-build.log`
-- 입력 취득 로그: `/workspace/scratch/e9195aa3637a/input-download.log`
-
-## 새 세션이 먼저 할 일
-
-1. 이 브랜치와 `AGENTS.md`를 읽고 실제 원격 최신 상태·미커밋 변경을 확인합니다.
-2. 아래에 기록될 최신 복구 압축본을 확보하고 완료/미완료 조건을 확인합니다.
-3. 완료된 원시 결과가 있으면 그림·문서만 다시 만듭니다. 빠진 조건만 실행합니다.
-4. 헥사 채택의 관련 검사, 결과의 형상·품질·실패 판정, 문서 링크를 확인한 뒤 게시합니다.
+앱/클라우드 세션이 멎었던 원인은 확정하지 못했습니다. 위 조치는 결과 유실·재계산 부담을 줄이며 앱 세션 중단 자체를 막는 보장은 아닙니다.
 
 ## 복구 파일
 
-- [REA_complex_mesh_checkpoint.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-56d638479a888191bfcd4134dc9e6a67_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal): 부분 백업을 갱신했습니다. 원본 CAD와 완료 75관측·진행 중 5관측, 실제 요소 배열을 보존한 약 42 MB 압축본입니다. 환경 오류와 이전 배치의 중복 관측도 보존하므로 이 수치를 제품 성공률에 사용하지 않습니다. 이후 결과를 계속 추가합니다.
-- 실행 후 `scripts/reconstruction/mesh_checkpoint.py pack/inspect/restore`로 보존·복원합니다. [복구 절차](docs/mesh-recovery.md).
-- 초기 `complex-basic`, `complex-structured`의 SciPy 누락 실패는 제품의 실제 실패율에 합산하지 않습니다. `complex-basic-ready`, `complex-structured-ready`에서 영향 조건과 미실행 조건만 실행하고 기존 정상 Tri/Tet/원형 결과는 재사용합니다.
-- Hex 최초 3조건은 `complex-hex`, 나머지는 `complex-hex-rest`입니다. 최초 배치가 개발 중 코드 변경을 감지하여 다음 형상 전 중단됐으므로, 후속은 고정 checkout으로 실행합니다.
-- 기존 10종은 단일 솔리드입니다. 전체 Framework 15부품·1,875면 및 방사형 엔진 266부품·10,330면의 조립체 검증을 별도 추가합니다. 90조건으로 전체 요구를 완료 처리하지 않습니다.
-- [요구사항 대조](docs/validation-coverage.md)를 먼저 읽으십시오. 기존 대화 전체 원문은 확보하지 못했으며 회수된 요청·저장된 명세·실제 자료를 대조한 상태입니다.
-- 실제 V6 엔진 블록 155,518 Tet 결과를 새 메싱 없이 앱 채택·Undo/Redo·저장·재열기·내보내기 성능 확인에 재사용하고 있습니다. 전체 조립체, 중립면·두께 확인도 별도 진행 중입니다.
-- 혼합 Pyramid5를 반복 절점 BRICK으로 쓰면 실제 솔버 응답이 틀리는 경우를 발견했습니다. 이 경로는 차단하며 순수 Hex8·명시적 Tet fallback의 검증된 적용 경로를 먼저 연결합니다.
-- 저장된 generated 후보 폴더를 다른 경로로 옮기고 예전 폴더를 없앤 후에도 회수·채택을 확인했습니다. 원본 CAD 위치 정보가 없는 과거 Hybrid 후보는 원본을 다시 지정해 같은 입력인지 확인한 뒤 채택하며, 원본 덮어쓰기를 막습니다.
-- 신규 Hex/Tet 채택 통합 24검사, 후보 이동/기존 후보 검사 43개 통과. 직접 만든 3종 CAD 제어 입력의 검증이며 공개 복잡 CAD 10종의 합격 수와 섞지 않습니다. 이 작은 Qt 검사는 3D 렌더링을 끈 상태이며 155,518 Tet의 별도 실측은 실제 VTK 표시까지 확인 중입니다.
-- 구조화 Quad의 부분망 성공처리를 수정했습니다. 각 CAD 면의 내부 열린 경계·경계 사용 횟수·비다양체를 검사하며, 원본 엔진 블록에서 18문제면·337내부 자유모서리·32경계 사용 불일치를 3.03초에 거부했습니다. 정상 열린 면·주기면·공유경계 회귀와 독립 리뷰를 마쳤습니다. 최종 추가 관측은 `quad-boundary-final-reviewed`이며 이전 진단 배치를 최종 비교에 넣지 않습니다.
-- 전체 Framework 15부품의 476,248 Tet 생성과 실제 GUI 채택·저장·새 프로세스 재열기·내보내기를 완료했습니다. 원자료는 `assembly-comparison` 및 GUI 담당의 별도 세션 증거 ZIP에 있습니다. 중립면 PSU 덕트는 벽면 구성 중 2.5 GiB 메모리 제한으로 종료돼 최종 후보가 없습니다.
+아래 파일의 **최신 버전**을 사용합니다. 원시 중복 관측·초기 환경 오류도 보관하므로 ZIP의 관측 수를 제품 성공률로 읽지 마십시오.
+
+| 파일 | 보존 내용 |
+|---|---|
+| [REA_complex_mesh_checkpoint.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-56d638479a888191bfcd4134dc9e6a67_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 10종 원본 CAD, 전체 90조건의 완료 결과, 초기 배치, 수정 후 경계 검사 1건, 실제 요소 배열·그림·보고서 |
+| [assembly-checkpoint-20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-c86a55c1fddc8191a3f64e5aeb4b37cd_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 전체 조립체 2종의 원본·표시·Tri/Tet·Hybrid 관측. 새 폴더 복원 뒤 그림 2장 동일 재생성 확인 |
+| [complex-mesh-session-evidence.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-703a6582830481919b5165ad14f18aa3_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 실제 GUI 화면·측정·작업 문서 2개·native 출력·실패 기록. 입력 배열은 앞의 두 압축본 참조 |
+| [REA_midsurface_checkpoint.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-721ed4eecd908191979b42f762979b5f_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 실제 덕트의 중립면 시도·단계별 메모리 진단·원형 BREP/배열·로그. 최종 중립면은 생성되지 않음 |
+
+## 새 세션에서 재개
+
+1. 저장소 최신 상태와 `AGENTS.md`, 이 문서, [요구사항 대조](docs/validation-coverage.md)를 읽습니다. 원격 브랜치와 main, 미커밋 변경을 확인하고 기존 작업을 덮어쓰지 않습니다.
+2. 최신 압축본을 확보하고 새 디렉터리에 복원합니다. [복구 절차](docs/mesh-recovery.md)의 `mesh_checkpoint.py inspect/restore`를 사용합니다.
+3. 10종 비교는 `recovery.json`의 `render_command`로 메시 계산 없이 보고서를 재생성합니다. `--supplemental-work-directory`가 포함돼 수정 후 관측이 원래 결과와 분리됩니다.
+4. 조립체는 `expected_methods`가 다른 별도 캠페인입니다. 복원된 `surface`, `hybrid`, `inventory` 폴더와 manifest를 [assembly_mesh_comparison.py](scripts/reconstruction/assembly_mesh_comparison.py)의 `--render-only`에 지정합니다. 일반 9옵션 스크립트를 적용하지 않습니다.
+5. 이미 끝난 실패/시간 초과를 자동으로 재실행하지 않습니다. 문제를 수정하거나 조건이 바뀐 시험만 새 배치에 실행하고 이전 수치는 보존합니다.
+
+```bash
+python scripts/reconstruction/mesh_checkpoint.py inspect /path/to/REA_complex_mesh_checkpoint.zip
+python scripts/reconstruction/mesh_checkpoint.py restore /path/to/REA_complex_mesh_checkpoint.zip --destination /path/to/new-recovery
+```
+
+## 아직 해결하지 못한 제품 문제
+
+- 복잡 CAD에서의 Quad/Tet 실패·불완전 경계·시간 초과와 범용 자동 Hex 생성. 이번 경계 검사는 나쁜 결과를 거부하는 수정이며 메셔의 생성 성능 자체를 고친 것은 아닙니다.
+- 실제 얇은 벽 PSU duct의 자동 중립면 메모리 증가. 마지막 완료된 오프셋 이후 벽면 구성 단계에서 증가했으나 정확한 native 연산은 미확정입니다.
+- Pyramid5를 반복 절점 BRICK으로 출력하는 경로. 고정 OpenCourant에서 질량/에너지/응력·체적 응답이 틀려 채택을 차단했습니다. 순수 Hex8/Tet4를 사용하는 경로와 구분합니다.
+- 50만/100만 요소 CAD의 전체 GUI 작업, Windows/DPI/실제 데스크톱 입력, 원제품과의 동일 CAD/동일 옵션 비교는 이번에 완료하지 않았습니다. 476,248개를 50만 실증으로 올려 세지 않습니다.
+- 나머지 원제품 전체 기능·섬유 응답 등의 범위는 CONTROL/FULL_SCOPE와 [제품 상태](docs/reconstruction/PRODUCT_STATUS.md)를 따릅니다.
+
+## 이 세션의 경로와 환경
+
+다음 경로는 현재 호스트에만 유효합니다. 새 세션에서는 복원 경로로 바꿉니다.
+
+- 저장소: `/workspace/scratch/e9195aa3637a/rea-beidprep`
+- 측정 checkout: `/workspace/scratch/e9195aa3637a/comparison-baseline` — 수정하지 않습니다.
+- 원본 목록: `/workspace/scratch/e9195aa3637a/complex-inputs/complex_inputs_v1.json`
+- 표면/Tet 배치 우선순위: `complex-basic-ready`, `complex-structured-ready`, `complex-basic`, `complex-structured`. ready는 private Netgen 환경의 SciPy 누락 영향 조건과 미실행 조건만 재실행한 배치입니다.
+- Hex: `complex-hex`(첫 3조건), `complex-hex-rest`(나머지 27조건).
+- 추가 관측: `quad-boundary-final-reviewed`. 이전 진단용 postfix 배치를 최종 비교에 넣지 않습니다.
+- 조립체: `/workspace/scratch/e9195aa3637a/assembly-comparison`
+- 패치 Netgen: `/workspace/scratch/e9195aa3637a/netgen-runtime`. 실제 선택된 인터프리터에 NumPy·SciPy와 native 라이브러리가 필요합니다.
+- GUI: `/workspace/scratch/e9195aa3637a/gui-runtime.venv/bin/python` — VTK 9.7.2. 앱의 기존 CAD용 `.venv`는 OCP가 요구하는 VTK 9.3.1을 유지하며 DISPLAY 없는 실제 GUI 시험에 사용하지 않습니다.
+- 중립면: 제품의 별도 PythonOCC 7.7.2 런타임. Netgen/GUI Python과 섞지 않습니다.

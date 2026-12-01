@@ -4,20 +4,24 @@ CAD에서 메시를 만들고, 재료·하중·접촉을 지정해 OpenRadioss/O
 
 **개발 중인 프로그램입니다.** CAD 메시 생성·편집·저장과 해석 실행을 사용할 수 있지만, 복잡한 부품의 자동 중립면과 섬유 재료 응답에는 해결할 문제가 남아 있습니다. 상용 BeidPrep과 동일한 제품으로 보시면 안 됩니다.
 
-![같은 23면 부품의 메시 옵션 비교](docs/images/meshing-options/public-surface.png)
+![엔진·전자제품·로봇청소기의 공개 CAD 비교 입력](docs/images/complex-meshing/overview.png)
 
-같은 CAD에 Tri-Only·Quad-Dom·Quad-Only와 구조화 옵션을 적용한 실제 결과입니다. [전체 이미지와 성능 표](docs/meshing-options.md)에서 설정별 차이를 확인하실 수 있습니다.
+엔진 블록·헤드·배기 매니폴드·하우징, 컴퓨터 케이스·덕트, 로봇청소기 부품에 Tri/Quad/Tet/Hex 경로를 적용했습니다. [복잡 CAD 10종의 실제 이미지·품질·시간](docs/complex-meshing-comparison.md)과 [전체 조립체 2종의 별도 결과](docs/assembly-meshing-comparison.md)를 확인하십시오. 위 그림은 원본 CAD이며 생성 메시와 구분합니다. 실패·시간 초과도 결과에 남깁니다.
 
 ## 먼저 볼 문서
 
 | 궁금한 내용 | 안내 |
 |---|---|
 | 어떤 메시 옵션을 골라야 하나요? | [실제 메시 이미지와 성능 비교](docs/meshing-options.md) |
+| 엔진·가전·전자제품처럼 복잡한 CAD도 비교했나요? | [10종 × 9경로의 실제 비교](docs/complex-meshing-comparison.md), [전체 조립체 비교](docs/assembly-meshing-comparison.md) |
 | 큰 모델에서 속도·메모리는 어떤가요? | [실측 성능과 남은 최적화](docs/meshing-performance.md) |
+| 실제 큰 메시를 앱에서 저장하고 다시 열 수 있나요? | [엔진 블록·전체 케이스 15.6만/47.6만 Tet의 전체 작업 실측](docs/complex-mesh-session-check.md) |
+| 복잡한 중립면은 어디까지 되나요? | [공개 덕트의 중립면·두께 확인](docs/complex-midsurface-check.md) |
 | 복잡한 형상에서 메시가 안 만들어지면? | [형상별 설정과 실패 해결 방법](docs/meshing-guidance.md) |
 | 프로그램에서 어떻게 작업하나요? | [모델 편집·메시·저장 사용법](docs/usage.md) |
 | 어디까지 사용할 수 있나요? | [현재 기능과 남은 문제](docs/reconstruction/PRODUCT_STATUS.md) |
 | 코드를 확장하려면 어디를 고치나요? | [메시 코드의 객체와 역할](docs/meshing-design.md) |
+| 세션이 끊겨도 작업을 이어갈 수 있나요? | [현재 인계 기록](HANDOFF.md), [결과 백업·복원 절차](docs/mesh-recovery.md) |
 
 ## 설치와 실행
 
@@ -59,6 +63,14 @@ CAD·메시 엔진은 **Tools → CAD and meshing runtime setup**에서 설치�
 | Solid tetrahedra | CAD 솔리드의 체적 메시가 필요할 때 | 닫힌 솔리드가 필요하며 모든 경계면을 사용합니다. |
 
 생성시간·품질·요소 배치는 형상과 설정에 따라 달라집니다. [비교 문서](docs/meshing-options.md)에서 같은 입력을 사용한 그림과 수치를 함께 보실 수 있습니다.
+
+## Hex와 저장한 생성 결과 사용
+
+메시 생성 창의 **스윕 Hex8**와 **회전 다중 블록 스윕**은 준비된 블록 또는 축대칭 형상 조건이 필요합니다. 임의의 엔진·가전 CAD를 자동으로 순수 Hex로 바꾸는 기능은 아닙니다. 조건을 만족하는 순수 Hex8는 재료와 SOLID 속성을 선택해 채택하고 Undo/Redo·프로젝트 저장·재열기·내보내기를 할 수 있습니다.
+
+**Hybrid Hex-Core**는 Hex/Pyramid/Tet 혼합 경로입니다. **코어 배치 불가 시 순수 Tet4 대체 허용**을 직접 선택해 생성한 순수 Tet4도 채택할 수 있습니다. 현재 Pyramid5가 포함된 결과는 OpenCourant의 물리 응답 검증을 통과하지 못해 native 채택을 차단합니다. 해당 요소를 삭제하거나 다른 요소로 몰래 바꾸지 않습니다.
+
+저장된 후보의 `metadata.json` 또는 `report.json`을 다시 열면 메싱을 반복하지 않고 결과를 회수합니다. 함께 생성된 CAD·MSH·XAO 등 후보 파일을 한 폴더로 보존하면 다른 경로에서도 불러올 수 있습니다. 원본 경로가 없는 과거 Hybrid 기록은 원본 CAD를 지정한 뒤 다시 여십시오. 적용 전 전체 요소와 원본 일치를 확인하고 원본 CAD 덮어쓰기를 막습니다.
 
 ## 주요 기능
 

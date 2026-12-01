@@ -1,0 +1,12 @@
+{
+  "model": "v6_engine_block",
+  "surface_seconds": 1.483905471000071,
+  "volume_seconds": 1.0946091549999437,
+  "boundary_warning_rows": 2,
+  "status": "completed",
+  "returncode": 0,
+  "wall_seconds": 3.0349283949999517,
+  "peak_tree_rss_bytes": 183427072,
+  "sampling_ms": 50,
+  "scope": "Rendering existing mesh arrays only; not meshing performance"
+}

@@ -71,6 +71,8 @@ jobs:
         run: python -m pytest -q tests/test_structured_mesh.py tests/test_structured_adoption.py tests/test_structured_hex_adoption.py tests/test_structured_hex8.py tests/test_structured_mesh_ui.py tests/test_structured_hex_ui.py tests/test_structured_seed_edit.py tests/test_recipe_archives.py tests/test_recipe_archives_ui.py tests/test_recipe_geometry_fork.py
       - name: Existing CAD worker regression
         run: python -m pytest tests/test_gmsh_adapter.py tests/test_mesh_candidates.py tests/test_mesh_adoption.py tests/test_mesh_workflow_ui.py tests/test_cad_mesh_replacement.py tests/test_cad_mesh_replacement_ui.py tests/test_external_mesh.py tests/test_external_mesh_sdk.py tests/test_external_mesh_ui.py tests/test_asset_directories_ui.py tests/test_solidcraft_source.py
+      - name: Generated solid recovery, native adoption and relocated assets
+        run: python -m pytest -q tests/test_generated_solid_adoption.py tests/test_generated_solid_ui.py
       - name: Prepared straight Tet10 native and shared import UI
         env:
           QT_QPA_PLATFORM: offscreen
@@ -151,6 +153,8 @@ jobs:
         run: xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q -s tests/test_structured_mesh_native.py tests/test_structured_hex_native.py tests/test_group_member_review_native.py tests/test_node_merges_native.py tests/test_node_coalescence_native.py
       - name: Existing native rendering regression
         run: xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q -s tests/test_native_render.py tests/test_case_entrypoints.py tests/test_curve_workflow.py tests/test_external_mesh_native.py tests/test_source_models_ui.py tests/test_prepared_replacement_ui.py tests/test_model_relations_host.py tests/test_large_integer_selection.py
+      - name: First adopted mesh fits without losing later camera edits
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q tests/test_first_mesh_camera.py
       - name: Build the independent native meshing kernel
         run: python scripts/reconstruction/build_native.py --if-needed
       - name: CAD mesh jobs, quality warnings, cancellation and comparison reporting
@@ -166,6 +170,11 @@ jobs:
           tests/reconstruction/native/test_meshing_ui.py
           tests/reconstruction/test_cad_mesh_controls.py
           tests/reconstruction/test_mesh_comparison_report.py
+          tests/reconstruction/test_cad_surface_boundary_coverage.py
+          tests/reconstruction/test_complex_mesh_comparison_report.py
+          tests/reconstruction/test_complex_mesh_runtime.py
+          tests/reconstruction/test_mesh_checkpoint.py
+          tests/reconstruction/test_complex_mesh_session_check.py
       - name: Image response integrity and read-policy regression
         run: xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q tests/reconstruction/automation/test_policy.py tests/reconstruction/automation/test_security_review.py tests/reconstruction/automation/test_view_capture_independent_review.py
       - uses: actions/upload-artifact@v4
@@ -217,7 +226,7 @@ jobs:
           export OMP_NUM_THREADS=1 OMP_STACKSIZE=400m
           export CAELAB_STARTER="$OPENCOURANT_PATH/exec/starter_linux64_gf"
           export CAELAB_ENGINE="$OPENCOURANT_PATH/exec/engine_linux64_gf"
-          python -m pytest -q tests/test_solver_generation.py tests/test_analysis_cases_solver.py tests/test_external_mesh_solver.py tests/test_mixed_relations.py::test_actual_mixed_native_inputs --basetemp=solver-evidence
+          python -m pytest -q tests/test_solver_generation.py tests/test_analysis_cases_solver.py tests/test_external_mesh_solver.py tests/test_mixed_relations.py::test_actual_mixed_native_inputs tests/test_generated_mixed_solver.py --basetemp=solver-evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:

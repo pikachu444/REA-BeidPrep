@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "input_set_id": "whole_public_assemblies_v1",
+  "purpose": "Additional whole-assembly observations, kept separate from the ten single-solid x nine-option comparison. Original source coordinates and every component are retained.",
+  "threads": 1,
+  "repetitions": 1,
+  "wall_timeout_seconds": 180,
+  "api_timeout_seconds": 165,
+  "memory_limit_gib": 2.5,
+  "methods": [
+    "tri",
+    "tet",
+    "hybrid_assembly",
+    "hybrid_assembly_tet_fallback"
+  ],
+  "sizing_rationale": "Fixed initial targets equal to the existing selected components, held constant across the four paths. Not a convergence or application-accuracy claim.",
+  "cad_redistribution": "Download original pinned public files; source CAD and large generated arrays remain outside Git. Keep source attribution and license.",
+  "models": [
+    {
+      "id": "framework_mainboard_case_assembly",
+      "name": "Framework 메인보드 출력용 케이스 전체 조립체",
+      "relative_path": "source-cache/framework_mainboard_printable_case_full_original.step",
+      "filename": "framework_mainboard_printable_case_full_original.step",
+      "expected_bytes": 2506868,
+      "sha256": "5b2a62f7a61d026548a2581c44e2f52adf5792c2d7d00796d73b4ee5aadbb1c8",
+      "download_url": "https://raw.githubusercontent.com/FrameworkComputer/Framework-Laptop-13/9680262347b80efe2314673bf1f26eb955165fca/Mainboard/Printable%20Case/printable_case_full.stp",
+      "source_url": "https://github.com/FrameworkComputer/Framework-Laptop-13",
+      "repository_url": "https://github.com/FrameworkComputer/Framework-Laptop-13",
+      "author": "Framework Computer Inc.",
+      "license": "CC BY 4.0",
+      "license_url": "https://github.com/FrameworkComputer/Framework-Laptop-13/blob/main/LICENSE",
+      "attribution": "Framework Computer Inc., CC BY 4.0",
+      "manufacturing_status": "Official open printable enclosure example for a real Framework Mainboard; not the manufactured Laptop 13 chassis.",
+      "unit": "mm",
+      "brep_unit": "mm",
+      "size_mm": 3.0,
+      "core_size_mm": 3.0,
+      "boundary_size_mm": 3.0,
+      "camera": [
+        25,
+        -55
+      ],
+      "expected_geometry": {
+        "faces": 1875,
+        "solids": 15
+      },
+      "selection": {
+        "kind": "whole_original_file",
+        "coordinates": "all roots and original component placements; no component extraction or repositioning"
+      },
+      "geometry_modifications": [],
+      "synthetic_test_fixture": false,
+      "expected_methods": [
+        "source",
+        "tri",
+        "tet",
+        "hybrid_assembly",
+        "hybrid_assembly_tet_fallback"
+      ]
+    },
+    {
+      "id": "radial_engine_assembly",
+      "name": "방사형 엔진 전체 조립체",
+      "relative_path": "source-cache/radial_engine_assembly.step",
+      "filename": "radial_engine_assembly.step",
+      "expected_bytes": 13389913,
+      "sha256": "50e2d7946e1ebed4848549798cdaefddb5c3e8fb7f4f625c06358f4a8c0aebc0",
+      "download_url": "https://raw.githubusercontent.com/SivakumarThirumurugan/Radial-Engine/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
+      "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+      "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+      "author": "Sivakumar Thirumurugan",
+      "license": "MIT",
+      "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
+      "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
+      "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
+      "unit": "mm",
+      "brep_unit": "mm",
+      "size_mm": 8.0,
+      "core_size_mm": 8.0,
+      "boundary_size_mm": 8.0,
+      "camera": [
+        25,
+        -55
+      ],
+      "expected_geometry": {
+        "faces": 10330,
+        "solids": 266
+      },
+      "selection": {
+        "kind": "whole_original_file",
+        "coordinates": "all roots and original component placements; no component extraction or repositioning"
+      },
+      "geometry_modifications": [],
+      "synthetic_test_fixture": false,
+      "expected_methods": [
+        "source",
+        "tri",
+        "tet",
+        "hybrid_assembly",
+        "hybrid_assembly_tet_fallback"
+      ]
+    }
+  ]
+}

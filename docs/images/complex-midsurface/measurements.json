@@ -1,0 +1,246 @@
+{
+  "status": "resource_limit",
+  "seconds": 59.90596293999988,
+  "peak_tree_rss_bytes": 2706731008,
+  "memory_sampling_ms": 50,
+  "samples": 1173,
+  "returncode": -15,
+  "request": {
+    "api_timeout": 165,
+    "wall_timeout": 180,
+    "rss_limit_gib": 2.5,
+    "repair": false,
+    "analysis_meshing": false
+  },
+  "report": {},
+  "measurement_scope": "Isolated process: CAD import, display tessellation, extraction, thickness/topology audit, BREP save and reopen; excludes rendered chart and FE mesh generation.",
+  "source_geometry": {
+    "valid": true,
+    "faces": 115,
+    "solids": 1,
+    "surface_area_mm2": 13996.084717562278,
+    "volume_mm3": 8381.324212169491
+  },
+  "diagnostic": {
+    "status": "resource_limit",
+    "seconds": 55.39134726500015,
+    "peak_tree_rss_bytes": 2703245312,
+    "memory_sampling_ms": 50,
+    "samples": 1097,
+    "returncode": -15,
+    "measurement_scope": "Isolated process: CAD import, display tessellation, extraction, thickness/topology audit, BREP save and reopen; excludes rendered chart and FE mesh generation.",
+    "source_geometry": {
+      "valid": true,
+      "faces": 115,
+      "solids": 1,
+      "surface_area_mm2": 13996.084717562278,
+      "volume_mm3": 8381.324212169491
+    },
+    "phase_trace": [
+      {
+        "phase": "write_preview",
+        "event": "enter",
+        "seconds": 0.744307416999618,
+        "rss_bytes": 122720256
+      },
+      {
+        "phase": "write_preview",
+        "event": "exit",
+        "seconds": 0.897959943999922,
+        "rss_bytes": 131936256
+      },
+      {
+        "phase": "_sample_walls",
+        "event": "enter",
+        "seconds": 1.0574908609996783,
+        "rss_bytes": 132214784
+      },
+      {
+        "phase": "_sample_walls",
+        "event": "exit",
+        "seconds": 4.178749447999962,
+        "rss_bytes": 143982592
+      },
+      {
+        "phase": "_group",
+        "event": "enter",
+        "seconds": 4.2077439639997465,
+        "rss_bytes": 144117760
+      },
+      {
+        "phase": "_group",
+        "event": "exit",
+        "seconds": 4.215986899999734,
+        "rss_bytes": 144207872
+      },
+      {
+        "phase": "_plane_face",
+        "event": "enter",
+        "seconds": 4.216256145999978,
+        "rss_bytes": 144240640
+      },
+      {
+        "phase": "_plane_face",
+        "event": "exit",
+        "seconds": 4.265608849999808,
+        "rss_bytes": 149757952
+      },
+      {
+        "phase": "_plane_face",
+        "event": "enter",
+        "seconds": 4.265694989999702,
+        "rss_bytes": 149757952
+      },
+      {
+        "phase": "_plane_face",
+        "event": "exit",
+        "seconds": 4.266294282999752,
+        "rss_bytes": 149757952
+      },
+      {
+        "phase": "_plane_face",
+        "event": "enter",
+        "seconds": 4.266352430999632,
+        "rss_bytes": 149757952
+      },
+      {
+        "phase": "_plane_face",
+        "event": "exit",
+        "seconds": 4.266991924999729,
+        "rss_bytes": 149757952
+      },
+      {
+        "phase": "_plane_face",
+        "event": "enter",
+        "seconds": 4.2670501929997044,
+        "rss_bytes": 149757952
+      },
+      {
+        "phase": "_plane_face",
+        "event": "exit",
+        "seconds": 4.271924640999714,
+        "rss_bytes": 150712320
+      },
+      {
+        "phase": "_plane_face",
+        "event": "enter",
+        "seconds": 4.27198942799987,
+        "rss_bytes": 150712320
+      },
+      {
+        "phase": "_plane_face",
+        "event": "exit",
+        "seconds": 4.272544985999957,
+        "rss_bytes": 150712320
+      },
+      {
+        "phase": "_plane_face",
+        "event": "enter",
+        "seconds": 4.272602481999911,
+        "rss_bytes": 150712320
+      },
+      {
+        "phase": "_plane_face",
+        "event": "exit",
+        "seconds": 4.273449979999896,
+        "rss_bytes": 150712320
+      },
+      {
+        "phase": "_plane_face",
+        "event": "enter",
+        "seconds": 4.273504962999596,
+        "rss_bytes": 150712320
+      },
+      {
+        "phase": "_plane_face",
+        "event": "exit",
+        "seconds": 4.274151817999609,
+        "rss_bytes": 150712320
+      },
+      {
+        "phase": "_offset_face",
+        "event": "enter",
+        "seconds": 4.274459691999709,
+        "rss_bytes": 150716416
+      },
+      {
+        "phase": "_offset_face",
+        "event": "exit",
+        "seconds": 4.408710616999997,
+        "rss_bytes": 176123904
+      },
+      {
+        "phase": "_offset_face",
+        "event": "enter",
+        "seconds": 4.409106133999558,
+        "rss_bytes": 176128000
+      },
+      {
+        "phase": "_offset_face",
+        "event": "exit",
+        "seconds": 4.444078179999906,
+        "rss_bytes": 176128000
+      },
+      {
+        "phase": "_offset_face",
+        "event": "enter",
+        "seconds": 4.444454967999718,
+        "rss_bytes": 176128000
+      },
+      {
+        "phase": "_offset_face",
+        "event": "exit",
+        "seconds": 4.482915713999773,
+        "rss_bytes": 176128000
+      },
+      {
+        "phase": "_offset_face",
+        "event": "enter",
+        "seconds": 4.483288275999712,
+        "rss_bytes": 176128000
+      },
+      {
+        "phase": "_offset_face",
+        "event": "exit",
+        "seconds": 4.522619363999638,
+        "rss_bytes": 176128000
+      },
+      {
+        "phase": "_offset_face",
+        "event": "enter",
+        "seconds": 4.523014018999675,
+        "rss_bytes": 176128000
+      },
+      {
+        "phase": "_offset_face",
+        "event": "exit",
+        "seconds": 4.550987785999951,
+        "rss_bytes": 176128000
+      },
+      {
+        "phase": "_offset_face",
+        "event": "enter",
+        "seconds": 4.551285624999764,
+        "rss_bytes": 176128000
+      },
+      {
+        "phase": "_offset_face",
+        "event": "exit",
+        "seconds": 4.58641636099992,
+        "rss_bytes": 176132096
+      },
+      {
+        "phase": "_offset_face",
+        "event": "enter",
+        "seconds": 4.586735181999757,
+        "rss_bytes": 176132096
+      },
+      {
+        "phase": "_offset_face",
+        "event": "exit",
+        "seconds": 4.626465501999974,
+        "rss_bytes": 176136192
+      }
+    ]
+  }
+}

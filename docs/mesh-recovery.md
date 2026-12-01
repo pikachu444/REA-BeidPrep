@@ -68,3 +68,5 @@ python scripts/reconstruction/complex_hex_comparison.py \
 전체 조립체처럼 비교 옵션이 다른 경우에는 별도 압축본을 만들고 입력 목록의 각 모델에 `expected_methods`를 명시합니다. 예: `["source", "tri", "tet", "hybrid_assembly", "hybrid_assembly_tet_fallback"]`. 지정한 조건만 누락 여부를 확인하며, 일반 9옵션 보고서를 자동으로 적용하지 않습니다. 해당 비교 도구의 `--render-only` 명령으로 저장된 관측을 표시합니다.
 
 마지막 보고서를 만들 때 기존 복원 폴더와 새 배치를 `--additional-work-directory`와 `--hex-results`로 함께 지정합니다. 수정 전후 비교는 `--supplemental-work-directory`를 사용합니다. 실행 환경이 다른 배치를 같은 반복 측정으로 합치지 않습니다. 현재 실행 스크립트가 입력·코드·실행 환경의 변경을 거절하면 원래 서명을 고쳐 우회하지 말고 새 배치를 만듭니다.
+
+수정 후 추가 관측을 압축할 때는 `pack --supplemental-work fixed=/path/to/postfix-batch`로 지정합니다. 복원 명령에도 별도 추가 관측으로 남으므로 수정 전 90조건 표를 덮어쓰지 않습니다.

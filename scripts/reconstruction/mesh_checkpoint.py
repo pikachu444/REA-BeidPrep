@@ -210,8 +210,15 @@ def plan(cases, models, *, surface_methods=SURFACE_METHODS, hex_methods=HEX_METH
             "note": "Failures and timeouts are completed observations, not automatically scheduled retries. Different batches retain their own code/runtime provenance."}
 
 
-def pack(output, *, works, manifests, reports=(), catalog=None, include_inputs=False, max_bytes=1024**3):
+def pack(output, *, works, manifests, reports=(), catalog=None, include_inputs=False,
+         supplemental_labels=(), max_bytes=1024**3):
     files, roots, manifest_members, models = selected_files(works, manifests, reports, catalog, include_inputs)
+    supplemental_labels = set(supplemental_labels)
+    if not supplemental_labels.issubset({root["label"] for root in roots if root["kind"] == "surface"}):
+        raise ValueError("Supplemental work must name an included surface comparison batch.")
+    for root in roots:
+        if root["label"] in supplemental_labels:
+            root["role"] = "supplemental"
     if len(files) > MAX_FILES or sum(path.stat().st_size for path in files.values()) > max_bytes:
         raise ValueError("Checkpoint exceeds the selected file-count or uncompressed-size limit.")
     output = Path(output).resolve()
@@ -301,7 +308,9 @@ def inspect_archive(archive, max_bytes=1024**3):
             label = root["label"]
             if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", label)
                     or label in labels or root["prefix"] != f"work/{label}"
-                    or root["kind"] not in {"surface", "hex"}):
+                    or root["kind"] not in {"surface", "hex"}
+                    or root.get("role", "primary") not in {"primary", "supplemental"}
+                    or (root.get("role") == "supplemental" and root["kind"] != "surface")):
                 raise ValueError("Checkpoint has an invalid comparison root.")
             labels.add(label)
         indexed = set(names) - {"checkpoint.json"}
@@ -366,7 +375,8 @@ def restore(archive, destination, *, max_bytes=1024**3):
             target = stage / "render" / root["prefix"] / ("results.json" if root["kind"] == "hex" else "measurements.json")
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(json_bytes(rows))
-        surface = [root for root in metadata["roots"] if root["kind"] == "surface"]
+        surface = [root for root in metadata["roots"]
+                   if root["kind"] == "surface" and root.get("role") != "supplemental"]
         command = None
         if surface and metadata["summary"].get("render_profile", "complex_options") == "complex_options":
             argv = ["python", "scripts/reconstruction/complex_mesh_comparison.py"]
@@ -378,6 +388,8 @@ def restore(archive, destination, *, max_bytes=1024**3):
             for root in metadata["roots"]:
                 if root["kind"] == "hex":
                     argv += ["--hex-results", str(destination / "render" / root["prefix"] / "results.json")]
+                elif root.get("role") == "supplemental":
+                    argv += ["--supplemental-work-directory", str(destination / "render" / root["prefix"])]
             argv += ["--render-only", "--output-directory", str(destination / "reports/images/complex-meshing"),
                      "--document", str(destination / "reports/complex-meshing-comparison.md")]
             command = shlex.join(argv)
@@ -399,6 +411,8 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     packing = commands.add_parser("pack")
     packing.add_argument("--work", action="append", required=True, help="NAME=/path/to/comparison-work")
+    packing.add_argument("--supplemental-work", action="append", default=[],
+                         help="NAME=/path/to/post-fix-batch, kept separate from the original comparison")
     packing.add_argument("--manifest", action="append", type=Path, required=True)
     packing.add_argument("--report", action="append", type=Path, default=[])
     packing.add_argument("--catalog", type=Path)
@@ -416,7 +430,9 @@ def main():
         parser.error("--max-mib must be positive")
     try:
         if args.command == "pack":
-            result = pack(args.output, works=[label_path(value) for value in args.work], manifests=args.manifest,
+            supplemental = [label_path(value) for value in args.supplemental_work]
+            result = pack(args.output, works=[label_path(value) for value in args.work] + supplemental,
+                          supplemental_labels=[label for label, _ in supplemental], manifests=args.manifest,
                           reports=args.report, catalog=args.catalog, include_inputs=args.include_inputs,
                           max_bytes=args.max_mib * 1024**2)
         elif args.command == "inspect":

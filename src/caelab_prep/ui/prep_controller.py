@@ -73,6 +73,7 @@ class PrepController:
         self._last_presented_epoch = None
         self._last_presented_revision = -1
         self._last_presented_projection_revision = None
+        self._last_presented_element_count = 0
         self.field_editors = {}
         self._field_specs = {}
         self.actions = ActionRegistry(self)
@@ -270,6 +271,9 @@ class PrepController:
         if self._busy or self._replacement_conflict:
             return
         summary = self._summary()
+        preview = getattr(self, "_candidate_preview", None)
+        previous_element_count = (len(preview["projection"]["cells"]) if preview
+                                  else self._last_presented_element_count)
         if rebuild_viewport and summary.get("document_id"):
             self._candidate_preview = None
         self._display_state.reset(summary.get("document_epoch"))
@@ -288,12 +292,14 @@ class PrepController:
                 try:
                     projection = self.session.mesh_view()
                     self.viewport.set_mesh(projection, reset_camera=
-                                           summary.get("document_epoch") != self._last_presented_epoch)
+                                           summary.get("document_epoch") != self._last_presented_epoch
+                                           or (previous_element_count == 0 and bool(projection["cells"])))
                     self._apply_display_state()
                 except Exception as exc:
                     self._viewport_diagnostic(f"Mesh display failed: {exc}")
                 else:
                     self._last_presented_projection_revision = projection.get("projection_revision")
+                    self._last_presented_element_count = len(projection["cells"])
             if self.viewport is not None and summary.get("document_id"):
                 self.viewport.set_selection(self.session.selection())
             elif getattr(self, "_candidate_preview", None) and hasattr(self, "_present_candidate_preview"):

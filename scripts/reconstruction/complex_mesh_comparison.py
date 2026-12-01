@@ -520,7 +520,10 @@ def external_rows(payload):
             if request_path.exists(): row["api_timeout_seconds"]=json.loads(request_path.read_text()).get("api_timeout")
         if row.get("error_code")=="mesh_timeout": row["timeout_scope"]="api"
         result.append(row)
-    return result
+    # Checkpoint recovery reconstructs aggregates from per-case files. Keep
+    # the displayed option order independent of that filesystem ordering.
+    order = {name: index for index, name in enumerate(("prepared_hex", "revolved_hex", "hybrid_hex"))}
+    return sorted(result, key=lambda row: (row["model"], order.get(row["method"], len(order))))
 
 
 def selection_description(model):
@@ -553,6 +556,7 @@ def failure_explanation(row):
     if any(fragment in reason for fragment in ("exit -11", "code -11", "Segmentation fault", "SIGSEGV")):
         return "내부 메셔 비정상 종료 (SIGSEGV)"
     translations = {
+        "Incomplete CAD surface mesh": "CAD 면 내부의 열린 경계·누락을 발견해 불완전한 메시 반환을 거부함",
         "inverted surface element": "CAD 재투영 뒤 뒤집힌 요소 발견",
         "six-face sweep blocks": "6면체 블록으로 형상을 분할해야 함",
         "complete horizontal circular trim edges": "자동 회전 분할에 필요한 원형 경계 없음",
@@ -661,99 +665,196 @@ class ComparisonRenderer:
             result.append(all_faces[indices[counts == 1]])
         return result
 
+    @staticmethod
+    def projection_frame(bbox, camera, width, height, padding=.06):
+        """Fit all eight box corners in screen space with an orthographic camera."""
+        import itertools
+        import numpy as np
+        bounds = np.asarray(bbox, dtype=float).reshape(2, 3)
+        if not np.all(np.isfinite(bounds)) or np.any(bounds[1] < bounds[0]):
+            raise ValueError("A finite, ordered CAD bounding box is required for display.")
+        elevation, azimuth = np.deg2rad(camera)
+        forward = np.array([np.cos(elevation)*np.cos(azimuth), np.cos(elevation)*np.sin(azimuth), np.sin(elevation)])
+        right = np.array([-np.sin(azimuth), np.cos(azimuth), 0.])
+        up = np.cross(forward, right)
+        center = bounds.mean(axis=0)
+        corners = np.array(list(itertools.product(*zip(bounds[0], bounds[1])))) - center
+        screen = np.column_stack((corners @ right, -(corners @ up)))
+        low, high = screen.min(axis=0), screen.max(axis=0)
+        extent = np.maximum(high-low, 1e-12)
+        scale = min(width*(1-2*padding)/extent[0], height*(1-2*padding)/extent[1])
+        offset = np.array([width/2, height/2]) - (low+high)/2*scale
+        return center, right, up, forward, scale, offset
+
+    @staticmethod
+    def rasterize(points, triangles, quads, *, frame, width, height, source=False, bad_edges=None):
+        """Draw every existing facet; only raster pixels and visibility are approximated.
+
+        Unlike mplot3d collections, this keeps no Python artist per facet. Faces
+        of different element families share one centroid-depth ordering. This
+        painter projection, like the previous renderer, is not a z-buffer and
+        may misorder intersecting facets. No mesh vertices or cells are changed.
+        """
+        import numpy as np
+        from PIL import Image, ImageDraw
+        center, right, up, forward, scale, offset = frame
+        local = np.asarray(points)-center
+        screen = np.column_stack((local @ right, -(local @ up)))*scale+offset
+        depth = local @ forward
+        picture = Image.new("RGB", (width, height), "#f4f7fb")
+        drawing = ImageDraw.Draw(picture)
+        light = np.array([-.35, -.5, .79]); light /= np.linalg.norm(light)
+        groups, depths = [], []
+        for cells, color in ((triangles, (136,189,213)), (quads, (236,194,118))):
+            if not len(cells):
+                continue
+            geometry = points[cells[:, :3]]
+            normals = np.cross(geometry[:,1]-geometry[:,0], geometry[:,2]-geometry[:,0])
+            if cells.shape[1] == 4:
+                normals += np.cross(points[cells[:,2]]-points[cells[:,0]], points[cells[:,3]]-points[cells[:,0]])
+            strength = np.abs(normals @ light)/np.maximum(np.linalg.norm(normals, axis=1), 1e-30)
+            base = np.array((174,189,200) if source else color)
+            rgb = np.clip(base[None,:]*(.52+.48*strength[:,None]), 0, 255).astype(np.uint8)
+            groups.append((cells, rgb))
+            depths.append(depth[cells].mean(axis=1))
+        if groups:
+            offsets = np.cumsum([0, *[len(cells) for cells, _ in groups]])
+            order = np.argsort(np.concatenate(depths), kind="stable")
+            # Two families at most; searchsorted keeps one global visibility order.
+            family = np.searchsorted(offsets[1:], order, side="right")
+            for item, group in zip(order, family):
+                index = int(item-offsets[group])
+                cells, rgb = groups[group]
+                drawing.polygon(screen[cells[index]].reshape(-1).tolist(), fill=tuple(map(int, rgb[index])),
+                                outline=None if source else (50,75,91))
+        if bad_edges is not None:
+            for edge in bad_edges:
+                drawing.line(screen[edge].reshape(-1).tolist(), fill=(223,34,34), width=3)
+        return picture
+
+    def panel_image(self, row, frame, width, height, cut_axis, cut_value):
+        import numpy as np
+        with np.load(row["npz_path"]) as saved:
+            # Inflate each compressed array once, then release it after this panel.
+            keys = ("points", "triangles", "quads", "tetrahedra", "hexahedra", "wedges", "pyramids")
+            data = {key:saved[key] for key in keys if key in saved}
+            volume = any(len(data.get(key, ())) for key in ("tetrahedra", "hexahedra", "wedges", "pyramids"))
+            triangles, quads = self.cut_surface(data, cut_axis, cut_value) if volume else (data["triangles"], data["quads"])
+            bad_edges = None
+            is_source = row["method"] == "source"
+            if not is_source and not volume and row.get("boundary_warning"):
+                edges = np.concatenate([triangles[:,[0,1]], triangles[:,[1,2]], triangles[:,[2,0]],
+                                        quads[:,[0,1]], quads[:,[1,2]], quads[:,[2,3]], quads[:,[3,0]]])
+                unique, counts = np.unique(np.sort(edges, axis=1), axis=0, return_counts=True)
+                bad_edges = unique[counts != 2]
+            picture = self.rasterize(data["points"], triangles, quads, frame=frame, width=width, height=height,
+                                     source=is_source, bad_edges=bad_edges)
+        return picture, volume
+
     def render(self, model, rows, suffix="surface", stage="복구 후 실측 · 원형과 실제 생성 요소 비교"):
         import numpy as np
-        from mpl_toolkits.mplot3d.art3d import Poly3DCollection, Line3DCollection
+        import textwrap
         source = next(row for row in rows if row["method"] == "source")
         bbox = source.get("geometry", {}).get("bbox_mm", model.data.get("geometry", {}).get("bbox_mm", [0,0,0,1,1,1]))
-        low, high = np.array(bbox[:3]), np.array(bbox[3:]); center = (low + high) / 2
-        span = max(high - low) * .56
-        cut_axis = int(model.data.get("cut_axis", self.default_cut_axis(low,high))); cut_value = float(center[cut_axis])
-        source["visualization"]={"camera":model.camera,"bbox_mm":bbox,"cut_axis":cut_axis,"cut_value_mm":cut_value}
-        columns, row_count = 3, (len(rows) + 2) // 3
-        fig = self.plt.figure(figsize=(18, 5.4 * row_count), facecolor="#f4f7fb")
-        for index, row in enumerate(rows):
-            ax = fig.add_subplot(row_count, columns, index + 1, projection="3d")
-            ax.set_facecolor("#f4f7fb"); ax.set_axis_off()
+        bounds = np.asarray(bbox, dtype=float).reshape(2,3)
+        center = bounds.mean(axis=0)
+        cut_axis = int(model.data.get("cut_axis", self.default_cut_axis(*bounds)))
+        cut_value = float(center[cut_axis])
+        # The same full-input frame applies to every candidate, including cuts.
+        # Include outlying generated coordinates rather than clipping a bad result.
+        display_bounds = bounds.copy()
+        for row in rows:
+            if row.get("npz_path") and row["status"] in ("generated", "partial_display"):
+                with np.load(row["npz_path"]) as data:
+                    points = data["points"]
+                    display_bounds[0] = np.minimum(display_bounds[0], points.min(axis=0))
+                    display_bounds[1] = np.maximum(display_bounds[1], points.max(axis=0))
+        width, height = 1400, 1050
+        frame = self.projection_frame(display_bounds.reshape(-1), model.camera, width, height, padding=.09)
+        source["visualization"] = {"camera":model.camera, "bbox_mm":bbox, "display_bbox_mm":display_bounds.reshape(-1).tolist(),
+                                 "cut_axis":cut_axis, "cut_value_mm":cut_value,
+                                 "projection":"orthographic; all facets; centroid-depth painter ordering"}
+        row_count = (len(rows)+2)//3
+        fig, axes = self.plt.subplots(row_count, 3, figsize=(18, 5.7*row_count), squeeze=False, facecolor="#f4f7fb")
+        for ax in axes.flat:
+            ax.set_axis_off()
+            ax.set_facecolor("#f4f7fb")
+        for ax, row in zip(axes.flat, rows):
             method = row["method"]; is_source = method == "source"
             title = "원본 CAD · 전체 입력" if is_source else METHODS.get(method, row.get("method_title", method))
-            ax.set_title(title, fontsize=13, fontweight="bold", pad=0)
+            ax.set_title(title, fontsize=13, fontweight="bold", pad=8)
             if (row["status"] != "generated" and not (is_source and row["status"] == "partial_display")) or not row.get("npz_path"):
-                ax.text2D(.5, .54, STATUS.get(row["status"], row["status"]), color="#a73535", ha="center", fontsize=20, transform=ax.transAxes)
-                import textwrap
-                ax.text2D(.5, .42, textwrap.fill(failure_explanation(row), 42), ha="center", transform=ax.transAxes)
-                ax.text2D(.5, .15, f"관측 {number(row.get('seconds'))}초", ha="center", transform=ax.transAxes)
+                ax.text(.5,.65,STATUS.get(row["status"],row["status"]),color="#a73535",ha="center",fontsize=20,transform=ax.transAxes)
+                ax.text(.5,.45,textwrap.fill(failure_explanation(row),36),ha="center",va="center",transform=ax.transAxes,fontsize=11)
+                ax.text(.5,.16,f"관측 {number(row.get('seconds'))}초",ha="center",transform=ax.transAxes)
                 continue
-            with np.load(row["npz_path"]) as data:
-                p = data["points"]
-                is_volume = any(len(data[k]) for k in ("tetrahedra","hexahedra","wedges","pyramids") if k in data)
-                triangles, quads = self.cut_surface(data, cut_axis, cut_value) if is_volume else (data["triangles"], data["quads"])
-                for cells, color in ((triangles, "#88bdd5"), (quads, "#ecc276")):
-                    if len(cells):
-                        facets=self.display_facets(p,cells,span*.055) if is_source else p[cells]
-                        ax.add_collection3d(Poly3DCollection(facets, facecolors="#aebdc8" if is_source else color,
-                            edgecolor="none" if is_source else "#324b5b", linewidth=.18 if len(cells) > 20000 else .3, shade=True,
-                            antialiaseds=not is_source,
-                            lightsource=__import__('matplotlib.colors', fromlist=['LightSource']).LightSource(azdeg=315,altdeg=45)))
-                if not is_source and not is_volume and row.get("boundary_warning"):
-                    edges = np.concatenate([triangles[:, [0,1]],triangles[:, [1,2]],triangles[:, [2,0]],
-                        quads[:, [0,1]],quads[:, [1,2]],quads[:, [2,3]],quads[:, [3,0]]])
-                    unique, counts = np.unique(np.sort(edges,axis=1),axis=0,return_counts=True)
-                    ax.add_collection3d(Line3DCollection(p[unique[counts != 2]],colors="#df2222",linewidths=1.4))
-            for i, setlim in enumerate((ax.set_xlim, ax.set_ylim, ax.set_zlim)): setlim(center[i] - span, center[i] + span)
-            ax.set_box_aspect((1,1,1)); ax.set_proj_type("ortho"); ax.view_init(*model.camera)
+            picture, volume = self.panel_image(row, frame, width, height, cut_axis, cut_value)
+            ax.imshow(picture)
             if is_source:
                 geometry = row["geometry"]
-                detail = f"CAD {geometry['faces']:,}면 · {geometry['solids']:,} 솔리드\n표시용 테셀레이션 · 해석 메시 아님"
-                if geometry.get("display_missing_faces"):
-                    detail += f"\n원형 표시 {geometry['faces']-len(geometry['display_missing_faces'])}/{geometry['faces']}면 · 일부 표시 불가"
+                detail = f"CAD {geometry['faces']:,}면 · {geometry['solids']:,}솔리드\n표시용 테셀레이션 · 해석 메시 아님"
+                missing = len(geometry.get("display_missing_faces", []))
+                if missing:
+                    detail += f"\n원형 표시 {geometry['faces']-missing}/{geometry['faces']}면 · {missing}면 표시 불가"
             else:
-                m = row.get("metrics", {})
-                if is_volume:
-                    detail = " / ".join(f"{label} {int(m.get(key,0)):,}" for key,label in (("tetrahedra","Tet"),("hexahedra","Hex"),("wedges","Wedge"),("pyramids","Pyramid")) if m.get(key,0)) + "\n실제 내부 요소 절단 표시"
+                metrics = row.get("metrics", {})
+                if volume:
+                    detail = " / ".join(f"{label} {int(metrics.get(key,0)):,}" for key,label in (("tetrahedra","Tet"),("hexahedra","Hex"),("wedges","Wedge"),("pyramids","Pyramid")) if metrics.get(key,0)) + "\n실제 내부 요소 절단 표시"
                 else:
-                    angle = number(m.get('triangle_min_angle_degrees')) + ("°" if m.get('triangle_min_angle_degrees') is not None else "")
-                    detail = f"Tri {m.get('triangles',0):,} / Quad {m.get('quads',0):,}\n최소각 {angle} · 최소 scaled J {number(m.get('quad_min_scaled_jacobian'))}"
+                    angle = number(metrics.get('triangle_min_angle_degrees')) + ("°" if metrics.get('triangle_min_angle_degrees') is not None else "")
+                    detail = f"Tri {metrics.get('triangles',0):,} / Quad {metrics.get('quads',0):,}\n최소각 {angle} · 최소 scaled J {number(metrics.get('quad_min_scaled_jacobian'))}"
                 detail += f"\n{number(row.get('seconds'))}초 · RSS {number(row.get('peak_tree_rss_bytes',0)/1024**2,1)} MiB"
+                warnings = []
                 if row.get("boundary_warning"):
-                    ax.text2D(.5,.94,f"폐경계 경고 · 자유 모서리 {m.get('surface_free_edges',0)}개",ha="center",color="#bd2323",fontweight="bold",transform=ax.transAxes)
-                tri_bad,quad_bad=m.get("triangles_below_10_degrees",0),m.get("quads_below_01_scaled_jacobian",0)
-                if not is_volume and (tri_bad or quad_bad):
-                    ax.text2D(.5,.88,f"품질 주의 · Tri 각도<10° {tri_bad:,}개 / Quad J<0.1 {quad_bad:,}개",ha="center",color="#b04b12",fontsize=9,fontweight="bold",transform=ax.transAxes)
-            ax.text2D(.5, .005, detail, ha="center", va="bottom", transform=ax.transAxes, fontsize=10)
-        fig.suptitle(f"{model.name}\nh = {model.size:g} mm · 같은 원본·카메라·배율", fontsize=17, fontweight="bold", y=.995)
+                    warnings.append(f"폐경계 경고 · 자유 모서리 {metrics.get('surface_free_edges',0):,}개")
+                tri_bad, quad_bad = metrics.get("triangles_below_10_degrees",0), metrics.get("quads_below_01_scaled_jacobian",0)
+                if not volume and (tri_bad or quad_bad):
+                    warnings.append(f"품질 주의 · Tri 각도<10° {tri_bad:,} / Quad J<0.1 {quad_bad:,}")
+                if warnings:
+                    ax.text(.5,.995,"\n".join(warnings),ha="center",va="top",color="#ad3232",fontsize=9,transform=ax.transAxes)
+            ax.text(.5,-.035,detail,ha="center",va="top",transform=ax.transAxes,fontsize=10)
+        fig.suptitle(f"{model.name}\nh = {model.size:g} mm · 같은 원본·카메라·배율", fontsize=17, fontweight="bold", y=.985)
         footer = stage + " · 파랑: 삼각 면 / 금색: 사각 면"
-        if suffix == "volume": footer += f" · {['x','y','z'][cut_axis]} = {cut_value:.2f} mm 기준으로 앞쪽 체적 요소를 제거"
-        fig.text(.5,.008,footer,ha="center",fontsize=10)
-        fig.subplots_adjust(left=0,right=1,bottom=.06,top=.9 if row_count>1 else .8,hspace=.16,wspace=0)
-        filename = f"{model.key}-{suffix}.png"; fig.savefig(self.directory / filename,dpi=145,facecolor=fig.get_facecolor()); self.plt.close(fig)
+        if suffix == "volume":
+            footer += f" · {['x','y','z'][cut_axis]} = {cut_value:.2f} mm 기준으로 앞쪽 체적 요소를 제거"
+        if any(row.get("boundary_warning") for row in rows):
+            footer += "\n빨간 선: 전체 연결 경고 위치(가려진 모서리 포함)"
+        footer += "\n모든 facet 유지 · 직교 투영 · 면 중심 깊이 순서의 근사 가시성"
+        fig.text(.5,.015,footer,ha="center",fontsize=9)
+        fig.subplots_adjust(left=.015,right=.985,bottom=.13,top=.83 if row_count == 1 else .89,hspace=.42,wspace=.06)
+        filename = f"{model.key}-{suffix}.png"
+        fig.savefig(self.directory/filename,dpi=145,facecolor=fig.get_facecolor())
+        self.plt.close(fig)
         return filename
 
     def catalog(self, models, rows):
         import numpy as np
-        from matplotlib.colors import LightSource
-        from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-        fig = self.plt.figure(figsize=(18, 4.4 * ((len(models) + 2) // 3)), facecolor="#f4f7fb")
-        for index, model in enumerate(models):
+        row_count = (len(models)+2)//3
+        fig, axes = self.plt.subplots(row_count,3,figsize=(18,4.7*row_count),squeeze=False,facecolor="#f4f7fb")
+        for ax in axes.flat:
+            ax.set_axis_off()
+            ax.set_facecolor("#f4f7fb")
+        width, height = 1200, 900
+        for ax, model in zip(axes.flat, models):
             row = next(r for r in rows if r["model"] == model.key and r["method"] == "source")
-            ax = fig.add_subplot((len(models)+2)//3, 3, index+1, projection="3d")
-            ax.set_facecolor("#f4f7fb"); ax.set_axis_off()
-            ax.set_title(model.name.replace(" · ", "\n"), fontweight="bold", fontsize=12)
-            if row["status"] not in ("generated","partial_display"):
-                ax.text2D(.5,.5,"원형 표시 실패",color="#a73535",ha="center",transform=ax.transAxes); continue
-            geometry=row["geometry"]; b=np.array(geometry["bbox_mm"]); center=(b[:3]+b[3:])/2; span=max(b[3:]-b[:3])*.54
-            with np.load(row["npz_path"]) as data:
-                facets=self.display_facets(data["points"],data["triangles"],span*.055)
-                ax.add_collection3d(Poly3DCollection(facets,facecolors="#aebdc8",edgecolor="none",shade=True,antialiaseds=False,lightsource=LightSource(azdeg=315,altdeg=45)))
-            for i,setlim in enumerate((ax.set_xlim,ax.set_ylim,ax.set_zlim)):setlim(center[i]-span,center[i]+span)
-            ax.set_box_aspect((1,1,1));ax.set_proj_type("ortho");ax.view_init(*model.camera)
-            ax.text2D(.5,0,f"CAD {geometry['faces']:,}면 · {geometry['solids']}솔리드 · h {model.size:g} mm",ha="center",transform=ax.transAxes)
-            if geometry.get("display_missing_faces"):
-                ax.text2D(.5,.08,f"원형 표시 {geometry['faces']-len(geometry['display_missing_faces'])}/{geometry['faces']}면 · 1면 표시 불가",ha="center",color="#bd2323",fontweight="bold",transform=ax.transAxes)
-        fig.suptitle(f"비교에 사용한 공개 CAD 원형 {len(models)}개",fontsize=20,fontweight="bold",y=.997)
-        fig.text(.5,.01,"원본 전체 또는 명시한 조립체 부품 · 모형별 표시 배율은 다름 · 표시용 테셀레이션이며 해석 메시가 아님",ha="center",fontsize=11)
-        fig.subplots_adjust(left=0,right=1,bottom=.04,top=.95,hspace=.15,wspace=0)
-        fig.savefig(self.directory / "overview.png",dpi=130,facecolor=fig.get_facecolor());self.plt.close(fig)
+            ax.set_title(model.name.replace(" · ","\n"),fontweight="bold",fontsize=12,pad=8)
+            if row["status"] not in ("generated","partial_display") or not row.get("npz_path"):
+                ax.text(.5,.5,"원형 표시 실패",color="#a73535",ha="center",transform=ax.transAxes)
+                continue
+            geometry = row["geometry"]
+            frame = self.projection_frame(geometry["bbox_mm"], model.camera, width, height)
+            picture, _ = self.panel_image(row, frame, width, height, 0, 0.)
+            ax.imshow(picture)
+            detail = f"CAD {geometry['faces']:,}면 · {geometry['solids']:,}솔리드 · h {model.size:g} mm"
+            missing = len(geometry.get("display_missing_faces", []))
+            if missing:
+                detail += f"\n원형 표시 {geometry['faces']-missing}/{geometry['faces']}면 · {missing}면 표시 불가"
+            ax.text(.5,-.03,detail,ha="center",va="top",transform=ax.transAxes,color="#a73535" if missing else "#243445",fontsize=11)
+        fig.suptitle(f"비교에 사용한 공개 CAD 원형 {len(models)}개",fontsize=20,fontweight="bold",y=.995)
+        fig.text(.5,.016,"원본 전체 또는 명시한 조립체 부품 · 모형별 표시 배율은 다름 · 표시용 테셀레이션이며 해석 메시가 아님\n모든 facet 유지 · 직교 투영 · 면 중심 깊이 순서의 근사 가시성",ha="center",fontsize=10)
+        fig.subplots_adjust(left=.015,right=.985,bottom=.06,top=.955,hspace=.25,wspace=.06)
+        fig.savefig(self.directory/"overview.png",dpi=130,facecolor=fig.get_facecolor())
+        self.plt.close(fig)
 
 
 class ComparisonDocument:
@@ -791,20 +892,20 @@ class ComparisonDocument:
     @staticmethod
     def supplementary_results(supplements):
         if not supplements: return []
-        lines=[f"## 충돌 방어 수정 후 추가 {len(supplements)}건", "",
-               f"정식 비교를 완료한 뒤, 축퇴 모서리의 끝점을 읽다가 발생한 비정상 종료를 막는 검사를 추가했습니다. 아래 {len(supplements)}조건만 같은 원본·h로 다시 실행했습니다. 정식 결과를 덮어쓰거나 생성 건수에 합치지 않았습니다. 시간은 API 호출 기준, RSS는 20 ms 간격으로 API 프로세스와 자식을 합한 관측 최대값입니다.", "",
+        lines=[f"## 검사 보완 후 추가 확인 {len(supplements)}건", "",
+               f"생성 결과의 완전성·품질 검사 보완 뒤 아래 {len(supplements)}조건을 같은 원본·h로 다시 실행했습니다. 기존 비교 결과를 덮어쓰거나 생성 건수에 합치지 않았습니다. 실패를 명확하게 거부하도록 바뀐 경우는 메시 생성 자체가 개선된 것으로 세지 않습니다. 시간은 API 호출 기준, RSS는 20 ms 간격으로 API 프로세스와 자식을 합한 관측 최대값입니다.", "",
                "| 모델 | 경로 | 결과 | API 시간 s | 최대 RSS MiB | Tri / Quad | 자유 / 비다양체 모서리 | 최소 scaled J |", "|---|---|---|---:|---:|---:|---:|---:|"]
         for row in supplements:
             m=row.get("metrics",{})
-            lines.append(f"| {row.get('model_name',row['model'])} | Quad-Dom · 구조화 켬 | {display_status(row)} | {number(row.get('seconds'))} | {number(row.get('peak_tree_rss_bytes',0)/1024**2,1)} | {m.get('triangles','—')} / {m.get('quads','—')} | {m.get('surface_free_edges','—')} / {m.get('surface_nonmanifold_edges','—')} | {number(m.get('quad_min_scaled_jacobian'))} |")
+            lines.append(f"| {row.get('model_name',row['model'])} | {METHODS.get(row['method'],row['method'])} | {display_status(row)} | {number(row.get('seconds'))} | {number(row.get('peak_tree_rss_bytes',0)/1024**2,1)} | {m.get('triangles','—')} / {m.get('quads','—')} | {m.get('surface_free_edges','—')} / {m.get('surface_nonmanifold_edges','—')} | {number(m.get('quad_min_scaled_jacobian'))} |")
         lines += [""]
         for row in supplements:
             if row["status"]!="generated":
                 lines += [f"- {row.get('model_name',row['model'])}: {failure_explanation(row)}."]
             else:
                 if row.get("boundary_warning"):
-                    lines += [f"- **{row.get('model_name',row['model'])}: 충돌은 방어했지만 열린 경계·비다양체 연결이 남아 해석용으로 바로 사용할 수 없습니다.**"]
-                lines += ["",f"![충돌 방어 수정 전후 비교](images/complex-meshing/{row['model']}-post-fix.png)",""]
+                    lines += [f"- **{row.get('model_name',row['model'])}: 추가 검사 뒤에도 열린 경계·비다양체 연결이 남아 해석용으로 바로 사용할 수 없습니다.**"]
+                lines += ["",f"![검사 보완 전후 비교](images/complex-meshing/{row['model']}-post-fix.png)",""]
         return lines
 
     def write(self, models, rows, metadata, supplements=None):
@@ -940,7 +1041,7 @@ def main():
             if path.name.endswith((".request.json",".api-done.json")): continue
             row=json.loads(path.read_text())
             if row.get("method")=="source":continue
-            row["measurement_stage"]="after_degenerate_edge_guard"
+            row["measurement_stage"]="after_integrity_guard"
             row["measurement_batch"]=folder.name
             supplements.append(row)
     compare_original_geometry([r for r in rows if r["method"]=="source"]+supplements)
@@ -957,8 +1058,8 @@ def main():
             model=next(m for m in models if m.key==row["model"])
             source=next(r for r in rows if r["model"]==model.key and r["method"]=="source")
             before=next(r for r in rows if r["model"]==model.key and r["method"]==row["method"])
-            display=[source,dict(before,method="before-fix",method_title="수정 전 · 구조화 켬"),dict(row,method="after-fix",method_title="충돌 방어 수정 후 · 구조화 켬")]
-            renderer.render(model,display,"post-fix",stage="추가 확인 · 공식 90조건과 분리 · 실제 요소는 삭제·수정하지 않음")
+            display=[source,dict(before,method="before-fix",method_title="검사 보완 전"),dict(row,method="after-fix",method_title="검사 보완 후")]
+            renderer.render(model,display,"post-fix",stage="추가 확인 · 기존 비교와 분리 · 실제 요소는 삭제·수정하지 않음")
         args.output_directory.mkdir(parents=True,exist_ok=True)
         published=[]
         for row in rows:
