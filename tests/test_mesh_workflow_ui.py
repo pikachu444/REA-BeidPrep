@@ -11,6 +11,7 @@ from PySide6.QtWidgets import QApplication
 from caelab_prep.application import PrepSession
 from caelab_prep.ui.mesh_workflow import NewDocumentDialog, MeshCandidateDialog, SolverExportDialog, candidate_projection
 from test_mesh_candidates import real_candidate, synthetic_candidate, TETRAHEDRON, MeshCell
+from test_generated_solid_adoption import generated_solid
 
 pytestmark = pytest.mark.usefixtures("qt_widgets")
 
@@ -123,3 +124,98 @@ def test_cancel_generation_keeps_existing_model_and_reaps_worker(tmp_path):
     dialog.reject(); pump_until(dialog)
     assert entered and dialog.result is None and not dialog.isVisible()
     assert session.describe() == before
+
+
+@pytest.mark.parametrize("topology,expected", [
+    ("single", "single"), ("assembly", "conformal"), ("independent", "independent"),
+    ("auto", "conformal"),
+])
+def test_hybrid_topology_dispatch_is_explicit(topology, expected, monkeypatch, tmp_path):
+    from caelab_prep.application import hybrid_assembly, hybrid_hex_core
+    from caelab_prep.cae_core import PrepError
+
+    calls = []
+    def single(source, output, **options):
+        calls.append(("single", options))
+        if topology == "auto":
+            raise PrepError("hybrid_hex_core", "Expected one closed OCC solid.")
+        return "single"
+    def assembly(source, output, **options):
+        calls.append(("assembly", options))
+        return options.get("interface_policy", "conformal")
+    monkeypatch.setattr(hybrid_hex_core, "generate_hybrid_hex_core", single)
+    monkeypatch.setattr(hybrid_assembly, "generate_hybrid_assembly", assembly)
+    session, _, _ = setup_session(3)
+    dialog = MeshCandidateDialog(session, enable_viewport=False, initial_source_kind="hybrid_hex_core")
+    assert dialog.hybrid_topology.currentData() == "auto"
+    assert not dialog.allow_tet_fallback.isChecked()
+    dialog.source.setText(str(tmp_path / "source.step")); dialog.output.setText(str(tmp_path))
+    choose(dialog.hybrid_topology, topology)
+    dialog.show(); QApplication.processEvents()
+    assert dialog.hybrid_topology_note.isVisible() == (topology == "independent")
+    if topology == "independent":
+        assert "distinct nodes" in dialog.hybrid_topology_note.text()
+        assert "contacts are not defined" in dialog.hybrid_topology_note.text()
+    work = []
+    monkeypatch.setattr(dialog, "_start", lambda action: work.append(action))
+    QTest.mouseClick(dialog.generate_button, Qt.MouseButton.LeftButton)
+    assert len(work) == 1 and work[0]() == expected
+    assert calls[-1][1]["allow_tet_fallback"] is False
+    if topology != "independent":
+        assert all(options.get("interface_policy", "conformal") == "conformal" for _, options in calls)
+
+
+def test_auto_hybrid_never_retries_failed_conformal_as_independent(monkeypatch, tmp_path):
+    from caelab_prep.application import hybrid_assembly, hybrid_hex_core
+    from caelab_prep.cae_core import PrepError
+
+    calls = []
+    def single(*args, **options):
+        raise PrepError("hybrid_hex_core", "Expected one closed OCC solid.")
+    def assembly(*args, **options):
+        calls.append(options.get("interface_policy", "conformal"))
+        raise PrepError("hybrid_hex_core", "Conformal fragmentation changes the source bodies.")
+    monkeypatch.setattr(hybrid_hex_core, "generate_hybrid_hex_core", single)
+    monkeypatch.setattr(hybrid_assembly, "generate_hybrid_assembly", assembly)
+    session, _, _ = setup_session(3)
+    dialog = MeshCandidateDialog(session, enable_viewport=False, initial_source_kind="hybrid_hex_core")
+    dialog.source.setText(str(tmp_path / "source.step")); dialog.output.setText(str(tmp_path))
+    work = []
+    monkeypatch.setattr(dialog, "_start", lambda action: work.append(action))
+    dialog.generate()
+    with pytest.raises(PrepError, match="changes the source bodies"):
+        work[0]()
+    assert calls == ["conformal"]
+    assert dialog.hybrid_topology.currentData() == "auto"
+
+
+@pytest.mark.parametrize("generated_solid", ["independent_fallback"], indirect=True)
+def test_saved_independent_assembly_ui_preserves_policy_adoption_and_undo(generated_solid, tmp_path):
+    _, saved, candidate = generated_solid
+    session, material, section = setup_session(3)
+    before = session.describe()["revision"]
+    dialog = MeshCandidateDialog(session, enable_viewport=False)
+    dialog.show()
+    dialog.open_candidate(saved); pump_until(dialog)
+    assert session.describe()["revision"] == before
+    assert dialog.candidate == candidate
+    assert dialog.hybrid_topology.currentData() == "independent"
+    assert dialog.hybrid_topology_note.isVisible()
+    assert "contacts are not defined" in dialog.summary.text()
+    assert dialog.local_entity.count() == len(candidate.native.parts) + 1
+    dialog.apply_ui_language("ko")
+    assert dialog.hybrid_topology.currentData() == "independent"
+    assert "접촉을 정의하지 않습니다" in dialog.summary.text()
+    choose(dialog.material, material); choose(dialog.section, section)
+    QTest.mouseClick(dialog.adopt_button, Qt.MouseButton.LeftButton); pump_until(dialog)
+    assert dialog.result is not None, dialog.error.text()
+    assert len(dialog.result["part_id_map"]) == len(candidate.native.parts)
+    assert session.describe()["revision"] == before + 1
+    assert session.describe()["element_count"] == len(candidate.native.elements)
+    session.undo(); assert session.describe()["element_count"] == 0
+    session.redo()
+    project = tmp_path / "independent.caeprep"
+    session.save_project(project)
+    reopened = PrepSession(); reopened.open_project(project)
+    assert reopened.describe()["element_count"] == len(candidate.native.elements)
+    assert len([row for row in reopened.list_cards() if row["keyword"].startswith("/PART/")]) == 2

@@ -180,7 +180,37 @@ its different contract through this argument; it is never chosen silently.
     return result
 
 
-def assign_intervals(cands, lengths, h, fixed=None, *, edge_sizes=None):
+def curvature_intervals(edge, curvature_safety):
+    """Minimum automatic count before an explicit partition bypasses Netgen sizing.
+
+    Netgen's OCC sizing uses h = 1 / (curvature * curvaturesafety), but
+    GeometryEdge::Divide uses a supplied partition verbatim. Sample tangent
+    rotation on equal arc-length intervals to retain that curvature scale when
+    coordinating mapped sides. A curved edge always needs an interior point:
+    distinct arcs with the same endpoints must not both become one chord.
+    """
+    if not math.isfinite(curvature_safety) or curvature_safety < 0:
+        raise ValueError("Curvature safety must be finite and nonnegative.")
+    length = float(edge.mass)
+    chord = float(np.linalg.norm(_vector(edge.end) - _vector(edge.start)))
+    if not math.isfinite(length) or length <= 0 or not math.isfinite(chord):
+        raise ValueError("Automatic edge intervals require a finite positive curve length.")
+    if abs(length - chord) <= length * 1e-12:
+        return 1
+    sections = 20
+    normalized = np.r_[0., seed_parameters(edge, sections + 1), 1.]
+    first, last = map(float, edge.parameter_interval)
+    tangents = np.array([_vector(edge.Tangent(first + (last - first) * value)) for value in normalized])
+    norms = np.linalg.norm(tangents, axis=1)
+    if not np.isfinite(tangents).all() or np.any(norms <= 0):
+        raise ValueError("Automatic edge intervals require defined CAD curve tangents.")
+    tangents /= norms[:, None]
+    turns = np.arctan2(np.linalg.norm(np.cross(tangents[:-1], tangents[1:]), axis=1),
+                      np.einsum("ij,ij->i", tangents[:-1], tangents[1:]))
+    return max(2, int(math.ceil(float(turns.max()) * sections * curvature_safety)))
+
+
+def assign_intervals(cands, lengths, h, fixed=None, *, edge_sizes=None, minimum_counts=None):
     """Coordinate opposite edges while retaining every supplied fixed count.
 
 Returns edge counts used by accepted faces, accepted candidates, and rejected
@@ -189,6 +219,9 @@ count excludes that face from structured meshing instead of changing a seed.
 """
     fixed = fixed or {}
     edge_sizes=edge_sizes or {}
+    minimum_counts = minimum_counts or {}
+    if any(type(value) is not int or value < 1 for value in minimum_counts.values()):
+        raise ValueError("Minimum automatic edge counts must be positive integers.")
     if any(not math.isfinite(value) or value<=0 for value in edge_sizes.values()):
         raise ValueError('Local edge sizes must be positive and finite.')
     parents = {}
@@ -222,6 +255,10 @@ count excludes that face from structured meshing instead of changing a seed.
             sizes = [max(float(lengths[edge]), 1e-12) for edge in group]
             target=min(edge_sizes.get(edge,h) for edge in group)
             nominal = max(1, int(round(math.sqrt(min(sizes) * max(sizes)) / target)))
+        # Automatic counts may be raised across opposite/shared sides; caller
+        # supplied counts remain exact, and incompatible mapped faces are
+        # rejected below instead of silently changing those constraints.
+        nominal = max(nominal, max(minimum_counts.get(edge, 1) for edge in group))
         for edge in group:
             counts[edge] = int(fixed.get(edge, nominal))
     kept, rejected, used = [], {}, set()

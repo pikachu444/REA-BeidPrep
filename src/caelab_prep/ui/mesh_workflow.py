@@ -1077,10 +1077,14 @@ class MeshCandidateDialog(QDialog):
             ("Auto (single solid / conformal assembly)", "자동 (단일 솔리드 / 정합 어셈블리)", "auto"),
             ("Single closed solid", "단일 닫힌 솔리드", "single"),
             ("Conformal multi-solid assembly", "다중 솔리드 정합 어셈블리", "assembly"),
+            ("Independent multi-solid assembly", "다중 솔리드 독립 어셈블리", "independent"),
         ):
             self.hybrid_topology.addItem(ko_lbl if self._ko() else en_lbl, key)
         form.addRow("하이브리드 위상" if self._ko() else "Hybrid topology", self.hybrid_topology)
         self._hybrid_topology_label = form.labelForField(self.hybrid_topology)
+        self.hybrid_topology_note = QLabel()
+        self.hybrid_topology_note.setWordWrap(True)
+        form.addRow(self.hybrid_topology_note)
 
         self.core_size = NumericEdit(2.0, minimum=0)
         self.core_size.setPlaceholderText("양수 육면체 코어 간격" if self._ko() else "Positive core hex pitch")
@@ -1319,6 +1323,7 @@ class MeshCandidateDialog(QDialog):
             field.textChanged.connect(self._cad_inputs_changed)
         for field in (self.dimension, self.policy, self.hybrid_topology, self.source_unit):
             field.currentIndexChanged.connect(self._cad_inputs_changed)
+        self.hybrid_topology.currentIndexChanged.connect(self._source_controls)
         self.allow_tet_fallback.toggled.connect(self._cad_inputs_changed)
         for field in (self.material, self.section, self.length):
             field.currentIndexChanged.connect(self._invalidate_replacement)
@@ -1342,6 +1347,13 @@ class MeshCandidateDialog(QDialog):
 
     def _hybrid(self) -> bool:
         return self.source_kind.currentData() == "hybrid_hex_core"
+
+    def _independent_assembly_notice(self) -> str:
+        return (
+            "부품을 합치지 않고 별도 절점·영역으로 보존합니다. 부품 간 중첩을 제거하거나 접촉을 정의하지 않습니다."
+            if self._ko() else
+            "Parts remain separate, with distinct nodes and regions. Overlaps are not removed and contacts are not defined."
+        )
 
     def _revolved(self) -> bool:
         return self.source_kind.currentData() == "revolved_hex_sweep"
@@ -1414,6 +1426,7 @@ class MeshCandidateDialog(QDialog):
             self.hybrid_topology.setItemText(0, "자동 (단일 솔리드 / 정합 어셈블리)" if ko else "Auto (single solid / conformal assembly)")
             self.hybrid_topology.setItemText(1, "단일 닫힌 솔리드" if ko else "Single closed solid")
             self.hybrid_topology.setItemText(2, "다중 솔리드 정합 어셈블리" if ko else "Conformal multi-solid assembly")
+            self.hybrid_topology.setItemText(3, "다중 솔리드 독립 어셈블리" if ko else "Independent multi-solid assembly")
         self._source_kind_label.setText("소스 유형" if ko else "Source type")
         self.output_label.setText("후보 자산 폴더" if ko else "Candidate folder")
         self._source_unit_label.setText("CAD 좌표 단위" if ko else "CAD coordinate unit")
@@ -1749,6 +1762,8 @@ class MeshCandidateDialog(QDialog):
             widget.setVisible(hybrid)
             lbl.setVisible(hybrid)
         self.allow_tet_fallback.setVisible(hybrid)
+        self.hybrid_topology_note.setText(self._independent_assembly_notice())
+        self.hybrid_topology_note.setVisible(hybrid and self.hybrid_topology.currentData() == "independent")
         if hybrid or revolved:
             self._sync_source_unit_lock()
 
@@ -2246,6 +2261,8 @@ class MeshCandidateDialog(QDialog):
                 )
                 if topo == "assembly":
                     return generate_hybrid_assembly(source, output, **kwargs)
+                if topo == "independent":
+                    return generate_hybrid_assembly(source, output, interface_policy="independent", **kwargs)
                 if topo == "single":
                     return generate_hybrid_hex_core(source, output, **kwargs)
                 try:
@@ -2527,6 +2544,13 @@ class MeshCandidateDialog(QDialog):
         self.source_kind.blockSignals(True)
         self.source_kind.setCurrentIndex(self.source_kind.findData(target_kind))
         self.source_kind.blockSignals(False)
+        if hybrid:
+            topology = "single"
+            if isinstance(candidate, HybridAssemblyCandidate):
+                policy = candidate.report.get("preparation", {}).get("interface_policy", "conformal")
+                topology = "independent" if policy == "independent" else "assembly"
+            with QSignalBlocker(self.hybrid_topology):
+                self.hybrid_topology.setCurrentIndex(self.hybrid_topology.findData(topology))
         self._clear_divisions()
         self._source_controls()
         self.candidate = candidate
@@ -2567,6 +2591,8 @@ class MeshCandidateDialog(QDialog):
                     f"{node_cnt:,} nodes · {elem_cnt:,} 3D elements · {part_cnt:,} solid regions\n"
                     f"{mode_tag} · Units: {native.length_unit}.{fallback_note}"
                 )
+            if hybrid and self.hybrid_topology.currentData() == "independent":
+                self.summary.setText(self.summary.text() + "\n" + self._independent_assembly_notice())
 
             self.local_entity.clear()
             self.local_entity.addItem("선택된 항목 없음" if ko else "No part selected", None)

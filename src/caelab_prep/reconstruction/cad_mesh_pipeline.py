@@ -81,7 +81,7 @@ class CadSurfacePlan:
 
     def apply(self):
         from .surface_geometry import seed_parameters
-        from .structured_surface import classify_faces, assign_intervals
+        from .structured_surface import classify_faces, assign_intervals, curvature_intervals
 
         if self.request.get("locked_boundary") is not None:
             from caelab_prep.reconstruction.cad_boundary_constraints import recover_partitions
@@ -106,12 +106,17 @@ class CadSurfacePlan:
                 for side in candidate.sides:
                     for edge, _ in side.edges:
                         edge_sizes[edge] = min(edge_sizes.get(edge, local_size), local_size)
+            minimum_counts = {
+                edge: curvature_intervals(self.topology.complete.edges[edge], self.request["curvaturesafety"])
+                for edge in edge_sizes if str(edge) not in self.effective_seeds
+            }
             counts, self.candidates, rejected = assign_intervals(
                 self.candidates,
                 {i: float(e.mass) for i, e in enumerate(self.topology.complete.edges)},
                 self.request["size"],
                 fixed={int(key): seed["n_nodes"] - 1 for key, seed in self.effective_seeds.items()},
                 edge_sizes=edge_sizes,
+                minimum_counts=minimum_counts,
             )
             self.structured_reasons.update(rejected)
             for edge, count in counts.items():

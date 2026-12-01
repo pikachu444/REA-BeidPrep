@@ -357,6 +357,35 @@ def build_core(nodes, origin, pitch, cubes, faces):
 
 def audit_faces(nodes, cells, skin):
     require(len(nodes) == len(set(nodes.values())), "Coincident node IDs exist in the hybrid mesh.")
+    return _audit_face_topology(nodes, cells, skin)
+
+
+def audit_assembly_faces(nodes, parts, skin, *, interface_policy="conformal"):
+    """Keep the strict single-solid audit while respecting independent bodies.
+
+    Independent solids may occupy the same coordinates, but must never share
+    node IDs. Coincident IDs *within* a solid remain invalid. This does not
+    resolve physical overlap or create contact/tie conditions.
+    """
+    require(interface_policy in {"conformal", "independent"}, "Unknown hybrid assembly interface policy.")
+    combined = defaultdict(list)
+    assigned = set()
+    for solid, families in parts.items():
+        used = {node for cells in families.values() for cell in cells for node in cell}
+        require(used <= nodes.keys(), f"Solid {solid} references unknown assembly nodes.")
+        if interface_policy == "independent":
+            require(not (used & assigned), f"Independent solid {solid} shares node IDs with another solid.")
+            require(len(used) == len({nodes[node] for node in used}),
+                    f"Coincident node IDs exist within independent solid {solid}.")
+        assigned.update(used)
+        for family, cells in families.items():
+            combined[family].extend(cells)
+    if interface_policy == "conformal":
+        return audit_faces(nodes, combined, skin)
+    return _audit_face_topology(nodes, combined, skin)
+
+
+def _audit_face_topology(nodes, cells, skin):
     expected = {tuple(sorted(face)): face for face in skin}
     require(len(expected) == len(skin), "Prescribed CAD skin contains duplicate triangles.")
     owners = defaultdict(list)

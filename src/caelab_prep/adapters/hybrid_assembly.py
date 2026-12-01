@@ -1,14 +1,14 @@
-"""Conformal hybrid assemblies sharing one fragmented OCC surface triangulation."""
+"""Hybrid assemblies with explicit conformal or original independent topology."""
 from collections import defaultdict
 from itertools import chain
 from pathlib import Path
 
 from .gmsh_worker import _prepare_interfaces
-from .hybrid_hex_core_geometry import audit_faces, require, same_cycle
+from .hybrid_hex_core_geometry import audit_assembly_faces, require, same_cycle
 from .hybrid_hex_core_worker import _coordinates, generate_checked, mesh_solid, read_solid_skin
 
 
-def assemble(gmsh, part_results, all_skin_ids):
+def assemble(gmsh, part_results, all_skin_ids, *, interface_policy="conformal"):
     """Renumber only private nodes. Shared identifiers originate on the common CAD skin."""
     next_node = max(all_skin_ids) + 1
     nodes, faces, owners = {}, {}, defaultdict(list)
@@ -43,13 +43,11 @@ def assemble(gmsh, part_results, all_skin_ids):
                              for typ, _, rows in part["cells"]}
         reports[solid] = {key: part[key] for key in ("quality", "cad_volume", "mesh_volume",
                           "faceted_volume", "tet_algorithm", "face_audit", "fallback_reason", "core_audit")}
-    combined = defaultdict(list)
-    for typed in part_cells.values():
-        for typ, rows in typed.items():
-            combined[typ].extend(rows)
+        coordinates = [xyz for _, xyz in part["nodes"]]
+        reports[solid]["mesh_bbox"] = [min(p[axis] for p in coordinates) for axis in range(3)] + [
+            max(p[axis] for p in coordinates) for axis in range(3)]
     exterior = [tri for face, triangles in faces.items() if len(owners[face]) == 1 for tri in triangles]
-    require(len(nodes) == len(set(nodes.values())), "Unexpected coincident IDs in conformal hybrid assembly")
-    audit = audit_faces(nodes, combined, exterior)
+    audit = audit_assembly_faces(nodes, part_cells, exterior, interface_policy=interface_policy)
     model = gmsh.model
     model.add("hybrid-assembly")
     used, next_cell, blocks = set(), 1, []
@@ -75,12 +73,20 @@ def assemble(gmsh, part_results, all_skin_ids):
         model.setPhysicalName(3, model.addPhysicalGroup(3, [solid]), f"CAD solid {solid}")
     require(used == nodes.keys(), "Unused nodes in merged hybrid assembly")
     return dict(nodes=sorted(nodes.items()), blocks=blocks, parts=reports, face_audit=audit,
-                surfaces={tag: {"owners": owners[tag], "triangles": tris} for tag, tris in faces.items()})
+                surfaces={tag: {"owners": owners[tag], "triangles": tris} for tag, tris in faces.items()},
+                interface_checks={"policy": interface_policy,
+                    "shared_surface_count": sum(len(values) > 1 for values in owners.values()),
+                    "separate_nodes_at_coincident_coordinates": len(nodes) - len(set(nodes.values())),
+                    "independent_node_ids_verified": interface_policy == "independent",
+                    "overlap_resolution_performed": False,
+                    "contact_conditions_created": False})
 
 
 def generate_assembly(request):
     import gmsh
     source = Path(request["source"])
+    policy = request.get("interface_policy", "conformal")
+    require(policy in {"conformal", "independent"}, "Unknown hybrid assembly interface policy.")
     gmsh.initialize(readConfigFiles=False, interruptible=False)
     try:
         gmsh.option.setNumber("General.Terminal", 0)
@@ -94,7 +100,16 @@ def generate_assembly(request):
         model.add("assembly-cad")
         model.occ.importShapes(str(source), highestDimOnly=False)
         model.occ.synchronize()
-        preparation, closures = _prepare_interfaces(gmsh, "conformal", source.suffix.lower())
+        original = {tag: {"source_bbox": list(model.occ.getBoundingBox(3, tag)),
+                         "source_center_of_mass": list(model.occ.getCenterOfMass(3, tag)),
+                         "source_face_tags": sorted(abs(face) for dim, face in
+                             model.getBoundary([(3, tag)], oriented=False))}
+                    for _, tag in model.getEntities(3)}
+        preparation, closures = _prepare_interfaces(gmsh, policy, source.suffix.lower())
+        preparation["interface_policy"] = policy
+        preparation["independent_is_preflight_only"] = policy == "independent"
+        for mapping in preparation["source_volume_map"]:
+            mapping.update(original[mapping["source_backend_tag"]])
         solids = sorted(closures)
         require(solids, "Provide closed OCC solids for an assembly")
         owned = {s for closure in closures.values() for s in closure}
@@ -103,18 +118,36 @@ def generate_assembly(request):
         gmsh.option.setNumber("Mesh.MeshSizeMax", request["boundary_size"])
         gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 24)
         gmsh.option.setNumber("Mesh.Algorithm", 6)
-        generate_checked(gmsh, 2)
+        checkpoint, boundary = None, None
+        if request.get("boundary_checkpoint_root"):
+            from .hybrid_boundary_checkpoint import BoundaryCheckpoint
+            checkpoint = BoundaryCheckpoint(gmsh, source, request, preparation)
+            boundary = checkpoint.restore()
+        if boundary is None:
+            if checkpoint:
+                checkpoint.progress("boundary_meshing", solids=len(solids))
+            generate_checked(gmsh, 2)
+            if checkpoint:
+                boundary = checkpoint.save()
         all_ids = _coordinates(model).keys()
         def parts():
-            for solid in solids:
+            for index, solid in enumerate(solids, 1):
+                if checkpoint:
+                    checkpoint.progress("solid_meshing", solid=solid, ordinal=index, solids=len(solids))
                 model.setCurrent("assembly-cad")
                 part = mesh_solid(gmsh, read_solid_skin(gmsh, solid, request), request)
                 model.remove()
+                if checkpoint:
+                    checkpoint.progress("solid_completed", solid=solid, ordinal=index,
+                        solids=len(solids), quality=part["quality"], fallback_reason=part["fallback_reason"])
                 yield solid, part
-        result = assemble(gmsh, parts(), all_ids)
+        result = assemble(gmsh, parts(), all_ids, interface_policy=policy)
         output = Path(request["output_dir"]) / "mesh.msh"
         gmsh.write(str(output))
+        if checkpoint:
+            checkpoint.progress("assembly_completed", solids=len(solids))
         return {**result, "schema_version": 1, "backend_version": gmsh.__version__,
-                "mesh_path": str(output), "preparation": preparation}
+                "mesh_path": str(output), "preparation": preparation,
+                "boundary_checkpoint": boundary}
     finally:
         gmsh.finalize()
