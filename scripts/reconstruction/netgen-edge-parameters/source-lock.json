@@ -61,5 +61,13 @@
       "Edge.UniformParameters",
       "Edge.ArcLengthParameters"
     ]
-  }
+  },
+  "independent_runtime_patches": [
+    {
+      "path": "0010-occt-face-triangulation-diagnostics.patch",
+      "sha256": "0a1f9c36e01c1715f42fb6a28c5044cc4b63addc40a2d5635c8dc533872649b4",
+      "license": "LGPL-2.1",
+      "purpose": "Preserve failed CAD face and per-face OCCT wire status; no geometry repair or tolerance change."
+    }
+  ]
 }

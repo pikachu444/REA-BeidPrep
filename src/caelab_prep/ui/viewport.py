@@ -263,6 +263,8 @@ class MeshViewport(QWidget):
         self._renderer.GetActiveCamera().ParallelProjectionOn()
         self._offscreen_qpa = QGuiApplication.platformName() == "offscreen"
         if self._offscreen_qpa:
+            import weakref
+            owner_ref = weakref.ref(self)
             class _OffscreenSafeInteractor(QVTKRenderWindowInteractor):
                 def paintEngine(self_w):
                     return QWidget.paintEngine(self_w)
@@ -274,7 +276,8 @@ class MeshViewport(QWidget):
                     self_w._Iren.SetSize(w, h)
 
                 def paintEvent(self_w, ev):
-                    if not self._initialized:
+                    owner = owner_ref()
+                    if owner is None or not owner._initialized:
                         return
                     w = max(1, self_w.width())
                     h = max(1, self_w.height())
@@ -322,7 +325,7 @@ class MeshViewport(QWidget):
         self._orientation.SetOrientationMarker(self._axes)
         self._orientation.SetInteractor(self._widget)
         self._orientation.SetViewport(0.0, 0.0, 0.15, 0.19)
-        self._widget.AddObserver("LeftButtonPressEvent", self._on_pick, 1.0)
+        self._pick_observer = self._widget.AddObserver("LeftButtonPressEvent", self._on_pick, 1.0)
         if hasattr(vtk.vtkMapper, "SetResolveCoincidentTopologyToPolygonOffset"):
             vtk.vtkMapper.SetResolveCoincidentTopologyToPolygonOffset()
         self._mapper = vtk.vtkCompositePolyDataMapper()
@@ -1151,6 +1154,11 @@ class MeshViewport(QWidget):
             self._widget.GetRenderWindow().Render()
 
     def shutdown(self):
+        if self._pick_observer is not None:
+            # VTK owns this bound Python method independently of Qt parenting.
+            # Break that cycle before a closed viewport can retain its mesh.
+            self._widget.RemoveObserver(self._pick_observer)
+            self._pick_observer = None
         if self._error_observer is not None:
             self._output_window.RemoveObserver(self._error_observer)
             self._error_observer = None

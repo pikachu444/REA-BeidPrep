@@ -406,6 +406,7 @@ def export_fibre_model(
                 "failure_model": props["failure_model"],
                 "failure_reference_alignment": props["failure_reference_alignment"],
                 "failure_reference_spectrum": props["failure_reference_spectrum"],
+                "failure_reference_basis": props["failure_reference_basis"],
                 "failure_reference_source": props["failure_reference_source"],
                 "native_master_preparation": list(native_master.notes),
             }

@@ -4,6 +4,7 @@ restart inputs. INCLUDE paths remain cwd-relative. No BeidPrep source is include
 """
 from __future__ import annotations
 import hashlib
+import json
 import re
 from pathlib import Path, PurePosixPath
 
@@ -61,13 +62,13 @@ def _rad_includes(data: bytes, path: Path, *, included=False):
         relative = PurePosixPath(name)
         if not relative.parts or relative.is_absolute() or ".." in relative.parts or ":" in name:
             raise _RadIncludePathError(f"{path}:{index + 1}: 실행 폴더 안의 상대 INCLUDE만 지원합니다: {name}")
-        if relative.parts[0].casefold() in {".source", "results", "job.json", "job.log", "run.json", "starter.log", "engine.log", ".start-solver"}:
+        if relative.parts[0].casefold() in {".source", ".solver-model", "results", "job.json", "job.log", "run.json", "starter.log", "engine.log", ".start-solver"}:
             raise ValueError(f"{path}:{index + 1}: 실행 기록과 충돌하는 INCLUDE입니다: {name}")
         yield name, index + 1
 
 
 def snapshot_radioss_input(input_path: str | Path, run_dir: Path, check_cancelled=lambda: None,
-                          *, engine_inputs=(), restart_from=None, processes=1) -> dict:
+                          *, engine_inputs=(), restart_from=None, processes=1, solver_selection=None) -> dict:
     """Snapshot explicit fresh/continuation stages without rewriting source bytes."""
     root = Path(input_path).resolve()
     match = re.fullmatch(r"([^/\\\r\n\x00]+)_(\d{4})\.rad", root.name, re.I)
@@ -138,6 +139,45 @@ def snapshot_radioss_input(input_path: str | Path, run_dir: Path, check_cancelle
     for engine,stage in zip(engines,stages):
         visit(engine)
         stage["restart_letter"]=engine_restart_letter(files[engine]["data"],name,stage["run_number"])
+    from ...application.solver_capabilities import (requirement_for_selection, requirements_in_bytes,
+        validate_requirement, validate_pyramid_profile_decks)
+    requirement = requirement_for_selection(solver_selection) if solver_selection is not None else None
+    declared = [value for item in files.values() for value in requirements_in_bytes(item["data"])]
+    if declared and any(value != requirement for value in declared):
+        raise ValueError("이 모델이 요구하는 실험 Starter·Engine 프로필을 명시적으로 선택해야 합니다.")
+    previous = None
+    inherited_model = []
+    if first_number:
+        previous_folder = Path(restart_from).resolve() if restart_from else base
+        receipt = previous_folder / "run.json"
+        if receipt.is_file():
+            previous = json.loads(receipt.read_text())
+        previous_requirement = (previous or {}).get("solver_requirement")
+        if previous_requirement is not None:
+            validate_requirement(previous_requirement)
+            if previous_requirement != requirement:
+                raise ValueError("재시작은 이전 실행과 같은 실험 solver 프로필이 필요합니다.")
+        if requirement is not None:
+            if not previous or previous_requirement != requirement or previous.get("state") not in {"completed", "user_stopped"}:
+                raise ValueError("실험 solver 재시작에는 정상 완료/중지한 동일 프로필의 실행 기록이 필요합니다.")
+            model_files = (previous.get("snapshot") or {}).get("model_files")
+            if not isinstance(model_files, list) or not model_files:
+                raise ValueError("이전 실행의 검증된 구조 모델 사본이 없습니다.")
+            for item in model_files:
+                relative = PurePosixPath(item["source_copy"])
+                if relative.is_absolute() or ".." in relative.parts or relative.parts[0] != ".source":
+                    raise ValueError("이전 모델 사본의 경로가 잘못되었습니다.")
+                original = previous_folder / relative
+                check_cancelled()
+                data = original.read_bytes()
+                if original.is_symlink() or hashlib.sha256(data).hexdigest() != item["original_sha256"]:
+                    raise ValueError("이전 실행의 구조 모델 사본이 변경되었습니다.")
+                inherited_model.append((original, data, item["original_sha256"]))
+    physics_validation = None
+    if requirement is not None:
+        contents = [(item["execution_path"], item["data"]) for item in files.values()]
+        contents.extend((str(path), data) for path, data, _ in inherited_model)
+        physics_validation = validate_pyramid_profile_decks(contents)
     from .paths import ensure_snapshot_paths
     ensure_snapshot_paths(item['execution_path'] for item in files.values())
     owned_outputs={f'{name}.results.vtkhdf'.casefold(),f'{name}.results-cache.log'.casefold(),
@@ -171,9 +211,23 @@ def snapshot_radioss_input(input_path: str | Path, run_dir: Path, check_cancelle
                 for block in iter(lambda:original.read(1024*1024),b""):
                     check_cancelled();digest.update(block);saved.write(block);execution.write(block)
             if fingerprint(path)!=before:raise ValueError(f"수집 중 재시작 파일이 변경되었습니다: {path}")
+            if requirement is not None and (previous.get("artifacts", {}).get(filename) or {}).get("sha256") != digest.hexdigest():
+                raise ValueError("재시작 파일이 이전 실험 실행에서 저장한 파일과 다릅니다.")
             manifest.append({"source_path":str(path),"source_copy":source_copy,"execution_path":filename,"stat":before,
                              "original_sha256":digest.hexdigest(),"execution_sha256":digest.hexdigest(),"role":"restart"})
             restart_inputs.append(filename)
+    model_manifest = [dict(item) for item in manifest] if requirement is not None and not first_number else []
+    for index, (original, data, digest) in enumerate(inherited_model):
+        check_cancelled()
+        relative = f".solver-model/{index:06d}.rad"
+        source_copy = f".source/{len(manifest):06d}.rad"
+        for name_copy in (relative, source_copy):
+            target=run_dir/name_copy;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+        item={"source_path":str(original),"source_copy":source_copy,"execution_path":relative,
+              "original_sha256":digest,"execution_sha256":digest,"role":"solver_model"}
+        manifest.append(item);model_manifest.append(dict(item))
     return {"input_path": str(root), "solver_cwd": str(base), "input_revision": files[root]["sha"],
             "files": manifest, "includes": calls, "execution_input": root.name if first_number==0 else None,
-            "engine_input": engines[0].name,"engine_files":stages,"restart_inputs":restart_inputs,"run_name": name}
+            "engine_input": engines[0].name,"engine_files":stages,"restart_inputs":restart_inputs,"run_name": name,
+            "solver_requirement":requirement,"physics_validation":physics_validation,"model_files":model_manifest,
+            "parent_run_id":(previous or {}).get("id") if requirement is not None and first_number else None}

@@ -10,8 +10,9 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import ntpath
 import os
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import shlex
 import shutil
@@ -20,6 +21,8 @@ import tempfile
 import zipfile
 
 SCHEMA = "caelab-mesh-checkpoint/1"
+CONTINUATION_SCHEMA = "caelab-work-checkpoint/1"
+CONTENT_SCHEMA = "caelab-work-checkpoint/2"
 SURFACE_METHODS = ("source", "tri", "quad-dom", "quad-dom-structured", "quad-only", "quad-only-structured", "tet")
 HEX_METHODS = ("prepared_hex", "revolved_hex", "hybrid_hex")
 TERMINAL = {"generated", "partial_display", "failed", "rejected", "not_applicable", "timeout", "resource_limit", "unsupported"}
@@ -27,6 +30,8 @@ WORK_SUFFIXES = {".json", ".npz", ".msh", ".log", ".runtime-info", ".xao"}
 INPUT_SUFFIXES = {".step", ".stp", ".brep", ".brp"}
 REPORT_SUFFIXES = {".md", ".json", ".png", ".jpg", ".jpeg", ".pdf", ".csv"}
 MAX_FILES = 20000
+MAX_INDEX_BYTES = 32 * 1024**2
+MAX_CONTENT_INDEX_BYTES = 64 * 1024**2
 
 
 def json_bytes(value):
@@ -35,7 +40,7 @@ def json_bytes(value):
 
 def safe_member(name):
     path = PurePosixPath(name)
-    if (not name or "\\" in name or ":" in name or path.is_absolute()
+    if (not name or "\x00" in name or "\\" in name or ":" in name or path.is_absolute()
             or any(part in {"", ".", ".."} for part in name.split("/"))):
         raise ValueError(f"Unsafe archive path: {name!r}")
     return path
@@ -43,6 +48,48 @@ def safe_member(name):
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf8"))
+
+
+def sync_archive(path):
+    # Windows _commit/FlushFileBuffers requires a writable handle. Only the
+    # completed temporary ZIP is opened here; existing source archives are read-only.
+    with path.open("r+b") as stream:
+        os.fsync(stream.fileno())
+
+
+def windows_restore_paths(entries):
+    """Reject names that Windows would alias or interpret as devices, without renaming them."""
+    paths, spellings = set(), {}
+    for entry in entries:
+        name = entry["path"]
+        if any(part.endswith((" ", ".")) or PureWindowsPath(part).is_reserved()
+               or any(ord(char) < 32 or char in '<>"|?*' for char in part)
+               for part in name.split("/")):
+            raise ValueError(f"Archive path cannot be restored unchanged on Windows: {name!r}")
+        parts = name.split("/")
+        for end in range(1, len(parts) + 1):
+            prefix = "/".join(parts[:end])
+            key = ntpath.normcase(prefix)
+            if key in spellings and spellings[key] != prefix:
+                raise ValueError("Archive path components collide on Windows; no files were restored.")
+            spellings[key] = prefix
+        key = ntpath.normcase(name)
+        if key in paths:
+            raise ValueError("Archive paths collide on Windows; no files were restored.")
+        paths.add(key)
+    if any(str(parent) in paths for name in paths for parent in PureWindowsPath(name).parents):
+        raise ValueError("Archive file and directory paths collide on Windows.")
+
+
+def remove_restore_stage(stage):
+    def retry_readonly(function, path, error):
+        # Only our unpublished staging directory is removed. A Windows read-only
+        # file created from a valid archived mode must not mask a later failure.
+        if os.name != "nt" or not isinstance(error[1], PermissionError):
+            raise error[1]
+        os.chmod(path, stat.S_IREAD | stat.S_IWRITE)
+        function(path)
+    shutil.rmtree(stage, onerror=retry_readonly)
 
 
 def work_kind(folder):
@@ -269,8 +316,7 @@ def pack(output, *, works, manifests, reports=(), catalog=None, include_inputs=F
                 raise ValueError("Checkpoint metadata exceeds the selected uncompressed-size limit.")
             info = zipfile.ZipInfo("checkpoint.json", date_time=(1980, 1, 1, 0, 0, 0))
             archive.writestr(info, encoded_metadata)
-        with temporary.open("rb") as stream:
-            os.fsync(stream.fileno())
+        sync_archive(temporary)
         os.replace(temporary, output)
         return {"archive": str(output), "archive_bytes": output.stat().st_size, **metadata["summary"]}
     finally:
@@ -281,19 +327,40 @@ def inspect_archive(archive, max_bytes=1024**3):
     with zipfile.ZipFile(archive) as source:
         infos = source.infolist()
         names = [entry.filename for entry in infos]
-        if len(infos) > MAX_FILES + 1 or len(set(names)) != len(names):
+        # v2 adds one blob for the original index as well as its own index.
+        if len(infos) > MAX_FILES + 2 or len(set(names)) != len(names):
             raise ValueError("Checkpoint has too many or duplicate entries.")
         if sum(entry.file_size for entry in infos) > max_bytes:
             raise ValueError("Checkpoint exceeds the uncompressed-size limit.")
         for entry in infos:
+            # ZipInfo normalizes separators on Windows and truncates NULs.
+            # Validate the original central-directory name, not only its alias.
+            safe_member(entry.orig_filename)
+            if entry.orig_filename != entry.filename:
+                raise ValueError(f"Unsafe archive path was normalized: {entry.orig_filename!r}")
             safe_member(entry.filename)
             mode = entry.external_attr >> 16
-            if entry.is_dir() or stat.S_ISLNK(mode) or (stat.S_IFMT(mode) not in (0, stat.S_IFREG)):
+            if entry.is_dir() or stat.S_ISLNK(mode) or (stat.S_IFMT(mode) not in (0, stat.S_IFREG)) or entry.flag_bits & 1:
                 raise ValueError("Checkpoint entries must be regular files.")
-        if "checkpoint.json" not in names or source.getinfo("checkpoint.json").file_size > 32 * 1024**2:
+        if "checkpoint.json" not in names or source.getinfo("checkpoint.json").file_size > MAX_CONTENT_INDEX_BYTES:
             raise ValueError("Checkpoint index is missing or oversized.")
         metadata = json.loads(source.read("checkpoint.json"))
-        if metadata.get("schema") != SCHEMA:
+        if not isinstance(metadata, dict):
+            raise ValueError("Checkpoint index must be an object.")
+        if metadata.get("schema") == CONTENT_SCHEMA:
+            return inspect_content(source, metadata, max_bytes)
+        if source.getinfo("checkpoint.json").file_size > MAX_INDEX_BYTES:
+            raise ValueError("Checkpoint index is oversized.")
+        if len(infos) > MAX_FILES + 1:
+            raise ValueError("Checkpoint has too many entries.")
+        # Earlier continuation archives contain native diagnostic results and
+        # portable candidates, not the standard nine-option comparison layout.
+        # Recognize their original index without inventing comparison cases or
+        # rewriting measured paths, clocks and runtime identities.
+        if ("schema" not in metadata and metadata.get("schema_version") == 1
+                and metadata.get("state") == "in_progress_recovery_checkpoint"):
+            metadata = {**metadata, "schema": CONTINUATION_SCHEMA}
+        if metadata.get("schema") not in {SCHEMA, CONTINUATION_SCHEMA}:
             raise ValueError("Unsupported checkpoint schema.")
         entries = metadata["files"]
         if {entry["path"] for entry in entries} != set(names) - {"checkpoint.json"} or len(entries) != len(names) - 1:
@@ -303,6 +370,15 @@ def inspect_archive(archive, max_bytes=1024**3):
                 raise ValueError("Checkpoint entry size does not match its index.")
             if not re.fullmatch(r"[0-9a-f]{64}", entry.get("sha256", "")):
                 raise ValueError("Checkpoint entry has an invalid content digest.")
+        if metadata["schema"] == CONTINUATION_SCHEMA:
+            metadata["summary"] = {
+                "kind": "engineering_continuation", "files": len(entries),
+                "uncompressed_bytes": sum(entry["bytes"] for entry in entries),
+                "revision": metadata.get("revision"),
+                "published_checkpoint": metadata.get("published_checkpoint"),
+                "render_profile": "preserved_artifacts",
+            }
+            return metadata
         labels = set()
         for root in metadata["roots"]:
             label = root["label"]
@@ -324,6 +400,170 @@ def inspect_archive(archive, max_bytes=1024**3):
         return metadata
 
 
+def copy_verified(source, member, expected, output=None):
+    """CRC is checked by ZipFile; also check SHA and actual size with bounded RAM."""
+    digest = hashlib.sha256()
+    size = 0
+    with source.open(member) as stream:
+        while block := stream.read(1024 * 1024):
+            size += len(block)
+            if size > expected["bytes"]:
+                raise ValueError(f"Checkpoint payload is oversized: {member}")
+            digest.update(block)
+            if output is not None:
+                output.write(block)
+    if size != expected["bytes"] or digest.hexdigest() != expected["sha256"]:
+        raise ValueError(f"Checkpoint payload is damaged: {member}")
+
+
+def inspect_content(source, metadata, max_bytes):
+    origin = metadata.get("source_archive")
+    if (metadata.get("schema_version") != 2 or metadata.get("file_mode_source") != "source_zip_permission_bits"
+            or not isinstance(origin, dict) or type(origin.get("bytes")) is not int or origin["bytes"] <= 0
+            or not isinstance(origin.get("sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", origin["sha256"])):
+        raise ValueError("Content checkpoint has invalid source archive provenance.")
+    entries = metadata.get("files")
+    if not isinstance(entries, list) or not entries or len(entries) > MAX_FILES + 1:
+        raise ValueError("Content checkpoint has an invalid logical file count.")
+    paths, blobs, logical_bytes = {}, {}, 0
+    for entry in entries:
+        if not isinstance(entry, dict):
+            raise ValueError("Content checkpoint file entry must be an object.")
+        path, size, digest, mode = (entry.get(key) for key in ("path", "bytes", "sha256", "mode"))
+        if not isinstance(path, str):
+            raise ValueError("Content checkpoint file path must be a string.")
+        safe_member(path)
+        if path in paths or type(size) is not int or size < 0:
+            raise ValueError("Content checkpoint has duplicate paths or invalid sizes.")
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError("Content checkpoint has an invalid content digest.")
+        if type(mode) is not int or not 0 <= mode <= 0o777:
+            raise ValueError("Content checkpoint only supports regular file permission bits.")
+        blob = "blobs/" + digest
+        if entry.get("blob") != blob:
+            raise ValueError("Content checkpoint blob reference is not canonical.")
+        if blob in blobs and blobs[blob]["bytes"] != size:
+            raise ValueError("Content checkpoint aliases disagree about blob size.")
+        paths[path], blobs[blob] = entry, entry
+        logical_bytes += size
+    for path in paths:
+        if any(parent.as_posix() in paths for parent in PurePosixPath(path).parents):
+            raise ValueError("Content checkpoint file and directory paths conflict.")
+    if logical_bytes + source.getinfo("checkpoint.json").file_size > max_bytes:
+        raise ValueError("Checkpoint exceeds the logical restored-size limit.")
+    if set(source.namelist()) != set(blobs) | {"checkpoint.json"}:
+        raise ValueError("Content checkpoint has missing or unindexed blobs.")
+    for blob, entry in blobs.items():
+        if source.getinfo(blob).file_size != entry["bytes"]:
+            raise ValueError("Content checkpoint blob size does not match its index.")
+        copy_verified(source, blob, entry)
+    original = paths.get("checkpoint.json")
+    if original is None or original["bytes"] > MAX_INDEX_BYTES or metadata.get("source_manifest_sha256") != original["sha256"]:
+        raise ValueError("Content checkpoint has no valid original index.")
+    previous = json.loads(source.read(original["blob"]))
+    if not isinstance(previous, dict) or not (previous.get("schema") == CONTINUATION_SCHEMA or
+            ("schema" not in previous and previous.get("schema_version") == 1 and
+             previous.get("state") == "in_progress_recovery_checkpoint")):
+        raise ValueError("Content checkpoint original index is not a continuation archive.")
+    old_files = previous.get("files")
+    if not isinstance(old_files, list) or len(old_files) != len(paths) - 1:
+        raise ValueError("Content checkpoint does not preserve its original file inventory.")
+    old_paths = set()
+    for entry in old_files:
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+            raise ValueError("Content checkpoint original inventory is malformed.")
+        path = entry["path"]
+        if path in old_paths or path == "checkpoint.json" or path not in paths:
+            raise ValueError("Content checkpoint original inventory has duplicate or missing paths.")
+        old_paths.add(path)
+        if any(entry.get(key) != paths[path][key] for key in ("bytes", "sha256")):
+            raise ValueError("Content checkpoint does not match the original path contents.")
+    for key in ("revision", "state", "notes", "published_checkpoint"):
+        if metadata.get(key) != previous.get(key):
+            raise ValueError("Content checkpoint changed original provenance.")
+    metadata["summary"] = {
+        "kind": "engineering_continuation", "files": len(entries),
+        "source_payload_files": len(entries) - 1, "unique_blobs": len(blobs),
+        "uncompressed_bytes": logical_bytes, "revision": metadata.get("revision"),
+        "published_checkpoint": metadata.get("published_checkpoint"),
+        "render_profile": "preserved_artifacts", "payload_hashes_verified": True,
+    }
+    return metadata
+
+
+def compact_continuation(archive, output, *, max_bytes=1024**3, max_archive_bytes=None):
+    """Lossless continuation transport; an already-v2 input is copied exactly."""
+    archive, output = Path(archive).resolve(), Path(output).resolve()
+    if archive == output or output.exists():
+        raise ValueError("Compact into a new archive; existing data is never overwritten.")
+    before = archive.stat()
+    identity_fields = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns", "st_mode")
+    identity = tuple(getattr(before, key) for key in identity_fields)
+    metadata = inspect_archive(archive, max_bytes)
+    if metadata["schema"] not in {CONTINUATION_SCHEMA, CONTENT_SCHEMA}:
+        raise ValueError("Only continuation archives can be compacted.")
+    digest = hashlib.sha256()
+    with archive.open("rb") as stream:
+        while block := stream.read(1024 * 1024):
+            digest.update(block)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, name = tempfile.mkstemp(prefix=".checkpoint-compact-", suffix=".zip", dir=output.parent)
+    os.close(descriptor)
+    temporary = Path(name)
+    try:
+        if metadata["schema"] == CONTENT_SCHEMA:
+            shutil.copyfile(archive, temporary)
+            if max_archive_bytes is not None and temporary.stat().st_size > max_archive_bytes:
+                raise ValueError("Compacted checkpoint exceeds the compressed archive limit.")
+            checked = inspect_archive(temporary, max_bytes)
+            if tuple(getattr(archive.stat(), key) for key in identity_fields) != identity:
+                raise ValueError("Source archive changed during compaction.")
+            sync_archive(temporary)
+            os.link(temporary, output)  # Atomic no-replace publication; temporary is removed below.
+            return {"archive": str(output), "archive_bytes": output.stat().st_size,
+                    "source_archive": metadata["source_archive"], "already_compact": True, **checked["summary"]}
+        entries, written = [], set()
+        with zipfile.ZipFile(archive) as source, zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as target:
+            raw_index = source.read("checkpoint.json")
+            old_files = metadata["files"] + [{"path": "checkpoint.json", "bytes": len(raw_index),
+                                               "sha256": hashlib.sha256(raw_index).hexdigest()}]
+            for old in sorted(old_files, key=lambda row: row["path"]):
+                mode = stat.S_IMODE(source.getinfo(old["path"]).external_attr >> 16)
+                if mode & ~0o777:
+                    raise ValueError("Special file permission bits are not supported.")
+                blob = "blobs/" + old["sha256"]
+                entry = {key: old[key] for key in ("path", "bytes", "sha256")}
+                entry.update(blob=blob, mode=mode)
+                if blob not in written:
+                    info = zipfile.ZipInfo(blob, date_time=(1980, 1, 1, 0, 0, 0))
+                    info.compress_type = zipfile.ZIP_DEFLATED
+                    info._compresslevel = 6
+                    with target.open(info, "w", force_zip64=True) as stream:
+                        copy_verified(source, old["path"], entry, stream)
+                    written.add(blob)
+                else:
+                    # A damaged duplicate must not be hidden by an intact alias.
+                    copy_verified(source, old["path"], entry)
+                entries.append(entry)
+            compact = {key: value for key, value in metadata.items() if key not in {"schema", "schema_version", "files", "summary"}}
+            compact.update(schema=CONTENT_SCHEMA, schema_version=2, files=entries,
+                source_manifest_sha256=hashlib.sha256(raw_index).hexdigest(),
+                source_archive={"sha256": digest.hexdigest(), "bytes": before.st_size},
+                file_mode_source="source_zip_permission_bits")
+            target.writestr("checkpoint.json", json_bytes(compact))
+        if max_archive_bytes is not None and temporary.stat().st_size > max_archive_bytes:
+            raise ValueError("Compacted checkpoint exceeds the compressed archive limit.")
+        checked = inspect_archive(temporary, max_bytes)
+        if tuple(getattr(archive.stat(), key) for key in identity_fields) != identity:
+            raise ValueError("Source archive changed during compaction.")
+        sync_archive(temporary)
+        os.link(temporary, output)  # No existing file can be overwritten, including a publication race.
+        return {"archive": str(output), "archive_bytes": output.stat().st_size,
+                "source_archive": compact["source_archive"], **checked["summary"]}
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def relocated(value, mapping):
     """Only archived file paths move; runtime, identity and measured clocks stay."""
     if isinstance(value, str):
@@ -337,6 +577,8 @@ def relocated(value, mapping):
 
 def restore(archive, destination, *, max_bytes=1024**3):
     metadata = inspect_archive(archive, max_bytes)
+    if os.name == "nt":
+        windows_restore_paths(metadata["files"])
     destination = Path(destination).expanduser().absolute()
     if destination.exists() or destination.is_symlink():
         raise ValueError("Restore into a new directory; existing data is never overwritten.")
@@ -347,13 +589,37 @@ def restore(archive, destination, *, max_bytes=1024**3):
             for entry in metadata["files"]:
                 target = stage / "original" / entry["path"]
                 target.parent.mkdir(parents=True, exist_ok=True)
-                digest = hashlib.sha256()
-                with source.open(entry["path"]) as stream, target.open("xb") as output:
-                    while block := stream.read(1024 * 1024):
-                        digest.update(block)
-                        output.write(block)
-                if digest.hexdigest() != entry["sha256"]:
-                    raise ValueError(f"Checkpoint payload is damaged: {entry['path']}")
+                member = entry["blob"] if metadata["schema"] == CONTENT_SCHEMA else entry["path"]
+                with target.open("xb") as output:
+                    copy_verified(source, member, entry, output)
+                if metadata["schema"] == CONTENT_SCHEMA:
+                    # POSIX applies all nine permission bits. Windows applies
+                    # S_IWRITE (owner write) as its read-only file attribute.
+                    target.chmod(entry["mode"])
+        if metadata["schema"] in {CONTINUATION_SCHEMA, CONTENT_SCHEMA}:
+            recovery = {
+                "schema": metadata["schema"], "summary": metadata["summary"],
+                "original_files": "original/", "render_only_files": None,
+                "render_command": None,
+                "notes": metadata.get("notes", []),
+                "instruction": (
+                    "Original bytes and measurement metadata are preserved under original/. "
+                    "Open complete portable candidate packages with their documented application entry point. "
+                    "Use the matching report-specific render script for saved arrays; no mesher, solver, "
+                    "automatic code execution or standard nine-option report is started. "
+                    "Historical absolute paths are not rewritten. Resume into a new work directory; "
+                    "select restored CAD/cache/runtime locations explicitly."
+                ),
+            }
+            if metadata["schema"] == CONTENT_SCHEMA:
+                recovery["file_permissions"] = {
+                    "recorded": "source_zip_permission_bits",
+                    "applied": "windows_readonly_from_owner_write_bit" if os.name == "nt" else "posix_mode_bits",
+                }
+            (stage / "checkpoint.json").write_bytes(json_bytes(metadata))
+            (stage / "recovery.json").write_bytes(json_bytes(recovery))
+            os.rename(stage, destination)
+            return {"directory": str(destination), **recovery}
         mapping = {entry["original_path"]: str(destination / "render" / entry["path"]) for entry in metadata["files"]}
         mapping.update({old: str(destination / "render" / member) for old, member in metadata.get("path_aliases", {}).items()})
         incomplete = {row["result"] for row in metadata["cases"] if row["state"] != "complete" and row["result"]}
@@ -402,7 +668,7 @@ def restore(archive, destination, *, max_bytes=1024**3):
         os.rename(stage, destination)
         return {"directory": str(destination), **recovery}
     except BaseException:
-        shutil.rmtree(stage)
+        remove_restore_stage(stage)
         raise
 
 
@@ -418,16 +684,22 @@ def main():
     packing.add_argument("--catalog", type=Path)
     packing.add_argument("--include-inputs", action="store_true", help="Also include explicitly referenced public/user-authorized CAD inputs")
     packing.add_argument("--output", type=Path, required=True)
+    compacting = commands.add_parser("compact", help="Deduplicate an existing continuation v1 archive without changing its files")
+    compacting.add_argument("archive", type=Path)
+    compacting.add_argument("--output", type=Path, required=True)
+    compacting.add_argument("--max-archive-mib", type=int, help="Optional compressed output limit, separate from the logical restore limit")
     for name in ("inspect", "restore"):
         sub = commands.add_parser(name)
         sub.add_argument("archive", type=Path)
         if name == "restore":
             sub.add_argument("--destination", type=Path, required=True)
-    for sub in (packing, *[commands.choices[name] for name in ("inspect", "restore")]):
+    for sub in (packing, compacting, *[commands.choices[name] for name in ("inspect", "restore")]):
         sub.add_argument("--max-mib", type=int, default=1024)
     args = parser.parse_args()
     if args.max_mib <= 0:
         parser.error("--max-mib must be positive")
+    if args.command == "compact" and args.max_archive_mib is not None and args.max_archive_mib <= 0:
+        parser.error("--max-archive-mib must be positive")
     try:
         if args.command == "pack":
             supplemental = [label_path(value) for value in args.supplemental_work]
@@ -435,9 +707,12 @@ def main():
                           supplemental_labels=[label for label, _ in supplemental], manifests=args.manifest,
                           reports=args.report, catalog=args.catalog, include_inputs=args.include_inputs,
                           max_bytes=args.max_mib * 1024**2)
+        elif args.command == "compact":
+            result = compact_continuation(args.archive, args.output, max_bytes=args.max_mib * 1024**2,
+                max_archive_bytes=None if args.max_archive_mib is None else args.max_archive_mib * 1024**2)
         elif args.command == "inspect":
             data = inspect_archive(args.archive, args.max_mib * 1024**2)
-            result = {"schema": data["schema"], "summary": data["summary"], "cases": data["cases"]}
+            result = {"schema": data["schema"], "summary": data["summary"], "cases": data.get("cases", [])}
         else:
             result = restore(args.archive, args.destination, max_bytes=args.max_mib * 1024**2)
     except (ValueError, OSError, zipfile.BadZipFile) as exc:

@@ -271,10 +271,10 @@ class AnalysisCaseCommands:
             return {"case": case, "units": units, **times,
                     "inactive_condition_ids": [item for item in conditions if item not in case["condition_ids"]]}
 
-    def export_analysis_case(self, path, case_id=None, *, expected_revision=None, expected_document_id=None):
+    def export_analysis_case(self, path, case_id=None, *, expected_revision=None, expected_document_id=None, solver_selection=None):
         with self._lock:
             self._check_model_edit(expected_revision, expected_document_id)
             checked = self.validate_analysis_case(case_id)
             result = self.export_solver_inputs(path, checked["end_time"], checked["output_interval"],
-                                              _inactive_condition_ids=checked["inactive_condition_ids"])
+                                              _inactive_condition_ids=checked["inactive_condition_ids"], solver_selection=solver_selection)
             return {**result, "analysis_case": checked["case"], "inactive_condition_ids": checked["inactive_condition_ids"]}

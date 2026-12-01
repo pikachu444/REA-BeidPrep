@@ -1,5 +1,6 @@
 """Real generated solids cross GUI-independent admission and native persistence."""
 from dataclasses import replace
+from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
@@ -37,7 +38,7 @@ def _assembly_source(path):
     return path
 
 
-@pytest.fixture(scope="module", params=["revolved", "tet_fallback", "assembly_fallback"])
+@pytest.fixture(scope="module", params=["revolved", "tet_fallback", "assembly_fallback", "independent_fallback"])
 def generated_solid(request, tmp_path_factory):
     pytest.importorskip("gmsh")
     folder = tmp_path_factory.mktemp(request.param)
@@ -56,8 +57,9 @@ def generated_solid(request, tmp_path_factory):
         else:
             source = _assembly_source(folder / "plates.brep")
             generator, size = generate_hybrid_assembly, 1.4
+        options = {"interface_policy": "independent"} if request.param == "independent_fallback" else {}
         candidate = generator(source, folder / "assets", length_unit="mm", core_size=100.,
-                              boundary_size=size, allow_tet_fallback=True)
+                              boundary_size=size, allow_tet_fallback=True, **options)
         assert {cell.element_type for cell in candidate.native.elements} == {4}
         saved = candidate.report_path
     return source, saved, candidate
@@ -139,6 +141,93 @@ def test_recover_adopt_once_undo_redo_reopen_new_process_and_export(generated_so
         reopened.export_rad(source)
     assert error.value.code == "source_overwrite"
     assert all(Path(path).read_bytes() == content for path, content in original.items())
+
+
+@pytest.mark.parametrize("generated_solid", ["independent_fallback"], indirect=True)
+def test_independent_assembly_preserves_coincident_nodes_and_part_ownership(generated_solid):
+    _, saved, candidate = generated_solid
+    recovered = read_generated_solid_candidate(saved)
+    assert recovered.report["preparation"]["interface_policy"] == "independent"
+    mapping = recovered.report["preparation"]["source_volume_map"]
+    assert len(mapping) == len(recovered.native.parts) == 2
+    assert len({row["source_backend_tag"] for row in mapping}) == 2
+    assert {row["backend_tag"] for row in mapping} == {int(tag) for tag in recovered.report["parts"]}
+    nodes = {node.id: node.xyz for node in recovered.native.nodes}
+    part_nodes = [{node for cell in recovered.native.elements if cell.part_uuid == part.uuid
+                   for node in cell.node_ids} for part in recovered.native.parts]
+    assert part_nodes[0].isdisjoint(part_nodes[1])
+    coincident = {nodes[node] for node in part_nodes[0]} & {nodes[node] for node in part_nodes[1]}
+    assert coincident, "The touching plates must exercise equal coordinates with separate node IDs."
+    for used in part_nodes:
+        assert len(used) == len({nodes[node] for node in used})
+    session, material, prop = _session(recovered.native)
+    adopted = session.adopt_mesh_candidate(recovered.native, material_id=material, property_id=prop)
+    assert len(adopted["part_id_map"]) == 2
+    assert len(set(adopted["node_id_map"].values())) == len(nodes)
+
+
+@pytest.mark.parametrize("generated_solid", ["independent_fallback"], indirect=True)
+@pytest.mark.parametrize("policy", ["conformal", "unknown", None])
+def test_saved_assembly_cannot_change_its_interface_policy(generated_solid, policy, tmp_path):
+    _, saved, _ = generated_solid
+    folder = tmp_path / "altered-report"
+    shutil.copytree(saved.parent, folder)
+    path = folder / saved.name
+    report = json.loads(path.read_text())
+    report["preparation"]["interface_policy"] = policy
+    path.write_text(json.dumps(report))
+    with pytest.raises(PrepError, match="interface policies"):
+        read_generated_solid_candidate(path)
+
+
+@pytest.mark.parametrize("generated_solid", ["independent_fallback"], indirect=True)
+@pytest.mark.parametrize("change,message", [
+    ("operation", "topology was changed"),
+    ("swapped_sources", "original CAD face ownership"),
+    ("source_faces", "original CAD face ownership"),
+    ("source_volume", "exact CAD volume"),
+])
+def test_saved_independent_assembly_rechecks_original_body_preservation(
+        generated_solid, change, message, tmp_path):
+    _, saved, _ = generated_solid
+    folder = tmp_path / "altered-source-record"
+    shutil.copytree(saved.parent, folder)
+    path = folder / saved.name
+    report = json.loads(path.read_text())
+    preparation = report["preparation"]
+    first, second = preparation["source_volume_map"]
+    if change == "operation":
+        preparation["operation"] = "occ.fragment"
+    elif change == "swapped_sources":
+        first["source_backend_tag"], second["source_backend_tag"] = (
+            second["source_backend_tag"], first["source_backend_tag"])
+    elif change == "source_faces":
+        first["source_face_tags"] = []
+    else:
+        first["source_volume"] = 12345.
+    path.write_text(json.dumps(report))
+    with pytest.raises(PrepError, match=message):
+        read_generated_solid_candidate(path)
+
+
+@pytest.mark.parametrize("generated_solid", ["assembly_fallback"], indirect=True)
+def test_legacy_assembly_without_policy_remains_conformal(generated_solid, tmp_path):
+    _, saved, candidate = generated_solid
+    folder = tmp_path / "legacy-conformal"
+    shutil.copytree(saved.parent, folder)
+    request_path = folder / "request.json"
+    request = json.loads(request_path.read_text())
+    request.pop("interface_policy")
+    request_path.write_text(json.dumps(request))
+    report_path = folder / saved.name
+    report = json.loads(report_path.read_text())
+    report["preparation"].pop("interface_policy")
+    report["assets"]["request"]["sha256"] = sha256(request_path.read_bytes()).hexdigest()
+    report_path.write_text(json.dumps(report))
+    recovered = read_generated_solid_candidate(report_path)
+    assert recovered.native.nodes == candidate.native.nodes
+    assert recovered.native.elements == candidate.native.elements
+    assert recovered.native.parts == candidate.native.parts
 
 
 def test_forged_geometry_ownership_and_coordinate_loss_are_atomic(generated_solid, monkeypatch):

@@ -1,4 +1,4 @@
-# Public OCCT edge parameter bindings
+# Public OCCT edge parameter bindings and failure diagnostics
 
 The independent patch exposes two public OCCT routines on the public Netgen
 `Edge` class. `UniformParameters(node_count)` calls `GCPnts_UniformAbscissa`;
@@ -7,8 +7,16 @@ interior parameters normalized to the underlying CAD curve's parameter range.
 The wrappers contain no recovered application implementation.
 
 `source-lock.json` pins Netgen v6.2.2608, its eight publicly released mesh
-patches, and this ninth patch by commit and SHA-256. Netgen's LGPL-2.1 license
-is included. The new wrapper is supplied under the same license.
+patches, the ninth edge wrapper, and the independent tenth diagnostic patch.
+Netgen's LGPL-2.1 license is included; both independent patches use the same license.
+
+Patch 0010 retains the failed face and OCCT wire status when display
+triangulation cannot supply curvature sizing. It probes only the missing face,
+because the shape-wide status combines all faces. It does not heal CAD, change
+tolerances, disable curvature sizing, or omit the failed face. The application
+maps the native one-based number through the selected geometry to the original
+zero-based CAD face ID. Existing runtimes without patch 0010 still supply the
+face ID, but no particular wire cause is inferred from the old generic error.
 
 From a Linux shell with Python 3.12, git, a C++ compiler and zlib headers:
 
@@ -22,7 +30,8 @@ directory, verifies patch checksums, applies patches, and builds and installs
 with two compiler jobs. It records the resulting binary hashes. A separate
 application test environment needs the project's test dependencies.
 
-The checked-in `build-record.json` records the executed build. OCCT 7.8.1 was
+The checked-in `build-record.json` is the earlier nine-patch build record; it
+does not record the later diagnostic patch. OCCT 7.8.1 was
 compared with an unchanged original PythonOCC 7.7.2 numerical oracle: all 27
 line, circular arc and nonuniform Bezier seed cases matched within 2e-12 in
 parameters and XYZ. Maximum parameter error was 1.6653345369377348e-16.

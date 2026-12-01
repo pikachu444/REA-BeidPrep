@@ -4,6 +4,7 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import threading
+import weakref
 from uuid import uuid4
 import numpy as np
 from PySide6.QtCore import QObject, QRunnable, QSignalBlocker, QThreadPool, QTimer, Qt, Signal
@@ -11,7 +12,7 @@ from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (QCheckBox,QComboBox,QDialog,QDoubleSpinBox,QFileDialog,QFormLayout,
     QHBoxLayout,QLabel,QLineEdit,QPushButton,QSpinBox,QSplitter,QTableWidget,
     QTableWidgetItem,QVBoxLayout,QWidget)
-from ..reconstruction.cad_meshing import mesh_cad
+from ..reconstruction.cad_meshing import CadMeshingError, mesh_cad
 from ..reconstruction.cad_mesh_archive import CadMeshArchive
 from ..reconstruction.adoption import adopt_generated_parts, PROPERTY_FAMILIES_BY_DIMENSION
 from .viewport import MeshViewport
@@ -30,7 +31,7 @@ class _MeshTask(QRunnable):
             from ..reconstruction.cad_mesh_quality import inspect_cad_surface_quality
             self.quality_summary=inspect_cad_surface_quality(result,cancel=self.cancel)
             self.signals.finished.emit(result,None)
-        except Exception as exc:self.signals.finished.emit(None,str(exc))
+        except Exception as exc:self.signals.finished.emit(None,exc if isinstance(exc,CadMeshingError) else str(exc))
         finally:self.completed.set()
 
 
@@ -64,6 +65,9 @@ class CadMeshingDialog(NativeDialog):
         super().__init__(host);self.host=host;self.session=host.session;self.mesh=None;self.quality_summary=None;self.task=None;self.cancel_event=threading.Event();self._closing=False
         self._pending_replacement=None;self._replacement_parts={};self._candidate_options=None
         self._saved_candidate=False;self._saved_replacement_signature=None
+        self._failure_details=None
+        self._failure_location=None
+        self.finished.connect(self._clear_failed_face_bounds)
         self.generation_id=0;self.generation_state='idle';self._generation_invalidated=False
         self.cad_metadata=deepcopy(cad_metadata or {})
         self.cad_uid=cad_uid
@@ -91,7 +95,7 @@ class CadMeshingDialog(NativeDialog):
         self.grading=QDoubleSpinBox();self.grading.setDecimals(4);self.grading.setRange(.0001,1);self.grading.setValue(.3);form.addRow('Mesh grading',self.grading)
         self.curvature=QDoubleSpinBox();self.curvature.setRange(.01,1e6);self.curvature.setValue(2);form.addRow('Curvature safety',self.curvature)
         self.segments=QDoubleSpinBox();self.segments.setRange(.01,1e6);self.segments.setValue(1);form.addRow('Segments per edge',self.segments)
-        self.threads=QSpinBox();self.threads.setRange(1,1024);form.addRow('Face threads',self.threads)
+        self.threads=QSpinBox();self.threads.setRange(1,1024);form.addRow('Mesher threads',self.threads)
         self.local_sizes=QLineEdit();self.local_sizes.setPlaceholderText('0: 0.5, 2: 1.0');form.addRow('Local face sizes (zero-based)',self.local_sizes)
         self.unit=QComboBox();self.unit.addItems(['mm','m','cm','um','in']);units=self.session._model_resource(None).unit_context().get('global') or {}
         self.unit.setCurrentText('mm');form.addRow('Imported geometry unit',self.unit)
@@ -110,6 +114,9 @@ class CadMeshingDialog(NativeDialog):
         self.generate.clicked.connect(self.start);self.cancel.clicked.connect(self.cancel_event.set)
         self.open_button=QPushButton('Open saved mesh…');self.open_button.setObjectName('cad.mesh.open_saved')
         layout.addWidget(self.open_button);self.open_button.clicked.connect(lambda:self.open_saved_mesh())
+        self.tet_hex_button=QPushButton('Tet4 → Hex8 subdivision…');self.tet_hex_button.setObjectName('cad.mesh.tet_to_hex')
+        self.tet_hex_button.setToolTip('Explicitly subdivide the complete linear Tet4 candidate. Four Hex8 per Tet; no CAD fitting or quality improvement.')
+        layout.addWidget(self.tet_hex_button);self.tet_hex_button.clicked.connect(self.open_tet_hex_conversion)
         self.replacement_bar=QWidget();review_layout=QVBoxLayout(self.replacement_bar);review_layout.setContentsMargins(0,0,0,0)
         self.replacement_note=QLabel();self.replacement_note.setWordWrap(True);review_layout.addWidget(self.replacement_note)
         review_buttons=QHBoxLayout();review_layout.addLayout(review_buttons)
@@ -126,6 +133,10 @@ class CadMeshingDialog(NativeDialog):
         self.quality_warning.setTextInteractionFlags(Qt.TextSelectableByMouse)
         outer.addWidget(self.quality_warning);self.quality_warning.hide()
         self.status=QLabel('Choose CAD geometry and element size. Surface and solid identities are retained.');self.status.setWordWrap(True);outer.addWidget(self.status)
+        self.status.setTextFormat(Qt.PlainText);self.status.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.failure_select=QPushButton('Locate failed CAD faces');self.failure_select.setObjectName('cad.mesh.select_failed_faces')
+        self.failure_select.setToolTip('Select in the same exact CAD body and show its CAD bounds. Bounds are not a face mesh or a repair.')
+        self.failure_select.hide();outer.addWidget(self.failure_select);self.failure_select.clicked.connect(self._select_failed_faces)
         self.grouping.currentIndexChanged.connect(self._populate)
         self.operation.currentIndexChanged.connect(self._operation_changed)
         for control in (self.source,self.dimension,self.surface_mode,self.structured,self.faces,self.seeds,self.size,self.grading,self.curvature,self.segments,self.threads,self.local_sizes,self.unit):
@@ -195,11 +206,26 @@ class CadMeshingDialog(NativeDialog):
             not (self._saved_candidate and self._replacement_parts and self._saved_replacement_signature is None) and
             (self.mesh.report.get('thickness_mapping') or {}).get('adoptable',True))
         self.save_button.setEnabled(self.mesh is not None and self.task is None)
+        # A complete saved conversion is sufficient for recovery. Opening its
+        # dialog must not require loading or regenerating a Tet candidate first.
+        self.tet_hex_button.setEnabled(self.task is None)
+
+    def open_tet_hex_conversion(self):
+        if self.task is not None:return
+        from .reconstruction_tet_hex import TetHexConversionDialog
+        archive=(CadMeshArchive(self.mesh,self._candidate_options)
+                 if self.mesh is not None and self.mesh.dimension==3 and self._stamp()==self.stamp else None)
+        self.tet_hex_dialog=TetHexConversionDialog(self.host,archive,parent=self,
+                                                  enable_preview=self.viewport is not None)
+        self.tet_hex_dialog.adopted.connect(self.adopted.emit)
+        self.tet_hex_dialog.show()
 
     def _set_generation_state(self,state):
         self.generation_state=state;self.generation_state_changed.emit()
 
     def _invalidate(self,*_):
+        self._clear_failed_face_bounds()
+        self._failure_details=None;self.failure_select.hide()
         active=self.generation_state in {'awaiting_review','running','candidate'}
         if self.task is not None:self.cancel_event.set();self._generation_invalidated=True
         self._pending_replacement=None;self._replacement_parts={};self.replacement_bar.hide()
@@ -223,9 +249,11 @@ class CadMeshingDialog(NativeDialog):
         self._start_archive_task(path)
 
     def _start_archive_task(self,path,archive=None):
+        self._clear_failed_face_bounds()
+        self._failure_details=None;self.failure_select.hide()
         self.cancel_event.clear();self._generation_invalidated=False;self.generation_id+=1
         self.task=_ArchiveTask(path,self.cancel_event,self._stamp(),archive)
-        task=self.task;task.signals.finished.connect(lambda result,error,task=task:self._finished(result,error,task))
+        task=self.task;self._connect_task_completion(task)
         QThreadPool.globalInstance().start(task)
         self.status.setText('Saving a complete CAD mesh package…' if archive else 'Reading and checking the saved CAD mesh…')
         self._buttons();self._set_generation_state('running')
@@ -417,6 +445,8 @@ class CadMeshingDialog(NativeDialog):
         try:
             if self.task is not None:return
             if confirmed is None:
+                self._clear_failed_face_bounds()
+                self._failure_details=None;self.failure_select.hide()
                 self.quality_summary=None;self._show_quality()
                 self.generation_id+=1;self._generation_invalidated=False
                 self._pending_replacement=None;self.replacement_bar.hide()
@@ -443,23 +473,34 @@ class CadMeshingDialog(NativeDialog):
             worker_options=dict(options)
             if review and review['boundary'] is not None:worker_options['locked_boundary']=review['boundary']
             self.mesh=None;self._candidate_options=None;self.quality_summary=None;self.quality_warning.clear();self.quality_warning.hide();self.stamp=self._stamp();self.cancel_event.clear();self.task=_MeshTask(self.source.text(),worker_options,self.cancel_event)
-            task=self.task;task.signals.finished.connect(lambda result,error,task=task:self._finished(result,error,task))
+            task=self.task;self._connect_task_completion(task)
             QThreadPool.globalInstance().start(task)
             self.status.setText('Generating a CAD-conforming analysis mesh…');self._buttons();self._set_generation_state('running')
         except Exception as exc:
             self.task=None;self.status.setText(str(exc));self._buttons();self._set_generation_state('failed')
 
+    def _connect_task_completion(self,task):
+        task.completion_slot=lambda result,error:self._finished(result,error,task)
+        task.signals.finished.connect(task.completion_slot)
+
     def _finished(self,result,error,task=None):
         task=task or self.task
         if task is not None and not task.completed.is_set():
             QTimer.singleShot(0,lambda:self._finished(result,error,task));return
+        if getattr(task,'completion_slot',None) is not None:
+            # Qt owns the lambda until disconnected. The lambda in turn owns
+            # this dialog and the task, so a finished worker would otherwise
+            # retain a closed dialog's entire Python/VTK mesh indefinitely.
+            task.signals.finished.disconnect(task.completion_slot)
+            task.completion_slot=None
         if task is not self.task:return
         self.task=None
         if self._closing:self._set_generation_state('cancelled');super().reject();return
         if self.cancel_event.is_set():
             self.status.setText('Mesh controls changed during generation. Generate a new preview.' if self._generation_invalidated else 'CAD meshing cancelled.');self._buttons()
             self._set_generation_state('stale' if self._generation_invalidated else 'cancelled');return
-        if error:self.status.setText(error);self._buttons();self._set_generation_state('failed');return
+        if error:
+            self._show_failure(error);self._buttons();self._set_generation_state('failed');return
         if isinstance(task,_ArchiveTask) and task.operation=='save':
             self.status.setText(f'Saved CAD mesh package: {result}');self._buttons()
             self._set_generation_state('candidate' if self.mesh is not None else 'idle');return
@@ -482,6 +523,114 @@ class CadMeshingDialog(NativeDialog):
             else:self.mesh=None;self._candidate_options=None;self.quality_summary=None;self._show_quality()
             self.status.setText(str(exc));self._buttons();self._set_generation_state('failed');return
         self._buttons();self._set_generation_state('awaiting_review' if self._pending_replacement is not None else 'candidate')
+
+    def _show_failure(self,error):
+        self._clear_failed_face_bounds()
+        self._failure_details=deepcopy(error.diagnostics) if isinstance(error,CadMeshingError) else None
+        self.failure_select.setVisible(self._failure_details is not None)
+        message=str(error)
+        if self._failure_details is not None:
+            message+='\nInput: '+self._failure_details['source_path']
+            message+='\nUse CAD bodies · import / edit / holes… to inspect the exact body, or repair in the source CAD editor, then mesh again. Repair is an explicit edit; no automatic repair was applied.'
+            message+=' A face without display triangles may not be shaded; inspect its boundary curves.'
+        self.status.setText(message)
+
+    def _failure_selection_target(self):
+        from ..reconstruction.cad_mesh_job import source_digest
+        from ..reconstruction.cad.archive import load_document
+        import hashlib
+
+        details=self._failure_details
+        if details is None:raise ValueError('There is no failed CAD face to select.')
+        try:current_hash=source_digest(self.source.text())
+        except OSError as exc:raise ValueError('The CAD input is no longer available; selection unchanged.') from exc
+        if current_hash!=details['source_sha256']:
+            raise ValueError('The CAD input changed after the failure; selection unchanged.')
+        dialog=getattr(self.host,'reconstruction_cad_document_dialog',None)
+        selection=getattr(dialog,'face_selection',None)
+        expected=(self.cad_uid,details['source_sha256'])
+        if self.cad_uid is None or selection is None or selection.key!=expected:
+            raise ValueError('Display the same exact CAD body in CAD bodies before selecting these zero-based face IDs; selection unchanged.')
+        current=load_document(self.session)
+        body=next((b for b in current['data']['bodies'] if b['uid']==self.cad_uid),None)
+        if body is None or hashlib.sha256(current['files'][body['brep']]).hexdigest()!=expected[1]:
+            raise ValueError('The archived CAD body changed after the failure; selection unchanged.')
+        selection._ready()
+        return dialog,selection
+
+    def _select_failed_faces(self):
+        try:
+            dialog,selection=self._failure_selection_target()
+            selection.select(self._failure_details['failed_face_ids'])
+            located=self._show_failed_face_bounds(dialog)
+            dialog.tabs.setCurrentWidget(selection);dialog.show();dialog.raise_()
+            note=('Located CAD bounds in orange. These boxes are not a face mesh and are cleared when the CAD view refreshes.'
+                  if located else 'Face IDs selected, but no location preview is available. The failed surface may not be visible; inspect it in the source CAD editor.')
+            selection.message.setText(note)
+            self.status.setText(str(CadMeshingError(self._failure_details))+'\n'+note)
+        except (ValueError,RuntimeError,OSError,KeyError) as exc:
+            self.status.setText(str(CadMeshingError(self._failure_details))+'\n'+str(exc) if self._failure_details is not None else str(exc))
+
+    def _show_failed_face_bounds(self,dialog):
+        self._clear_failed_face_bounds()
+        viewport=dialog.viewport
+        if viewport is None:return False
+        retained=[]
+        for actor,kind in dialog._region_actors:
+            if kind=='meshing_failure':viewport._renderer.RemoveActor(actor)
+            else:retained.append((actor,kind))
+        dialog._region_actors=retained
+        boxes=[]
+        bounds_by_face=self._failure_details.get('failed_face_bounds',{})
+        if not isinstance(bounds_by_face,dict):
+            viewport.render();return False
+        for face_id in self._failure_details['failed_face_ids']:
+            value=bounds_by_face.get(str(face_id))
+            if value is None:continue
+            try:box=np.asarray(value,dtype=float)
+            except (ValueError,TypeError):continue
+            if box.shape==(2,3) and np.isfinite(box).all() and np.all(box[0]<=box[1]) and np.any(box[0]<box[1]):boxes.append(box)
+        if not boxes:
+            viewport.render();return False
+        import vtk
+        # Reuse the CAD dialog's overlay ownership. Changing displayed bodies or
+        # refreshing an edited archive already removes every actor in this list.
+        owned=[]
+        self._failure_location=(weakref.ref(dialog),owned)
+        for box in boxes:
+            outline=vtk.vtkOutlineSource();outline.SetBounds(tuple(box.T.ravel()))
+            mapper=vtk.vtkPolyDataMapper();mapper.SetInputConnection(outline.GetOutputPort())
+            actor=vtk.vtkActor();actor.SetMapper(mapper);actor.GetProperty().SetColor(1.,.3,.05)
+            actor.GetProperty().SetLineWidth(3.);actor.GetProperty().LightingOff();actor.PickableOff()
+            viewport._renderer.AddActor(actor);dialog._region_actors.append((actor,'meshing_failure'))
+            owned.append(actor)
+        low=np.min([box[0] for box in boxes],axis=0);high=np.max([box[1] for box in boxes],axis=0)
+        padding=max(float(np.linalg.norm(high-low))*.25,1e-6)
+        viewport._renderer.ResetCamera(tuple(np.column_stack((low-padding,high+padding)).ravel()))
+        try:viewport.render()
+        except RuntimeError:
+            self._clear_failed_face_bounds();return False
+        if getattr(viewport,'_render_failed',False):
+            self._clear_failed_face_bounds();return False
+        return True
+
+    def _clear_failed_face_bounds(self,*_):
+        location,self._failure_location=self._failure_location,None
+        if location is None:return
+        dialog=location[0]()
+        if dialog is None:return
+        viewport=getattr(dialog,'viewport',None)
+        if viewport is None:return
+        try:
+            owned={id(actor) for actor in location[1]}
+            for actor in location[1]:viewport._renderer.RemoveActor(actor)
+            dialog._region_actors=[(actor,kind) for actor,kind in dialog._region_actors if id(actor) not in owned]
+            selection=getattr(dialog,'face_selection',None)
+            if selection is not None and selection.message.text().startswith('Located CAD bounds in orange.'):
+                selection.message.setText('Previous failure location cleared; CAD face selection unchanged.')
+            if not getattr(viewport,'_render_failed',False):viewport.render()
+        except (RuntimeError,ReferenceError):
+            pass  # The CAD window may already have been closed or destroyed.
 
     def _candidate_state(self):
         # Only small UI state is copied; the previous large arrays remain owned
@@ -648,6 +797,7 @@ class CadMeshingDialog(NativeDialog):
         self.viewport.set_mesh(projection)
 
     def adopt(self):
+        preview_state=None
         try:
             if self.mesh is None or self._stamp()!=self.stamp:raise ValueError('Generate a current mesh before adoption.')
             if self._saved_candidate:
@@ -701,6 +851,14 @@ class CadMeshingDialog(NativeDialog):
                     parts[-1]['thickness']={kind:values for kind,values in parts[-1]['thickness'].items() if len(values)}
             recipe=({'name':Path(self.source.text()).stem,'options':deepcopy(self._candidate_options),'grouping':self.grouping.currentData(),'cad_uid':self.cad_uid}
                     if self._candidate_options is not None else None)
+            if self.viewport is not None:
+                # The typed candidate remains available until publication. Its
+                # derived Python/VTK preview need not coexist with the growing
+                # native document; reconstruct it only if adoption fails.
+                camera=self.viewport._renderer.GetActiveCamera()
+                saved_camera=camera.NewInstance();saved_camera.DeepCopy(camera)
+                preview_state=(saved_camera,dict(self.viewport._selection),set(self.viewport._hidden_parts))
+                self.viewport.set_mesh({},reset_camera=False)
             if self.operation.currentData()=='fill':
                 from ..reconstruction.cad_part_fill import CadPartFill
                 blocks={kind:values for kind,values in self.mesh.blocks().items() if len(values)}
@@ -732,9 +890,37 @@ class CadMeshingDialog(NativeDialog):
                 result=service.commit(candidate)
             else:
                 result=adopt_generated_parts(self.session,points,parts,length_unit=model_unit,expected_revision=self.stamp[2],recipe=recipe)
-            self.mesh=None;self._candidate_options=None;self._buttons();self.host.refresh_document(rebuild_viewport=True)
-            self.status.setText(f"Adopted {len(result['parts'])} parts and shared interface nodes in one Undo operation.");self.adopted.emit(result);return result
-        except Exception as exc:self.status.setText(str(exc));return None
+            self.mesh=None;self._candidate_options=None;self._parts=[];self._buttons()
+            message=f"Adopted {len(result['parts'])} parts and shared interface nodes in one Undo operation."
+            try:
+                self.host.refresh_document(rebuild_viewport=True)
+                if self.viewport is not None:
+                    # Share the document's immutable projection instead of retaining
+                    # a second full Python connectivity graph for the old candidate.
+                    self.viewport.set_mesh(self.session.mesh_view(),reset_camera=False)
+                    self.viewport._renderer.GetActiveCamera().DeepCopy(preview_state[0])
+                    self.viewport.render()
+                    if self.viewport._render_failed:raise RuntimeError('Preview rendering failed.')
+            except Exception as exc:
+                # Publication already succeeded. A renderer error must not claim
+                # that adoption failed or invite a duplicate adoption.
+                message+=f' Mesh adopted; display refresh failed: {exc}'
+            self.status.setText(message);self.adopted.emit(result);return result
+        except Exception as exc:
+            message=str(exc)
+            if preview_state is not None and self.mesh is not None:
+                try:
+                    self._display()
+                    camera,selection,hidden=preview_state
+                    self.viewport._renderer.GetActiveCamera().DeepCopy(camera)
+                    self.viewport.set_hidden_parts(hidden)
+                    self.viewport.set_selection({**selection,**self.viewport._projection_stamp})
+                    self.viewport.render()
+                    if self.viewport._render_failed:raise RuntimeError('Preview rendering failed.')
+                except Exception:
+                    self.stamp=None;self._buttons()
+                    message+=' Preview restoration failed. Reopen the saved mesh before adoption.'
+            self.status.setText(message);return None
 
     def save(self):
         if self.mesh is None or self.task is not None:return

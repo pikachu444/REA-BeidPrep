@@ -1,7 +1,7 @@
 """Compiled surface quad conversion and constrained mixed-mesh smoothing.
 
-Connectivity is compact zero-based indexing. CAD projection belongs to the
-caller. The optional advancing-front path performs edge recovery and cavity conversion;
+Connectivity is compact zero-based indexing. A caller can supply exact CAD
+evaluation for constrained smoothing and front splitting. The optional advancing-front path performs edge recovery and cavity conversion;
 whole CAD projection and exact native topology ordering are separate contracts.
 """
 
@@ -58,6 +58,7 @@ class QuadResult:
 D = C.POINTER(C.c_double)
 I = C.POINTER(C.c_int32)
 B = C.POINTER(C.c_uint8)
+_SurfaceProject = C.CFUNCTYPE(C.c_int, D, D, D, D)
 
 
 def _arr(value, dtype, shape, name):
@@ -121,7 +122,14 @@ def quad_face(
     options: QuadOptions | None = None,
     locked_edges=None,
     node_sizes=None,
+    surface_project=None,
 ) -> QuadResult:
+    """Convert triangles, optionally evaluating nominated trials on a CAD surface.
+
+    ``surface_project(point, origin)`` returns a position and oriented unit
+    normal, or ``None`` to reject a trial outside its local surface chart.
+    An exception aborts conversion; it never silently disables the constraint.
+    """
     x = _arr(xyz, np.float64, (None, 3), "xyz")
     n = _arr(normals, np.float64, x.shape, "normals")
     t = _arr(triangles, np.int32, (None, 3), "triangles")
@@ -145,7 +153,31 @@ def quad_face(
     handle = C.c_void_p()
     error = C.create_string_buffer(2048)
     lib = _api()
-    status = lib.caelab_quad_run(
+    project_errors = []
+    if surface_project is not None:
+        def project(point, origin, out, normal):
+            try:
+                value = surface_project(tuple(point[i] for i in range(3)),
+                                        tuple(origin[i] for i in range(3)))
+                if value is None:
+                    return 1
+                position, direction = value
+                for i in range(3):
+                    out[i], normal[i] = position[i], direction[i]
+                return 0
+            except BaseException as exc:
+                # No Python exception may escape a ctypes callback: ctypes
+                # would ignore it and leave the C return value undefined.
+                project_errors.append(exc)
+                return 2
+        callback = _SurfaceProject(project)
+        run = lib.caelab_quad_run_projected
+        run.argtypes = lib.caelab_quad_run.argtypes[:-3] + [_SurfaceProject] + lib.caelab_quad_run.argtypes[-3:]
+        run.restype = C.c_int
+        extra = (callback,)
+    else:
+        run, extra = lib.caelab_quad_run, ()
+    status = run(
         x.ctypes.data_as(D),
         n.ctypes.data_as(D),
         len(x),
@@ -156,11 +188,17 @@ def quad_face(
         len(edges),
         None if sizes is None else sizes.ctypes.data_as(D),
         C.byref(native),
+        *extra,
         C.byref(handle),
         error,
         len(error),
     )
     if status:
+        if project_errors:
+            failure = project_errors[0]
+            if not isinstance(failure, Exception):
+                raise failure
+            raise ValueError("CAD surface evaluation failed") from failure
         raise ValueError(error.value.decode("utf-8", "replace"))
     try:
         nx, nt, nq = C.c_int64(), C.c_int64(), C.c_int64()

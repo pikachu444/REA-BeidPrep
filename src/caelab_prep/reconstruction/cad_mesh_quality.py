@@ -1,4 +1,4 @@
-"""Surface inspection summaries for generated CAD meshes.
+"""Surface and volume inspection summaries for generated CAD meshes.
 
 Use the application's existing geometry metrics and inspection bands. These
 bands guide cleanup; they are not an adoption rule or an analysis guarantee.
@@ -29,9 +29,19 @@ class SurfaceQualitySummary:
 
 
 @dataclass(frozen=True)
+class TetraQualitySummary:
+    count: int
+    below_threshold: int
+    minimum_quality: float
+    body_ids: tuple[int, ...]
+    threshold: float = .2
+
+
+@dataclass(frozen=True)
 class CadMeshQualitySummary:
     families: tuple[SurfaceQualitySummary, ...]
     volume_boundary: bool = False
+    tetrahedra: TetraQualitySummary | None = None
 
     @property
     def warning_count(self):
@@ -72,9 +82,22 @@ class CadMeshQualitySummary:
                 "Refine the listed boundary faces with Local face sizes and regenerate. Review thin features and edge seeds if poor elements remain."
                 if self.volume_boundary else
                 "Try Tri-Only or Quad-Dom, or refine the listed faces with Local face sizes and regenerate. Review thin features and edge seeds if poor elements remain.")
-        lines.append("These are the existing inspection bands, not solver acceptance limits." + (
+        tetrahedra = self.tetrahedra
+        if tetrahedra is not None:
+            prefix = "TET QUALITY WARNING" if tetrahedra.below_threshold else "Tetrahedron quality"
+            lines.append(f"{prefix} — {tetrahedra.below_threshold:,}/{tetrahedra.count:,} tetrahedra below {tetrahedra.threshold:g}. "
+                         f"Minimum normalized height/longest edge: {tetrahedra.minimum_quality:.6g}.")
+            if tetrahedra.below_threshold:
+                bodies = tetrahedra.body_ids
+                visible = bodies if max_faces is None else bodies[:max_faces]
+                body_text = ", ".join(map(str, visible))
+                if max_faces is not None and len(bodies) > max_faces:
+                    body_text += f" … (+{len(bodies) - max_faces}; full list in tooltip)"
+                lines.append("Affected CAD body IDs (zero-based): " + body_text + ". Review thin features and the volume mesh before analysis.")
+        lines.append("These inspection bands and markers are not solver acceptance limits." + (
             " Corner Jacobian ratio is not scaled Jacobian." if any(family.family == "Quads" for family in self.families) else "") + (
-            " Interior tetrahedron quality is not assessed here." if self.volume_boundary else ""))
+            " Interior tetrahedron quality is not assessed here." if self.volume_boundary and tetrahedra is None else "") + (
+            " Normalized height/longest edge is not scaled Jacobian." if tetrahedra is not None else ""))
         return "\n".join(lines)
 
 
@@ -123,4 +146,20 @@ def inspect_cad_surface_quality(mesh, *, cancel=None, chunk_size=4096):
             invalid_count, nonpositive_count, min(angle_values) if angle_values else None,
             min(jac_values) if jac_values else None, tuple(sorted(affected))))
     check_cancelled(cancel)
-    return CadMeshQualitySummary(tuple(families), volume_boundary=mesh.dimension == 3)
+    tetrahedra = None
+    if len(mesh.tetrahedra):
+        from .native.tetra import quality_values
+
+        minimum = float("inf")
+        below = 0
+        bodies = set()
+        for offset in range(0, len(mesh.tetrahedra), chunk_size):
+            check_cancelled(cancel)
+            values = quality_values(mesh.points, mesh.tetrahedra[offset:offset + chunk_size])
+            poor = values < .2
+            minimum = min(minimum, float(values.min()))
+            below += int(np.count_nonzero(poor))
+            bodies.update(map(int, mesh.body_ids[offset:offset + chunk_size][poor]))
+        tetrahedra = TetraQualitySummary(len(mesh.tetrahedra), below, minimum, tuple(sorted(bodies)))
+    check_cancelled(cancel)
+    return CadMeshQualitySummary(tuple(families), volume_boundary=mesh.dimension == 3, tetrahedra=tetrahedra)

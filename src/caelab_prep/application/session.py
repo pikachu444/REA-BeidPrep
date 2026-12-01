@@ -5,7 +5,7 @@ import json
 import math
 import re
 from collections import deque
-from copy import deepcopy
+from copy import copy, deepcopy
 import os
 from pathlib import Path, PurePosixPath
 import tempfile
@@ -532,13 +532,18 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
             return self._insert_model_card(resource, text, "Create shell property", expected_revision)
 
     def create_solid_property(self, name, *, resource_id=None, native_id=None,
-                              expected_revision=None, expected_document_id=None, element_family="tetra4"):
+                              expected_revision=None, expected_document_id=None, element_family="tetra4",
+                              solver_selection=None):
         with self._lock:
             self._check_model_edit(expected_revision, expected_document_id)
             resource = self._model_resource(resource_id)
             identifier = self._allocate_native_id("PROP", native_id)
-            return self._insert_model_card(resource, solid_block(identifier, name, newline=resource.newline,
-                                           element_family=element_family),
+            text = solid_block(identifier, name, newline=resource.newline, element_family=element_family)
+            if element_family == "pyramid5_experimental":
+                from .solver_capabilities import requirement_for_selection, requirement_comment
+                comment = requirement_comment(requirement_for_selection(solver_selection))
+                text = text.replace(resource.newline, resource.newline + comment + resource.newline, 1)
+            return self._insert_model_card(resource, text,
                                            f"Create {element_family} property", expected_revision)
 
     create_solid_section = create_solid_property
@@ -668,18 +673,20 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
 
     def adopt_mesh_candidate(self, native_mesh, *, material_id, property_id, name=None,
                              replace_part_ids=None, expected_revision=None, expected_document_id=None,
-                             source_declaration=None, expected_document_epoch=None):
+                             source_declaration=None, expected_document_epoch=None, solver_selection=None):
         """Adopt a verified candidate into one atomic native resource command."""
         with self._lock:
             self._check_model_edit(expected_revision, expected_document_id)
             if expected_document_epoch is not None and expected_document_epoch != self._document_epoch:
                 raise PrepError("document_epoch_conflict", "The target document was reopened; inspect a current mesh candidate.")
             prepared = self._prepare_mesh_adoption(native_mesh, material_id=material_id, property_id=property_id,
-                name=name, replace_part_ids=replace_part_ids, source_declaration=source_declaration)
+                name=name, replace_part_ids=replace_part_ids, source_declaration=source_declaration,
+                solver_selection=solver_selection)
             return self._publish_mesh_adoption(prepared, expected_revision=expected_revision)
 
     def _prepare_mesh_adoption(self, native_mesh, *, material_id, property_id, name=None,
-                               replace_part_ids=None, source_declaration=None, allow_stale=False):
+                               replace_part_ids=None, source_declaration=None, allow_stale=False,
+                               solver_selection=None):
         """Validate and build private states; publication remains a separate command."""
         from .mesh_candidates import validate_native_mesh, triangle_quality, tetrahedron_quality
         with self._lock:
@@ -689,7 +696,11 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
             replacement_state, replacement_details = (self._mesh_replacement_state(replace_part_ids, allow_stale=allow_stale)
                 if replace_part_ids is not None else (None, {}))
             replacement_targets = replacement_details.pop("_replacement_targets", None)
-            native_mesh = validate_native_mesh(native_mesh)
+            native_mesh = validate_native_mesh(native_mesh, solver_selection=solver_selection)
+            solver_requirement = None
+            if solver_selection is not None:
+                from .solver_capabilities import requirement_for_selection
+                solver_requirement = requirement_for_selection(solver_selection)
             declaration_text = None
             if source_declaration is not None:
                 keys = {"format", "verification", "declared_producer", "declared_version", "design_sha256",
@@ -739,7 +750,7 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
             from .generated_mesh_adoption import GENERATED_SOLID_SOURCES, GeneratedSolidAdmission
             generated_solid = native_mesh.source_kind in GENERATED_SOLID_SOURCES
             generated_hex = generated_solid and any(cell.element_type == 5 for cell in native_mesh.elements)
-            if structured_hex or generated_hex:
+            if (structured_hex or generated_hex) and solver_requirement is None:
                 try:
                     rows = property_owner.render().decode("latin1").splitlines()
                     isolid = int(rows[property_card.data[1]][:10].strip() or "0")
@@ -801,7 +812,8 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                     raise PrepError("native_precision", "Native field rounding would violate the structured mesh admission limits.",
                                     {"reason": exc.code, **exc.details}) from exc
             elif generated_solid:
-                GeneratedSolidAdmission.read(native_mesh).validate_coordinates(encoded_coordinates)
+                generated_admission = GeneratedSolidAdmission.read(native_mesh, solver_selection=solver_selection)
+                generated_admission.validate_coordinates(encoded_coordinates)
             elif tetra10:
                 from .tet10_geometry import assess_straight_tet10
                 for cell in native_mesh.elements:
@@ -819,6 +831,9 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
             provenance = [f"# CAELab mesh {native_mesh.mesh_uuid}; geometry {native_mesh.geometry_resource_uuid}",
                           f"# Length unit {native_mesh.length_unit}; omitted boundary cells {native_mesh.omitted_boundary_cells}"]
             provenance.extend(f"# Source {asset.kind} sha256 {asset.sha256}" for asset in native_mesh.assets)
+            if solver_requirement is not None:
+                from .solver_capabilities import requirement_comment
+                provenance.append(requirement_comment(solver_requirement))
             if declaration_text is not None:
                 provenance.append("# CAELab adopted input declaration (unverified): " + declaration_text)
             texts = [newline.join(["/NODE", *provenance, *node_rows, ""])]
@@ -835,11 +850,18 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                 keyword = "SHELL" if structured_quad else "BRICK" if structured_hex else "TETRA10" if tetra10 else "SH3N" if native_mesh.dimension == 2 else "TETRA4"
                 cells = cells_by_part.get(part.uuid, [])
                 if generated_solid:
-                    for family, keyword in ((5, "BRICK"), (4, "TETRA4")):
+                    for family, keyword in ((5, "BRICK"), (7, "BRICK"), (4, "TETRA4")):
                         family_cells = [cell for cell in cells if cell.element_type == family]
                         if family_cells:
-                            rows = [integer(element_map[cell.id]) + "".join(integer(node_map[node]) for node in cell.node_ids)
-                                    for cell in family_cells]
+                            rows = []
+                            for cell in family_cells:
+                                connectivity = cell.node_ids
+                                if family == 7:
+                                    if solver_requirement is None:
+                                        raise PrepError("solver_element_unsupported", "Pyramid5 requires an explicit verified solver profile.")
+                                    rows.append(f"# REA Pyramid5 element {element_map[cell.id]}")
+                                    connectivity = (*connectivity[:4], *(connectivity[-1],) * 4)
+                                rows.append(integer(element_map[cell.id]) + "".join(integer(node_map[node]) for node in connectivity))
                             texts.append(newline.join([f"/{keyword}/{identifier}", marker, *rows, ""]))
                     continue
                 if tetra10:
@@ -878,9 +900,22 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
             else:
                 state, card_ids = replacement_state, [str(uuid4()) for _ in texts]
                 state["created"].extend({"id": card_id, "text": text} for card_id, text in zip(card_ids, texts))
+            if solver_selection is not None or any("REA solver requirement" in line
+                    for source in self._deck_resources() for line in source.lines):
+                trial = copy(resource)
+                trial.restore(state)
+                self._validate_solver_profile([(source.name, (trial if source.id == resource.id else source).render())
+                                               for source in self._deck_resources()], solver_selection)
             part_map = {key: card_ids[position] for key, position in part_positions.items()}
             group_map = {key: card_ids[position] for key, position in group_positions.items()}
             protected_sources = {str(Path(asset.path).resolve()) for asset in native_mesh.assets}
+            if generated_solid:
+                # Keep foreign absolute paths as recorded when a portable
+                # project moves between Windows and POSIX, as well as the
+                # current host's canonical spelling.
+                protected_sources.update(generated_admission.original_input_paths)
+                protected_sources.update(str(Path(path).expanduser().resolve())
+                                         for path in generated_admission.original_input_paths)
             if native_mesh.source_kind in ("standalone_msh", "cad_gmsh", "revolved_hex_sweep"):
                 metadata = next(asset for asset in native_mesh.assets if asset.kind == "metadata")
                 raw = Path(metadata.path).read_bytes()
@@ -893,7 +928,7 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                     if not isinstance(original, str) or not original.strip():
                         raise PrepError("invalid_candidate", "An original source path must be a nonempty string.")
                     protected_sources.add(str(Path(original).expanduser().resolve()))
-            elif native_mesh.source_kind in ("hybrid_hex_core", "hybrid_assembly"):
+            elif native_mesh.source_kind in ("hybrid_hex_core", "hybrid_assembly", "tet4_to_hex8"):
                 report_asset = next(asset for asset in native_mesh.assets if asset.kind == "report")
                 raw = Path(report_asset.path).read_bytes()
                 if sha256(raw).hexdigest() != report_asset.sha256:
@@ -903,10 +938,20 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                     if not isinstance(original, str) or not original.strip():
                         raise PrepError("invalid_candidate", "An original source path must be a nonempty string.")
                     protected_sources.add(str(Path(original).expanduser().resolve()))
+                if native_mesh.source_kind == 'tet4_to_hex8':
+                    request_asset = next(asset for asset in native_mesh.assets if asset.kind == 'request')
+                    raw = Path(request_asset.path).read_bytes()
+                    if sha256(raw).hexdigest() != request_asset.sha256:
+                        raise PrepError('candidate_changed', 'Tet-to-Hex conversion settings changed after validation.')
+                    for original in json.loads(raw.decode('utf-8'))['original_input_paths']:
+                        if not isinstance(original, str) or not original.strip():
+                            raise PrepError('invalid_candidate', 'An original Tet-to-Hex input path must be a nonempty string.')
+                        protected_sources.add(str(Path(original).expanduser().resolve()))
             result = dict(
                 card_ids=card_ids, part_ids=list(part_map.values()), part_id_map=part_map,
                 group_id_map=group_map, source_kind=getattr(native_mesh, "source_kind", "cad_gmsh"),
                 node_id_map=node_map, element_id_map=element_map,
+                solver_requirement=solver_requirement,
                 mesh_uuid=native_mesh.mesh_uuid, geometry_resource_uuid=native_mesh.geometry_resource_uuid,
                 omitted_boundary_cells=native_mesh.omitted_boundary_cells, unused_node_ids=list(native_mesh.unused_node_ids), **replacement_details)
             return {"resource_id": resource.id, "state": state, "result": result,
@@ -1697,8 +1742,16 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                 resources = self._deck_resources(document)
                 nodes: dict[int, list[float]] = {}; node_resources: dict[int, list[str]] = {}; cells = []; diagnostics = []
                 part_element_kinds: dict[int, set[str]] = {}
+                from .solver_capabilities import requirements_in_bytes
+                markers = "\n".join(line for resource in resources for line in resource.lines
+                                    if "REA solver requirement" in line).encode("latin1")
+                try:
+                    experimental_pyramid_mapping = bool(requirements_in_bytes(markers))
+                except PrepError as exc:
+                    experimental_pyramid_mapping = False
+                    diagnostics.append({"severity": "warning", "code": "invalid_solver_requirement", "message": str(exc)})
                 for resource in resources:
-                    projection = resource.mesh_projection()
+                    projection = resource.mesh_projection(experimental_pyramid_mapping=experimental_pyramid_mapping)
                     for part, kinds in projection["part_element_kinds"].items():
                         part_element_kinds.setdefault(part, set()).update(kinds)
                     for identifier, point in zip(projection["node_ids"], projection["points"]):
@@ -2743,7 +2796,7 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                 if os.path.exists(temporary): os.unlink(temporary)
 
     @_file_boundary
-    def export_rad(self, path: str) -> dict:
+    def export_rad(self, path: str, *, solver_selection=None) -> dict:
         with self._lock:
             document = self._require()
             target = Path(path).expanduser().resolve()
@@ -2753,13 +2806,26 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                 from ..reconstruction.files.native import native_outputs
                 outputs=native_outputs(self,target)
             else:outputs = self._rad_outputs(target)
+            requirement = self._validate_solver_profile(outputs, solver_selection)
             self._write_output_batch(outputs)
             return {"path": str(target), "files": [str(p) for p, _ in outputs],
                     "document_id": document.id, "revision": document.revision,
+                    "solver_requirement": requirement,
                     "diagnostics": self.diagnostics(), "engine_companion": "preserved imported roots" if has_native_roots else "not generated or rewritten"}
 
+    def _validate_solver_profile(self, contents, solver_selection=None):
+        from .solver_capabilities import requirement_for_selection, requirements_in_bytes, validate_pyramid_profile_decks
+        declared = [value for _, payload in contents for value in requirements_in_bytes(payload)]
+        if not declared and solver_selection is None:
+            return None
+        requirement = requirement_for_selection(solver_selection)
+        if any(value != requirement for value in declared):
+            raise PrepError("solver_profile_mismatch", "The model requires a different experimental solver profile.")
+        validate_pyramid_profile_decks(contents)
+        return requirement
+
     @_file_boundary
-    def export_solver_inputs(self, path, end_time, output_interval, *, _inactive_condition_ids=()):
+    def export_solver_inputs(self, path, end_time, output_interval, *, _inactive_condition_ids=(), solver_selection=None):
         """Export preserved Starter inputs and a separately generated Engine deck."""
         with self._lock:
             document = self._require()
@@ -2769,6 +2835,10 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
             run_name = target.name[:-9]
             engine = target.with_name(run_name + "_0001.rad")
             engine_bytes = engine_input(run_name, end_time, output_interval)
+            if solver_selection is not None:
+                # The experimental run records global mass/energy alongside
+                # animation at the user's existing output interval.
+                engine_bytes += f"/TFILE/4\n{real(output_interval, positive=True).strip()}\n".encode("ascii")
             outputs = self._rad_outputs(target, _inactive_condition_ids, companion=engine)
             if self._protected(engine) or (document.save_state.path and engine == Path(document.save_state.path)):
                 raise PrepError("source_overwrite", "Choose a new directory for generated solver inputs.")
@@ -2784,10 +2854,12 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                     outputs[index] = (destination, b"#RADIOSS STARTER" + root.newline.encode() + payload)
                     added_header = True
             outputs.append((engine, engine_bytes))
+            requirement = self._validate_solver_profile(outputs, solver_selection)
             self._write_output_batch(outputs)
             return {"path": str(target), "starter_path": str(target), "engine_path": str(engine),
                     "files": [str(destination) for destination, _ in outputs], "document_id": document.id,
                     "revision": document.revision, "units": units, "added_starter_header": added_header,
+                    "solver_requirement": requirement,
                     "end_time": float(end_time), "output_interval": float(output_interval),
                     "diagnostics": self.diagnostics(), "engine_companion": "generated explicit run and animation interval"}
 

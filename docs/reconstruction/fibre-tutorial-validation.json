@@ -181,7 +181,7 @@
     "Windows_GUI_equivalence": false
   },
   "limitations": [
-    "Failure-reference default specimen profile is unavailable. Current unprovided-profile case uses an explicit fitted-state assumption, not the original protected table.",
+    "The original calibration failure-reference profile was not recovered from the checkpoint, retained artifacts or examined official tutorial/manual sources. The unchanged no-profile default uses the fitted state; a separately established reference can now be supplied with explicit provenance.",
     "Reference and independent first deleted frame A007 are near2.000ms, previous frame near1.667ms;54versus60deletedHexes. Event time is interval-bounded, not exact.",
     "Close elasticity/peak does not resolve the34.17%first3msforce-trace normalizedRMSE or29.38%FAIL-card difference.",
     "Original Windows GUI, full performance equivalence, one-gate/six-bar demonstration and physical measurement validation remain open."
@@ -191,5 +191,406 @@
     "Existing native NODE/RBODY histories and rigid/group bytes are retained while splitting fibre PARTs.",
     "Actual Qt review lists all6080 rows; prior fixed2000row and10000materialgroup caps removed.",
     "Native export groups alignment eigenvalues, averages stiffness/Hill forms and uses elementE1/masterE scaling; native hardening differs from invertible internal secant preparation."
-  ]
+  ],
+  "recovery_and_explicit_reference_20261201": {
+    "code": "afc0a99",
+    "scope": "Recovered full-model mapping/cards and small explicit-reference UI/storage/export; no new solver run",
+    "raw_path": "evaluation-output/fibre-response",
+    "solver_runs": 0,
+    "equivalence_verified": false,
+    "prior_force_RMSE_percent_still_unresolved": 34.17018212449713,
+    "original_solver_history_recovered": false,
+    "original_material_library_record_recovered": false,
+    "source_unchanged": true,
+    "mapping_float32_sha256": "4b6ba1b12ca423bb55952b4990ccc3a94bf52d1b78fbf266709333f5279cbe10",
+    "mapping": {
+      "elements": 6080,
+      "accepted": 6080,
+      "filled": 0,
+      "unmatched": 0
+    },
+    "maximum_mapped_principal_value": 0.8000427893861266,
+    "against_previous_product_export": {
+      "connectivity_and_group_ownership_exact": true,
+      "elements": 6080,
+      "failure": {
+        "c3_relative_by_angle": {
+          "0": 9.013123586417134e-14,
+          "15": 1.0249247712926236e-13,
+          "30": 1.3046489855444564e-13,
+          "45": 1.8617369142719287e-13,
+          "60": 2.6348342075150936e-13,
+          "75": 3.1292295206579137e-13,
+          "90": 3.2879936578805637e-13
+        },
+        "maximum_absolute_field_difference": 2.860559011885755e-15,
+        "maximum_relative_nonzero_field_difference": 3.945677462046453e-13,
+        "zero_field_mismatches": 0
+      },
+      "failure_c5": {
+        "maximum_absolute_field_difference": 2.8492833092919057e-16,
+        "maximum_relative_nonzero_field_difference": 1.1938754427978422e-13,
+        "zero_field_mismatches": 0
+      },
+      "failure_flags_exact": true,
+      "groups": 69,
+      "hardening": {
+        "maximum_absolute_field_difference": 0.0,
+        "maximum_relative_nonzero_field_difference": 0.0,
+        "zero_field_mismatches": 0
+      },
+      "law": {
+        "maximum_absolute_field_difference": 9.875293471850455e-09,
+        "maximum_relative_nonzero_field_difference": 6.161164003090672e-13,
+        "zero_field_mismatches": 0
+      },
+      "maximum_coordinate_difference": 0.0,
+      "nodes": 8417,
+      "orientations": {
+        "elements": 6080,
+        "flags_exact": true,
+        "maximum_line_projector_difference": 9.990272498150432e-15,
+        "maximum_signed_axis_difference": 9.995476668578362e-15
+      },
+      "units": {
+        "length": "mm",
+        "mass": "Mg",
+        "time": "s"
+      }
+    },
+    "against_public_reference_export": {
+      "connectivity_and_group_ownership_exact": true,
+      "elements": 6080,
+      "failure": {
+        "c3_relative_by_angle": {
+          "0": 7.661700197117972e-12,
+          "15": 0.05434344293962866,
+          "30": 0.1833917662877347,
+          "45": 0.26691552529416057,
+          "60": 0.2938202061290583,
+          "75": 0.2922410996053123,
+          "90": 0.287130226829823
+        },
+        "maximum_absolute_field_difference": 0.002465501936462427,
+        "maximum_relative_nonzero_field_difference": 0.2938202061290584,
+        "zero_field_mismatches": 0
+      },
+      "failure_c5": {
+        "maximum_absolute_field_difference": 4.819998566940598e-13,
+        "maximum_relative_nonzero_field_difference": 2.0196229358670082e-10,
+        "zero_field_mismatches": 0
+      },
+      "failure_flags_exact": true,
+      "groups": 69,
+      "hardening": {
+        "maximum_absolute_field_difference": 4.848494938869408e-10,
+        "maximum_relative_nonzero_field_difference": 4.729977523290363e-10,
+        "zero_field_mismatches": 0
+      },
+      "law": {
+        "maximum_absolute_field_difference": 0.11436290856727283,
+        "maximum_relative_nonzero_field_difference": 2.1255350327536487e-05,
+        "zero_field_mismatches": 0
+      },
+      "maximum_coordinate_difference": 0.0,
+      "nodes": 8417,
+      "orientations": {
+        "elements": 6080,
+        "flags_exact": true,
+        "maximum_line_projector_difference": 1.6214885547594093e-06,
+        "maximum_signed_axis_difference": 1.9999987944297741
+      },
+      "units": {
+        "length": "mm",
+        "mass": "Mg",
+        "time": "s"
+      }
+    },
+    "public_history": {
+      "first_3ms": {
+        "failure_basis": "not supplied; no failure inferred from a force threshold",
+        "failure_strain": null,
+        "failure_time_s": null,
+        "measure": "engineering",
+        "modulus_MPa": 11086.296021179856,
+        "modulus_crossing_times_s": [
+          0.00048294229874783814,
+          0.0010990155694188273
+        ],
+        "modulus_interval": [
+          0.0005,
+          0.0025
+        ],
+        "peak_stress_MPa": 76.61788099654295,
+        "peak_time_s": 0.0019401728641241789,
+        "samples": 150,
+        "source": "radioss_th:rbody:1:1:FY; radioss_th:node:2:104395:DY; radioss_th:node:2:104345:DY; impulse channels differentiated before force conversion",
+        "strain_at_peak": 0.008273319005966187,
+        "time_window_s": [
+          0.0,
+          0.0029800955671817064
+        ]
+      }
+    },
+    "public_history_receipt": {
+      "bytes": 229628,
+      "sha256": "d1c4f74f5f57ac741106956308f917e3002ed9b3a3717b5ea856903ac8c06766"
+    },
+    "diagnostic_monitor": {
+      "elapsed_s": 1.8051871790012228,
+      "peak_tree_rss_bytes": 131174400,
+      "exit_code": 0,
+      "limit_seconds": 180,
+      "limit_tree_rss_bytes": 1610612736,
+      "stopped": null
+    },
+    "mapping_monitor": {
+      "exit_code": 0,
+      "elapsed_s": 19.961963875997753,
+      "peak_rss_bytes": 733790208,
+      "limit_reason": null,
+      "limit_s": 180,
+      "limit_rss_bytes": 1610612736
+    },
+    "explicit_reference": {
+      "default_changed": false,
+      "new_fields": [
+        "failure_reference_spectrum",
+        "failure_reference_source"
+      ],
+      "requires_source": true,
+      "refit_or_remap_on_apply": false,
+      "inverse_diagnostic_adopted": false,
+      "project_library_and_native_export_verified": true,
+      "independent_qt_storage_export_tests": 31,
+      "Windows_verified": false
+    },
+    "missing_input": "Original calibration failure-reference specimen profile/averaging convention, or independently established principal spectrum with provenance; not the recovered part PAT/XML field",
+    "search_scope": [
+      "Retained full checkpoint",
+      "Retained Windows evaluation artifacts",
+      "All 59 official tutorial input ZIP entries",
+      "Tutorial 12 steps and assets",
+      "User Manual 2.0.1 chapter 14 and R14.2",
+      "Publisher fibre-validation page"
+    ],
+    "official_manual_sha256": "1b1e92158141ff5a307cedaf48c3a9eeb158ca3f15262aeb6f1398bf96bfb5ed",
+    "limitations": [
+      "No recovered original reference profile; explicit user input is not automatic validation",
+      "No new solver response or physical equivalence claim",
+      "Previous failed harness/read attempts preserved; complete default export reused"
+    ]
+  },
+  "controlled_failure_reference_experiment_20261201": {
+    "executed_driver_commit": "1bf053c1700dc6347c03f802e08cd525c7e21f1e",
+    "scope": "Reference-card-derived input ablation; not a recovered original profile, physical calibration or default behavior change",
+    "raw_path": "evaluation-output/fibre-response-experiment",
+    "fit": {
+      "spectrum": [
+        0.8249952641250662,
+        0.12170635845363553,
+        0.053298377421298324
+      ],
+      "optimizer": "scipy.optimize.least_squares",
+      "parameterization": "descending positive simplex; two free parameters",
+      "residuals": 483,
+      "evaluations": 11,
+      "baseline_transfer_max_relative_error": 3.290701044988964e-13,
+      "fit_max_relative_C3_error": 3.402321824275134e-08
+    },
+    "force_history_used_for_fit": false,
+    "new_product_default": false,
+    "physical_validation": false,
+    "unique_profile_identified": false,
+    "source_reference_include": {
+      "bytes": 1218513,
+      "sha256": "30460125af687a1bfcc50aeb7edcc33e005e76dcb79e2c6544177cfee48d6853"
+    },
+    "same_official_solver_binaries_as_previous": true,
+    "official_archive_sha256": "6cb419677ca36d73acb96218cc0cf5e4f7d50494d9c7812ba27935e3c0f8ec94",
+    "executables": {
+      "starter": {
+        "sha256": "0bbea37273656b270bea53cf756b115bcd5d9a8875a3c41283922a3b927719d1",
+        "bytes": 20472728
+      },
+      "engine": {
+        "sha256": "54cc9fc2a7cea6f1215afb6da9109d368650ff1fa7985625cb111f47d7e92be4",
+        "bytes": 31403696
+      }
+    },
+    "non_failure_physics_byte_preservation": true,
+    "exact_public_measurement_blocks": true,
+    "explicit_history_channels": 24,
+    "end_time_s": 0.00304,
+    "comparison_end_time_s": 0.003,
+    "same_engine_except_end_time": true,
+    "measurement_failure": {
+      "attempt": "run-v1",
+      "solver_completed": true,
+      "force_comparison_completed": false,
+      "reason": "Diagnostic preparation omitted the output-only TH/RBODY and TH/NODE blocks",
+      "elapsed_s": 79.93609382399882,
+      "peak_tree_rss_bytes": 255885312,
+      "retained": true
+    },
+    "successful_retry": {
+      "attempt": "run-v2",
+      "monitor": {
+        "elapsed_s": 88.88490823799657,
+        "peak_tree_rss_bytes": 287526912,
+        "exit_code": 0,
+        "limit_reason": null,
+        "solver_timeout_s": 180,
+        "whole_timeout_s": 210,
+        "rss_limit_bytes": 2684354560,
+        "threads": 1,
+        "processes": 1,
+        "source_stable": true
+      },
+      "stages": [
+        {
+          "name": "starter",
+          "returncode": 0,
+          "state": "completed",
+          "user_break": false,
+          "warning": false
+        },
+        {
+          "name": "engine",
+          "returncode": 0,
+          "state": "completed",
+          "user_break": false,
+          "warning": false
+        }
+      ]
+    },
+    "statistics": {
+      "failure_basis": "not supplied; no failure inferred from a force threshold",
+      "failure_strain": null,
+      "failure_time_s": null,
+      "measure": "engineering",
+      "modulus_MPa": 11086.265981102079,
+      "modulus_crossing_times_s": [
+        0.00048294227527989234,
+        0.001099015454660263
+      ],
+      "modulus_interval": [
+        0.0005,
+        0.0025
+      ],
+      "peak_force_N": 3064.70328424983,
+      "peak_stress_MPa": 76.61758210624575,
+      "peak_time_s": 0.0019401749595999718,
+      "samples": 150,
+      "source": "radioss_th:rbody:1:1:FY; radioss_th:node:2:104395:DY; radioss_th:node:2:104345:DY; impulse channels differentiated before force conversion",
+      "strain_at_peak": 0.008273342549800873,
+      "time_window_s": [
+        0.0,
+        0.0029800990596413612
+      ]
+    },
+    "reference_statistics": {
+      "failure_basis": "not supplied; no failure inferred from a force threshold",
+      "failure_strain": null,
+      "failure_time_s": null,
+      "measure": "engineering",
+      "modulus_MPa": 11086.296021179856,
+      "modulus_crossing_times_s": [
+        0.00048294229874783814,
+        0.0010990155694188273
+      ],
+      "modulus_interval": [
+        0.0005,
+        0.0025
+      ],
+      "peak_force_N": 3064.715239861718,
+      "peak_stress_MPa": 76.61788099654295,
+      "peak_time_s": 0.0019401728641241789,
+      "samples": 150,
+      "source": "radioss_th:rbody:1:1:FY; radioss_th:node:2:104395:DY; radioss_th:node:2:104345:DY; impulse channels differentiated before force conversion",
+      "strain_at_peak": 0.008273319005966187,
+      "time_window_s": [
+        0.0,
+        0.0029800955671817064
+      ]
+    },
+    "force_comparison": {
+      "RMSE_MPa": 0.3908895217006026,
+      "RMSE_N": 15.635580868024103,
+      "interpolation": "linear on reference sample times; no extrapolation or time shift",
+      "max_absolute_difference_MPa": 1.2165113328467385,
+      "max_absolute_difference_N": 48.66045331386954,
+      "normalized_RMSE_percent_of_reference_peak": 0.5101805435186073,
+      "peak_force_difference_percent": -0.00039010514688575526,
+      "samples": 150,
+      "time_window_s": [
+        0.0,
+        0.0029800955671817064
+      ]
+    },
+    "observed_onset": {
+      "basis": "saved animation frames; no exact event time inferred",
+      "first_eroded_count": 54,
+      "first_eroded_time_s": 0.0020001151133328676,
+      "last_intact_time_s": 0.0016667634481564164
+    },
+    "same_index_deletion_comparison": {
+      "10": {
+        "intersection": 52,
+        "observed_count": 59,
+        "observed_time_s": 0.0030001536943018436,
+        "reference_count": 54,
+        "reference_time_s": 0.003000149969011545,
+        "same_eroded_ids": false,
+        "union": 61
+      },
+      "6": {
+        "intersection": 0,
+        "observed_count": 0,
+        "observed_time_s": 0.0016667634481564164,
+        "reference_count": 0,
+        "reference_time_s": 0.0016667614690959454,
+        "same_eroded_ids": true,
+        "union": 0
+      },
+      "7": {
+        "intersection": 52,
+        "observed_count": 54,
+        "observed_time_s": 0.0020001151133328676,
+        "reference_count": 54,
+        "reference_time_s": 0.002000112785026431,
+        "same_eroded_ids": false,
+        "union": 56
+      },
+      "8": {
+        "intersection": 52,
+        "observed_count": 59,
+        "observed_time_s": 0.0023334601428359747,
+        "reference_count": 54,
+        "reference_time_s": 0.002333457348868251,
+        "same_eroded_ids": false,
+        "union": 61
+      },
+      "9": {
+        "intersection": 52,
+        "observed_count": 59,
+        "observed_time_s": 0.0026668061036616564,
+        "reference_count": 54,
+        "reference_time_s": 0.0026668028440326452,
+        "same_eroded_ids": false,
+        "union": 61
+      }
+    },
+    "source_unchanged": true,
+    "previous_90_raw_files_unchanged": true,
+    "retry_animation_frames_equal": 11,
+    "retry_native_deletion_events_equal": 59,
+    "earliest_printed_experimental_deletion_time_s": 0.0019529,
+    "limitations": [
+      "Prior default 34.170182% is a retained earlier measurement, not a new paired control run",
+      "The inferred input matches public failure cards; no direct original specimen profile was recovered",
+      "A007 counts match but only52 of54 deleted element IDs are common; A008-A010 are59 versus54",
+      "Default properties were not changed; this single conditional result is not physical or general response equivalence"
+    ]
+  }
 }

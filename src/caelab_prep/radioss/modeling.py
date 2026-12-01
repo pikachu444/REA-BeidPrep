@@ -192,23 +192,27 @@ def solid_block(identifier, name, *, newline="\n", element_family="tetra4"):
     prop_type14_solid_starter_r.htm; FORMAT(radioss2023) prop_p14_solid.cfg.
     """
     integer(identifier)
-    if element_family not in ("tetra4", "tetra10", "hexa8"):
-        raise PrepError("unsupported_operation", "Choose an explicit tetra4, tetra10 or hexa8 solid profile.")
-    fields = (1, 4, 0, 0, 1000 if element_family == "tetra10" else 0, 0, 1000, 1)
+    if element_family not in ("tetra4", "tetra10", "hexa8", "pyramid5_experimental"):
+        raise PrepError("unsupported_operation", "Choose an explicit supported solid formulation.")
+    # Formatting alone does not authorize this experimental profile. The
+    # application binds its selection and model requirement to verified binaries.
+    isolid = 17 if element_family == "pyramid5_experimental" else 1
+    fields = (isolid, 4, 0, 0, 1000 if element_family == "tetra10" else 0, 0, 1000, 1)
     return newline.join([f"/PROP/SOLID/{identifier}", title(name),
         "".join(f"{value:10d}" for value in fields) + real(0),
         "".join(real(value) for value in (1.1, .05, .1, 0, 0)), real(0) * 5, ""])
 
 
 def engine_input(run_name, end_time, output_interval):
-    """One explicit run with animation output, in the Starter's working units."""
+    """One explicit run with native geometry, displacement, velocity and stress."""
     if not re.fullmatch(r"[A-Za-z0-9_.-]+", run_name):
         raise PrepError("invalid_export_name", "Use an ASCII solver basename containing letters, numbers, _, - or . only.")
     end = real(end_time, positive=True).strip()
     interval = real(output_interval, positive=True).strip()
     if float(interval) > float(end):
         raise PrepError("invalid_value", "Output interval must not exceed the end time.")
-    return f"#RADIOSS ENGINE\n/RUN/{run_name}/1\n{end}\n/ANIM/DT\n0 {interval}\n".encode("ascii")
+    return (f"#RADIOSS ENGINE\n/RUN/{run_name}/1\n{end}\n/ANIM/DT\n0 {interval}\n"
+            "/ANIM/VECT/DISP\n/ANIM/VECT/VEL\n/ANIM/ELEM/VONM\n").encode("ascii")
 
 
 def condition_scalar_default(keyword, field, rows):

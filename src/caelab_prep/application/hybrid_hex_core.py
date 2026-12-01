@@ -14,7 +14,7 @@ import time
 from uuid import uuid4, uuid5
 
 from ..adapters.gmsh_backend import cad_coordinate_length_unit
-from ..adapters.hybrid_hex_core_geometry import audit_faces, require
+from ..adapters.hybrid_hex_core_geometry import audit_assembly_faces, audit_faces, require
 from ..adapters.msh_worker import read_msh
 from ..cae_core.errors import PrepError
 from .mesh_candidates import AssetDigest, CellInventory, MeshCell, MeshNode, MeshPart, NativeMesh, _sha
@@ -49,6 +49,8 @@ def _run_worker(source, stage, request, cancel_event, timeout):
     if cancel_event is not None and cancel_event.is_set():
         raise PrepError("cancelled", "Hybrid meshing was cancelled.")
     settings = stage / "request.json"
+    if request.get("assembly"):
+        request = {**request, "boundary_checkpoint_root": str(stage.parent / ".hybrid-recovery")}
     settings.write_text(json.dumps(request), encoding="utf-8")
     env = os.environ.copy()
     src = str(Path(__file__).resolve().parents[2])
@@ -83,7 +85,30 @@ def _run_worker(source, stage, request, cancel_event, timeout):
     return report
 
 
-def _check_export(output, report, *, assembly):
+def _check_assembly_source(report, owners, parts, *, interface_policy="conformal"):
+    """Apply the same source-preservation contract at publication and recovery."""
+    preparation = report["preparation"]
+    require(interface_policy in ("conformal", "independent")
+            and preparation.get("interface_policy", "conformal") == interface_policy,
+            "Generated assembly interface policies are inconsistent.")
+    mapping = preparation["source_volume_map"]
+    require({entry["backend_tag"] for entry in mapping} == parts and
+            len({entry["source_backend_tag"] for entry in mapping}) == len(mapping) == len(parts),
+            "Assembly source-to-mesh solid ownership must be one to one.")
+    if interface_policy == "independent":
+        require(preparation["operation"] == "none" and all(len(value) == 1 for value in owners.values()),
+                "Independent assembly topology was changed or its CAD surfaces are shared.")
+        for entry in mapping:
+            solid = entry["backend_tag"]
+            actual_faces = {face for face, values in owners.items() if solid in values}
+            require(solid == entry["source_backend_tag"] and actual_faces == set(entry["source_face_tags"]),
+                    f"Independent solid {solid} lost its original CAD face ownership.")
+            require(report["parts"][str(solid)]["cad_volume"] == entry["source_volume"],
+                    f"Independent solid {solid} changed its exact CAD volume.")
+    return mapping
+
+
+def _check_export(output, report, *, assembly, interface_policy="conformal"):
     """Tie the neutral representation to the published MSH records."""
     try:
         raw = read_msh(output)
@@ -102,12 +127,6 @@ def _check_export(output, report, *, assembly):
                          for face, surface in report["surfaces"].items()}
         owners = {int(face): surface["owners"] for face, surface in report["surfaces"].items()}
         parts = {int(solid) for solid in report["parts"]}
-        mapping = report["preparation"]["source_volume_map"]
-        require({entry["backend_tag"] for entry in mapping} == parts and
-                len({entry["source_backend_tag"] for entry in mapping}) == len(mapping) == len(parts),
-                "Assembly source-to-mesh solid ownership must be one to one.")
-        for entry in mapping:
-            report["parts"][str(entry["backend_tag"])]["source_backend_tag"] = entry["source_backend_tag"]
         for face, surface in report["surfaces"].items():
             surface["triangle_count"] = sum(expected_skin[int(face)].values())
         report.pop("mesh_path")
@@ -144,9 +163,15 @@ def _check_export(output, report, *, assembly):
             "MSH round-trip changed cell connectivity or CAD skin ownership.")
     require(solid_groups.keys() == parts and len(set(solid_groups.values())) == len(parts),
             "An assembly physical group owns more than one solid or is missing a solid.")
+    if assembly:
+        mapping = _check_assembly_source(report, owners, set(by_part), interface_policy=interface_policy)
+        for entry in mapping:
+            report["parts"][str(entry["backend_tag"])]["source_backend_tag"] = entry["source_backend_tag"]
     skin = [triangle for face, facets in observed_skin.items() if len(owners[face]) == 1
             for triangle in facets.elements()]
-    require(audit_faces(nodes, by_family, skin) == report["face_audit"], "MSH round-trip failed face audit.")
+    audit = (audit_assembly_faces(nodes, by_part, skin, interface_policy=interface_policy)
+             if assembly else audit_faces(nodes, by_family, skin))
+    require(audit == report["face_audit"], "MSH round-trip failed face audit.")
     if assembly:
         for solid, families in by_part.items():
             skin = [triangle if owners[face][0] == solid else triangle[::-1]
@@ -209,7 +234,8 @@ def generate_hybrid_hex_core(source, output_dir, *, length_unit, core_size,
 
 def _generate(source, output_dir, *, assembly, length_unit, core_size,
               boundary_size, safety_margin, min_scaled_jacobian, min_tet_sicn,
-              relative_volume_tolerance, allow_tet_fallback, cancel_event, timeout):
+              relative_volume_tolerance, allow_tet_fallback, cancel_event, timeout,
+              interface_policy="conformal"):
     source = Path(source).expanduser().resolve()
     if source.suffix.lower() not in (".step", ".stp", ".brep", ".brp") or not source.is_file():
         raise PrepError("invalid_hybrid_source", "Choose a readable STEP or BREP solid.")
@@ -232,7 +258,11 @@ def _generate(source, output_dir, *, assembly, length_unit, core_size,
         raise PrepError("invalid_hybrid_request", "Quality floors and relative volume tolerance must be at most one.")
     if type(allow_tet_fallback) is not bool:
         raise PrepError("invalid_hybrid_request", "Tet fallback requires an explicit boolean setting.")
+    if interface_policy not in {"conformal", "independent"}:
+        raise PrepError("invalid_hybrid_request", "Choose conformal or independent assembly interfaces.")
     request = {**numbers, "length_unit": unit, "allow_tet_fallback": allow_tet_fallback, "assembly": assembly}
+    if assembly:
+        request["interface_policy"] = interface_policy
     output_dir = Path(output_dir).expanduser().resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
     identifier = uuid4()
@@ -245,7 +275,7 @@ def _generate(source, output_dir, *, assembly, length_unit, core_size,
         if _sha(snapshot) != digest or _sha(source) != digest:
             raise PrepError("candidate_changed", "The CAD source changed while making a snapshot.")
         report = _run_worker(snapshot, stage, request, cancel_event, timeout)
-        raw = _check_export(stage / "mesh.msh", report, assembly=assembly)
+        raw = _check_export(stage / "mesh.msh", report, assembly=assembly, interface_policy=interface_policy)
         if _sha(snapshot) != digest or _sha(source) != digest:
             raise PrepError("candidate_changed", "The CAD source changed during hybrid meshing.")
         if cancel_event is not None and cancel_event.is_set():

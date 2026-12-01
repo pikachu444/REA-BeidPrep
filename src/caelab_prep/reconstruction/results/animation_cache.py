@@ -182,8 +182,11 @@ def cache_manifest(path):
 def update_animation_cache(paths,target,*,units=None,check_cancelled=lambda:None,reader=None):
     """Append only new states. Changed prefixes rebuild atomically, one frame at a time."""
     import h5py
-    from .readers import read_animation
-    reader=reader or read_animation;target=Path(target).resolve();target.parent.mkdir(parents=True,exist_ok=True);paths=tuple(Path(p).resolve() for p in paths)
+    from .readers import read_animation, RADIOSS_ANIMATION_TOPOLOGY_VERSION
+    reader=reader or read_animation
+    reader_contract=({'reader':'radioss_anim','solid_topology_version':RADIOSS_ANIMATION_TOPOLOGY_VERSION}
+                     if reader is read_animation else {})
+    target=Path(target).resolve();target.parent.mkdir(parents=True,exist_ok=True);paths=tuple(Path(p).resolve() for p in paths)
     if not paths:raise ResultError('EMPTY','no animation files to cache')
     if target in paths:raise ResultError('CACHE_SOURCE','cache output cannot replace an animation source')
     if len(set(paths))!=len(paths):raise ResultError('CACHE_SOURCE','duplicate animation source')
@@ -194,7 +197,9 @@ def update_animation_cache(paths,target,*,units=None,check_cancelled=lambda:None
             try:
                 manifest=cache_manifest(target)
                 with h5py.File(target,'r') as handle:
-                    if handle['Replica'].attrs.get('schema')!=3 or _read_json(handle['Replica'],'units',{})!=_json(units or {}):manifest=[]
+                    if (handle['Replica'].attrs.get('schema')!=3 or
+                            _read_json(handle['Replica'],'units',{})!=_json(units or {}) or
+                            _read_json(handle['Replica'],'reader_contract',{})!=reader_contract):manifest=[]
             except (OSError,KeyError,ValueError):manifest=[]
         prefix=len(manifest)<=len(signatures) and all({k:v for k,v in old.items() if k!='sha256'}==new for old,new in zip(manifest,signatures))
         append=bool(manifest) and prefix
@@ -207,7 +212,9 @@ def update_animation_cache(paths,target,*,units=None,check_cancelled=lambda:None
         old_shapes={};old_attrs={};old_scalars={};old_objects=set();consistent=False
         try:
             with h5py.File(work,'r+' if append else 'w') as handle:
-                if not append:_init(handle);_text_dataset(handle['Replica'],'units',units or {})
+                if not append:
+                    _init(handle);_text_dataset(handle['Replica'],'units',units or {})
+                    _text_dataset(handle['Replica'],'reader_contract',reader_contract)
                 def remember(name,obj):
                     old_objects.add(name)
                     if isinstance(obj,h5py.Dataset):
@@ -291,6 +298,15 @@ class AnimationCacheSource:
                 if _read_json(handle['Replica'],'units',{})!=self.units:raise ResultError('SOURCE_CHANGED','cache unit declarations changed')
                 g=handle['VTKHDF'];s=g['Steps'];meta=_frame_metadata(handle['Replica'],index);n=int(g['NumberOfPoints'][index]);m=int(g['NumberOfCells'][index]);p=int(s['PointOffsets'][index]);c=int(s['CellOffsets'][index,0]);k=int(s['ConnectivityIdOffsets'][index,0]);length=int(g['NumberOfConnectivityIds'][index])
                 points=g['Points'][p:p+n];flat=g['Connectivity'][k:k+length];offsets=g['Offsets'][c+index:c+index+m+1];cells=tuple(tuple(map(int,flat[offsets[j]:offsets[j+1]])) for j in range(m));types=g['Types'][c:c+m]
+                # Delivered schema 1–3 caches remain readable without changing
+                # their bytes. Apply this format-specific fix only when the
+                # saved provenance identifies a native Radioss animation.
+                if meta['provenance']['reader']=='meshioplusplus/radioss_anim':
+                    from .readers import _radioss_animation_cells, RADIOSS_ANIMATION_TOPOLOGY_VERSION
+                    if meta['metadata'].get('radioss_animation_topology_version')!=RADIOSS_ANIMATION_TOPOLOGY_VERSION:
+                        cells,types,collapsed=_radioss_animation_cells(cells,types)
+                        meta['metadata']['radioss_tetra4_animation_collapses']=collapsed
+                        meta['metadata']['radioss_animation_topology_version']=RADIOSS_ANIMATION_TOPOLOGY_VERSION
                 def values(association,name):
                     group='PointData' if association=='node' else 'CellData';start=int(s[group+'Offsets'][name][index]);count=n if association=='node' else m
                     return g[group][name][start:start+count]

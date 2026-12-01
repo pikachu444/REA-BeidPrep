@@ -8,6 +8,40 @@ permissions:
   contents: read
 
 jobs:
+  cad-midsurface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libglu1-mesa libgl1
+      - run: python -m pip install -e ".[dev]"
+      - name: Install the product's pinned PythonOCC runtime
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from caelab_prep.reconstruction.geometry_install import install_geometry
+          result = install_geometry('cad', Path(os.environ['RUNNER_TEMP']) / 'medial-cad', progress=print)
+          with open(os.environ['GITHUB_ENV'], 'a') as stream:
+              stream.write('MEDIAL_CAD_PYTHON=' + result['python'] + '\n')
+          PY
+          # The isolated CAD worker intentionally uses Python 3.10; load its
+          # modules through PYTHONPATH instead of installing the desktop app.
+      - name: Require real CAD kernel and run adaptive fit and restart regressions
+        env:
+          PYTHONPATH: src
+        run: |
+          "$MEDIAL_CAD_PYTHON" -m pip install 'pytest>=8,<9'
+          "$MEDIAL_CAD_PYTHON" -c 'import OCC.Core.BRepPrimAPI, numpy, scipy'
+          "$MEDIAL_CAD_PYTHON" -m pytest -q -ra tests/reconstruction/cad/test_freeform.py tests/reconstruction/cad/test_fit_checkpoint.py tests/reconstruction/cad/test_thickness.py tests/reconstruction/cad/test_midsurface.py tests/reconstruction/cad/test_curved_junctions.py tests/reconstruction/cad/test_face_groups.py tests/reconstruction/cad/test_normal_medial.py tests/reconstruction/cad/test_transition_patches.py tests/reconstruction/cad/test_boundary_distance.py
+
   document:
     strategy:
       matrix:
@@ -24,6 +58,24 @@ jobs:
       - run: python -m pytest -q tests/test_portable_packaging.py
       - name: Portable CAD mesh archives on Linux and Windows
         run: python -m pytest -q tests/reconstruction/test_cad_mesh_archive.py tests/reconstruction/test_cad_mesh_source_protection.py
+      - name: Checkpoint conversion and restore on the host filesystem
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python -m pip install "matplotlib>=3.8"
+          python -m pytest -q -ra tests/reconstruction/test_mesh_checkpoint.py tests/reconstruction/test_mesh_checkpoint_content.py --junitxml=checkpoint-results.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checkpoint-results-${{ matrix.os }}
+          path: checkpoint-results.xml
+          if-no-files-found: ignore
+      - name: Explicit Tet4 to Hex8 topology, elasticity and coordinate precision
+        # The independent FE patch oracle imports the SciPy-based fibre solver;
+        # the array converter itself requires only NumPy.
+        run: |
+          python -m pip install 'scipy>=1.12'
+          python -m pytest -q tests/reconstruction/test_tet_hex.py
       - run: python -m pytest -q tests/test_structured_geometry.py
       - run: python -m pytest -q tests/test_structured_adoption.py -k mismatched_original
       - name: Surface input, process ownership and Tet10 geometry contracts
@@ -51,6 +103,10 @@ jobs:
         run: python -m pytest -q tests/test_settings_isolation.py
       - name: Read-only geometry feature review
         run: python -m pytest -q tests/test_geometry_features_ui.py
+      - name: Explicit experimental solver selection and restart contract
+        run: python -m pytest -q tests/test_solver_capabilities.py tests/reconstruction/runner/test_experimental_profile_ui.py
+      - name: Native solid animation topology and cache compatibility
+        run: python -m pytest -q tests/reconstruction/results/test_radioss_tetra_animation.py tests/reconstruction/results/test_animation_identity.py
       - name: Qt document regression
         run: python -m pytest -vv tests/test_gui_document_flow.py tests/test_common_widgets.py tests/test_prep_presentation.py tests/test_curve_plot_scale.py tests/test_program_comparison.py tests/test_property_presentations.py tests/test_reference_adapters.py tests/test_modeling_ui.py tests/test_viewport_visibility.py tests/test_conditions_ui.py tests/test_collection_editors.py tests/test_numeric_units.py tests/test_native_units_ui.py tests/test_groups_ui.py tests/test_responsive_inspector.py tests/test_selection_menu.py tests/test_analysis_cases_ui.py tests/test_case_entrypoints.py tests/test_curve_workflow.py tests/test_viewport_scaling.py tests/test_part_property_refresh.py tests/test_node_moves_ui.py tests/test_group_member_review_ui.py tests/test_node_merges_ui.py tests/test_shell_normals_ui.py tests/test_element_deletion_ui.py tests/test_part_reassignment_ui.py tests/test_node_coalescence_ui.py tests/test_mesh_target_drop_ui.py tests/test_tree_appearance.py tests/test_courant_workspace.py tests/test_edge_split_and_mesh_edits_d23_d25.py
 
@@ -69,12 +125,20 @@ jobs:
       - run: python -m pip install -e ".[cad,widgets,dev]" cadquery-ocp-novtk==7.8.1.1.post1
       - name: Require real SDKs
         run: python -c "import gmsh, OCP; gmsh.initialize(interruptible=False); gmsh.finalize()"
+      - name: Build native volume quality used when opening saved CAD meshes
+        run: python scripts/reconstruction/build_native.py --if-needed
       - name: Real CAD worker and asset checks
         run: python -m pytest -q tests/test_structured_mesh.py tests/test_structured_adoption.py tests/test_structured_hex_adoption.py tests/test_structured_hex8.py tests/test_structured_mesh_ui.py tests/test_structured_hex_ui.py tests/test_structured_seed_edit.py tests/test_recipe_archives.py tests/test_recipe_archives_ui.py tests/test_recipe_geometry_fork.py
       - name: Existing CAD worker regression
         run: python -m pytest tests/test_gmsh_adapter.py tests/test_mesh_candidates.py tests/test_mesh_adoption.py tests/test_mesh_workflow_ui.py tests/test_cad_mesh_replacement.py tests/test_cad_mesh_replacement_ui.py tests/test_external_mesh.py tests/test_external_mesh_sdk.py tests/test_external_mesh_ui.py tests/test_asset_directories_ui.py tests/test_solidcraft_source.py
       - name: Generated solid recovery, native adoption and relocated assets
-        run: python -m pytest -q tests/test_generated_solid_adoption.py tests/test_generated_solid_ui.py
+        run: python -m pytest -q tests/test_generated_solid_adoption.py tests/test_generated_solid_ui.py tests/test_hybrid_assembly_interfaces.py tests/test_generated_boundary_source_protection.py
+      - name: Explicit Tet-to-Hex package, shared CAD interfaces and native admission
+        run: python -m pytest -q tests/reconstruction/test_tet_hex_conversion.py tests/reconstruction/test_tet_hex_conversion_ui.py
+      - name: Explicit experimental mixed-solid adoption, project and export
+        run: python -m pytest -q tests/test_experimental_generated_solver.py tests/test_experimental_generated_adoption.py
+      - name: Fixed boundary quality bounds and constrained Tet optimization
+        run: python -m pytest -q tests/test_fixed_boundary_quality.py tests/test_hybrid_annulus_optimization.py
       - name: Prepared straight Tet10 native and shared import UI
         env:
           QT_QPA_PLATFORM: offscreen
@@ -159,6 +223,14 @@ jobs:
         run: xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q tests/test_first_mesh_camera.py
       - name: Build the independent native meshing kernel
         run: python scripts/reconstruction/build_native.py --if-needed
+      - name: Separate fibre failure reference keeps calibration and mapped orientations
+        run: >-
+          xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q
+          tests/reconstruction/fibre/test_failure_reference.py
+          tests/reconstruction/fibre/test_failure_reference_ui.py
+          tests/reconstruction/fibre/test_failure_reference_experiment_inputs.py
+          tests/reconstruction/fibre/test_storage_export.py
+          tests/reconstruction/fibre/test_fibre_ui.py
       - name: CAD mesh jobs, quality warnings, cancellation and comparison reporting
         # CAD job tests use protocol fixtures; real Netgen integrations remain
         # in the dedicated runtime workflow. Only those optional cases skip here.
@@ -166,18 +238,26 @@ jobs:
         run: >-
           xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q -ra
           tests/reconstruction/test_cad_mesh_quality.py
+          tests/reconstruction/test_cad_volume_quality.py
           tests/reconstruction/test_cad_mesh_job.py
+          tests/reconstruction/test_cad_mesh_failures.py
+          tests/reconstruction/test_cad_mesh_failure_ui.py
+          tests/reconstruction/test_netgen_runtime_patches.py
           tests/reconstruction/test_cad_mesh_archive.py
           tests/reconstruction/test_cad_mesh_archive_ui.py
+          tests/reconstruction/test_cad_adoption_preview_lifetime.py
           tests/reconstruction/test_cad_refactor_review.py
           tests/reconstruction/test_mesh_generation.py
           tests/reconstruction/native/test_meshing_ui.py
+          tests/reconstruction/native/test_quad_cad_projection.py
+          tests/reconstruction/test_structured_curved_edges.py
           tests/reconstruction/test_cad_mesh_controls.py
           tests/reconstruction/test_mesh_comparison_report.py
           tests/reconstruction/test_cad_surface_boundary_coverage.py
           tests/reconstruction/test_complex_mesh_comparison_report.py
           tests/reconstruction/test_complex_mesh_runtime.py
           tests/reconstruction/test_mesh_checkpoint.py
+          tests/reconstruction/test_mesh_checkpoint_content.py
           tests/reconstruction/test_complex_mesh_session_check.py
       - name: Image response integrity and read-policy regression
         run: xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q tests/reconstruction/automation/test_policy.py tests/reconstruction/automation/test_security_review.py tests/reconstruction/automation/test_view_capture_independent_review.py

@@ -7,11 +7,12 @@ or converted implicitly. SDK checks run in a disposable process, outside Qt.
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 import math
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
+import re
 import subprocess
 import sys
 from uuid import UUID
@@ -20,19 +21,112 @@ from ..cae_core.errors import PrepError
 from .mesh_candidates import AssetDigest, NativeMesh, _sha
 
 
-GENERATED_SOLID_SOURCES = frozenset({"revolved_hex_sweep", "hybrid_hex_core", "hybrid_assembly"})
+GENERATED_SOLID_SOURCES = frozenset({"revolved_hex_sweep", "hybrid_hex_core", "hybrid_assembly", "tet4_to_hex8"})
 
 
-def require_supported_generated_solid(mesh):
+def _saved_boundary_input_paths(request, report, assets, *, required):
+    """Admit historical input paths from a verified saved-boundary request.
+
+    The selected package may since have moved or been deleted. Its recorded
+    hashes must agree with the captured candidate's provenance; protection does
+    not depend on the historical files still existing at their former paths.
+    """
+    if request.get('boundary_backend') != 'saved_netgen_cad_boundary':
+        return ()
+    keys = ('original_input_paths', 'boundary_input_files')
+    if not any(key in document for document in (request, report) for key in keys):
+        if required:
+            raise PrepError('original_source_required',
+                'This saved-boundary candidate has no selected-package paths. Reopen it with the original '
+                'Netgen boundary package before adoption; its recorded source and mesh hashes must match.')
+        return ()
+    paths, files = (request.get(key) for key in keys)
+    def absolute(value):
+        # These are recorded origins, which may belong to a different OS.
+        return isinstance(value, str) and bool(value.strip()) and (PurePosixPath(value).is_absolute() or PureWindowsPath(value).is_absolute())
+    if (not isinstance(paths, list) or not paths or not all(map(absolute, paths))
+            or not isinstance(files, list) or len(files) not in (3, 4)
+            or any(not isinstance(entry, dict) or set(entry) != {'role', 'path', 'sha256'}
+                   or not isinstance(entry['role'], str) or not absolute(entry['path']) or not isinstance(entry['sha256'], str)
+                   or re.fullmatch(r'[0-9a-f]{64}', entry['sha256']) is None for entry in files)
+            or any(report.get(key) != request.get(key) for key in keys)):
+        raise PrepError('invalid_native_mesh', 'Saved Netgen boundary origin paths or file digests are incomplete or inconsistent.')
+    by_role = {entry['role']: entry for entry in files}
+    if len(by_role) != len(files) or set(by_role) not in ({'cad', 'report', 'mesh'}, {'cad', 'manifest', 'report', 'mesh'}):
+        raise PrepError('invalid_native_mesh', 'A saved boundary needs CAD, report and mesh roles, plus its manifest when recorded.')
+    for role, expected in (('report', 'report.json'), ('mesh', 'mesh.npz'), ('manifest', 'archive.json')):
+        if role in by_role and PureWindowsPath(by_role[role]['path']).name != expected:
+            raise PrepError('invalid_native_mesh', 'A selected boundary file has an invalid role or filename.')
+    cad = by_role['cad']
+    if (Path(cad['path']).suffix.lower() not in ('.step', '.stp', '.iges', '.igs', '.brep', '.brp')
+            or cad['sha256'] != assets['source'].sha256):
+        raise PrepError('candidate_changed', 'The selected boundary CAD does not match the captured candidate source.')
+    parents = {PureWindowsPath(entry['path']).parent for entry in files}
+    hashes = {PureWindowsPath(entry['path']).name: entry['sha256'] for entry in files}
+    reuse = report.get('boundary_reuse')
+    if (len(parents) != 1 or len(hashes) != len(files) or not isinstance(reuse, dict)
+            or request.get('boundary_input_sha256') != hashes
+            or report.get('boundary_input_sha256') != hashes
+            or reuse.get('boundary_input_sha256') != hashes):
+        raise PrepError('candidate_changed', 'The selected boundary file identities differ from the captured generation request.')
+    original = report.get('source_original_path')
+    if not absolute(original) or not {original, *(entry['path'] for entry in files)} <= set(paths):
+        raise PrepError('original_source_required', 'Preserve the original CAD and every selected boundary-package path before adoption.')
+    return tuple(paths)
+
+
+def _saved_boundary_snapshot_paths(request, report, assets, *, required):
+    """Verify captured boundary bytes and return their current portable paths.
+
+    Capturing a CadMeshArchive can rewrite its report/NPZ bytes, so snapshot
+    digests are separate from the selected input digests. Reading hashes avoids
+    materializing a second copy of all original boundary arrays at adoption.
+    """
+    if request.get('boundary_backend') != 'saved_netgen_cad_boundary':
+        return ()
+    key = 'boundary_snapshot_sha256'
+    if key not in request and key not in report:
+        if required:
+            raise PrepError('original_source_required',
+                'This saved-boundary candidate has no complete captured boundary. Reopen it with the original '
+                'Netgen boundary package before adoption; its recorded source and mesh hashes must match.')
+        return ()
+    hashes = request.get(key)
+    if (not isinstance(hashes, dict) or len(hashes) not in (3, 4) or report.get(key) != hashes
+            or any(not isinstance(name, str) or Path(name).name != name or PureWindowsPath(name).name != name
+                   or not isinstance(digest, str) or re.fullmatch(r'[0-9a-f]{64}', digest) is None
+                   for name, digest in hashes.items())):
+        raise PrepError('invalid_native_mesh', 'Captured boundary file names or digests are incomplete or inconsistent.')
+    sources = set(hashes) - {'report.json', 'mesh.npz', 'archive.json'}
+    if (not {'report.json', 'mesh.npz'} <= set(hashes) or len(sources) != 1
+            or Path(next(iter(sources))).suffix.lower() not in ('.step', '.stp', '.iges', '.igs', '.brep', '.brp')):
+        raise PrepError('invalid_native_mesh', 'A captured boundary needs one CAD source, report, arrays and optional manifest.')
+    source = next(iter(sources))
+    if hashes[source] != assets['source'].sha256:
+        raise PrepError('candidate_changed', 'Captured boundary CAD differs from the generated candidate source.')
+    folder = Path(assets['report'].path).resolve().parent / 'boundary-input'
+    paths = tuple(str(folder / name) for name in hashes)
+    for name, path in zip(hashes, paths):
+        if not Path(path).is_file() or _sha(path) != hashes[name]:
+            raise PrepError('candidate_changed', 'A captured boundary file changed or is missing.', {'file': name})
+    return paths
+
+
+def require_supported_generated_solid(mesh, *, solver_selection=None):
     from .mesher_solver_gate import require_generated_mesh_support
     if mesh.source_kind not in GENERATED_SOLID_SOURCES or mesh.dimension != 3:
         raise PrepError("invalid_native_mesh", "Expected a generated solid candidate.")
-    if any(cell.element_type == 7 for cell in mesh.elements):
+    if solver_selection is None and any(cell.element_type == 7 for cell in mesh.elements):
         raise PrepError("solver_element_unsupported",
                         "Pyramid5 adoption is blocked: the degenerate /BRICK mapping has not passed "
                         "OpenCourant physical-output checks. No transition cells are omitted. "
                         "Use a verified Hex8 sweep or explicitly generate a pure Tet4 fallback.")
-    require_generated_mesh_support(mesh, solver="opencourant", version="20261011")
+    if solver_selection is not None:
+        from .solver_capabilities import verify_solver_selection
+        solver_selection = verify_solver_selection(solver_selection)
+    require_generated_mesh_support(mesh, solver="opencourant",
+        version=solver_selection.profile_id if solver_selection is not None else "20261011",
+        solver_selection=solver_selection)
 
 
 @dataclass(frozen=True)
@@ -42,11 +136,20 @@ class GeneratedSolidAdmission:
     minimum_tet_sicn: float
     volumes: dict[int, float]
     source_original_path: str | None = None
+    original_input_paths: tuple[str, ...] = ()
 
     @classmethod
-    def read(cls, native, *, solver_adoption=True):
+    def read(cls, native, *, solver_adoption=True, solver_selection=None):
+        if native.source_kind == 'tet4_to_hex8':
+            from .tet_hex_conversion import read_native_admission
+            try:
+                return read_native_admission(native, solver_adoption=solver_adoption)
+            except PrepError:
+                raise
+            except (KeyError, TypeError, ValueError, OSError) as error:
+                raise PrepError('invalid_native_mesh', 'Malformed Tet-to-Hex source assets.', {'reason': str(error)}) from error
         if solver_adoption:
-            require_supported_generated_solid(native)
+            require_supported_generated_solid(native, solver_selection=solver_selection)
         elif native.source_kind not in GENERATED_SOLID_SOURCES or native.dimension != 3:
             raise PrepError("invalid_native_mesh", "Expected a generated solid candidate.")
         roles = ({"source", "msh", "metadata", "xao"} if native.source_kind == "revolved_hex_sweep"
@@ -71,6 +174,15 @@ class GeneratedSolidAdmission:
             raise PrepError("invalid_native_mesh", "Malformed generated mesh assets.", {"reason": str(exc)}) from exc
         if native != admission.mesh:
             raise PrepError("invalid_native_mesh", "Generated mesh values differ from their complete source assets.")
+        if native.source_kind != 'revolved_hex_sweep':
+            try:
+                request = json.loads(Path(assets['request'].path).read_text(encoding='utf8'))
+                report = json.loads(Path(assets['report'].path).read_text(encoding='utf8'))
+                paths = _saved_boundary_input_paths(request, report, assets, required=solver_adoption)
+                paths += _saved_boundary_snapshot_paths(request, report, assets, required=solver_adoption)
+                admission = replace(admission, original_input_paths=tuple(dict.fromkeys(paths)))
+            except (KeyError, TypeError, ValueError, OSError) as error:
+                raise PrepError('invalid_native_mesh', 'Malformed saved boundary source assets.', {'reason': str(error)}) from error
         if native.source_kind != "revolved_hex_sweep":
             original = admission.source_original_path
             if original is not None and (not isinstance(original, str) or not original.strip()):
@@ -107,13 +219,14 @@ class GeneratedSolidAdmission:
     @classmethod
     def _hybrid(cls, native, assets):
         from ..adapters.msh_worker import read_msh
-        from ..adapters.hybrid_hex_core_geometry import audit_faces
-        from .hybrid_hex_core import _native_mesh
+        from ..adapters.hybrid_hex_core_geometry import audit_assembly_faces, audit_faces
+        from .hybrid_hex_core import _check_assembly_source, _native_mesh
         report = json.loads(Path(assets["report"].path).read_text(encoding="utf8"))
         request = json.loads(Path(assets["request"].path).read_text(encoding="utf8"))
         assembly = native.source_kind == "hybrid_assembly"
         if not report.get("ok") or request["assembly"] is not assembly:
             raise PrepError("invalid_native_mesh", "The generated solid report or ownership mode is inconsistent.")
+        interface_policy = request.get("interface_policy", "conformal")
         for role in ("source", "request", "msh"):
             entry = report["assets"][role]
             if entry["sha256"] != assets[role].sha256 or entry["name"] != Path(assets[role].path).name:
@@ -122,7 +235,13 @@ class GeneratedSolidAdmission:
         if raw["format_version"] != "4.1" or report.get("sdk_reopen_verified") is not True:
             raise PrepError("invalid_native_mesh", "An SDK-verified MSH 4.1 artifact is required.")
         canonical = _native_mesh(raw, UUID(report["mesh_uuid"]), request["length_unit"], native.assets, assembly=assembly)
-        nodes = {n.id: n.xyz for n in canonical.nodes}
+        if canonical != native:
+            raise PrepError("invalid_native_mesh", "Generated mesh values differ from their complete source assets.")
+        # The immutable input is now byte-for-value equivalent to the complete
+        # MSH reconstruction. Release that duplicate before the face audit,
+        # whose face-owner inventory can be larger than the physical mesh.
+        del canonical
+        nodes = {n.id: n.xyz for n in native.nodes}
         cells = {}
         by_part, by_surface, solid_groups = {}, {}, {}
         groups = {(g["dimension"], g["tag"]): g["name"] for g in raw["physical_groups"]}
@@ -135,8 +254,9 @@ class GeneratedSolidAdmission:
                 physical_tag = block["physical_tags"][0]
                 if solid_groups.setdefault(owner, physical_tag) != physical_tag:
                     raise PrepError("invalid_native_mesh", "A generated solid has inconsistent physical groups.")
-                cells.setdefault(block["element_type"], []).extend(map(tuple, block["connectivity"]))
-                by_part.setdefault(owner, {}).setdefault(block["element_type"], []).extend(map(tuple, block["connectivity"]))
+                connectivity = tuple(map(tuple, block["connectivity"]))
+                cells.setdefault(block["element_type"], []).extend(connectivity)
+                by_part.setdefault(owner, {}).setdefault(block["element_type"], []).extend(connectivity)
             elif block["dimension"] == 2 and block["element_type"] == 2:
                 by_surface.setdefault(block["entity_tag"], []).extend(map(tuple, block["connectivity"]))
             else:
@@ -146,15 +266,14 @@ class GeneratedSolidAdmission:
         parts = {int(tag) for tag in report["parts"]} if assembly else {1}
         if set(by_part) != parts or len(set(solid_groups.values())) != len(parts) or set(owners) != set(by_surface):
             raise PrepError("invalid_native_mesh", "Generated source solids or surfaces have missing or ambiguous ownership.")
+        if assembly:
+            _check_assembly_source(report, owners, set(by_part), interface_policy=interface_policy)
         skin = [face for tag, faces in by_surface.items() if len(owners[tag]) == 1 for face in faces]
-        if audit_faces(nodes, cells, skin) != report["face_audit"]:
+        face_audit = (audit_assembly_faces(nodes, by_part, skin, interface_policy=interface_policy)
+                      if assembly else audit_faces(nodes, cells, skin))
+        if face_audit != report["face_audit"]:
             raise PrepError("mesh_quality", "Generated solid faces no longer match the closed CAD skin.")
         if assembly:
-            mapping = report["preparation"]["source_volume_map"]
-            if ({entry["backend_tag"] for entry in mapping} != parts
-                    or len({entry["source_backend_tag"] for entry in mapping}) != len(mapping)
-                    or len(mapping) != len(parts)):
-                raise PrepError("invalid_native_mesh", "Generated assembly source ownership is not one to one.")
             for solid, families in by_part.items():
                 skin = [face if owners[tag][0] == solid else face[::-1]
                         for tag, faces in by_surface.items() if solid in owners[tag] for face in faces]
@@ -167,11 +286,14 @@ class GeneratedSolidAdmission:
                 raise PrepError("invalid_native_mesh", "Pure Tet4 requires an explicit, reported fallback decision.")
         volumes = ({int(tag): float(row["mesh_volume"]) for tag, row in report["parts"].items()}
                    if assembly else {1: float(report["mesh_volume"])})
-        return cls(canonical, float(request["min_scaled_jacobian"]), float(request["min_tet_sicn"]), volumes,
+        return cls(native, float(request["min_scaled_jacobian"]), float(request["min_tet_sicn"]), volumes,
                    report.get("source_original_path"))
 
     def validate_coordinates(self, coordinates):
         """Check full SDK Jacobians and volumes after native field rounding."""
+        if self.mesh.source_kind == 'tet4_to_hex8':
+            from .tet_hex_conversion import validate_native_coordinates
+            return validate_native_coordinates(self, coordinates)
         if (set(coordinates) != {n.id for n in self.mesh.nodes}
                 or any(len(xyz) != 3 or not all(map(math.isfinite, xyz)) for xyz in coordinates.values())):
             raise PrepError("native_precision", "Native coordinates are missing or non-finite.")
@@ -222,6 +344,9 @@ def read_generated_solid_candidate(path, *, source_path=None):
     path = Path(path).expanduser().resolve()
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
+        if raw.get('format') == 'caelab-tet4-to-hex8' or raw.get('source_kind') == 'tet4_to_hex8':
+            from .tet_hex_conversion import load_tet_hex_candidate
+            return load_tet_hex_candidate(path)
         if raw.get("recipe", {}).get("advanced", {}).get("block_partition") == "revolved":
             candidate = build_revolved_sweep_candidate(raw, metadata_path=path)
         else:

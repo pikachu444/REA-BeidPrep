@@ -380,6 +380,7 @@ class FibreDialog(NativeDialog):
         row = QHBoxLayout()
         load = QPushButton("Load")
         save = QPushButton("Save / replace library entry")
+        self.save_library_button = save
         row.addWidget(load)
         row.addWidget(save)
         form.addRow(row)
@@ -468,6 +469,35 @@ class FibreDialog(NativeDialog):
         )
         hint.setWordWrap(True)
         form.addRow(hint)
+        self.failure_reference_enabled = QCheckBox("Use a separate failure-reference orientation")
+        form.addRow(self.failure_reference_enabled)
+        self.failure_reference_values = [QLineEdit() for _ in range(3)]
+        reference_row = QHBoxLayout()
+        for number, edit in enumerate(self.failure_reference_values, 1):
+            edit.setPlaceholderText(f"a{number}")
+            reference_row.addWidget(edit)
+        form.addRow("Principal values a1 ≥ a2 ≥ a3", reference_row)
+        self.failure_reference_source = QLineEdit()
+        self.failure_reference_source.setPlaceholderText("Measurement or validated input source")
+        form.addRow("Failure-reference source", self.failure_reference_source)
+        reference_hint = QLabel(
+            "Optional: three nonnegative principal orientation values with sum 1. "
+            "The 0° failure direction follows the first principal axis; 90° follows the second. "
+            "Applying these values changes the failure conversion and keeps the elastic fit and mapped fibre directions. "
+            "Leave this off to use the existing specimen or fitted reference."
+        )
+        reference_hint.setWordWrap(True)
+        form.addRow(reference_hint)
+        self.apply_failure_reference_button = QPushButton("Apply failure reference to current material")
+        self.apply_failure_reference_button.clicked.connect(self.apply_failure_reference)
+        form.addRow(self.apply_failure_reference_button)
+        self._failure_reference_widgets = [self.failure_reference_enabled,
+                                           *self.failure_reference_values,
+                                           self.failure_reference_source]
+        self.failure_reference_enabled.toggled.connect(self._failure_reference_changed)
+        for edit in [*self.failure_reference_values, self.failure_reference_source]:
+            edit.textChanged.connect(self._failure_reference_changed)
+        self._enable_failure_reference_controls()
         self.reference_e = QLineEdit()
         self.reference_source = QLineEdit()
         form.addRow("Reference E (MPa), optional", self.reference_e)
@@ -649,6 +679,7 @@ class FibreDialog(NativeDialog):
         if not hasattr(self, "tabs"):
             return
         exporting = any(j.kind == "export" for j in self._jobs)
+        reference_pending = self._failure_reference_pending()
         self.tabs.setEnabled(not exporting)
         self.previous.setEnabled(not exporting)
         self.next.setEnabled(not exporting)
@@ -665,9 +696,72 @@ class FibreDialog(NativeDialog):
         if hasattr(self, "export_button"):
             self.export_button.setEnabled(
                 self.mapping is not None and self.material is not None and not exporting
+                and not reference_pending
             )
         if hasattr(self, "save_button"):
-            self.save_button.setEnabled(self.mesh is not None and not exporting)
+            self.save_button.setEnabled(self.mesh is not None and not exporting and not reference_pending)
+        if hasattr(self, "save_library_button"):
+            self.save_library_button.setEnabled(self.material is not None and not exporting and not reference_pending)
+        if hasattr(self, "apply_failure_reference_button"):
+            self.apply_failure_reference_button.setEnabled(self.material is not None and not self._jobs)
+
+    def _enable_failure_reference_controls(self):
+        enabled = self.failure_reference_enabled.isChecked()
+        for edit in [*self.failure_reference_values, self.failure_reference_source]:
+            edit.setEnabled(enabled)
+
+    def _failure_reference_input(self):
+        if not self.failure_reference_enabled.isChecked():
+            return None, ""
+        try:
+            values = tuple(float(edit.text()) for edit in self.failure_reference_values)
+        except ValueError:
+            raise ValueError("Enter all three principal failure-reference values.") from None
+        return values, self.failure_reference_source.text()
+
+    def _failure_reference_pending(self):
+        if self.material is None or not hasattr(self, "failure_reference_enabled"):
+            return False
+        try:
+            spectrum, source = self._failure_reference_input()
+        except ValueError:
+            return True
+        request = self.material.request
+        previous = None if request.failure_reference_spectrum is None else tuple(request.failure_reference_spectrum)
+        return spectrum != previous or source != request.failure_reference_source
+
+    def _require_failure_reference_applied(self):
+        if self._failure_reference_pending():
+            raise ValueError("Apply the edited failure reference before saving, exporting or running a design check.")
+
+    def _failure_reference_changed(self, *_):
+        self._enable_failure_reference_controls()
+        if any(job.kind == "material" for job in self._jobs):
+            self._tag += 1
+        self._gates()
+        if self._failure_reference_pending():
+            self.status.setText("Failure reference edited. Apply it to the current material before saving or exporting.")
+
+    def apply_failure_reference(self):
+        try:
+            self._ready()
+            if self.material is None:
+                raise ValueError("Calibrate or load a material first.")
+            if self._jobs:
+                raise ValueError("Finish or cancel the active fibre calculation first.")
+            spectrum, source = self._failure_reference_input()
+            self.material = self.material.with_failure_reference(spectrum, source=source)
+            self._show_material_summary()
+            self.export_report = None
+            self.check_result = None
+            self.export_summary.clear()
+            self.check_summary.setText("No design check has run for this failure reference.")
+            self._gates()
+            self.status.setText("Failure reference applied. Elastic fit and orientation mapping retained.")
+            return self.material
+        except Exception as error:
+            self.status.setText(str(error))
+            return None
 
     def invalidate_mapping(self, *_):
         self._tag += 1
@@ -751,6 +845,7 @@ class FibreDialog(NativeDialog):
                     "profile CSV needs seven columns: fraction and six tensor components"
                 )
             profile = tuple(zip(values[:, 0], matrices_from_moldflow(values[:, 1:])))
+        failure_spectrum, failure_source = self._failure_reference_input()
         return CalibrationRequest(
             self.material_name.text(),
             self.matrix_name.currentData(),
@@ -771,6 +866,8 @@ class FibreDialog(NativeDialog):
             self.recycled.isChecked(),
             self.curve_source.currentData(),
             self.fit_matrix.isChecked(),
+            failure_reference_spectrum=failure_spectrum,
+            failure_reference_source=failure_source,
         )
 
     def _launch(self, kind, function, *, with_job=False):
@@ -813,21 +910,26 @@ class FibreDialog(NativeDialog):
         if set(material.measured)!={0,45,90}:self.directional_check.setChecked(False)
         self._populate_material(material.request)
         self.invalidate_mapping()
-        c = material.candidate
-        self.material_summary.setText(
-            f"{material.request.name} · confidence {material.confidence}\nFit maximum error {100*c.worst_relative_error:.3g}% · {c.model}\n"
-            + "\n".join(material.reasons)
-        )
+        self._show_material_summary()
         self._gates()
         self._plot_curves()
         self.status.setText(
             "Material calibrated. Review the fit and load the orientation result."
         )
 
+    def _show_material_summary(self):
+        material = self.material
+        c = material.candidate
+        self.material_summary.setText(
+            f"{material.request.name} · confidence {material.confidence}\nFit maximum error {100*c.worst_relative_error:.3g}% · {c.model}\n"
+            + "\n".join(material.reasons)
+        )
+
     def _populate_material(self, request):
         blocked = [
             (w, w.blockSignals(True))
-            for w in [*self._material_widgets, *self.curve_enabled.values()]
+            for w in [*self._material_widgets, *self.curve_enabled.values(),
+                      *self._failure_reference_widgets]
         ]
         try:
             self.material_name.setText(request.name)
@@ -872,6 +974,12 @@ class FibreDialog(NativeDialog):
                 widget.setText(str(value))
             self.constituent_source.setText(request.constituent_source)
             self.profile_source.setText(request.profile_source)
+            self.failure_reference_enabled.setChecked(request.failure_reference_spectrum is not None)
+            values = request.failure_reference_spectrum
+            for index, edit in enumerate(self.failure_reference_values):
+                edit.setText("" if values is None else str(values[index]))
+            self.failure_reference_source.setText(request.failure_reference_source)
+            self._enable_failure_reference_controls()
             self.reference_e.setText(
                 ""
                 if request.reference_modulus is None
@@ -1093,6 +1201,7 @@ class FibreDialog(NativeDialog):
 
     def save_library(self):
         try:
+            self._require_failure_reference_applied()
             if self.material is None:
                 raise ValueError("calibrate a material first")
             ref = self.material_reference or {}
@@ -1111,6 +1220,7 @@ class FibreDialog(NativeDialog):
     def save_project_state(self):
         try:
             self._ready()
+            self._require_failure_reference_applied()
             if self.mesh is None:
                 raise ValueError("select a part first")
             if self._stamp:
@@ -1217,6 +1327,7 @@ class FibreDialog(NativeDialog):
 
     def _export_arguments(self):
         self._ready()
+        self._require_failure_reference_applied()
         if self.material is None or self.mapping is None:
             raise ValueError("calibration and mapping must be ready")
         if self.material_reference:
@@ -1296,6 +1407,7 @@ class FibreDialog(NativeDialog):
     def design_check(self):
         try:
             self._ready()
+            self._require_failure_reference_applied()
             if self.material is None or self.mapping is None:
                 raise ValueError("complete material calibration and mapping first")
             self._stamp.require_current(self.session)
@@ -1372,6 +1484,7 @@ class FibreDialog(NativeDialog):
     def external_design_check(self):
         try:
             self._ready()
+            self._require_failure_reference_applied()
             if self.material is None or self.mapping is None:
                 raise ValueError("complete material calibration and mapping first")
             self._stamp.require_current(self.session)

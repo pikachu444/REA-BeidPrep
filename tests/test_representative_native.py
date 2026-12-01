@@ -146,6 +146,42 @@ def test_published_reference_identifies_original_gui_input_without_large_assets(
     assert reference["original_gui_sha256"]["assembly_0000.rad"] == "53d5439ed04b12c99886a9d3746a6e69983a4d5d1d0bf33f5ef8a7c0484c88f2"
 
 
+def test_engine_output_extension_preserves_original_gui_run_controls(tmp_path):
+    from caelab_prep.radioss.modeling import engine_input
+    expected = json.loads(runner.REFERENCE.read_text())["original_gui_sha256"]["assembly_0001.rad"]
+    path = tmp_path / "engine.rad"
+    original = b"#RADIOSS ENGINE\n/RUN/assembly/1\n1e-05\n/ANIM/DT\n0 1e-06\n"
+    path.write_bytes(original)
+    assert runner.sha(path) == expected
+    assert runner.engine_reference_match(path, expected)["byte_identical_to_original_gui"]
+    path.write_bytes(engine_input("assembly", 1e-5, 1e-6))
+    result = runner.engine_reference_match(path, expected)
+    assert not result["byte_identical_to_original_gui"]
+    assert result["original_run_controls_byte_identical"]
+    assert result["additional_output_cards"] == ["/ANIM/VECT/DISP", "/ANIM/VECT/VEL", "/ANIM/ELEM/VONM"]
+
+
+@pytest.mark.parametrize("change", ["end_time", "output_interval", "field", "extra_control", "duplicate_field"])
+def test_engine_extension_does_not_hide_other_changes(tmp_path, change):
+    from caelab_prep.radioss.modeling import engine_input
+    expected = json.loads(runner.REFERENCE.read_text())["original_gui_sha256"]["assembly_0001.rad"]
+    raw = engine_input("assembly", 1e-5, 1e-6)
+    if change == "end_time":
+        raw = raw.replace(b"1e-05", b"2e-05")
+    elif change == "output_interval":
+        raw = raw.replace(b"0 1e-06", b"0 2e-06")
+    elif change == "field":
+        raw = raw.replace(b"/ANIM/VECT/VEL\n", b"")
+    elif change == "extra_control":
+        raw = raw.replace(b"/ANIM/DT", b"/DT/NODA/CST\n0.9 1e-7\n/ANIM/DT")
+    else:
+        raw = raw.replace(b"/ANIM/VECT/DISP\n", b"/ANIM/VECT/DISP\n/ANIM/VECT/DISP\n")
+    path = tmp_path / "engine.rad"
+    path.write_bytes(raw)
+    with pytest.raises(ValueError, match="Generated Engine"):
+        runner.engine_reference_match(path, expected)
+
+
 def test_missing_binary_preflight_is_recorded_as_failure(tmp_path):
     runner.write_json(tmp_path / "prepare.json", {"status": "prepared", "semantic_match": True})
     with pytest.raises(ValueError, match="binaries"):

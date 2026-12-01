@@ -1,6 +1,7 @@
 """A fresh workspace can render saved observations without inventing a rerun."""
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import stat
@@ -22,6 +23,54 @@ def load_script(name):
 
 
 checkpoint = load_script("mesh_checkpoint")
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_continuation_restores_portable_files_without_rewriting_or_running(tmp_path, legacy):
+    import hashlib
+    files = {
+        "candidate/source.step": b"original CAD bytes",
+        "candidate/mesh.npz": b"preserved numerical arrays",
+        "candidate/report.json": b'{"source":"/gone/old-host.step","seconds":76.63}',
+        "diagnostic/native-crash.json": b'{"partial diagnostic":',
+        "experimental/engine": b"preserved executable; never run during restore",
+    }
+    metadata = {
+        "schema_version": 1, "state": "in_progress_recovery_checkpoint", "revision": 4,
+        "published_checkpoint": "original-code", "notes": ["Partial is not approved"],
+        "files": [{"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+                  for name, data in files.items()],
+    }
+    if not legacy:
+        metadata["schema"] = checkpoint.CONTINUATION_SCHEMA
+    archive = tmp_path / "continuation.zip"
+    with zipfile.ZipFile(archive, "w") as output:
+        for name, data in files.items():
+            output.writestr(name, data)
+        output.writestr("checkpoint.json", json.dumps(metadata))
+    assert checkpoint.inspect_archive(archive)["summary"]["files"] == len(files)
+    destination = tmp_path / "different machine"
+    result = checkpoint.restore(archive, destination)
+    assert result["render_command"] is None and result["render_only_files"] is None
+    assert result["notes"] == ["Partial is not approved"]
+    assert not (destination / "render").exists()
+    for name, data in files.items():
+        assert (destination / "original" / name).read_bytes() == data
+    with pytest.raises(ValueError, match="existing data"):
+        checkpoint.restore(archive, destination)
+
+
+def test_damaged_continuation_never_publishes_partial_restore(tmp_path):
+    metadata = {"schema_version": 1, "state": "in_progress_recovery_checkpoint",
+                "files": [{"path": "candidate/source.step", "bytes": 3, "sha256": "0"*64}]}
+    archive = tmp_path / "damaged.zip"
+    with zipfile.ZipFile(archive, "w") as output:
+        output.writestr("checkpoint.json", json.dumps(metadata))
+        output.writestr("candidate/source.step", b"CAD")
+    with pytest.raises(ValueError, match="damaged"):
+        checkpoint.restore(archive, tmp_path / "new")
+    assert not (tmp_path / "new").exists()
+    assert not list(tmp_path.glob(".checkpoint-restore-*"))
 
 
 def write(path, value):
@@ -107,8 +156,8 @@ def test_postfix_batch_stays_separate_after_portable_restore(observation, tmp_pa
     restored = checkpoint.restore(archive, tmp_path / "restored")
     import shlex
     argv = shlex.split(restored["render_command"])
-    assert argv[argv.index("--work-directory") + 1].endswith("/work/original")
-    assert argv[argv.index("--supplemental-work-directory") + 1].endswith("/work/fixed")
+    assert Path(argv[argv.index("--work-directory") + 1]).parts[-2:] == ("work", "original")
+    assert Path(argv[argv.index("--supplemental-work-directory") + 1]).parts[-2:] == ("work", "fixed")
     assert "--additional-work-directory" not in argv
     assert checkpoint.read_json(tmp_path / "restored/render/work/original/measurements.json")[1]["status"] == "generated"
     assert checkpoint.read_json(tmp_path / "restored/render/work/fixed/measurements.json")[0]["status"] == "failed"
@@ -180,14 +229,78 @@ def test_checkpoint_is_deterministic_bounded_and_replaced_atomically(observation
     assert archive.read_bytes() == first
 
 
-@pytest.mark.parametrize("name", ["../escape", "/absolute", "C:/windows", "work\\escape", "work/../escape"])
+def test_comparison_pack_syncs_with_writable_descriptor(observation, tmp_path, monkeypatch):
+    _, work, manifest = observation
+    fsync, calls = os.fsync, []
+    def require_writable(fd):
+        os.write(fd, b"")
+        calls.append(fd)
+        fsync(fd)
+    monkeypatch.setattr(checkpoint.os, "fsync", require_writable)
+    archive = tmp_path / "comparison.zip"
+    checkpoint.pack(archive, works=[("work", work)], manifests=[manifest])
+    assert calls and checkpoint.inspect_archive(archive)["schema"] == checkpoint.SCHEMA
+
+
+def unsafe_zip(path, name):
+    # ZipInfo rewrites backslashes while writing on Windows. Put the actual
+    # malformed spelling in both ZIP headers after creating a same-size name.
+    assert name.isascii()
+    placeholder = "x" * len(name)
+    with zipfile.ZipFile(path, "w") as output:
+        output.writestr(placeholder, b"untrusted")
+    data = path.read_bytes()
+    assert data.count(placeholder.encode("ascii")) == 2
+    malformed = data.replace(placeholder.encode("ascii"), name.encode("ascii"))
+    assert malformed.count(name.encode("ascii")) == 2
+    path.write_bytes(malformed)
+    with zipfile.ZipFile(path) as stream:
+        assert stream.infolist()[0].orig_filename == name
+
+
+@pytest.mark.parametrize("name", ["../escape", "/absolute", "C:/windows", "work\\escape", "work/../escape", "work\x00hidden"])
 def test_restore_rejects_traversal_before_writing(tmp_path, name):
     archive = tmp_path / "bad.zip"
-    with zipfile.ZipFile(archive, "w") as output:
-        output.writestr(name, b"untrusted")
+    unsafe_zip(archive, name)
     with pytest.raises(ValueError, match="Unsafe archive"):
         checkpoint.restore(archive, tmp_path / "new")
     assert not (tmp_path / "new").exists()
+
+
+def test_original_zip_name_is_checked_before_separator_normalization(tmp_path, monkeypatch):
+    archive = tmp_path / "raw-backslash.zip"
+    unsafe_zip(archive, "work\\escape")
+    original_info = zipfile.ZipInfo
+    class NormalizedInfo(original_info):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.filename = self.filename.replace("\\", "/")
+    monkeypatch.setattr(checkpoint.zipfile, "ZipInfo", NormalizedInfo)
+    with zipfile.ZipFile(archive) as stream:
+        info = stream.infolist()[0]
+        assert info.orig_filename == "work\\escape" and info.filename == "work/escape"
+    with pytest.raises(ValueError, match="Unsafe archive"):
+        checkpoint.restore(archive, tmp_path / "new")
+    assert not (tmp_path / "new").exists() and not list(tmp_path.glob(".checkpoint-restore-*"))
+
+
+def test_restore_catalog_uses_utf8_under_legacy_locale(observation, tmp_path, monkeypatch):
+    _, _, manifest = observation
+    report = load_script("complex_mesh_comparison")
+    catalog_root = tmp_path / "catalog-root"
+    (catalog_root / "docs").mkdir(parents=True)
+    catalog = {"models": [{"id": "part", "author": "원본 저작자", "source_url": "example"}]}
+    (catalog_root / "docs/complex-meshing-inputs.json").write_text(json.dumps(catalog, ensure_ascii=False), encoding="utf8")
+    payload = checkpoint.read_json(manifest)
+    payload["models"][0].update(name="검증 부품", source_url="example")
+    manifest.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf8")
+    monkeypatch.setattr(report, "ROOT", catalog_root)
+    read_text = Path.read_text
+    def legacy_default(path, encoding=None, errors=None):
+        return read_text(path, encoding=encoding or "cp1252", errors=errors)
+    monkeypatch.setattr(Path, "read_text", legacy_default)
+    model = report.Model.read([manifest])[0]
+    assert model.data["name"] == "검증 부품" and model.data["author"] == "원본 저작자"
 
 
 def test_restore_rejects_symlinks_and_metadata_path_injection(observation, tmp_path):

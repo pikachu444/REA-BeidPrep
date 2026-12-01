@@ -249,7 +249,10 @@ def test_falsey_original_cad_path_is_not_an_absent_origin(real_candidate, monkey
     from caelab_prep.application import mesh_candidates
     _, _, candidate = real_candidate
     native, _, _ = _metadata_native(candidate, tmp_path, original)
-    monkeypatch.setattr(mesh_candidates, "validate_native_mesh", lambda value: value)
+    def skip_origin_validation(value, *, solver_selection=None):
+        assert solver_selection is None
+        return value
+    monkeypatch.setattr(mesh_candidates, "validate_native_mesh", skip_origin_validation)
     session, material, section = _session(native)
     before, paths = _state(session), set(session._source_paths)
     with pytest.raises(PrepError) as error:
@@ -263,7 +266,8 @@ def test_original_cad_path_uses_the_validated_metadata_bytes(real_candidate, mon
     _, _, candidate = real_candidate
     native, path, before_raw = _metadata_native(candidate, tmp_path, str(tmp_path / "A.step"))
     (tmp_path / "metadata-before.json").write_bytes(before_raw)
-    def change_after_validation(value):
+    def change_after_validation(value, *, solver_selection=None):
+        assert solver_selection is None
         data = json.loads(before_raw); data["source"]["path"] = str(tmp_path / "B.step")
         path.write_text(json.dumps(data), encoding="utf-8")
         return value

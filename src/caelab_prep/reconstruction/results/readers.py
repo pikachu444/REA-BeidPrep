@@ -16,6 +16,28 @@ _CELL_TYPES = {"vertex": 1, "line": 3, "triangle": 5, "quad": 9, "tetra": 10,
                "triangle6": 22, "quad8": 23, "tetra10": 24, "hexahedron20": 25,
                "wedge15": 26, "pyramid13": 27, "quad9": 28, "hexahedron27": 29}
 
+RADIOSS_ANIMATION_TOPOLOGY_VERSION = 1
+
+
+def _radioss_animation_cells(cells, kinds):
+    """Decode the native eight-slot Tet pattern, only at Radioss boundaries."""
+    if len(cells) != len(kinds):
+        raise ResultError("SHAPE", "animation topology and type counts differ")
+    normalized, types, count = None, np.asarray(kinds), 0
+    for index, (row, kind) in enumerate(zip(cells, kinds)):
+        if kind == 12 and len(row) == 8:
+            # OpenCourant cb760c2 hm_read_solid.F and parsors.F write
+            # (a,a,d,d,b,c,c,b). dparrws.F recognizes these same four pairs.
+            # This is a format rule, not a generic distinct-node heuristic.
+            tetra = (row[0], row[4], row[5], row[2])
+            if (row[0] == row[1] and row[2] == row[3] and
+                    row[4] == row[7] and row[5] == row[6] and len(set(tetra)) == 4):
+                if normalized is None:
+                    normalized, types = list(cells), types.copy()
+                normalized[index], types[index] = tetra, 10
+                count += 1
+    return tuple(cells if normalized is None else normalized), types, count
+
 
 def _meshio():
     try:
@@ -102,6 +124,7 @@ def read_animation(path, *, units=None, declarations=None):
         namespace = 0 if block.type in {'line', 'line3'} else 1 if block.type in {
             'triangle', 'triangle6', 'quad', 'quad8', 'quad9'} else 3 if block.type == 'vertex' else 2
         namespaces.extend([namespace] * len(block.data))
+    cells, kinds, tetra_collapses = _radioss_animation_cells(cells, kinds)
     fields = {n: _field(n, "node", v, units, declarations) for n, v in mesh.point_data.items() if n != "radioss:node_id"}
     cell_data = {}
     for name, blocks in mesh.cell_data.items():
@@ -124,6 +147,8 @@ def read_animation(path, *, units=None, declarations=None):
                        "radioss:element_id" if elem_ids is not None else "unavailable",
                        units.get("length", "unknown"), units.get("time", "unknown"), "deformed",
                        {"displacement_uses_coordinate_units": True,"alive_field":"radioss:alive",
+                        "radioss_tetra4_animation_collapses": tetra_collapses,
+                        "radioss_animation_topology_version": RADIOSS_ANIMATION_TOPOLOGY_VERSION,
                         "part_names":{str(region.tag):region.name for region in mesh.regions if getattr(region,"kind",None)=="cell"},
                         'element_identity_note': 'Native IDs are family-qualified; zero IDs are anonymous animation display cells, retained without solver identity.'},
                        element_namespaces=np.asarray(namespaces, dtype=np.uint8), element_namespace_names=namespace_names,

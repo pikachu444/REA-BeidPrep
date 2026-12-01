@@ -1,0 +1,2587 @@
+{
+  "status": "partial",
+  "seconds": 81.94591230899823,
+  "peak_tree_rss_bytes": 304791552,
+  "memory_sampling_ms": 50,
+  "samples": 1615,
+  "returncode": 0,
+  "request": {
+    "api_timeout": 165,
+    "wall_timeout": 180,
+    "rss_limit_gib": 2.5,
+    "repair": false,
+    "analysis_meshing": false,
+    "trace_phases": true
+  },
+  "report": {
+    "schema_version": 1,
+    "input_name": "framework_desktop_psu_duct_original.step",
+    "input_sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+    "algorithm": "independent_face_pair_midsurface",
+    "config": {
+      "samples_per_direction": 5,
+      "ray_tolerance": 1e-07,
+      "angular_opposition": 0.8,
+      "thickness_to_face_width": 0.8,
+      "grouping_relative_tolerance": 0.3,
+      "sewing_tolerance": 1e-06,
+      "thickness_step": 0.1,
+      "time_limit_seconds": 165,
+      "fit_variable_walls": true
+    },
+    "solids": [
+      {
+        "source_solid_index": 0,
+        "previews": {
+          "source": {
+            "file": "solid-0000-input-preview.npz",
+            "format": "npz",
+            "display_only": true,
+            "purpose": "CAD visualization; not an analysis mesh",
+            "vertex_count": 5979,
+            "triangle_count": 8034,
+            "missing_face_ids": [],
+            "edge_segment_count": 773,
+            "missing_edge_ids": [],
+            "linear_deflection": 0.1037943011271301,
+            "angular_deflection": 0.25,
+            "spatial_thickness_faces": [],
+            "uncovered_thickness_triangles": 0,
+            "arrays": {
+              "positions": "N x 3 float64, original model coordinates",
+              "triangles": "M x 3 int64, zero-based indices, oriented face normals",
+              "edge_positions": "E x 3 float64, native CAD curve display samples",
+              "edge_segments": "L x 2 int64",
+              "edge_ids": "L int32, exact source topology edge index",
+              "face_ids": "M int32, zero-based source face index",
+              "thickness": "M float64, NaN when no property is assigned"
+            }
+          },
+          "midsurface": {
+            "file": "solid-0000-midsurface-preview.npz",
+            "format": "npz",
+            "display_only": true,
+            "purpose": "CAD visualization; not an analysis mesh",
+            "vertex_count": 1301,
+            "triangle_count": 1640,
+            "missing_face_ids": [
+              14,
+              21
+            ],
+            "edge_segment_count": 420,
+            "missing_edge_ids": [],
+            "linear_deflection": 0.09923050385944249,
+            "angular_deflection": 0.25,
+            "spatial_thickness_faces": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              22
+            ],
+            "uncovered_thickness_triangles": 0,
+            "arrays": {
+              "positions": "N x 3 float64, original model coordinates",
+              "triangles": "M x 3 int64, zero-based indices, oriented face normals",
+              "edge_positions": "E x 3 float64, native CAD curve display samples",
+              "edge_segments": "L x 2 int64",
+              "edge_ids": "L int32, exact source topology edge index",
+              "face_ids": "M int32, zero-based source face index",
+              "thickness": "M float64, NaN when no property is assigned"
+            }
+          }
+        },
+        "input_brep": "solid-0000-input.brep",
+        "status": "partial",
+        "wall_count": 17,
+        "output_face_count": 24,
+        "regions": [
+          {
+            "source_faces": [
+              67,
+              82
+            ],
+            "reason": "Variable curved wall lacks sufficient reciprocal overlap for one-face fitting",
+            "area_mm2": 160.94191553731915,
+            "location": [
+              -185.37471267853311,
+              50.74038118976266,
+              168.8008397943865
+            ]
+          }
+        ],
+        "diagnostics": [
+          "Wall 14: fitted variable-thickness surface; nominal face thickness is not a substitute for its spatial thickness field. Junction coverage remains unverified.",
+          "Coverage of source faces not identified as wall skins requires the independent coverage audit."
+        ],
+        "source_face_audit": [
+          {
+            "index": 0,
+            "surface_type": 0,
+            "area": 1276.0333643091674,
+            "normal_ray_hits": 9,
+            "normal_ray_samples": 9,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.5000000000000024,
+            "wall_id": 0,
+            "wall_ids": [
+              0
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 1,
+            "surface_type": 1,
+            "area": 2.827433388233855,
+            "normal_ray_hits": 5,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 6.262963554606588,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 2,
+            "surface_type": 0,
+            "area": 8.69999999999918,
+            "normal_ray_hits": 78,
+            "normal_ray_samples": 106,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 5.364602900658979,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 3,
+            "surface_type": 0,
+            "area": 1.4999999999996163,
+            "normal_ray_hits": 19,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 49.699999999999996,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 4,
+            "surface_type": 1,
+            "area": 1.8849555921535917,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 2.8010935225668447,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 5,
+            "surface_type": 0,
+            "area": 19.974395893919805,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000000024,
+            "wall_id": 1,
+            "wall_ids": [
+              1
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 6,
+            "surface_type": 0,
+            "area": 47.80118724786435,
+            "normal_ray_hits": 13,
+            "normal_ray_samples": 15,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 2.6999999999999913,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 7,
+            "surface_type": 1,
+            "area": 1.8849555921533079,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 2.8010935225671068,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 8,
+            "surface_type": 0,
+            "area": 42.37500000003148,
+            "normal_ray_hits": 0,
+            "normal_ray_samples": 106,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": null,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 9,
+            "surface_type": 0,
+            "area": 32.57640131128648,
+            "normal_ray_hits": 58,
+            "normal_ray_samples": 106,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000000024,
+            "wall_id": 2,
+            "wall_ids": [
+              2
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 10,
+            "surface_type": 1,
+            "area": 1.9513824690795785,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.047793582546189,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 11,
+            "surface_type": 1,
+            "area": 3.902764938187776,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 0.9999999999988142,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 12,
+            "surface_type": 0,
+            "area": 46.09385127824381,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000000024,
+            "wall_id": 3,
+            "wall_ids": [
+              3
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 13,
+            "surface_type": 1,
+            "area": 3.902764938187776,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 0.9999999999988182,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 14,
+            "surface_type": 1,
+            "area": 1.9513824691006167,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0477935825372493,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 15,
+            "surface_type": 0,
+            "area": 44.18640131127356,
+            "normal_ray_hits": 69,
+            "normal_ray_samples": 106,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000000024,
+            "wall_id": 1,
+            "wall_ids": [
+              1
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 16,
+            "surface_type": 0,
+            "area": 1.907375778888675,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 14.750000000000002,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 17,
+            "surface_type": 0,
+            "area": 1208.3101064962123,
+            "normal_ray_hits": 9,
+            "normal_ray_samples": 9,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.5000000000000024,
+            "wall_id": 0,
+            "wall_ids": [
+              0
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 18,
+            "surface_type": 0,
+            "area": 21.374999999981807,
+            "normal_ray_hits": 55,
+            "normal_ray_samples": 106,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 10.953824056185718,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 19,
+            "surface_type": 1,
+            "area": 1.88495559215318,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 2.801093522566851,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 20,
+            "surface_type": 0,
+            "area": 44.57439589391353,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000000024,
+            "wall_id": 4,
+            "wall_ids": [
+              4
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 21,
+            "surface_type": 0,
+            "area": 79.60118724769426,
+            "normal_ray_hits": 15,
+            "normal_ray_samples": 15,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 2.6999999999999913,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 22,
+            "surface_type": 0,
+            "area": 99.53640131127963,
+            "normal_ray_hits": 84,
+            "normal_ray_samples": 106,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000000024,
+            "wall_id": 4,
+            "wall_ids": [
+              4
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 23,
+            "surface_type": 1,
+            "area": 1.951382469100753,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0477935825447364,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 24,
+            "surface_type": 1,
+            "area": 3.902764938187776,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 0.9999999999988199,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 25,
+            "surface_type": 0,
+            "area": 46.09385127824381,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000000024,
+            "wall_id": 5,
+            "wall_ids": [
+              5
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 26,
+            "surface_type": 1,
+            "area": 3.902764938199553,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 0.9999999999988273,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 27,
+            "surface_type": 1,
+            "area": 1.9513824690797352,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0477935825461888,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 28,
+            "surface_type": 0,
+            "area": 63.08640131128274,
+            "normal_ray_hits": 72,
+            "normal_ray_samples": 106,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000000024,
+            "wall_id": 6,
+            "wall_ids": [
+              6
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 29,
+            "surface_type": 1,
+            "area": 1.8849555921535204,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 2.801093522566801,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 30,
+            "surface_type": 0,
+            "area": 61.19999999998258,
+            "normal_ray_hits": 9,
+            "normal_ray_samples": 106,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 2.878679656439323,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 31,
+            "surface_type": 0,
+            "area": 28.374395893948158,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000000024,
+            "wall_id": 6,
+            "wall_ids": [
+              6
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 32,
+            "surface_type": 1,
+            "area": 1.0747977526295758,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0882659000883061,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 33,
+            "surface_type": 1,
+            "area": 1.0747977526295789,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.000000000000085,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 34,
+            "surface_type": 0,
+            "area": 20.486156123663807,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000000024,
+            "wall_id": 5,
+            "wall_ids": [
+              5
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 35,
+            "surface_type": 1,
+            "area": 1.0747977526295762,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000037144,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 36,
+            "surface_type": 1,
+            "area": 1.0747977526290622,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.088265900073307,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 37,
+            "surface_type": 1,
+            "area": 4.71238898038469,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 8.875520780863148,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 38,
+            "surface_type": 0,
+            "area": 10.225027839674986,
+            "normal_ray_hits": 78,
+            "normal_ray_samples": 106,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 6.079108822835795,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 39,
+            "surface_type": 1,
+            "area": 4.5122405352814905,
+            "normal_ray_hits": 20,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 11.588155494558421,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 40,
+            "surface_type": 1,
+            "area": 23.140785601874967,
+            "normal_ray_hits": 15,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 10.956040730548326,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 41,
+            "surface_type": 1,
+            "area": 3.902590592933506,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 15.322627116921133,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 42,
+            "surface_type": 1,
+            "area": 1.0747977526320531,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0882659000729196,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 43,
+            "surface_type": 1,
+            "area": 1.0747977526295789,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000000824,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 44,
+            "surface_type": 0,
+            "area": 20.486156123663807,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000000024,
+            "wall_id": 3,
+            "wall_ids": [
+              3
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 45,
+            "surface_type": 1,
+            "area": 1.0747977526295764,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000000833,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 46,
+            "surface_type": 1,
+            "area": 1.0747977526295758,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0882659000807848,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 47,
+            "surface_type": 0,
+            "area": 14.814395893941137,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0000000000000024,
+            "wall_id": 2,
+            "wall_ids": [
+              2
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 48,
+            "surface_type": 6,
+            "area": 23.228294725773544,
+            "normal_ray_hits": 20,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.1258247080516175,
+            "wall_id": 7,
+            "wall_ids": [
+              7
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 49,
+            "surface_type": 6,
+            "area": 294.95497120602704,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.2007723195028877,
+            "wall_id": 8,
+            "wall_ids": [
+              8
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 50,
+            "surface_type": 6,
+            "area": 296.8380889958265,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.200528325267157,
+            "wall_id": 9,
+            "wall_ids": [
+              9
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 51,
+            "surface_type": 6,
+            "area": 136.05243433606682,
+            "normal_ray_hits": 20,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.1625427451946255,
+            "wall_id": 10,
+            "wall_ids": [
+              10
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 52,
+            "surface_type": 6,
+            "area": 70.53853748428293,
+            "normal_ray_hits": 20,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.332618691195242,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 53,
+            "surface_type": 6,
+            "area": 260.8348618830931,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.2014084805997847,
+            "wall_id": 11,
+            "wall_ids": [
+              11
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 54,
+            "surface_type": 6,
+            "area": 49.91870723527627,
+            "normal_ray_hits": 20,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.4903905431057385,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 55,
+            "surface_type": 6,
+            "area": 0.3483186548169781,
+            "normal_ray_hits": 20,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.5426112543539372,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 56,
+            "surface_type": 6,
+            "area": 263.13767494122266,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.2013723036918567,
+            "wall_id": 12,
+            "wall_ids": [
+              12
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 57,
+            "surface_type": 6,
+            "area": 19.846958960651413,
+            "normal_ray_hits": 20,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.300050763348241,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 58,
+            "surface_type": 6,
+            "area": 100.33413885231981,
+            "normal_ray_hits": 20,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.464791762814825,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 59,
+            "surface_type": 6,
+            "area": 111.8586997450528,
+            "normal_ray_hits": 20,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.1821208379690509,
+            "wall_id": 13,
+            "wall_ids": [
+              13
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 60,
+            "surface_type": 6,
+            "area": 2.6992956705660407,
+            "normal_ray_hits": 5,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.3444557195820055,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 61,
+            "surface_type": 6,
+            "area": 0.14901584447371305,
+            "normal_ray_hits": 5,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.3504497863663605,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 62,
+            "surface_type": 6,
+            "area": 13.15563818840524,
+            "normal_ray_hits": 6,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.2957660120525416,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 63,
+            "surface_type": 6,
+            "area": 144.15713267858945,
+            "normal_ray_hits": 22,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.170427773586749,
+            "wall_id": 14,
+            "wall_ids": [
+              14
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 64,
+            "surface_type": 6,
+            "area": 10.246983787268114,
+            "normal_ray_hits": 13,
+            "normal_ray_samples": 15,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.3208680837508724,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 65,
+            "surface_type": 6,
+            "area": 1014.4764965657727,
+            "normal_ray_hits": 21,
+            "normal_ray_samples": 21,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.200105003931469,
+            "wall_id": 15,
+            "wall_ids": [
+              15
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 66,
+            "surface_type": 6,
+            "area": 10.2055101871962,
+            "normal_ray_hits": 13,
+            "normal_ray_samples": 15,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.3147723847467276,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 67,
+            "surface_type": 6,
+            "area": 131.44807004445497,
+            "normal_ray_hits": 22,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.1544774456319606,
+            "wall_id": 16,
+            "wall_ids": [
+              16
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 68,
+            "surface_type": 1,
+            "area": 171.7054673922445,
+            "normal_ray_hits": 6,
+            "normal_ray_samples": 8,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.7767532214649715,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 69,
+            "surface_type": 6,
+            "area": 7.309804324497843,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.2328450509871727,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 70,
+            "surface_type": 6,
+            "area": 2.966331368993229,
+            "normal_ray_hits": 8,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.2446507408355618,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 71,
+            "surface_type": 6,
+            "area": 4.598762904944557,
+            "normal_ray_hits": 5,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.278324544626968,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 72,
+            "surface_type": 6,
+            "area": 0.19596857015879598,
+            "normal_ray_hits": 5,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.3142609576779163,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 73,
+            "surface_type": 6,
+            "area": 0.9096045175848809,
+            "normal_ray_hits": 5,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.3271829772325818,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 74,
+            "surface_type": 0,
+            "area": 0.4191640654841084,
+            "normal_ray_hits": 0,
+            "normal_ray_samples": 60,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": null,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 75,
+            "surface_type": 2,
+            "area": 985.1222909473039,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.1014036373471843,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 76,
+            "surface_type": 4,
+            "area": 22.472426664681073,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0374330110021732,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 77,
+            "surface_type": 0,
+            "area": 30.671869172723422,
+            "normal_ray_hits": 2,
+            "normal_ray_samples": 8,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 39.06809453300659,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 78,
+            "surface_type": 1,
+            "area": 1113.7026124885056,
+            "normal_ray_hits": 24,
+            "normal_ray_samples": 24,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.1003669943341698,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 79,
+            "surface_type": 1,
+            "area": 1126.7333347623423,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.1003469971321846,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 80,
+            "surface_type": 6,
+            "area": 162.3547787767023,
+            "normal_ray_hits": 24,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.3376381336541636,
+            "wall_id": 14,
+            "wall_ids": [
+              14
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 81,
+            "surface_type": 6,
+            "area": 1283.5651771148114,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.200097620888144,
+            "wall_id": 15,
+            "wall_ids": [
+              15
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 82,
+            "surface_type": 6,
+            "area": 160.94191553731915,
+            "normal_ray_hits": 24,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.346728615263443,
+            "wall_id": 16,
+            "wall_ids": [
+              16
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 83,
+            "surface_type": 6,
+            "area": 280.72644893663164,
+            "normal_ray_hits": 24,
+            "normal_ray_samples": 24,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.2007650087186224,
+            "wall_id": 8,
+            "wall_ids": [
+              8
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 84,
+            "surface_type": 6,
+            "area": 15.722121315341495,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.143514774670717,
+            "wall_id": 7,
+            "wall_ids": [
+              7
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 85,
+            "surface_type": 6,
+            "area": 0.2588597098821743,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.1407665617575853,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 86,
+            "surface_type": 6,
+            "area": 291.2531537068333,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.2005212703257462,
+            "wall_id": 9,
+            "wall_ids": [
+              9
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 87,
+            "surface_type": 6,
+            "area": 202.16220417018295,
+            "normal_ray_hits": 22,
+            "normal_ray_samples": 22,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.2009741970648626,
+            "wall_id": 11,
+            "wall_ids": [
+              11
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 88,
+            "surface_type": 6,
+            "area": 0.5691426163317713,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.4499003156696721,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 89,
+            "surface_type": 6,
+            "area": 161.40352347302974,
+            "normal_ray_hits": 24,
+            "normal_ray_samples": 24,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.3927312557394287,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 90,
+            "surface_type": 6,
+            "area": 194.92661763318915,
+            "normal_ray_hits": 22,
+            "normal_ray_samples": 22,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.2009264397017247,
+            "wall_id": 12,
+            "wall_ids": [
+              12
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 91,
+            "surface_type": 6,
+            "area": 3.5813509733411193,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.2885591074063498,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 92,
+            "surface_type": 6,
+            "area": 117.40064876693825,
+            "normal_ray_hits": 22,
+            "normal_ray_samples": 22,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.1976076756572969,
+            "wall_id": 13,
+            "wall_ids": [
+              13
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 93,
+            "surface_type": 6,
+            "area": 158.35785809281424,
+            "normal_ray_hits": 23,
+            "normal_ray_samples": 23,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.3886783950795265,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 94,
+            "surface_type": 6,
+            "area": 3.2829272763365895,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.2201159662695487,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 95,
+            "surface_type": 6,
+            "area": 99.3178790707682,
+            "normal_ray_hits": 23,
+            "normal_ray_samples": 23,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.1934078128182506,
+            "wall_id": 10,
+            "wall_ids": [
+              10
+            ],
+            "classification": "paired_wall_skin"
+          },
+          {
+            "index": 96,
+            "surface_type": 6,
+            "area": 30.995818812082153,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.1439716630399315,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 97,
+            "surface_type": 0,
+            "area": 0.997093278302484,
+            "normal_ray_hits": 19,
+            "normal_ray_samples": 19,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 6.000000000000003,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 98,
+            "surface_type": 0,
+            "area": 2.999999999982239,
+            "normal_ray_hits": 15,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 2.0001523565725075,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 99,
+            "surface_type": 0,
+            "area": 0.9970932782927191,
+            "normal_ray_hits": 19,
+            "normal_ray_samples": 19,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 6.000000000000003,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 100,
+            "surface_type": 0,
+            "area": 2.999999999838961,
+            "normal_ray_hits": 15,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 2.00015235654649,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 101,
+            "surface_type": 1,
+            "area": 12.258077718788384,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.6822799882061121,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 102,
+            "surface_type": 4,
+            "area": 22.472426665236377,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.0374330110348298,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 103,
+            "surface_type": 2,
+            "area": 985.1451936650428,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 1.1014115034127172,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 104,
+            "surface_type": 0,
+            "area": 0.41915299317148563,
+            "normal_ray_hits": 0,
+            "normal_ray_samples": 60,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": null,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 105,
+            "surface_type": 0,
+            "area": 0.5999999999999815,
+            "normal_ray_hits": 0,
+            "normal_ray_samples": 106,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": null,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 106,
+            "surface_type": 1,
+            "area": 10.131636307827105,
+            "normal_ray_hits": 20,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 5.588575866483091,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 107,
+            "surface_type": 0,
+            "area": 0.6000000000000029,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 2.8500000000000014,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 108,
+            "surface_type": 1,
+            "area": 10.131636307827081,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 12.52865556059467,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 109,
+            "surface_type": 1,
+            "area": 10.131636307827081,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 3.7831262919989794,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 110,
+            "surface_type": 0,
+            "area": 0.6000000000000029,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 5.849999999999997,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 111,
+            "surface_type": 1,
+            "area": 10.131636307827081,
+            "normal_ray_hits": 15,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 6.2616977939061345,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 112,
+            "surface_type": 0,
+            "area": 0.6000000000000029,
+            "normal_ray_hits": 25,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 6.099999999999997,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 113,
+            "surface_type": 1,
+            "area": 9.42477796076938,
+            "normal_ray_hits": 10,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 12.603655560595197,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          },
+          {
+            "index": 114,
+            "surface_type": 1,
+            "area": 9.424777960769381,
+            "normal_ray_hits": 15,
+            "normal_ray_samples": 25,
+            "ray_kernel_fallbacks": 0,
+            "median_thickness": 6.250000000000003,
+            "wall_id": null,
+            "wall_ids": [],
+            "classification": "unpaired_requires_cap_or_transition_audit"
+          }
+        ],
+        "timing": {
+          "sampling_seconds": 3.4408099689972005,
+          "freeform_fitting_seconds": 60.9200751999997,
+          "total_seconds": 69.28382577899902
+        },
+        "thickness_groups": [
+          {
+            "thickness": 1.0,
+            "face_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "thickness": 1.1,
+            "face_indices": [
+              11
+            ]
+          },
+          {
+            "thickness": 1.2,
+            "face_indices": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              23
+            ]
+          },
+          {
+            "thickness": 1.5,
+            "face_indices": [
+              0
+            ]
+          },
+          {
+            "thickness": 1.7,
+            "face_indices": [
+              22
+            ]
+          }
+        ],
+        "coverage_verified": false,
+        "output_brep": "solid-0000-midsurface.brep",
+        "output_area": 4348.939449920934,
+        "topology": {
+          "face_count": 24,
+          "unique_edge_count": 173,
+          "edge_counts": {
+            "boundary": 150,
+            "two_face_interface": 17,
+            "branch_interface": 6
+          },
+          "edge_lengths": {
+            "boundary": 1182.8567482505084,
+            "two_face_interface": 108.85684421836848,
+            "branch_interface": 137.48090553577367
+          },
+          "components_by_shared_edges": 2,
+          "limitation": "Face partition can differ while geometry agrees. Shared-edge connectivity is measured, not inferred from coincidence."
+        },
+        "thickness_field": {
+          "schema": 1,
+          "state": "current",
+          "coordinate_space": "cad",
+          "length_unit": "mm",
+          "geometry_sha256": "261a05de58479a7329a1107008a9228a2e3cc1a03fcaa4345c36bc52f9cf5ab2",
+          "faces": [
+            {
+              "face_id": 0,
+              "wall_id": 0,
+              "value_kind": "constant",
+              "thickness": 1.5,
+              "value_method": "exact parallel plane support spacing",
+              "verification_tolerance": 1e-07,
+              "sample_count": 0,
+              "boundary_sample_count": 0,
+              "uv_bounds": [
+                -222.1,
+                -177.6,
+                7.3,
+                88.8
+              ],
+              "periodic": false
+            },
+            {
+              "face_id": 1,
+              "wall_id": 1,
+              "value_kind": "constant",
+              "thickness": 1.0,
+              "value_method": "exact parallel plane support spacing",
+              "verification_tolerance": 1e-07,
+              "sample_count": 0,
+              "boundary_sample_count": 0,
+              "uv_bounds": [
+                149.8,
+                151.75,
+                -30.77978813186,
+                -14.3
+              ],
+              "periodic": false
+            },
+            {
+              "face_id": 2,
+              "wall_id": 1,
+              "value_kind": "constant",
+              "thickness": 1.0,
+              "value_method": "exact parallel plane support spacing",
+              "verification_tolerance": 1e-07,
+              "sample_count": 0,
+              "boundary_sample_count": 0,
+              "uv_bounds": [
+                151.75,
+                152.5,
+                -30.77978813186,
+                -14.3
+              ],
+              "periodic": false
+            },
+            {
+              "face_id": 3,
+              "wall_id": 2,
+              "value_kind": "constant",
+              "thickness": 1.0,
+              "value_method": "exact parallel plane support spacing",
+              "verification_tolerance": 1e-07,
+              "sample_count": 0,
+              "boundary_sample_count": 0,
+              "uv_bounds": [
+                149.79999999999941,
+                151.75,
+                -64.0,
+                -51.82021186814
+              ],
+              "periodic": false
+            },
+            {
+              "face_id": 4,
+              "wall_id": 2,
+              "value_kind": "constant",
+              "thickness": 1.0,
+              "value_method": "exact parallel plane support spacing",
+              "verification_tolerance": 1e-07,
+              "sample_count": 0,
+              "boundary_sample_count": 0,
+              "uv_bounds": [
+                151.75,
+                152.5,
+                -64.0,
+                -51.82021186814
+              ],
+              "periodic": false
+            },
+            {
+              "face_id": 5,
+              "wall_id": 3,
+              "value_kind": "constant",
+              "thickness": 1.0,
+              "value_method": "exact parallel plane support spacing",
+              "verification_tolerance": 1e-07,
+              "sample_count": 0,
+              "boundary_sample_count": 0,
+              "uv_bounds": [
+                150.775,
+                151.75,
+                -49.83589838486,
+                -32.76410161514
+              ],
+              "periodic": false
+            },
+            {
+              "face_id": 6,
+              "wall_id": 4,
+              "value_kind": "constant",
+              "thickness": 1.0,
+              "value_method": "exact parallel plane support spacing",
+              "verification_tolerance": 1e-07,
+              "sample_count": 0,
+              "boundary_sample_count": 0,
+              "uv_bounds": [
+                -151.75,
+                -149.8,
+                -88.8,
+                -51.82021186814
+              ],
+              "periodic": false
+            },
+            {
+              "face_id": 7,
+              "wall_id": 4,
+              "value_kind": "constant",
+              "thickness": 1.0,
+              "value_method": "exact parallel plane support spacing",
+              "verification_tolerance": 1e-07,
+              "sample_count": 0,
+              "boundary_sample_count": 0,
+              "uv_bounds": [
+                -152.5,
+                -151.75,
+                -88.8,
+                -51.82021186814
+              ],
+              "periodic": false
+            },
+            {
+              "face_id": 8,
+              "wall_id": 5,
+              "value_kind": "constant",
+              "thickness": 1.0,
+              "value_method": "exact parallel plane support spacing",
+              "verification_tolerance": 1e-07,
+              "sample_count": 0,
+              "boundary_sample_count": 0,
+              "uv_bounds": [
+                -151.75,
+                -150.775,
+                -49.83589838486,
+                -32.76410161514
+              ],
+              "periodic": false
+            },
+            {
+              "face_id": 9,
+              "wall_id": 6,
+              "value_kind": "constant",
+              "thickness": 1.0,
+              "value_method": "exact parallel plane support spacing",
+              "verification_tolerance": 1e-07,
+              "sample_count": 0,
+              "boundary_sample_count": 0,
+              "uv_bounds": [
+                -151.75,
+                -149.79999999999941,
+                -30.77978813186,
+                -7.3
+              ],
+              "periodic": false
+            },
+            {
+              "face_id": 10,
+              "wall_id": 6,
+              "value_kind": "constant",
+              "thickness": 1.0,
+              "value_method": "exact parallel plane support spacing",
+              "verification_tolerance": 1e-07,
+              "sample_count": 0,
+              "boundary_sample_count": 0,
+              "uv_bounds": [
+                -152.5,
+                -151.75,
+                -30.77978813186,
+                -7.3
+              ],
+              "periodic": false
+            },
+            {
+              "face_id": 22,
+              "wall_id": 14,
+              "value_kind": "samples",
+              "sample_count": 10501,
+              "boundary_sample_count": 2263,
+              "boundary_edge_count": 11,
+              "skipped_projection_count": 3,
+              "max_sampled_balance_error": 5.7042068532187074e-05,
+              "uv_bounds": [
+                0.0,
+                1.0,
+                0.0,
+                1.0
+              ],
+              "periodic": false,
+              "value_method": "sum of exact distances to paired source surface supports"
+            }
+          ],
+          "coverage_verified": false,
+          "nominal_face_thickness_is_not_field": true,
+          "value_method": "sum of exact distances to paired source surface supports",
+          "interpolation_policy": "face-local UV interpolation; reject samples outside the supported domain; no implicit extrapolation",
+          "preserved_sample_count": 10501,
+          "sample_storage": "Full samples remain in the unchanged raw result.json recovery dataset."
+        },
+        "face_properties": [
+          {
+            "index": 0,
+            "wall_id": 0,
+            "thickness": 1.5000000000000024,
+            "source_faces": [
+              0,
+              17
+            ]
+          },
+          {
+            "index": 1,
+            "wall_id": 1,
+            "thickness": 1.0000000000000024,
+            "source_faces": [
+              5,
+              15
+            ]
+          },
+          {
+            "index": 2,
+            "wall_id": 1,
+            "thickness": 1.0000000000000024,
+            "source_faces": [
+              5,
+              15
+            ]
+          },
+          {
+            "index": 3,
+            "wall_id": 2,
+            "thickness": 1.0000000000000024,
+            "source_faces": [
+              9,
+              47
+            ]
+          },
+          {
+            "index": 4,
+            "wall_id": 2,
+            "thickness": 1.0000000000000024,
+            "source_faces": [
+              9,
+              47
+            ]
+          },
+          {
+            "index": 5,
+            "wall_id": 3,
+            "thickness": 1.0000000000000024,
+            "source_faces": [
+              12,
+              44
+            ]
+          },
+          {
+            "index": 6,
+            "wall_id": 4,
+            "thickness": 1.0000000000000024,
+            "source_faces": [
+              20,
+              22
+            ]
+          },
+          {
+            "index": 7,
+            "wall_id": 4,
+            "thickness": 1.0000000000000024,
+            "source_faces": [
+              20,
+              22
+            ]
+          },
+          {
+            "index": 8,
+            "wall_id": 5,
+            "thickness": 1.0000000000000024,
+            "source_faces": [
+              25,
+              34
+            ]
+          },
+          {
+            "index": 9,
+            "wall_id": 6,
+            "thickness": 1.0000000000000024,
+            "source_faces": [
+              28,
+              31
+            ]
+          },
+          {
+            "index": 10,
+            "wall_id": 6,
+            "thickness": 1.0000000000000024,
+            "source_faces": [
+              28,
+              31
+            ]
+          },
+          {
+            "index": 11,
+            "wall_id": 7,
+            "thickness": 1.1346697413611673,
+            "source_faces": [
+              48,
+              84
+            ]
+          },
+          {
+            "index": 12,
+            "wall_id": 8,
+            "thickness": 1.200768664110755,
+            "source_faces": [
+              49,
+              83
+            ]
+          },
+          {
+            "index": 13,
+            "wall_id": 8,
+            "thickness": 1.200768664110755,
+            "source_faces": [
+              49,
+              83
+            ]
+          },
+          {
+            "index": 14,
+            "wall_id": 9,
+            "thickness": 1.2005247977964517,
+            "source_faces": [
+              50,
+              86
+            ]
+          },
+          {
+            "index": 15,
+            "wall_id": 9,
+            "thickness": 1.2005247977964517,
+            "source_faces": [
+              50,
+              86
+            ]
+          },
+          {
+            "index": 16,
+            "wall_id": 15,
+            "thickness": 1.2001013124098066,
+            "source_faces": [
+              65,
+              81
+            ]
+          },
+          {
+            "index": 17,
+            "wall_id": 10,
+            "thickness": 1.177975279006438,
+            "source_faces": [
+              51,
+              95
+            ]
+          },
+          {
+            "index": 18,
+            "wall_id": 10,
+            "thickness": 1.177975279006438,
+            "source_faces": [
+              51,
+              95
+            ]
+          },
+          {
+            "index": 19,
+            "wall_id": 11,
+            "thickness": 1.2011913388323237,
+            "source_faces": [
+              53,
+              87
+            ]
+          },
+          {
+            "index": 20,
+            "wall_id": 12,
+            "thickness": 1.2011493716967907,
+            "source_faces": [
+              56,
+              90
+            ]
+          },
+          {
+            "index": 21,
+            "wall_id": 13,
+            "thickness": 1.1898642568131739,
+            "source_faces": [
+              59,
+              92
+            ]
+          },
+          {
+            "index": 22,
+            "wall_id": 14,
+            "thickness": 1.661460017785347,
+            "source_faces": [
+              63,
+              80
+            ]
+          },
+          {
+            "index": 23,
+            "wall_id": 15,
+            "thickness": 1.2001013124098066,
+            "source_faces": [
+              65,
+              81
+            ]
+          }
+        ],
+        "normal_interfaces": {
+          "opposed_two_face_edge_count": 7,
+          "same_direction_two_face_edge_ids": [
+            121,
+            126
+          ],
+          "ambiguous_two_face_edge_ids": [
+            55,
+            57,
+            58,
+            102,
+            103,
+            111,
+            123,
+            162
+          ],
+          "branch_interface_edge_count": 6,
+          "limitation": "Shared-edge direction checks local sheet orientation only. Branch interfaces need a shell-side convention; global coverage and source parity are not established."
+        },
+        "reopened_valid": true,
+        "reopened_area_mm2": 4348.939449920935,
+        "area_roundtrip_error_mm2": 9.094947017729282e-13,
+        "thickness_values_mm": [
+          1.5000000000000024,
+          1.0000000000000024,
+          1.0000000000000024,
+          1.0000000000000024,
+          1.0000000000000024,
+          1.0000000000000024,
+          1.0000000000000024,
+          1.0000000000000024,
+          1.0000000000000024,
+          1.0000000000000024,
+          1.0000000000000024,
+          1.1346697413611673,
+          1.200768664110755,
+          1.200768664110755,
+          1.2005247977964517,
+          1.2005247977964517,
+          1.2001013124098066,
+          1.177975279006438,
+          1.177975279006438,
+          1.2011913388323237,
+          1.2011493716967907,
+          1.1898642568131739,
+          1.661460017785347,
+          1.2001013124098066
+        ],
+        "area_times_thickness_volume_mm3": 5610.444389546359,
+        "source_volume_ratio": 0.6693983250761404
+      }
+    ],
+    "full_feature_equivalence_verified": false,
+    "coverage_verified": false,
+    "source_solid_count": 1,
+    "status": "partial",
+    "elapsed_seconds": 80.36546332899889,
+    "source_geometry": {
+      "valid": true,
+      "faces": 115,
+      "solids": 1,
+      "surface_area_mm2": 13996.084717562278,
+      "volume_mm3": 8381.324212169491
+    },
+    "runtime": {
+      "python": "3.10.22",
+      "pythonocc": "7.7.2",
+      "numpy": "1.26.4"
+    }
+  },
+  "measurement_scope": "Isolated process: CAD import, display tessellation, extraction, thickness/topology audit, BREP save and reopen; excludes rendered chart and FE mesh generation.",
+  "source_geometry": {
+    "valid": true,
+    "faces": 115,
+    "solids": 1,
+    "surface_area_mm2": 13996.084717562278,
+    "volume_mm3": 8381.324212169491
+  },
+  "phase_trace": [
+    {
+      "phase": "write_preview",
+      "event": "enter",
+      "seconds": 0.9203222200012533,
+      "rss_bytes": 121511936
+    },
+    {
+      "phase": "write_preview",
+      "event": "exit",
+      "seconds": 1.0872198380020563,
+      "rss_bytes": 130695168
+    },
+    {
+      "phase": "_sample_walls",
+      "event": "enter",
+      "seconds": 1.2690868730023794,
+      "rss_bytes": 131035136
+    },
+    {
+      "phase": "_sample_walls",
+      "event": "exit",
+      "seconds": 4.487991932001023,
+      "rss_bytes": 142786560
+    },
+    {
+      "phase": "_group",
+      "event": "enter",
+      "seconds": 4.519308139999339,
+      "rss_bytes": 142929920
+    },
+    {
+      "phase": "_group",
+      "event": "exit",
+      "seconds": 4.528070518001186,
+      "rss_bytes": 143032320
+    },
+    {
+      "phase": "_plane_face",
+      "event": "enter",
+      "seconds": 4.528394737000781,
+      "rss_bytes": 143060992
+    },
+    {
+      "phase": "_plane_face",
+      "event": "exit",
+      "seconds": 4.578126114000042,
+      "rss_bytes": 148656128
+    },
+    {
+      "phase": "_plane_face",
+      "event": "enter",
+      "seconds": 4.578217973001301,
+      "rss_bytes": 148656128
+    },
+    {
+      "phase": "_plane_face",
+      "event": "exit",
+      "seconds": 4.578929515002528,
+      "rss_bytes": 148656128
+    },
+    {
+      "phase": "_plane_face",
+      "event": "enter",
+      "seconds": 4.5789893950022815,
+      "rss_bytes": 148656128
+    },
+    {
+      "phase": "_plane_face",
+      "event": "exit",
+      "seconds": 4.579534517000866,
+      "rss_bytes": 148656128
+    },
+    {
+      "phase": "_plane_face",
+      "event": "enter",
+      "seconds": 4.57959260500138,
+      "rss_bytes": 148656128
+    },
+    {
+      "phase": "_plane_face",
+      "event": "exit",
+      "seconds": 4.581185486000322,
+      "rss_bytes": 149684224
+    },
+    {
+      "phase": "_plane_face",
+      "event": "enter",
+      "seconds": 4.581245957000647,
+      "rss_bytes": 149684224
+    },
+    {
+      "phase": "_plane_face",
+      "event": "exit",
+      "seconds": 4.581860163001693,
+      "rss_bytes": 149684224
+    },
+    {
+      "phase": "_plane_face",
+      "event": "enter",
+      "seconds": 4.5819459020021895,
+      "rss_bytes": 149684224
+    },
+    {
+      "phase": "_plane_face",
+      "event": "exit",
+      "seconds": 4.5829475419996015,
+      "rss_bytes": 149688320
+    },
+    {
+      "phase": "_plane_face",
+      "event": "enter",
+      "seconds": 4.583006551001745,
+      "rss_bytes": 149688320
+    },
+    {
+      "phase": "_plane_face",
+      "event": "exit",
+      "seconds": 4.583691955001996,
+      "rss_bytes": 149688320
+    },
+    {
+      "phase": "_offset_face",
+      "event": "enter",
+      "seconds": 4.58407140700001,
+      "rss_bytes": 149692416
+    },
+    {
+      "phase": "_offset_face",
+      "event": "exit",
+      "seconds": 4.691016930999467,
+      "rss_bytes": 174243840
+    },
+    {
+      "phase": "_offset_face",
+      "event": "enter",
+      "seconds": 4.691381620999891,
+      "rss_bytes": 174247936
+    },
+    {
+      "phase": "_offset_face",
+      "event": "exit",
+      "seconds": 4.726734653999301,
+      "rss_bytes": 174247936
+    },
+    {
+      "phase": "_offset_face",
+      "event": "enter",
+      "seconds": 4.72712062500068,
+      "rss_bytes": 174247936
+    },
+    {
+      "phase": "_offset_face",
+      "event": "exit",
+      "seconds": 4.765081059002114,
+      "rss_bytes": 174247936
+    },
+    {
+      "phase": "_offset_face",
+      "event": "enter",
+      "seconds": 4.765425187000801,
+      "rss_bytes": 174252032
+    },
+    {
+      "phase": "_offset_face",
+      "event": "exit",
+      "seconds": 4.806275438000739,
+      "rss_bytes": 174252032
+    },
+    {
+      "phase": "_offset_face",
+      "event": "enter",
+      "seconds": 4.806636250999873,
+      "rss_bytes": 174252032
+    },
+    {
+      "phase": "_offset_face",
+      "event": "exit",
+      "seconds": 4.835098386000027,
+      "rss_bytes": 174252032
+    },
+    {
+      "phase": "_offset_face",
+      "event": "enter",
+      "seconds": 4.835460802001762,
+      "rss_bytes": 174252032
+    },
+    {
+      "phase": "_offset_face",
+      "event": "exit",
+      "seconds": 4.8723006670006725,
+      "rss_bytes": 174252032
+    },
+    {
+      "phase": "_offset_face",
+      "event": "enter",
+      "seconds": 4.872684325000591,
+      "rss_bytes": 174252032
+    },
+    {
+      "phase": "_offset_face",
+      "event": "exit",
+      "seconds": 4.915428870001051,
+      "rss_bytes": 174256128
+    },
+    {
+      "phase": "fit_medial_surface",
+      "event": "enter",
+      "seconds": 4.915894963000028,
+      "rss_bytes": 174260224
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "enter",
+      "seconds": 5.923347212999943,
+      "rss_bytes": 177913856
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "exit",
+      "seconds": 6.051901550999901,
+      "rss_bytes": 201953280
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "enter",
+      "seconds": 9.892986970000493,
+      "rss_bytes": 202682368
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "exit",
+      "seconds": 9.895019514002342,
+      "rss_bytes": 202698752
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "enter",
+      "seconds": 17.292908143001114,
+      "rss_bytes": 204034048
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "exit",
+      "seconds": 17.29983890100266,
+      "rss_bytes": 204214272
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "enter",
+      "seconds": 26.20359200600069,
+      "rss_bytes": 205746176
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "exit",
+      "seconds": 26.21149811400028,
+      "rss_bytes": 206159872
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "enter",
+      "seconds": 39.13295520700194,
+      "rss_bytes": 208011264
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "exit",
+      "seconds": 39.146253733000776,
+      "rss_bytes": 208748544
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "enter",
+      "seconds": 48.09510225700069,
+      "rss_bytes": 210132992
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "exit",
+      "seconds": 48.11087812800179,
+      "rss_bytes": 210477056
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "enter",
+      "seconds": 51.458701036001,
+      "rss_bytes": 210931712
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "exit",
+      "seconds": 51.47798522499943,
+      "rss_bytes": 211361792
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "enter",
+      "seconds": 52.81464304700057,
+      "rss_bytes": 211472384
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "exit",
+      "seconds": 52.831559697002376,
+      "rss_bytes": 211480576
+    },
+    {
+      "phase": "_trim_medial_surface",
+      "event": "enter",
+      "seconds": 53.66572122599973,
+      "rss_bytes": 211505152
+    },
+    {
+      "phase": "_trim_medial_surface",
+      "event": "exit",
+      "seconds": 57.944584246000886,
+      "rss_bytes": 243171328
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "enter",
+      "seconds": 60.53408454500095,
+      "rss_bytes": 261189632
+    },
+    {
+      "phase": "_tensor_surface",
+      "event": "exit",
+      "seconds": 60.55970288300159,
+      "rss_bytes": 261189632
+    },
+    {
+      "phase": "_trim_medial_surface",
+      "event": "enter",
+      "seconds": 61.43198710300203,
+      "rss_bytes": 261201920
+    },
+    {
+      "phase": "_trim_medial_surface",
+      "event": "exit",
+      "seconds": 65.26174911000271,
+      "rss_bytes": 262262784
+    },
+    {
+      "phase": "fit_medial_surface",
+      "event": "exit",
+      "seconds": 65.93963396000254,
+      "rss_bytes": 262365184
+    },
+    {
+      "phase": "_offset_face",
+      "event": "enter",
+      "seconds": 65.94393407200187,
+      "rss_bytes": 263028736
+    },
+    {
+      "phase": "_offset_face",
+      "event": "exit",
+      "seconds": 66.02251153299949,
+      "rss_bytes": 263028736
+    },
+    {
+      "phase": "_step_bridges",
+      "event": "enter",
+      "seconds": 66.02303840700188,
+      "rss_bytes": 263028736
+    },
+    {
+      "phase": "_step_bridges",
+      "event": "exit",
+      "seconds": 66.02610815500157,
+      "rss_bytes": 263028736
+    },
+    {
+      "phase": "bend_bridges",
+      "event": "enter",
+      "seconds": 66.02618151500064,
+      "rss_bytes": 263028736
+    },
+    {
+      "phase": "bend_bridges",
+      "event": "exit",
+      "seconds": 66.02626126500036,
+      "rss_bytes": 263028736
+    },
+    {
+      "phase": "_imprint",
+      "event": "enter",
+      "seconds": 66.0262986020025,
+      "rss_bytes": 263028736
+    },
+    {
+      "phase": "_imprint",
+      "event": "exit",
+      "seconds": 70.20932704900042,
+      "rss_bytes": 268234752
+    },
+    {
+      "phase": "build_thickness_field",
+      "event": "enter",
+      "seconds": 70.50567466100256,
+      "rss_bytes": 268386304
+    },
+    {
+      "phase": "build_thickness_field",
+      "event": "exit",
+      "seconds": 78.31840121500136,
+      "rss_bytes": 274472960
+    },
+    {
+      "phase": "write_preview",
+      "event": "enter",
+      "seconds": 78.3185204750007,
+      "rss_bytes": 274472960
+    },
+    {
+      "phase": "write_preview",
+      "event": "exit",
+      "seconds": 80.9144431450004,
+      "rss_bytes": 271073280
+    }
+  ]
+}

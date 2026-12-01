@@ -31,7 +31,8 @@ def run(input_path,output_folder,config=None,cancel_file=None):
             try:entry['previews']['source']=write_preview(solid,folder/f'solid-{index:04d}-input-preview.npz')
             except Exception as exc:entry['previews']['source']={'error':str(exc),'display_only':True}
             try:
-                result=extract_midsurface(solid,config,cancel=(lambda:Path(cancel_file).exists()) if cancel_file else None)
+                result=extract_midsurface(solid,config,cancel=(lambda:Path(cancel_file).exists()) if cancel_file else None,
+                    checkpoint_directory=folder/f'solid-{index:04d}-fit-checkpoints',input_sha256=report['input_sha256'])
                 entry.update(status=result.status,wall_count=result.wall_count,output_face_count=len(result.faces),
                              regions=[asdict(r) for r in result.regions],diagnostics=result.diagnostics,
                              source_face_audit=result.source_face_audit,timing=result.timing,

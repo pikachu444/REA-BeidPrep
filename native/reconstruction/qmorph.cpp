@@ -74,8 +74,12 @@ struct Topology {
       return -1;
     std::vector<int> old(it->second.begin(), it->second.end());
     int vertex = int(mesh.xyz.size());
-    mesh.xyz.push_back(mesh.xyz[a] * (1 - fraction) + mesh.xyz[b] * fraction);
-    mesh.normals.push_back(unit(mesh.normals[a] + mesh.normals[b]));
+    Vec3 position = mesh.xyz[a] * (1 - fraction) + mesh.xyz[b] * fraction;
+    Vec3 normal = unit(mesh.normals[a] + mesh.normals[b]);
+    if (mesh.project && !mesh.project(position, normal, mesh.xyz[a]))
+      return -1;
+    mesh.xyz.push_back(position);
+    mesh.normals.push_back(normal);
     mesh.fixed.push_back(0);
     if (!mesh.node_sizes.empty())
       mesh.node_sizes.push_back(mesh.node_sizes[a] * (1 - fraction) +
@@ -345,6 +349,11 @@ void advancing_quads(QuadMesh &m, const QuadOptions &o) {
     if(it==topo.edges.end()||it->second.size()!=1||levels[edge]!=level||topo.directed(edge)!=std::pair(a,b))continue;
     int left=boundary_side(a,b,true),right=boundary_side(a,b,false);
     if(left<0||right<0||left==right)continue;
+    // CAD projection changes the feasibility of a front operation. Side-edge
+    // splits and bisector recovery must be transactional: a rejected quad
+    // must not leave new vertices/skinny triangles behind for the next retry.
+    const auto before = m.project ? topo.snapshot() : std::vector<Tri>{};
+    const size_t before_nodes = m.xyz.size();
     double base=norm(m.xyz[b]-m.xyz[a]);
     auto choose=[&](int center,int from,int to,int boundary){
       if(sector_angle(m,center,from,to)<3*pi/4)return boundary;
@@ -373,6 +382,14 @@ void advancing_quads(QuadMesh &m, const QuadOptions &o) {
           }
         }else if(!history.empty())topo.restore(saved);
       }
+    }
+    if (!success && m.project) {
+      m.xyz.resize(before_nodes);
+      m.normals.resize(before_nodes);
+      m.fixed.resize(before_nodes);
+      if (!m.node_sizes.empty()) m.node_sizes.resize(before_nodes);
+      topo.incidence.resize(before_nodes);
+      topo.restore(before);
     }
     if(!success&&retries[edge]++==0)enqueue(edge,level+1);
   }

@@ -236,6 +236,7 @@ def test_cli_new_real_candidate_adoption_conditions_and_engine_export(real_candi
     engine = exported.with_name("candidate_0001.rad").read_text().splitlines()
     assert engine[1] == "/RUN/candidate/1" and float(engine[2]) == 1e-5
     assert engine[3] == "/ANIM/DT" and list(map(float, engine[4].split())) == [0, 1e-6]
+    assert {"/ANIM/VECT/DISP", "/ANIM/VECT/VEL", "/ANIM/ELEM/VONM"} <= set(engine)
     rejected = tmp_path / "bad-quality.caeprep"
     code, result = cli("adopt", section, "--candidate", source_result["assets"]["metadata"],
                        "--material", "/MAT/LAW1/41", "--property", prop,

@@ -2,7 +2,47 @@
 
 갱신일: 2026-12-01. 이 기록의 완료 표시는 아래에 명시한 작업 범위에만 적용됩니다. BeidPrep 전체 동등 구현 완료를 뜻하지 않습니다.
 
-## 먼저 확인할 상태
+## 현재 이어서 구현 중인 변경
+
+작업 브랜치는 `codex/complex-meshing-continuation-20261201`입니다. 아래는 진행 중인 체크포인트이며, main의 이전 검증 결과와 구분합니다.
+
+새 세션은 먼저 [원래 지시](docs/recovered-user-instructions.md)를 읽고 이 브랜치의 최신 원격 상태·dirty를 확인하십시오. 아래 상세 관측을 다시 실행하기 전에 [복구 파일](#복구-파일)과 [복원 명령](docs/mesh-recovery.md)에서 완료 자료를 회수합니다.
+
+최신 Windows 확인: 체크포인트87b8707의 별도 Netgen 설치·실제 GUI·저장 경계 검사가75개 통과했습니다. 과거 POSIX 경로의 원형 보호와 네이티브 DLL 로딩도 실제 Windows에서 수정 확인했습니다. 같은 버전의 일반 CI는9성공·Windows document1실패·Linux document1취소였습니다. 한글 카탈로그의 기본 인코딩과 ZIP 시험 파일 생성 시 역슬래시 정규화 두 건을 수정한dfb94eed에서는 백업55검사가 실제 Windows에서 통과했고 Linux도 통과했습니다. 이 Windows 렌더 로그에 남은 한글 glyph 경고는 설치된 한국어 글꼴 선택을 보강해 후속 확인합니다. dfb94eed의 일반CI11개도 모두 통과했습니다. 이 결과를 이후 변경의 통과로 확대하지 않습니다.
+
+- **완료 결과 재사용:** 실린더 헤드 혼합123,059요소는 생성·정상 메뉴 채택·제한된 native 해석까지 확인했습니다. 브러시799,662Tet는 메시 재계산 없이 실제 앱 작업을 확인했습니다. 완전 후보 폴더와 프로젝트를 모두 보존합니다.
+- **현재 구현:** 중립면 오른쪽42.02mm² 영역의 원형 거리·접합 접선은 독립 검토를 통과했습니다. 왼쪽은 최대 거리차0.02791mm로 미수용이며 전체 덕트도 미완료입니다. 브러시의 실제 새 제품 생성은 원래 크기장을 유지해 저품질31,794→31,630개(0.52%)만 줄었습니다. 저장망의 크기장을 다시 구성한17,437개 진단과 구분하며 큰 품질 개선은 미완료입니다.
+- **섬유 후속:** 별도 파단 기준 배향의 Qt 적용·해제와 탄성 보정·매핑 보존을 통합했습니다. 공개FAIL 카드에서 역추정한 기준값을 별도 실험 입력에만 적용해88.88초·274.21MiB에3.04ms 해석을 완료했습니다. 원본150시점의 처음3ms 하중 RMSE15.636N·0.51018%는 원시TH 직접 미분으로 독립 확인했습니다. 첫 파단 저장 프레임의54개 중52개ID만 같고 이후59개 대54개 차이가 남습니다. 기본값의 과거34.17%와 원래 calibration profile 미회수는 계속 열려 있습니다. 완료 결과 분석은 실제 실행 Starter/Engine을 준비 입력과 대조하며, 새 solver 실행 없이 재검산합니다. 새 실험/독립검토 자료는 후속02에 보관했습니다.
+- **새 백업 저장 완료:** revision7 원자료6,885파일과 후속01을 유지하고, 섬유 제한실험·새 중립면 거리 진단·Windows 복구 기록을 후속02에 추가 보관했습니다. 후속02는25.23MB 압축본이며389경로·120.2MB를 실제 새 폴더에 복원하고 작성자와 통합 담당이 내용·권한·독립 사본을 대조했습니다. 진행 중인 새2D 계산·네이티브 최적화 재개·Windows 화면 수정은 이 컷오프에 들어 있지 않습니다.
+- **이어갈 때:** 중립면의 완료 point checkpoint를 그대로 재사용하고 변경된 원형·알고리즘에는 재사용하지 않습니다. 이미지 재표시는 원시 배열만 읽습니다. 기존90조건·실패 관측을 일괄 재실행하지 않습니다.
+- **기타 열린 요구:** 섬유 재료 하중/파단 응답, Windows의 대형 GUI·설치/업데이트/제거, 원제품 동일 조건 비교는 완료하지 않았습니다.
+
+
+| 작업 | 현재 확인 | 다음 동작 |
+|---|---|---|
+| 구조화 곡면 경계 | native 1D 분할 보존과 CAD 투영을 통합한 같은 원본 재측정: V6 380면/캠 하우징223면 유지, 열린 경계·비다양체·중복 요소0. 20.848/29.140초, 343.0/286.4MiB. 최소 Quad scaled J는0.403/0.305입니다 | 통합 확인 완료. 10° 미만 Tri 87/30개와 촘촘한 메시 비용은 남습니다. 이전 native-sizing만의22.118/25.626초와 다른 배치입니다 |
+| 독립 Hybrid 조립체 | 동일 Netgen CAD·저장183,552Tri를 재사용하고 완료15부품core 판정에서 재개해 Framework 전체336,930Tet/104,836절점을70.95초에 생성했습니다. 실제 메뉴·표시·전체채택·Undo/Redo·저장104.88초/2,501.2MiB, 새프로세스복구·RAD40.01초/1,992.3MiB | Hex/Pyramid0인 명시 Tet fallback 성공입니다. 원본·선택·캡처경계 보호와 이동패키지 재개도 확인했습니다. 메모리 여유58.82MiB로 다른 대형 입력의 보장은 아니며 원래 native crash·첫GUI 제한종료를 보존합니다 |
+| 조립체 계산 재개 | 완료1D/2D를 source/settings/Gmsh/원형 소유와 원자 저장합니다. 실제 Framework1D 57,858절점·59,646선을 새 프로세스에서 읽고 좌표·매개좌표를 독립 대조했습니다. 짧은 Unknown 곡선 판정도 전체 곡선이 원래 vertex 허용영역 안에 있는 실제 퇴화만 허용하도록 보강·재검토했습니다 | `.hybrid-recovery` 전체를 보존합니다. 수치하한 변경 뒤 새1D도 별도 캐시에 보관합니다. 1D는2D/체적 후보가 아닙니다 |
+| Quad의 CAD 투영 | V6/Framework 덮개의 Quad-Only28.91/34.13초, Quad-Dom25.10/21.61초. 네 조건 모두 전체380/481면 보존·열린 경계0·뒤집힌 Quad0입니다. callback 인터럽트도 수정·재검토했습니다 | 잔여 Tri와 기존 Netgen 고정경계의 CAD 미세오차를 별도로 보고합니다. Framework Quad-Only 및 V6 Quad-Dom에는 scaled J<0.1 Quad가 각각1개 남습니다 |
+| 자동 중립면 | cubic 적응 적합으로 전체 PSU duct가81.95초·290.7MiB에24면의 partial BREP를 반환했습니다. 새 cell 내부/3D 경계 검사로 기존 후보의 기준 초과를 거부합니다. V방향 검사 누락과 projection pruning은 수정·독립 재검토했습니다 | 2개 연결성분·일대다 벽 대응·표시 누락2면이 남습니다. 더 촘촘한 벽쌍은 저장 pre-trim BREP로 native crash 뒤 재개했으나 독립 내부1표본이1e-4mm를 초과했습니다. 새14,448점 checkpoint를 재사용해136.83초 작업을41.21초에 재개, 신규중앙점풀이0·동일BREP를 확인했습니다. 재개계약의 동시쓰기 P2도 수정·독립 종결했습니다. 단일벽 내부9,656/경계1,206표본은 통과했으나 전체 재개102.49초·328.6MiB는 접합경계 초과로 두께unavailable·partial입니다 |
+| CAD 실패 위치 | OCCT 삼각분할 실패의 정확한 원래 face ID·상태를 worker에서 GUI로 전달합니다. 실제 흡입 팬 마운트의 face206은 SelfIntersectingWire로 실패하며 원형을 수정하거나 부분 메시로 성공 처리하지 않습니다 | bbox Locate를 실제 Qt/VTK에서 확인·통합했습니다. 저장프로젝트+실패기록으로 재임포트/재메싱 없이11.47초에 재개했고 stale표시/렌더실패 P2도 수정·독립 재확인했습니다. CAD 수리 성공은 아닙니다 |
+| 명시적 Tet→Hex | V6 저장155,518Tet→622,072Hex, 변환6.812초·187.5MiB. 공유면/체적 유지·Jacobian양수. 빈 CAD 창의 정상 메뉴에서 완전한 백업패키지를11.875초에 다시 표시, 전체869.3MiB | 기본J하한0.1 미달3,622개로V6채택불가. ULP·공유CAD내부면·화면실패복구 P2 수정·독립종결. 작은2부품8Hex/23절점만 native 채택·저장 확인. 원래9옵션 성공수에 합산하지 않음 |
+
+최신 표면 배치는 `structured-integrated-cad-projection-20261201`, `cad-quad-constrained-v1-20261201`, `cad-quad-constrained-dom-v1-20261201`입니다. 중립면은 `midsurface-duct-verified-checkpoint-full-02`가 최신 기본 경로의 전체 partial이며, 조립체는 별도 worktree의 `evaluation-output/assembly-continuation`에 있습니다. 장시간 계산 전에 기존 배열·완료 단계와 각 배치의 실제 코드 기준을 먼저 읽습니다. PR #4는 진행 중입니다. 원격 체크포인트c2c43e6의 CI11개가 모두 통과했습니다(Linux/Windows document와 실제 PythonOCC·대표native 해석 포함). 이후 검토종결 통합본은 생성 혼합 채택169검사, 면그룹92검사, 고정경계/annulus16검사, 새 Engine/프로필52검사, 법선/부분캐시30검사를 통과했습니다. native 결과판독은11통과·공개 corpus 미설정4건 skip이며, 별도 실제10프레임/Qt 검토는 완료했습니다. 좁은feature 통합의 실제 Netgen/GUI 모듈33검사도45.05초에 통과했습니다. 직사각형의기존coarse8개 기대값은변경전에도native최소경계보존으로10개였으며,제품하한을바꾸지않고local1mm격자200개·원형면적·변길이상한을검증하는fixture로바꿨습니다. 서로 겹치는 검사 수를 합산한 기능 완료율은 만들지 않습니다. 원격 c30315c의 새CI는7성공·3실패·Windows matrix1취소입니다. 실패한기존QUAD 속성변경guard는제품회귀로수정했고독립검토와통합105검사를통과했습니다. 빈/주석-only 요소헤더의기존누락도같은계약으로보완했습니다. 원래Engine대조는추가3output카드만별도로허용하고시간/물리bytes를보존하는수정으로독립검토33검사·실제prepare18.38초를통과했습니다. 원형보호검사mock의새선택인자호환24검사도통과했습니다. 수정한a2df0cb7에서전체CI11개가모두통과했습니다. 이전실패와취소기록은별도로보존합니다. 내부Tet품질경고의통합21검사와Tet→Hex 저장/재열기17검사도통과했고저장CAD체적재열기를검사하는CI에기존native품질라이브러리빌드를명시했습니다.
+
+후속 Netgen 경계 재사용 API는 원형 31개 native library·CAD 소유·설정에 묶인 경계 및 부품별 core checkpoint를 구현했습니다. Framework `framework-netgen-boundary-hybrid-v2`는400.45초·801.1MiB에15부품 판정과 prepared checkpoint를 완료한 뒤 최종 집계에서 제한 종료했고, v3가 이를 재사용해 완결 후보를 만들었습니다. 최종 실제GUI 원자료는 `rea-netgen-hybrid-ui/evaluation-output/framework-netgen-hybrid-gui-v2`이며 `.caeprep`·RAD·`portable-completed-result` 전체를 보존합니다. 최초GUI 메모리실패 v1은 별도입니다. 동등한 임시 메시 객체만 일찍 해제한 변경은 원본·품질 검사와 독립 검토를 통과했습니다. 같은 내용의 경계 패키지는 경로만 옮겨도 완료 캐시를 재사용합니다.
+
+Tet 변환의 최초 실제 V6 패키지·파일선택·전체 외피 표시는24.673초·846.2MiB에 완료했습니다. 두 P2를 수정·독립 종결했고 통합검사60개가 통과했습니다. 이어 빈 CAD 창에서 바로 여는 정상메뉴를 연결해 복원백업만으로 재열기11.875초/전체15.559초·869.3MiB를 확인했습니다. 새 측정은 `tet-hex-menu-recovery-v6-20261201`, 이전 배치는 `tet-hex-package-v6-20261201`이며 낮은 품질 때문에 native 생성/채택은 계속 차단됩니다.
+
+Pyramid의 별도 소스 수정본은 기존6아핀 조건, 자유 apex 진동, 순수 Hex/Tet 회귀와 실제 Fortran 모듈96조건을 통과했습니다. [소스·격리 빌드·측정·한계](docs/research/pyramid5-native-20261201/README.md)를 보존했습니다. LAW1·Isolid17·Ismstr4·한 process/thread의 실증이며 기존 배포본 차단을 해제하지 않습니다. 검증된 실제 실행파일 쌍만 선택하는 제품 Runner 프로필과 단계 사이 입력/RST 재검사를 통합했고, 실제3요소 혼합모델의 재시작117곡선이 연속실행과 같았습니다. 생성후보 채택·저장·내보내기를 연결했고 실제1,108요소/376절점 혼합의 정상 GUI·Undo/Redo·새프로세스 재열기·제한된 강체병진을 확인했습니다. 모델 단위 requirement 없이 주석만으로 Pyramid를 승인하지 않습니다. native Tet animation 판독·캐시 호환을 수정했고 실제10프레임 원자료에서 후처리를 복구했습니다. 새 Engine은 DISP/VEL/VONM을 출력하며 한 번 실행한3요소 아핀 모델의 실제10프레임·TH·Qt 선택을 독립 검토했습니다. 전체 TH 응력 오차는1.11e-4 미만으로2e-4 기준을 유지했습니다.
+
+곡면 중립면의 국소 접합 helper와 원래 UV 영역 밖 조각만 제외하는 진단을 통합했습니다. 두면 국소의 연결·거리 검사는 통과했지만 fresh 전체29면/2연결성분/branch14가 남아 자동 추출의 기본 hook에는 넣지 않았습니다. 후속 면그룹 최소거리의25개 점과2,205점 재개자료는 보존됐으나 자유XYZ 풀이의 branch 점프 때문에 source82 patch 적합은 실패했습니다. 선택형 원형 법선/최초 내부구간 풀이와 원래 pcurve Coons 영역으로 분기 점프를 줄였습니다. 169점의 inside·균형, 초기구간 판정과5초/예외시 부분캐시를 독립 검토했습니다. 후속 source82 fit은135.22초/172.8MiB에서 native SIGSEGV로 종료했고 47×37 적합 최대오차0.03812mm로기준미달입니다. 저장1,961점을 보존해15.31초에100개만 추가하는 재개를 확인했고, 다음127.14초/171.6MiB 작업은2,061점 재사용·1,662점만 추가해3,723점 격자를 완료했습니다. 오차0.02219mm로여전히적합미달이며더큰균일격자대신최근접면전환과오차위치를진단합니다. 종료 근본원인과 전체곡면 적합·덕트 연결은 미해결입니다. 후속은 최근접 원형 면이 바뀌는 선을 따라 나누는 `MedialTransitionSampler`로 구현했습니다. 원래82면의 국소4.71482mm²는 실제2면·공유edge1·한성분과 독립거리검사를 통과했으나, 오른쪽 전체영역의 cell 검사에서는 최대1.98945e-4mm가 남아 미수용입니다. 원형/면쌍/group/domain/bracket이 다른 저장점은 거부하고 검증 중 취소에도 완료점만 보존합니다. 이 선택형 helper와 진단 코드는 독립 검토와 통합33검사를5.65초에 통과했고, CI의 실제 PythonOCC 작업에도 추가했습니다. 기본 자동 추출/전체 덕트 GUI 성공으로 연결하지 않았습니다. 현재보존5,179점과 새로운 실패구간만 이어 계산하며 [실제 그림·재개법](docs/complex-midsurface-check.md)을 따릅니다.
+
+추가 V6 저장경계 기반 Hex 실험은 원래380면·60,968Tri와 Hex376/Pyramid1,058 코어를 유지했지만 최종Tet품질이 미달해 후보 게시를 거부했습니다. 원래 face39의 고정 삼각형은 어떤 인접Tet도 현재 품질하한을 넘을 수 없는 상계를 갖습니다. 첫 API346.36초 결과와 준비자료를 보존했고 첫 peakRSS는 supervisor 기록 오류로 미측정입니다. 후속 fill 진단만33.81초/855.1MiB로 재개했습니다. 이제 제품은 긴 core 계산 전에 고정 외피의 Tet 품질 필요조건을 검사합니다. 실린더 헤드의 기존172면/39,780Tri를 재사용한 최종제품 API는164.08초/665.96MiB에 Hex4,059/Pyramid3,906/Tet115,094를 생성했습니다. 원 경계/core와 모든 요소의 품질을 유지했고 독립 검토를 마쳤습니다. 해당 대형후보의 실제 Mesh메뉴/4개파일선택/전량채택·저장·새process·제한된강체병진·10A/cache/실제결과버튼을102.44초/1.287GiB에통과했고독립검토를마쳤습니다. 변형응력검증으로확대하지않으며 caeprep에는native와출처/보호경로만,원CAD/면mapping은외부완전후보에보존됩니다. 브러시 하우징 좁은 CAD 경계 보강으로 전체1,873면의173,316Tri 및799,662Tet를 얻었지만 저품질 요소가 남습니다. 원형의 얇은 면·근접곡선만 보강하는 변경과 보고서/이미지를 독립 검토 뒤 통합했습니다. 내부Tet품질31,794개경고도제품에연결했습니다. 큰GUI는처음표시/경고12.03초에통과했으나채택중메모리제한종료,preview수명개선뒤전체채택/전량대조/Undo는통과했으나Redo에서2.5GiB를초과했습니다. 닫힌 대화창·작업·VTK 참조수명을 수정한 뒤 같은 예산의 전체 GUI를106.02초/2,293.79MiB에 통과했습니다. 독립 검토와 통합21검사를 종결했고 정상 메뉴·파일선택·채택, QAction Undo/Redo, 제품 API 저장·새process·RAD 재읽기를 확인했습니다. 원자료는 `rea-brush-housing-gui/evaluation-output/brush-session/gui-v4`와 이전v1~v3, 독립 검토는 `brush-gui-lifetime-independent-review-20261201`이며 Tet 품질은 계속 주의입니다.
+
+별도 push-only Windows Netgen 검사에서는 `c2c43e6`의 기존 source 복구2조건과 새 native optimizer 시험1조건이 실패했습니다(실제 설치·표면/체적 생성 단계는 통과). 이는 위 PR 연결 CI11개 성공과 구분합니다. 로그는 `continuation-ci-checkpoint11/netgen-windows.log`이며, Windows에서 과거 POSIX 절대경로를 판정하는 제품 코드와 test의 DLL 초기화 순서를 수정했습니다. 통합40개 경로 보호 검사와 실제 native 품질10개 검사가 통과했으며 실제 Windows 재실행을 확인해야 합니다. 원본 보호 조건을 삭제하거나 실패를 skip하지 않습니다.
+
+## 이전 복구 단계에서 확인한 상태
 
 | 항목 | 확인 결과 |
 |---|---|
@@ -41,6 +81,9 @@
 | [assembly-checkpoint-20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-c86a55c1fddc8191a3f64e5aeb4b37cd_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 전체 조립체 2종의 원본·표시·Tri/Tet·Hybrid 관측. 새 폴더 복원 뒤 그림 2장 동일 재생성 확인 |
 | [complex-mesh-session-evidence.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-703a6582830481919b5165ad14f18aa3_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 실제 GUI 화면·측정·작업 문서 2개·native 출력·실패 기록. 입력 배열은 앞의 두 압축본 참조 |
 | [REA_saved_mesh_recovery_20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-6b58d941d8e8819183b147d8630d814a_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 새 Open saved mesh의 두 대형 GUI 복구, `.caeprep`·RAD·완전한 후보 패키지·화면·측정·초기 검사기 오류와 진단. 최종 배치는 `saved-mesh-ui-v6-reviewed`, `saved-mesh-ui-framework-reviewed`. 원시 115파일 보존 후 ZIP 전체 읽기와 내용 일치 확인 |
+| [REA_complex_meshing_continuation_checkpoint_20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-63a45f9dc6788191be0ae38d07214480_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | revision7·보관 버전6, 원시6,885파일과 원래 인덱스를 포함한6,886경로·505,394,827B입니다. 기존 자료 전량에 실린더 헤드의 대형 GUI/native10프레임, 브러시799,662Tet의 앱검증·초기실패, 중립면 국소분할과 partition02까지 추가했습니다. 동일한 내용만 공유하는 v2 형식이며 모든 경로의 내용·권한과 원래 인덱스를 전량 대조했습니다. 논리 복원 용량1.786GB이므로 최신 스크립트와 `--max-mib 2048`을 사용합니다. 큰 전체를 디스크에 다시 푸는 검사는 하지 않았고 소형 실제 복원과 전량 스트리밍 대조를 구분합니다. 이후 right-strip/left·Tet 최적화·섬유 재회수 자료는 별도 후속 묶음 대상입니다 |
+| [REA_continuation_followup_01_20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-b3ab4fbd1cb08191b095a31ea77f4ec8_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | revision7 뒤의 고정 원자료664개와 복구 안내·인덱스를 포함한671파일, 압축120,898,563B·복원278.6MB입니다. 중립면partition03/04·오른쪽strip01/02·왼쪽01, 실제제품Tet 최적화와 저장망 진단, 섬유 원자료 재회수와 카드 비교, 각 독립검토를 보존했습니다. 새 폴더 전량복원으로 모든 바이트·권한·독립 사본을 확인했습니다. 메셔·솔버 재실행은 하지 않았습니다. 동일한 원 CAD 등 선행 자산은 위 revision7을 함께 받고, 내장 복구 안내의 상대경로 대응을 따릅니다. 이후 섬유 제한해석·새중립면 경계 metric·정확native 크기장 저장 개발은 포함하지 않습니다 |
+| [REA_continuation_followup_02_20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-73f69c9e6e64819199caa86a6f9a117d_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 섬유 파단 기준 실험의 실패/완료 두 실행과 독립 원시TH 검산, 새 중립면 경계 거리의 원형 진단·별도16점·독립검토, Windows 복구 수정과cp11/12 기록을 보관했습니다. 389경로·복원120.2MB·압축25,229,564B입니다. 새 폴더 전량복원과 별도 독립 바이트 대조를 통과했습니다. 원래 CAD·섬유 입력은v7/후속01에 있으므로 내장 복구 안내의 상대경로 대응을 따릅니다. cp13 CI와 이후 새2D/Windows화면/native 재개 개발은 제외했습니다 |
 | [REA_midsurface_checkpoint.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-721ed4eecd908191979b42f762979b5f_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 실제 덕트의 중립면 시도·단계별 메모리 진단·원형 BREP/배열·로그. 최종 중립면은 생성되지 않음 |
 | [REA_midsurface_native_diagnostic_20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-78a09dddaa7c8191b536e49e918dcc3f_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 동일 덕트의 15초 호출 위치 진단, 원형·수정 전후 코드·환경·로그와 기존 곡면/관통공 검사 결과. 기존 2.5 GiB 문제 해결로 세지 않음 |
 
@@ -60,10 +103,10 @@ python scripts/reconstruction/mesh_checkpoint.py restore /path/to/REA_complex_me
 
 ## 아직 해결하지 못한 제품 문제
 
-- 복잡 CAD에서의 Quad/Tet 실패·불완전 경계·시간 초과와 범용 자동 Hex 생성. 이번 경계 검사는 나쁜 결과를 거부하는 수정이며 메셔의 생성 성능 자체를 고친 것은 아닙니다.
-- 실제 얇은 벽 PSU duct의 자동 중립면 메모리 증가. 마지막 완료된 오프셋 이후 벽면 구성 단계에서 증가했으나 정확한 native 연산은 미확정입니다.
+- 복잡 CAD의 남은 Quad/Tet 실패·시간 초과와 범용 자동 Hex 생성. 두 구조화 형상의 경계 손상과 두 Quad 변환 실패를 실제로 개선했지만, 다른 형상과 작은 요소 품질은 계속 확인해야 합니다.
+- 실제 얇은 벽 PSU duct의 자동 중립면. 고차 적합면 폭증은 개선했으나, 최종 경계·면 정확도와 연결·일대다 벽 대응 문제가 남아 있습니다.
 - Pyramid5를 반복 절점 BRICK으로 출력하는 경로. 고정 OpenCourant에서 질량/에너지/응력·체적 응답이 틀려 채택을 차단했습니다. 순수 Hex8/Tet4를 사용하는 경로와 구분합니다.
-- 50만/100만 요소 CAD의 전체 GUI 작업, Windows/DPI/실제 데스크톱 입력, 원제품과의 동일 CAD/동일 옵션 비교는 이번에 완료하지 않았습니다. 476,248개를 50만 실증으로 올려 세지 않습니다.
+- Linux799,662Tet의 실제 전체 GUI 작업은 위 후속에서 완료했습니다. 100만 요소, Windows의 같은 규모·DPI·실제 데스크톱 입력, 원제품과의 동일 CAD/동일 옵션 비교는 아직 미완료입니다. 이 범위를 이전476,248개나 현재799,662개로 대체하지 않습니다.
 - 나머지 원제품 전체 기능·섬유 응답 등의 범위는 CONTROL/FULL_SCOPE와 [제품 상태](docs/reconstruction/PRODUCT_STATUS.md)를 따릅니다.
 
 ## 이 세션의 경로와 환경

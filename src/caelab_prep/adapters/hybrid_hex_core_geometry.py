@@ -270,9 +270,10 @@ def select_core(model, solid, cad_faces, skin, nodes, pitch, safety_margin, kern
     require(math.isfinite(clearance), "CAD clearance is outside the supported numeric range.")
     face_bounds = [(tag, model.getBoundingBox(2, tag)) for tag in cad_faces]
     candidates = set()
+    clearance_first = getattr(model, "core_clearance_before_inside", False)
     for cube in product(*(range(n) for n in dimensions)):
         center = add(origin, scale(add(cube, (.5, .5, .5)), pitch))
-        if not model.isInside(3, solid, center):
+        if not clearance_first and not model.isInside(3, solid, center):
             continue
         nearby = [tag for tag, box in face_bounds if all(
             lo - clearance <= value <= hi + clearance for lo, hi, value in zip(box[:3], box[3:], center))]
@@ -284,7 +285,11 @@ def select_core(model, solid, cad_faces, skin, nodes, pitch, safety_margin, kern
                 if distance <= clearance:
                     break
             else:
-                candidates.add(cube)
+                # Both predicates are required. Netgen's exact whole-SOLID
+                # distance classifier is costly for outside points, so reject
+                # insufficient original-face clearance first on that adapter.
+                if not clearance_first or model.isInside(3, solid, center):
+                    candidates.add(cube)
         finally:
             model.occ.remove([(0, point)])
     admissible, skin_trimmed = _filter_skin_clearance(candidates, skin, nodes, origin, dimensions, pitch, clearance)
@@ -357,6 +362,35 @@ def build_core(nodes, origin, pitch, cubes, faces):
 
 def audit_faces(nodes, cells, skin):
     require(len(nodes) == len(set(nodes.values())), "Coincident node IDs exist in the hybrid mesh.")
+    return _audit_face_topology(nodes, cells, skin)
+
+
+def audit_assembly_faces(nodes, parts, skin, *, interface_policy="conformal"):
+    """Keep the strict single-solid audit while respecting independent bodies.
+
+    Independent solids may occupy the same coordinates, but must never share
+    node IDs. Coincident IDs *within* a solid remain invalid. This does not
+    resolve physical overlap or create contact/tie conditions.
+    """
+    require(interface_policy in {"conformal", "independent"}, "Unknown hybrid assembly interface policy.")
+    combined = defaultdict(list)
+    assigned = set()
+    for solid, families in parts.items():
+        used = {node for cells in families.values() for cell in cells for node in cell}
+        require(used <= nodes.keys(), f"Solid {solid} references unknown assembly nodes.")
+        if interface_policy == "independent":
+            require(not (used & assigned), f"Independent solid {solid} shares node IDs with another solid.")
+            require(len(used) == len({nodes[node] for node in used}),
+                    f"Coincident node IDs exist within independent solid {solid}.")
+        assigned.update(used)
+        for family, cells in families.items():
+            combined[family].extend(cells)
+    if interface_policy == "conformal":
+        return audit_faces(nodes, combined, skin)
+    return _audit_face_topology(nodes, combined, skin)
+
+
+def _audit_face_topology(nodes, cells, skin):
     expected = {tuple(sorted(face)): face for face in skin}
     require(len(expected) == len(skin), "Prescribed CAD skin contains duplicate triangles.")
     owners = defaultdict(list)

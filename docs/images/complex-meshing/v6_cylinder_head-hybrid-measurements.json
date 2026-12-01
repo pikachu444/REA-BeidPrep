@@ -1,0 +1,161 @@
+{
+  "status": "generated_mixed",
+  "api_seconds": 164.07741458799865,
+  "parameters": {
+    "core_size": 8.0,
+    "tet_size": 8.0,
+    "length_unit": "mm",
+    "interface_policy": "conformal",
+    "allow_tet_fallback": true,
+    "min_scaled_jacobian": 0.025,
+    "min_tet_sicn": 0.08,
+    "relative_volume_tolerance": 0.03,
+    "safety_margin": 0.0,
+    "timeout": 400.0
+  },
+  "nodes": 35675,
+  "parts": 1,
+  "actual_cells": {
+    "tetrahedra": 115094,
+    "hexahedra": 4059,
+    "pyramids": 3906
+  },
+  "independent_all_cell_volume_and_corner_audit": {
+    "tetrahedra": {
+      "count": 115094,
+      "volume": 2023993.5443567336,
+      "minimum_cell_volume": 0.06102507421087824,
+      "minimum_corner_scaled_jacobian": 0.036227839955714436,
+      "nonpositive_corners": 0
+    },
+    "hexahedra": {
+      "count": 4059,
+      "volume": 2078208.0,
+      "minimum_cell_volume": 511.99999999999926,
+      "minimum_corner_scaled_jacobian": 1.0,
+      "nonpositive_corners": 0
+    },
+    "pyramids": {
+      "count": 3906,
+      "volume": 166656.0,
+      "minimum_cell_volume": 42.66666666666657,
+      "minimum_corner_scaled_jacobian": 0.3333333333333327,
+      "nonpositive_corners": 0
+    }
+  },
+  "independent_total_volume": 4268857.544356734,
+  "original_cad_volume": 4260300.359094978,
+  "relative_cad_volume_error": 0.00200858731556032,
+  "boundary_audit": {
+    "triangles": 39780,
+    "faces": 172,
+    "body_ids": [
+      1
+    ],
+    "source_boundary_vertices": 19862,
+    "all_facets_and_face_owners_identical": true,
+    "coordinates_bitwise_identical": false,
+    "maximum_coordinate_component_error": 5.684341886080802e-14,
+    "maximum_coordinate_ulps": 4.0,
+    "coordinate_contract": "Existing product ASCII MSH export: <=8 ULP; no projection or boundary remeshing.",
+    "external_faces": 39780,
+    "paired_internal_faces": 232240,
+    "unmatched_internal_or_missing_external_faces": 0,
+    "nonmanifold_faces": 0
+  },
+  "independent_minimum_tet_sicn": 0.08385406070311482,
+  "input_volume_cells_reused": false,
+  "cad_surface_remeshed": false,
+  "core_audit": {
+    "same_as_original_certified_core": true,
+    "all_hex_and_pyramid_connectivity_preserved": true,
+    "maximum_coordinate_error": 3.552713678800501e-15,
+    "maximum_coordinate_ulps": 2.0,
+    "core_nodes": 10152
+  },
+  "product_part_summary": {
+    "1": {
+      "quality": {
+        "tet4": {
+          "count": 115094,
+          "minimum_scaled_jacobian": 0.036227839955714866,
+          "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+          "minimum_sicn": 0.08385406070311485,
+          "minimum_determinant": 0.36615044526527035,
+          "volume": 2023993.544357138,
+          "max_edge_aspect_ratio": 11.323479323792837,
+          "max_face_skewness": 0.9300707382118912,
+          "min_dihedral_degrees": 2.7559152846708628
+        },
+        "hex8": {
+          "count": 4059,
+          "minimum_scaled_jacobian": 1.0,
+          "minimum_sdk_scaled_jacobian": 0.9999999999999991,
+          "minimum_sicn": 1.0,
+          "minimum_determinant": 64.0,
+          "volume": 2078207.9999999984,
+          "max_edge_aspect_ratio": 1.0,
+          "max_face_skewness": 0.0,
+          "min_dihedral_degrees": 90.0
+        },
+        "pyramid5": {
+          "count": 3906,
+          "minimum_scaled_jacobian": 0.3333333333333333,
+          "minimum_sdk_scaled_jacobian": 1.0,
+          "minimum_sicn": 0.6507913734559627,
+          "minimum_determinant": 32.0,
+          "volume": 166655.99999999988,
+          "max_edge_aspect_ratio": 1.3333333333333333,
+          "max_face_skewness": 0.19683858159630993,
+          "min_dihedral_degrees": 26.565051177078004
+        }
+      },
+      "cad_volume": 4260300.359094978,
+      "mesh_volume": 4268857.544357136,
+      "faceted_volume": 4268857.544356732,
+      "tet_algorithm": 1,
+      "face_audit": {
+        "external_triangle_faces": 39780,
+        "hex_pyramid_faces": 3906,
+        "pyramid_tet_faces": 15624
+      },
+      "fallback_reason": null,
+      "core_audit": {
+        "grid_voxels": 14553,
+        "cad_clear_voxels": 4084,
+        "skin_trimmed": 2,
+        "component_trimmed": 5,
+        "pinch_trimmed": 69,
+        "channel_trimmed": 0,
+        "channels": 0,
+        "restored_voxels": 51,
+        "seeded_from_single_cell": false,
+        "core_voxels": 4059,
+        "clearance": 6.928203330275509
+      },
+      "tet_optimization": {
+        "applied": true,
+        "before_tets": 108749,
+        "before_minimum_scaled_jacobian": 0.02260224178603551,
+        "before_minimum_sicn": 0.08385406070311485,
+        "method": "Netgen",
+        "discrete_entities": true,
+        "iterations": 1,
+        "seconds": 10.718574983999133,
+        "after_tets": 115094
+      },
+      "mesh_bbox": [
+        -266.70000000000005,
+        -85.73,
+        -82.55000000000001,
+        241.29999999999995,
+        0.0,
+        82.55000000000004
+      ],
+      "source_backend_tag": 1
+    }
+  },
+  "raw_archive_directory": "head-netgen-hybrid-product-20261201/",
+  "raw_measurement_file": "audited-result.json",
+  "note": "This compact public summary preserves the reported quantities. Full per-node/per-face diagnostics and arrays remain in the continuation checkpoint archive."
+}

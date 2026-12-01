@@ -77,6 +77,7 @@ class RunRequest:
     environment: dict = field(default_factory=dict)
     engine_inputs: tuple[str,...] = ()
     restart_from: str | None = None
+    solver_selection: object | None = None
 
     def __post_init__(self):
         if any(type(v) is not int or v < 1 for v in (self.threads, self.processes)):
@@ -85,8 +86,39 @@ class RunRequest:
             raise ValueError("A positive finite timeout is required")
         object.__setattr__(self, "extra_arguments", split_arguments(self.extra_arguments))
         object.__setattr__(self,"engine_inputs",tuple(str(p) for p in self.engine_inputs))
+        if self.solver_selection is not None:
+            from ...application.solver_capabilities import SolverSelection
+            selected = SolverSelection.from_dict(self.solver_selection) if isinstance(self.solver_selection,dict) else self.solver_selection
+            if not isinstance(selected,SolverSelection):raise ValueError("Invalid experimental solver selection")
+            object.__setattr__(self,"solver_selection",selected)
+            if self.extra_arguments or self.mpi_executable or self.processes != 1 or self.threads != 1:
+                raise ValueError("실험 solver는 추가 인자·MPI 없이 1 프로세스·1 스레드로 실행해야 합니다.")
         if self.processes > 1 and not self.mpi_executable:
             raise ValueError("Multiple processes require an explicitly configured MPI executable and MPI Engine")
+
+
+def _verify_selected_solver(request):
+    if request.solver_selection is None:return None
+    from ...application.solver_capabilities import verify_solver_selection
+    selection=verify_solver_selection(request.solver_selection,processes=request.processes,threads=request.threads)
+    if (str(Path(request.starter_executable).expanduser().resolve()),str(Path(request.engine_executable).expanduser().resolve())) != (selection.starter_executable,selection.engine_executable):
+        raise ValueError("실제 실행할 Starter·Engine 경로가 선택한 실험 프로필과 다릅니다.")
+    return selection
+
+
+def _restart_artifact(path):
+    """Bind one completed restart to its producer before the next stage."""
+    from ._snapshot import fingerprint
+    before = fingerprint(path)
+    if path.is_symlink() or before is None or not path.is_file() or not before["st_size"]:
+        raise ValueError(f"실험 재시작 파일이 없거나 별칭입니다: {path.name}")
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    if fingerprint(path) != before:
+        raise ValueError(f"확인 중 실험 재시작 파일이 변경되었습니다: {path.name}")
+    return {"sha256": digest.hexdigest(), "bytes": before["st_size"]}
 
 
 def build_commands(request: RunRequest, snapshot):
@@ -207,6 +239,7 @@ class RunService:
             if self._thread is not None and self._thread.is_alive(): raise RuntimeError("A solver run is already active")
             from .paths import ensure_request_paths
             ensure_request_paths(request, self.root)
+            _verify_selected_solver(request)
             self._lease.acquire(timeout=0)
             try:
                 selected=re.search(r"_(\d{4})\.rad$",str(request.starter),re.I)
@@ -345,12 +378,48 @@ class RunService:
 
     def _run(self, phase, argv, request, deadline,run_number=1):
         folder = Path(self._record["workdir"])
+        selection = _verify_selected_solver(request)
+        restart_inputs = {}
+        if selection is not None:
+            from ...application.solver_capabilities import requirement_for_selection, validate_pyramid_profile_decks
+            snapshot=self._record["snapshot"]
+            if snapshot["solver_requirement"] != requirement_for_selection(selection):
+                raise ValueError("실행 snapshot의 solver 요구조건이 달라졌습니다.")
+            contents=[]
+            for item in snapshot["files"]:
+                if item.get("role")=="restart":
+                    actual = _restart_artifact(folder/item["execution_path"])
+                    if actual["sha256"] != item["execution_sha256"]:
+                        raise ValueError("실행 직전 복사한 실험 재시작 파일이 변경되었습니다.")
+                    continue
+                path=folder/item["execution_path"];data=path.read_bytes()
+                if hashlib.sha256(data).hexdigest()!=item["execution_sha256"]:
+                    raise ValueError("실행 직전 실험 입력 사본이 변경되었습니다.")
+                contents.append((item["execution_path"],data))
+            validate_pyramid_profile_decks(contents)
+            if phase == "engine":
+                from ._snapshot import restart_filename
+                engine_stage = next(item for item in snapshot["engine_files"] if item["run_number"] == run_number)
+                filename = restart_filename(snapshot["run_name"], run_number-1, 1, engine_stage.get("restart_letter"))
+                expected = next(({"sha256": item["execution_sha256"]} for item in snapshot["files"]
+                                 if item.get("role") == "restart" and item["execution_path"] == filename), None)
+                if expected is None:
+                    producer = next((item for item in reversed(self._record["stages"])
+                                     if item["state"] == "completed" and item["run_number"] == run_number-1), {})
+                    expected = producer.get("restart_artifacts", {}).get(filename)
+                actual = _restart_artifact(folder/filename)
+                if expected is None or actual["sha256"] != expected["sha256"]:
+                    raise ValueError("이전 실험 단계가 생성한 재시작 파일이 변경되었거나 기록이 없습니다.")
+                restart_inputs[filename] = actual
         numbered=phase=="engine" and (run_number!=1 or len(self._record["snapshot"].get("engine_files",[]))>1)
         log = folder/(f"engine-{run_number:04d}.log" if numbered else f"{phase}.log")
         self._log_partial = ""
         self._control_stamp=None
         self._save(state="running", phase=phase,active_engine=run_number if phase=="engine" else None,control_state={},last_control=None,progress={},log_tail="")
         stage = {"name": phase,"run_number":run_number if phase=="engine" else 0,"input":argv[argv.index("-i")+1], "argv": argv, "state": "running", "started_at": _now(), "log": log.name}
+        if selection is not None:
+            stage["solver_binding"] = selection.to_dict()
+            stage["restart_inputs"] = restart_inputs
         self._save(stages=[*self._record["stages"], stage])
         with log.open("wb") as stream:
             # Win32 CREATE_SUSPENDED is not exported by Python's subprocess.
@@ -393,6 +462,10 @@ class RunService:
             stage["returncode"]=code
             self._save(stages=[*self._record["stages"][:-1],stage])
         result = _stage_valid(folder, self._record["snapshot"], phase, code,run_number,request.processes)
+        if selection is not None:
+            pattern = re.compile(re.escape(self._record["snapshot"]["run_name"])+rf"_{run_number:04d}_\d{{4}}(?:_[A-Z])?\.rst")
+            stage["restart_artifacts"] = {path.name: _restart_artifact(path) for path in folder.iterdir()
+                                          if pattern.fullmatch(path.name)}
         stage.update(state="completed", returncode=code, finished_at=_now(),progress=copy.deepcopy(self._record["progress"]),control_state=copy.deepcopy(self._record.get("control_state",{})), **result)
         self._save(stages=[*self._record["stages"][:-1], stage])
         return result
@@ -401,8 +474,8 @@ class RunService:
         state, error = "failed", ""
         folder = Path(self._record["workdir"])
         try:
-            snapshot = snapshot_radioss_input(request.starter,folder,self._check,engine_inputs=request.engine_inputs,restart_from=request.restart_from,processes=request.processes)
-            self._save(snapshot=snapshot)
+            snapshot = snapshot_radioss_input(request.starter,folder,self._check,engine_inputs=request.engine_inputs,restart_from=request.restart_from,processes=request.processes,solver_selection=request.solver_selection)
+            self._save(snapshot=snapshot,solver_requirement=snapshot.get("solver_requirement"))
             from ..results.live_feed import LiveResultFeed
             before={p.name:p.stat().st_mtime_ns for p in folder.iterdir() if p.is_file()}
             self._result_feed=LiveResultFeed(folder,snapshot['run_name'],units=request.units,before=before,publish=lambda state:self._save(results_file=state),cancelled=self._cancel.is_set).start()

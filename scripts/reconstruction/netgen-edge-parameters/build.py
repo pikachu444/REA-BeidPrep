@@ -11,6 +11,20 @@ import sys
 HERE = Path(__file__).resolve().parent
 
 
+def apply_independent_patches(source, lock):
+    """Verify every local patch before modifying the pinned checkout."""
+    entries = [lock["independent_wrapper"], *lock.get("independent_runtime_patches", [])]
+    patches = []
+    for entry in entries:
+        patch = HERE / entry["path"]
+        if hashlib.sha256(patch.read_bytes()).hexdigest() != entry["sha256"]:
+            raise RuntimeError(f"Independent patch checksum mismatch: {patch.name}")
+        patches.append(patch)
+    for patch in patches:
+        subprocess.run(["git", "-C", str(source), "apply", "--check", str(patch)], check=True)
+        subprocess.run(["git", "-C", str(source), "apply", str(patch)], check=True)
+
+
 def dependency_paths(python):
     query = '''
 import importlib.metadata as metadata, json, sys, sysconfig
@@ -37,12 +51,8 @@ def build(output):
     dependencies = dependency_paths(python)
     subprocess.run([str(python), str(HERE / "fetch_sources.py"), "--output", str(output / "sources")], check=True)
     lock = json.loads((HERE / "source-lock.json").read_text())
-    patch = HERE / lock["independent_wrapper"]["path"]
-    if hashlib.sha256(patch.read_bytes()).hexdigest() != lock["independent_wrapper"]["sha256"]:
-        raise RuntimeError("Independent wrapper patch checksum mismatch")
     source = output / "sources/netgen-src"
-    subprocess.run(["git", "-C", str(source), "apply", "--check", str(patch)], check=True)
-    subprocess.run(["git", "-C", str(source), "apply", str(patch)], check=True)
+    apply_independent_patches(source, lock)
     env = dict(os.environ, CMAKE_BUILD_PARALLEL_LEVEL="2")
     env.pop("PYTHONPATH", None)
     env["PATH"] = str(scripts) + os.pathsep + env.get("PATH", "")

@@ -180,7 +180,40 @@ its different contract through this argument; it is never chosen silently.
     return result
 
 
-def assign_intervals(cands, lengths, h, fixed=None, *, edge_sizes=None):
+def native_interval_minima(mesh, edge_map, lengths):
+    """Keep native 1D resolution when coordinating uniform mapped partitions.
+
+    A partition bypasses Netgen's curvature and local-size edge subdivision.
+    Reuse its actual smallest segment chord, not a fixed set of tangent samples
+    or just the number of nonuniform segments. Since chord <= arc length,
+    ceil(edge arc length / shortest chord) ensures the new uniform arc interval
+    is no longer than any native arc interval. This retains the native sizing
+    scale, not the exact partition positions or an independent curvature bound.
+    """
+    from collections import defaultdict
+
+    points = np.asarray([tuple(point.p) for point in mesh.Points()], dtype=float)
+    segments = defaultdict(set)
+    for segment in mesh.Elements1D():
+        edge = edge_map[int(mesh.EdgeDescriptor(segment.index).edgenr) - 1]
+        if edge in lengths:
+            # Adjacent face owners can repeat a physical segment. Different CAD
+            # edges sharing endpoints must still retain separate identities.
+            segments[edge].add(tuple(sorted(int(node.nr) - 1 for node in segment.vertices)))
+    counts = {}
+    for edge, length in lengths.items():
+        pairs = np.asarray(sorted(segments[edge]), dtype=np.int64)
+        if pairs.ndim != 2 or pairs.shape[1] != 2:
+            raise ValueError(f"CAD edge {edge} has no complete native 1D discretization.")
+        chords = np.linalg.norm(points[pairs[:, 1]] - points[pairs[:, 0]], axis=1)
+        shortest = float(chords.min())
+        if not math.isfinite(length) or length <= 0 or not math.isfinite(shortest) or shortest <= 0:
+            raise ValueError(f"CAD edge {edge} has a degenerate native 1D discretization.")
+        counts[edge] = max(len(pairs), int(math.ceil(length / shortest)))
+    return counts
+
+
+def assign_intervals(cands, lengths, h, fixed=None, *, edge_sizes=None, minimum_counts=None):
     """Coordinate opposite edges while retaining every supplied fixed count.
 
 Returns edge counts used by accepted faces, accepted candidates, and rejected
@@ -189,6 +222,9 @@ count excludes that face from structured meshing instead of changing a seed.
 """
     fixed = fixed or {}
     edge_sizes=edge_sizes or {}
+    minimum_counts = minimum_counts or {}
+    if any(type(value) is not int or value < 1 for value in minimum_counts.values()):
+        raise ValueError("Minimum automatic edge counts must be positive integers.")
     if any(not math.isfinite(value) or value<=0 for value in edge_sizes.values()):
         raise ValueError('Local edge sizes must be positive and finite.')
     parents = {}
@@ -222,6 +258,10 @@ count excludes that face from structured meshing instead of changing a seed.
             sizes = [max(float(lengths[edge]), 1e-12) for edge in group]
             target=min(edge_sizes.get(edge,h) for edge in group)
             nominal = max(1, int(round(math.sqrt(min(sizes) * max(sizes)) / target)))
+        # Automatic counts may be raised across opposite/shared sides; caller
+        # supplied counts remain exact, and incompatible mapped faces are
+        # rejected below instead of silently changing those constraints.
+        nominal = max(nominal, max(minimum_counts.get(edge, 1) for edge in group))
         for edge in group:
             counts[edge] = int(fixed.get(edge, nominal))
     kept, rejected, used = [], {}, set()

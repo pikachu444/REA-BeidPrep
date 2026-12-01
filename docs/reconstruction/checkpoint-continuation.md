@@ -1,5 +1,7 @@
 # Working checkpoint: continued full reconstruction
 
+> Historical implementation log. For the current REA repository, published branch, recovery files and remaining work, read [HANDOFF](../../HANDOFF.md) and [recovered user instructions](../recovered-user-instructions.md). Statements below about an unpushed local branch describe an earlier stage. The 347-entry inventory is a planning aid, not the user's complete acceptance criterion.
+
 Status: in progress. This checkpoint is not a complete BeidPrep replacement and is not a deployable Windows parity release. Scope remains all 347 inventory entries; no performance or feature requirement was waived.
 
 The independent source adds exact CAD operation workers and portable CAD assets, real Netgen analysis meshing and coordinate-unit conversion, native shell edit transactions, original `.beid` interchange, separate Starter/Engine include graphs and immutable initial-state resources. The fibre workflow includes source mapping, independent constitutive calculations, an optional secant solver and an external solver adapter. Real OpenCourant consecutive-engine and restart results were compared.

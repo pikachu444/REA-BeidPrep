@@ -21,9 +21,15 @@ _PROFILES = {("calculix", "2.21"): _CCX, ("opencourant", "20261011"): _RAD,
              ("openradioss", "2472f27484c2f19c2300d9c18d522b297ce818eb"): _RAD}
 
 
-def require_generated_mesh_support(mesh, *, solver, version):
+def require_generated_mesh_support(mesh, *, solver, version, solver_selection=None):
     """Validate the entire physical connectivity before opening an export file."""
     profile = _PROFILES.get((solver, version))
+    if solver_selection is not None:
+        from .solver_capabilities import verify_solver_selection
+        selection = verify_solver_selection(solver_selection)
+        if solver != "opencourant" or version != selection.profile_id:
+            raise PrepError("solver_profile_mismatch", "The experimental binary profile must be selected explicitly; it does not change a released solver profile.")
+        profile = {(4, 3, 1, 4): "/TETRA4", (5, 3, 1, 8): "/BRICK", (7, 3, 1, 5): "/BRICK:Pyramid5"}
     if profile is None or not mesh.elements:
         raise PrepError("solver_element_unsupported", f"No generated-mesh profile for {solver} {version}, or empty mesh.")
     kinds = set()

@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 import sys
+import time
 
 from ..cae_core.errors import PrepError
 from .hybrid_hex_core_geometry import (add, audit_faces, build_core, cross, dot,
@@ -147,7 +148,45 @@ def generate_checked(gmsh, dimension):
         gmsh.logger.stop()
     require(not errors, f"Gmsh {dimension}D meshing reported errors: {' | '.join(errors[:4])}")
 
-def _tet_fill(gmsh, nodes, shells, algorithm):
+def _improve_tet_annulus(gmsh, request):
+    """Repair a poor Tet fill before joining it to the untouched solid core.
+
+    The public optimizer supports discrete entities only with force=True.
+    It may change internal nodes/connectivity; all fixed-shell audits below
+    and the final mixed-mesh quality/volume checks still apply afterwards.
+    A fill already meeting the requested floors is left unchanged.
+    """
+    from .gmsh_quality import inspect_mesh_quality
+
+    try:
+        measured = inspect_mesh_quality(gmsh)["by_type"]
+    except ValueError as error:
+        raise PrepError("hybrid_hex_core", str(error)) from error
+    require(set(measured) == {"tri3", "tet4"}, "Tet annulus contains unexpected element families.")
+    before = measured["tet4"]
+    record = {"applied": False, "before_tets": before["count"],
+              "before_minimum_scaled_jacobian": before["min_scaled_jacobian"],
+              "before_minimum_sicn": before["min_sicn"]}
+    if (not before["invalid_element_ids"] and
+            before["min_scaled_jacobian"] >= request["min_scaled_jacobian"] and
+            before["min_sicn"] >= request["min_tet_sicn"]):
+        return record
+    started = time.perf_counter()
+    gmsh.logger.start()
+    try:
+        gmsh.model.mesh.optimize("Netgen", force=True, niter=1)
+        errors = [line for line in gmsh.logger.get() if line.startswith("Error")]
+    except Exception as error:
+        raise PrepError("hybrid_hex_core", f"Tet annulus optimization failed: {error}") from error
+    finally:
+        gmsh.logger.stop()
+    require(not errors, f"Tet annulus optimization reported errors: {' | '.join(errors[:4])}")
+    record.update(applied=True, method="Netgen", discrete_entities=True, iterations=1,
+                  seconds=time.perf_counter()-started, after_tets=len(gmsh.model.mesh.getElementsByType(4)[0]))
+    return record
+
+
+def _tet_fill(gmsh, nodes, shells, algorithm, request):
     model = gmsh.model
     model.add(f"annulus-{algorithm}")
     try:
@@ -163,6 +202,7 @@ def _tet_fill(gmsh, nodes, shells, algorithm):
         gmsh.option.setNumber("Mesh.Algorithm3D", algorithm)
         gmsh.option.setNumber("Mesh.MeshOnlyEmpty", 1)
         generate_checked(gmsh, 3)
+        improvement = _improve_tet_annulus(gmsh, request)
         all_nodes = _coordinates(model)
         for i, shell in enumerate(shells, 1):
             expected = {tuple(sorted(face)) for face in shell}
@@ -175,7 +215,7 @@ def _tet_fill(gmsh, nodes, shells, algorithm):
             require(all(all_nodes.get(i) == nodes[i] for i in required_ids),
                     f"Tet fill moved original nodes in fixed shell {i}.")
         tets = _connectivity(model, 3, volume, 4, 4)
-        return all_nodes, tets
+        return all_nodes, tets, improvement
     finally:
         model.remove()
 
@@ -255,7 +295,7 @@ def _candidate(gmsh, nodes, core_cells, shells, skin_by_face, request, skin_volu
     # Both algorithms use the same approved fixed input and both face audits.
     for algorithm in (10, 1):
         try:
-            all_nodes, tets = _tet_fill(gmsh, nodes, shells, algorithm)
+            all_nodes, tets, improvement = _tet_fill(gmsh, nodes, shells, algorithm, request)
             for i, point in nodes.items():
                 require(i not in all_nodes or all_nodes[i] == point,
                         f"Tet fill collides with original non-skin node ID {i}.")
@@ -264,7 +304,7 @@ def _candidate(gmsh, nodes, core_cells, shells, skin_by_face, request, skin_volu
             paired = audit_faces(final_nodes, cells, skin)
             quality, volume, ids_by_type = _final_model(
                 gmsh, final_nodes, cells, skin_by_face, request, skin_volume)
-            return final_nodes, cells, ids_by_type, paired, quality, volume, algorithm
+            return final_nodes, cells, ids_by_type, paired, quality, volume, algorithm, improvement
         except PrepError as error:
             errors.append(f"algorithm {algorithm}: {error}")
             if gmsh.model.getCurrent() == "hex-core":
@@ -332,13 +372,14 @@ def run(source, destination, request):
         gmsh.finalize()
 
 
-def mesh_solid(gmsh, solid_skin, request):
-    """Mesh one pretriangulated solid, leaving its discrete result model active."""
+def prepare_solid(model, solid_skin, request):
+    """Certify a core against its original CAD and fixed PLC without a Tet fill.
+
+    The returned data contain no native CAD handles. A caller using another
+    OCC runtime can serialize them before starting the isolated Gmsh fill.
+    """
     solid, mass, nodes, skin_by_face, shells, skin_volume = solid_skin
     skin = list(chain.from_iterable(shells))
-    model = gmsh.model
-    gmsh.option.setNumber("Mesh.Renumber", 0)
-    reason = None
     metrics = {}
     try:
         bounds = model.getBoundingBox(3, solid)
@@ -357,20 +398,43 @@ def mesh_solid(gmsh, solid_skin, request):
         expected = pitch**3 * (len(core_cells[5]) + len(core_cells[7])/12)
         require(math.isclose(inner_volume, expected, rel_tol=1e-8), "Pyramid cavity volume differs from its cell union.")
         require(inner_volume < skin_volume, "No positive volume remains for the tet annulus.")
-        outcome = _candidate(gmsh, hybrid_nodes, core_cells, shells + [cavity],
-                             skin_by_face, request, skin_volume)
+        return {"nodes": hybrid_nodes, "cells": core_cells, "cavity": cavity,
+                "metrics": metrics, "fallback_reason": None}
     except PrepError as error:
         if not request["allow_tet_fallback"]:
             raise
+        return {"nodes": nodes, "cells": {}, "cavity": [], "metrics": metrics,
+                "fallback_reason": str(error)}
+
+
+def fill_prepared_solid(gmsh, solid_skin, prepared, request):
+    """Fill previously certified fixed shells, retaining all existing audits."""
+    solid, mass, nodes, skin_by_face, shells, skin_volume = solid_skin
+    gmsh.option.setNumber("Mesh.Renumber", 0)
+    reason = prepared["fallback_reason"]
+    try:
+        outcome = _candidate(gmsh, prepared["nodes"], prepared["cells"],
+                             shells + ([prepared["cavity"]] if prepared["cavity"] else []),
+                             skin_by_face, request, skin_volume)
+    except PrepError as error:
+        # A failed pure-Tet fill cannot become a different, unverified fallback.
+        if not request["allow_tet_fallback"] or reason is not None:
+            raise
         reason = str(error)
         outcome = _candidate(gmsh, nodes, {}, shells, skin_by_face, request, skin_volume)
-    final_nodes, cells, ids_by_type, paired, quality, volume, algorithm = outcome
-
+    final_nodes, cells, ids_by_type, paired, quality, volume, algorithm, improvement = outcome
     return {"nodes": sorted(final_nodes.items()), "cells": [[family, ids_by_type[family], data]
             for family, data in sorted(cells.items())], "skin_by_face": skin_by_face,
-            "quality": quality, "face_audit": paired, "core_audit": metrics, "cad_volume": mass,
+            "quality": quality, "face_audit": paired, "core_audit": prepared["metrics"], "cad_volume": mass,
             "faceted_volume": skin_volume, "mesh_volume": volume, "tet_algorithm": algorithm,
+            "tet_optimization": improvement,
             "fallback_reason": reason, "backend_version": gmsh.__version__}
+
+
+def mesh_solid(gmsh, solid_skin, request):
+    """Mesh one pretriangulated solid, leaving its discrete result model active."""
+    return fill_prepared_solid(gmsh, solid_skin,
+                               prepare_solid(gmsh.model, solid_skin, request), request)
 
 
 def main():

@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "scope": "one actual CAD product run; original native localH retained; no solver claim",
+  "audit": {
+    "product_core": "aedc48e",
+    "run_commit": "1183f43",
+    "accepted": true,
+    "source_unchanged": true,
+    "before_npz_sha256": "254187726d3f125b1624bd059fe418d44ecb62e024c438ab5903d6418a129604",
+    "after_npz_sha256": "0f90bca0c626373a0fc50cb62daedcb093aa086783606dd939098fb993ff0fca",
+    "pre_post_fixed_boundary_and_owners_bitwise_equal": true,
+    "old_saved_boundary_rowwise_bitwise_equal": true,
+    "all_original_faces": 1873,
+    "bodies": 1,
+    "CAD_volume": 138726.053704363,
+    "relative_CAD_volume_error": 0.0001893306495064362,
+    "elapsed_seconds": 10.20112593700469,
+    "peak_rss_bytes": 605929472,
+    "mesher_calls": 0,
+    "native_optimizer_calls": 0,
+    "before": {
+      "nodes": 171064,
+      "tetrahedra": 799662,
+      "below_point_two": 31794,
+      "minimum_quality": 1.7294362235087436e-05,
+      "deficit": 2467.8377037569335,
+      "quality_quantiles": [
+        1.7294362235087436e-05,
+        0.0656237983807691,
+        0.21570689961102008,
+        0.4504413614140357,
+        0.6915947404907644,
+        0.9631519573984024
+      ],
+      "volume": 138699.78861051172,
+      "center_of_volume": [
+        -83.1017665319228,
+        -18.83058645881986,
+        -198.13954746846176
+      ],
+      "nonpositive": 0,
+      "duplicate_tetrahedra": 0,
+      "exterior_facets": 173316,
+      "nonmanifold_faces": 0,
+      "shared_face_orientation_conflicts": 0,
+      "covered_faces": 1873,
+      "body_ids": [
+        0
+      ],
+      "poor_by_boundary_node_count": [
+        4653,
+        2844,
+        5206,
+        5014,
+        14077
+      ]
+    },
+    "after": {
+      "nodes": 171064,
+      "tetrahedra": 799599,
+      "below_point_two": 31630,
+      "minimum_quality": 1.7294362235087436e-05,
+      "deficit": 2454.2617888572718,
+      "quality_quantiles": [
+        1.7294362235087436e-05,
+        0.0659401991069461,
+        0.21596488953689272,
+        0.45046653252634916,
+        0.6916243532727405,
+        0.9636100377823894
+      ],
+      "volume": 138699.7886105117,
+      "center_of_volume": [
+        -83.10176653192266,
+        -18.830586458819838,
+        -198.13954746846204
+      ],
+      "nonpositive": 0,
+      "duplicate_tetrahedra": 0,
+      "exterior_facets": 173316,
+      "nonmanifold_faces": 0,
+      "shared_face_orientation_conflicts": 0,
+      "covered_faces": 1873,
+      "body_ids": [
+        0
+      ],
+      "poor_by_boundary_node_count": [
+        4645,
+        2787,
+        5111,
+        5013,
+        14074
+      ]
+    }
+  },
+  "resources": {
+    "returncode": 0,
+    "stopped": null,
+    "seconds": 299.8326664960041,
+    "peak_tree_rss_bytes": 1281875968,
+    "source_unchanged": true,
+    "product_unchanged": true,
+    "observed_process_threads": {
+      "6": {
+        "max_threads": 1,
+        "thread_cpu_seconds": {
+          "6": 3.47
+        }
+      },
+      "7": {
+        "max_threads": 9,
+        "thread_cpu_seconds": {
+          "7": 296.08,
+          "10": 0.02,
+          "11": 0.06,
+          "12": 0.06,
+          "13": 0.06,
+          "14": 0.06,
+          "15": 0.03,
+          "8": 0.06,
+          "9": 0.06
+        }
+      }
+    }
+  },
+  "optimization": {
+    "policy": "native_interior_ms3_v1",
+    "threshold": 0.2,
+    "strategy": "ms",
+    "steps": 3,
+    "original_local_size_field": true,
+    "before": {
+      "0": {
+        "tetrahedra": 799662,
+        "below_threshold": 31794,
+        "minimum_quality": 1.7294362235075025e-05,
+        "deficit": 2467.8377037569335,
+        "volume": 138699.78861051172
+      }
+    },
+    "accepted": true,
+    "candidate": {
+      "0": {
+        "tetrahedra": 799599,
+        "below_threshold": 31630,
+        "minimum_quality": 1.7294362235075025e-05,
+        "deficit": 2454.2617888572718,
+        "volume": 138699.7886105117
+      }
+    },
+    "status": "improved",
+    "seconds": 18.040081516999635
+  },
+  "visualization": {
+    "camera": [
+      24,
+      -55
+    ],
+    "cut_axis": 1,
+    "cut_value": -10.026663035989966,
+    "all_visible_facets_drawn": true,
+    "projection": "orthographic centroid-depth painter ordering; not a z-buffer"
+  }
+}

@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "scope": "Experimental source-build proof only. Released OpenCourant Pyramid5 admission remains blocked; no product writer, GUI, or support profile was modified.",
+  "upstream_commit": "cb760c206e346eff12161a2268b134ef9d48a4ef",
+  "solver_commit": "6054eb5d8ae13dcff0f2c601bac4c0383fa838f6",
+  "solver_commits": [
+    "badc8b9c979f5cf944c68e164c6a9d4a38a8b0d6 Keep scalar type visible in Python-disabled callback stubs",
+    "89b09a67cac4af83d83323412f14d351cc685038 Complete Python-disabled stubs for current Fortran bindings",
+    "d89afa395c536350435f62db1fc2c4624344d85b Prototype integrated Pyramid5 volumes and row-sum nodal masses",
+    "6f85a24425518fa5405e373c117425f4b2cbae78 Provide disabled stubs for engine context and monitored volume bindings",
+    "6054eb5d8ae13dcff0f2c601bac4c0383fa838f6 Add isolated native Pyramid5 integral and mass-state probe"
+  ],
+  "build": {
+    "platform": "Linux x86_64",
+    "precision": "double",
+    "fortran": "conda-forge GNU Fortran 14.4.0",
+    "cmake": "3.31",
+    "configuration": "-arch=linux64_gf -debug=1 -nt=1 -no-python",
+    "extlib_archive_sha256": "2d0365018e67dd4813e6a2cf2ebf19d00d4771aa1aeb9b9706b7ea45fbb56982",
+    "solver_root": "/workspace/scratch/e9195aa3637a/opencourant-pyramid-native"
+  },
+  "patch_files": {
+    "0001-Keep-scalar-type-visible-in-Python-disabled-callback.patch": "0b266f3607ee8ec181f2ef68bb7ac9086a17b38b0526631c0b95d2bbc58242a3",
+    "0002-Complete-Python-disabled-stubs-for-current-Fortran-b.patch": "e6650aa95cc044b25c1881f447d73ed55ca5955343843eaac91327b176ba03e5",
+    "0003-Prototype-integrated-Pyramid5-volumes-and-row-sum-no.patch": "e30e8ee1e0968ddecb2b60930fbd12ad0fadb493c00df25db86d87bb7ff4d2a0",
+    "0004-Provide-disabled-stubs-for-engine-context-and-monito.patch": "5d815e221c113326f595601fc99e6c161b342f0dc23679f08011813195531920",
+    "0005-Add-isolated-native-Pyramid5-integral-and-mass-state.patch": "36115c5ce74fa21186f3bdeac2f80b12bcdbdead8f378d0957591463f4c56d6e",
+    "pyramid5-native-combined.patch": "fcdbdba17e378ad3d01f4f46c3db3c7e98953d6dcf5bd6f61d688d989b9c7dd6"
+  },
+  "affine_native": {
+    "scope": "Experimental full-integration Pyramid5 solver source patch; product gate unchanged",
+    "solver_head": "6054eb5d8ae13dcff0f2c601bac4c0383fa838f6",
+    "solver_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binaries": {
+      "/workspace/scratch/e9195aa3637a/opencourant-pyramid-native/exec/starter_linux64_gf_db": "14c7a0005c437822b5837e2da9e5b6120d633131aa2223e4f48b60783fdc9099",
+      "/workspace/scratch/e9195aa3637a/opencourant-pyramid-native/exec/engine_linux64_gf_db": "7da360219d105dacdaec637d934672a149fb231bfc7f18c1874ef80ef6514c05",
+      "/workspace/scratch/6c6a71b7ef28/correction_read/solver/OpenCourant/exec/th_to_csv_linux64_gf": "704d647331ae4befd329d18b991d644f2af930abd117c5d204c23925f75fc8db"
+    },
+    "cases": [
+      {
+        "folder": "/workspace/scratch/e9195aa3637a/pyramid-native-diagnostic/patched-v1/patched-i17-pyramid-extension",
+        "mode": "extension",
+        "raw_sha256": {
+          "patch_0000.rad": "13d0a034005c351ebdff2bfa7a641571813c8597da87c93dd720ea08a90f78c8",
+          "patch_0001.rad": "db675da1a2da5a5cb569eba44ae278334853837b4d965032fa1aadcf85331b8d",
+          "patch_0000.out": "668137cd2a1ccf4657154fe84a09994cece74298eaa64a20e290e86735a81666",
+          "patchT01": "d92655ad17607f3fee3cb0e81771c3a5eefd31380f731ceedd77b4b72900a25b",
+          "patchT01.csv": "d079068166bfac23d26d1108def1544e78a32350e95f7901405fccd0bb916150"
+        },
+        "geometry_volume_mm3": 0.3333333333333335,
+        "physical_mass_Mg": 2.6000000000000014e-09,
+        "native_mass_Mg": 2.6e-09,
+        "native_mass_ratio": 0.9999999999999996,
+        "physical_mass_center_mm": [
+          0.5,
+          0.5,
+          0.24999999999999997
+        ],
+        "native_mass_center_mm": [
+          0.5,
+          0.5,
+          0.25
+        ],
+        "equal_corner_predicted_center_mm": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_total_energy_ratio": 0.9999512338018233,
+        "pyramids": [
+          {
+            "element": 1,
+            "volume": 0.3333333333333335,
+            "center_volume": 0.25,
+            "center_volume_ratio": 0.7499999999999997,
+            "deformed_volume_from_node_displacements": 0.33336335287000013,
+            "native_volume": 0.3333634,
+            "native_volume_ratio": 1.0000001413772672,
+            "native_mean_stress_ratio": 0.9999270867873151,
+            "native_energy_density_ratio": 0.9999515827215447,
+            "integration_point_stress_ratios": [
+              0.9999270867873151,
+              0.9999270867873151,
+              0.9999270867873151,
+              0.9999270867873151,
+              0.9999270867873151,
+              0.9999270867873151,
+              0.9999270867873151,
+              0.9999270867873151
+            ],
+            "predicted_mean_ratio": 1.333333333333334,
+            "predicted_th_volume_ratio": 0.5624999999999996,
+            "shape_integral_apex_mass_fraction": 0.25,
+            "equal_corner_apex_mass_fraction": 0.5
+          }
+        ],
+        "row_sum_mass_kinetic_energy": 5.6875000000000025e-08,
+        "native_kinetic_energy": 5.6875e-08,
+        "row_sum_mass_momentum": [
+          1.3000000000000007e-08,
+          0.0,
+          0.0
+        ],
+        "native_momentum": [
+          1.3e-08,
+          0.0,
+          0.0
+        ],
+        "failures": []
+      },
+      {
+        "folder": "/workspace/scratch/e9195aa3637a/pyramid-native-diagnostic/patched-v1/patched-i17-pyramid-shear",
+        "mode": "shear",
+        "raw_sha256": {
+          "patch_0000.rad": "c1e4ee386d68e9f061c79ab5dd29627cf6de696a2dc01c0f82a98287fad47d5d",
+          "patch_0001.rad": "db675da1a2da5a5cb569eba44ae278334853837b4d965032fa1aadcf85331b8d",
+          "patch_0000.out": "3826c03f6146e09ee76bd19451b01b3eb0da0b3a33f3e654a18d88cd00dc69c4",
+          "patchT01": "c85b9e9b6a65f1c8fb1333a83fcfcdf1cf3eeb06f549d58f6c0a328eab139d64",
+          "patchT01.csv": "743a762df5bebfafaea004ddac5a9a7b1c98210d6ccdf9db13b9c770789b432a"
+        },
+        "geometry_volume_mm3": 0.3333333333333335,
+        "physical_mass_Mg": 2.6000000000000014e-09,
+        "native_mass_Mg": 2.6e-09,
+        "native_mass_ratio": 0.9999999999999996,
+        "physical_mass_center_mm": [
+          0.5,
+          0.5,
+          0.24999999999999997
+        ],
+        "native_mass_center_mm": [
+          0.5,
+          0.5,
+          0.25
+        ],
+        "equal_corner_predicted_center_mm": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_total_energy_ratio": 0.9999997772580216,
+        "pyramids": [
+          {
+            "element": 1,
+            "volume": 0.3333333333333335,
+            "center_volume": 0.25,
+            "center_volume_ratio": 0.7499999999999997,
+            "deformed_volume_from_node_displacements": 0.3333333333333334,
+            "native_volume": 0.3333333,
+            "native_volume_ratio": 0.9999998999999997,
+            "native_mean_stress_ratio": 0.9999999101114475,
+            "native_energy_density_ratio": 1.000000082562778,
+            "integration_point_stress_ratios": [
+              0.9999999101114475,
+              0.9999999101114475,
+              0.9999999101114475,
+              0.9999999101114475,
+              0.9999999101114475,
+              0.9999999101114475,
+              0.9999999101114475,
+              0.9999999101114475
+            ],
+            "predicted_mean_ratio": 1.333333333333334,
+            "predicted_th_volume_ratio": 0.5624999999999996,
+            "shape_integral_apex_mass_fraction": 0.25,
+            "equal_corner_apex_mass_fraction": 0.5
+          }
+        ],
+        "row_sum_mass_kinetic_energy": 5.6875000000000025e-08,
+        "native_kinetic_energy": 5.6875e-08,
+        "row_sum_mass_momentum": [
+          1.3000000000000007e-08,
+          0.0,
+          0.0
+        ],
+        "native_momentum": [
+          1.3e-08,
+          0.0,
+          0.0
+        ],
+        "failures": []
+      },
+      {
+        "folder": "/workspace/scratch/e9195aa3637a/pyramid-native-diagnostic/patched-v1/patched-i17-mixed-extension",
+        "mode": "extension",
+        "raw_sha256": {
+          "patch_0000.rad": "8f9003edb9f5bd065fe2642923636a51ca0362d5c820d412d4b3639c585c5882",
+          "patch_0001.rad": "db675da1a2da5a5cb569eba44ae278334853837b4d965032fa1aadcf85331b8d",
+          "patch_0000.out": "1333e95b0d07c0697d7c9b53bff46176b47d998e03854fbfb69b971e35e5bd9d",
+          "patchT01": "ba4a1763f81f4d86f6ec9308aea175eea9d3826ca7206d205f85bae53ad80dd0",
+          "patchT01.csv": "f68152078c33050f186a247342ba80876b2d7671c8dee7f75e7d9351f1d59cbb"
+        },
+        "geometry_volume_mm3": 1.4583333333333344,
+        "physical_mass_Mg": 1.137500000000001e-08,
+        "native_mass_Mg": 1.1375e-08,
+        "native_mass_ratio": 0.9999999999999991,
+        "physical_mass_center_mm": [
+          0.49999999999999983,
+          0.457142857142857,
+          -0.2535714285714285
+        ],
+        "native_mass_center_mm": [
+          0.5,
+          0.4571428571429,
+          -0.2535714285714
+        ],
+        "equal_corner_predicted_center_mm": [
+          0.5,
+          0.4571428571428572,
+          -0.19642857142857154
+        ],
+        "native_total_energy_ratio": 0.9999510842647996,
+        "pyramids": [
+          {
+            "element": 2,
+            "volume": 0.3333333333333335,
+            "center_volume": 0.25,
+            "center_volume_ratio": 0.7499999999999997,
+            "deformed_volume_from_node_displacements": 0.33336335287000013,
+            "native_volume": 0.3333634,
+            "native_volume_ratio": 1.0000001413772672,
+            "native_mean_stress_ratio": 0.9999270867873151,
+            "native_energy_density_ratio": 0.9999515827215447,
+            "integration_point_stress_ratios": [
+              0.9999270867873151,
+              0.9999270867873151,
+              0.9999270867873151,
+              0.9999270867873151,
+              0.9999270867873151,
+              0.9999270867873151,
+              0.9999270867873151,
+              0.9999270867873151
+            ],
+            "predicted_mean_ratio": 1.333333333333334,
+            "predicted_th_volume_ratio": 0.5624999999999996,
+            "shape_integral_apex_mass_fraction": 0.25,
+            "equal_corner_apex_mass_fraction": 0.5
+          }
+        ],
+        "row_sum_mass_kinetic_energy": 2.7015625000000014e-07,
+        "native_kinetic_energy": 2.701562e-07,
+        "row_sum_mass_momentum": [
+          5.687500000000003e-08,
+          0.0,
+          0.0
+        ],
+        "native_momentum": [
+          5.6875e-08,
+          0.0,
+          0.0
+        ],
+        "failures": []
+      },
+      {
+        "folder": "/workspace/scratch/e9195aa3637a/pyramid-native-diagnostic/patched-v1/patched-i17-mixed-shear",
+        "mode": "shear",
+        "raw_sha256": {
+          "patch_0000.rad": "942c3fbe1c8dd990be8fdc13a1f35e6012192f53682fa1a31585ae6ee3971f0f",
+          "patch_0001.rad": "db675da1a2da5a5cb569eba44ae278334853837b4d965032fa1aadcf85331b8d",
+          "patch_0000.out": "1a8d5ae62e0970f7c16f945f05ade261fa0e9323db41ee165794fc01da55c294",
+          "patchT01": "b893e49fc53c4fd38860dd6ea8cfad30a385f022dfc1762120915fc2475ba21d",
+          "patchT01.csv": "1b49634f062196691800bb27be71c56232427615393e3f80b14caf7294104f6e"
+        },
+        "geometry_volume_mm3": 1.4583333333333344,
+        "physical_mass_Mg": 1.137500000000001e-08,
+        "native_mass_Mg": 1.1375e-08,
+        "native_mass_ratio": 0.9999999999999991,
+        "physical_mass_center_mm": [
+          0.49999999999999983,
+          0.457142857142857,
+          -0.2535714285714285
+        ],
+        "native_mass_center_mm": [
+          0.5,
+          0.4571428571429,
+          -0.2535714285714
+        ],
+        "equal_corner_predicted_center_mm": [
+          0.5,
+          0.4571428571428572,
+          -0.19642857142857154
+        ],
+        "native_total_energy_ratio": 1.0000000127788329,
+        "pyramids": [
+          {
+            "element": 2,
+            "volume": 0.3333333333333335,
+            "center_volume": 0.25,
+            "center_volume_ratio": 0.7499999999999997,
+            "deformed_volume_from_node_displacements": 0.3333333333333334,
+            "native_volume": 0.3333333,
+            "native_volume_ratio": 0.9999998999999997,
+            "native_mean_stress_ratio": 0.9999999101114475,
+            "native_energy_density_ratio": 1.000000082562778,
+            "integration_point_stress_ratios": [
+              0.9999999101114475,
+              0.9999999101114475,
+              0.9999999101114475,
+              0.9999999101114475,
+              0.9999999101114475,
+              0.9999999101114475,
+              0.9999999101114475,
+              0.9999999101114475
+            ],
+            "predicted_mean_ratio": 1.333333333333334,
+            "predicted_th_volume_ratio": 0.5624999999999996,
+            "shape_integral_apex_mass_fraction": 0.25,
+            "equal_corner_apex_mass_fraction": 0.5
+          }
+        ],
+        "row_sum_mass_kinetic_energy": 2.5796875000000015e-07,
+        "native_kinetic_energy": 2.579687e-07,
+        "row_sum_mass_momentum": [
+          5.200000000000003e-08,
+          0.0,
+          0.0
+        ],
+        "native_momentum": [
+          5.2e-08,
+          0.0,
+          0.0
+        ],
+        "failures": []
+      },
+      {
+        "folder": "/workspace/scratch/e9195aa3637a/pyramid-native-diagnostic/patched-v1/patched-i17-skewed_mixed-extension",
+        "mode": "extension",
+        "raw_sha256": {
+          "patch_0000.rad": "28454defe8db2148e70f5bbcb39043e9e5b7069708dba10f655518a78806bc85",
+          "patch_0001.rad": "db675da1a2da5a5cb569eba44ae278334853837b4d965032fa1aadcf85331b8d",
+          "patch_0000.out": "4b0878ac9535bcc6f0b94ebcdc0c9968fd1c97cc41161492cd7c1810624f6a27",
+          "patchT01": "fa6b6c5b9754d1e8d92e0cd04a88ccd25107e0321ee5da9890ab1835db925d90",
+          "patchT01.csv": "ba4ea2b4a24367a36069070b9909b48b6028a777dacd76334fc5f3502f44d582"
+        },
+        "geometry_volume_mm3": 2.4791666666666665,
+        "physical_mass_Mg": 1.93375e-08,
+        "native_mass_Mg": 1.93375e-08,
+        "native_mass_ratio": 1.0,
+        "physical_mass_center_mm": [
+          0.5864285714285717,
+          0.43178571428571455,
+          -0.4310714285714287
+        ],
+        "native_mass_center_mm": [
+          0.5864285714286,
+          0.4317857142857,
+          -0.4310714285714
+        ],
+        "equal_corner_predicted_center_mm": [
+          0.597857142857143,
+          0.43750000000000006,
+          -0.3339285714285713
+        ],
+        "native_total_energy_ratio": 0.9999511225966929,
+        "pyramids": [
+          {
+            "element": 2,
+            "volume": 0.5666666666666669,
+            "center_volume": 0.42499999999999993,
+            "center_volume_ratio": 0.7499999999999996,
+            "deformed_volume_from_node_displacements": 0.5667177290425004,
+            "native_volume": 0.5667177,
+            "native_volume_ratio": 0.9999999487531466,
+            "native_mean_stress_ratio": 0.9999271216402214,
+            "native_energy_density_ratio": 0.9999509908029484,
+            "integration_point_stress_ratios": [
+              0.9999271216402214,
+              0.9999271216402214,
+              0.9999271216402214,
+              0.9999271216402214,
+              0.9999271216402214,
+              0.9999271216402214,
+              0.9999271216402214,
+              0.9999271216402214
+            ],
+            "predicted_mean_ratio": 1.333333333333334,
+            "predicted_th_volume_ratio": 0.5624999999999993,
+            "shape_integral_apex_mass_fraction": 0.25,
+            "equal_corner_apex_mass_fraction": 0.5
+          }
+        ],
+        "row_sum_mass_kinetic_energy": 5.828529687500003e-07,
+        "native_kinetic_energy": 5.82853e-07,
+        "row_sum_mass_momentum": [
+          1.1340062500000004e-07,
+          0.0,
+          0.0
+        ],
+        "native_momentum": [
+          1.134006e-07,
+          0.0,
+          0.0
+        ],
+        "failures": []
+      },
+      {
+        "folder": "/workspace/scratch/e9195aa3637a/pyramid-native-diagnostic/patched-v1/patched-i17-skewed_mixed-shear",
+        "mode": "shear",
+        "raw_sha256": {
+          "patch_0000.rad": "c6c732da9fac45c582f47363f3b7301aa6859c2a0589c1d58c7d8bf5c39898b8",
+          "patch_0001.rad": "db675da1a2da5a5cb569eba44ae278334853837b4d965032fa1aadcf85331b8d",
+          "patch_0000.out": "9a72b407832dc73cc94b56656bb74f6db6b774e0bb643373fbf14201ea0f5c6c",
+          "patchT01": "93cc69651a8cdcd68d8a8ffd6dca821dd88ea2d0b7f3fc931abef388895249c5",
+          "patchT01.csv": "f4d3959942d03feaaff7fd9e7a2b4a90a0ff4c8b0bc51ae5b26527c8bec3a125"
+        },
+        "geometry_volume_mm3": 2.4791666666666665,
+        "physical_mass_Mg": 1.93375e-08,
+        "native_mass_Mg": 1.93375e-08,
+        "native_mass_ratio": 1.0,
+        "physical_mass_center_mm": [
+          0.5864285714285717,
+          0.43178571428571455,
+          -0.4310714285714287
+        ],
+        "native_mass_center_mm": [
+          0.5864285714286,
+          0.4317857142857,
+          -0.4310714285714
+        ],
+        "equal_corner_predicted_center_mm": [
+          0.597857142857143,
+          0.43750000000000006,
+          -0.3339285714285713
+        ],
+        "native_total_energy_ratio": 0.9999999193823775,
+        "pyramids": [
+          {
+            "element": 2,
+            "volume": 0.5666666666666669,
+            "center_volume": 0.42499999999999993,
+            "center_volume_ratio": 0.7499999999999996,
+            "deformed_volume_from_node_displacements": 0.5666666666666668,
+            "native_volume": 0.5666667,
+            "native_volume_ratio": 1.0000000588235292,
+            "native_mean_stress_ratio": 0.9999998678794342,
+            "native_energy_density_ratio": 0.9999999706409496,
+            "integration_point_stress_ratios": [
+              0.9999998678794342,
+              0.9999998678794342,
+              0.9999998678794342,
+              0.9999998678794342,
+              0.9999998678794342,
+              0.9999998678794342,
+              0.9999998678794342,
+              0.9999998678794342
+            ],
+            "predicted_mean_ratio": 1.333333333333334,
+            "predicted_th_volume_ratio": 0.5624999999999993,
+            "shape_integral_apex_mass_fraction": 0.25,
+            "equal_corner_apex_mass_fraction": 0.5
+          }
+        ],
+        "row_sum_mass_kinetic_energy": 4.160842968750002e-07,
+        "native_kinetic_energy": 4.160843e-07,
+        "row_sum_mass_momentum": [
+          8.349656250000004e-08,
+          0.0,
+          0.0
+        ],
+        "native_momentum": [
+          8.349656e-08,
+          0.0,
+          0.0
+        ],
+        "failures": []
+      }
+    ]
+  },
+  "dynamics_and_nonpyramid_controls": [
+    {
+      "name": "pyramid-free-apex",
+      "native_mass": 2.6e-09,
+      "expected_mass": 2.6e-09,
+      "native_center": [
+        0.5,
+        0.5,
+        0.25
+      ],
+      "rows": 674,
+      "expected_period": 5.218433800201682e-07,
+      "native_period": 5.218157057910106e-07,
+      "period_ratio": 0.9999469683237976,
+      "expected_amplitude": 8.30539534499922e-08,
+      "native_max_amplitude": 8.306714e-08,
+      "amplitude_ratio": 1.0001587708888025,
+      "expected_initial_energy": 3.25e-10,
+      "native_initial_energy": 3.25e-10,
+      "max_relative_total_energy_drift": 0.00031932238769227794,
+      "failures": [],
+      "raw_sha256": {
+        "converter.log": "e2c8df4f7fc18ea6a6b4f891defe3598c900cf38784df577d91dd08820fec2fa",
+        "engine.log": "b5992993713383e5346488ecf17d04b66f307583788af6bae0fca9197e3638ce",
+        "oscillation-oracle.npz": "b46c4c725bc07d8bf46a55643d9e20c05de48e369228ee6a12740768a7756bd5",
+        "patchT01": "84f9c4e702a09fa5e1439da2fc18f0c3990ec7578c4e264e48fbb8f81c2a9721",
+        "patchT01.csv": "6a20d0400e8e8564cd04f65e5d2ebacb39b59a3a1db72234f009ddc26029efb7",
+        "patch_0000.out": "908914f3f9e46cbbcb59e056ab80e33ee5bebfdf08a25d952678840760c6bf7d",
+        "patch_0000.rad": "b699dbfa361614b4734cef5da4d311adfc24141ff60dc5f9d9ea6e730a77ba86",
+        "patch_0000_0001.rst": "c7a5efba21f11f5c808beaf236a3d67cd3556e8dd7c4bff829798efd545f23c3",
+        "patch_0001.out": "e464e8a62530c5a38f34e0f1b951dcbc897a0bf6ebe2e2d62742ca34c2a23aae",
+        "patch_0001.rad": "d8215cd33b7c074f86c9467a2e7d4408cfa69798632bd2d2182533dcd95d377a",
+        "patch_0001_0001.rst": "c126582bc7701f25ec30f4e680e83c6581b82725575af5518590613aff5c83ad",
+        "physical-oracle.json": "a7a907e89c78d897eebfa179763b4f6bd33aa04eb9d7794a5bece451d371253c",
+        "starter.log": "e7418beebe4a35cff9b06c1c897c28c8f6631f1f911f35b86e8a76d2c7b86c41"
+      }
+    },
+    {
+      "name": "hex-extension",
+      "native_mass": 7.8e-09,
+      "expected_mass": 7.8e-09,
+      "native_center": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "rows": 10,
+      "max_stress_relative_error": 7.410501822369131e-05,
+      "max_volume_relative_error": 3.7725570778412987e-07,
+      "max_energy_relative_error": 4.967645843012569e-05,
+      "max_density_relative_error": 9.742472795171153e-08,
+      "failures": [],
+      "raw_sha256": {
+        "converter.log": "e2c8df4f7fc18ea6a6b4f891defe3598c900cf38784df577d91dd08820fec2fa",
+        "engine.log": "34a406b7bcf86532a22c55a4a3234dd09cc98bf62c63116aef7c849c400210ee",
+        "patchT01": "b47c5e28215560a5bcf8249c1727c8519ad0db6fee1553d4bd87d3705e7c99ce",
+        "patchT01.csv": "75cbcf372e1ca6561e54f285a6ec932e3d48a02a1fb0d5ee6e1f5e7d4ee90000",
+        "patch_0000.out": "38fe72af4176d7d5b7c99084b78d5c6a98c8b6585b1108ad27c40f7db7fca8f1",
+        "patch_0000.rad": "0a82636056bf2545052a61e6528da71311b1928913f186a5af9d9d3982fd9ec5",
+        "patch_0000_0001.rst": "ec5c5fb7bf6152f6cafab02cff6981e1915118aa291826417518e12d20b85320",
+        "patch_0001.out": "32226a0743bb7ea21dfb1733df93b3094c445e4fe58e7aace357a16b199b3699",
+        "patch_0001.rad": "7a95b6e8f1fecafa6bfdc6791015054ca6e53ba442b6b945be3e4247b093eba8",
+        "patch_0001_0001.rst": "a5efbf338069a62c460827df735a5e4b423b7d6d3feb9d696356a7680383132b",
+        "physical-oracle.json": "973d583e7ae60e84cab9982e15f5e515b83e51103618b3b1a1f5d2dbca6724ff",
+        "starter.log": "768de32f764728dc2071aab193424774a3a23c9ff3724da78ea6c387ddb94917"
+      }
+    },
+    {
+      "name": "tet-shear",
+      "native_mass": 9.75e-10,
+      "expected_mass": 9.75e-10,
+      "native_center": [
+        0.5,
+        0.0,
+        0.375
+      ],
+      "rows": 10,
+      "max_stress_relative_error": 1.559827821351334e-07,
+      "max_volume_relative_error": 0.0,
+      "max_energy_relative_error": 3.4436245921476427e-07,
+      "max_density_relative_error": 0.0,
+      "failures": [],
+      "raw_sha256": {
+        "converter.log": "e2c8df4f7fc18ea6a6b4f891defe3598c900cf38784df577d91dd08820fec2fa",
+        "engine.log": "63e6d22ad09a96b8275aeaa068314ab04bb6ccbc9786e5775c67997804d4d8e0",
+        "patchT01": "ad107a7218a96165ff9b855b163b4313e0c0ef684deb51ccda3ec54a62db7b4a",
+        "patchT01.csv": "38c61b3f82a0839cb176800dc01df5a753cfb95d7ce565d73b5490c44b24056f",
+        "patch_0000.out": "29ab239b8b3168a032e2974026c37c2e9ecc9cdffd5c7097dc1ba6d46ca68820",
+        "patch_0000.rad": "e3b1c6e808bc7567612181aa27839d2ad0808c2921c60992f99d82bbc707adf2",
+        "patch_0000_0001.rst": "31421ab740be0a5589c8aff4c58d370c86a95199156998310d94be82cb98f971",
+        "patch_0001.out": "9058a5ce861d674b9cb31d429628b249b24374f6e109338bf2abd5a0375dde41",
+        "patch_0001.rad": "7a95b6e8f1fecafa6bfdc6791015054ca6e53ba442b6b945be3e4247b093eba8",
+        "patch_0001_0001.rst": "f5604d595ee15fd3b9f2c8c0b4bed618bb2873ae14e0a3dd48af49edf3810199",
+        "physical-oracle.json": "0ae86d40f3ced88aefc8a90482fc085a6976140bcd61de49ef903012e1c6cd48",
+        "starter.log": "ac4e59d8963a6826f5a0201a69e30220a5d5e1ab40ae725503e838d0031868ac"
+      }
+    }
+  ],
+  "native_integral_unit": {
+    "cases": 96,
+    "max_abs_error": 8.526512829121202e-14,
+    "geometry_groups": [
+      "square",
+      "affine",
+      "irregular",
+      "warped_base"
+    ],
+    "orientations_each": 24,
+    "rational_basis_equivalence": true,
+    "malformed_recognition": false,
+    "inverted_valid": false,
+    "raw": "/workspace/scratch/e9195aa3637a/pyramid-native-diagnostic/native-unit",
+    "raw_sha256": {
+      "native-integrals.json": "2ba4503edd6a49934decb2eea1d3c1ef2b14a2c5c69df3d8ee0709a8ddb28e72",
+      "native-integrals.npz": "bd767f85c97653f7f1257fef04fc39f9a71db9de79eb811e0057cbdb92d74cb9"
+    }
+  },
+  "verified_formulation": "LAW1, Isolid17, Ismstr4, structural Lagrange, one process/thread",
+  "not_verified": [
+    "Isolid18 and other full-integration formulation options",
+    "other material laws and EOS",
+    "large strain, plasticity, contact and fracture",
+    "mass scaling, erosion mass restoration (scalar MSSA), ALE/Eulerian MSSF",
+    "co-rotational and total/small-strain alternatives",
+    "multi-process MPI, restart transition, single precision, Windows",
+    "critical timestep bounds for general distorted Pyramid5"
+  ],
+  "raw_root": "/workspace/scratch/e9195aa3637a/pyramid-native-diagnostic"
+}

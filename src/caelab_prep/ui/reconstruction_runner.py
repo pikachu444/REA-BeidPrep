@@ -42,6 +42,10 @@ class RunnerDialog(NativeDialog):
         runtime_button.clicked.connect(self._open_runtime);form.addRow(runtime_button)
         path_row("Starter 실행 파일",self.starter_exe,lambda:self._pick_file(self.starter_exe))
         path_row("Engine 실행 파일",self.engine_exe,lambda:self._pick_file(self.engine_exe))
+        from .solver_profile import SolverProfileSelector
+        self.solver_profile=SolverProfileSelector(self.starter_exe,self.engine_exe,
+            counts=lambda:(self.processes.value(),self.threads.value()),parent=self)
+        form.addRow("요소 해석 프로필",self.solver_profile)
         path_row("MPI 실행 파일 (다중 프로세스)",self.mpi,lambda:self._pick_file(self.mpi))
         path_row("실행 기록 폴더",self.run_root,self._pick_runs)
         self.path_note=QLabel();self.path_note.setWordWrap(True);form.addRow(self.path_note)
@@ -94,6 +98,7 @@ class RunnerDialog(NativeDialog):
             widget=getattr(self,name)
             try:widget.setValue(float(self.settings.value("solver/"+name,widget.value())) if name=="timeout" else int(self.settings.value("solver/"+name,widget.value())))
             except (ValueError,TypeError):pass
+        self.solver_profile.set_profile_id(str(self.settings.value("solver/experimental_profile","")))
         for field in (self.starter,self.solver_root,self.starter_exe,self.engine_exe,self.mpi,self.run_root):
             field.textChanged.connect(self._refresh_path_problem)
         self.processes.valueChanged.connect(self._refresh_path_problem)
@@ -128,6 +133,7 @@ class RunnerDialog(NativeDialog):
         for name in ("starter","solver_root","starter_exe","engine_exe","mpi","arguments","run_root"):
             self.settings.setValue("solver/"+name,getattr(self,name).text())
         for name in ("threads","processes","timeout"):self.settings.setValue("solver/"+name,getattr(self,name).value())
+        self.settings.setValue("solver/experimental_profile",self.solver_profile.profile_id)
         self.settings.sync()
 
     def _pick_root(self):
@@ -151,10 +157,17 @@ class RunnerDialog(NativeDialog):
         try:
             if getattr(self.host,"_busy",False) or not self.host._finish_pending_edits():return
             from .mesh_workflow import SolverExportDialog
-            dialog=SolverExportDialog(self.host.session,self)
+            dialog=SolverExportDialog(self.host.session,self,solver_selection=self.solver_profile.selection())
             if dialog.exec():
                 self.starter.setText(dialog.result["starter_path"]);self._units=dialog.result.get("units",{})
                 for key,widget in self.unit_fields.items():widget.setCurrentText(self._units.get(key,"unknown"))
+                selected=dialog.result.get("solver_selection")
+                if selected is not None:
+                    self.starter_exe.setText(selected["starter_executable"])
+                    self.engine_exe.setText(selected["engine_executable"])
+                    self.solver_profile.set_profile_id(selected["profile_id"])
+                else:
+                    self.solver_profile.set_profile_id("")
         except Exception as exc:self.status.setText(str(exc))
 
     def _service(self):
@@ -179,7 +192,8 @@ class RunnerDialog(NativeDialog):
         return RunRequest(self.starter.text(),self.starter_exe.text(),self.engine_exe.text(),
             solver_root=self.solver_root.text() or None,threads=self.threads.value(),processes=self.processes.value(),
             mpi_executable=self.mpi.text() or None,extra_arguments=self.arguments.text(),timeout=self.timeout.value(),units=coherent_units({key:w.currentText() for key,w in self.unit_fields.items()}),
-            engine_inputs=tuple(line.strip() for line in self.engine_files.toPlainText().splitlines() if line.strip()),restart_from=self.restart_folder.text().strip() or None)
+            engine_inputs=tuple(line.strip() for line in self.engine_files.toPlainText().splitlines() if line.strip()),restart_from=self.restart_folder.text().strip() or None,
+            solver_selection=self.solver_profile.selection())
 
     def _refresh_path_problem(self,*_):
         from types import SimpleNamespace
