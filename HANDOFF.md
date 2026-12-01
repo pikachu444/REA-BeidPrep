@@ -19,10 +19,10 @@
 | 기존 소형 형상 비교 | 저장소에 보존됨. 다시 실행하지 않음 |
 | 복잡 CAD 입력 10종 | 고정 공개 입력 다운로드 및 전체/선택 부품 확인 완료 |
 | 애플리케이션 실행 환경 | Python 3.12, Gmsh 4.15.2, Qt, 테스트 의존성 및 자체 C++ 모듈 준비 완료 |
-| 패치 Netgen | 고정 버전의 공개 소스 빌드 중 |
-| 복잡 형상 재측정 | Netgen 준비 후 누락된 결과 생성 예정 |
+| 패치 Netgen | 고정 공개 소스 빌드 완료. 분리 런타임의 SciPy 누락을 확인·설치했으며 환경 오류 조건만 재실행 중 |
+| 복잡 형상 재측정 | 고정 comparison-baseline checkout에서 실행 중. 코드 수정과 실행 환경이 섞이지 않도록 분리 |
 | 회전체·혼합 메시 채택 | 구현 담당 작업 중. 기존의 무조건 비활성화와 세션 검증 경계를 함께 수정 |
-| 복구 압축/재개 도구 | 구현 담당 작업 중 |
+| 복구 압축/재개 도구 | 구현·11개 검사·실제 결과 ZIP 새 폴더 복원 완료. docs/mesh-recovery.md 참조 |
 | 보고서·README | 실제 측정과 구현 확인 뒤 갱신 예정 |
 
 ## 현재 실행 위치
@@ -44,4 +44,8 @@
 
 ## 복구 파일
 
-아직 측정 시작 전입니다. 첫 결과 묶음 생성 직후 보관 위치를 기록합니다.
+- [REA_complex_mesh_checkpoint.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-56d638479a888191bfcd4134dc9e6a67_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal): 최초 부분 백업. 완료 19관측·진행 중 3관측을 보존했으며 이후 결과는 계속 추가합니다. 원형 표시는 메시 생성 건수와 구분합니다.
+- 실행 후 `scripts/reconstruction/mesh_checkpoint.py pack/inspect/restore`로 보존·복원합니다. [복구 절차](docs/mesh-recovery.md).
+- 초기 `complex-basic`, `complex-structured`의 SciPy 누락 실패는 제품의 실제 실패율에 합산하지 않습니다. `complex-basic-ready`, `complex-structured-ready`에서 영향 조건과 미실행 조건만 실행하고 기존 정상 Tri/Tet/원형 결과는 재사용합니다.
+- Hex 최초 3조건은 `complex-hex`, 나머지는 `complex-hex-rest`입니다. 최초 배치가 개발 중 코드 변경을 감지하여 다음 형상 전 중단됐으므로, 후속은 고정 checkout으로 실행합니다.
+- 기존 10종은 단일 솔리드입니다. 전체 Framework 15부품·1,875면 및 방사형 엔진 266부품·10,330면의 조립체 검증을 별도 추가합니다. 90조건으로 전체 요구를 완료 처리하지 않습니다.
