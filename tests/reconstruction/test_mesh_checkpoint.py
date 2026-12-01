@@ -1,6 +1,7 @@
 """A fresh workspace can render saved observations without inventing a rerun."""
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import stat
@@ -155,8 +156,8 @@ def test_postfix_batch_stays_separate_after_portable_restore(observation, tmp_pa
     restored = checkpoint.restore(archive, tmp_path / "restored")
     import shlex
     argv = shlex.split(restored["render_command"])
-    assert argv[argv.index("--work-directory") + 1].endswith("/work/original")
-    assert argv[argv.index("--supplemental-work-directory") + 1].endswith("/work/fixed")
+    assert Path(argv[argv.index("--work-directory") + 1]).parts[-2:] == ("work", "original")
+    assert Path(argv[argv.index("--supplemental-work-directory") + 1]).parts[-2:] == ("work", "fixed")
     assert "--additional-work-directory" not in argv
     assert checkpoint.read_json(tmp_path / "restored/render/work/original/measurements.json")[1]["status"] == "generated"
     assert checkpoint.read_json(tmp_path / "restored/render/work/fixed/measurements.json")[0]["status"] == "failed"
@@ -226,6 +227,19 @@ def test_checkpoint_is_deterministic_bounded_and_replaced_atomically(observation
     with pytest.raises(ValueError, match="model or method"):
         checkpoint.pack(archive, works=[("work", work)], manifests=[manifest])
     assert archive.read_bytes() == first
+
+
+def test_comparison_pack_syncs_with_writable_descriptor(observation, tmp_path, monkeypatch):
+    _, work, manifest = observation
+    fsync, calls = os.fsync, []
+    def require_writable(fd):
+        os.write(fd, b"")
+        calls.append(fd)
+        fsync(fd)
+    monkeypatch.setattr(checkpoint.os, "fsync", require_writable)
+    archive = tmp_path / "comparison.zip"
+    checkpoint.pack(archive, works=[("work", work)], manifests=[manifest])
+    assert calls and checkpoint.inspect_archive(archive)["schema"] == checkpoint.SCHEMA
 
 
 @pytest.mark.parametrize("name", ["../escape", "/absolute", "C:/windows", "work\\escape", "work/../escape"])

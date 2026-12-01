@@ -53,7 +53,43 @@ cavity는 seed 주변 세 겹의 원래 Tet를 추출하고 절단 외피까지 
 
 저장 전체망 native 진단·배열 보존은 24.93초·최대359.76 MiB였다. 이후 품질 집계에서 진단 환경의 자체 라이브러리 경로가 빠져 프로세스는 실패 종료했다. 이미 저장된 후보를 재사용해 9.52초·최대565.23 MiB의 수치 검사만 재개했으며 optimizer는 다시 실행하지 않았다. 실패 로그와 수정한 검사 스크립트를 함께 보존했다.
 
-제품 소형 회귀는 18개 통과했다. 실제 native star mesh에서 원래 `localH` 객체를 유지하면서 낮은 품질 3개가 0개로 줄었다. 고정 경계 이동·면 소유 변조·누락 Tet·역전·중복·같은 체적의 body 소유 교환·최소 품질 악화를 거부하며, 거부 시 원 배열·UV가 유지된다. 실제 얇은 CAD는 개선할 수 없으면 기존 경고를 유지한다. 큰 원 CAD에서의 제품 실행은 이 저장망 진단과 별도 배치로 기록한다.
+제품 소형 회귀는 18개 통과했다. 실제 native star mesh에서 원래 `localH` 객체를 유지하면서 낮은 품질 3개가 0개로 줄었다. 고정 경계 이동·면 소유 변조·누락 Tet·역전·중복·같은 체적의 body 소유 교환·최소 품질 악화를 거부하며, 거부 시 원 배열·UV가 유지된다. 실제 얇은 CAD는 개선할 수 없으면 기존 경고를 유지한다.
+
+## 원래 CAD에서 한 번 실행한 제품 결과
+
+`1183f43`의 실제 `mesh_cad` API와 worker를 사용한 `whole-product-v1`이다. 원 STEP에서 메시를 새로 생성했고 기존 native 객체의 `localH`를 바꾸지 않았다. 최적화 전 NPZ는 과거 799,662 Tet 패키지의 NPZ와 **파일 전체 SHA-256이 같다**. 저장망 진단에서 크기장을 다시 구성한 것과 비교 조건이 다르다.
+
+| 실제 제품 / 원 native 크기장 유지 | 최적화 전 | 최적화 후 |
+|---|---:|---:|
+| Tet 수 | 799,662 | 799,599 |
+| `q<.2` | 31,794 | 31,630 |
+| 최소 `q` | 0.00001729436 | 0.00001729436 |
+| 품질 5백분위수 | 0.21570690 | 0.21596489 |
+| 부족량 합 | 2467.83770 | 2454.26179 |
+
+**실제 제품의 경고 감소는 164개, 0.52%에 그친다.** 앞선 저장망 진단의 45.16% 감소를 제품 개선률로 쓰지 않는다. 31,630개가 여전히 낮은 품질이며 이번 변경만으로 브러시 모델의 품질 문제가 해결되지 않았다. 이 형상의 더 큰 개선에는 크기장과 내부 품질 목적함수, 고정 경계의 재분할을 추가 검토해야 한다. 사용자 크기 제약을 제거하거나 품질 경고를 완화하지 않았다.
+
+171,064 절점, 1,873 CAD 면·1 body, 173,316 외피 삼각형과 모든 edge·face 소유 ID를 유지했다. 고정 좌표·표면 배열은 전후뿐 아니라 과거 원 패키지와도 bitwise 같다. 모든 Tet가 양의 체적이고 중복·비다양체·내부 공유면 방향 충돌은 0이다. 전체 체적 138699.7886105117 mm³, CAD 대비 0.018933% 차이와 체적 중심도 유지된다. 최적화 전후 배열을 별도로 읽는 NumPy 검산은 10.20초·최대577.86 MiB이며 native mesher/optimizer를 호출하지 않았다.
+
+API는 299.64초, 전체 감독 구간은 299.83초·최대1.194 GiB로 기존 API400초/전체420초/2.5GiB 한도 안에서 완료했다. 이 시간에는 진단용 최적화 전 배열 보존도 포함된다. 추가 최적화와 채택 검사는 18.04초였다. 원 STEP과 실행 제품 파일 해시는 전후 같다. 생성/최적화 모두 `facethreads=1`, `nthreads=1`, OMP/OpenBLAS/MKL=1을 요청했다. 20 ms 표본에서 native 프로세스의 main thread CPU는 296.08초이고 보조 8개 thread의 CPU 합은 0.41초다. 최대 9개 OS thread가 관측됐으므로 “프로세스 전체 thread가 1개였다”고 표현하지 않는다.
+
+별도 실제 두-box control에서는 body0의 낮은 품질이112→41로 줄어도 body1의 최소 품질이 .25524→.25340으로 낮아져 후보 전체를 거부했다. 경고 개수만 좋아졌다는 이유로 다른 부품의 품질 악화를 채택하지 않는 동작도 실제 native 경로에서 확인했다.
+
+![실제 제품 Tet 단면의 최적화 전후](images/brush-tet-quality/brush-tet-ms3-cut.png)
+
+![낮은 품질 Tet만 같은 카메라와 단면에서 표시](images/brush-tet-quality/brush-tet-ms3-poor.png)
+
+![실제 제품의 전후 품질 분포](images/brush-tet-quality/brush-tet-ms3-quality.png)
+
+그림은 저장된 전량 배열을 읽어 만든 정투영이다. 표시할 요소는 중심의 y좌표로 같은 단면을 적용했고, 낮은 품질 그림은 `q<.2` 요소만 표시한다. 요소를 줄인 메시를 별도로 생성하거나 GUI 화면으로 제시한 것이 아니다. 렌더 스크립트는 `scripts/reconstruction/render_cad_volume_quality.py`, 공개 요약은 `docs/images/brush-tet-quality/measurements.json`이다.
+
+작성자와 다른 검토자가 새 helper 10개 검사와 실제 전체 배열을 독립 재계산했다. q·체적·체적 중심·모든 면 incidence/방향·중복·외피·CAD 소유·원본 SHA·thread 관측이 일치했고, 이 범위의 열린 P1/P2는 없다. 독립 자료는 `brush-tet-product-independent-review-20261201/{check_product.py,result.json,review.json}`이다. 품질 경고가 해결됐다는 뜻은 아니다.
+
+## 다음 수정 전에 확인한 native 수치 계약
+
+고정 소스에서 `elsizeweight`는 2D mesh optimizer에 쓰인다. 3D `m`의 `PointFunctionValue/Grad`는 `CalcTetBadness(..., h=-1, mp)`를 호출하므로 size 항을 넣지 않는다. `localH`는 `par.typx=lh`로 BFGS 초기 Hessian 척도에 들어가고, `GradStopping=1e-3*f/lh`로 종료 조건에도 들어간다. 따라서 `elsizeweight=0`을 바꾸면 3D 문제가 해결된다고 추정해서는 안 된다. 재구성 native 크기장·metadata의 차이가 수치적 이동 척도와 종료 시점에 미치는 영향은 후속 가설이며, 이번 전체 모델에서 인과관계를 확정하지 않았다. 원 사용자 h나 내부 크기 제약을 버리는 방식은 채택하지 않았다.
+
+현재 NPZ에는 native 크기장이 없다. `.vol`도 이를 복구하지 못함을 수동 1Tet fixture로 확인했다(메셔·optimizer 호출0). `LocalH` 자체는 Python에서 pickle할 수 없다. native `Mesh::DoArchive`에도 `localH`가 없으며, 이번 설치의 Mesh pickle 복구는 별도로 archive version 검사에서 실패했다. `localh-archive-v1/v2`에 원 실패와 최종 결과를 보존했다. 후속 반복 실험 전에는 `LocalH::DoArchive`의 tree와 native global/domain 크기, 관련 mesh metadata를 함께 보존하는 명시적 checkpoint 경로가 필요하다. 이 archive/binding 수정과 추가 큰 CAD 생성은 이번 변경에 포함하지 않았다.
 
 ## 재현과 원자료
 
@@ -66,4 +102,4 @@ python scripts/reconstruction/probe_cad_volume_quality.py source.step new-output
 
 `CAELAB_NETGEN_ROOT`와 `CAELAB_RECONSTRUCTION_LIBRARY`는 설치된 runtime·자체 kernel을 가리켜야 한다. runtime이 반환한 `PYTHONPATH`는 worker source 경로를 앞에 추가하며 기존 경로를 지우지 않는다.
 
-이번 원자료는 `brush-tet-quality-20261201/` 아래 `distribution.*`, `cavities-v1/`, `cavities-localh-v2/`, `whole-saved-ms3-v1/`, `exact-cad-features.json`, `small-tests-v2.log`, `thread-small-v1/`에 있다. `cavities-localh-v1`의 API 인자 오류, CAD 진단 v1의 vector 변환 오류 및 v2의 잘못된 vertex.center 사용 결과는 실패/무효로 분리 보존했다. 정확 CAD 수치는 `vertex.p`와 endpoint 대조를 사용하는 최종 진단에만 근거한다. 원래 90조건과 과거 브러시 패키지는 수정하지 않았다.
+이번 원자료는 `brush-tet-quality-20261201/` 아래 `distribution.*`, `cavities-v1/`, `cavities-localh-v2/`, `whole-saved-ms3-v1/`, `exact-cad-features.json`, `small-tests-v2.log`, `thread-small-v1/`, `thread-small-v2/`, `whole-product-v1/`에 있다. 실제 제품의 최적화 전/후 NPZ, `package/report.json`, `quality.npz`, `audit.json`, `worker-phases.json`, `result.json`을 함께 보존했다. `cavities-localh-v1`의 API 인자 오류, CAD 진단 v1의 vector 변환 오류 및 v2의 잘못된 vertex.center 사용 결과는 실패/무효로 분리 보존했다. 정확 CAD 수치는 `vertex.p`와 endpoint 대조를 사용하는 최종 진단에만 근거한다. 원래 90조건과 과거 브러시 패키지는 수정하지 않았다.

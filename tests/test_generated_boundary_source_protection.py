@@ -1,11 +1,12 @@
 """Recorded saved-boundary origins are mandatory at the native publication gate."""
 from copy import deepcopy
 from hashlib import sha256
-from pathlib import Path, PureWindowsPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import shutil
 
 import pytest
 
+import caelab_prep.application.generated_mesh_adoption as adoption
 from caelab_prep.application.generated_mesh_adoption import (_saved_boundary_input_paths,
                                                             _saved_boundary_snapshot_paths)
 from caelab_prep.application.mesh_candidates import AssetDigest
@@ -31,7 +32,11 @@ def metadata(*, windows=False, manifest=True):
 
 @pytest.mark.parametrize('windows', [False, True])
 @pytest.mark.parametrize('manifest', [False, True])
-def test_original_and_selected_paths_survive_missing_historical_files(windows, manifest):
+@pytest.mark.parametrize('host_path', [PurePosixPath, PureWindowsPath], ids=['posix_host', 'windows_host'])
+def test_original_and_selected_paths_survive_missing_historical_files(windows, manifest, host_path, monkeypatch):
+    # Exercise both host path parsers even when CI runs on only one OS. The
+    # historical package paths retain the spelling of the originating system.
+    monkeypatch.setattr(adoption, 'Path', host_path)
     request, report, assets = metadata(windows=windows, manifest=manifest)
     paths = _saved_boundary_input_paths(request, report, assets, required=True)
     assert paths == tuple(request['original_input_paths'])
@@ -40,6 +45,20 @@ def test_original_and_selected_paths_survive_missing_historical_files(windows, m
     # Captured files are separate NativeMesh assets, already protected by the
     # common session path. Historical paths are added, never substituted.
     assert assets['source'].path not in paths
+
+
+@pytest.mark.parametrize('host_path', [PurePosixPath, PureWindowsPath], ids=['posix_host', 'windows_host'])
+@pytest.mark.parametrize('original', ['relative/part.step', '../part.step', r'C:relative\part.step',
+                                     r'\rooted\part.step', '', 17])
+def test_origin_paths_still_require_an_absolute_path(original, host_path, monkeypatch):
+    monkeypatch.setattr(adoption, 'Path', host_path)
+    request, report, assets = metadata()
+    for document in (request, report):
+        document['original_input_paths'][0] = original
+    report['source_original_path'] = original
+    with pytest.raises(PrepError) as caught:
+        _saved_boundary_input_paths(request, report, assets, required=True)
+    assert caught.value.code == 'invalid_native_mesh'
 
 
 def test_legacy_missing_paths_allow_neutral_preview_but_block_native_adoption():

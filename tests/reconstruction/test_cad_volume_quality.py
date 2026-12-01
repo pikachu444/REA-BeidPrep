@@ -98,9 +98,10 @@ def test_native_optimizer_retains_original_local_size_field_and_surface(tmp_path
     env['PYTHONPATH'] = str(Path(__file__).resolve().parents[2] / 'src') + os.pathsep + env.get('PYTHONPATH', '')
     source = tmp_path / 'star.npz'
     np.savez(source, **star_mesh())
-    script = '''import json,sys,numpy as np,pyngcore
+    script = '''import json,sys,numpy as np
 from types import SimpleNamespace
 from netgen.meshing import Mesh,FaceDescriptor
+import pyngcore
 from caelab_prep.reconstruction.cad_mesh_pipeline import read_netgen_mesh
 from caelab_prep.reconstruction.cad_volume_quality import improve_volume_mesh
 pyngcore.SetNumThreads(1)

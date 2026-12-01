@@ -10,8 +10,9 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import ntpath
 import os
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import shlex
 import shutil
@@ -47,6 +48,48 @@ def safe_member(name):
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf8"))
+
+
+def sync_archive(path):
+    # Windows _commit/FlushFileBuffers requires a writable handle. Only the
+    # completed temporary ZIP is opened here; existing source archives are read-only.
+    with path.open("r+b") as stream:
+        os.fsync(stream.fileno())
+
+
+def windows_restore_paths(entries):
+    """Reject names that Windows would alias or interpret as devices, without renaming them."""
+    paths, spellings = set(), {}
+    for entry in entries:
+        name = entry["path"]
+        if any(part.endswith((" ", ".")) or PureWindowsPath(part).is_reserved()
+               or any(ord(char) < 32 or char in '<>"|?*' for char in part)
+               for part in name.split("/")):
+            raise ValueError(f"Archive path cannot be restored unchanged on Windows: {name!r}")
+        parts = name.split("/")
+        for end in range(1, len(parts) + 1):
+            prefix = "/".join(parts[:end])
+            key = ntpath.normcase(prefix)
+            if key in spellings and spellings[key] != prefix:
+                raise ValueError("Archive path components collide on Windows; no files were restored.")
+            spellings[key] = prefix
+        key = ntpath.normcase(name)
+        if key in paths:
+            raise ValueError("Archive paths collide on Windows; no files were restored.")
+        paths.add(key)
+    if any(str(parent) in paths for name in paths for parent in PureWindowsPath(name).parents):
+        raise ValueError("Archive file and directory paths collide on Windows.")
+
+
+def remove_restore_stage(stage):
+    def retry_readonly(function, path, error):
+        # Only our unpublished staging directory is removed. A Windows read-only
+        # file created from a valid archived mode must not mask a later failure.
+        if os.name != "nt" or not isinstance(error[1], PermissionError):
+            raise error[1]
+        os.chmod(path, stat.S_IREAD | stat.S_IWRITE)
+        function(path)
+    shutil.rmtree(stage, onerror=retry_readonly)
 
 
 def work_kind(folder):
@@ -273,8 +316,7 @@ def pack(output, *, works, manifests, reports=(), catalog=None, include_inputs=F
                 raise ValueError("Checkpoint metadata exceeds the selected uncompressed-size limit.")
             info = zipfile.ZipInfo("checkpoint.json", date_time=(1980, 1, 1, 0, 0, 0))
             archive.writestr(info, encoded_metadata)
-        with temporary.open("rb") as stream:
-            os.fsync(stream.fileno())
+        sync_archive(temporary)
         os.replace(temporary, output)
         return {"archive": str(output), "archive_bytes": output.stat().st_size, **metadata["summary"]}
     finally:
@@ -471,8 +513,7 @@ def compact_continuation(archive, output, *, max_bytes=1024**3, max_archive_byte
             checked = inspect_archive(temporary, max_bytes)
             if tuple(getattr(archive.stat(), key) for key in identity_fields) != identity:
                 raise ValueError("Source archive changed during compaction.")
-            with temporary.open("rb") as stream:
-                os.fsync(stream.fileno())
+            sync_archive(temporary)
             os.link(temporary, output)  # Atomic no-replace publication; temporary is removed below.
             return {"archive": str(output), "archive_bytes": output.stat().st_size,
                     "source_archive": metadata["source_archive"], "already_compact": True, **checked["summary"]}
@@ -510,8 +551,7 @@ def compact_continuation(archive, output, *, max_bytes=1024**3, max_archive_byte
         checked = inspect_archive(temporary, max_bytes)
         if tuple(getattr(archive.stat(), key) for key in identity_fields) != identity:
             raise ValueError("Source archive changed during compaction.")
-        with temporary.open("rb") as stream:
-            os.fsync(stream.fileno())
+        sync_archive(temporary)
         os.link(temporary, output)  # No existing file can be overwritten, including a publication race.
         return {"archive": str(output), "archive_bytes": output.stat().st_size,
                 "source_archive": compact["source_archive"], **checked["summary"]}
@@ -532,6 +572,8 @@ def relocated(value, mapping):
 
 def restore(archive, destination, *, max_bytes=1024**3):
     metadata = inspect_archive(archive, max_bytes)
+    if os.name == "nt":
+        windows_restore_paths(metadata["files"])
     destination = Path(destination).expanduser().absolute()
     if destination.exists() or destination.is_symlink():
         raise ValueError("Restore into a new directory; existing data is never overwritten.")
@@ -546,6 +588,8 @@ def restore(archive, destination, *, max_bytes=1024**3):
                 with target.open("xb") as output:
                     copy_verified(source, member, entry, output)
                 if metadata["schema"] == CONTENT_SCHEMA:
+                    # POSIX applies all nine permission bits. Windows applies
+                    # S_IWRITE (owner write) as its read-only file attribute.
                     target.chmod(entry["mode"])
         if metadata["schema"] in {CONTINUATION_SCHEMA, CONTENT_SCHEMA}:
             recovery = {
@@ -562,6 +606,11 @@ def restore(archive, destination, *, max_bytes=1024**3):
                     "select restored CAD/cache/runtime locations explicitly."
                 ),
             }
+            if metadata["schema"] == CONTENT_SCHEMA:
+                recovery["file_permissions"] = {
+                    "recorded": "source_zip_permission_bits",
+                    "applied": "windows_readonly_from_owner_write_bit" if os.name == "nt" else "posix_mode_bits",
+                }
             (stage / "checkpoint.json").write_bytes(json_bytes(metadata))
             (stage / "recovery.json").write_bytes(json_bytes(recovery))
             os.rename(stage, destination)
@@ -614,7 +663,7 @@ def restore(archive, destination, *, max_bytes=1024**3):
         os.rename(stage, destination)
         return {"directory": str(destination), **recovery}
     except BaseException:
-        shutil.rmtree(stage)
+        remove_restore_stage(stage)
         raise
 
 

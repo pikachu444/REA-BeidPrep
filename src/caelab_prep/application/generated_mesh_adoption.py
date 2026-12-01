@@ -11,7 +11,7 @@ from dataclasses import dataclass, replace
 import json
 import math
 import os
-from pathlib import Path, PureWindowsPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import subprocess
 import sys
@@ -42,7 +42,8 @@ def _saved_boundary_input_paths(request, report, assets, *, required):
         return ()
     paths, files = (request.get(key) for key in keys)
     def absolute(value):
-        return isinstance(value, str) and bool(value.strip()) and (Path(value).is_absolute() or PureWindowsPath(value).is_absolute())
+        # These are recorded origins, which may belong to a different OS.
+        return isinstance(value, str) and bool(value.strip()) and (PurePosixPath(value).is_absolute() or PureWindowsPath(value).is_absolute())
     if (not isinstance(paths, list) or not paths or not all(map(absolute, paths))
             or not isinstance(files, list) or len(files) not in (3, 4)
             or any(not isinstance(entry, dict) or set(entry) != {'role', 'path', 'sha256'}

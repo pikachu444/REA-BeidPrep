@@ -1,0 +1,76 @@
+{
+  "scope": "Whole right-side region of source82, not its left-side regions or the whole duct",
+  "source_face": 82,
+  "source_sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+  "saved_brep_sha256": "a79cfb50a43fd4b87b63d96663f992c052088de69d757db2f081679960eeb5d7",
+  "local_result": {
+    "status": "right_region_candidate",
+    "source_domain": [
+      0.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    "side": "right",
+    "selected_original_face": 68,
+    "original_parameter_cut": 0.9973958333333333,
+    "retained_support_maximum_difference": 0.0,
+    "underlying_boundary_gap": 1.1740092732181256e-13,
+    "shared_edge_count": 1,
+    "same_direction_shared_edges": 0,
+    "maximum_3d_pcurve_gap": 1.1740092732181256e-13,
+    "maximum_interface_normal_angle_degrees": 8.537736462515939e-07,
+    "topology": {
+      "face_count": 2,
+      "unique_edge_count": 7,
+      "edge_counts": {
+        "boundary": 6,
+        "two_face_interface": 1,
+        "branch_interface": 0
+      },
+      "edge_lengths": {
+        "boundary": 36.56976483044889,
+        "two_face_interface": 1.2506835070055304,
+        "branch_interface": 0.0
+      },
+      "components_by_shared_edges": 1,
+      "limitation": "Face partition can differ while geometry agrees. Shared-edge connectivity is measured, not inferred from coincidence."
+    },
+    "valid": true,
+    "retained_boundary_tangent_constrained": true,
+    "area": 42.0221307869085,
+    "final_audit": {
+      "interior": {
+        "samples": 1922,
+        "maximum_balance_error": 8.360974445908997e-05,
+        "above_tolerance": 0,
+        "outside_count": 0
+      },
+      "boundary": {
+        "samples": 808,
+        "maximum_balance_error": 5.613311116270392e-05,
+        "above_tolerance": 0,
+        "outside_count": 0
+      },
+      "retained_cells": {
+        "samples": 3604,
+        "maximum_balance_error": 8.646342386697814e-05,
+        "above_tolerance": 0,
+        "outside_count": 0
+      },
+      "strip_cells": {
+        "samples": 204,
+        "maximum_balance_error": 6.418661304141704e-05,
+        "above_tolerance": 0,
+        "outside_count": 0
+      }
+    },
+    "initial_points": 5227,
+    "reused_points": 96,
+    "new_points": 48,
+    "original_brep_identical": true,
+    "seconds": 82.31848231799813,
+    "scope": "Whole right-side region of source82, not its left-side regions or the whole duct"
+  },
+  "display": "Native saved BREP surface/edge samples, no refitting or CAD changes"
+}

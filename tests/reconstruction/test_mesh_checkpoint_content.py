@@ -2,8 +2,12 @@
 import hashlib
 import importlib.util
 import json
+import errno
+import os
 from pathlib import Path
 import stat
+import subprocess
+import sys
 import zipfile
 
 import pytest
@@ -14,9 +18,22 @@ checkpoint = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checkpoint)
 
 
+def assert_restored_mode(path, mode):
+    observed = path.stat()
+    if os.name == "nt":
+        readonly = bool(observed.st_file_attributes & stat.FILE_ATTRIBUTE_READONLY)
+        assert readonly == (not bool(mode & stat.S_IWUSR))
+        if readonly:
+            with pytest.raises(PermissionError):
+                with path.open("ab"):
+                    pass
+    else:
+        assert stat.S_IMODE(observed.st_mode) == mode
+
+
 def v1(path, *, legacy=True, distinct=False):
     files = {"candidate/mesh.npz": (b"same numerical bytes" * 100, 0o640),
-             "copied/mesh.npz": (b"same numerical bytes" * 100, 0o600),
+             "copied/mesh.npz": (b"same numerical bytes" * 100, 0o400),
              "diagnostic/run.py": (b"not automatically executed\n", 0o755),
              "empty.log": (b"", 0o400)}
     if distinct:
@@ -66,7 +83,10 @@ def test_compact_roundtrip_keeps_original_index_modes_and_independent_aliases(tm
     assert restored["render_command"] is None and not (recovered / "render").exists()
     for name, (data, mode) in {**files, "checkpoint.json": (original_index, 0o600)}.items():
         target = recovered / "original" / name
-        assert target.read_bytes() == data and stat.S_IMODE(target.stat().st_mode) == mode
+        assert target.read_bytes() == data
+        assert_restored_mode(target, mode)
+    assert restored["file_permissions"]["applied"] == (
+        "windows_readonly_from_owner_write_bit" if os.name == "nt" else "posix_mode_bits")
     a, b = [recovered / "original" / name for name in ("candidate/mesh.npz", "copied/mesh.npz")]
     assert a.stat().st_ino != b.stat().st_ino
     a.write_bytes(b"edited separately")
@@ -74,6 +94,108 @@ def test_compact_roundtrip_keeps_original_index_modes_and_independent_aliases(tm
     copied = tmp_path / "v2-again.zip"
     assert checkpoint.compact_continuation(packed, copied)["already_compact"]
     assert copied.read_bytes() == packed.read_bytes()
+
+
+@pytest.mark.parametrize("already_v2", [False, True])
+def test_compaction_syncs_with_writable_descriptor(tmp_path, monkeypatch, already_v2):
+    source, output = tmp_path / "v1.zip", tmp_path / "output.zip"
+    v1(source)
+    if already_v2:
+        checkpoint.compact_continuation(source, tmp_path / "v2.zip")
+        source = tmp_path / "v2.zip"
+    source.chmod(stat.S_IREAD)
+    before = source.read_bytes()
+    fsync, calls = os.fsync, []
+    def require_writable(fd):
+        # Zero-byte write requires write access without changing ZIP bytes.
+        os.write(fd, b"")
+        calls.append(fd)
+        fsync(fd)
+    monkeypatch.setattr(checkpoint.os, "fsync", require_writable)
+    checkpoint.compact_continuation(source, output)
+    assert calls and source.read_bytes() == before
+    assert_restored_mode(source, 0o400)
+    if already_v2:
+        assert output.read_bytes() == before
+
+
+def test_small_cli_compact_inspect_restore_on_host_filesystem(tmp_path):
+    source, packed, restored = tmp_path / "original file.zip", tmp_path / "v2 file.zip", tmp_path / "restored files"
+    files, original_index = v1(source)
+    before = source.read_bytes()
+    def run(*args):
+        completed = subprocess.run([sys.executable, str(spec.origin), *map(str, args)],
+                                   capture_output=True, check=True)
+        return json.loads(completed.stdout)
+    assert run("compact", source, "--output", packed, "--max-mib", 1)["source_payload_files"] == len(files)
+    assert run("inspect", packed, "--max-mib", 1)["schema"] == checkpoint.CONTENT_SCHEMA
+    assert run("restore", packed, "--destination", restored, "--max-mib", 1)["render_command"] is None
+    for name, (data, mode) in {**files, "checkpoint.json": (original_index, 0o600)}.items():
+        target = restored / "original" / name
+        assert target.read_bytes() == data
+        assert_restored_mode(target, mode)
+    assert source.read_bytes() == before
+
+
+def test_unsupported_atomic_publication_leaves_source_and_no_partial_output(tmp_path, monkeypatch):
+    source, output = tmp_path / "v1.zip", tmp_path / "v2.zip"
+    v1(source)
+    before = source.read_bytes()
+    def unsupported(*args, **kwargs):
+        raise OSError(errno.ENOTSUP, "Hard links unavailable on this filesystem")
+    monkeypatch.setattr(checkpoint.os, "link", unsupported)
+    with pytest.raises(OSError, match="Hard links unavailable"):
+        checkpoint.compact_continuation(source, output)
+    assert source.read_bytes() == before and not output.exists()
+    assert not list(tmp_path.glob(".checkpoint-compact-*"))
+
+
+@pytest.mark.parametrize("error_type", [RuntimeError, KeyboardInterrupt])
+def test_late_restore_failure_cleans_readonly_stage_only(tmp_path, monkeypatch, error_type):
+    source, packed, destination = tmp_path / "source.zip", tmp_path / "v2.zip", tmp_path / "restore"
+    v1(source); checkpoint.compact_continuation(source, packed)
+    outside = tmp_path / "unrelated.txt"
+    outside.write_bytes(b"leave this file alone")
+    outside.chmod(stat.S_IREAD)
+    before = packed.read_bytes()
+    write_bytes = Path.write_bytes
+    def fail_after_permissions(path, data):
+        if path.name == "recovery.json":
+            assert_restored_mode(path.parent / "original/empty.log", 0o400)
+            raise error_type("failure after read-only files are restored")
+        return write_bytes(path, data)
+    monkeypatch.setattr(Path, "write_bytes", fail_after_permissions)
+    with pytest.raises(error_type, match="failure after"):
+        checkpoint.restore(packed, destination)
+    assert not destination.exists() and not list(tmp_path.glob(".checkpoint-restore-*"))
+    assert outside.read_bytes() == b"leave this file alone"
+    assert_restored_mode(outside, 0o400)
+    assert packed.read_bytes() == before
+
+
+@pytest.mark.parametrize("names", [["NUL"], ["a/CON.txt/b"], ["trailing. "], ["A.txt", "a.txt"], ["Folder", "folder/file"], ["Foo/a.txt", "foo/b.txt"]])
+def test_windows_path_policy_rejects_device_alias_and_case_conflicts(names):
+    with pytest.raises(ValueError, match="Windows"):
+        checkpoint.windows_restore_paths([{"path": name} for name in names])
+
+
+def test_windows_path_policy_keeps_consistently_spelled_shared_directories():
+    checkpoint.windows_restore_paths([{"path": name} for name in ("Foo/a.txt", "Foo/b.txt", "Foo/nested/c.txt")])
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Actual Windows restore preflight")
+@pytest.mark.parametrize("names", [["NUL"], ["Foo/a.txt", "foo/b.txt"]])
+def test_windows_alias_is_rejected_before_creating_output(tmp_path, names):
+    archive = tmp_path / "device.zip"
+    data = b"never write to a Windows device"
+    with zipfile.ZipFile(archive, "w") as stream:
+        for name in names:
+            stream.writestr(name, data)
+        stream.writestr("checkpoint.json", json.dumps({"schema": checkpoint.CONTINUATION_SCHEMA,
+            "files": [{"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()} for name in names]}))
+    with pytest.raises(ValueError, match="Windows"):
+        checkpoint.restore(archive, tmp_path / "restore")
+    assert not (tmp_path / "restore").exists() and not list(tmp_path.glob(".checkpoint-restore-*"))
 
 
 def test_duplicate_corruption_is_not_hidden_by_the_first_valid_alias(tmp_path):
