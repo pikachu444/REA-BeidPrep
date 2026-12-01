@@ -1,0 +1,601 @@
+{
+  "purpose": "복잡한 공개 제품/설계 CAD의 전체 형상 메싱 비교",
+  "threads": 1,
+  "repetitions": 1,
+  "wall_timeout_seconds": 180,
+  "memory_limit_gib": 2.5,
+  "schema_version": 1,
+  "input_set_id": "complex-meshing-v1",
+  "cad_redistribution": "CAD is downloaded from the authors into the user-selected directory. No original or extracted CAD is included in this repository.",
+  "sources": [
+    {
+      "id": "v6_engine_block",
+      "filename": "v6_engine_block.step",
+      "download_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/raw/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/01_block/Engine%20block.STEP",
+      "expected_bytes": 932695,
+      "sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+      "revision": "51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79"
+    },
+    {
+      "id": "v6_cylinder_head",
+      "filename": "v6_cylinder_head.step",
+      "download_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/raw/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/01_block/Engine%20cylinder%20head.STEP",
+      "expected_bytes": 906531,
+      "sha256": "96c508e1d9b1f9c37ff5d4adb02b345eed66128f96ff9bdf680f0a7343f53e09",
+      "revision": "51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79"
+    },
+    {
+      "id": "v6_exhaust_manifold",
+      "filename": "v6_exhaust_manifold.step",
+      "download_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/raw/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/05_Intake_Exhaust/Exhaust%20manifold%201.STEP",
+      "expected_bytes": 5136898,
+      "sha256": "7acbe06026fcd43b7b80933034b66dca52dcfab56a8964863230896e27dec0e5",
+      "revision": "51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79"
+    },
+    {
+      "id": "radial_engine_assembly",
+      "filename": "radial_engine_assembly.step",
+      "download_url": "https://raw.githubusercontent.com/SivakumarThirumurugan/Radial-Engine/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
+      "expected_bytes": 13389913,
+      "sha256": "50e2d7946e1ebed4848549798cdaefddb5c3e8fb7f4f625c06358f4a8c0aebc0",
+      "revision": "e7ef4673a68cfda8bdc55961d82e9dd1401c672a"
+    },
+    {
+      "id": "framework_mainboard_case_assembly",
+      "filename": "framework_mainboard_printable_case_full_original.step",
+      "download_url": "https://raw.githubusercontent.com/FrameworkComputer/Framework-Laptop-13/9680262347b80efe2314673bf1f26eb955165fca/Mainboard/Printable%20Case/printable_case_full.stp",
+      "expected_bytes": 2506868,
+      "sha256": "5b2a62f7a61d026548a2581c44e2f52adf5792c2d7d00796d73b4ee5aadbb1c8"
+    },
+    {
+      "id": "framework_psu_duct",
+      "filename": "framework_desktop_psu_duct_original.step",
+      "download_url": "https://raw.githubusercontent.com/FrameworkComputer/Framework-Desktop/75ee2c4395f34d5d98c56f81f4930fe44aed41d0/Case/framework_desktop_psu_duct.stp",
+      "expected_bytes": 548831,
+      "sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5"
+    },
+    {
+      "id": "oomwoo_brush_housing",
+      "filename": "oomwoo_brush_housing.step",
+      "download_url": "https://raw.githubusercontent.com/makerspet/oomwoo-cad/b249410b598bfa83a67eb3f8b328e2a9f3f7fbba/lib/dreame/dreame_brushes_housing2.step",
+      "expected_bytes": 8435508,
+      "sha256": "2e04737e08317097ab320457d52d8927a75d379918f1c1375fc7b4d29775e1fd"
+    },
+    {
+      "id": "oomwoo_dust_bin",
+      "filename": "oomwoo_dust_bin.step",
+      "download_url": "https://raw.githubusercontent.com/makerspet/oomwoo-cad/b249410b598bfa83a67eb3f8b328e2a9f3f7fbba/lib/dreame/dreame_dust_bin.step",
+      "expected_bytes": 1436065,
+      "sha256": "560af6f6f59093afd661523c69440d6d23d5fa0b682a6cbd727bbd0a5d3273b5"
+    },
+    {
+      "id": "oomwoo_suction_mount",
+      "filename": "oomwoo_suction_mount.step",
+      "download_url": "https://raw.githubusercontent.com/makerspet/oomwoo-cad/b249410b598bfa83a67eb3f8b328e2a9f3f7fbba/lib/dreame/suction_fan_mount.stp",
+      "expected_bytes": 3733201,
+      "sha256": "f51f540e45af5f6b43ae3406458e35f41655bbe968589af633021daf23b59d48"
+    }
+  ],
+  "models": [
+    {
+      "id": "v6_engine_block",
+      "name": "V6 엔진 블록 · 공개 교육용 설계",
+      "category": "engine",
+      "classification": "author_published_educational_engine_cad",
+      "original_title": "Engine block.STEP",
+      "author": "Pranjali Chauhan",
+      "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
+      "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
+      "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/01_block/Engine%20block.STEP",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
+      "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
+      "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
+      "description": "380면 단일 솔리드. V형 실린더보어, 크랭크케이스, 다수 체결구멍을 포함하는 원작자의 엔진 블록 STEP. 외형을 단순화하지 않았습니다.",
+      "size_mm": 12.5,
+      "camera": [
+        25,
+        -55
+      ],
+      "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+      "unit": "mm",
+      "brep_unit": "mm",
+      "synthetic_test_fixture": false,
+      "source_id": "v6_engine_block",
+      "filename": "v6_engine_block.step",
+      "expected_geometry": {
+        "faces": 380,
+        "solids": 1,
+        "bbox_mm": [
+          -266.70000010000183,
+          -1.000001221284971e-07,
+          -255.93563476352136,
+          241.3000001000001,
+          255.93896433742046,
+          255.93563476352293
+        ],
+        "volume_mm3": 14466414.083098283
+      },
+      "selection": {
+        "kind": "whole_original_file",
+        "coordinates": "unchanged original STEP file"
+      },
+      "geometry_modifications": []
+    },
+    {
+      "id": "v6_cylinder_head",
+      "name": "V6 실린더 헤드 · 공개 교육용 설계",
+      "category": "engine",
+      "classification": "author_published_educational_engine_cad",
+      "original_title": "Engine cylinder head.STEP",
+      "author": "Pranjali Chauhan",
+      "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
+      "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
+      "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/01_block/Engine%20cylinder%20head.STEP",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
+      "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
+      "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
+      "description": "172면 단일 솔리드. 밸브/체결구멍과 엔진 헤드의 복합 형상을 포함하는 원작자 STEP.",
+      "size_mm": 8.0,
+      "camera": [
+        30,
+        -60
+      ],
+      "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+      "unit": "mm",
+      "brep_unit": "mm",
+      "synthetic_test_fixture": false,
+      "source_id": "v6_cylinder_head",
+      "filename": "v6_cylinder_head.step",
+      "expected_geometry": {
+        "faces": 172,
+        "solids": 1,
+        "bbox_mm": [
+          -266.70000010000007,
+          -85.73,
+          -82.5500001,
+          241.30000009999995,
+          1e-07,
+          82.55000010000003
+        ],
+        "volume_mm3": 4258207.503905686
+      },
+      "selection": {
+        "kind": "whole_original_file",
+        "coordinates": "unchanged original STEP file"
+      },
+      "geometry_modifications": []
+    },
+    {
+      "id": "v6_exhaust_manifold",
+      "name": "V6 배기 매니폴드 · 공개 교육용 설계",
+      "category": "engine",
+      "classification": "author_published_educational_engine_cad",
+      "original_title": "Exhaust manifold 1.STEP",
+      "author": "Pranjali Chauhan",
+      "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
+      "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
+      "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/05_Intake_Exhaust/Exhaust%20manifold%201.STEP",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
+      "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
+      "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
+      "description": "90면 단일 솔리드. 여러 곡선 유로가 만나는 분기부와 플랜지를 포함하며 STEP의 B-spline 표면을 그대로 사용합니다.",
+      "size_mm": 6.0,
+      "camera": [
+        25,
+        -60
+      ],
+      "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+      "unit": "mm",
+      "brep_unit": "mm",
+      "synthetic_test_fixture": false,
+      "source_id": "v6_exhaust_manifold",
+      "filename": "v6_exhaust_manifold.step",
+      "expected_geometry": {
+        "faces": 90,
+        "solids": 1,
+        "bbox_mm": [
+          -146.05000009999998,
+          -63.500000100000015,
+          -1.0000000890953977e-07,
+          429.26000010000007,
+          31.575000100000008,
+          95.0750001
+        ],
+        "volume_mm3": 515717.29504922975
+      },
+      "selection": {
+        "kind": "whole_original_file",
+        "coordinates": "unchanged original STEP file"
+      },
+      "geometry_modifications": []
+    },
+    {
+      "id": "radial_16_crankcase",
+      "name": "방사형 엔진 크랭크케이스 · 공개 기계 설계",
+      "category": "engine_housing",
+      "classification": "author_published_radial_engine_component_design",
+      "original_title": "16-Crankcase",
+      "original_assembly_title": "Radial Engine — Multi-Cylinder Mechanical Assembly",
+      "author": "Sivakumar Thirumurugan",
+      "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+      "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+      "file_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
+      "license": "MIT",
+      "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
+      "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
+      "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
+      "description": "원작 방사형 엔진 조립체의 이름 있는 부품 16-Crankcase 전체를 선택했습니다. 141면 단일 솔리드이며 형상 단순화 없이 원부품 BREP를 보존했습니다. 전체 엔진 조립체를 메시한 결과로 표기하면 안 됩니다.",
+      "size_mm": 8.0,
+      "camera": [
+        25,
+        -55
+      ],
+      "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+      "unit": "mm",
+      "brep_unit": "mm",
+      "synthetic_test_fixture": false,
+      "source_id": "radial_engine_assembly",
+      "filename": "radial_16_crankcase.brep",
+      "expected_geometry": {
+        "faces": 141,
+        "solids": 1,
+        "bbox_mm": [
+          -176.36570477373857,
+          -150.02562943135848,
+          -85.0,
+          176.36570477373857,
+          185.4418762207448,
+          85.0000001
+        ],
+        "volume_mm3": 4452085.277495339
+      },
+      "selection": {
+        "kind": "named_component_definition",
+        "name": "16-Crankcase",
+        "definition_label": "0:1:1:23",
+        "placement_matrix_3x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "coordinates": "original component-local placement; no assembly-instance transform is substituted"
+      },
+      "geometry_modifications": []
+    },
+    {
+      "id": "radial_33_came_housing",
+      "name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
+      "category": "engine_housing",
+      "classification": "author_published_radial_engine_component_design",
+      "original_title": "33-Came Housing",
+      "original_assembly_title": "Radial Engine — Multi-Cylinder Mechanical Assembly",
+      "author": "Sivakumar Thirumurugan",
+      "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+      "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+      "file_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
+      "license": "MIT",
+      "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
+      "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
+      "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
+      "description": "원작 방사형 엔진 조립체의 이름 있는 부품 33-Came Housing 전체를 선택했습니다. 223면 단일 솔리드이며 형상 단순화 없이 원부품 BREP를 보존했습니다. 전체 엔진 조립체를 메시한 결과로 표기하면 안 됩니다.",
+      "size_mm": 8.0,
+      "camera": [
+        25,
+        -55
+      ],
+      "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+      "unit": "mm",
+      "brep_unit": "mm",
+      "synthetic_test_fixture": false,
+      "source_id": "radial_engine_assembly",
+      "filename": "radial_33_came_housing.brep",
+      "expected_geometry": {
+        "faces": 223,
+        "solids": 1,
+        "bbox_mm": [
+          -176.36570477373854,
+          -150.025629431358,
+          -15.0,
+          176.36570477373863,
+          185.44187622074475,
+          60.0000001
+        ],
+        "volume_mm3": 1573209.126615531
+      },
+      "selection": {
+        "kind": "named_component_definition",
+        "name": "33-Came Housing",
+        "definition_label": "0:1:1:48",
+        "placement_matrix_3x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "coordinates": "original component-local placement; no assembly-instance transform is substituted"
+      },
+      "geometry_modifications": []
+    },
+    {
+      "id": "framework_mainboard_case",
+      "name": "Framework 메인보드 케이스 오른쪽 하부 덮개",
+      "category": "electronics",
+      "classification": "manufacturer_published_open_printable_accessory_design",
+      "original_title": "printable_case_full.stp",
+      "author": "Framework Computer Inc.",
+      "source_url": "https://github.com/FrameworkComputer/Framework-Laptop-13",
+      "repository_url": "https://github.com/FrameworkComputer/Framework-Laptop-13",
+      "file_url": "https://github.com/FrameworkComputer/Framework-Laptop-13/blob/main/Mainboard/Printable%20Case/printable_case_full.stp",
+      "license": "CC BY 4.0",
+      "license_url": "https://github.com/FrameworkComputer/Framework-Laptop-13/blob/main/LICENSE",
+      "attribution": "Framework Computer Inc., CC BY 4.0",
+      "manufacturing_status": "Official open printable enclosure example for a real Framework Mainboard; not the manufactured Laptop 13 chassis.",
+      "description": "Framework가 공개한 노트북 메인보드용 출력 가능 케이스의 실제 명명 부품. 반복 통풍구, 둘레 벽, 코너 곡면, 체결 보스와 걸림부가 있으며 단순 구멍평판 시험편이 아닙니다. 완제품 노트북 하부 케이스로 주장하지 않습니다.",
+      "size_mm": 3.0,
+      "camera": [
+        30,
+        -65
+      ],
+      "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+      "unit": "mm",
+      "brep_unit": "mm",
+      "unit_basis": "STEP SI_UNIT(.MILLI.,.METRE.); OCCT imports length coordinates in millimetres",
+      "unit_scale_applied": 1.0,
+      "license_restrictions": "Retain attribution, link the CC BY 4.0 license, and identify changes when sharing adaptations.",
+      "synthetic_test_fixture": false,
+      "source_id": "framework_mainboard_case_assembly",
+      "filename": "framework_mainboard_bottom_cover_right.step",
+      "expected_geometry": {
+        "faces": 481,
+        "solids": 1,
+        "bbox_mm": [
+          5.349999999999,
+          -14.7500001,
+          4.016799999998,
+          149.8150000000133,
+          -2.2499999,
+          138.8468
+        ],
+        "volume_mm3": 70734.91045037242
+      },
+      "selection": {
+        "kind": "named_component_definition",
+        "name": "9_FW_BOT_COVER_R_1",
+        "coordinates": "original named component definition coordinates and placement",
+        "placement_matrix_3x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "geometry_modifications": []
+    },
+    {
+      "id": "framework_psu_duct",
+      "name": "Framework Desktop 전원공급장치 덕트",
+      "category": "electronics",
+      "classification": "manufacturer_published_product_component",
+      "original_title": "framework_desktop_psu_duct.stp",
+      "author": "Framework Computer Inc.",
+      "source_url": "https://github.com/FrameworkComputer/Framework-Desktop",
+      "repository_url": "https://github.com/FrameworkComputer/Framework-Desktop",
+      "file_url": "https://github.com/FrameworkComputer/Framework-Desktop/blob/main/Case/framework_desktop_psu_duct.stp",
+      "license": "CC BY 4.0",
+      "license_url": "https://github.com/FrameworkComputer/Framework-Desktop/blob/main/README.md",
+      "attribution": "Framework Computer Inc., CC BY 4.0",
+      "description": "실제 Desktop 제품용 공개 PSU 덕트. 비스듬한 곡면 유로, 얇은 벽, 체결 플랜지와 여러 체결 구멍을 포함합니다. 원본 단일 솔리드 전체를 사용합니다.",
+      "size_mm": 2.0,
+      "camera": [
+        30,
+        -65
+      ],
+      "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+      "unit": "mm",
+      "brep_unit": "mm",
+      "unit_basis": "STEP SI_UNIT(.MILLI.,.METRE.); OCCT imports length coordinates in millimetres",
+      "unit_scale_applied": 1.0,
+      "license_restrictions": "Retain attribution, link the CC BY 4.0 license, and identify changes when sharing adaptations.",
+      "synthetic_test_fixture": false,
+      "source_id": "framework_psu_duct",
+      "filename": "framework_desktop_psu_duct_original.step",
+      "manufacturing_status": "Manufacturer-published Framework Desktop component CAD; no physical product or simulation-performance validation is claimed.",
+      "expected_geometry": {
+        "faces": 115,
+        "solids": 1,
+        "bbox_mm": [
+          -222.1000001,
+          7.2999998999999995,
+          149.79999999999941,
+          -177.5999999,
+          93.80000010080055,
+          185.7651954914
+        ],
+        "volume_mm3": 8381.324212169491
+      },
+      "selection": {
+        "kind": "whole_original_file",
+        "coordinates": "unchanged original STEP file"
+      },
+      "geometry_modifications": []
+    },
+    {
+      "id": "oomwoo_brush_housing",
+      "name": "로봇청소기 브러시 하우징 · OOMWOO 공개 부품 CAD",
+      "category": "가전 · 로봇청소기",
+      "classification": "open_hardware_project_component_cad",
+      "source_url": "https://github.com/makerspet/oomwoo-cad/blob/b249410b598bfa83a67eb3f8b328e2a9f3f7fbba/lib/dreame/dreame_brushes_housing2.step",
+      "project_url": "https://github.com/makerspet/oomwoo-cad",
+      "license": "프로젝트 Apache-2.0; 외부 부품 원저작권은 별도일 수 있어 원본 CAD는 재배포하지 않음",
+      "license_url": "https://github.com/makerspet/oomwoo-cad/blob/main/LICENSE",
+      "origin_type": "오픈하드웨어 프로젝트 제공 부품 CAD; 제조사 공식 CAD로 간주하지 않음",
+      "description": "원본 파일 전체, 단순화 없음",
+      "size_mm": 4.0,
+      "camera": [
+        25,
+        -55
+      ],
+      "sizing_rationale": "전체 CAD의 형상 세부와 메시 생성 경로를 비교하기 위한 초기 크기이며 모든 옵션에 같은 값을 사용합니다.",
+      "unit": "mm",
+      "brep_unit": "mm",
+      "synthetic_test_fixture": false,
+      "source_id": "oomwoo_brush_housing",
+      "filename": "oomwoo_brush_housing.step",
+      "author": "MakersPet / OOMWOO CAD contributors; original third-party component authors are not identified separately by this input catalog",
+      "attribution": "OOMWOO CAD, MakersPet project; project Apache-2.0. Third-party component ownership may differ; original CAD is not redistributed here.",
+      "manufacturing_status": "Open-hardware project supplied component CAD; not established as manufacturer-released production geometry.",
+      "expected_geometry": {
+        "faces": 1873,
+        "solids": 1,
+        "bbox_mm": [
+          -158.4370517401741,
+          -77.06288728132836,
+          -278.15783162809714,
+          48.96224414896278,
+          57.00956120934843,
+          -123.1834089170439
+        ],
+        "volume_mm3": 138726.05115572168
+      },
+      "selection": {
+        "kind": "whole_original_file",
+        "coordinates": "unchanged original STEP file"
+      },
+      "geometry_modifications": []
+    },
+    {
+      "id": "oomwoo_dust_bin",
+      "name": "로봇청소기 먼지통 · OOMWOO 공개 부품 CAD",
+      "category": "가전 · 로봇청소기",
+      "classification": "open_hardware_project_component_cad",
+      "source_url": "https://github.com/makerspet/oomwoo-cad/blob/b249410b598bfa83a67eb3f8b328e2a9f3f7fbba/lib/dreame/dreame_dust_bin.step",
+      "project_url": "https://github.com/makerspet/oomwoo-cad",
+      "license": "프로젝트 Apache-2.0; 외부 부품 원저작권은 별도일 수 있어 원본 CAD는 재배포하지 않음",
+      "license_url": "https://github.com/makerspet/oomwoo-cad/blob/main/LICENSE",
+      "origin_type": "오픈하드웨어 프로젝트 제공 부품 CAD; 제조사 공식 CAD로 간주하지 않음",
+      "description": "원본 파일 전체, 단순화 없음",
+      "size_mm": 3.0,
+      "camera": [
+        25,
+        -55
+      ],
+      "sizing_rationale": "전체 CAD의 형상 세부와 메시 생성 경로를 비교하기 위한 초기 크기이며 모든 옵션에 같은 값을 사용합니다.",
+      "unit": "mm",
+      "brep_unit": "mm",
+      "synthetic_test_fixture": false,
+      "source_id": "oomwoo_dust_bin",
+      "filename": "oomwoo_dust_bin.step",
+      "author": "MakersPet / OOMWOO CAD contributors; original third-party component authors are not identified separately by this input catalog",
+      "attribution": "OOMWOO CAD, MakersPet project; project Apache-2.0. Third-party component ownership may differ; original CAD is not redistributed here.",
+      "manufacturing_status": "Open-hardware project supplied component CAD; not established as manufacturer-released production geometry.",
+      "expected_geometry": {
+        "faces": 890,
+        "solids": 1,
+        "bbox_mm": [
+          -31.3486045750005,
+          -24.4653519639609,
+          -1e-07,
+          178.97702272188297,
+          65.7040524041087,
+          54.206825591955614
+        ],
+        "volume_mm3": 82566.33474559404
+      },
+      "selection": {
+        "kind": "whole_original_file",
+        "coordinates": "unchanged original STEP file"
+      },
+      "geometry_modifications": []
+    },
+    {
+      "id": "oomwoo_suction_mount",
+      "name": "로봇청소기 흡입 팬 마운트 · OOMWOO 공개 부품 CAD",
+      "category": "가전 · 로봇청소기",
+      "classification": "open_hardware_project_component_cad",
+      "source_url": "https://github.com/makerspet/oomwoo-cad/blob/b249410b598bfa83a67eb3f8b328e2a9f3f7fbba/lib/dreame/suction_fan_mount.stp",
+      "project_url": "https://github.com/makerspet/oomwoo-cad",
+      "license": "프로젝트 Apache-2.0; 외부 부품 원저작권은 별도일 수 있어 원본 CAD는 재배포하지 않음",
+      "license_url": "https://github.com/makerspet/oomwoo-cad/blob/main/LICENSE",
+      "origin_type": "오픈하드웨어 프로젝트 제공 부품 CAD; 제조사 공식 CAD로 간주하지 않음",
+      "description": "원본 파일 전체, 단순화 없음",
+      "size_mm": 3.0,
+      "camera": [
+        25,
+        -55
+      ],
+      "sizing_rationale": "전체 CAD의 형상 세부와 메시 생성 경로를 비교하기 위한 초기 크기이며 모든 옵션에 같은 값을 사용합니다.",
+      "unit": "mm",
+      "brep_unit": "mm",
+      "synthetic_test_fixture": false,
+      "source_id": "oomwoo_suction_mount",
+      "filename": "oomwoo_suction_mount.step",
+      "author": "MakersPet / OOMWOO CAD contributors; original third-party component authors are not identified separately by this input catalog",
+      "attribution": "OOMWOO CAD, MakersPet project; project Apache-2.0. Third-party component ownership may differ; original CAD is not redistributed here.",
+      "manufacturing_status": "Open-hardware project supplied component CAD; not established as manufacturer-released production geometry.",
+      "expected_geometry": {
+        "faces": 1729,
+        "solids": 1,
+        "bbox_mm": [
+          -0.010479457985310525,
+          -50.437189800926,
+          -59.510145504385505,
+          175.862817349566,
+          7.773871384482004,
+          59.449669889685154
+        ],
+        "volume_mm3": 39087.38687420879
+      },
+      "selection": {
+        "kind": "whole_original_file",
+        "coordinates": "unchanged original STEP file"
+      },
+      "geometry_modifications": []
+    }
+  ]
+}
