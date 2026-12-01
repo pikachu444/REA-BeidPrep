@@ -380,5 +380,217 @@
       "No new solver response or physical equivalence claim",
       "Previous failed harness/read attempts preserved; complete default export reused"
     ]
+  },
+  "controlled_failure_reference_experiment_20261201": {
+    "executed_driver_commit": "1bf053c1700dc6347c03f802e08cd525c7e21f1e",
+    "scope": "Reference-card-derived input ablation; not a recovered original profile, physical calibration or default behavior change",
+    "raw_path": "evaluation-output/fibre-response-experiment",
+    "fit": {
+      "spectrum": [
+        0.8249952641250662,
+        0.12170635845363553,
+        0.053298377421298324
+      ],
+      "optimizer": "scipy.optimize.least_squares",
+      "parameterization": "descending positive simplex; two free parameters",
+      "residuals": 483,
+      "evaluations": 11,
+      "baseline_transfer_max_relative_error": 3.290701044988964e-13,
+      "fit_max_relative_C3_error": 3.402321824275134e-08
+    },
+    "force_history_used_for_fit": false,
+    "new_product_default": false,
+    "physical_validation": false,
+    "unique_profile_identified": false,
+    "source_reference_include": {
+      "bytes": 1218513,
+      "sha256": "30460125af687a1bfcc50aeb7edcc33e005e76dcb79e2c6544177cfee48d6853"
+    },
+    "same_official_solver_binaries_as_previous": true,
+    "official_archive_sha256": "6cb419677ca36d73acb96218cc0cf5e4f7d50494d9c7812ba27935e3c0f8ec94",
+    "executables": {
+      "starter": {
+        "sha256": "0bbea37273656b270bea53cf756b115bcd5d9a8875a3c41283922a3b927719d1",
+        "bytes": 20472728
+      },
+      "engine": {
+        "sha256": "54cc9fc2a7cea6f1215afb6da9109d368650ff1fa7985625cb111f47d7e92be4",
+        "bytes": 31403696
+      }
+    },
+    "non_failure_physics_byte_preservation": true,
+    "exact_public_measurement_blocks": true,
+    "explicit_history_channels": 24,
+    "end_time_s": 0.00304,
+    "comparison_end_time_s": 0.003,
+    "same_engine_except_end_time": true,
+    "measurement_failure": {
+      "attempt": "run-v1",
+      "solver_completed": true,
+      "force_comparison_completed": false,
+      "reason": "Diagnostic preparation omitted the output-only TH/RBODY and TH/NODE blocks",
+      "elapsed_s": 79.93609382399882,
+      "peak_tree_rss_bytes": 255885312,
+      "retained": true
+    },
+    "successful_retry": {
+      "attempt": "run-v2",
+      "monitor": {
+        "elapsed_s": 88.88490823799657,
+        "peak_tree_rss_bytes": 287526912,
+        "exit_code": 0,
+        "limit_reason": null,
+        "solver_timeout_s": 180,
+        "whole_timeout_s": 210,
+        "rss_limit_bytes": 2684354560,
+        "threads": 1,
+        "processes": 1,
+        "source_stable": true
+      },
+      "stages": [
+        {
+          "name": "starter",
+          "returncode": 0,
+          "state": "completed",
+          "user_break": false,
+          "warning": false
+        },
+        {
+          "name": "engine",
+          "returncode": 0,
+          "state": "completed",
+          "user_break": false,
+          "warning": false
+        }
+      ]
+    },
+    "statistics": {
+      "failure_basis": "not supplied; no failure inferred from a force threshold",
+      "failure_strain": null,
+      "failure_time_s": null,
+      "measure": "engineering",
+      "modulus_MPa": 11086.265981102079,
+      "modulus_crossing_times_s": [
+        0.00048294227527989234,
+        0.001099015454660263
+      ],
+      "modulus_interval": [
+        0.0005,
+        0.0025
+      ],
+      "peak_force_N": 3064.70328424983,
+      "peak_stress_MPa": 76.61758210624575,
+      "peak_time_s": 0.0019401749595999718,
+      "samples": 150,
+      "source": "radioss_th:rbody:1:1:FY; radioss_th:node:2:104395:DY; radioss_th:node:2:104345:DY; impulse channels differentiated before force conversion",
+      "strain_at_peak": 0.008273342549800873,
+      "time_window_s": [
+        0.0,
+        0.0029800990596413612
+      ]
+    },
+    "reference_statistics": {
+      "failure_basis": "not supplied; no failure inferred from a force threshold",
+      "failure_strain": null,
+      "failure_time_s": null,
+      "measure": "engineering",
+      "modulus_MPa": 11086.296021179856,
+      "modulus_crossing_times_s": [
+        0.00048294229874783814,
+        0.0010990155694188273
+      ],
+      "modulus_interval": [
+        0.0005,
+        0.0025
+      ],
+      "peak_force_N": 3064.715239861718,
+      "peak_stress_MPa": 76.61788099654295,
+      "peak_time_s": 0.0019401728641241789,
+      "samples": 150,
+      "source": "radioss_th:rbody:1:1:FY; radioss_th:node:2:104395:DY; radioss_th:node:2:104345:DY; impulse channels differentiated before force conversion",
+      "strain_at_peak": 0.008273319005966187,
+      "time_window_s": [
+        0.0,
+        0.0029800955671817064
+      ]
+    },
+    "force_comparison": {
+      "RMSE_MPa": 0.3908895217006026,
+      "RMSE_N": 15.635580868024103,
+      "interpolation": "linear on reference sample times; no extrapolation or time shift",
+      "max_absolute_difference_MPa": 1.2165113328467385,
+      "max_absolute_difference_N": 48.66045331386954,
+      "normalized_RMSE_percent_of_reference_peak": 0.5101805435186073,
+      "peak_force_difference_percent": -0.00039010514688575526,
+      "samples": 150,
+      "time_window_s": [
+        0.0,
+        0.0029800955671817064
+      ]
+    },
+    "observed_onset": {
+      "basis": "saved animation frames; no exact event time inferred",
+      "first_eroded_count": 54,
+      "first_eroded_time_s": 0.0020001151133328676,
+      "last_intact_time_s": 0.0016667634481564164
+    },
+    "same_index_deletion_comparison": {
+      "10": {
+        "intersection": 52,
+        "observed_count": 59,
+        "observed_time_s": 0.0030001536943018436,
+        "reference_count": 54,
+        "reference_time_s": 0.003000149969011545,
+        "same_eroded_ids": false,
+        "union": 61
+      },
+      "6": {
+        "intersection": 0,
+        "observed_count": 0,
+        "observed_time_s": 0.0016667634481564164,
+        "reference_count": 0,
+        "reference_time_s": 0.0016667614690959454,
+        "same_eroded_ids": true,
+        "union": 0
+      },
+      "7": {
+        "intersection": 52,
+        "observed_count": 54,
+        "observed_time_s": 0.0020001151133328676,
+        "reference_count": 54,
+        "reference_time_s": 0.002000112785026431,
+        "same_eroded_ids": false,
+        "union": 56
+      },
+      "8": {
+        "intersection": 52,
+        "observed_count": 59,
+        "observed_time_s": 0.0023334601428359747,
+        "reference_count": 54,
+        "reference_time_s": 0.002333457348868251,
+        "same_eroded_ids": false,
+        "union": 61
+      },
+      "9": {
+        "intersection": 52,
+        "observed_count": 59,
+        "observed_time_s": 0.0026668061036616564,
+        "reference_count": 54,
+        "reference_time_s": 0.0026668028440326452,
+        "same_eroded_ids": false,
+        "union": 61
+      }
+    },
+    "source_unchanged": true,
+    "previous_90_raw_files_unchanged": true,
+    "retry_animation_frames_equal": 11,
+    "retry_native_deletion_events_equal": 59,
+    "earliest_printed_experimental_deletion_time_s": 0.0019529,
+    "limitations": [
+      "Prior default 34.170182% is a retained earlier measurement, not a new paired control run",
+      "The inferred input matches public failure cards; no direct original specimen profile was recovered",
+      "A007 counts match but only52 of54 deleted element IDs are common; A008-A010 are59 versus54",
+      "Default properties were not changed; this single conditional result is not physical or general response equivalence"
+    ]
   }
 }

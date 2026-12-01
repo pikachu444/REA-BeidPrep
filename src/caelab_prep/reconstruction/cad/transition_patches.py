@@ -34,7 +34,7 @@ class MedialTransitionSampler:
 
     def __init__(self, solid, source_face, opposite_face, support_groups, *,
                  input_sha256=None, checkpoint_directory=None,
-                 seed_directories=(), point_tolerance=1e-7, check=None):
+                 seed_directories=(), point_tolerance=1e-7, check=None, distance_method='native'):
         from OCC.Core.BRepClass3d import BRepClass3d_SolidClassifier
         from .normal_medial import NormalMedialSolver
         from .trimmed_grid import OriginalTrimGrid
@@ -50,8 +50,16 @@ class MedialTransitionSampler:
         self.faces = _faces(solid)
         self.groups = validate_support_groups(solid, support_groups, (source_face, opposite_face))
         self.grid = OriginalTrimGrid(source_face)
-        self.solver = NormalMedialSolver(solid, source_face, self.groups, point_tolerance, self.check)
-        self.projectors = tuple(FaceGroupProjector(group) for group in self.groups)
+        self.projector_type = FaceGroupProjector
+        solver_type = NormalMedialSolver
+        if distance_method != 'native':
+            from .boundary_distance import FaceBoundaryProjector, BoundaryNormalMedialSolver, DISTANCE_METHOD
+            if distance_method != DISTANCE_METHOD:
+                raise ValueError('Unknown finite-face distance metric')
+            self.projector_type = FaceBoundaryProjector
+            solver_type = BoundaryNormalMedialSolver
+        self.solver = solver_type(solid, source_face, self.groups, point_tolerance, self.check)
+        self.projectors = tuple(self.projector_type(group) for group in self.groups)
         self.classifier = BRepClass3d_SolidClassifier()
         self.classifier.Load(solid)
         a_domain, b_domain = (breptools.UVBounds(face) for face in (source_face, opposite_face))
@@ -62,7 +70,7 @@ class MedialTransitionSampler:
         self.signature = point_fingerprint(
             solid, source_face, opposite_face, point_tolerance, support_bounds,
             input_sha256=input_sha256, support_groups=self.groups,
-            group_point_method='normal_first_exit',
+            group_point_method='normal_first_exit', group_distance_method=distance_method,
         )
         self.storage = None
         self.cache = {}
@@ -177,7 +185,7 @@ class MedialTransitionSampler:
         others = tuple(face for face in self.groups[1] if not face.IsSame(selected_face))
         if not others:
             raise ValueError('A transition needs competing original opposing faces')
-        selected, other = FaceGroupProjector((selected_face,)), FaceGroupProjector(others)
+        selected, other = self.projector_type((selected_face,)), self.projector_type(others)
         rows = np.asarray(t_values, dtype=float)
         if (rows.ndim != 1 or len(rows) < 4 or not np.isfinite(rows).all()
                 or not np.all(np.diff(rows) > 0) or rows[0] != t0 or rows[-1] != t1):
@@ -243,7 +251,7 @@ class MedialTransitionSampler:
         others = tuple(face for face in self.groups[1] if not face.IsSame(selected_face))
         if not others:
             raise ValueError('Transition rows require competing original opposing faces')
-        selected, other = FaceGroupProjector((selected_face,)), FaceGroupProjector(others)
+        selected, other = self.projector_type((selected_face,)), self.projector_type(others)
         def difference(xyz):
             return np.linalg.norm(xyz-other(xyz))-np.linalg.norm(xyz-selected(xyz))
         for (s, t), stored_point in zip(coordinates, stored_points):

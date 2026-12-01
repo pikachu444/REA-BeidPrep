@@ -25,11 +25,15 @@ def _brep_digest(shape):
 
 
 def point_fingerprint(solid,source_face,opposite_face,point_tolerance,bounds,*,input_sha256=None,support_groups=None,
-                      group_point_method='newton'):
+                      group_point_method='newton',group_distance_method='native'):
     """Exclude fit/probe choices: they do not change the solved median points."""
     import OCC
     from . import freeform
     from .midsurface import _faces
+    if group_distance_method!='native':
+        from .boundary_distance import DISTANCE_METHOD
+        if group_distance_method!=DISTANCE_METHOD or support_groups is None or group_point_method!='normal_first_exit':
+            raise ValueError('The explicit boundary distance metric requires original groups and normal-first-exit points')
     functions=(freeform._middle,freeform._SupportProjector,freeform._support_bounds,freeform._expanded,freeform._xyz)
     algorithm='\n'.join(inspect.getsource(function) for function in functions)
     faces=_faces(solid)
@@ -59,6 +63,12 @@ def point_fingerprint(solid,source_face,opposite_face,point_tolerance,bounds,*,i
             algorithm='\n'.join(inspect.getsource(function) for function in functions)
             result.update(schema=3,group_point_method=group_point_method,source_parameterization='original_trim_coons',
                           point_algorithm_sha256=hashlib.sha256(algorithm.encode()).hexdigest())
+            if group_distance_method!='native':
+                from .boundary_distance import FaceBoundaryProjector,BoundaryNormalMedialSolver
+                distance_algorithm=inspect.getsource(FaceGroupProjector)+'\n'+inspect.getsource(FaceBoundaryProjector)
+                result.update(schema=4,group_distance_method=group_distance_method,
+                    group_distance_algorithm_sha256=hashlib.sha256(distance_algorithm.encode()).hexdigest(),
+                    point_algorithm_sha256=hashlib.sha256((algorithm+'\n'+inspect.getsource(BoundaryNormalMedialSolver)).encode()).hexdigest())
         elif group_point_method!='newton':raise ValueError('Unknown medial group point method')
     return result
 

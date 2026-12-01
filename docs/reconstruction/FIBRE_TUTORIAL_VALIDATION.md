@@ -19,7 +19,7 @@ The actual Qt window reopened the 14.3 MB project with its PAT/XML/weld sources,
 
 ## Recovered cards and explicit failure reference — 2026-12-01
 
-The interruption recovery retrieved the original Tutorial 12 input meshes, stress–strain curve files, native material cards and public time history, plus the previous Windows product export. Their original input hashes match the earlier record. The old completed independent solver time history and its exact material-library JSON were not recovered from the examined checkpoint or retained artifacts; the earlier 34.170% force RMSE above remains the recorded result. **No new solver run or improved force-response claim accompanies this change.**
+The interruption recovery retrieved the original Tutorial 12 input meshes, stress–strain curve files, native material cards and public time history, plus the previous Windows product export. Their original input hashes match the earlier record. The old completed independent solver time history and its exact material-library JSON were not recovered from the examined checkpoint or retained artifacts; the earlier 34.170% force RMSE above remains the recorded result. **The API/UI recovery phase did not rerun the solver or improve the default force response.** The separate controlled experiment below applies a labelled experimental input.
 
 Only the missing orientation mapping was recomputed: 6,080 directly accepted elements, zero filled or unmatched, and 1,296 machined faces. Its float32 tensor SHA-256 matches the retained Windows result. This took 19.96 s wall time and 699.8 MiB peak process-tree RSS with one thread. The current material was rebuilt from the same declared input assumptions; it is not labelled as the unrecovered original material JSON. The completed export was reused for the following card comparison.
 
@@ -68,6 +68,43 @@ python scripts/reconstruction/diagnose_fibre_failure_reference.py \
 Omit `--existing-export` to write a new default export from the supplied material and mapping. This command never runs the solver, fits a reference spectrum, regenerates a mesh or recalculates orientation mapping. The recovery's first harness attempt lacked a timing executable; the first card-reader attempt then failed on a relative source path after export completed. Both failures are retained with the final results. The reader fix reused that completed export; its final read-only pass took 1.81 s and 125.1 MiB peak process-tree RSS. Raw receipts, arrays and failed attempts are under `evaluation-output/fibre-response/` for the recovery backup; the compact measurements are appended to `fibre-tutorial-validation.json`.
 
 Official context: [User Manual 2.0.1](https://pub-3d346e5fed0845b883a9ed3f431dd593.r2.dev/BeidPrep_2.0.1_User_Manual.pdf), [publisher's fibre validation](https://beidersim.com/validation-fibre.html), [Radioss LAW93](https://help.altair.com/hwsolvers/rad/topics/solvers/rad/mat_law93_starter_r.htm) and [FAIL/ORTHBIQUAD](https://help.altair.com/hwsolvers/rad/topics/solvers/rad/fail_orthbiquad_starter_r.htm). LAW93 supplies the orthotropic plastic response; ORTHBIQUAD's directional failure parameters refer to the material axes. The new explicit reference records a declared conversion input and does not substitute for either card's physical validation.
+
+## Controlled reference-spectrum experiment — 2026-12-01
+
+A subsequent experiment tested whether the angular failure-card discrepancy accounts for the large response difference. A two-parameter least-squares fit used the public reference's 69 × 7 tensile failure-card values and the unchanged product conversion/group weights. **The fit did not use the force time history.** Its inferred principal spectrum was `(0.824995264125, 0.121706358454, 0.053298377421)` (rounded). This is a reference-derived experimental input, not direct recovery of the original specimen profile, an independent measurement, or a product default. Its source and the public include's SHA-256 are stored in the experimental material record. The exported angular FAIL fields match the public cards to 3.41e-8 relative.
+
+The experiment retains the recovered Windows export's non-failure physics byte-for-byte: nodes, connectivity, ownership, LAW93, hardening, orientation axes, grips and loading. The two original measurement blocks are added separately, copied exactly from the published Starter. The Engine changes only its end time from 20 ms to 3.04 ms; the existing 20 μs history interval, animation interval and other controls remain unchanged. The extra two history intervals beyond 3 ms preserve the centered impulse derivative at the comparison endpoint. The official `latest-20261011` runtime was obtained through the product installer; its archive and both executable hashes match the earlier completed Linux reference run. The experimental Pyramid solver was not used.
+
+The first attempt omitted those measurement blocks. It completed the solver but produced only automatic global history channels, so force comparison failed. Its 79.94 s attempt and complete native files are preserved as `run-v1`; it is not counted as a successful response comparison. The preparation/run guards now check exact TH/RBODY and TH/NODE records, their entity IDs and all 24 explicit channels before execution. The output-only repair reused the inferred material, mapping and completed API export. The single authorized retry, `run-v2`, completed in **88.88 s total, 274.21 MiB peak process-tree RSS**, with one process/thread, against 180 s solver / 210 s whole-process / 2.5 GiB limits. Both native stages returned 0 without warnings. Eleven animation frames and all 59 printed deletion events are numerically identical between the two attempts, confirming that restoring the output channels did not change the calculated physics.
+
+The force comparison differentiates the full native impulse histories without smoothing, then interpolates only the experimental response onto the same 150 published reference times from 0 to 2.980095567 ms. There is no time shift or extrapolation. The initial gauge length remains 50 mm and area 40 mm².
+
+| Quantity | Published reference | Prior default, recorded 20 ms run | Inferred-reference experiment |
+|---|---:|---:|---:|
+| Chord modulus (MPa) | 11,086.296 | 11,086.266 | 11,086.266 |
+| Peak fixed-grip force (N) | 3,064.715 | 3,108.025 | 3,064.703 |
+| First 3 ms force RMSE (N) | — | 1,047.219 | 15.636 |
+| RMSE / reference peak | — | 34.170% | **0.51018%** |
+
+The peak-force difference is −0.0003901%; the largest absolute difference at the shared reference times is 48.660 N. The prior default column is the retained earlier measurement, **not a new paired default/control run**. Its complete original solver input/history was not recovered; the present experiment uses the retained Windows export whose native material values closely reproduce the current default, as quantified above.
+
+![Unshifted full-model reaction-force comparison and residual after applying the experimental inferred reference](fibre-failure-reference-experiment.png)
+
+The remaining error includes a different local deletion pattern. Equal deletion counts do not establish equal failure locations:
+
+| Saved frames | Approximate time | Reference deleted Hex8 | Experiment deleted Hex8 | Common deleted IDs |
+|---|---:|---:|---:|---:|
+| A006 | 1.667 ms | 0 | 0 | 0 |
+| A007 | 2.000 ms | 54 | 54 | 52 |
+| A008–A010 | 2.333–3.000 ms | 54 | 59 | 52 |
+
+The first observed affected frame is at 2.000115 ms in the experiment versus 2.000113 ms in the reference; each preceding A006 frame is intact. The experimental Engine log prints its earliest deletion at 1.9529 ms, but the available reference frames only bound the reference onset. No exact matching event time is claimed. At A007 the union of deleted IDs is 56; at A008–A010 it is 61. The residual material-field and axis differences were not adjusted or assigned responsibility for the remaining mismatch.
+
+This strongly supports angular failure-reference conversion as a major contributor to this tutorial's earlier response difference. It does not identify a unique original through-thickness profile, establish an independently calibrated material, or demonstrate performance on another loading case. **The shipped default remains unchanged and its recorded 34.17% discrepancy remains open.** The usable product improvement is the explicit, sourced reference input; the 0.51018% result applies only to this disclosed reference-derived experiment.
+
+Reproduction drivers are `scripts/reconstruction/experiment_fibre_failure_reference.py` and `scripts/reconstruction/run_fibre_failure_reference.py`. Completed inference/export preparation can be reused with `--repair-preparation`; completed native results can be reread with `--existing-run` without another solve. The final executed driver commit is `1bf053c`. `evaluation-output/fibre-response-experiment/` preserves the original missing-channel failure, its repair, both complete native runs, input differences, runtime/source hashes, raw TH/animation files, all 150 aligned numerical samples and the comparison image script. The earlier 90 recovered raw files remain unchanged. No executable or vendor input is added to Git.
+
+An author-independent, read-only check took 0.965 s. It reused only the binary TH reader and directly evaluated the nonuniform three-point derivative, rather than calling the product's derivative/trace/comparison helpers. It obtained 15.635580868024123 N RMSE, 0.5101805435186079% normalization and 48.66045331386931 N maximum difference, and confirmed the stated A006–A010 deletion counts and ID intersections. Its frozen script, numerical arrays and log are in `fibre-response-ablation-independent-review-20261201/` in the recovery backup. Review also identified a diagnostic reuse gap: a different completed `run.json` could previously point to unrelated native inputs. The reader now compares the actual work-directory Starter and Engine hashes with both prepared input hashes before reading histories; two mismatch regressions and the matching case pass. JSON reads in both experiment drivers explicitly use UTF-8. This hardening does not alter the already verified executed inputs or require another solver run.
 
 ## Reproduce the original full validation with files you provide
 

@@ -116,7 +116,9 @@ CAD 메시 창의 **Tet4 → Hex8 subdivision…**은 저장된 사면체 하나
 | 섬유 배향 | 배향 가져오기·매핑, 재료 보정, 모델 적용·해석 입력 내보내기 |
 | 작업 편의 | Undo/Redo, 선택·가시성, 측정·주석, 로컬 자동화 |
 
-섬유 재료 창의 **Use a separate failure-reference orientation**에서 출처가 있는 세 주배향 값을 입력하고 **Apply failure reference to current material**을 누르면 탄성 보정과 기존 배향 매핑을 유지한 채 파단 변환 기준만 바꿉니다. 수정한 값을 적용하기 전에는 저장·내보내기를 막으며, 옵션을 끄고 적용하면 기존 기준으로 돌아갑니다. 원제품의 하중 이력 차이를 해결한 것으로 해석하지 않습니다.
+섬유 재료 창의 **Use a separate failure-reference orientation**에서 출처가 있는 세 주배향 값을 입력하고 **Apply failure reference to current material**을 누르면 탄성 보정과 기존 배향 매핑을 유지한 채 파단 변환 기준만 바꿉니다. 수정한 값을 적용하기 전에는 저장·내보내기를 막으며, 옵션을 끄고 적용하면 기존 기준으로 돌아갑니다.
+
+공개 섬유 예제의 파단 카드에서 역추정한 기준값을 적용한 별도 실험에서는 처음3ms 하중 오차가 원본 최대값 대비0.51018%였습니다. 이 값은 예제에서 추정한 입력을 사용한 결과이며 기본 재료의 과거34.17% 오차를 해결한 것으로 처리하지 않습니다. 파단 위치도 완전히 같지 않습니다. [하중 곡선·원인 분리 실험과 남은 파단 차이](docs/reconstruction/FIBRE_TUTORIAL_VALIDATION.md#controlled-reference-spectrum-experiment--2026-12-01)에 입력·결과·적용 한계를 함께 정리했습니다.
 
 복잡한 CAD의 중립면 연결·방향, 섬유 모델의 하중·파단 응답, 설치·업데이트·제거와 대형 모델 성능은 계속 보완 중입니다. 중립면은 원형 벽 전환을 나누고 경계 접선을 유지해 오른쪽42.02mm² 영역의 거리·접합 검사를 통과했습니다. 왼쪽과 전체 덕트 자동 추출은 아직 미완성입니다. [실제 중립면 그림과 적용 범위](docs/complex-midsurface-check.md)에 구분했습니다. Windows 포터블에서는 모델 열기·저장과 원본 파일 삭제 후 프로젝트 재열기를 확인했습니다. 기능별 구체적인 한계는 [현재 상태](docs/reconstruction/PRODUCT_STATUS.md)에 있습니다.
 

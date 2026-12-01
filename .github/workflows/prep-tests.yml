@@ -40,7 +40,7 @@ jobs:
         run: |
           "$MEDIAL_CAD_PYTHON" -m pip install 'pytest>=8,<9'
           "$MEDIAL_CAD_PYTHON" -c 'import OCC.Core.BRepPrimAPI, numpy, scipy'
-          "$MEDIAL_CAD_PYTHON" -m pytest -q -ra tests/reconstruction/cad/test_freeform.py tests/reconstruction/cad/test_fit_checkpoint.py tests/reconstruction/cad/test_thickness.py tests/reconstruction/cad/test_midsurface.py tests/reconstruction/cad/test_curved_junctions.py tests/reconstruction/cad/test_face_groups.py tests/reconstruction/cad/test_normal_medial.py tests/reconstruction/cad/test_transition_patches.py
+          "$MEDIAL_CAD_PYTHON" -m pytest -q -ra tests/reconstruction/cad/test_freeform.py tests/reconstruction/cad/test_fit_checkpoint.py tests/reconstruction/cad/test_thickness.py tests/reconstruction/cad/test_midsurface.py tests/reconstruction/cad/test_curved_junctions.py tests/reconstruction/cad/test_face_groups.py tests/reconstruction/cad/test_normal_medial.py tests/reconstruction/cad/test_transition_patches.py tests/reconstruction/cad/test_boundary_distance.py
 
   document:
     strategy:
@@ -228,6 +228,7 @@ jobs:
           xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q
           tests/reconstruction/fibre/test_failure_reference.py
           tests/reconstruction/fibre/test_failure_reference_ui.py
+          tests/reconstruction/fibre/test_failure_reference_experiment_inputs.py
           tests/reconstruction/fibre/test_storage_export.py
           tests/reconstruction/fibre/test_fibre_ui.py
       - name: CAD mesh jobs, quality warnings, cancellation and comparison reporting

@@ -89,7 +89,7 @@ def worker(previous, output, maximum_failures=32):
         scope='Saved failed positions and neighboring completed nodes only; no fitting or point solving'), indent=2)+'\n')
 
 
-def run(args, worker_script=None):
+def run(args, worker_script=None, worker_arguments=()):
     import psutil
     import shutil
     output = args.output.resolve()
@@ -101,6 +101,7 @@ def run(args, worker_script=None):
         env.pop(key, None)
     timeout, memory_mib = getattr(args, 'timeout', 30), getattr(args, 'memory_mib', 512)
     command = [str(args.python), str(worker_script), '--previous', str(args.previous.resolve()), '--output', str(output), '--worker']
+    command.extend(map(str, worker_arguments))
     if hasattr(args, 'timeout'):
         command.extend(['--timeout', str(timeout), '--memory-mib', str(memory_mib)])
     if getattr(args, 'clamp_strip_tangent', False):

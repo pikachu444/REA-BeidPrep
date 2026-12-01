@@ -612,8 +612,13 @@ class ComparisonRenderer:
         import matplotlib
         matplotlib.use("Agg")
         from matplotlib import pyplot as plt, font_manager
-        if "Noto Sans CJK JP" in {f.name for f in font_manager.fontManager.ttflist}:
-            plt.rcParams["font.family"] = "Noto Sans CJK JP"
+        available = {font.name for font in font_manager.fontManager.ttflist}
+        for family in ("Noto Sans CJK KR", "Noto Sans CJK JP", "Malgun Gothic",
+                       "Apple SD Gothic Neo", "AppleGothic", "NanumGothic",
+                       "Noto Sans KR", "Arial Unicode MS"):
+            if family in available:
+                plt.rcParams["font.family"] = family
+                break
         plt.rcParams.update({"axes.unicode_minus": False, "font.size": 10})
         self.plt, self.directory = plt, Path(directory)
         self.directory.mkdir(parents=True, exist_ok=True)
