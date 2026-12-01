@@ -893,7 +893,7 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                     if not isinstance(original, str) or not original.strip():
                         raise PrepError("invalid_candidate", "An original source path must be a nonempty string.")
                     protected_sources.add(str(Path(original).expanduser().resolve()))
-            elif native_mesh.source_kind in ("hybrid_hex_core", "hybrid_assembly"):
+            elif native_mesh.source_kind in ("hybrid_hex_core", "hybrid_assembly", "tet4_to_hex8"):
                 report_asset = next(asset for asset in native_mesh.assets if asset.kind == "report")
                 raw = Path(report_asset.path).read_bytes()
                 if sha256(raw).hexdigest() != report_asset.sha256:
@@ -903,6 +903,15 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                     if not isinstance(original, str) or not original.strip():
                         raise PrepError("invalid_candidate", "An original source path must be a nonempty string.")
                     protected_sources.add(str(Path(original).expanduser().resolve()))
+                if native_mesh.source_kind == 'tet4_to_hex8':
+                    request_asset = next(asset for asset in native_mesh.assets if asset.kind == 'request')
+                    raw = Path(request_asset.path).read_bytes()
+                    if sha256(raw).hexdigest() != request_asset.sha256:
+                        raise PrepError('candidate_changed', 'Tet-to-Hex conversion settings changed after validation.')
+                    for original in json.loads(raw.decode('utf-8'))['original_input_paths']:
+                        if not isinstance(original, str) or not original.strip():
+                            raise PrepError('invalid_candidate', 'An original Tet-to-Hex input path must be a nonempty string.')
+                        protected_sources.add(str(Path(original).expanduser().resolve()))
             result = dict(
                 card_ids=card_ids, part_ids=list(part_map.values()), part_id_map=part_map,
                 group_id_map=group_map, source_kind=getattr(native_mesh, "source_kind", "cad_gmsh"),

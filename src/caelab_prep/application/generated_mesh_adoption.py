@@ -20,7 +20,7 @@ from ..cae_core.errors import PrepError
 from .mesh_candidates import AssetDigest, NativeMesh, _sha
 
 
-GENERATED_SOLID_SOURCES = frozenset({"revolved_hex_sweep", "hybrid_hex_core", "hybrid_assembly"})
+GENERATED_SOLID_SOURCES = frozenset({"revolved_hex_sweep", "hybrid_hex_core", "hybrid_assembly", "tet4_to_hex8"})
 
 
 def require_supported_generated_solid(mesh):
@@ -45,6 +45,14 @@ class GeneratedSolidAdmission:
 
     @classmethod
     def read(cls, native, *, solver_adoption=True):
+        if native.source_kind == 'tet4_to_hex8':
+            from .tet_hex_conversion import read_native_admission
+            try:
+                return read_native_admission(native, solver_adoption=solver_adoption)
+            except PrepError:
+                raise
+            except (KeyError, TypeError, ValueError, OSError) as error:
+                raise PrepError('invalid_native_mesh', 'Malformed Tet-to-Hex source assets.', {'reason': str(error)}) from error
         if solver_adoption:
             require_supported_generated_solid(native)
         elif native.source_kind not in GENERATED_SOLID_SOURCES or native.dimension != 3:
@@ -172,6 +180,9 @@ class GeneratedSolidAdmission:
 
     def validate_coordinates(self, coordinates):
         """Check full SDK Jacobians and volumes after native field rounding."""
+        if self.mesh.source_kind == 'tet4_to_hex8':
+            from .tet_hex_conversion import validate_native_coordinates
+            return validate_native_coordinates(self, coordinates)
         if (set(coordinates) != {n.id for n in self.mesh.nodes}
                 or any(len(xyz) != 3 or not all(map(math.isfinite, xyz)) for xyz in coordinates.values())):
             raise PrepError("native_precision", "Native coordinates are missing or non-finite.")
@@ -222,6 +233,9 @@ def read_generated_solid_candidate(path, *, source_path=None):
     path = Path(path).expanduser().resolve()
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
+        if raw.get('format') == 'caelab-tet4-to-hex8' or raw.get('source_kind') == 'tet4_to_hex8':
+            from .tet_hex_conversion import load_tet_hex_candidate
+            return load_tet_hex_candidate(path)
         if raw.get("recipe", {}).get("advanced", {}).get("block_partition") == "revolved":
             candidate = build_revolved_sweep_candidate(raw, metadata_path=path)
         else:

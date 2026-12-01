@@ -24,6 +24,54 @@ def load_script(name):
 checkpoint = load_script("mesh_checkpoint")
 
 
+@pytest.mark.parametrize("legacy", [False, True])
+def test_continuation_restores_portable_files_without_rewriting_or_running(tmp_path, legacy):
+    import hashlib
+    files = {
+        "candidate/source.step": b"original CAD bytes",
+        "candidate/mesh.npz": b"preserved numerical arrays",
+        "candidate/report.json": b'{"source":"/gone/old-host.step","seconds":76.63}',
+        "diagnostic/native-crash.json": b'{"partial diagnostic":',
+        "experimental/engine": b"preserved executable; never run during restore",
+    }
+    metadata = {
+        "schema_version": 1, "state": "in_progress_recovery_checkpoint", "revision": 4,
+        "published_checkpoint": "original-code", "notes": ["Partial is not approved"],
+        "files": [{"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+                  for name, data in files.items()],
+    }
+    if not legacy:
+        metadata["schema"] = checkpoint.CONTINUATION_SCHEMA
+    archive = tmp_path / "continuation.zip"
+    with zipfile.ZipFile(archive, "w") as output:
+        for name, data in files.items():
+            output.writestr(name, data)
+        output.writestr("checkpoint.json", json.dumps(metadata))
+    assert checkpoint.inspect_archive(archive)["summary"]["files"] == len(files)
+    destination = tmp_path / "different machine"
+    result = checkpoint.restore(archive, destination)
+    assert result["render_command"] is None and result["render_only_files"] is None
+    assert result["notes"] == ["Partial is not approved"]
+    assert not (destination / "render").exists()
+    for name, data in files.items():
+        assert (destination / "original" / name).read_bytes() == data
+    with pytest.raises(ValueError, match="existing data"):
+        checkpoint.restore(archive, destination)
+
+
+def test_damaged_continuation_never_publishes_partial_restore(tmp_path):
+    metadata = {"schema_version": 1, "state": "in_progress_recovery_checkpoint",
+                "files": [{"path": "candidate/source.step", "bytes": 3, "sha256": "0"*64}]}
+    archive = tmp_path / "damaged.zip"
+    with zipfile.ZipFile(archive, "w") as output:
+        output.writestr("checkpoint.json", json.dumps(metadata))
+        output.writestr("candidate/source.step", b"CAD")
+    with pytest.raises(ValueError, match="damaged"):
+        checkpoint.restore(archive, tmp_path / "new")
+    assert not (tmp_path / "new").exists()
+    assert not list(tmp_path.glob(".checkpoint-restore-*"))
+
+
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value))

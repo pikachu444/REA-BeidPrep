@@ -20,6 +20,7 @@ import tempfile
 import zipfile
 
 SCHEMA = "caelab-mesh-checkpoint/1"
+CONTINUATION_SCHEMA = "caelab-work-checkpoint/1"
 SURFACE_METHODS = ("source", "tri", "quad-dom", "quad-dom-structured", "quad-only", "quad-only-structured", "tet")
 HEX_METHODS = ("prepared_hex", "revolved_hex", "hybrid_hex")
 TERMINAL = {"generated", "partial_display", "failed", "rejected", "not_applicable", "timeout", "resource_limit", "unsupported"}
@@ -293,7 +294,14 @@ def inspect_archive(archive, max_bytes=1024**3):
         if "checkpoint.json" not in names or source.getinfo("checkpoint.json").file_size > 32 * 1024**2:
             raise ValueError("Checkpoint index is missing or oversized.")
         metadata = json.loads(source.read("checkpoint.json"))
-        if metadata.get("schema") != SCHEMA:
+        # Earlier continuation archives contain native diagnostic results and
+        # portable candidates, not the standard nine-option comparison layout.
+        # Recognize their original index without inventing comparison cases or
+        # rewriting measured paths, clocks and runtime identities.
+        if ("schema" not in metadata and metadata.get("schema_version") == 1
+                and metadata.get("state") == "in_progress_recovery_checkpoint"):
+            metadata = {**metadata, "schema": CONTINUATION_SCHEMA}
+        if metadata.get("schema") not in {SCHEMA, CONTINUATION_SCHEMA}:
             raise ValueError("Unsupported checkpoint schema.")
         entries = metadata["files"]
         if {entry["path"] for entry in entries} != set(names) - {"checkpoint.json"} or len(entries) != len(names) - 1:
@@ -303,6 +311,15 @@ def inspect_archive(archive, max_bytes=1024**3):
                 raise ValueError("Checkpoint entry size does not match its index.")
             if not re.fullmatch(r"[0-9a-f]{64}", entry.get("sha256", "")):
                 raise ValueError("Checkpoint entry has an invalid content digest.")
+        if metadata["schema"] == CONTINUATION_SCHEMA:
+            metadata["summary"] = {
+                "kind": "engineering_continuation", "files": len(entries),
+                "uncompressed_bytes": sum(entry["bytes"] for entry in entries),
+                "revision": metadata.get("revision"),
+                "published_checkpoint": metadata.get("published_checkpoint"),
+                "render_profile": "preserved_artifacts",
+            }
+            return metadata
         labels = set()
         for root in metadata["roots"]:
             label = root["label"]
@@ -354,6 +371,25 @@ def restore(archive, destination, *, max_bytes=1024**3):
                         output.write(block)
                 if digest.hexdigest() != entry["sha256"]:
                     raise ValueError(f"Checkpoint payload is damaged: {entry['path']}")
+        if metadata["schema"] == CONTINUATION_SCHEMA:
+            recovery = {
+                "schema": CONTINUATION_SCHEMA, "summary": metadata["summary"],
+                "original_files": "original/", "render_only_files": None,
+                "render_command": None,
+                "notes": metadata.get("notes", []),
+                "instruction": (
+                    "Original bytes and measurement metadata are preserved under original/. "
+                    "Open complete portable candidate packages with their documented application entry point. "
+                    "Use the matching report-specific render script for saved arrays; no mesher, solver, "
+                    "automatic code execution or standard nine-option report is started. "
+                    "Historical absolute paths are not rewritten. Resume into a new work directory; "
+                    "select restored CAD/cache/runtime locations explicitly."
+                ),
+            }
+            (stage / "checkpoint.json").write_bytes(json_bytes(metadata))
+            (stage / "recovery.json").write_bytes(json_bytes(recovery))
+            os.rename(stage, destination)
+            return {"directory": str(destination), **recovery}
         mapping = {entry["original_path"]: str(destination / "render" / entry["path"]) for entry in metadata["files"]}
         mapping.update({old: str(destination / "render" / member) for old, member in metadata.get("path_aliases", {}).items()})
         incomplete = {row["result"] for row in metadata["cases"] if row["state"] != "complete" and row["result"]}
@@ -437,7 +473,7 @@ def main():
                           max_bytes=args.max_mib * 1024**2)
         elif args.command == "inspect":
             data = inspect_archive(args.archive, args.max_mib * 1024**2)
-            result = {"schema": data["schema"], "summary": data["summary"], "cases": data["cases"]}
+            result = {"schema": data["schema"], "summary": data["summary"], "cases": data.get("cases", [])}
         else:
             result = restore(args.archive, args.destination, max_bytes=args.max_mib * 1024**2)
     except (ValueError, OSError, zipfile.BadZipFile) as exc:

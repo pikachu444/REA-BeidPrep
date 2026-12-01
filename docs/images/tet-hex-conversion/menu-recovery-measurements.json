@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "normal_menu_from_empty_cad_dialog": true,
+  "opened_from_restored_backup": true,
+  "actual_picker_load_verify_preview_seconds": 11.875399098000344,
+  "preview_cells": 182904,
+  "preview_nodes": 182894,
+  "preview_connectivity_exact": true,
+  "preview_coordinates_exact": true,
+  "complete_hex_arrays_retained": 622072,
+  "adoption_button_disabled": true,
+  "new_subdivision_calls": 0,
+  "native_materialization_calls": 0,
+  "original_cad_face_groups": 380,
+  "unknown_generation_options_preserved": true,
+  "native_document_unchanged": true,
+  "versions": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "numpy": "2.3.5",
+    "PySide6": "6.12.0",
+    "VTK": "9.7.2"
+  },
+  "wall_seconds": 15.559248789999401,
+  "peak_tree_rss_bytes": 911499264,
+  "source_stable": true,
+  "code_commit": "93267368369b028d860dc9505a210687b02a3a55",
+  "scope": "Normal Mesh menu to an empty CAD dialog; restored complete V6 conversion package, actual picker and whole boundary preview. Native adoption remains blocked by unchanged quality."
+}

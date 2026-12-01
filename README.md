@@ -94,7 +94,7 @@ CAD 메시 창의 **Save mesh and source…**는 선택한 폴더 아래에 새 
 
 Hex/Gmsh 생성 창에서는 **저장된 후보 열기… / Open saved candidate…**로 해당 후보의 `metadata.json` 또는 `report.json`을 엽니다. 함께 생성된 CAD·MSH·XAO 등 후보 파일을 한 폴더로 보존하면 메싱을 반복하지 않고 다른 경로에서도 불러올 수 있습니다. 이 패키지는 위 Netgen CAD 메시 창의 패키지와 형식·열기 경로가 다릅니다. 원본 경로가 없는 과거 Hybrid 기록은 원본 CAD를 지정한 뒤 다시 여십시오. 적용 전 전체 요소와 원본 일치를 확인하고 원본 CAD 덮어쓰기를 막습니다.
 
-추가로 저장된 사면체 하나를 네 Hex8로 나누는 명시적 변환을 구현했습니다. V6 블록의155,518 Tet가622,072 Hex로 변환됐지만 낮은 품질 요소가 남아 기본 채택 기준에는 미달합니다. GUI·저장후보 연결은 진행 중입니다. [실제 절단 이미지·품질 분포·비용](docs/tet-to-hex-conversion.md)에서 구조화 Hex와의 차이를 확인할 수 있습니다.
+CAD 메시 창의 **Tet4 → Hex8 subdivision…**은 저장된 사면체 하나를 네 Hex8로 나누는 명시적 변환입니다. 빈 CAD 창에서도 **Open saved Tet-to-Hex package…**로 원본 CAD·Tet·Hex를 포함한 패키지를 바로 열 수 있습니다. V6 블록은622,072 Hex의 전체 외피를 백업에서11.875초에 다시 표시했지만, 낮은 품질 요소가 남아 기본 채택 기준에는 미달합니다. [실제 절단 이미지·품질 분포·사용법·비용](docs/tet-to-hex-conversion.md)을 확인하십시오.
 
 ## 주요 기능
 

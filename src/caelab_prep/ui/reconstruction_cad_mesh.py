@@ -114,6 +114,9 @@ class CadMeshingDialog(NativeDialog):
         self.generate.clicked.connect(self.start);self.cancel.clicked.connect(self.cancel_event.set)
         self.open_button=QPushButton('Open saved mesh…');self.open_button.setObjectName('cad.mesh.open_saved')
         layout.addWidget(self.open_button);self.open_button.clicked.connect(lambda:self.open_saved_mesh())
+        self.tet_hex_button=QPushButton('Tet4 → Hex8 subdivision…');self.tet_hex_button.setObjectName('cad.mesh.tet_to_hex')
+        self.tet_hex_button.setToolTip('Explicitly subdivide the complete linear Tet4 candidate. Four Hex8 per Tet; no CAD fitting or quality improvement.')
+        layout.addWidget(self.tet_hex_button);self.tet_hex_button.clicked.connect(self.open_tet_hex_conversion)
         self.replacement_bar=QWidget();review_layout=QVBoxLayout(self.replacement_bar);review_layout.setContentsMargins(0,0,0,0)
         self.replacement_note=QLabel();self.replacement_note.setWordWrap(True);review_layout.addWidget(self.replacement_note)
         review_buttons=QHBoxLayout();review_layout.addLayout(review_buttons)
@@ -203,6 +206,19 @@ class CadMeshingDialog(NativeDialog):
             not (self._saved_candidate and self._replacement_parts and self._saved_replacement_signature is None) and
             (self.mesh.report.get('thickness_mapping') or {}).get('adoptable',True))
         self.save_button.setEnabled(self.mesh is not None and self.task is None)
+        # A complete saved conversion is sufficient for recovery. Opening its
+        # dialog must not require loading or regenerating a Tet candidate first.
+        self.tet_hex_button.setEnabled(self.task is None)
+
+    def open_tet_hex_conversion(self):
+        if self.task is not None:return
+        from .reconstruction_tet_hex import TetHexConversionDialog
+        archive=(CadMeshArchive(self.mesh,self._candidate_options)
+                 if self.mesh is not None and self.mesh.dimension==3 and self._stamp()==self.stamp else None)
+        self.tet_hex_dialog=TetHexConversionDialog(self.host,archive,parent=self,
+                                                  enable_preview=self.viewport is not None)
+        self.tet_hex_dialog.adopted.connect(self.adopted.emit)
+        self.tet_hex_dialog.show()
 
     def _set_generation_state(self,state):
         self.generation_state=state;self.generation_state_changed.emit()
