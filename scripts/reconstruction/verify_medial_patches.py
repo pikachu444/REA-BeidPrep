@@ -5,6 +5,7 @@ import argparse
 import json
 from pathlib import Path
 import time
+from collections import Counter
 
 import numpy as np
 
@@ -19,14 +20,15 @@ def derivatives(bary, coefficients):
 def verify(folder):
     from OCC.Core.BRep import BRep_Tool
     from OCC.Core.BRepCheck import BRepCheck_Analyzer
-    from OCC.Core.TopAbs import TopAbs_EDGE
+    from OCC.Core.TopAbs import TopAbs_EDGE, TopAbs_REVERSED
+    from OCC.Core.gp import gp_Pnt, gp_Vec
     from OCC.Core.TopExp import TopExp_Explorer
     from OCC.Core.TopoDS import topods
     from caelab_prep.reconstruction.cad.io import read_shape, unique_solids
     from caelab_prep.reconstruction.cad.midsurface import _faces
     from caelab_prep.reconstruction.cad.adaptive_midmesh import NativeMedialOracle
     from caelab_prep.reconstruction.cad.adaptive_medial_patches import monomials, CubicMedialPatches
-    from caelab_prep.reconstruction.cad.face_groups import FaceGroupProjector
+    from scipy.spatial import cKDTree
     started = time.monotonic()
     args = json.loads((folder/'request.json').read_text())
     saved = np.load(folder/'midmesh.npz', allow_pickle=False)
@@ -37,7 +39,7 @@ def verify(folder):
     oracle = NativeMedialOracle(source, faces[args['face']], groups)
     native = read_shape(folder/'medial-patches.brep')
     actual_faces = _faces(native)
-    target = FaceGroupProjector(actual_faces)
+    surfaces = [BRep_Tool.Surface(face) for face in actual_faces]
     edges, owners, orientations, buckets = [], [], [], {}
     for index, face in enumerate(actual_faces):
         iterator = TopExp_Explorer(face, TopAbs_EDGE)
@@ -75,6 +77,28 @@ def verify(folder):
                     same_direction_interfaces=sum(len(owner) == 2 and len(set(direction)) != 2
                                                   for owner, direction in zip(owners, orientations)))
     report = dict(topology=topology, brep_valid=bool(BRepCheck_Analyzer(native).IsValid()))
+    # Match whole saved surfaces one-to-one by their parametric centroids.
+    # Sewing preserves the underlying Bezier parameterization. Evaluating
+    # saved surfaces directly is stronger than checking only a polynomial
+    # centroid's distance to an arbitrary face of the resulting compound.
+    expected_centres = monomials((1/3, 1/3, 1/3)) @ coefficients
+    saved_centres = np.array([surface.Value(2/3, .5).Coord() for surface in surfaces])
+    distances, matched = cKDTree(saved_centres).query(expected_centres)
+    if (len(surfaces) != len(coefficients) or len(set(matched)) != len(surfaces)
+            or np.max(distances) > 1e-7):
+        report.update(passed=False, mapping_error='Saved faces do not match patches one-to-one',
+                      maximum_centroid_mismatch=float(np.max(distances)))
+        (folder/'saved-brep-verification.json').write_text(json.dumps(report, indent=2)+'\n')
+        print(json.dumps(report, indent=2), flush=True)
+        return
+    face_to_patch = {int(face): patch for patch, face in enumerate(matched)}
+    actual_pairs = Counter(tuple(sorted(face_to_patch[i] for i in owner)) for owner in owners if len(owner) == 2)
+    expected_owners = {}
+    for index, triangle in enumerate(triangles):
+        for edge in CubicMedialPatches.edges(tuple(triangle)):
+            expected_owners.setdefault(edge, []).append(index)
+    expected_pairs = Counter(tuple(sorted(owner)) for owner in expected_owners.values() if len(owner) == 2)
+    topology['mismatched_adjacencies'] = sum((actual_pairs-expected_pairs).values())+sum((expected_pairs-actual_pairs).values())
     max_distance, max_residual, failures, positives, negatives, degenerate, total = 0., 0., 0, 0, 0, 0, 0
     centres = []
     # A different degree-11 barycentric stencil avoids interpolation nodes
@@ -83,11 +107,20 @@ def verify(folder):
                           (4/11, 6/11, 1/11), (2/11, 3/11, 6/11),
                           (6/11, 2/11, 3/11), (3/11, 6/11, 2/11)))
     for index, coefficient in enumerate(coefficients):
-        positions = monomials(weights) @ coefficient
+        expected_positions = monomials(weights) @ coefficient
+        surface = surfaces[matched[index]]
+        positions = np.array([surface.Value(bary[1]+bary[2], bary[2]/(bary[1]+bary[2])).Coord()
+                              for bary in weights])
+        max_distance = max(max_distance, float(np.max(np.linalg.norm(positions-expected_positions, axis=1))))
         local_errors = []
         for bary, xyz in zip(weights, positions):
             residual = oracle.error(xyz)
-            normal, gradient = derivatives(bary, coefficient), oracle.gradient(xyz)
+            point, tangent_r, tangent_s = gp_Pnt(), gp_Vec(), gp_Vec()
+            surface.D1(float(bary[1]+bary[2]), float(bary[2]/(bary[1]+bary[2])), point, tangent_r, tangent_s)
+            normal = np.cross(tangent_r.Coord(), tangent_s.Coord())
+            if actual_faces[matched[index]].Orientation() == TopAbs_REVERSED:
+                normal = -normal
+            gradient = oracle.gradient(xyz)
             scale = np.linalg.norm(normal)*np.linalg.norm(gradient)
             dot = np.dot(normal, gradient)/scale if scale > 1e-15 else 0.
             positives += dot > 1e-6
@@ -97,8 +130,6 @@ def verify(folder):
             failures += residual > args['tolerance']
             total += 1
             local_errors.append(float(residual))
-        centre = monomials((1/3, 1/3, 1/3)) @ coefficient
-        max_distance = max(max_distance, float(np.linalg.norm(centre-target(centre))))
         centres.append(dict(patch=index, maximum_residual=max(local_errors)))
         if (index+1) % 100 == 0:
             print(json.dumps(dict(patches=index+1, total=len(coefficients), maximum_residual=max_residual,
@@ -110,7 +141,8 @@ def verify(folder):
         and max_distance <= 1e-7 and topology['faces'] == topology['expected_faces']
         and topology['components'] == 1 and topology['free_edges'] == topology['expected_free_edges']
         and topology['shared_edges'] == topology['expected_shared_edges']
-        and not topology['nonmanifold_edges'] and not topology['same_direction_interfaces'])
+        and not topology['nonmanifold_edges'] and not topology['same_direction_interfaces']
+        and not topology['mismatched_adjacencies'])
     (folder/'saved-brep-verification.json').write_text(json.dumps(report, indent=2)+'\n')
     (folder/'independent-patch-errors.json').write_text(json.dumps(centres)+'\n')
     print(json.dumps(report, indent=2), flush=True)

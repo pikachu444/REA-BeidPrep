@@ -53,3 +53,7 @@ CAD runtime은 기존 제품의 PythonOCC 7.7.2 / Python 3.10 환경을 사용�
 ## 통합 주의
 
 이 작업은 다른 세션의 `codex/midsurface-continuation-20261201`을 수정하지 않는 독립 브랜치 `codex/adaptive-medial-mesh-20261201`에 있다. 기존 추출기의 기본 선택을 바꾸지 않았다. 최종 실제 BREP 검증, 두께와 제품 채택 경로 연결 전에는 전체 자동 중립면 완료로 병합하지 않는다. 사용자 지시에 따라 이 중간 코드·상태를 원격에 보존하고 작업을 계속한다.
+
+## 계산 복구 파일
+
+원형·비교 기준·완료 점·재개 명령은 [REA_adaptive_medial_checkpoint.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-0568565217008191bb7fdca8f6366e36_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal)에 보존했다. 이 중간 보존 시점에는 최종 기준을 통과한 전체 면 BREP가 아직 없었다. 후속 결과는 위 현재 실행 기록과 비교한다.
