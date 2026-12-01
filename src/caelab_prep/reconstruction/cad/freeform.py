@@ -146,17 +146,29 @@ def _middle(point, a, b, a_bounds, b_bounds, tolerance, projectors=None):
     raise ValueError('Equidistant-point iteration did not converge')
 
 
-def _tensor_surface(u_values, v_values, values):
-    """Cubic tensor interpolation with explicit, possibly nonuniform UV nodes."""
+def _tensor_surface(u_values, v_values, values, *, v_derivatives=None):
+    """Cubic tensor interpolation, optionally retaining both V-end tangents.
+
+    Endpoint derivatives are XYZ derivatives in the supplied V coordinate at
+    each U node. Interpolating them in the same U basis retains a shared
+    boundary's full tangent curve, including locations between U nodes.
+    """
     from scipy.interpolate import make_interp_spline
     from OCC.Core.Geom import Geom_BSplineSurface
     from OCC.Core.TColgp import TColgp_Array2OfPnt
     from OCC.Core.TColStd import TColStd_Array1OfReal,TColStd_Array1OfInteger
     from OCC.Core.gp import gp_Pnt
     along_u=make_interp_spline(u_values,values,k=3,axis=0)
-    along_v=make_interp_spline(v_values,np.moveaxis(along_u.c,1,0),k=3,axis=0)
+    conditions=None
+    if v_derivatives is not None:
+        derivatives=np.asarray(v_derivatives,dtype=float)
+        if derivatives.shape!=(2,len(u_values),3) or not np.isfinite(derivatives).all():
+            raise ValueError('V-end tangents must contain two finite XYZ arrays at the U nodes')
+        lower,upper=(make_interp_spline(u_values,value,k=3,axis=0).c for value in derivatives)
+        conditions=([(1,lower)],[(1,upper)])
+    along_v=make_interp_spline(v_values,np.moveaxis(along_u.c,1,0),k=3,axis=0,bc_type=conditions)
     coefficients=np.moveaxis(along_v.c,0,1)
-    poles=TColgp_Array2OfPnt(1,len(u_values),1,len(v_values))
+    poles=TColgp_Array2OfPnt(1,coefficients.shape[0],1,coefficients.shape[1])
     for i,row in enumerate(coefficients,1):
         for j,value in enumerate(row,1):poles.SetValue(i,j,gp_Pnt(*map(float,value)))
     arrays=[]
@@ -334,6 +346,7 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
                     _check_deadline(deadline, cancel)
                     key=float(u),float(v)
                     if key not in cache:
+                        if observer:observer('point_solve_enter',uv=list(key),solved_points=solved_points,cached_points=len(cache))
                         if normal_solver is not None:
                             try:centre,thickness=normal_solver(*source_grid(float(u),float(v)))
                             except ValueError as exc:raise ValueError(f'Normal medial anchor ({u:g}, {v:g}): {exc}') from exc
@@ -343,6 +356,7 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
                         classifier.Perform(gp_Pnt(*centre),1e-7)
                         cache[key]=centre,thickness,classifier.State() in (TopAbs_IN,TopAbs_ON)
                         solved_points+=1;unsaved_points+=1
+                        if observer:observer('point_solved',uv=list(key),solved_points=solved_points,cached_points=len(cache))
                         if checkpoint is not None and time.monotonic()-checkpoint_saved_at>=5.:save_progress()
                     centre,thickness,inside=cache[key];points[i,j]=centre
                     if inside:samples.append({'position':centre.tolist(),'thickness':thickness,'uv':[float(u),float(v)]})

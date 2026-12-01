@@ -21,6 +21,10 @@ class PointCheckpointSaved(Exception):
     pass
 
 
+class FitProbeSaved(Exception):
+    pass
+
+
 def save(folder, name, value):
     (folder/name).write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n')
 
@@ -126,6 +130,21 @@ def worker(request):
         support_groups=tuple(tuple(faces[index] for index in sides[s]) for s in (side,1-side))
         save(folder,'support-groups.json',dict(source_sha256=source_hash,group=group,
              ordered_sides=[sides[side],sides[1-side]],metric='minimum distance to actual trimmed original CAD face groups'))
+    if request.get('transition_side'):
+        from inspect_group_partition import inspect_group_partition
+        inspect_group_partition(request,solid,folder,support_groups)
+        faulthandler.cancel_dump_traceback_later()
+        return
+    if request.get('split_face') is not None:
+        from inspect_group_split import inspect_group_split
+        inspect_group_split(request,solid,folder,support_groups)
+        faulthandler.cancel_dump_traceback_later()
+        return
+    if request.get('inspect_fitted_support'):
+        from inspect_group_fit import inspect_group_fit
+        inspect_group_fit(request,solid,folder,support_groups)
+        faulthandler.cancel_dump_traceback_later()
+        return
     if request.get('trim_surface'):
         from OCC.Core.BRep import BRep_Tool
         from OCC.Core.BRepTools import breptools
@@ -164,6 +183,7 @@ def worker(request):
         faulthandler.cancel_dump_traceback_later()
         return
     def observe(phase,**state):
+        if phase.startswith('point_') and not (request.get('trace_points') or request.get('stop_after_new_points')):return
         record={key:value for key,value in state.items()
                 if key not in {'u_values','v_values','points','surface','shape'}}
         if 'u_values' in state:record['uv_shape']=[len(state['u_values']),len(state['v_values'])]
@@ -180,6 +200,9 @@ def worker(request):
             write_brep(BRepBuilderAPI_MakeFace(state['surface'],1e-7).Face(),folder/f'grid-{grid}-fitted-support.brep')
         mark(phase,**record)
         if phase=='fit_enter' and request.get('stop_after_points'):raise PointCheckpointSaved()
+        if phase=='point_solved' and request.get('stop_after_new_points') and state['solved_points']>=request['stop_after_new_points']:
+            raise PointCheckpointSaved()
+        if phase=='balance_result' and request.get('stop_after_balance'):raise FitProbeSaved(record)
         if phase=='checkpoint_loaded' and request.get('resume_checkpoint') and state['state']!='matched':
             raise ValueError('Requested resume checkpoint did not match; refusing an unplanned full point solve: '+state['state'])
     try:
@@ -201,6 +224,9 @@ def worker(request):
     except PointCheckpointSaved:
         save(folder,'worker-result.json',dict(status='points_checkpointed',seconds=time.monotonic()-started,
              scope='Solved points only; no fitted or accepted surface'))
+    except FitProbeSaved as exc:
+        save(folder,'worker-result.json',dict(status='unaccepted_fit_probe',seconds=time.monotonic()-started,
+             **exc.args[0],scope='One refinement stage and measured failures; not an accepted surface'))
     except BaseException as exc:
         save(folder,'worker-result.json',dict(status='failed',exception=type(exc).__name__,message=str(exc)))
         traceback.print_exc()
@@ -216,11 +242,31 @@ def execute(args):
                  work=str(folder),face_a=args.face_a,face_b=args.face_b,timeout=args.timeout,memory_mib=args.memory_mib,
                  purpose='Identified-pair diagnostic with the unchanged whole solid; not whole-model validation')
     if args.fit_samples:request['fit_samples']=str(args.fit_samples.resolve())
+    if args.inspect_fitted_support:
+        request['inspect_fitted_support']=str(args.inspect_fitted_support.resolve())
+        request['audit_checkpoint']=str(args.audit_checkpoint.resolve())
+    if args.split_face is not None:
+        request.update(split_face=args.split_face,split_domain=args.split_domain,
+                       audit_checkpoint=str(args.audit_checkpoint.resolve()))
+        if args.resume_split_checkpoint:
+            request['resume_split_checkpoint']=str(args.resume_split_checkpoint.resolve())
+    if args.transition_side:
+        request.update(transition_side=args.transition_side, transition_r_nodes=args.transition_r_nodes,
+                       transition_seed=[str(path.resolve()) for path in args.transition_seed])
+        if args.partition_refine_from:
+            request['partition_refine_from']=str(args.partition_refine_from.resolve())
+        if args.transition_v_grid:
+            import numpy as np
+            with np.load(args.transition_v_grid,allow_pickle=False) as saved:
+                request['transition_v_values']=saved['v_values'].tolist()
+            request['transition_v_grid_sha256']=hashlib.sha256(args.transition_v_grid.read_bytes()).hexdigest()
     if args.support_groups:
         request['support_groups']=str(args.support_groups.resolve())
         request['support_groups_sha256']=hashlib.sha256(args.support_groups.read_bytes()).hexdigest()
         request['group_point_method']=args.group_point_method
     request['stop_after_points']=args.stop_after_points
+    request['trace_points']=args.trace_points;request['stop_after_new_points']=args.stop_after_new_points
+    request['stop_after_balance']=args.stop_after_balance
     if args.trim_surface:
         request['trim_surface']=str(args.trim_surface.resolve())
         request['trim_surface_sha256']=hashlib.sha256(args.trim_surface.read_bytes()).hexdigest()
@@ -234,9 +280,12 @@ def execute(args):
     save(folder,'request.json',request)
     save(folder,'code.json',dict(head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
          diff=subprocess.check_output(['git','diff','--','src/caelab_prep/reconstruction/cad'],cwd=ROOT,text=True)))
-    for name in ('freeform.py','fit_checkpoint.py','face_groups.py','normal_medial.py','trimmed_grid.py','midsurface.py','rays.py'):
+    for name in ('freeform.py','fit_checkpoint.py','face_groups.py','normal_medial.py','trimmed_grid.py','midsurface.py','rays.py','transition_patches.py'):
         (folder/name).write_bytes((ROOT/'src/caelab_prep/reconstruction/cad'/name).read_bytes())
     (folder/Path(__file__).name).write_bytes(Path(__file__).read_bytes())
+    (folder/'inspect_group_fit.py').write_bytes(Path(__file__).with_name('inspect_group_fit.py').read_bytes())
+    (folder/'inspect_group_split.py').write_bytes(Path(__file__).with_name('inspect_group_split.py').read_bytes())
+    (folder/'inspect_group_partition.py').write_bytes(Path(__file__).with_name('inspect_group_partition.py').read_bytes())
     env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONNOUSERSITE='1')
     for key in ('PYTHONPATH','PYTHONHOME','PYTHONUSERBASE'):env.pop(key,None)
     started=time.monotonic();peak=0;reason=None
@@ -277,11 +326,24 @@ if __name__=='__main__':
         parser.add_argument('--python',type=Path,required=True)
         parser.add_argument('--face-a',type=int,required=True);parser.add_argument('--face-b',type=int,required=True)
         parser.add_argument('--fit-samples',type=Path)
+        parser.add_argument('--resume-split-checkpoint',type=Path)
+        parser.add_argument('--inspect-fitted-support',type=Path)
+        parser.add_argument('--audit-checkpoint',type=Path)
+        parser.add_argument('--split-face',type=int)
+        parser.add_argument('--split-domain',type=float,nargs=4)
+        parser.add_argument('--transition-side',choices=('left','right','both'))
+        parser.add_argument('--transition-r-nodes',type=int,default=13)
+        parser.add_argument('--transition-seed',type=Path,action='append',default=[])
+        parser.add_argument('--partition-refine-from',type=Path)
+        parser.add_argument('--transition-v-grid',type=Path)
         parser.add_argument('--trim-surface',type=Path)
         parser.add_argument('--resume-grid',type=Path)
         parser.add_argument('--resume-checkpoint',type=Path)
         parser.add_argument('--support-groups',type=Path)
         parser.add_argument('--group-point-method',choices=('newton','normal_first_exit'),default='newton')
         parser.add_argument('--stop-after-points',action='store_true')
+        parser.add_argument('--trace-points',action='store_true')
+        parser.add_argument('--stop-after-new-points',type=int)
+        parser.add_argument('--stop-after-balance',action='store_true')
         parser.add_argument('--timeout',type=float,default=90);parser.add_argument('--memory-mib',type=float,default=768)
         execute(parser.parse_args())

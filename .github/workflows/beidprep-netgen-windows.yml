@@ -8,6 +8,7 @@ on:
       - 'scripts/evaluation/netgen_windows_workflow.py'
       - 'scripts/reconstruction/netgen-edge-parameters/**'
       - 'src/caelab_prep/reconstruction/cad_meshing.py'
+      - 'src/caelab_prep/reconstruction/cad_volume_quality.py'
       - 'src/caelab_prep/reconstruction/cad_feature_sizing.py'
       - 'src/caelab_prep/reconstruction/cad_mesh_job.py'
       - 'src/caelab_prep/reconstruction/cad_mesh_pipeline.py'
@@ -24,6 +25,7 @@ on:
       - 'tests/test_netgen_hybrid*.py'
       - 'tests/test_generated_boundary_source_protection.py'
       - 'tests/reconstruction/test_cad_feature_sizing.py'
+      - 'tests/reconstruction/test_cad_volume_quality.py'
 
 permissions:
   contents: read
@@ -89,7 +91,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Test dependency installation failed' }
           & .\.venv-beidprep-replica\Scripts\python.exe -c "from caelab_prep.reconstruction.geometry_runtime import load_configuration, netgen_runtime; assert load_configuration().get('netgen'); netgen_runtime()"
           if ($LASTEXITCODE -ne 0) { throw 'Configured Netgen runtime is required; native tests must not all skip' }
-          & .\.venv-beidprep-replica\Scripts\python.exe -m pytest -q -ra tests/test_netgen_hybrid_boundary.py tests/test_netgen_hybrid_source_recovery.py tests/test_netgen_hybrid_ui.py tests/test_generated_boundary_source_protection.py tests/reconstruction/test_cad_feature_sizing.py
+          & .\.venv-beidprep-replica\Scripts\python.exe -m pytest -q -ra tests/test_netgen_hybrid_boundary.py tests/test_netgen_hybrid_source_recovery.py tests/test_netgen_hybrid_ui.py tests/test_generated_boundary_source_protection.py tests/reconstruction/test_cad_feature_sizing.py tests/reconstruction/test_cad_volume_quality.py
           if ($LASTEXITCODE -ne 0) { throw 'Saved-boundary workflow regression failed' }
       - name: Retain small build diagnostics and screenshots
         if: always()

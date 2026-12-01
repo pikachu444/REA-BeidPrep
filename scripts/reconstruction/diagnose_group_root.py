@@ -67,6 +67,8 @@ def worker(request):
         checkpoint_path=Path(request['checkpoint'])
         manifest=json.loads((checkpoint_path/'checkpoint.json').read_text())
         signature=manifest['fingerprint']
+        if signature.get('source_parameterization')=='original_trim_coons' and not request.get('mapped_boundary'):
+            raise ValueError('This original affine-grid comparison requires its original Newton point evidence')
         if signature['solid_brep_sha256']!=_brep_digest(source):raise ValueError('Original source differs from the saved point geometry')
         checkpoint=MedialPointCheckpoint(checkpoint_path,signature)
         u,v,cache=checkpoint.load()

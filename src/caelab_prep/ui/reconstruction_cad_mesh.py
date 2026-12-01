@@ -95,7 +95,7 @@ class CadMeshingDialog(NativeDialog):
         self.grading=QDoubleSpinBox();self.grading.setDecimals(4);self.grading.setRange(.0001,1);self.grading.setValue(.3);form.addRow('Mesh grading',self.grading)
         self.curvature=QDoubleSpinBox();self.curvature.setRange(.01,1e6);self.curvature.setValue(2);form.addRow('Curvature safety',self.curvature)
         self.segments=QDoubleSpinBox();self.segments.setRange(.01,1e6);self.segments.setValue(1);form.addRow('Segments per edge',self.segments)
-        self.threads=QSpinBox();self.threads.setRange(1,1024);form.addRow('Face threads',self.threads)
+        self.threads=QSpinBox();self.threads.setRange(1,1024);form.addRow('Mesher threads',self.threads)
         self.local_sizes=QLineEdit();self.local_sizes.setPlaceholderText('0: 0.5, 2: 1.0');form.addRow('Local face sizes (zero-based)',self.local_sizes)
         self.unit=QComboBox();self.unit.addItems(['mm','m','cm','um','in']);units=self.session._model_resource(None).unit_context().get('global') or {}
         self.unit.setCurrentText('mm');form.addRow('Imported geometry unit',self.unit)

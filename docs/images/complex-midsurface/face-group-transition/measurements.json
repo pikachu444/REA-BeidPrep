@@ -1,0 +1,236 @@
+{
+  "midsurface-face-group82-normal-fit-audit-01": {
+    "request.json": {
+      "source": "/workspace/scratch/e9195aa3637a/complex-inputs/framework_desktop_psu_duct_original.step",
+      "source_sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+      "work": "/workspace/scratch/e9195aa3637a/midsurface-face-group82-normal-fit-audit-01",
+      "face_a": 82,
+      "face_b": 67,
+      "timeout": 120.0,
+      "memory_mib": 512.0,
+      "purpose": "Identified-pair diagnostic with the unchanged whole solid; not whole-model validation",
+      "inspect_fitted_support": "/workspace/scratch/e9195aa3637a/midsurface-face-group82-normal-grid73-01/grid-73-fitted-support.brep",
+      "audit_checkpoint": "/workspace/scratch/e9195aa3637a/midsurface-face-group82-normal-grid73-01/point-checkpoint",
+      "stop_after_points": false,
+      "trace_points": false,
+      "stop_after_new_points": null,
+      "stop_after_balance": false
+    },
+    "result.json": {
+      "status": "completed",
+      "returncode": 0,
+      "seconds": 57.13991767400148,
+      "peak_tree_rss_bytes": 153288704
+    },
+    "observation": {
+      "status": "completed",
+      "seconds": 56.11263366599451,
+      "grid": [
+        73,
+        51
+      ],
+      "node_count": 3723,
+      "maximum_node_balance_error": 9.994607619301377e-08,
+      "node_outside_count": 0,
+      "transition_cells": 438,
+      "cell_count": 3600,
+      "probe_count": 1215,
+      "inside_probes": 1215,
+      "failed_inside_probes": 94,
+      "failed_in_transition_cells": 43,
+      "maximum_fit_balance_error": 0.022192721401241844,
+      "maximum_error_outside_detected_transition_cells": 0.008356419792235892,
+      "original_brep_identical": true,
+      "checkpoint_payload_sha256": "572ce785a53db86e33f5151b841367aba4ea8d764f72a35c43aae3601bc0e94c",
+      "fitted_support_sha256": "0e6dcc2f1f15432f4e3eb8f0e788f64cf67f3851f240ef7153c2039cef665c66",
+      "scope": "Finite saved-node and interpolation probes; node-label cells bound sampled transitions, not exact transition curves or a global smoothness proof"
+    },
+    "audit": {
+      "status": "completed",
+      "seconds": 56.11263366599451,
+      "grid": [
+        73,
+        51
+      ],
+      "node_count": 3723,
+      "maximum_node_balance_error": 9.994607619301377e-08,
+      "node_outside_count": 0,
+      "transition_cells": 438,
+      "cell_count": 3600,
+      "probe_count": 1215,
+      "inside_probes": 1215,
+      "failed_inside_probes": 94,
+      "failed_in_transition_cells": 43,
+      "maximum_fit_balance_error": 0.022192721401241844,
+      "maximum_error_outside_detected_transition_cells": 0.008356419792235892,
+      "original_brep_identical": true,
+      "checkpoint_payload_sha256": "572ce785a53db86e33f5151b841367aba4ea8d764f72a35c43aae3601bc0e94c",
+      "fitted_support_sha256": "0e6dcc2f1f15432f4e3eb8f0e788f64cf67f3851f240ef7153c2039cef665c66",
+      "scope": "Finite saved-node and interpolation probes; node-label cells bound sampled transitions, not exact transition curves or a global smoothness proof"
+    }
+  },
+  "midsurface-face-group82-local-split-01": {
+    "request.json": {
+      "source": "/workspace/scratch/e9195aa3637a/complex-inputs/framework_desktop_psu_duct_original.step",
+      "source_sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+      "work": "/workspace/scratch/e9195aa3637a/midsurface-face-group82-local-split-01",
+      "face_a": 82,
+      "face_b": 67,
+      "timeout": 180.0,
+      "memory_mib": 2560.0,
+      "purpose": "Identified-pair diagnostic with the unchanged whole solid; not whole-model validation",
+      "split_face": 68,
+      "split_domain": [
+        0.6979166666666666,
+        0.8020833333333333,
+        0.041666666666666664,
+        0.20833333333333331
+      ],
+      "audit_checkpoint": "/workspace/scratch/e9195aa3637a/midsurface-face-group82-normal-grid73-01/point-checkpoint",
+      "stop_after_points": false,
+      "trace_points": false,
+      "stop_after_new_points": null,
+      "stop_after_balance": false
+    },
+    "result.json": {
+      "status": "completed",
+      "returncode": 0,
+      "seconds": 178.0982086570002,
+      "peak_tree_rss_bytes": 208609280
+    },
+    "observation": {
+      "status": "local_candidate",
+      "source_parameter_domain": [
+        0.6979166666666666,
+        0.8020833333333333,
+        0.041666666666666664,
+        0.20833333333333331
+      ],
+      "split_face": 68,
+      "patch_nodes": [
+        13,
+        7
+      ],
+      "seam_rows": 7,
+      "shared_curve_samples": 201,
+      "maximum_shared_curve_gap": 0.0,
+      "topology": {
+        "face_count": 2,
+        "unique_edge_count": 7,
+        "edge_counts": {
+          "boundary": 6,
+          "two_face_interface": 1,
+          "branch_interface": 0
+        },
+        "edge_lengths": {
+          "boundary": 8.939652771546392,
+          "two_face_interface": 2.474294552477362,
+          "branch_interface": 0.0
+        },
+        "components_by_shared_edges": 1,
+        "limitation": "Face partition can differ while geometry agrees. Shared-edge connectivity is measured, not inferred from coincidence."
+      },
+      "area": 4.714822064532699,
+      "valid": true,
+      "final_audit": {
+        "interior": {
+          "samples": 5202,
+          "maximum_balance_error": 3.495538322495495e-05,
+          "above_tolerance": 0,
+          "outside_count": 0
+        },
+        "boundary": {
+          "samples": 808,
+          "maximum_balance_error": 3.519999818135666e-05,
+          "above_tolerance": 0,
+          "outside_count": 0
+        }
+      },
+      "seed_points": 3723,
+      "reused_seed_points": 14,
+      "new_solved_points": 202,
+      "original_brep_identical": true,
+      "seconds": 176.70834725899476,
+      "scope": "Two local patches around one original-face transition only; not whole face82 or whole duct coverage"
+    }
+  },
+  "midsurface-face-group82-partition68-04": {
+    "request.json": {
+      "source": "/workspace/scratch/e9195aa3637a/complex-inputs/framework_desktop_psu_duct_original.step",
+      "source_sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+      "work": "/workspace/scratch/e9195aa3637a/midsurface-face-group82-partition68-04",
+      "face_a": 82,
+      "face_b": 67,
+      "timeout": 180.0,
+      "memory_mib": 2560.0,
+      "purpose": "Identified-pair diagnostic with the unchanged whole solid; not whole-model validation",
+      "split_face": 68,
+      "split_domain": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "audit_checkpoint": "/workspace/scratch/e9195aa3637a/midsurface-face-group82-normal-grid73-01/point-checkpoint",
+      "transition_side": "right",
+      "transition_r_nodes": 13,
+      "transition_seed": [],
+      "partition_refine_from": "/workspace/scratch/e9195aa3637a/midsurface-face-group82-partition68-03",
+      "stop_after_points": false,
+      "trace_points": false,
+      "stop_after_new_points": null,
+      "stop_after_balance": false
+    },
+    "result.json": {
+      "status": "completed",
+      "returncode": 0,
+      "seconds": 71.32856620300299,
+      "peak_tree_rss_bytes": 189550592
+    },
+    "observation": {
+      "status": "regions_audited",
+      "source_domain": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "sides": [
+        1
+      ],
+      "selected_original_face": 68,
+      "initial_points": 5129,
+      "reused_points": 1306,
+      "solved_points": 50,
+      "patches": [
+        {
+          "side": 1,
+          "status": "support_unaccepted",
+          "support_audit": {
+            "interior": {
+              "samples": 961,
+              "maximum_balance_error": 2.5524002321808403e-05,
+              "above_tolerance": 0,
+              "outside_count": 0
+            },
+            "boundary": {
+              "samples": 404,
+              "maximum_balance_error": 7.374194053944017e-05,
+              "above_tolerance": 0,
+              "outside_count": 0
+            },
+            "local_cells": {
+              "samples": 3672,
+              "maximum_balance_error": 0.0001989451125118391,
+              "above_tolerance": 4,
+              "outside_count": 0
+            }
+          }
+        }
+      ],
+      "original_brep_identical": true,
+      "seconds": 70.43714444900252,
+      "scope": "Explicit original parameter region only; no whole-source or whole-duct acceptance"
+    }
+  }
+}

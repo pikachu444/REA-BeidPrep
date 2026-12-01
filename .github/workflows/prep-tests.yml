@@ -40,7 +40,7 @@ jobs:
         run: |
           "$MEDIAL_CAD_PYTHON" -m pip install 'pytest>=8,<9'
           "$MEDIAL_CAD_PYTHON" -c 'import OCC.Core.BRepPrimAPI, numpy, scipy'
-          "$MEDIAL_CAD_PYTHON" -m pytest -q -ra tests/reconstruction/cad/test_freeform.py tests/reconstruction/cad/test_fit_checkpoint.py tests/reconstruction/cad/test_thickness.py tests/reconstruction/cad/test_midsurface.py tests/reconstruction/cad/test_curved_junctions.py tests/reconstruction/cad/test_face_groups.py tests/reconstruction/cad/test_normal_medial.py
+          "$MEDIAL_CAD_PYTHON" -m pytest -q -ra tests/reconstruction/cad/test_freeform.py tests/reconstruction/cad/test_fit_checkpoint.py tests/reconstruction/cad/test_thickness.py tests/reconstruction/cad/test_midsurface.py tests/reconstruction/cad/test_curved_junctions.py tests/reconstruction/cad/test_face_groups.py tests/reconstruction/cad/test_normal_medial.py tests/reconstruction/cad/test_transition_patches.py
 
   document:
     strategy:
@@ -211,6 +211,13 @@ jobs:
         run: xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q tests/test_first_mesh_camera.py
       - name: Build the independent native meshing kernel
         run: python scripts/reconstruction/build_native.py --if-needed
+      - name: Separate fibre failure reference keeps calibration and mapped orientations
+        run: >-
+          xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q
+          tests/reconstruction/fibre/test_failure_reference.py
+          tests/reconstruction/fibre/test_failure_reference_ui.py
+          tests/reconstruction/fibre/test_storage_export.py
+          tests/reconstruction/fibre/test_fibre_ui.py
       - name: CAD mesh jobs, quality warnings, cancellation and comparison reporting
         # CAD job tests use protocol fixtures; real Netgen integrations remain
         # in the dedicated runtime workflow. Only those optional cases skip here.
@@ -218,6 +225,7 @@ jobs:
         run: >-
           xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q -ra
           tests/reconstruction/test_cad_mesh_quality.py
+          tests/reconstruction/test_cad_volume_quality.py
           tests/reconstruction/test_cad_mesh_job.py
           tests/reconstruction/test_cad_mesh_failures.py
           tests/reconstruction/test_cad_mesh_failure_ui.py
@@ -236,6 +244,7 @@ jobs:
           tests/reconstruction/test_complex_mesh_comparison_report.py
           tests/reconstruction/test_complex_mesh_runtime.py
           tests/reconstruction/test_mesh_checkpoint.py
+          tests/reconstruction/test_mesh_checkpoint_content.py
           tests/reconstruction/test_complex_mesh_session_check.py
       - name: Image response integrity and read-policy regression
         run: xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q tests/reconstruction/automation/test_policy.py tests/reconstruction/automation/test_security_review.py tests/reconstruction/automation/test_view_capture_independent_review.py

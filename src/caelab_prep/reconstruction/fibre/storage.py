@@ -66,6 +66,8 @@ def request_from_record(record):
     data["profile"] = tuple(
         (float(w), np.asarray(a, float)) for w, a in data.get("profile", ())
     )
+    if data.get("failure_reference_spectrum") is not None:
+        data["failure_reference_spectrum"] = tuple(data["failure_reference_spectrum"])
     result = CalibrationRequest(**data)
     result.validate()
     return result

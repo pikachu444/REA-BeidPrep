@@ -291,20 +291,35 @@ def worker(request):
             u,v,cache=MedialPointCheckpoint(directory,fingerprint).load()
             faces=_faces(shape);anchor=faces[fingerprint['pair_indices'][0]]
             surface=BRep_Tool.Surface(anchor);u0,u1,v0,v1=fingerprint['parameter_bounds'][2]
-            originals=np.array([[list(surface.Value(float(u0+x*(u1-u0)),float(v0+y*(v1-v0))).Coord()) for y in v] for x in u])
-            points=np.array([[cache[float(x),float(y)][0] for y in v] for x in u])
+            if fingerprint.get('source_parameterization')=='original_trim_coons':
+                from caelab_prep.reconstruction.cad.trimmed_grid import OriginalTrimGrid
+                from caelab_prep.reconstruction.cad.fit_checkpoint import point_fingerprint
+                groups=tuple(tuple(faces[i] for i in side) for side in fingerprint['support_group_indices'])
+                current=point_fingerprint(shape,anchor,faces[fingerprint['pair_indices'][1]],fingerprint['point_tolerance'],
+                    fingerprint['parameter_bounds'],input_sha256=fingerprint['input_file_sha256'],support_groups=groups,
+                    group_point_method=fingerprint['group_point_method'])
+                if current!=fingerprint:raise ValueError('The saved source parameterization requires its original algorithm snapshot')
+                parameterization=OriginalTrimGrid(anchor)
+            else:parameterization=lambda x,y:(float(u0+x*(u1-u0)),float(v0+y*(v1-v0)))
+            source_uv=np.array([[parameterization(float(x),float(y)) for y in v] for x in u])
+            originals=np.array([[list(surface.Value(*uv).Coord()) for uv in row] for row in source_uv])
+            points=np.full((len(u),len(v),3),np.nan)
+            for i,x in enumerate(u):
+                for j,y in enumerate(v):
+                    if (float(x),float(y)) in cache:points[i,j]=cache[float(x),float(y)][0]
             groups=fingerprint['support_group_indices'];projectors=[FaceGroupProjector([faces[i] for i in side]) for side in groups]
             jumps=[]
             for axis in (0,1):
                 source_lengths=np.linalg.norm(np.diff(originals,axis=axis),axis=2)
                 middle_lengths=np.linalg.norm(np.diff(points,axis=axis),axis=2)
                 ratio=middle_lengths/np.maximum(source_lengths,1e-12)
-                for flat in np.argsort(ratio.ravel())[-4:][::-1]:
+                available=np.flatnonzero(np.isfinite(ratio.ravel()))
+                for flat in available[np.argsort(ratio.ravel()[available])[-4:][::-1]]:
                     index=list(map(int,np.unravel_index(flat,ratio.shape)));other=index.copy();other[axis]+=1
                     record=dict(axis=axis,index=index,other=other,anchor_distance=float(source_lengths[tuple(index)]),
                                 middle_distance=float(middle_lengths[tuple(index)]),ratio=float(ratio[tuple(index)]),nodes=[])
                     for node in (index,other):
-                        xyz=points[tuple(node)];uv=[float(u0+u[node[0]]*(u1-u0)),float(v0+v[node[1]]*(v1-v0))]
+                        xyz=points[tuple(node)];uv=source_uv[tuple(node)].tolist()
                         vertex=BRepBuilderAPI_MakeVertex(gp_Pnt(*xyz)).Vertex();nearest=[]
                         for side in groups:
                             distances=[]
@@ -318,6 +333,8 @@ def worker(request):
                     jumps.append(record)
             np.savez_compressed(folder/'point-grid.npz',u_values=u,v_values=v,source_positions=originals,medial_points=points)
             save(folder/'continuity-result.json',dict(grid=[len(u),len(v)],groups=groups,jumps=jumps,
+                 solved_points=len(cache),missing_points=len(u)*len(v)-len(cache),
+                 source_parameterization=fingerprint.get('source_parameterization','affine_original_uv'),
                  limitation='Largest sampled neighbour displacement ratios and independently recomputed per-face native distances; no new point fitting'))
             save(folder/'worker-result.json',dict(status='completed',seconds=time.monotonic()-started,
                  python=sys.version,pythonocc=OCC.VERSION,numpy=np.__version__))
@@ -607,7 +624,7 @@ def execute(args):
          diff=subprocess.check_output(['git','diff'],cwd=ROOT,text=True)))
     (folder/Path(__file__).name).write_bytes(Path(__file__).read_bytes())
     snapshot=folder/'product-snapshot';snapshot.mkdir()
-    for name in ('midsurface.py','freeform.py','curved_junctions.py','face_groups.py'):
+    for name in ('midsurface.py','freeform.py','curved_junctions.py','face_groups.py','fit_checkpoint.py','normal_medial.py','trimmed_grid.py','rays.py'):
         path=ROOT/'src/caelab_prep/reconstruction/cad'/name
         if path.exists():(snapshot/name).write_bytes(path.read_bytes())
     env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONNOUSERSITE='1')

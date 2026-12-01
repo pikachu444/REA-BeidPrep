@@ -235,6 +235,7 @@ def _worker(folder):
         segmentsperedge=request["segmentsperedge"],
         curvaturesafety=request["curvaturesafety"],
         facethreads=request["threads"],
+        nthreads=request["threads"],
     )
     if request["dimension"] == 2:
         parameters["perfstepsend"] = MeshingStep.MESHSURFACE
@@ -252,6 +253,12 @@ def _worker(folder):
             (folder / "failure.json").write_text(json.dumps(failure, indent=2), encoding="utf8")
         raise
     reference, uv_rows = read_netgen_mesh(generated, topology)
+    volume_optimization = None
+    if request["dimension"] == 3:
+        from caelab_prep.reconstruction.cad_volume_quality import improve_volume_mesh
+
+        reference, uv_rows, volume_optimization = improve_volume_mesh(
+            generated, topology, reference, uv_rows, parameters)
     arrays, face_diagnostics = CadSurfaceConverter(topology, plan).convert(reference, uv_rows)
     thickness_report = None
     if request.get("thickness_field") is not None:
@@ -296,6 +303,7 @@ def _worker(folder):
         "surface_mode": request.get("surface_mode", "tri-only"),
         "face_diagnostics": face_diagnostics,
         "feature_boundary_sizing": feature_sizing,
+        "volume_optimization": volume_optimization,
         "thickness_mapping": thickness_report,
         "remaining_triangle_count": len(arrays["triangles"]),
     }

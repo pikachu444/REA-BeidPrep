@@ -42,6 +42,20 @@ python scripts/reconstruction/mesh_checkpoint.py restore /path/to/mesh-checkpoin
 
 같은 `inspect`/`restore` 명령이 **후속 개발용 continuation 압축본**도 구분해 읽습니다. 이 형식은 파일을 `original/`에 그대로 복원하고 각 파일의 크기·내용을 대조합니다. 비교용 `render/`를 만들거나 측정 당시 절대 경로·시간을 바꾸지 않습니다. 자동으로 메셔·솔버·보존 스크립트를 실행하지도 않습니다. `recovery.json`에서 형식·revision·주의사항을 확인한 뒤, `original/` 아래의 완전한 후보 폴더를 앱의 해당 열기 메뉴로 선택하거나 각 보고서의 배열 재표시 명령에 복원 위치를 지정하십시오. 과거 revision1–3의 동일한 인덱스 형식도 읽을 수 있습니다.
 
+서로 다른 경로에 같은 바이트가 반복되는 continuation은 `compact`로 저장 형식 v2로 바꿀 수 있습니다. 파일을 삭제하거나 측정 기록을 갱신하지 않고, 동일 SHA-256의 내용만 한 번 저장합니다. 원래 `checkpoint.json`도 정확한 바이트로 보존하며 복원 시 `original/checkpoint.json`으로 나옵니다. 각 경로는 **독립된 일반 파일**로 복원되므로 한 사본을 편집해도 다른 경로는 바뀌지 않습니다. 파일 권한은 입력 ZIP에 기록된 일반 권한 비트를 그대로 복원합니다. 과거 ZIP이 보존하지 않은 원래 호스트의 실행 권한을 추정하지 않습니다.
+
+```bash
+python scripts/reconstruction/mesh_checkpoint.py compact /path/to/continuation-v1.zip \
+  --output /path/to/continuation-v2.zip --max-mib 2048 --max-archive-mib 512
+python scripts/reconstruction/mesh_checkpoint.py inspect /path/to/continuation-v2.zip --max-mib 2048
+python scripts/reconstruction/mesh_checkpoint.py restore /path/to/continuation-v2.zip \
+  --destination /path/to/new-continuation --max-mib 2048
+```
+
+`--max-mib` 기본값은 기존과 같은 1024이며, v2에서도 모든 경로를 펼친 **논리 복원 용량**에 적용합니다. 고유 내용만 합해 한도를 우회하지 않습니다. `--max-archive-mib`는 선택적인 압축 파일 크기 제한입니다. 변환은 중복 원본까지 전부 읽어 검사하고, 완성된 임시 ZIP의 모든 blob과 원래 인덱스를 다시 대조한 후 새 파일로 게시합니다. 기존 입력·출력을 덮어쓰지 않으며, 이미 v2인 입력은 검증한 뒤 바이트 그대로 새 경로에 복사합니다. 형식 v1의 기존 `pack`·`inspect`·`restore`도 계속 지원합니다. 로컬 변환 성공은 원격 보관 성공을 뜻하지 않습니다.
+
+파일 권한의 정확한 복원과 v2 변환·복원 회귀는 Linux/POSIX에서 확인했습니다. Windows의 `chmod`는 POSIX 실행 권한 등을 같은 의미로 보존하지 않으므로 동일한 권한 비트를 보장하지 않습니다. Windows에서의 읽기 전용 파일 descriptor 동기화와 하드링크를 이용한 새 ZIP 게시 호환성도 교차 CI로 추가 확인해야 합니다. 이번 Linux 백업 검증을 Windows 전체 지원으로 확대하지 않습니다.
+
 실제 revision4를 새 폴더에 복원해3,822개 파일을 전량 확인했습니다. 복원된 V6 Tet/Hex 배열만으로 절단 그림과 품질 분포를 다시 만들었고, 기존 두 PNG와 파일 내용이 같았습니다. 이 확인에서 CAD 메싱·Tet→Hex 변환·솔버 계산은 실행하지 않았습니다.
 
 ```bash

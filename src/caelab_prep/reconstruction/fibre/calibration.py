@@ -36,6 +36,23 @@ MATRICES = (
 WEIGHT_PERCENT = (10, 15, 20, 25, 30, 35, 40, 50)
 
 
+def _reference_reasons(request):
+    reasons = []
+    if request.profile:
+        reasons.append("Specimen profile is user-supplied; no vendor specimen lookup was used.")
+    elif request.failure_reference_spectrum is None:
+        reasons.append(
+            "Alignment cap and failure-reference orientation use the fitted state; no specimen profile was supplied."
+        )
+    else:
+        reasons.append("Alignment cap uses the fitted state; no specimen profile was supplied.")
+    if request.failure_reference_spectrum is not None:
+        reasons.append(
+            "Failure conversion uses a separately supplied principal orientation spectrum; the elastic fit and mapped orientations are unchanged."
+        )
+    return reasons
+
+
 @dataclass(frozen=True)
 class CalibrationRequest:
     name: str
@@ -59,8 +76,32 @@ class CalibrationRequest:
     fit_matrix_modulus: bool = False
     thickness_alignment: float = 0.03
     offaxis_yield_factor: float = 1.0
+    # Optional independently sourced reference state for total-to-plastic
+    # failure-strain conversion. The ordered principal values do not replace
+    # the specimen layers used by the elastic fit, its cap, or mapped tensors.
+    failure_reference_spectrum: tuple[float, float, float] | None = None
+    failure_reference_source: str = ""
+
+    def _failure_reference_values(self):
+        if not isinstance(self.failure_reference_source, str):
+            raise ValueError("Failure reference source must be text")
+        if self.failure_reference_spectrum is None:
+            if self.failure_reference_source.strip():
+                raise ValueError("A failure reference source needs its orientation spectrum")
+            return None
+        values = np.asarray(self.failure_reference_spectrum, dtype=float)
+        if (values.shape != (3,) or not np.isfinite(values).all()
+                or np.any(values < 0) or np.any(np.diff(values) > 0)
+                or not np.isclose(values.sum(), 1., rtol=0., atol=1e-10)):
+            raise ValueError(
+                "Failure reference needs three descending, nonnegative, finite principal values summing to one"
+            )
+        if not self.failure_reference_source.strip():
+            raise ValueError("An explicit failure reference needs its source")
+        return values.copy()
 
     def validate(self):
+        self._failure_reference_values()
         if not self.name.strip():
             raise ValueError("material name is required")
         if self.matrix_name not in MATRICES:
@@ -151,6 +192,21 @@ class CalibratedMaterial:
     alignment_cap: float
     specimen_anisotropy: float
 
+    def with_failure_reference(self, spectrum=None, *, source=""):
+        """Change only the explicit failure reference, retaining the fitted law.
+
+        Passing no spectrum restores the existing specimen-profile/fitted-state
+        convention. This operation performs no fitting or orientation mapping.
+        """
+        request = replace(self.request,
+                          failure_reference_spectrum=None if spectrum is None else tuple(spectrum),
+                          failure_reference_source=source)
+        request._failure_reference_values()
+        previous = _reference_reasons(self.request)
+        reasons = tuple(r for r in self.reasons if r not in previous)
+        return replace(self, request=request,
+                       reasons=reasons + tuple(_reference_reasons(request)))
+
     def predicted_curve(self, angle):
         if angle not in (0, 45, 90):
             raise ValueError("direction must be 0,45 or 90 degrees")
@@ -221,12 +277,19 @@ class CalibratedMaterial:
             progress(len(axes.values), len(axes.values))
         if check_cancelled:
             check_cancelled()
-        if self.request.profile:
+        reference_lam = self.request._failure_reference_values()
+        if reference_lam is not None:
+            reference_basis = "explicit_principal_spectrum"
+            reference_source = self.request.failure_reference_source
+        elif self.request.profile:
             # Profiles share the specimen coordinate frame used in calibration.
             # Average tensors before finding principal values: averaging each
             # layer's ordered values would erase transverse layers (equal 0/90
             # layers would incorrectly look like one fully aligned layer).
             reference_tensor = sum(w * np.asarray(tensor, float) for w, tensor in self.request.profile)
+            reference_lam = np.linalg.eigvalsh(reference_tensor)[::-1]
+            reference_basis = "mean_global_specimen_tensor"
+            reference_source = self.request.profile_source
         else:
             core = self.candidate.core_fraction
             reference_a11 = (1 - core) * self.candidate.alignment + core * 0.15
@@ -235,7 +298,9 @@ class CalibratedMaterial:
                  1 - reference_a11 - self.request.thickness_alignment,
                  self.request.thickness_alignment]
             )
-        reference_lam = np.linalg.eigvalsh(reference_tensor)[::-1]
+            reference_lam = np.linalg.eigvalsh(reference_tensor)[::-1]
+            reference_basis = "fitted_skin_core_mean_tensor"
+            reference_source = "Fitted specimen state; no measured specimen profile was supplied."
         reference_a11 = float(reference_lam[0])
         reference_material = constants_from_stiffness(
             oriented_stiffness(self.ud_stiffness, np.diag(reference_lam)), self.density
@@ -261,11 +326,8 @@ class CalibratedMaterial:
             "failure_model": "Seven 15-degree samples; measured 45-degree total strain multiplied by 0.696, otherwise smaller-endpoint fallback; Hill-equivalent plastic strain floor 0.001; anisotropy-weighted transfer. No family database used.",
             "failure_reference_alignment": float(reference_a11),
             "failure_reference_spectrum": reference_lam.tolist(),
-            "failure_reference_source": (
-                self.request.profile_source
-                if self.request.profile
-                else "Fitted specimen state; no measured specimen profile was supplied."
-            ),
+            "failure_reference_basis": reference_basis,
+            "failure_reference_source": reference_source,
             "axes": axes.axes,
             "capped_indices": tuple(capped),
             "anisotropy_weights": np.array(anisotropy_weights),
@@ -501,14 +563,7 @@ def calibrate(request):
             "Recycled fibre variability remains outside the deterministic fit."
         )
         minor += 1
-    if request.profile:
-        reasons.append(
-            "Specimen profile is user-supplied; no vendor specimen lookup was used."
-        )
-    else:
-        reasons.append(
-            "Alignment cap and failure-reference orientation use the fitted state; no specimen profile was supplied."
-        )
+    reasons.extend(_reference_reasons(request))
     from .directional_hardening import trimmed_master
 
     master = trimmed_master(curves[0], observed[0])

@@ -1,0 +1,62 @@
+{
+  "scope": "Two local patches around one original-face transition only; not whole face82 or whole duct coverage",
+  "source_face": 82,
+  "source_sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+  "saved_brep_sha256": "7be297fc501483d581953965db84e39645b8e705df1617b9fe731b43fdfc54fd",
+  "local_result": {
+    "status": "local_candidate",
+    "source_parameter_domain": [
+      0.6979166666666666,
+      0.8020833333333333,
+      0.041666666666666664,
+      0.20833333333333331
+    ],
+    "split_face": 68,
+    "patch_nodes": [
+      13,
+      7
+    ],
+    "seam_rows": 7,
+    "shared_curve_samples": 201,
+    "maximum_shared_curve_gap": 0.0,
+    "topology": {
+      "face_count": 2,
+      "unique_edge_count": 7,
+      "edge_counts": {
+        "boundary": 6,
+        "two_face_interface": 1,
+        "branch_interface": 0
+      },
+      "edge_lengths": {
+        "boundary": 8.939652771546392,
+        "two_face_interface": 2.474294552477362,
+        "branch_interface": 0.0
+      },
+      "components_by_shared_edges": 1,
+      "limitation": "Face partition can differ while geometry agrees. Shared-edge connectivity is measured, not inferred from coincidence."
+    },
+    "area": 4.714822064532699,
+    "valid": true,
+    "final_audit": {
+      "interior": {
+        "samples": 5202,
+        "maximum_balance_error": 3.495538322495495e-05,
+        "above_tolerance": 0,
+        "outside_count": 0
+      },
+      "boundary": {
+        "samples": 808,
+        "maximum_balance_error": 3.519999818135666e-05,
+        "above_tolerance": 0,
+        "outside_count": 0
+      }
+    },
+    "seed_points": 3723,
+    "reused_seed_points": 14,
+    "new_solved_points": 202,
+    "original_brep_identical": true,
+    "seconds": 176.70834725899476,
+    "scope": "Two local patches around one original-face transition only; not whole face82 or whole duct coverage"
+  },
+  "display": "Native saved BREP surface/edge samples, no refitting or CAD changes"
+}

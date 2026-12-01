@@ -45,6 +45,7 @@ def test_surface_hole_and_full_face_tags(cad_sources):
 
 def test_multiple_solid_regions_and_positive_volume(cad_sources):
     mesh=mesh_cad(cad_sources/'bodies.step',size=.6,dimension=3)
+    assert mesh.report['parameters']['nthreads'] == 1
     assert mesh.report['solid_count']==2 and set(mesh.body_ids)=={0,1}
     assert mesh.report['face_count']==12 and set(mesh.face_ids)==set(range(12))
     assert mesh.report['mesh_volume']==pytest.approx(10,abs=1e-10)
