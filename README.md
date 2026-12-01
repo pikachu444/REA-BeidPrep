@@ -15,7 +15,8 @@ CAD에서 메시를 만들고, 재료·하중·접촉을 지정해 OpenRadioss/O
 | 어떤 메시 옵션을 골라야 하나요? | [실제 메시 이미지와 성능 비교](docs/meshing-options.md) |
 | 엔진·가전·전자제품처럼 복잡한 CAD도 비교했나요? | [10종 × 9경로의 실제 비교](docs/complex-meshing-comparison.md), [전체 조립체 비교](docs/assembly-meshing-comparison.md) |
 | 큰 모델에서 속도·메모리는 어떤가요? | [실측 성능과 남은 최적화](docs/meshing-performance.md) |
-| 실제 큰 메시를 앱에서 저장하고 다시 열 수 있나요? | [엔진 블록·전체 케이스 15.6만/47.6만 Tet의 전체 작업 실측](docs/complex-mesh-session-check.md) |
+| 저장한 CAD 메시를 어떻게 다시 여나요? | [Netgen 저장 패키지 열기·교체와 실제 메뉴 경로 검증](docs/saved-cad-mesh-recovery.md) |
+| 큰 메시의 앱 작업 비용은 측정했나요? | [엔진 블록·전체 케이스의 기존 실측](docs/complex-mesh-session-check.md): 저장 배열을 후보 창에 복원한 경로 |
 | 복잡한 중립면은 어디까지 되나요? | [공개 덕트의 중립면·두께 확인](docs/complex-midsurface-check.md) |
 | 복잡한 형상에서 메시가 안 만들어지면? | [형상별 설정과 실패 해결 방법](docs/meshing-guidance.md) |
 | 프로그램에서 어떻게 작업하나요? | [모델 편집·메시·저장 사용법](docs/usage.md) |
@@ -65,13 +66,21 @@ CAD·메시 엔진은 **Tools → CAD and meshing runtime setup**에서 설치�
 
 생성시간·품질·요소 배치는 형상과 설정에 따라 달라집니다. [비교 문서](docs/meshing-options.md)에서 같은 입력을 사용한 그림과 수치를 함께 보실 수 있습니다.
 
-## Hex와 저장한 생성 결과 사용
+### 저장한 Netgen CAD 메시 다시 열기
+
+CAD 메시 창의 **Save mesh and source…**는 선택한 폴더 아래에 새 패키지 폴더를 만듭니다. `archive.json`, `report.json`, `mesh.npz`, `source.*`를 함께 보관하십시오. **Mesh → CAD analysis mesh · surface / solid… → Open saved mesh…**에서 `archive.json` 또는 `report.json`을 선택하면 폴더를 옮겼어도 저장된 좌표·요소·CAD 소유 관계를 읽으며, 메시를 다시 생성하지 않습니다.
+
+`archive.json`이 없는 구버전 패키지도 `report.json`·`mesh.npz`·`source.*`가 있으면 열 수 있습니다. 이 경우 원래 생성 옵션은 알 수 없다고 표시합니다. 화면의 설정값은 새로 생성할 때 사용할 값이며 과거 옵션을 복원한 것으로 보시면 안 됩니다.
+
+같은 CAD 범위에 이미 메시가 있으면 교체 대상과 참조를 확인하고 **Use saved mesh to replace**를 선택한 뒤 **Adopt all regions**로 적용합니다. 취소하면 기존 모델을 유지하며, 중복 메시를 자동으로 추가하지 않습니다. 원본 CAD는 덮어쓰지 않습니다. [저장 패키지 사용법과 검증 범위](docs/saved-cad-mesh-recovery.md)에서 실제 메뉴 진입과 파일 선택, 이동한 패키지, 프로젝트 재열기를 확인할 수 있습니다.
+
+## Hex 생성과 저장 후보 열기
 
 메시 생성 창의 **스윕 Hex8**와 **회전 다중 블록 스윕**은 준비된 블록 또는 축대칭 형상 조건이 필요합니다. 임의의 엔진·가전 CAD를 자동으로 순수 Hex로 바꾸는 기능은 아닙니다. 조건을 만족하는 순수 Hex8는 재료와 SOLID 속성을 선택해 채택하고 Undo/Redo·프로젝트 저장·재열기·내보내기를 할 수 있습니다.
 
 **Hybrid Hex-Core**는 Hex/Pyramid/Tet 혼합 경로입니다. **코어 배치 불가 시 순수 Tet4 대체 허용**을 직접 선택해 생성한 순수 Tet4도 채택할 수 있습니다. 현재 Pyramid5가 포함된 결과는 OpenCourant의 물리 응답 검증을 통과하지 못해 native 채택을 차단합니다. 해당 요소를 삭제하거나 다른 요소로 몰래 바꾸지 않습니다.
 
-저장된 후보의 `metadata.json` 또는 `report.json`을 다시 열면 메싱을 반복하지 않고 결과를 회수합니다. 함께 생성된 CAD·MSH·XAO 등 후보 파일을 한 폴더로 보존하면 다른 경로에서도 불러올 수 있습니다. 원본 경로가 없는 과거 Hybrid 기록은 원본 CAD를 지정한 뒤 다시 여십시오. 적용 전 전체 요소와 원본 일치를 확인하고 원본 CAD 덮어쓰기를 막습니다.
+Hex/Gmsh 생성 창에서는 **저장된 후보 열기… / Open saved candidate…**로 해당 후보의 `metadata.json` 또는 `report.json`을 엽니다. 함께 생성된 CAD·MSH·XAO 등 후보 파일을 한 폴더로 보존하면 메싱을 반복하지 않고 다른 경로에서도 불러올 수 있습니다. 이 패키지는 위 Netgen CAD 메시 창의 패키지와 형식·열기 경로가 다릅니다. 원본 경로가 없는 과거 Hybrid 기록은 원본 CAD를 지정한 뒤 다시 여십시오. 적용 전 전체 요소와 원본 일치를 확인하고 원본 CAD 덮어쓰기를 막습니다.
 
 ## 주요 기능
 

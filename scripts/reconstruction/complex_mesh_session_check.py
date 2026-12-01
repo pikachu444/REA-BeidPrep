@@ -253,7 +253,7 @@ def open_package_through_ui(window, path, folder, app):
     """Use the production action and a real, visible Qt file dialog."""
     from PySide6.QtCore import QEventLoop, QTimer, Qt
     from PySide6.QtTest import QTest
-    from PySide6.QtWidgets import QFileDialog
+    from PySide6.QtWidgets import QFileDialog, QLineEdit
     window.reconstruction_cad_meshing_action.trigger()
     app.processEvents()
     dialog = window.reconstruction_cad_mesh_dialog
@@ -280,7 +280,14 @@ def open_package_through_ui(window, path, folder, app):
             # before that update can clear the filename and leave a modal open.
             QTimer.singleShot(50, choose)
         elif isinstance(picker, QFileDialog):
-            picker.selectFile(str(path))
+            filename = picker.findChild(QLineEdit, "fileNameEdit")
+            if filename is None:
+                selected["error"] = "The Qt file picker has no filename field."
+                picker.reject()
+                return
+            QTest.mouseClick(filename, Qt.MouseButton.LeftButton)
+            filename.selectAll()
+            QTest.keyClicks(filename, str(path))
             selected["screenshot_saved"] = picker.grab().save(str(folder / "file-picker.png"))
             picker.accept()
             if not selected["accepted"]:
