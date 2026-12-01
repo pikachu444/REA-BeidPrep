@@ -173,6 +173,29 @@ def verify_mesh(session, mesh, parts):
             "body_to_part": ownership}
 
 
+def verify_rebound_sources(actual, expected):
+    checked = 0
+    rebound = 0
+    for current, previous in zip(actual["cad_bindings"], expected["cad_bindings"]):
+        if "shape_path" not in current and "shape_path" not in previous:
+            continue
+        path = Path(current.get("shape_path", ""))
+        if not path.is_file() or digest(path) != current["shape_sha256"]:
+            raise ValueError("Reopened CAD source bytes do not match their preserved source identity.")
+        checked += 1
+        rebound += current.get("shape_path") != previous.get("shape_path")
+    return {"verified_source_bindings": checked, "rebound_source_paths": rebound}
+
+
+def verify_project_reopen(actual, expected):
+    def portable(snapshot):
+        return dict(snapshot, cad_bindings=[{k: v for k, v in binding.items() if k != "shape_path"}
+                                           for binding in snapshot["cad_bindings"]])
+    if portable(actual) != portable(expected):
+        raise ValueError("Fresh-process reopen changed mesh, cards, binding or archived source bytes.")
+    return verify_rebound_sources(actual, expected)
+
+
 def verify_native_readback(actual, expected):
     # Importing a native deck creates a new document/resource namespace. CAD
     # source/body/face references and all physical native records must persist.
@@ -180,10 +203,13 @@ def verify_native_readback(actual, expected):
         if actual[key] != expected[key]:
             raise ValueError(f"Native export readback changed {key}.")
     def bindings(snapshot):
-        return [{k: v for k, v in binding.items() if k != "resource_id"}
+        return [{k: v for k, v in binding.items() if k not in {"resource_id", "shape_path"}}
                 for binding in snapshot["cad_bindings"]]
     if bindings(actual) != bindings(expected):
         raise ValueError("Native export readback changed CAD binding content.")
+    # A native analysis deck retains mesh/ownership and CAD identity comments,
+    # not the project's embedded CAD assets. Source-byte recovery is checked
+    # on .caeprep reopening; a standalone RAD file need not carry those assets.
 
 
 def capture(widget, viewport, target, application):
@@ -225,7 +251,7 @@ def relocated_legacy_package(folder, mesh):
 
 def open_package_through_ui(window, path, folder, app):
     """Use the production action and a real, visible Qt file dialog."""
-    from PySide6.QtCore import QTimer, Qt
+    from PySide6.QtCore import QEventLoop, QTimer, Qt
     from PySide6.QtTest import QTest
     from PySide6.QtWidgets import QFileDialog
     window.reconstruction_cad_meshing_action.trigger()
@@ -233,28 +259,51 @@ def open_package_through_ui(window, path, folder, app):
     dialog = window.reconstruction_cad_mesh_dialog
     selected = {"accepted": False}
     deadline = time.monotonic() + 10
+    initialized_picker = None
+
+    def accepted():
+        selected["accepted"] = True
 
     def choose():
+        nonlocal initialized_picker
         picker = app.activeModalWidget()
-        if isinstance(picker, QFileDialog):
-            picker.setDirectory(str(path.parent))
-            picker.selectFile(str(path))
-            app.processEvents()
-            selected["screenshot_saved"] = picker.grab().save(str(folder / "file-picker.png"))
-            picker.accept()
-            selected["accepted"] = True
-        elif time.monotonic() < deadline:
-            QTimer.singleShot(20, choose)
-        else:
-            selected["error"] = "The real Qt file picker did not appear."
+        if time.monotonic() >= deadline:
+            selected["error"] = "The real Qt file picker did not accept the saved package."
             if picker is not None:
                 picker.reject()
+            return
+        if isinstance(picker, QFileDialog) and picker is not initialized_picker:
+            initialized_picker = picker
+            picker.accepted.connect(accepted)
+            picker.setDirectory(str(path.parent))
+            # QFileSystemModel loads the directory asynchronously. Selecting
+            # before that update can clear the filename and leave a modal open.
+            QTimer.singleShot(50, choose)
+        elif isinstance(picker, QFileDialog):
+            picker.selectFile(str(path))
+            selected["screenshot_saved"] = picker.grab().save(str(folder / "file-picker.png"))
+            picker.accept()
+            if not selected["accepted"]:
+                QTimer.singleShot(20, choose)
+        else:
+            QTimer.singleShot(20, choose)
 
     QTimer.singleShot(20, choose)
     QTest.mouseClick(dialog.open_button, Qt.MouseButton.LeftButton)
-    deadline = time.monotonic() + 90
-    while dialog.task is not None and time.monotonic() < deadline:
-        QTest.qWait(20)
+    if dialog.task is not None:
+        # Use the application's event-loop behavior. Repeated QTest.qWait can
+        # starve the Python worker of the GIL and inflate a large-file timing.
+        loop = QEventLoop()
+        poll = QTimer()
+        poll.timeout.connect(lambda: loop.quit() if dialog.task is None else None)
+        limit = QTimer()
+        limit.setSingleShot(True)
+        limit.timeout.connect(loop.quit)
+        poll.start(20)
+        limit.start(90000)
+        loop.exec()
+        poll.stop()
+        limit.stop()
     if not selected["accepted"] or not selected.get("screenshot_saved"):
         raise RuntimeError(selected.get("error", "The actual file selection was not observed."))
     if dialog.task is not None or dialog.mesh is None:
@@ -299,10 +348,16 @@ def gui_worker(folder, config, stages):
             for field in fields(mesh):
                 if field.name != "report" and not np.array_equal(getattr(mesh, field.name), getattr(dialog.mesh, field.name)):
                     raise ValueError(f"Opening the saved package changed {field.name}.")
+            for name in ("dimension", "coordinate_unit", "face_count", "solid_count", "selected_face_ids",
+                         "cad_bodies", "cad_face_bodies", "cad_face_areas", "cad_body_volumes",
+                         "source_sha256", "thickness_mapping", "edge_count"):
+                if dialog.mesh.report.get(name) != mesh.report.get(name):
+                    raise ValueError(f"Opening the saved package changed CAD metadata: {name}.")
             restored_source = Path(dialog.mesh.report["source_path"])
             if restored_source.parent != package.parent or not restored_source.is_file():
                 raise ValueError("Recovered CAD source was not rebound to the relocated package.")
             row.update(file_picker=selection, restored_source=str(restored_source), all_saved_arrays_unchanged=True,
+                       cad_ownership_and_measures_unchanged=True,
                        completion_callback_injected=False)
         else:
             dialog = CadMeshingDialog(window, source=config["source"], enable_preview=True)
@@ -372,8 +427,7 @@ def reopen_worker(folder, config, stages):
         session = PrepSession()
         session.open_project(str(folder / (config.get("artifact_stem", "v6-engine") + ".caeprep")))
         row["snapshot"] = session_snapshot(session)
-        if row["snapshot"] != expected:
-            raise ValueError("Fresh-process reopen changed mesh, cards, binding or archived source bytes.")
+        row["source_recovery"] = verify_project_reopen(row["snapshot"], expected)
     with stages.step("fresh_process_gui_render") as row:
         from PySide6.QtCore import QSettings
         from PySide6.QtWidgets import QApplication
@@ -524,6 +578,8 @@ def main():
               "source_files_before": before, "workers": []}
     if config.get("through_saved_package"):
         result["scope"] = "Saved CAD Tet arrays and source metadata repackaged in the legacy Save layout; original test input removed and package moved; real menu action, Qt file picker, archive loader, preview/adoption/history, project save, fresh-process reopen and native RAD export/readback. No meshing, solver execution, Windows or native desktop input."
+    if args.reopen_from:
+        result["scope"] = "Only fresh-process reopening of an earlier completed GUI/save batch, CAD source byte checks, rendering and native RAD export/readback. Menu/file-picker loading, adoption, history and project saving belong to the separately linked prior GUI batch and are not repeated here. No meshing or solver execution."
     workers = ("reopen",) if args.reopen_from else ("gui", "reopen")
     if args.reopen_from:
         result["prior_gui_batch"] = {"path": str(previous), "gui_result_sha256": digest(previous / "gui.json"),

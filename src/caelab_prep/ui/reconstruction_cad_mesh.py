@@ -63,6 +63,7 @@ class CadMeshingDialog(NativeDialog):
     def __init__(self,host,*,source=None,enable_preview=True,cad_metadata=None,cad_uid=None):
         super().__init__(host);self.host=host;self.session=host.session;self.mesh=None;self.quality_summary=None;self.task=None;self.cancel_event=threading.Event();self._closing=False
         self._pending_replacement=None;self._replacement_parts={};self._candidate_options=None
+        self._saved_candidate=False;self._saved_replacement_signature=None
         self.generation_id=0;self.generation_state='idle';self._generation_invalidated=False
         self.cad_metadata=deepcopy(cad_metadata or {})
         self.cad_uid=cad_uid
@@ -190,6 +191,8 @@ class CadMeshingDialog(NativeDialog):
         self.generate.setEnabled(self.task is None);self.cancel.setEnabled(self.task is not None)
         self.open_button.setEnabled(self.task is None)
         self.adopt_button.setEnabled(self.mesh is not None and self.task is None and self._stamp()==self.stamp and
+            self._pending_replacement is None and
+            not (self._saved_candidate and self._replacement_parts and self._saved_replacement_signature is None) and
             (self.mesh.report.get('thickness_mapping') or {}).get('adoptable',True))
         self.save_button.setEnabled(self.mesh is not None and self.task is None)
 
@@ -200,6 +203,7 @@ class CadMeshingDialog(NativeDialog):
         active=self.generation_state in {'awaiting_review','running','candidate'}
         if self.task is not None:self.cancel_event.set();self._generation_invalidated=True
         self._pending_replacement=None;self._replacement_parts={};self.replacement_bar.hide()
+        self._saved_candidate=False;self._saved_replacement_signature=None
         self.mesh=None;self._candidate_options=None;self.quality_summary=None;self.quality_warning.clear();self.quality_warning.hide();self.regions.setRowCount(0);self._buttons()
         if active and self.task is None:
             self.status.setText('Mesh controls changed. Generate a new preview before adoption.')
@@ -322,6 +326,7 @@ class CadMeshingDialog(NativeDialog):
         for identity in identities:verify_current_cad_source(self.session,identity,digest)
         if self.cad_uid is None and len({b.get('cad_uid') for b in bindings if b.get('cad_uid')})>1:
             raise ValueError('This source is used by multiple CAD document bodies. Open meshing from the specific CAD body.')
+        if not bindings:return None
         cells=self.session.mesh_view(mutable=True)['cells'];meshed={cell.get('part_id') for cell in cells}
         from ..application.feature_archives import load_feature
         archive=load_feature(self.session,'cad-mesh-sources') or {'data':{}}
@@ -361,16 +366,52 @@ class CadMeshingDialog(NativeDialog):
             'signature':(self._stamp(),str(source),digest,json.dumps(options,sort_keys=True))}
 
     def _cancel_replacement(self):
-        self._pending_replacement=None;self._replacement_parts={};self.replacement_bar.hide()
+        saved=self._pending_replacement is not None and self._pending_replacement.get('saved_candidate')
+        self._pending_replacement=None;self.replacement_bar.hide()
+        if not saved:self._replacement_parts={}
+        self._saved_replacement_signature=None
         self.cancel_event.set()
         self.status.setText('Replacement cancelled. The current mesh and source model are unchanged.')
-        self._set_generation_state('cancelled')
+        self._buttons();self._set_generation_state('cancelled')
 
     def _confirm_replacement(self):
         review=self._pending_replacement
         if review is None:return
+        if review.get('saved_candidate'):
+            try:
+                current=self._existing_replacement(self._saved_mesh_scope())
+                if current is None or current['signature']!=review['signature']:
+                    raise ValueError('The model or source changed after review. Open the saved mesh again.')
+                self._saved_replacement_signature=current['signature']
+                self._pending_replacement=None;self.replacement_bar.hide();self.cancel_event.clear()
+                self._populate();self._buttons();self._set_generation_state('candidate')
+                self.status.setText(self.status.text()+' Reviewed: the saved arrays will replace these existing parts without meshing.')
+            except Exception as exc:
+                self.status.setText(str(exc));self._buttons();self._set_generation_state('stale')
+            return
         self.replacement_bar.hide();self._pending_replacement=None
         self.start(confirmed=review['signature'])
+
+    def _saved_mesh_scope(self):
+        return {'dimension':self.mesh.dimension,
+                'face_ids':self.mesh.report['selected_face_ids'] if self.mesh.dimension==2 else None}
+
+    def _review_saved_replacement(self,review):
+        """Review the existing native scope while retaining the saved arrays."""
+        self._replacement_parts=review['parts'];self._saved_replacement_signature=None
+        self._pending_replacement=dict(review,saved_candidate=True)
+        blockers=[QSignalBlocker(self.operation),QSignalBlocker(self.grouping)]
+        try:
+            self.operation.setCurrentIndex(self.operation.findData('replace'))
+            if self.grouping.findData('existing')<0:self.grouping.addItem('Preserve existing CAD parts','existing')
+            self.grouping.setCurrentIndex(self.grouping.findData('existing'))
+        finally:del blockers
+        self.replace_confirm.setText('Use saved mesh to replace')
+        self.replacement_note.setText(f"Existing mesh: {review['check']['element_count']:,} elements in "
+            +', '.join(f'PART {pid} / faces {faces}' for pid,faces in review['parts'].items())
+            +'. Review replacement with the saved mesh. Existing PART assignments and references are checked; no mesh will be generated.'
+            +review['boundary_note'])
+        self.replacement_bar.show()
 
     def start(self, *, confirmed=None):
         try:
@@ -379,6 +420,7 @@ class CadMeshingDialog(NativeDialog):
                 self.quality_summary=None;self._show_quality()
                 self.generation_id+=1;self._generation_invalidated=False
                 self._pending_replacement=None;self.replacement_bar.hide()
+                self._saved_candidate=False;self._saved_replacement_signature=None
             if getattr(self.host,'_busy',False) or self.host.file_edits.has_draft() or self.host.modeling.active:
                 raise ValueError('Finish the active model operation before CAD meshing.')
             options=self._options();review=self._existing_replacement(options)
@@ -426,16 +468,20 @@ class CadMeshingDialog(NativeDialog):
             self.status.setText('The model changed while preparing the mesh. Open or generate it again before adoption.');self._buttons();self._set_generation_state('stale');return
         previous=self._candidate_state() if loading else None
         self.mesh=result.mesh if loading else result
+        self._saved_candidate=loading;self._saved_replacement_signature=None
         self._candidate_options=deepcopy(result.options if loading else getattr(task,'options',None))
         self.quality_summary=getattr(task,'quality_summary',None)
         try:
-            if loading:self._restore_archive_controls(result);self.stamp=task.stamp
+            if loading:
+                self._restore_archive_controls(result);self.stamp=task.stamp
+                review=self._existing_replacement(self._saved_mesh_scope())
+                if review is not None:self._review_saved_replacement(review)
             self._show_quality();self._populate();self._display()
         except Exception as exc:
             if loading:self._restore_candidate_state(previous)
             else:self.mesh=None;self._candidate_options=None;self.quality_summary=None;self._show_quality()
             self.status.setText(str(exc));self._buttons();self._set_generation_state('failed');return
-        self._buttons();self._set_generation_state('candidate')
+        self._buttons();self._set_generation_state('awaiting_review' if self._pending_replacement is not None else 'candidate')
 
     def _candidate_state(self):
         # Only small UI state is copied; the previous large arrays remain owned
@@ -447,7 +493,8 @@ class CadMeshingDialog(NativeDialog):
             getter,setter=('text','setText') if isinstance(control,QLineEdit) else ('currentIndex','setCurrentIndex') if isinstance(control,QComboBox) else ('isChecked','setChecked') if isinstance(control,QCheckBox) else ('value','setValue')
             controls.append((control,setter,getattr(control,getter)()))
         attributes={key:getattr(self,key,None) for key in ('mesh','quality_summary','_candidate_options','stamp',
-            'cad_uid','cad_metadata','_operation_dimension','_operations_by_dimension','_pending_replacement','_replacement_parts')}
+            'cad_uid','cad_metadata','_operation_dimension','_operations_by_dimension','_pending_replacement','_replacement_parts',
+            '_saved_candidate','_saved_replacement_signature')}
         choices=[[self.regions.cellWidget(row,col).currentData() for col in (2,3,4)] for row in range(self.regions.rowCount())]
         return controls,attributes,choices,self.replacement_bar.isVisible()
 
@@ -589,7 +636,7 @@ class CadMeshingDialog(NativeDialog):
         if mesh.report.get('preserved_edge_partitions'):
             self.status.setText(self.status.text()+f" Preserved {len(mesh.report['preserved_edge_partitions'])} existing CAD interface edge partitions.")
         if self._candidate_options is None:
-            self.status.setText(self.status.text()+' Original generation settings were not recorded. The controls are for a new run; no generation recipe will be invented.')
+            self.status.setText(self.status.text()+' Original generation settings were not recorded. These controls apply only when generating a new mesh.')
 
     def _display(self):
         if self.viewport is None:return
@@ -603,6 +650,11 @@ class CadMeshingDialog(NativeDialog):
     def adopt(self):
         try:
             if self.mesh is None or self._stamp()!=self.stamp:raise ValueError('Generate a current mesh before adoption.')
+            if self._saved_candidate:
+                review=self._existing_replacement(self._saved_mesh_scope())
+                if review is not None and self._saved_replacement_signature!=review['signature']:
+                    self._review_saved_replacement(review);self._populate();self._buttons();self._set_generation_state('awaiting_review')
+                    raise ValueError('This CAD source already has a mesh. Review Use saved mesh to replace, or cancel.')
             if self._replacement_parts and self.operation.currentData()=='append':
                 raise ValueError('This source already has a mesh. Use the reviewed replacement operation before adoption.')
             if not (self.mesh.report.get('thickness_mapping') or {}).get('adoptable',True):raise ValueError('Complete the CAD thickness sample coverage before adopting this analysis mesh.')
@@ -620,6 +672,8 @@ class CadMeshingDialog(NativeDialog):
             existing_bindings=model_bindings(self.session)
             for row,(name,blocks,body,faces) in enumerate(self._parts):
                 binding={'body_id':body,'shape_path':self.mesh.report['source_path'],'shape_sha256':self.mesh.report['source_sha256'],'length_unit':source_unit}
+                if self.mesh.report.get('source_original_path') is not None:
+                    binding['source_original_path']=self.mesh.report['source_original_path']
                 if self.cad_uid is not None:
                     binding['cad_uid'] = self.cad_uid
                 elif self.operation.currentData() in {'replace','fill'}:

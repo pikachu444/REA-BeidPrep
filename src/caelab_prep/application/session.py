@@ -2185,6 +2185,17 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
             return result
 
     def _protected(self, target: Path) -> bool:
+        # Old native projects could contain CAD bindings while omitting their
+        # input paths from source_paths. Check those records at the common write
+        # boundary, before either a direct API save or an export can overwrite
+        # them. This reads metadata only; it never extracts or reparses CAD.
+        from ..reconstruction.cad_bindings import recorded_source_paths
+        try:
+            sources = recorded_source_paths(self)
+        except (ValueError, TypeError, KeyError) as exc:
+            raise PrepError('invalid_cad_binding', 'Repair unreadable CAD source bindings before writing files.',
+                            {'reason': str(exc)}) from exc
+        self._source_paths = self._source_paths | sources
         return str(target.resolve()) in self._source_paths or any(
             target.exists() and Path(source).exists() and target.samefile(source) for source in self._source_paths)
 

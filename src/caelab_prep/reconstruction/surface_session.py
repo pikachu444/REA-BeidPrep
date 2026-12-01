@@ -280,7 +280,10 @@ class SurfaceRemesh:
                         mapping = exact_part_face_map(session, old, include_deleted=True)
                         partial[row['part_id']] = (new_faces, mapping)
                         # PART ownership includes the unaffected native faces.
+                        original_path = binding.get('source_original_path')
                         binding = dict(old, shape_path=binding['shape_path'])
+                        if original_path is not None:
+                            binding['source_original_path'] = original_path
                         binding.pop('resource_id', None)
                     else:
                         blocked.append({'part_id': row['part_id'], 'reason': 'Replacement source, faces or body ownership differ; a face subset needs exact current element ancestry and generated face tags.'})
@@ -666,8 +669,10 @@ class SurfaceRemesh:
             for path, digest in candidate._source_hashes:
                 if sha256(Path(path).read_bytes()).hexdigest() != digest:
                     raise PrepError('cad_source_changed', 'The CAD source changed after replacement preparation.')
-            change = session.dispatcher.execute_many(deepcopy(candidate._states), 'Replace selected CAD mesh',
-                additions=candidate._additions, expected_revision=session.document.revision, kind='structure')
+            from .cad_bindings import protect_cad_sources
+            with protect_cad_sources(session, [part.get('cad_binding') for part in candidate.parts]):
+                change = session.dispatcher.execute_many(deepcopy(candidate._states), 'Replace selected CAD mesh',
+                    additions=candidate._additions, expected_revision=session.document.revision, kind='structure')
             candidate.ended = True
             return {'node_ids': candidate.node_ids, 'parts': list(candidate.parts), 'retained_seam_node_ids': candidate.retained_seam_node_ids,
                     'change': change.to_dict() if change else None, 'diagnostics': list(candidate.diagnostics)}

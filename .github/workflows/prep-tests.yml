@@ -23,7 +23,7 @@ jobs:
       - run: python -m pip install -e ".[cad,dev]"
       - run: python -m pytest -q tests/test_portable_packaging.py
       - name: Portable CAD mesh archives on Linux and Windows
-        run: python -m pytest -q tests/reconstruction/test_cad_mesh_archive.py
+        run: python -m pytest -q tests/reconstruction/test_cad_mesh_archive.py tests/reconstruction/test_cad_mesh_source_protection.py
       - run: python -m pytest -q tests/test_structured_geometry.py
       - run: python -m pytest -q tests/test_structured_adoption.py -k mismatched_original
       - name: Surface input, process ownership and Tet10 geometry contracts
