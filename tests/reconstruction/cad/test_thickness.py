@@ -37,6 +37,18 @@ def test_field_interpolation_is_face_local_and_never_extrapolates(fitted):
     assert np.isnan(interpolate_field_uv({**field,'state':'stale_geometry'},0,[uv])[0])
 
 
+def test_stale_uv_hints_fall_back_to_projection_on_the_current_surface(fitted):
+    import copy
+    result,field=fitted
+    stale=copy.copy(result)
+    stale.thickness_samples=[{**sample,'uv':[0.,0.]} for sample in result.thickness_samples]
+    rebuilt=build_thickness_field(stale,field['geometry_sha256'])
+    assert len(rebuilt['samples'])==len(field['samples'])
+    expected=np.array([[*s['position'],s['thickness']] for s in field['samples']])
+    actual=np.array([[*s['position'],s['thickness']] for s in rebuilt['samples']])
+    assert np.allclose(actual,expected,rtol=0,atol=1e-6)
+
+
 def test_display_uses_spatial_values_and_marks_stale_geometry_unknown(fitted,tmp_path):
     from caelab_prep.reconstruction.cad.preview import write_preview
     result,field=fitted

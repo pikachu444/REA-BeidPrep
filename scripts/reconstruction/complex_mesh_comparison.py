@@ -775,7 +775,8 @@ class ComparisonRenderer:
                                  "cut_axis":cut_axis, "cut_value_mm":cut_value,
                                  "projection":"orthographic; all facets; centroid-depth painter ordering"}
         row_count = (len(rows)+2)//3
-        fig, axes = self.plt.subplots(row_count, 3, figsize=(18, 5.7*row_count), squeeze=False, facecolor="#f4f7fb")
+        figure_height = 6.7 if row_count == 1 else 5.7 * row_count
+        fig, axes = self.plt.subplots(row_count, 3, figsize=(18, figure_height), squeeze=False, facecolor="#f4f7fb")
         for ax in axes.flat:
             ax.set_axis_off()
             ax.set_facecolor("#f4f7fb")
@@ -821,7 +822,8 @@ class ComparisonRenderer:
             footer += "\n빨간 선: 전체 연결 경고 위치(가려진 모서리 포함)"
         footer += "\n모든 facet 유지 · 직교 투영 · 면 중심 깊이 순서의 근사 가시성"
         fig.text(.5,.015,footer,ha="center",fontsize=9)
-        fig.subplots_adjust(left=.015,right=.985,bottom=.13,top=.83 if row_count == 1 else .89,hspace=.42,wspace=.06)
+        fig.subplots_adjust(left=.015,right=.985,bottom=.20 if row_count == 1 else .13,
+                            top=.83 if row_count == 1 else .89,hspace=.42,wspace=.06)
         filename = f"{model.key}-{suffix}.png"
         fig.savefig(self.directory/filename,dpi=145,facecolor=fig.get_facecolor())
         self.plt.close(fig)
@@ -867,7 +869,7 @@ class ComparisonDocument:
         surface=[r for r in attempts if r["method"] in METHODS and r["method"]!="tet" and r["status"]=="generated"]
         hexes=[r for r in attempts if r["method"] not in METHODS and r["status"]=="generated"]
         warnings=[r for r in surface if r.get("boundary_warning")]
-        lines=["## 먼저 확인할 결과", "",
+        lines=["## 최초 비교 결과", "",
                f"**{len(models)}개 복잡 CAD에서 Tet는 {len(tets)}개 모델에 생성됐고, Hex 경로에서 생성된 결과는 {len(hexes)}개였습니다. 표면 메시 {len(surface)}건이 반환됐지만 그중 {len(warnings)}건에는 폐경계 결함이 있습니다.** 생성됐다는 이유만으로 해석에 바로 사용하면 안 됩니다.", ""]
         for row in warnings:
             m=row["metrics"]
@@ -892,8 +894,8 @@ class ComparisonDocument:
     @staticmethod
     def supplementary_results(supplements):
         if not supplements: return []
-        lines=[f"## 검사 보완 후 추가 확인 {len(supplements)}건", "",
-               f"생성 결과의 완전성·품질 검사 보완 뒤 아래 {len(supplements)}조건을 같은 원본·h로 다시 실행했습니다. 기존 비교 결과를 덮어쓰거나 생성 건수에 합치지 않았습니다. 실패를 명확하게 거부하도록 바뀐 경우는 메시 생성 자체가 개선된 것으로 세지 않습니다. 시간은 API 호출 기준, RSS는 20 ms 간격으로 API 프로세스와 자식을 합한 관측 최대값입니다.", "",
+        lines=[f"## 수정 후 추가 확인 {len(supplements)}건", "",
+               f"메시 생성 또는 완전성 검사 수정 뒤 아래 {len(supplements)}조건을 같은 원본·h로 다시 실행했습니다. 기존 비교 결과를 덮어쓰거나 생성 건수에 합치지 않았습니다. 실패를 명확하게 거부하도록 바뀐 경우는 메시 생성 자체가 개선된 것으로 세지 않습니다. 시간은 API 호출 기준, RSS는 20 ms 간격으로 API 프로세스와 자식을 합한 관측 최대값입니다.", "",
                "| 모델 | 경로 | 결과 | API 시간 s | 최대 RSS MiB | Tri / Quad | 자유 / 비다양체 모서리 | 최소 scaled J |", "|---|---|---|---:|---:|---:|---:|---:|"]
         for row in supplements:
             m=row.get("metrics",{})
@@ -905,7 +907,10 @@ class ComparisonDocument:
             else:
                 if row.get("boundary_warning"):
                     lines += [f"- **{row.get('model_name',row['model'])}: 추가 검사 뒤에도 열린 경계·비다양체 연결이 남아 해석용으로 바로 사용할 수 없습니다.**"]
-                lines += ["",f"![검사 보완 전후 비교](images/complex-meshing/{row['model']}-post-fix.png)",""]
+                m=row.get("metrics",{}); area=m.get("face_area",{})
+                lines += [f"- {row.get('model_name',row['model'])} · {METHODS.get(row['method'],row['method'])}: CAD {m.get('covered_faces','—')}/{m.get('cad_faces','—')}면, 전체 면적 차이 {number(area.get('total_relative_error_percent'))}%, 면별 최대 {number(area.get('maximum_relative_error_percent'))}%. 삼각형 최소각 {number(m.get('triangle_min_angle_degrees'))}°, 10° 미만 {m.get('triangles_below_10_degrees','—')}개; scaled J < 0.1 사각형 {m.get('quads_below_01_scaled_jacobian','—')}개입니다."]
+                if row.get("comparison_image"):
+                    lines += ["",f"![같은 원형·설정의 수정 전후 실제 메시]({row['comparison_image']})",""]
         return lines
 
     def write(self, models, rows, metadata, supplements=None):
@@ -929,6 +934,8 @@ class ComparisonDocument:
         if supplements:
             position=lines.index("## 실행 범위와 읽는 법")
             lines[position:position]=self.supplementary_results(supplements)
+            position=lines.index("## 최초 비교 결과")
+            lines[position:position]=[f"**최근 수정 결과는 [수정 후 추가 확인 {len(supplements)}건](#수정-후-추가-확인-{len(supplements)}건)에 따로 표시했습니다.** 아래 최초 비교의 상태·측정값은 당시 관측 그대로이며, 이후 해결한 조건을 덮어쓰지 않습니다.", ""]
         lines += ["측정은 공유 실행환경에서 기본 표면/Tet, 구조화 표면, Hex를 최대 3개 직렬 작업으로 병행했습니다. 시간이 짧은 단일 측정의 차이를 전용 장비의 반복 성능 결과로 일반화하지 마십시오.", ""]
         for model in models:
             subset = [r for r in rows if r["model"] == model.key]
@@ -1041,7 +1048,7 @@ def main():
             if path.name.endswith((".request.json",".api-done.json")): continue
             row=json.loads(path.read_text())
             if row.get("method")=="source":continue
-            row["measurement_stage"]="after_integrity_guard"
+            row["measurement_stage"]="after_meshing_repair"
             row["measurement_batch"]=folder.name
             supplements.append(row)
     compare_original_geometry([r for r in rows if r["method"]=="source"]+supplements)
@@ -1058,8 +1065,10 @@ def main():
             model=next(m for m in models if m.key==row["model"])
             source=next(r for r in rows if r["model"]==model.key and r["method"]=="source")
             before=next(r for r in rows if r["model"]==model.key and r["method"]==row["method"])
-            display=[source,dict(before,method="before-fix",method_title="검사 보완 전"),dict(row,method="after-fix",method_title="검사 보완 후")]
-            renderer.render(model,display,"post-fix",stage="추가 확인 · 기존 비교와 분리 · 실제 요소는 삭제·수정하지 않음")
+            display=[source,dict(before,method="before-fix",method_title="원래 관측"),dict(row,method="after-fix",method_title="수정 후")]
+            suffix=f"post-fix-{row['method']}-{row['measurement_batch']}"
+            renderer.render(model,display,suffix,stage="추가 확인 · 같은 원형·설정 · 생성 요소와 계산 비용 비교")
+            row["comparison_image"]=f"images/complex-meshing/{model.key}-{suffix}.png"
         args.output_directory.mkdir(parents=True,exist_ok=True)
         published=[]
         for row in rows:

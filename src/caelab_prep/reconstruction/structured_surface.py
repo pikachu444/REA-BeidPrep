@@ -180,34 +180,37 @@ its different contract through this argument; it is never chosen silently.
     return result
 
 
-def curvature_intervals(edge, curvature_safety):
-    """Minimum automatic count before an explicit partition bypasses Netgen sizing.
+def native_interval_minima(mesh, edge_map, lengths):
+    """Keep native 1D resolution when coordinating uniform mapped partitions.
 
-    Netgen's OCC sizing uses h = 1 / (curvature * curvaturesafety), but
-    GeometryEdge::Divide uses a supplied partition verbatim. Sample tangent
-    rotation on equal arc-length intervals to retain that curvature scale when
-    coordinating mapped sides. A curved edge always needs an interior point:
-    distinct arcs with the same endpoints must not both become one chord.
+    A partition bypasses Netgen's curvature and local-size edge subdivision.
+    Reuse its actual smallest segment chord, not a fixed set of tangent samples
+    or just the number of nonuniform segments. Since chord <= arc length,
+    ceil(edge arc length / shortest chord) ensures the new uniform arc interval
+    is no longer than any native arc interval. This retains the native sizing
+    scale, not the exact partition positions or an independent curvature bound.
     """
-    if not math.isfinite(curvature_safety) or curvature_safety < 0:
-        raise ValueError("Curvature safety must be finite and nonnegative.")
-    length = float(edge.mass)
-    chord = float(np.linalg.norm(_vector(edge.end) - _vector(edge.start)))
-    if not math.isfinite(length) or length <= 0 or not math.isfinite(chord):
-        raise ValueError("Automatic edge intervals require a finite positive curve length.")
-    if abs(length - chord) <= length * 1e-12:
-        return 1
-    sections = 20
-    normalized = np.r_[0., seed_parameters(edge, sections + 1), 1.]
-    first, last = map(float, edge.parameter_interval)
-    tangents = np.array([_vector(edge.Tangent(first + (last - first) * value)) for value in normalized])
-    norms = np.linalg.norm(tangents, axis=1)
-    if not np.isfinite(tangents).all() or np.any(norms <= 0):
-        raise ValueError("Automatic edge intervals require defined CAD curve tangents.")
-    tangents /= norms[:, None]
-    turns = np.arctan2(np.linalg.norm(np.cross(tangents[:-1], tangents[1:]), axis=1),
-                      np.einsum("ij,ij->i", tangents[:-1], tangents[1:]))
-    return max(2, int(math.ceil(float(turns.max()) * sections * curvature_safety)))
+    from collections import defaultdict
+
+    points = np.asarray([tuple(point.p) for point in mesh.Points()], dtype=float)
+    segments = defaultdict(set)
+    for segment in mesh.Elements1D():
+        edge = edge_map[int(mesh.EdgeDescriptor(segment.index).edgenr) - 1]
+        if edge in lengths:
+            # Adjacent face owners can repeat a physical segment. Different CAD
+            # edges sharing endpoints must still retain separate identities.
+            segments[edge].add(tuple(sorted(int(node.nr) - 1 for node in segment.vertices)))
+    counts = {}
+    for edge, length in lengths.items():
+        pairs = np.asarray(sorted(segments[edge]), dtype=np.int64)
+        if pairs.ndim != 2 or pairs.shape[1] != 2:
+            raise ValueError(f"CAD edge {edge} has no complete native 1D discretization.")
+        chords = np.linalg.norm(points[pairs[:, 1]] - points[pairs[:, 0]], axis=1)
+        shortest = float(chords.min())
+        if not math.isfinite(length) or length <= 0 or not math.isfinite(shortest) or shortest <= 0:
+            raise ValueError(f"CAD edge {edge} has a degenerate native 1D discretization.")
+        counts[edge] = max(len(pairs), int(math.ceil(length / shortest)))
+    return counts
 
 
 def assign_intervals(cands, lengths, h, fixed=None, *, edge_sizes=None, minimum_counts=None):

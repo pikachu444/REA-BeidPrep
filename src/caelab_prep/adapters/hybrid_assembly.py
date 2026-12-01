@@ -118,15 +118,28 @@ def generate_assembly(request):
         gmsh.option.setNumber("Mesh.MeshSizeMax", request["boundary_size"])
         gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 24)
         gmsh.option.setNumber("Mesh.Algorithm", 6)
-        checkpoint, boundary = None, None
+        checkpoint, boundary, curves = None, None, None
         if request.get("boundary_checkpoint_root"):
             from .hybrid_boundary_checkpoint import BoundaryCheckpoint
             checkpoint = BoundaryCheckpoint(gmsh, source, request, preparation)
             boundary = checkpoint.restore()
         if boundary is None:
             if checkpoint:
+                curve_checkpoint = BoundaryCheckpoint(gmsh, source, request, preparation,
+                                                       dimension=1, run=checkpoint.run)
+                curves = curve_checkpoint.restore()
+                if curves is None:
+                    checkpoint.progress("curves_meshing", solids=len(solids))
+                    generate_checked(gmsh, 1)
+                    curves = curve_checkpoint.save()
                 checkpoint.progress("boundary_meshing", solids=len(solids))
-            generate_checked(gmsh, 2)
+            previous = gmsh.option.getNumber("Mesh.MeshOnlyEmpty")
+            try:
+                if checkpoint:
+                    gmsh.option.setNumber("Mesh.MeshOnlyEmpty", 1)
+                generate_checked(gmsh, 2)
+            finally:
+                gmsh.option.setNumber("Mesh.MeshOnlyEmpty", previous)
             if checkpoint:
                 boundary = checkpoint.save()
         all_ids = _coordinates(model).keys()
@@ -145,9 +158,9 @@ def generate_assembly(request):
         output = Path(request["output_dir"]) / "mesh.msh"
         gmsh.write(str(output))
         if checkpoint:
-            checkpoint.progress("assembly_completed", solids=len(solids))
+            checkpoint.progress("assembly_written", solids=len(solids))
         return {**result, "schema_version": 1, "backend_version": gmsh.__version__,
                 "mesh_path": str(output), "preparation": preparation,
-                "boundary_checkpoint": boundary}
+                "boundary_checkpoint": boundary, "curve_checkpoint": curves}
     finally:
         gmsh.finalize()

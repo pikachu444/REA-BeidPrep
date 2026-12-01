@@ -126,7 +126,8 @@ def test_completed_boundary_survives_failed_volume_job_and_reopens_in_next_worke
     with pytest.raises(PrepError, match='core pitch'):
         generate_hybrid_assembly(source, output, **arguments)
     assert not list(output.glob('hybrid-*'))
-    caches = list(output.glob('.hybrid-recovery/boundaries/*/complete-*'))
+    caches = [folder for folder in output.glob('.hybrid-recovery/boundaries/*/complete-*')
+              if json.loads((folder / 'boundary.json').read_text())['signature']['dimension'] == 2]
     assert len(caches) == 1
     record = json.loads((caches[0] / 'boundary.json').read_text())
     assert record['status'] == 'boundary_mesh_only'
@@ -139,7 +140,7 @@ def test_completed_boundary_survives_failed_volume_job_and_reopens_in_next_worke
     assert len(candidate.native.parts) == 2
     assert {cell.element_type for cell in candidate.native.elements} == {4}
     assert sum(part['mesh_volume'] for part in candidate.report['parts'].values()) == pytest.approx(8.)
-    assert len(list(output.glob('.hybrid-recovery/boundaries/*/complete-*'))) == 1
+    assert len(list(output.glob('.hybrid-recovery/boundaries/*/complete-*'))) == 2
 
 
 @pytest.mark.parametrize('change', ['source', 'size', 'damaged_mesh', 'incomplete'])
@@ -161,4 +162,35 @@ def test_boundary_checkpoint_never_reuses_changed_or_incomplete_inputs(tmp_path,
         folder.rename(folder.with_name('.incomplete-interrupted'))
     second = generate_hybrid_assembly(source, output, **arguments)
     assert second.report['boundary_checkpoint']['reused'] is False
+    if change in ('damaged_mesh', 'incomplete'):
+        assert second.report['curve_checkpoint']['reused'] is True
     assert len(second.native.parts) == 2
+
+
+def test_completed_curves_survive_surface_failure_and_reopen_with_parameters(tmp_path, monkeypatch):
+    from caelab_prep.adapters import hybrid_assembly as backend
+    source = assembly_source(tmp_path / 'original.brep')
+    output = tmp_path / 'result'
+    actual = backend.generate_checked
+    def interrupt_surface(gmsh, dimension):
+        if dimension == 2:
+            raise PrepError('interrupted', 'Interrupted before surface generation')
+        actual(gmsh, dimension)
+    monkeypatch.setattr(backend, 'generate_checked', interrupt_surface)
+    request = dict(source=str(source), output_dir=str(output), length_unit='mm', core_size=100.,
+        boundary_size=.7, interface_policy='independent', allow_tet_fallback=True,
+        min_scaled_jacobian=.025, min_tet_sicn=.08, safety_margin=0., relative_volume_tolerance=.03,
+        boundary_checkpoint_root=str(output / '.hybrid-recovery'))
+    with pytest.raises(PrepError, match='Interrupted before surface'):
+        backend.generate_assembly(request)
+    records = list(output.glob('.hybrid-recovery/boundaries/*/complete-*/boundary.json'))
+    assert len(records) == 1
+    record = json.loads(records[0].read_text())
+    assert record['status'] == 'curve_mesh_only'
+    assert len(record['mesh']['curve_lines']) == 24
+    # The public application launches a new, unpatched worker process.
+    candidate = generate_hybrid_assembly(source, output, length_unit='mm', core_size=100.,
+        boundary_size=.7, interface_policy='independent', allow_tet_fallback=True)
+    assert candidate.report['curve_checkpoint']['reused'] is True
+    assert candidate.report['boundary_checkpoint']['reused'] is False
+    assert len(candidate.native.parts) == 2 and candidate.report['sdk_reopen_verified']

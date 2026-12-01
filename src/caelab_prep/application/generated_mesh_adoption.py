@@ -108,16 +108,13 @@ class GeneratedSolidAdmission:
     def _hybrid(cls, native, assets):
         from ..adapters.msh_worker import read_msh
         from ..adapters.hybrid_hex_core_geometry import audit_assembly_faces, audit_faces
-        from .hybrid_hex_core import _native_mesh
+        from .hybrid_hex_core import _check_assembly_source, _native_mesh
         report = json.loads(Path(assets["report"].path).read_text(encoding="utf8"))
         request = json.loads(Path(assets["request"].path).read_text(encoding="utf8"))
         assembly = native.source_kind == "hybrid_assembly"
         if not report.get("ok") or request["assembly"] is not assembly:
             raise PrepError("invalid_native_mesh", "The generated solid report or ownership mode is inconsistent.")
         interface_policy = request.get("interface_policy", "conformal")
-        if assembly and (interface_policy not in ("conformal", "independent")
-                or report["preparation"].get("interface_policy", "conformal") != interface_policy):
-            raise PrepError("invalid_native_mesh", "Generated assembly interface policies are inconsistent.")
         for role in ("source", "request", "msh"):
             entry = report["assets"][role]
             if entry["sha256"] != assets[role].sha256 or entry["name"] != Path(assets[role].path).name:
@@ -150,17 +147,14 @@ class GeneratedSolidAdmission:
         parts = {int(tag) for tag in report["parts"]} if assembly else {1}
         if set(by_part) != parts or len(set(solid_groups.values())) != len(parts) or set(owners) != set(by_surface):
             raise PrepError("invalid_native_mesh", "Generated source solids or surfaces have missing or ambiguous ownership.")
+        if assembly:
+            _check_assembly_source(report, owners, set(by_part), interface_policy=interface_policy)
         skin = [face for tag, faces in by_surface.items() if len(owners[tag]) == 1 for face in faces]
         face_audit = (audit_assembly_faces(nodes, by_part, skin, interface_policy=interface_policy)
                       if assembly else audit_faces(nodes, cells, skin))
         if face_audit != report["face_audit"]:
             raise PrepError("mesh_quality", "Generated solid faces no longer match the closed CAD skin.")
         if assembly:
-            mapping = report["preparation"]["source_volume_map"]
-            if ({entry["backend_tag"] for entry in mapping} != parts
-                    or len({entry["source_backend_tag"] for entry in mapping}) != len(mapping)
-                    or len(mapping) != len(parts)):
-                raise PrepError("invalid_native_mesh", "Generated assembly source ownership is not one to one.")
             for solid, families in by_part.items():
                 skin = [face if owners[tag][0] == solid else face[::-1]
                         for tag, faces in by_surface.items() if solid in owners[tag] for face in faces]

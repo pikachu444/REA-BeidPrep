@@ -8,15 +8,15 @@
 
 | 작업 | 현재 확인 | 다음 동작 |
 |---|---|---|
-| 구조화 곡면 경계 | V6의 서로 다른 반원 경계가 1분할로 겹치던 원인을 수정한 첫 실험에서 열린 경계·중복 Quad가 없어졌습니다. 고정 20표본 방식은 주기 곡선을 놓치는 독립 검토 지적이 열려 있습니다 | native 1D 메시의 가장 짧은 분할을 보존하는 방식으로 교체·재검토 후 전체 V6 재측정. 첫 실험을 최종 제품 합격으로 사용하지 않습니다 |
-| 독립 Hybrid 조립체 | 원본 부품을 합치지 않는 명시 선택·영역 검사·GUI 채택 경로와 2부품 저장/재열기 확인 | 실제 Framework 15부품은 165초 종료 후, 같은 3 mm·곡률24·1thread 조건에 400초 API/420초 전체 예산으로 확인 중. 제한 연장을 성능 개선으로 보고하지 않습니다 |
-| 조립체 계산 재개 | 완료한 경계만 source/settings/Gmsh/원형 매핑과 묶어 원자 저장하고 체적 실패 후 재사용합니다. 진행 위치·native 로그도 보존합니다 | `.hybrid-recovery`는 후보 폴더와 함께 보관. 경계 자체가 미완료이면 재사용하지 않습니다 |
-| Quad의 CAD 투영 | V6의 실제 실패 면 10·147에서 CAD 위 후보 평가가 뒤집힘을 해소했습니다 | 전체 380면과 실행 비용 검증. 현재 원격에 없는 별도 worktree 변경이며 전체 성공으로 세지 않습니다 |
-| 자동 중립면 | PSU duct의 고차 적합면이 크게 부풀어 교집합 메모리를 키웠습니다. cubic 적합과 유효 영역·경계 거리 처리를 수정 중입니다 | 거리 허용오차를 유지한 적응 표본으로 실제 벽쌍→전체 덕트 확인. 아직 전체 추출 성공 없음 |
+| 구조화 곡면 경계 | 고정 20표본을 제거하고 native 1D 메시의 가장 짧은 분할을 보존하도록 바꿨습니다. 지적은 독립 재검토로 종결했습니다. V6 380면/캠 하우징223면을 모두 유지하며 열린 경계·비다양체·중복 요소가 없습니다. 22.118/25.626초, 350.8/283.4MiB입니다 | 새 CAD 투영 모듈과의 통합 영향 확인. 더 촘촘한 메시 비용과 V6의 작은 삼각형151개·캠 하우징의 낮은 scaled J 사각형1개를 함께 보고합니다 |
+| 독립 Hybrid 조립체 | 원본 부품을 합치지 않는 명시 선택·영역 검사·GUI 채택 경로와 2부품 저장/재열기를 확인했습니다. 실제 Framework는 같은 3 mm·곡률24·1thread로 API400초에서도 시간 초과했습니다. 1D 완료143.936초 뒤 원뿔면318의 경계 교차 분할에서 정체했습니다 | 완료1D 저장과 문제 원뿔면의 경계/매개화 수정. 저장 후보 재채택의 원형 보존 검사 누락 지적도 공통 검사로 수정 중입니다 |
+| 조립체 계산 재개 | 완료한 1D/2D 경계를 source/settings/Gmsh/원형 매핑과 묶어 원자 저장합니다. 실제 Framework의1D 57,858절점·59,646선을 새 프로세스에서 재생성 없이 읽고 좌표·매개좌표를 독립 대조했습니다 | `.hybrid-recovery`를 후보 폴더와 함께 보관. 1D는2D/체적 후보가 아닙니다. 비어 있는 짧은 Unknown 곡선을 실제 퇴화로 판정하는 조건의 검토 지적은 보강 중입니다 |
+| Quad의 CAD 투영 | 실제 V6/Framework 덮개의 Quad-Only가28.91/34.13초에 생성됐고 380/481면 모두 보존·열린 경계0·뒤집힌 사각형0입니다. callback 인터럽트 지적도 수정·재검토했습니다 | 잔여 Tri 및 기존 Netgen 고정경계의 CAD 미세오차를 별도로 보고. 실제100% Quad나 전체 조립체 Hex 성공이 아닙니다 |
+| 자동 중립면 | cubic 적응 적합으로 전체 PSU duct가81.95초·290.7MiB에24면의 partial BREP를 반환했습니다. V방향 수용검사 누락은 수정·재검토했습니다 | 더 촘촘한 독립 검사에서 내부 표본 사이 오류와 3D edge/pcurve 불일치를 발견해 수정 중. 2개 연결성분·일대다 벽 대응·표시 누락2면도 남아 있으며 정확도/전체 추출 성공으로 세지 않습니다 |
 
 중간 검증의 원시 자료는 `structured-curvature-v6-20261201`, `quad-projection-diagnostic`, `complex-midsurface-native-diagnostic-20261201` 및 별도 worktree의 `evaluation-output/assembly-continuation`에 있습니다. 장시간 계산을 다시 시작하기 전에 기존 배열·단계 기록을 먼저 읽습니다. 보관 완료한 파일의 링크는 아래 복구 표를 갱신합니다.
 
-## 먼저 확인할 상태
+## 이전 복구 단계에서 확인한 상태
 
 | 항목 | 확인 결과 |
 |---|---|
@@ -55,6 +55,7 @@
 | [assembly-checkpoint-20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-c86a55c1fddc8191a3f64e5aeb4b37cd_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 전체 조립체 2종의 원본·표시·Tri/Tet·Hybrid 관측. 새 폴더 복원 뒤 그림 2장 동일 재생성 확인 |
 | [complex-mesh-session-evidence.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-703a6582830481919b5165ad14f18aa3_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 실제 GUI 화면·측정·작업 문서 2개·native 출력·실패 기록. 입력 배열은 앞의 두 압축본 참조 |
 | [REA_saved_mesh_recovery_20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-6b58d941d8e8819183b147d8630d814a_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 새 Open saved mesh의 두 대형 GUI 복구, `.caeprep`·RAD·완전한 후보 패키지·화면·측정·초기 검사기 오류와 진단. 최종 배치는 `saved-mesh-ui-v6-reviewed`, `saved-mesh-ui-framework-reviewed`. 원시 115파일 보존 후 ZIP 전체 읽기와 내용 일치 확인 |
+| [REA_complex_meshing_continuation_checkpoint_20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-63a45f9dc6788191be0ae38d07214480_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 후속 원시521파일: 구조화/Quad 실제 개선 배치·독립 검사, 중간면 초기 벽쌍과 전체 partial BREP, Framework400초 종료 및 완성1D checkpoint, 실제 저장 후보. 더 촘촘한 중간면 검사에서 발견한 기준 초과를 checkpoint.json에 명시했으며 전체 제품 합격 자료로 사용하지 않음 |
 | [REA_midsurface_checkpoint.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-721ed4eecd908191979b42f762979b5f_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 실제 덕트의 중립면 시도·단계별 메모리 진단·원형 BREP/배열·로그. 최종 중립면은 생성되지 않음 |
 | [REA_midsurface_native_diagnostic_20261201.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-78a09dddaa7c8191b536e49e918dcc3f_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) | 동일 덕트의 15초 호출 위치 진단, 원형·수정 전후 코드·환경·로그와 기존 곡면/관통공 검사 결과. 기존 2.5 GiB 문제 해결로 세지 않음 |
 
@@ -74,8 +75,8 @@ python scripts/reconstruction/mesh_checkpoint.py restore /path/to/REA_complex_me
 
 ## 아직 해결하지 못한 제품 문제
 
-- 복잡 CAD에서의 Quad/Tet 실패·불완전 경계·시간 초과와 범용 자동 Hex 생성. 이번 경계 검사는 나쁜 결과를 거부하는 수정이며 메셔의 생성 성능 자체를 고친 것은 아닙니다.
-- 실제 얇은 벽 PSU duct의 자동 중립면 메모리 증가. 마지막 완료된 오프셋 이후 벽면 구성 단계에서 증가했으나 정확한 native 연산은 미확정입니다.
+- 복잡 CAD의 남은 Quad/Tet 실패·시간 초과와 범용 자동 Hex 생성. 두 구조화 형상의 경계 손상과 두 Quad 변환 실패를 실제로 개선했지만, 다른 형상과 작은 요소 품질은 계속 확인해야 합니다.
+- 실제 얇은 벽 PSU duct의 자동 중립면. 고차 적합면 폭증은 개선했으나, 최종 경계·면 정확도와 연결·일대다 벽 대응 문제가 남아 있습니다.
 - Pyramid5를 반복 절점 BRICK으로 출력하는 경로. 고정 OpenCourant에서 질량/에너지/응력·체적 응답이 틀려 채택을 차단했습니다. 순수 Hex8/Tet4를 사용하는 경로와 구분합니다.
 - 50만/100만 요소 CAD의 전체 GUI 작업, Windows/DPI/실제 데스크톱 입력, 원제품과의 동일 CAD/동일 옵션 비교는 이번에 완료하지 않았습니다. 476,248개를 50만 실증으로 올려 세지 않습니다.
 - 나머지 원제품 전체 기능·섬유 응답 등의 범위는 CONTROL/FULL_SCOPE와 [제품 상태](docs/reconstruction/PRODUCT_STATUS.md)를 따릅니다.

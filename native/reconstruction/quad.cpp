@@ -316,6 +316,13 @@ bool size_window(const std::vector<double> &now,
       return false;
   return true;
 }
+bool shape_floor(const std::vector<double> &now,
+                 const std::vector<double> &before, double floor) {
+  for (size_t i = 0; i < now.size(); ++i)
+    if (now[i] < std::min(floor, before[i]) - 1e-9)
+      return false;
+  return true;
+}
 std::pair<Vec3, Vec3> tangent_basis(Vec3 n) {
   Vec3 axis = std::abs(n.x) < .9 ? Vec3{1, 0, 0} : Vec3{0, 1, 0};
   Vec3 u = unit(cross(n, axis));
@@ -324,35 +331,42 @@ std::pair<Vec3, Vec3> tangent_basis(Vec3 n) {
 void pattern_search(QuadMesh &m, const Neighborhood &nb, int v, double h,
                     double threshold, double step,
                     const std::vector<double> &initial_sizes) {
-  auto q = qualities(m, nb, v);
-  double best = smallest(q);
+  double best = smallest(qualities(m, nb, v));
   if (best >= threshold)
     return;
   auto baseline = h > 0 ? lengths(m, nb, v, h) : std::vector<double>{};
+  const auto original_quality = m.project ? qualities(m, nb, v) : std::vector<double>{};
   auto [u, w] = tangent_basis(m.normals[v]);
-  Vec3 position = m.xyz[v];
+  Vec3 position = m.xyz[v], position_normal = m.normals[v];
   for (int scale = 0; scale < 6; ++scale, step *= .5) {
     bool improved = true;
     for (int sweep = 0; sweep < 4 && improved; ++sweep) {
       improved = false;
-      Vec3 origin = position;
+      Vec3 origin = position, origin_normal = position_normal;
       for (int d = 0; d < 8; ++d) {
-        double a = d * pi / 4;
-        m.xyz[v] = origin + (u * std::cos(a) + w * std::sin(a)) * step;
-        double candidate = smallest(qualities(m, nb, v));
-        if (candidate > best + 1e-6) {
+        double a = d * pi / 4, candidate;
+        auto accept = [&]() {
+          candidate = smallest(qualities(m, nb, v));
+          if (candidate <= best + 1e-6)
+            return false;
+          if (m.project && !shape_floor(qualities(m, nb, v), original_quality, threshold))
+            return false;
           auto sizes = h > 0 ? lengths(m, nb, v, h) : std::vector<double>{};
-          if (h <= 0 || (size_window(sizes, baseline) &&
-                         size_floor(sizes, initial_sizes))) {
-            best = candidate;
-            position = m.xyz[v];
-            improved = true;
-          }
+          return h <= 0 || (size_window(sizes, baseline) &&
+                            size_floor(sizes, initial_sizes));
+        };
+        if (m.trial(v, origin + (u * std::cos(a) + w * std::sin(a)) * step,
+                    origin, origin_normal, accept)) {
+          best = candidate;
+          position = m.xyz[v];
+          position_normal = m.normals[v];
+          improved = true;
         }
       }
     }
   }
   m.xyz[v] = position;
+  m.normals[v] = position_normal;
 }
 void size_search(QuadMesh &m, const Neighborhood &nb, int v, double h,
                  double step) {
@@ -362,47 +376,54 @@ void size_search(QuadMesh &m, const Neighborhood &nb, int v, double h,
     return;
   auto before_q = qualities(m, nb, v);
   auto [u, w] = tangent_basis(m.normals[v]);
-  Vec3 position = m.xyz[v];
+  Vec3 position = m.xyz[v], position_normal = m.normals[v];
   for (int scale = 0; scale < 6; ++scale, step *= .5) {
     bool improved = true;
     for (int sweep = 0; sweep < 4 && improved; ++sweep) {
       improved = false;
-      Vec3 origin = position;
+      Vec3 origin = position, origin_normal = position_normal;
       for (int d = 0; d < 8; ++d) {
-        double a = d * pi / 4;
-        m.xyz[v] = origin + (u * std::cos(a) + w * std::sin(a)) * step;
-        auto sizes = lengths(m, nb, v, h);
-        double candidate = smallest(sizes);
-        if (candidate <= best + 1e-6)
-          continue;
-        auto qs = qualities(m, nb, v);
-        bool accept = true;
-        for (size_t i = 0; i < qs.size(); ++i)
-          if (qs[i] < std::min(.6, before_q[i]) - 1e-9 ||
-              sizes[i] > std::max(1.25, baseline[i]) + 1e-9) {
-            accept = false;
-            break;
-          }
-        if (accept) {
+        double a = d * pi / 4, candidate;
+        auto accept = [&]() {
+          auto sizes = lengths(m, nb, v, h);
+          candidate = smallest(sizes);
+          if (candidate <= best + 1e-6)
+            return false;
+          auto qs = qualities(m, nb, v);
+          for (size_t i = 0; i < qs.size(); ++i)
+            if (qs[i] < std::min(.6, before_q[i]) - 1e-9 ||
+                sizes[i] > std::max(1.25, baseline[i]) + 1e-9)
+              return false;
+          return true;
+        };
+        if (m.trial(v, origin + (u * std::cos(a) + w * std::sin(a)) * step,
+                    origin, origin_normal, accept)) {
           best = candidate;
           position = m.xyz[v];
+          position_normal = m.normals[v];
           improved = true;
         }
       }
     }
   }
   m.xyz[v] = position;
+  m.normals[v] = position_normal;
 }
 } // namespace
 bool triangle_oriented(const QuadMesh &m, const Tri &t) {
   Vec3 a = m.xyz[t[1]] - m.xyz[t[0]], b = m.xyz[t[2]] - m.xyz[t[0]],
        n = m.normals[t[0]] + m.normals[t[1]] + m.normals[t[2]];
   double l = std::max({norm(a), norm(b), 1e-30});
-  return dot(cross(a, b), n) > 1e-6 * l * l;
+  return dot(cross(a, b), n) > 1e-6 * l * l &&
+         (!m.project || element_quality(m, t.data(), 3, false).quality >= 0);
 }
 QuadMetrics quad_metrics(const QuadMesh &m, const Quad &q) {
   QuadMetrics r{180, 0, 1};
   Vec3 n = normal(m, q.data(), 4);
+  Vec3 facet_normal;
+  if (m.project)
+    facet_normal = cross(m.xyz[q[1]] - m.xyz[q[0]], m.xyz[q[2]] - m.xyz[q[0]]) +
+                   cross(m.xyz[q[2]] - m.xyz[q[0]], m.xyz[q[3]] - m.xyz[q[0]]);
   for (int i = 0; i < 4; ++i) {
     Vec3 a = m.xyz[q[(i + 1) % 4]] - m.xyz[q[i]],
          b = m.xyz[q[(i + 3) % 4]] - m.xyz[q[i]];
@@ -410,6 +431,8 @@ QuadMetrics quad_metrics(const QuadMesh &m, const Quad &q) {
     if (la < 1e-30 || lb < 1e-30)
       return {0, 180, 0};
     if (dot(cross(a, b), n) <= 0)
+      r.valid = 0;
+    if (m.project && dot(cross(a, b), facet_normal) <= 0)
       r.valid = 0;
     double deg =
         std::acos(std::clamp(dot(a, b) / (la * lb), -1., 1.)) * 180 / pi;
@@ -421,11 +444,20 @@ QuadMetrics quad_metrics(const QuadMesh &m, const Quad &q) {
 ElementQuality element_quality(const QuadMesh &m, const int32_t *ids, int count,
                                bool want_shape) {
   Vec3 n = normal(m, ids, count);
+  Vec3 facet_normal;
+  if (m.project && count == 4)
+    facet_normal = cross(m.xyz[ids[1]] - m.xyz[ids[0]], m.xyz[ids[2]] - m.xyz[ids[0]]) +
+                   cross(m.xyz[ids[2]] - m.xyz[ids[0]], m.xyz[ids[3]] - m.xyz[ids[0]]);
   double maxabs = 0, minj = INFINITY, maxj = 0, minangle = 180, deviation = 0,
          maxcos = -1;
   for (int i = 0; i < count; ++i) {
-    Vec3 a = tangent(m.xyz[ids[(i + count - 1) % count]] - m.xyz[ids[i]], n),
-         b = tangent(m.xyz[ids[(i + 1) % count]] - m.xyz[ids[i]], n);
+    Vec3 backward = m.xyz[ids[(i + count - 1) % count]] - m.xyz[ids[i]],
+         forward = m.xyz[ids[(i + 1) % count]] - m.xyz[ids[i]];
+    // Positive orientation in the smooth CAD tangent plane alone does not
+    // exclude a folded bilinear shell element on a strongly curved patch.
+    if (m.project && count == 4 && dot(cross(forward, backward), facet_normal) <= 0)
+      return {-1, 0};
+    Vec3 a = tangent(backward, n), b = tangent(forward, n);
     double j = dot(cross(b, a), n);
     if (j <= 0)
       return {-1, 0};
@@ -446,8 +478,12 @@ ElementQuality element_quality(const QuadMesh &m, const int32_t *ids, int count,
   }
   if (count == 3 && !want_shape)
     minangle = std::acos(maxcos) * 180 / pi;
-  if (count == 3)
-    return {minangle / 60, 1 - deviation / (count * 60)};
+  if (count == 3) {
+    const double q = minangle / 60;
+    if (m.project && q < m.triangle_quality_floor - 1e-12)
+      return {-1, 0};
+    return {q, 1 - deviation / (count * 60)};
+  }
   return {std::min(1 - std::asin(maxabs) * 180 / pi / 90, minj / maxj / 1.2),
           1 - deviation / (count * 90)};
 }
@@ -478,6 +514,7 @@ void smooth(QuadMesh &m, const QuadOptions &o) {
         continue;
       double floor = std::min(best.minimum, o.relax_floor);
       Vec3 original = m.xyz[v], position = original, centroid;
+      Vec3 original_normal = m.normals[v], position_normal = original_normal;
       double mean_distance = 0;
       for (int u : nb.neighbors[v]) {
         centroid += m.xyz[u];
@@ -531,18 +568,26 @@ void smooth(QuadMesh &m, const QuadOptions &o) {
         }
       }
       auto initial_sizes = h > 0 ? lengths(m, nb, v, h) : std::vector<double>{};
+      const auto initial_quality = m.project ? qualities(m, nb, v) : std::vector<double>{};
       for (Vec3 p : cand) {
-        m.xyz[v] = original + tangent(p - original, m.normals[v]);
-        auto value = objective(m, nb, v, h, o.sq_weight);
-        if (value.minimum > best.minimum + 1e-6 ||
-            (value.minimum > floor - 1e-9 && value.mean > best.mean + 1e-6)) {
-          if (h <= 0 || size_floor(lengths(m, nb, v, h), initial_sizes)) {
-            position = m.xyz[v];
-            best = value;
-          }
+        Objective value;
+        auto accept = [&]() {
+          value = objective(m, nb, v, h, o.sq_weight);
+          if (m.project && !shape_floor(qualities(m, nb, v), initial_quality, o.relax_floor))
+            return false;
+          return (value.minimum > best.minimum + 1e-6 ||
+                  (value.minimum > floor - 1e-9 && value.mean > best.mean + 1e-6)) &&
+                 (h <= 0 || size_floor(lengths(m, nb, v, h), initial_sizes));
+        };
+        if (m.trial(v, original + tangent(p - original, original_normal),
+                    original, original_normal, accept)) {
+          position = m.xyz[v];
+          position_normal = m.normals[v];
+          best = value;
         }
       }
       m.xyz[v] = position;
+      m.normals[v] = position_normal;
       if (o.maxmin_below > 0) {
         pattern_search(m, nb, v, h, o.maxmin_below, .1 * mean_distance,
                        initial_sizes);
@@ -692,8 +737,15 @@ LocalScore local_score(const QuadMesh &m, const std::set<int> &nodes,
     s.bad += q.quality < .5;
     if (a.n == 4)
       s.shape += q.shape;
+    double target = h;
+    if (!m.node_sizes.empty()) {
+      target = 0;
+      for (int j = 0; j < a.n; ++j)
+        target += m.node_sizes[a.ids[j]];
+      target /= a.n;
+    }
     s.size = std::min(
-        s.size, h > 0 ? characteristic_length(m, a.ids.data(), a.n) / h : 1.);
+        s.size, target > 0 ? characteristic_length(m, a.ids.data(), a.n) / target : 1.);
   }
   return s;
 }
@@ -703,30 +755,40 @@ void local_smooth(QuadMesh &m, const std::array<int,5> &nodes, double h) {
     for (int v : nodes) {
       if (m.fixed[v] || nb.neighbors[v].empty())
         continue;
+      const double target = m.node_sizes.empty() ? h : m.node_sizes[v];
       std::set<int> center{v};
       auto best = local_score(m, center, h, &nb);
-      auto initial = h > 0 ? lengths(m, nb, v, h) : std::vector<double>{};
-      Vec3 position = m.xyz[v];
+      auto initial = target > 0 ? lengths(m, nb, v, target) : std::vector<double>{};
+      const auto initial_quality = m.project ? qualities(m, nb, v) : std::vector<double>{};
+      Vec3 position = m.xyz[v], position_normal = m.normals[v];
       double step = 0;
       size_t samples=0;
       for(int id:nb.incidence[v]){const auto &cell=nb.e[id];for(int j=0;j<cell.n;++j)if(cell.ids[j]!=v){step+=norm(m.xyz[cell.ids[j]]-position);++samples;}}
       step *= .15 / samples;
       auto [u, w] = tangent_basis(m.normals[v]);
       for (int scale = 0; scale < 4; ++scale, step *= .5) {
-        Vec3 origin = position;
+        Vec3 origin = position, origin_normal = position_normal;
         for (int d = 0; d < 8; ++d) {
           double a = d * pi / 4;
-          m.xyz[v] = origin + (u * std::cos(a) + w * std::sin(a)) * step;
-          auto q = local_score(m, center, h, &nb);
-          if (q.minimum > best.minimum + 1e-6 &&
-              (q.size >= .5 || q.size >= best.size - 1e-9) &&
-              (h <= 0 || size_window(lengths(m, nb, v, h), initial))) {
+          decltype(best) q;
+          auto accept = [&]() {
+            q = local_score(m, center, h, &nb);
+            if (m.project && !shape_floor(qualities(m, nb, v), initial_quality, .55))
+              return false;
+            return q.minimum > best.minimum + 1e-6 &&
+                   (q.size >= .5 || q.size >= best.size - 1e-9) &&
+                   (target <= 0 || size_window(lengths(m, nb, v, target), initial));
+          };
+          if (m.trial(v, origin + (u * std::cos(a) + w * std::sin(a)) * step,
+                      origin, origin_normal, accept)) {
             best = q;
             position = m.xyz[v];
+            position_normal = m.normals[v];
           }
         }
       }
       m.xyz[v] = position;
+      m.normals[v] = position_normal;
     }
 }
 void recut_smooth(QuadMesh &m, double angle, double h) {
@@ -747,9 +809,11 @@ void recut_smooth(QuadMesh &m, double angle, double h) {
         continue;
       std::set<int> nodes(p.begin(), p.end());
       auto before = local_score(m, nodes, h);
-      std::vector<Vec3> saved;
-      for (int v : nodes)
+      std::vector<Vec3> saved, saved_normals;
+      for (int v : nodes) {
         saved.push_back(m.xyz[v]);
+        saved_normals.push_back(m.normals[v]);
+      }
       for (int j = 0; j < 4; ++j) {
         Tri nt{p[(j + 4) % 5], p[j], p[(j + 1) % 5]};
         Quad nq{p[(j + 1) % 5], p[(j + 2) % 5], p[(j + 3) % 5], p[(j + 4) % 5]};
@@ -772,8 +836,10 @@ void recut_smooth(QuadMesh &m, double angle, double h) {
         m.triangles[ti] = t;
         m.quads[qi] = q;
         size_t i = 0;
-        for (int v : nodes)
-          m.xyz[v] = saved[i++];
+        for (int v : nodes) {
+          m.xyz[v] = saved[i];
+          m.normals[v] = saved_normals[i++];
+        }
       }
     }
   }
@@ -787,6 +853,15 @@ QuadMesh quad_mesh(QuadMesh m, const QuadOptions &o) {
       m.triangles.begin(), m.triangles.end(), [&](const Tri &t) {
         return element_quality(m, t.data(), 3, false).quality >= 0;
       });
+  if (m.project && oriented_input) {
+    // Front bisection can halve an angle. Preserve the background mesh's
+    // poorest angle below that bound so repeated successful splits cannot
+    // create progressively vanishing triangles in the remaining front.
+    double minimum = 1;
+    for (const auto &t : m.triangles)
+      minimum = std::min(minimum, element_quality(m, t.data(), 3, false).quality);
+    m.triangle_quality_floor = std::min(minimum, o.min_angle / 120.);
+  }
   for (auto &[e, t] : tri_edges(m))
     if (t.size() == 1 || m.locked_edges.count(e)) {
       m.fixed[e[0]] = m.fixed[e[1]] = 1;
@@ -873,11 +948,11 @@ CAELAB_EXPORT int caelab_quad_metrics(const double *x, const double *n,
     out[3] = triangle_oriented(m, Tri{0, 1, 2});
   return 0;
 }
-CAELAB_EXPORT int caelab_quad_run(const double *x, const double *n,
+CAELAB_EXPORT int caelab_quad_run_projected(const double *x, const double *n,
                                   int64_t count, const int32_t *t, int64_t nt,
                                   const uint8_t *f, const int32_t *edges,
                                   int64_t ne, const double *sizes,
-                                  const QuadOptions *options, void **result,
+                                  const QuadOptions *options, CaelabSurfaceProject project, void **result,
                                   char *err, int64_t errsize) {
   if (result)
     *result = nullptr;
@@ -887,6 +962,23 @@ CAELAB_EXPORT int caelab_quad_run(const double *x, const double *n,
         (ne && !edges))
       throw std::invalid_argument("Invalid mesh buffers");
     QuadMesh m = metric_mesh(x, n, int(count));
+    if (project)
+      m.project = [project](Vec3 &point, Vec3 &normal, const Vec3 &origin) {
+        const double p[3]{point.x, point.y, point.z};
+        const double o[3]{origin.x, origin.y, origin.z};
+        double out[3], n[3];
+        const int status = project(p, o, out, n);
+        if (status > 1)
+          throw std::runtime_error("CAD surface evaluation failed");
+        if (status != 0)
+          return false;
+        point = {out[0], out[1], out[2]};
+        normal = {n[0], n[1], n[2]};
+        if (!finite(point) || !finite(normal) || norm(normal) <= 0)
+          throw std::runtime_error("CAD surface evaluation returned invalid data");
+        normal = unit(normal);
+        return true;
+      };
     m.fixed.resize(count);
     for (int64_t i = 0; i < count; ++i) {
       if (!finite(m.xyz[i]) || !finite(m.normals[i]))
@@ -948,6 +1040,15 @@ CAELAB_EXPORT int caelab_quad_run(const double *x, const double *n,
     error_text(err, errsize, "Unknown meshing error");
     return 2;
   }
+}
+CAELAB_EXPORT int caelab_quad_run(const double *x, const double *n,
+                                  int64_t count, const int32_t *t, int64_t nt,
+                                  const uint8_t *f, const int32_t *edges,
+                                  int64_t ne, const double *sizes,
+                                  const QuadOptions *options, void **result,
+                                  char *err, int64_t errsize) {
+  return caelab_quad_run_projected(x, n, count, t, nt, f, edges, ne, sizes,
+                                  options, nullptr, result, err, errsize);
 }
 CAELAB_EXPORT int caelab_quad_sizes(void *p, int64_t *n, int64_t *t,
                                     int64_t *q) {

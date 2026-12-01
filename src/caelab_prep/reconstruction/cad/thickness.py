@@ -134,7 +134,7 @@ def build_thickness_field(result,geometry_sha256,*,length_unit='mm',cancel=None)
     from OCC.Core.TopoDS import topods
     from OCC.Core.BRepAdaptor import BRepAdaptor_Curve
     from OCC.Core.gp import gp_Pnt,gp_Pnt2d
-    from .freeform import _expanded,_SupportProjector,_xyz
+    from .freeform import _support_bounds,_SupportProjector,_xyz
     from .midsurface import _check_deadline
     if not result.thickness_field_info:return None
     if length_unit not in {'mm','m','cm','um','in'}:raise ValueError('Thickness field requires an explicit CAD length unit')
@@ -154,14 +154,14 @@ def build_thickness_field(result,geometry_sha256,*,length_unit='mm',cancel=None)
         if info is None:continue
         face=midface.shape;surface=BRep_Tool.Surface(face);bounds=breptools.UVBounds(face)
         supports=info['source_surfaces'];a,b=[BRep_Tool.Surface(s) for s in supports]
-        a_bounds,b_bounds=[_expanded(breptools.UVBounds(s),.25) for s in supports]
+        a_bounds,b_bounds=[_support_bounds(surf,breptools.UVBounds(face),.25) for surf,face in zip((a,b),supports)]
         if info.get('support_kind')!='plane':
             project_a,project_b=_SupportProjector(a,a_bounds),_SupportProjector(b,b_bounds)
-        points=[(gp_Pnt(*sample['position']),'interior') for sample in result.thickness_samples if sample['wall_id']==midface.wall_id]
+        points=[(gp_Pnt(*sample['position']),'interior',sample.get('uv')) for sample in result.thickness_samples if sample['wall_id']==midface.wall_id]
         if info.get('support_kind')=='plane':
             for u in np.linspace(bounds[0],bounds[1],info['sampling_grid']):
                 for v in np.linspace(bounds[2],bounds[3],info['sampling_grid']):
-                    points.append((surface.Value(float(u),float(v)),'interior'))
+                    points.append((surface.Value(float(u),float(v)),'interior',(float(u),float(v))))
             from OCC.Core.BRepAdaptor import BRepAdaptor_Surface
             planes=[BRepAdaptor_Surface(s).Plane() for s in supports]
         edge_count=0;iterator=TopExp_Explorer(face,TopAbs_EDGE)
@@ -170,15 +170,28 @@ def build_thickness_field(result,geometry_sha256,*,length_unit='mm',cancel=None)
             if BRep_Tool.Degenerated(edge):continue
             curve=BRepAdaptor_Curve(edge);first,last=curve.FirstParameter(),curve.LastParameter()
             if not all(math.isfinite(v) for v in (first,last)):raise ValueError('Thickness boundary has an unbounded curve')
+            pcurve,_,_=BRep_Tool.CurveOnSurface(edge,face)
             for parameter in np.linspace(first,last,max(17,2*info['sampling_grid']+1)):
-                points.append((curve.Value(float(parameter)),'boundary'))
+                uv=None
+                if pcurve is not None:
+                    p2d=pcurve.Value(float(parameter));uv=(p2d.X(),p2d.Y())
+                points.append((curve.Value(float(parameter)),'boundary',uv))
             edge_count+=1
-        seen=set();face_samples=[];skipped=0;errors=[]
-        for point,origin in points:
+        seen=set();face_samples=[];skipped=0;errors=[];query=None
+        for point,origin,uv in points:
             _check_deadline(math.inf,cancel)
-            query=GeomAPI_ProjectPointOnSurf(point,surface,*bounds,1e-9)
-            if not query.NbPoints():skipped+=1;continue
-            u,v=query.LowerDistanceParameters();p=query.NearestPoint()
+            # Interpolation nodes and edge p-curves already carry parameters.
+            # Check their 3D position before using them after splitting/imprint.
+            # Legacy samples and changed parameterizations use one cached query.
+            p=surface.Value(*map(float,uv)) if uv is not None else None
+            if p is not None and point.Distance(p)<=1e-7:
+                u,v=map(float,uv)
+            else:
+                if query is None:
+                    query=GeomAPI_ProjectPointOnSurf();query.Init(surface,*bounds,1e-9)
+                query.Perform(point)
+                if not query.NbPoints():skipped+=1;continue
+                u,v=query.LowerDistanceParameters();p=query.NearestPoint()
             if BRepClass_FaceClassifier(face,gp_Pnt2d(u,v),1e-7).State() not in (TopAbs_IN,TopAbs_ON):skipped+=1;continue
             key=(round(float(u),12),round(float(v),12))
             if key in seen:continue
@@ -219,5 +232,13 @@ def interpolate_field_uv(field,face_id,uv):
     if len(rows)<3:return np.full(len(query),np.nan)
     coordinates=np.asarray([row['uv'] for row in rows],dtype=float);values=np.asarray([row['thickness'] for row in rows],dtype=float)
     if not np.isfinite(coordinates).all() or not np.isfinite(values).all() or np.any(values<=0):raise ValueError('Thickness samples must have finite coordinates and positive values')
-    try:return np.asarray(LinearNDInterpolator(coordinates,values,fill_value=np.nan)(query),dtype=float)
-    except QhullError:return np.full(len(query),np.nan)
+    try:interpolated=np.asarray(LinearNDInterpolator(coordinates,values,fill_value=np.nan)(query),dtype=float)
+    except QhullError:interpolated=np.full(len(query),np.nan)
+    # Delaunay can omit a boundary point next to a nearly coincident sample.
+    # An exact measured coordinate still has its measured value; this does
+    # not extend the interpolated field to any unmeasured coordinate.
+    known={tuple(point):value for point,value in zip(coordinates,values)}
+    for index,point in enumerate(query):
+        value=known.get(tuple(point))
+        if value is not None:interpolated[index]=value
+    return interpolated

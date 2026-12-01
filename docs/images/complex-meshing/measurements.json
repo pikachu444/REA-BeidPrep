@@ -25,7 +25,7 @@
     "rss": "Sum of RSS for dedicated API process and descendants from launch until API return; shared pages may be counted more than once; samples may miss short peaks"
   },
   "measurement_batches": {
-    "complex-basic-ready": {
+    "basic-ready": {
       "started_utc": "2026-12-01T04:32:14.447595+00:00",
       "python": "3.12.14",
       "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
@@ -50,7 +50,7 @@
       "timing": "mesh_cad API wall time including worker startup/import/mesh/readback/audit, excluding metric computation and rendering",
       "rss": "Sum of RSS for dedicated API process and descendants from launch until API return; shared pages may be counted more than once; samples may miss short peaks"
     },
-    "complex-structured-ready": {
+    "structured-ready": {
       "started_utc": "2026-12-01T04:32:15.911248+00:00",
       "python": "3.12.14",
       "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
@@ -75,7 +75,7 @@
       "timing": "mesh_cad API wall time including worker startup/import/mesh/readback/audit, excluding metric computation and rendering",
       "rss": "Sum of RSS for dedicated API process and descendants from launch until API return; shared pages may be counted more than once; samples may miss short peaks"
     },
-    "complex-basic": {
+    "basic": {
       "started_utc": "2026-12-01T04:28:24.352177+00:00",
       "python": "3.12.14",
       "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
@@ -100,7 +100,7 @@
       "timing": "mesh_cad API wall time including worker startup/import/mesh/readback/audit, excluding metric computation and rendering",
       "rss": "Sum of RSS for dedicated API process and descendants from launch until API return; shared pages may be counted more than once; samples may miss short peaks"
     },
-    "complex-structured": {
+    "structured": {
       "started_utc": "2026-12-01T04:28:25.692125+00:00",
       "python": "3.12.14",
       "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
@@ -818,7 +818,7 @@
       "model_name": "V6 엔진 블록 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic",
+      "measurement_batch": "basic",
       "visualization": {
         "camera": [
           25,
@@ -1295,7 +1295,7 @@
       "model_name": "V6 엔진 블록 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic",
+      "measurement_batch": "basic",
       "boundary_warning": false
     },
     {
@@ -1748,7 +1748,7 @@
       "model_name": "V6 엔진 블록 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "boundary_warning": false
     },
     {
@@ -2320,7 +2320,7 @@
       "model_name": "V6 엔진 블록 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready",
+      "measurement_batch": "structured-ready",
       "boundary_warning": true
     },
     {
@@ -2341,7 +2341,7 @@
       "model_name": "V6 엔진 블록 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "v6_engine_block",
@@ -2912,7 +2912,7 @@
       "model_name": "V6 엔진 블록 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready",
+      "measurement_batch": "structured-ready",
       "boundary_warning": true
     },
     {
@@ -3386,7 +3386,7 @@
       "model_name": "V6 엔진 블록 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic",
+      "measurement_batch": "basic",
       "boundary_warning": false
     },
     {
@@ -3428,7 +3428,7 @@
       "model_name": "V6 실린더 헤드 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic",
+      "measurement_batch": "basic",
       "visualization": {
         "camera": [
           30,
@@ -3697,7 +3697,7 @@
       "model_name": "V6 실린더 헤드 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic",
+      "measurement_batch": "basic",
       "boundary_warning": false
     },
     {
@@ -3942,7 +3942,7 @@
       "model_name": "V6 실린더 헤드 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "boundary_warning": false
     },
     {
@@ -3963,7 +3963,7 @@
       "model_name": "V6 실린더 헤드 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "v6_cylinder_head",
@@ -3983,7 +3983,7 @@
       "model_name": "V6 실린더 헤드 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "v6_cylinder_head",
@@ -4003,7 +4003,7 @@
       "model_name": "V6 실린더 헤드 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "v6_cylinder_head",
@@ -4268,7 +4268,7 @@
       "model_name": "V6 실린더 헤드 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic",
+      "measurement_batch": "basic",
       "boundary_warning": false
     },
     {
@@ -4310,7 +4310,7 @@
       "model_name": "V6 배기 매니폴드 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic",
+      "measurement_batch": "basic",
       "visualization": {
         "camera": [
           25,
@@ -4497,7 +4497,7 @@
       "model_name": "V6 배기 매니폴드 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "boundary_warning": false
     },
     {
@@ -4660,7 +4660,7 @@
       "model_name": "V6 배기 매니폴드 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "boundary_warning": false
     },
     {
@@ -4681,7 +4681,7 @@
       "runtime_configuration": {
         "faulthandler": "1"
       },
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "v6_exhaust_manifold",
@@ -4701,7 +4701,7 @@
       "model_name": "V6 배기 매니폴드 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "v6_exhaust_manifold",
@@ -4721,7 +4721,7 @@
       "runtime_configuration": {
         "faulthandler": "1"
       },
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "v6_exhaust_manifold",
@@ -4904,7 +4904,7 @@
       "model_name": "V6 배기 매니폴드 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "boundary_warning": false
     },
     {
@@ -4946,7 +4946,7 @@
       "model_name": "방사형 엔진 크랭크케이스 · 공개 기계 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "visualization": {
         "camera": [
           25,
@@ -5213,7 +5213,7 @@
       "model_name": "방사형 엔진 크랭크케이스 · 공개 기계 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "boundary_warning": true
     },
     {
@@ -5234,7 +5234,7 @@
       "model_name": "방사형 엔진 크랭크케이스 · 공개 기계 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "radial_16_crankcase",
@@ -5254,7 +5254,7 @@
       "model_name": "방사형 엔진 크랭크케이스 · 공개 기계 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "radial_16_crankcase",
@@ -5274,7 +5274,7 @@
       "model_name": "방사형 엔진 크랭크케이스 · 공개 기계 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "radial_16_crankcase",
@@ -5294,7 +5294,7 @@
       "model_name": "방사형 엔진 크랭크케이스 · 공개 기계 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "radial_16_crankcase",
@@ -5314,7 +5314,7 @@
       "model_name": "방사형 엔진 크랭크케이스 · 공개 기계 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "radial_33_came_housing",
@@ -5355,7 +5355,7 @@
       "model_name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "visualization": {
         "camera": [
           25,
@@ -5675,7 +5675,7 @@
       "model_name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "boundary_warning": false
     },
     {
@@ -5971,7 +5971,7 @@
       "model_name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "boundary_warning": false
     },
     {
@@ -6398,7 +6398,7 @@
       "model_name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready",
+      "measurement_batch": "structured-ready",
       "boundary_warning": true
     },
     {
@@ -6419,7 +6419,7 @@
       "model_name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "radial_33_came_housing",
@@ -6439,7 +6439,7 @@
       "model_name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "radial_33_came_housing",
@@ -6755,7 +6755,7 @@
       "model_name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "boundary_warning": false
     },
     {
@@ -6797,7 +6797,7 @@
       "model_name": "Framework 메인보드 케이스 오른쪽 하부 덮개",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "visualization": {
         "camera": [
           30,
@@ -7381,7 +7381,7 @@
       "model_name": "Framework 메인보드 케이스 오른쪽 하부 덮개",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "boundary_warning": false
     },
     {
@@ -7941,7 +7941,7 @@
       "model_name": "Framework 메인보드 케이스 오른쪽 하부 덮개",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "boundary_warning": false
     },
     {
@@ -7962,7 +7962,7 @@
       "model_name": "Framework 메인보드 케이스 오른쪽 하부 덮개",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "framework_mainboard_case",
@@ -7982,7 +7982,7 @@
       "model_name": "Framework 메인보드 케이스 오른쪽 하부 덮개",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "framework_mainboard_case",
@@ -8002,7 +8002,7 @@
       "model_name": "Framework 메인보드 케이스 오른쪽 하부 덮개",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "framework_mainboard_case",
@@ -8582,7 +8582,7 @@
       "model_name": "Framework 메인보드 케이스 오른쪽 하부 덮개",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "boundary_warning": false
     },
     {
@@ -8624,7 +8624,7 @@
       "model_name": "Framework Desktop 전원공급장치 덕트",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "visualization": {
         "camera": [
           30,
@@ -8669,7 +8669,7 @@
       "runtime_configuration": {
         "faulthandler": "1"
       },
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "framework_psu_duct",
@@ -8689,7 +8689,7 @@
       "runtime_configuration": {
         "faulthandler": "1"
       },
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "framework_psu_duct",
@@ -8709,7 +8709,7 @@
       "runtime_configuration": {
         "faulthandler": "1"
       },
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "framework_psu_duct",
@@ -8729,7 +8729,7 @@
       "runtime_configuration": {
         "faulthandler": "1"
       },
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "framework_psu_duct",
@@ -8749,7 +8749,7 @@
       "runtime_configuration": {
         "faulthandler": "1"
       },
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "framework_psu_duct",
@@ -8769,7 +8769,7 @@
       "runtime_configuration": {
         "faulthandler": "1"
       },
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "oomwoo_brush_housing",
@@ -8810,7 +8810,7 @@
       "model_name": "로봇청소기 브러시 하우징 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "visualization": {
         "camera": [
           25,
@@ -10803,7 +10803,7 @@
       "model_name": "로봇청소기 브러시 하우징 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "boundary_warning": true
     },
     {
@@ -10824,7 +10824,7 @@
       "model_name": "로봇청소기 브러시 하우징 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "oomwoo_brush_housing",
@@ -10844,7 +10844,7 @@
       "model_name": "로봇청소기 브러시 하우징 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "oomwoo_brush_housing",
@@ -10864,7 +10864,7 @@
       "model_name": "로봇청소기 브러시 하우징 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "oomwoo_brush_housing",
@@ -10884,7 +10884,7 @@
       "model_name": "로봇청소기 브러시 하우징 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "oomwoo_brush_housing",
@@ -10904,7 +10904,7 @@
       "model_name": "로봇청소기 브러시 하우징 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "oomwoo_dust_bin",
@@ -10945,7 +10945,7 @@
       "model_name": "로봇청소기 먼지통 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "visualization": {
         "camera": [
           25,
@@ -10990,7 +10990,7 @@
       "runtime_configuration": {
         "faulthandler": "1"
       },
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "oomwoo_dust_bin",
@@ -11010,7 +11010,7 @@
       "runtime_configuration": {
         "faulthandler": "1"
       },
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "oomwoo_dust_bin",
@@ -11030,7 +11030,7 @@
       "model_name": "로봇청소기 먼지통 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "oomwoo_dust_bin",
@@ -11050,7 +11050,7 @@
       "runtime_configuration": {
         "faulthandler": "1"
       },
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "oomwoo_dust_bin",
@@ -11070,7 +11070,7 @@
       "model_name": "로봇청소기 먼지통 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "oomwoo_dust_bin",
@@ -11090,7 +11090,7 @@
       "runtime_configuration": {
         "faulthandler": "1"
       },
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "oomwoo_suction_mount",
@@ -11134,7 +11134,7 @@
       "model_name": "로봇청소기 흡입 팬 마운트 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready",
+      "measurement_batch": "basic-ready",
       "visualization": {
         "camera": [
           25,
@@ -11179,7 +11179,7 @@
       "model_name": "로봇청소기 흡입 팬 마운트 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "oomwoo_suction_mount",
@@ -11199,7 +11199,7 @@
       "model_name": "로봇청소기 흡입 팬 마운트 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "oomwoo_suction_mount",
@@ -11219,7 +11219,7 @@
       "model_name": "로봇청소기 흡입 팬 마운트 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "oomwoo_suction_mount",
@@ -11239,7 +11239,7 @@
       "model_name": "로봇청소기 흡입 팬 마운트 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "oomwoo_suction_mount",
@@ -11259,7 +11259,7 @@
       "model_name": "로봇청소기 흡입 팬 마운트 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-structured-ready"
+      "measurement_batch": "structured-ready"
     },
     {
       "model": "oomwoo_suction_mount",
@@ -11279,7 +11279,7 @@
       "model_name": "로봇청소기 흡입 팬 마운트 · OOMWOO 공개 부품 CAD",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_batch": "complex-basic-ready"
+      "measurement_batch": "basic-ready"
     },
     {
       "model": "v6_engine_block",
@@ -11568,1299 +11568,6 @@
       "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
       "api_timeout_seconds": 165.0,
       "timeout_scope": "api"
-    },
-    {
-      "model": "v6_cylinder_head",
-      "model_metadata": {
-        "id": "v6_cylinder_head",
-        "name": "V6 실린더 헤드 · 공개 교육용 설계",
-        "category": "engine",
-        "classification": "author_published_educational_engine_cad",
-        "original_title": "Engine cylinder head.STEP",
-        "author": "Pranjali Chauhan",
-        "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
-        "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
-        "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/01_block/Engine%20cylinder%20head.STEP",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
-        "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
-        "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
-        "description": "172면 단일 솔리드. 밸브/체결구멍과 엔진 헤드의 복합 형상을 포함하는 원작자 STEP.",
-        "size_mm": 8.0,
-        "camera": [
-          30,
-          -60
-        ],
-        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
-        "unit": "mm",
-        "brep_unit": "mm",
-        "synthetic_test_fixture": false,
-        "source_id": "v6_cylinder_head",
-        "filename": "v6_cylinder_head.step",
-        "expected_geometry": {
-          "faces": 172,
-          "solids": 1,
-          "bbox_mm": [
-            -266.70000010000007,
-            -85.73,
-            -82.5500001,
-            241.30000009999995,
-            1e-07,
-            82.55000010000003
-          ],
-          "volume_mm3": 4258207.503905686
-        },
-        "selection": {
-          "kind": "whole_original_file",
-          "coordinates": "unchanged original STEP file"
-        },
-        "geometry_modifications": [],
-        "geometry": {
-          "faces": 172,
-          "solids": 1,
-          "bbox_mm": [
-            -266.70000010000007,
-            -85.73,
-            -82.5500001,
-            241.30000009999995,
-            1e-07,
-            82.55000010000003
-          ],
-          "volume_mm3": 4258207.503905686
-        }
-      },
-      "model_id": "v6_cylinder_head",
-      "method": "prepared_hex",
-      "method_title": "준비된 CAD 블록 · 순수 Hex",
-      "status": "not_applicable",
-      "seconds": 0.4793845079998391,
-      "attempted": true,
-      "geometry_substitution": false,
-      "source_geometry_modifications": [],
-      "size_mm": 8.0,
-      "threads": 1,
-      "metrics": {},
-      "reason": "6면체 블록으로 형상을 분할해야 함",
-      "fallback_allowed": false,
-      "fallback_reasons": [],
-      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
-      "measurement_scope": "API generation and published-mesh extraction in isolated process",
-      "api_seconds": 0.4793845079998391,
-      "error_type": "GmshBackendError",
-      "error_code": "sdk_error",
-      "error_details": {
-        "returncode": 1,
-        "stderr": "0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\n"
-      },
-      "backend_outcome": "rejected",
-      "wall_seconds": 0.6105656170000202,
-      "returncode": 0,
-      "wall_timeout_seconds": 180.0,
-      "sampled_process_tree_rss_bytes": 110268416,
-      "peak_tree_rss_bytes": 110268416,
-      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
-      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
-      "rss_limit_gib": 2.5,
-      "pipeline_seconds": 0.6105656170000202,
-      "timing_basis": "product API",
-      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
-      "api_timeout_seconds": 165.0
-    },
-    {
-      "model": "v6_cylinder_head",
-      "model_metadata": {
-        "id": "v6_cylinder_head",
-        "name": "V6 실린더 헤드 · 공개 교육용 설계",
-        "category": "engine",
-        "classification": "author_published_educational_engine_cad",
-        "original_title": "Engine cylinder head.STEP",
-        "author": "Pranjali Chauhan",
-        "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
-        "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
-        "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/01_block/Engine%20cylinder%20head.STEP",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
-        "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
-        "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
-        "description": "172면 단일 솔리드. 밸브/체결구멍과 엔진 헤드의 복합 형상을 포함하는 원작자 STEP.",
-        "size_mm": 8.0,
-        "camera": [
-          30,
-          -60
-        ],
-        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
-        "unit": "mm",
-        "brep_unit": "mm",
-        "synthetic_test_fixture": false,
-        "source_id": "v6_cylinder_head",
-        "filename": "v6_cylinder_head.step",
-        "expected_geometry": {
-          "faces": 172,
-          "solids": 1,
-          "bbox_mm": [
-            -266.70000010000007,
-            -85.73,
-            -82.5500001,
-            241.30000009999995,
-            1e-07,
-            82.55000010000003
-          ],
-          "volume_mm3": 4258207.503905686
-        },
-        "selection": {
-          "kind": "whole_original_file",
-          "coordinates": "unchanged original STEP file"
-        },
-        "geometry_modifications": [],
-        "geometry": {
-          "faces": 172,
-          "solids": 1,
-          "bbox_mm": [
-            -266.70000010000007,
-            -85.73,
-            -82.5500001,
-            241.30000009999995,
-            1e-07,
-            82.55000010000003
-          ],
-          "volume_mm3": 4258207.503905686
-        }
-      },
-      "model_id": "v6_cylinder_head",
-      "method": "revolved_hex",
-      "method_title": "자동 회전 분할 · 순수 Hex",
-      "status": "not_applicable",
-      "seconds": 0.5665149630001451,
-      "attempted": true,
-      "geometry_substitution": false,
-      "source_geometry_modifications": [],
-      "size_mm": 8.0,
-      "threads": 1,
-      "metrics": {},
-      "reason": "자동 회전 분할에 필요한 원형 경계 없음",
-      "fallback_allowed": false,
-      "fallback_reasons": [],
-      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
-      "measurement_scope": "API generation and published-mesh extraction in isolated process",
-      "api_seconds": 0.5665149630001451,
-      "error_type": "GmshBackendError",
-      "error_code": "sdk_error",
-      "error_details": {
-        "returncode": 1,
-        "stderr": "0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\n"
-      },
-      "backend_outcome": "rejected",
-      "wall_seconds": 0.7043107929998769,
-      "returncode": 0,
-      "wall_timeout_seconds": 180.0,
-      "sampled_process_tree_rss_bytes": 109027328,
-      "peak_tree_rss_bytes": 109027328,
-      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
-      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
-      "rss_limit_gib": 2.5,
-      "pipeline_seconds": 0.7043107929998769,
-      "timing_basis": "product API",
-      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
-      "api_timeout_seconds": 165.0
-    },
-    {
-      "model": "v6_cylinder_head",
-      "model_metadata": {
-        "id": "v6_cylinder_head",
-        "name": "V6 실린더 헤드 · 공개 교육용 설계",
-        "category": "engine",
-        "classification": "author_published_educational_engine_cad",
-        "original_title": "Engine cylinder head.STEP",
-        "author": "Pranjali Chauhan",
-        "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
-        "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
-        "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/01_block/Engine%20cylinder%20head.STEP",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
-        "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
-        "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
-        "description": "172면 단일 솔리드. 밸브/체결구멍과 엔진 헤드의 복합 형상을 포함하는 원작자 STEP.",
-        "size_mm": 8.0,
-        "camera": [
-          30,
-          -60
-        ],
-        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
-        "unit": "mm",
-        "brep_unit": "mm",
-        "synthetic_test_fixture": false,
-        "source_id": "v6_cylinder_head",
-        "filename": "v6_cylinder_head.step",
-        "expected_geometry": {
-          "faces": 172,
-          "solids": 1,
-          "bbox_mm": [
-            -266.70000010000007,
-            -85.73,
-            -82.5500001,
-            241.30000009999995,
-            1e-07,
-            82.55000010000003
-          ],
-          "volume_mm3": 4258207.503905686
-        },
-        "selection": {
-          "kind": "whole_original_file",
-          "coordinates": "unchanged original STEP file"
-        },
-        "geometry_modifications": [],
-        "geometry": {
-          "faces": 172,
-          "solids": 1,
-          "bbox_mm": [
-            -266.70000010000007,
-            -85.73,
-            -82.5500001,
-            241.30000009999995,
-            1e-07,
-            82.55000010000003
-          ],
-          "volume_mm3": 4258207.503905686
-        }
-      },
-      "model_id": "v6_cylinder_head",
-      "method": "hybrid_hex",
-      "method_title": "Hex-Core · 혼합 Hex/Pyramid/Tet",
-      "status": "failed",
-      "seconds": 2.98247431599998,
-      "attempted": true,
-      "geometry_substitution": false,
-      "source_geometry_modifications": [],
-      "size_mm": 8.0,
-      "threads": 1,
-      "metrics": {},
-      "reason": "Hybrid worker did not produce a readable report.",
-      "fallback_allowed": false,
-      "fallback_reasons": [],
-      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
-      "measurement_scope": "API generation and published-mesh extraction in isolated process",
-      "api_seconds": 2.98247431599998,
-      "error_type": "PrepError",
-      "error_code": "hybrid_worker",
-      "error_details": {
-        "exit_code": -11,
-        "stderr": ""
-      },
-      "wall_seconds": 3.124428898999895,
-      "returncode": 0,
-      "wall_timeout_seconds": 180.0,
-      "sampled_process_tree_rss_bytes": 117362688,
-      "peak_tree_rss_bytes": 117362688,
-      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
-      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
-      "rss_limit_gib": 2.5,
-      "pipeline_seconds": 3.124428898999895,
-      "timing_basis": "product API",
-      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
-      "api_timeout_seconds": 165.0
-    },
-    {
-      "model": "v6_exhaust_manifold",
-      "model_metadata": {
-        "id": "v6_exhaust_manifold",
-        "name": "V6 배기 매니폴드 · 공개 교육용 설계",
-        "category": "engine",
-        "classification": "author_published_educational_engine_cad",
-        "original_title": "Exhaust manifold 1.STEP",
-        "author": "Pranjali Chauhan",
-        "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
-        "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
-        "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/05_Intake_Exhaust/Exhaust%20manifold%201.STEP",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
-        "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
-        "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
-        "description": "90면 단일 솔리드. 여러 곡선 유로가 만나는 분기부와 플랜지를 포함하며 STEP의 B-spline 표면을 그대로 사용합니다.",
-        "size_mm": 6.0,
-        "camera": [
-          25,
-          -60
-        ],
-        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
-        "unit": "mm",
-        "brep_unit": "mm",
-        "synthetic_test_fixture": false,
-        "source_id": "v6_exhaust_manifold",
-        "filename": "v6_exhaust_manifold.step",
-        "expected_geometry": {
-          "faces": 90,
-          "solids": 1,
-          "bbox_mm": [
-            -146.05000009999998,
-            -63.500000100000015,
-            -1.0000000890953977e-07,
-            429.26000010000007,
-            31.575000100000008,
-            95.0750001
-          ],
-          "volume_mm3": 515717.29504922975
-        },
-        "selection": {
-          "kind": "whole_original_file",
-          "coordinates": "unchanged original STEP file"
-        },
-        "geometry_modifications": [],
-        "geometry": {
-          "faces": 90,
-          "solids": 1,
-          "bbox_mm": [
-            -146.05000009999998,
-            -63.500000100000015,
-            -1.0000000890953977e-07,
-            429.26000010000007,
-            31.575000100000008,
-            95.0750001
-          ],
-          "volume_mm3": 515717.29504922975
-        }
-      },
-      "model_id": "v6_exhaust_manifold",
-      "method": "prepared_hex",
-      "method_title": "준비된 CAD 블록 · 순수 Hex",
-      "status": "not_applicable",
-      "seconds": 2.512570769999911,
-      "attempted": true,
-      "geometry_substitution": false,
-      "source_geometry_modifications": [],
-      "size_mm": 6.0,
-      "threads": 1,
-      "metrics": {},
-      "reason": "6면체 블록으로 형상을 분할해야 함",
-      "fallback_allowed": false,
-      "fallback_reasons": [],
-      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
-      "measurement_scope": "API generation and published-mesh extraction in isolated process",
-      "api_seconds": 2.512570769999911,
-      "error_type": "GmshBackendError",
-      "error_code": "sdk_error",
-      "error_details": {
-        "returncode": 1,
-        "stderr": "Info    :  - Label 'Shapes/Exhaust manifold 1' (3D)\nInfo    :  - Color (0.792157, 0.819608, 0.933333) (3D & Surfaces)\n"
-      },
-      "backend_outcome": "rejected",
-      "wall_seconds": 2.6204246639999837,
-      "returncode": 0,
-      "wall_timeout_seconds": 180.0,
-      "sampled_process_tree_rss_bytes": 127434752,
-      "peak_tree_rss_bytes": 127434752,
-      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
-      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
-      "rss_limit_gib": 2.5,
-      "pipeline_seconds": 2.6204246639999837,
-      "timing_basis": "product API",
-      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
-      "api_timeout_seconds": 165.0
-    },
-    {
-      "model": "v6_exhaust_manifold",
-      "model_metadata": {
-        "id": "v6_exhaust_manifold",
-        "name": "V6 배기 매니폴드 · 공개 교육용 설계",
-        "category": "engine",
-        "classification": "author_published_educational_engine_cad",
-        "original_title": "Exhaust manifold 1.STEP",
-        "author": "Pranjali Chauhan",
-        "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
-        "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
-        "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/05_Intake_Exhaust/Exhaust%20manifold%201.STEP",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
-        "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
-        "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
-        "description": "90면 단일 솔리드. 여러 곡선 유로가 만나는 분기부와 플랜지를 포함하며 STEP의 B-spline 표면을 그대로 사용합니다.",
-        "size_mm": 6.0,
-        "camera": [
-          25,
-          -60
-        ],
-        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
-        "unit": "mm",
-        "brep_unit": "mm",
-        "synthetic_test_fixture": false,
-        "source_id": "v6_exhaust_manifold",
-        "filename": "v6_exhaust_manifold.step",
-        "expected_geometry": {
-          "faces": 90,
-          "solids": 1,
-          "bbox_mm": [
-            -146.05000009999998,
-            -63.500000100000015,
-            -1.0000000890953977e-07,
-            429.26000010000007,
-            31.575000100000008,
-            95.0750001
-          ],
-          "volume_mm3": 515717.29504922975
-        },
-        "selection": {
-          "kind": "whole_original_file",
-          "coordinates": "unchanged original STEP file"
-        },
-        "geometry_modifications": [],
-        "geometry": {
-          "faces": 90,
-          "solids": 1,
-          "bbox_mm": [
-            -146.05000009999998,
-            -63.500000100000015,
-            -1.0000000890953977e-07,
-            429.26000010000007,
-            31.575000100000008,
-            95.0750001
-          ],
-          "volume_mm3": 515717.29504922975
-        }
-      },
-      "model_id": "v6_exhaust_manifold",
-      "method": "revolved_hex",
-      "method_title": "자동 회전 분할 · 순수 Hex",
-      "status": "not_applicable",
-      "seconds": 2.8708999099999346,
-      "attempted": true,
-      "geometry_substitution": false,
-      "source_geometry_modifications": [],
-      "size_mm": 6.0,
-      "threads": 1,
-      "metrics": {},
-      "reason": "Revolved block partition cannot represent CAD surface 1 (BSpline surface)",
-      "fallback_allowed": false,
-      "fallback_reasons": [],
-      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
-      "measurement_scope": "API generation and published-mesh extraction in isolated process",
-      "api_seconds": 2.8708999099999346,
-      "error_type": "GmshBackendError",
-      "error_code": "sdk_error",
-      "error_details": {
-        "returncode": 1,
-        "stderr": "Info    :  - Label 'Shapes/Exhaust manifold 1' (3D)\nInfo    :  - Color (0.792157, 0.819608, 0.933333) (3D & Surfaces)\n"
-      },
-      "backend_outcome": "rejected",
-      "wall_seconds": 2.9247794959999283,
-      "returncode": 0,
-      "wall_timeout_seconds": 180.0,
-      "sampled_process_tree_rss_bytes": 127488000,
-      "peak_tree_rss_bytes": 127488000,
-      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
-      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
-      "rss_limit_gib": 2.5,
-      "pipeline_seconds": 2.9247794959999283,
-      "timing_basis": "product API",
-      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
-      "api_timeout_seconds": 165.0
-    },
-    {
-      "model": "v6_exhaust_manifold",
-      "model_metadata": {
-        "id": "v6_exhaust_manifold",
-        "name": "V6 배기 매니폴드 · 공개 교육용 설계",
-        "category": "engine",
-        "classification": "author_published_educational_engine_cad",
-        "original_title": "Exhaust manifold 1.STEP",
-        "author": "Pranjali Chauhan",
-        "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
-        "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
-        "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/05_Intake_Exhaust/Exhaust%20manifold%201.STEP",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
-        "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
-        "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
-        "description": "90면 단일 솔리드. 여러 곡선 유로가 만나는 분기부와 플랜지를 포함하며 STEP의 B-spline 표면을 그대로 사용합니다.",
-        "size_mm": 6.0,
-        "camera": [
-          25,
-          -60
-        ],
-        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
-        "unit": "mm",
-        "brep_unit": "mm",
-        "synthetic_test_fixture": false,
-        "source_id": "v6_exhaust_manifold",
-        "filename": "v6_exhaust_manifold.step",
-        "expected_geometry": {
-          "faces": 90,
-          "solids": 1,
-          "bbox_mm": [
-            -146.05000009999998,
-            -63.500000100000015,
-            -1.0000000890953977e-07,
-            429.26000010000007,
-            31.575000100000008,
-            95.0750001
-          ],
-          "volume_mm3": 515717.29504922975
-        },
-        "selection": {
-          "kind": "whole_original_file",
-          "coordinates": "unchanged original STEP file"
-        },
-        "geometry_modifications": [],
-        "geometry": {
-          "faces": 90,
-          "solids": 1,
-          "bbox_mm": [
-            -146.05000009999998,
-            -63.500000100000015,
-            -1.0000000890953977e-07,
-            429.26000010000007,
-            31.575000100000008,
-            95.0750001
-          ],
-          "volume_mm3": 515717.29504922975
-        }
-      },
-      "model_id": "v6_exhaust_manifold",
-      "method": "hybrid_hex",
-      "method_title": "Hex-Core · 혼합 Hex/Pyramid/Tet",
-      "status": "timeout",
-      "seconds": 165.05423136600007,
-      "attempted": true,
-      "geometry_substitution": false,
-      "source_geometry_modifications": [],
-      "size_mm": 6.0,
-      "threads": 1,
-      "metrics": {},
-      "reason": "165초 API 제한 초과",
-      "fallback_allowed": false,
-      "fallback_reasons": [],
-      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
-      "measurement_scope": "API generation and published-mesh extraction in isolated process",
-      "api_seconds": 165.05423136600007,
-      "error_type": "PrepError",
-      "error_code": "mesh_timeout",
-      "error_details": {},
-      "wall_seconds": 165.1511720399999,
-      "returncode": 0,
-      "wall_timeout_seconds": 180.0,
-      "sampled_process_tree_rss_bytes": 340189184,
-      "peak_tree_rss_bytes": 340189184,
-      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
-      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
-      "rss_limit_gib": 2.5,
-      "pipeline_seconds": 165.1511720399999,
-      "timing_basis": "product API",
-      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
-      "api_timeout_seconds": 165.0,
-      "timeout_scope": "api"
-    },
-    {
-      "model": "radial_16_crankcase",
-      "model_metadata": {
-        "id": "radial_16_crankcase",
-        "name": "방사형 엔진 크랭크케이스 · 공개 기계 설계",
-        "category": "engine_housing",
-        "classification": "author_published_radial_engine_component_design",
-        "original_title": "16-Crankcase",
-        "original_assembly_title": "Radial Engine — Multi-Cylinder Mechanical Assembly",
-        "author": "Sivakumar Thirumurugan",
-        "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
-        "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
-        "file_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
-        "license": "MIT",
-        "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
-        "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
-        "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
-        "description": "원작 방사형 엔진 조립체의 이름 있는 부품 16-Crankcase 전체를 선택했습니다. 141면 단일 솔리드이며 형상 단순화 없이 원부품 BREP를 보존했습니다. 전체 엔진 조립체를 메시한 결과로 표기하면 안 됩니다.",
-        "size_mm": 8.0,
-        "camera": [
-          25,
-          -55
-        ],
-        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
-        "unit": "mm",
-        "brep_unit": "mm",
-        "synthetic_test_fixture": false,
-        "source_id": "radial_engine_assembly",
-        "filename": "radial_16_crankcase.brep",
-        "expected_geometry": {
-          "faces": 141,
-          "solids": 1,
-          "bbox_mm": [
-            -176.36570477373857,
-            -150.02562943135848,
-            -85.0,
-            176.36570477373857,
-            185.4418762207448,
-            85.0000001
-          ],
-          "volume_mm3": 4452085.277495339
-        },
-        "selection": {
-          "kind": "named_component_definition",
-          "name": "16-Crankcase",
-          "definition_label": "0:1:1:23",
-          "placement_matrix_3x4": [
-            [
-              1.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              1.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.0,
-              1.0,
-              0.0
-            ]
-          ],
-          "coordinates": "original component-local placement; no assembly-instance transform is substituted"
-        },
-        "geometry_modifications": [],
-        "geometry": {
-          "faces": 141,
-          "solids": 1,
-          "bbox_mm": [
-            -176.36570477373857,
-            -150.02562943135848,
-            -85.0,
-            176.36570477373857,
-            185.4418762207448,
-            85.0000001
-          ],
-          "volume_mm3": 4452085.277495339
-        }
-      },
-      "model_id": "radial_16_crankcase",
-      "method": "prepared_hex",
-      "method_title": "준비된 CAD 블록 · 순수 Hex",
-      "status": "not_applicable",
-      "seconds": 0.17811889899985545,
-      "attempted": true,
-      "geometry_substitution": false,
-      "source_geometry_modifications": [],
-      "size_mm": 8.0,
-      "threads": 1,
-      "metrics": {},
-      "reason": "6면체 블록으로 형상을 분할해야 함",
-      "fallback_allowed": false,
-      "fallback_reasons": [],
-      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
-      "measurement_scope": "API generation and published-mesh extraction in isolated process",
-      "api_seconds": 0.17811889899985545,
-      "error_type": "GmshBackendError",
-      "error_code": "sdk_error",
-      "error_details": {
-        "returncode": 1,
-        "stderr": ""
-      },
-      "backend_outcome": "rejected",
-      "wall_seconds": 0.30279704599979596,
-      "returncode": 0,
-      "wall_timeout_seconds": 180.0,
-      "sampled_process_tree_rss_bytes": 101122048,
-      "peak_tree_rss_bytes": 101122048,
-      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
-      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
-      "rss_limit_gib": 2.5,
-      "pipeline_seconds": 0.30279704599979596,
-      "timing_basis": "product API",
-      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
-      "api_timeout_seconds": 165.0
-    },
-    {
-      "model": "radial_16_crankcase",
-      "model_metadata": {
-        "id": "radial_16_crankcase",
-        "name": "방사형 엔진 크랭크케이스 · 공개 기계 설계",
-        "category": "engine_housing",
-        "classification": "author_published_radial_engine_component_design",
-        "original_title": "16-Crankcase",
-        "original_assembly_title": "Radial Engine — Multi-Cylinder Mechanical Assembly",
-        "author": "Sivakumar Thirumurugan",
-        "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
-        "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
-        "file_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
-        "license": "MIT",
-        "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
-        "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
-        "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
-        "description": "원작 방사형 엔진 조립체의 이름 있는 부품 16-Crankcase 전체를 선택했습니다. 141면 단일 솔리드이며 형상 단순화 없이 원부품 BREP를 보존했습니다. 전체 엔진 조립체를 메시한 결과로 표기하면 안 됩니다.",
-        "size_mm": 8.0,
-        "camera": [
-          25,
-          -55
-        ],
-        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
-        "unit": "mm",
-        "brep_unit": "mm",
-        "synthetic_test_fixture": false,
-        "source_id": "radial_engine_assembly",
-        "filename": "radial_16_crankcase.brep",
-        "expected_geometry": {
-          "faces": 141,
-          "solids": 1,
-          "bbox_mm": [
-            -176.36570477373857,
-            -150.02562943135848,
-            -85.0,
-            176.36570477373857,
-            185.4418762207448,
-            85.0000001
-          ],
-          "volume_mm3": 4452085.277495339
-        },
-        "selection": {
-          "kind": "named_component_definition",
-          "name": "16-Crankcase",
-          "definition_label": "0:1:1:23",
-          "placement_matrix_3x4": [
-            [
-              1.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              1.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.0,
-              1.0,
-              0.0
-            ]
-          ],
-          "coordinates": "original component-local placement; no assembly-instance transform is substituted"
-        },
-        "geometry_modifications": [],
-        "geometry": {
-          "faces": 141,
-          "solids": 1,
-          "bbox_mm": [
-            -176.36570477373857,
-            -150.02562943135848,
-            -85.0,
-            176.36570477373857,
-            185.4418762207448,
-            85.0000001
-          ],
-          "volume_mm3": 4452085.277495339
-        }
-      },
-      "model_id": "radial_16_crankcase",
-      "method": "revolved_hex",
-      "method_title": "자동 회전 분할 · 순수 Hex",
-      "status": "not_applicable",
-      "seconds": 0.17405271000006906,
-      "attempted": true,
-      "geometry_substitution": false,
-      "source_geometry_modifications": [],
-      "size_mm": 8.0,
-      "threads": 1,
-      "metrics": {},
-      "reason": "자동 회전 분할에 필요한 원형 경계 없음",
-      "fallback_allowed": false,
-      "fallback_reasons": [],
-      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
-      "measurement_scope": "API generation and published-mesh extraction in isolated process",
-      "api_seconds": 0.17405271000006906,
-      "error_type": "GmshBackendError",
-      "error_code": "sdk_error",
-      "error_details": {
-        "returncode": 1,
-        "stderr": ""
-      },
-      "backend_outcome": "rejected",
-      "wall_seconds": 0.3020451849999972,
-      "returncode": 0,
-      "wall_timeout_seconds": 180.0,
-      "sampled_process_tree_rss_bytes": 101040128,
-      "peak_tree_rss_bytes": 101040128,
-      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
-      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
-      "rss_limit_gib": 2.5,
-      "pipeline_seconds": 0.3020451849999972,
-      "timing_basis": "product API",
-      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
-      "api_timeout_seconds": 165.0
-    },
-    {
-      "model": "radial_16_crankcase",
-      "model_metadata": {
-        "id": "radial_16_crankcase",
-        "name": "방사형 엔진 크랭크케이스 · 공개 기계 설계",
-        "category": "engine_housing",
-        "classification": "author_published_radial_engine_component_design",
-        "original_title": "16-Crankcase",
-        "original_assembly_title": "Radial Engine — Multi-Cylinder Mechanical Assembly",
-        "author": "Sivakumar Thirumurugan",
-        "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
-        "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
-        "file_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
-        "license": "MIT",
-        "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
-        "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
-        "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
-        "description": "원작 방사형 엔진 조립체의 이름 있는 부품 16-Crankcase 전체를 선택했습니다. 141면 단일 솔리드이며 형상 단순화 없이 원부품 BREP를 보존했습니다. 전체 엔진 조립체를 메시한 결과로 표기하면 안 됩니다.",
-        "size_mm": 8.0,
-        "camera": [
-          25,
-          -55
-        ],
-        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
-        "unit": "mm",
-        "brep_unit": "mm",
-        "synthetic_test_fixture": false,
-        "source_id": "radial_engine_assembly",
-        "filename": "radial_16_crankcase.brep",
-        "expected_geometry": {
-          "faces": 141,
-          "solids": 1,
-          "bbox_mm": [
-            -176.36570477373857,
-            -150.02562943135848,
-            -85.0,
-            176.36570477373857,
-            185.4418762207448,
-            85.0000001
-          ],
-          "volume_mm3": 4452085.277495339
-        },
-        "selection": {
-          "kind": "named_component_definition",
-          "name": "16-Crankcase",
-          "definition_label": "0:1:1:23",
-          "placement_matrix_3x4": [
-            [
-              1.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              1.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.0,
-              1.0,
-              0.0
-            ]
-          ],
-          "coordinates": "original component-local placement; no assembly-instance transform is substituted"
-        },
-        "geometry_modifications": [],
-        "geometry": {
-          "faces": 141,
-          "solids": 1,
-          "bbox_mm": [
-            -176.36570477373857,
-            -150.02562943135848,
-            -85.0,
-            176.36570477373857,
-            185.4418762207448,
-            85.0000001
-          ],
-          "volume_mm3": 4452085.277495339
-        }
-      },
-      "model_id": "radial_16_crankcase",
-      "method": "hybrid_hex",
-      "method_title": "Hex-Core · 혼합 Hex/Pyramid/Tet",
-      "status": "failed",
-      "seconds": 93.17298303899997,
-      "attempted": true,
-      "geometry_substitution": false,
-      "source_geometry_modifications": [],
-      "size_mm": 8.0,
-      "threads": 1,
-      "metrics": {},
-      "reason": "Gmsh 2D meshing failed: Edge 386577056 398682320 has no common node with edge 16995 27075",
-      "fallback_allowed": false,
-      "fallback_reasons": [],
-      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
-      "measurement_scope": "API generation and published-mesh extraction in isolated process",
-      "api_seconds": 93.17298303899997,
-      "error_type": "PrepError",
-      "error_code": "hybrid_hex_core",
-      "error_details": {},
-      "wall_seconds": 93.317287265,
-      "returncode": 0,
-      "wall_timeout_seconds": 180.0,
-      "sampled_process_tree_rss_bytes": 212709376,
-      "peak_tree_rss_bytes": 212709376,
-      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
-      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
-      "rss_limit_gib": 2.5,
-      "pipeline_seconds": 93.317287265,
-      "timing_basis": "product API",
-      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
-      "api_timeout_seconds": 165.0
-    },
-    {
-      "model": "radial_33_came_housing",
-      "model_metadata": {
-        "id": "radial_33_came_housing",
-        "name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
-        "category": "engine_housing",
-        "classification": "author_published_radial_engine_component_design",
-        "original_title": "33-Came Housing",
-        "original_assembly_title": "Radial Engine — Multi-Cylinder Mechanical Assembly",
-        "author": "Sivakumar Thirumurugan",
-        "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
-        "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
-        "file_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
-        "license": "MIT",
-        "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
-        "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
-        "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
-        "description": "원작 방사형 엔진 조립체의 이름 있는 부품 33-Came Housing 전체를 선택했습니다. 223면 단일 솔리드이며 형상 단순화 없이 원부품 BREP를 보존했습니다. 전체 엔진 조립체를 메시한 결과로 표기하면 안 됩니다.",
-        "size_mm": 8.0,
-        "camera": [
-          25,
-          -55
-        ],
-        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
-        "unit": "mm",
-        "brep_unit": "mm",
-        "synthetic_test_fixture": false,
-        "source_id": "radial_engine_assembly",
-        "filename": "radial_33_came_housing.brep",
-        "expected_geometry": {
-          "faces": 223,
-          "solids": 1,
-          "bbox_mm": [
-            -176.36570477373854,
-            -150.025629431358,
-            -15.0,
-            176.36570477373863,
-            185.44187622074475,
-            60.0000001
-          ],
-          "volume_mm3": 1573209.126615531
-        },
-        "selection": {
-          "kind": "named_component_definition",
-          "name": "33-Came Housing",
-          "definition_label": "0:1:1:48",
-          "placement_matrix_3x4": [
-            [
-              1.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              1.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.0,
-              1.0,
-              0.0
-            ]
-          ],
-          "coordinates": "original component-local placement; no assembly-instance transform is substituted"
-        },
-        "geometry_modifications": [],
-        "geometry": {
-          "faces": 223,
-          "solids": 1,
-          "bbox_mm": [
-            -176.36570477373854,
-            -150.025629431358,
-            -15.0,
-            176.36570477373863,
-            185.44187622074475,
-            60.0000001
-          ],
-          "volume_mm3": 1573209.126615531
-        }
-      },
-      "model_id": "radial_33_came_housing",
-      "method": "prepared_hex",
-      "method_title": "준비된 CAD 블록 · 순수 Hex",
-      "status": "not_applicable",
-      "seconds": 0.2770734139999149,
-      "attempted": true,
-      "geometry_substitution": false,
-      "source_geometry_modifications": [],
-      "size_mm": 8.0,
-      "threads": 1,
-      "metrics": {},
-      "reason": "6면체 블록으로 형상을 분할해야 함",
-      "fallback_allowed": false,
-      "fallback_reasons": [],
-      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
-      "measurement_scope": "API generation and published-mesh extraction in isolated process",
-      "api_seconds": 0.2770734139999149,
-      "error_type": "GmshBackendError",
-      "error_code": "sdk_error",
-      "error_details": {
-        "returncode": 1,
-        "stderr": ""
-      },
-      "backend_outcome": "rejected",
-      "wall_seconds": 0.4082315569999082,
-      "returncode": 0,
-      "wall_timeout_seconds": 180.0,
-      "sampled_process_tree_rss_bytes": 102305792,
-      "peak_tree_rss_bytes": 102305792,
-      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
-      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
-      "rss_limit_gib": 2.5,
-      "pipeline_seconds": 0.4082315569999082,
-      "timing_basis": "product API",
-      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
-      "api_timeout_seconds": 165.0
-    },
-    {
-      "model": "radial_33_came_housing",
-      "model_metadata": {
-        "id": "radial_33_came_housing",
-        "name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
-        "category": "engine_housing",
-        "classification": "author_published_radial_engine_component_design",
-        "original_title": "33-Came Housing",
-        "original_assembly_title": "Radial Engine — Multi-Cylinder Mechanical Assembly",
-        "author": "Sivakumar Thirumurugan",
-        "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
-        "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
-        "file_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
-        "license": "MIT",
-        "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
-        "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
-        "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
-        "description": "원작 방사형 엔진 조립체의 이름 있는 부품 33-Came Housing 전체를 선택했습니다. 223면 단일 솔리드이며 형상 단순화 없이 원부품 BREP를 보존했습니다. 전체 엔진 조립체를 메시한 결과로 표기하면 안 됩니다.",
-        "size_mm": 8.0,
-        "camera": [
-          25,
-          -55
-        ],
-        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
-        "unit": "mm",
-        "brep_unit": "mm",
-        "synthetic_test_fixture": false,
-        "source_id": "radial_engine_assembly",
-        "filename": "radial_33_came_housing.brep",
-        "expected_geometry": {
-          "faces": 223,
-          "solids": 1,
-          "bbox_mm": [
-            -176.36570477373854,
-            -150.025629431358,
-            -15.0,
-            176.36570477373863,
-            185.44187622074475,
-            60.0000001
-          ],
-          "volume_mm3": 1573209.126615531
-        },
-        "selection": {
-          "kind": "named_component_definition",
-          "name": "33-Came Housing",
-          "definition_label": "0:1:1:48",
-          "placement_matrix_3x4": [
-            [
-              1.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              1.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.0,
-              1.0,
-              0.0
-            ]
-          ],
-          "coordinates": "original component-local placement; no assembly-instance transform is substituted"
-        },
-        "geometry_modifications": [],
-        "geometry": {
-          "faces": 223,
-          "solids": 1,
-          "bbox_mm": [
-            -176.36570477373854,
-            -150.025629431358,
-            -15.0,
-            176.36570477373863,
-            185.44187622074475,
-            60.0000001
-          ],
-          "volume_mm3": 1573209.126615531
-        }
-      },
-      "model_id": "radial_33_came_housing",
-      "method": "revolved_hex",
-      "method_title": "자동 회전 분할 · 순수 Hex",
-      "status": "not_applicable",
-      "seconds": 0.29316796600005546,
-      "attempted": true,
-      "geometry_substitution": false,
-      "source_geometry_modifications": [],
-      "size_mm": 8.0,
-      "threads": 1,
-      "metrics": {},
-      "reason": "Revolved block partition cannot represent CAD surface 1 (Torus)",
-      "fallback_allowed": false,
-      "fallback_reasons": [],
-      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
-      "measurement_scope": "API generation and published-mesh extraction in isolated process",
-      "api_seconds": 0.29316796600005546,
-      "error_type": "GmshBackendError",
-      "error_code": "sdk_error",
-      "error_details": {
-        "returncode": 1,
-        "stderr": ""
-      },
-      "backend_outcome": "rejected",
-      "wall_seconds": 0.4024739070000578,
-      "returncode": 0,
-      "wall_timeout_seconds": 180.0,
-      "sampled_process_tree_rss_bytes": 102391808,
-      "peak_tree_rss_bytes": 102391808,
-      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
-      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
-      "rss_limit_gib": 2.5,
-      "pipeline_seconds": 0.4024739070000578,
-      "timing_basis": "product API",
-      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
-      "api_timeout_seconds": 165.0
-    },
-    {
-      "model": "radial_33_came_housing",
-      "model_metadata": {
-        "id": "radial_33_came_housing",
-        "name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
-        "category": "engine_housing",
-        "classification": "author_published_radial_engine_component_design",
-        "original_title": "33-Came Housing",
-        "original_assembly_title": "Radial Engine — Multi-Cylinder Mechanical Assembly",
-        "author": "Sivakumar Thirumurugan",
-        "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
-        "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
-        "file_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
-        "license": "MIT",
-        "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
-        "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
-        "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
-        "description": "원작 방사형 엔진 조립체의 이름 있는 부품 33-Came Housing 전체를 선택했습니다. 223면 단일 솔리드이며 형상 단순화 없이 원부품 BREP를 보존했습니다. 전체 엔진 조립체를 메시한 결과로 표기하면 안 됩니다.",
-        "size_mm": 8.0,
-        "camera": [
-          25,
-          -55
-        ],
-        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
-        "unit": "mm",
-        "brep_unit": "mm",
-        "synthetic_test_fixture": false,
-        "source_id": "radial_engine_assembly",
-        "filename": "radial_33_came_housing.brep",
-        "expected_geometry": {
-          "faces": 223,
-          "solids": 1,
-          "bbox_mm": [
-            -176.36570477373854,
-            -150.025629431358,
-            -15.0,
-            176.36570477373863,
-            185.44187622074475,
-            60.0000001
-          ],
-          "volume_mm3": 1573209.126615531
-        },
-        "selection": {
-          "kind": "named_component_definition",
-          "name": "33-Came Housing",
-          "definition_label": "0:1:1:48",
-          "placement_matrix_3x4": [
-            [
-              1.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              1.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.0,
-              1.0,
-              0.0
-            ]
-          ],
-          "coordinates": "original component-local placement; no assembly-instance transform is substituted"
-        },
-        "geometry_modifications": [],
-        "geometry": {
-          "faces": 223,
-          "solids": 1,
-          "bbox_mm": [
-            -176.36570477373854,
-            -150.025629431358,
-            -15.0,
-            176.36570477373863,
-            185.44187622074475,
-            60.0000001
-          ],
-          "volume_mm3": 1573209.126615531
-        }
-      },
-      "model_id": "radial_33_came_housing",
-      "method": "hybrid_hex",
-      "method_title": "Hex-Core · 혼합 Hex/Pyramid/Tet",
-      "status": "failed",
-      "seconds": 12.441816331000155,
-      "attempted": true,
-      "geometry_substitution": false,
-      "source_geometry_modifications": [],
-      "size_mm": 8.0,
-      "threads": 1,
-      "metrics": {},
-      "reason": "Hybrid worker did not produce a readable report.",
-      "fallback_allowed": false,
-      "fallback_reasons": [],
-      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
-      "measurement_scope": "API generation and published-mesh extraction in isolated process",
-      "api_seconds": 12.441816331000155,
-      "error_type": "PrepError",
-      "error_code": "hybrid_worker",
-      "error_details": {
-        "exit_code": -11,
-        "stderr": ""
-      },
-      "wall_seconds": 12.564448747999904,
-      "returncode": 0,
-      "wall_timeout_seconds": 180.0,
-      "sampled_process_tree_rss_bytes": 143982592,
-      "peak_tree_rss_bytes": 143982592,
-      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
-      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
-      "rss_limit_gib": 2.5,
-      "pipeline_seconds": 12.564448747999904,
-      "timing_basis": "product API",
-      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
-      "api_timeout_seconds": 165.0
     },
     {
       "model": "framework_mainboard_case",
@@ -14373,6 +13080,1299 @@
       "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
       "api_timeout_seconds": 165.0,
       "timeout_scope": "api"
+    },
+    {
+      "model": "radial_16_crankcase",
+      "model_metadata": {
+        "id": "radial_16_crankcase",
+        "name": "방사형 엔진 크랭크케이스 · 공개 기계 설계",
+        "category": "engine_housing",
+        "classification": "author_published_radial_engine_component_design",
+        "original_title": "16-Crankcase",
+        "original_assembly_title": "Radial Engine — Multi-Cylinder Mechanical Assembly",
+        "author": "Sivakumar Thirumurugan",
+        "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+        "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+        "file_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
+        "license": "MIT",
+        "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
+        "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
+        "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
+        "description": "원작 방사형 엔진 조립체의 이름 있는 부품 16-Crankcase 전체를 선택했습니다. 141면 단일 솔리드이며 형상 단순화 없이 원부품 BREP를 보존했습니다. 전체 엔진 조립체를 메시한 결과로 표기하면 안 됩니다.",
+        "size_mm": 8.0,
+        "camera": [
+          25,
+          -55
+        ],
+        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+        "unit": "mm",
+        "brep_unit": "mm",
+        "synthetic_test_fixture": false,
+        "source_id": "radial_engine_assembly",
+        "filename": "radial_16_crankcase.brep",
+        "expected_geometry": {
+          "faces": 141,
+          "solids": 1,
+          "bbox_mm": [
+            -176.36570477373857,
+            -150.02562943135848,
+            -85.0,
+            176.36570477373857,
+            185.4418762207448,
+            85.0000001
+          ],
+          "volume_mm3": 4452085.277495339
+        },
+        "selection": {
+          "kind": "named_component_definition",
+          "name": "16-Crankcase",
+          "definition_label": "0:1:1:23",
+          "placement_matrix_3x4": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "coordinates": "original component-local placement; no assembly-instance transform is substituted"
+        },
+        "geometry_modifications": [],
+        "geometry": {
+          "faces": 141,
+          "solids": 1,
+          "bbox_mm": [
+            -176.36570477373857,
+            -150.02562943135848,
+            -85.0,
+            176.36570477373857,
+            185.4418762207448,
+            85.0000001
+          ],
+          "volume_mm3": 4452085.277495339
+        }
+      },
+      "model_id": "radial_16_crankcase",
+      "method": "prepared_hex",
+      "method_title": "준비된 CAD 블록 · 순수 Hex",
+      "status": "not_applicable",
+      "seconds": 0.17811889899985545,
+      "attempted": true,
+      "geometry_substitution": false,
+      "source_geometry_modifications": [],
+      "size_mm": 8.0,
+      "threads": 1,
+      "metrics": {},
+      "reason": "6면체 블록으로 형상을 분할해야 함",
+      "fallback_allowed": false,
+      "fallback_reasons": [],
+      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
+      "measurement_scope": "API generation and published-mesh extraction in isolated process",
+      "api_seconds": 0.17811889899985545,
+      "error_type": "GmshBackendError",
+      "error_code": "sdk_error",
+      "error_details": {
+        "returncode": 1,
+        "stderr": ""
+      },
+      "backend_outcome": "rejected",
+      "wall_seconds": 0.30279704599979596,
+      "returncode": 0,
+      "wall_timeout_seconds": 180.0,
+      "sampled_process_tree_rss_bytes": 101122048,
+      "peak_tree_rss_bytes": 101122048,
+      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
+      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
+      "rss_limit_gib": 2.5,
+      "pipeline_seconds": 0.30279704599979596,
+      "timing_basis": "product API",
+      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
+      "api_timeout_seconds": 165.0
+    },
+    {
+      "model": "radial_16_crankcase",
+      "model_metadata": {
+        "id": "radial_16_crankcase",
+        "name": "방사형 엔진 크랭크케이스 · 공개 기계 설계",
+        "category": "engine_housing",
+        "classification": "author_published_radial_engine_component_design",
+        "original_title": "16-Crankcase",
+        "original_assembly_title": "Radial Engine — Multi-Cylinder Mechanical Assembly",
+        "author": "Sivakumar Thirumurugan",
+        "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+        "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+        "file_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
+        "license": "MIT",
+        "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
+        "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
+        "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
+        "description": "원작 방사형 엔진 조립체의 이름 있는 부품 16-Crankcase 전체를 선택했습니다. 141면 단일 솔리드이며 형상 단순화 없이 원부품 BREP를 보존했습니다. 전체 엔진 조립체를 메시한 결과로 표기하면 안 됩니다.",
+        "size_mm": 8.0,
+        "camera": [
+          25,
+          -55
+        ],
+        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+        "unit": "mm",
+        "brep_unit": "mm",
+        "synthetic_test_fixture": false,
+        "source_id": "radial_engine_assembly",
+        "filename": "radial_16_crankcase.brep",
+        "expected_geometry": {
+          "faces": 141,
+          "solids": 1,
+          "bbox_mm": [
+            -176.36570477373857,
+            -150.02562943135848,
+            -85.0,
+            176.36570477373857,
+            185.4418762207448,
+            85.0000001
+          ],
+          "volume_mm3": 4452085.277495339
+        },
+        "selection": {
+          "kind": "named_component_definition",
+          "name": "16-Crankcase",
+          "definition_label": "0:1:1:23",
+          "placement_matrix_3x4": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "coordinates": "original component-local placement; no assembly-instance transform is substituted"
+        },
+        "geometry_modifications": [],
+        "geometry": {
+          "faces": 141,
+          "solids": 1,
+          "bbox_mm": [
+            -176.36570477373857,
+            -150.02562943135848,
+            -85.0,
+            176.36570477373857,
+            185.4418762207448,
+            85.0000001
+          ],
+          "volume_mm3": 4452085.277495339
+        }
+      },
+      "model_id": "radial_16_crankcase",
+      "method": "revolved_hex",
+      "method_title": "자동 회전 분할 · 순수 Hex",
+      "status": "not_applicable",
+      "seconds": 0.17405271000006906,
+      "attempted": true,
+      "geometry_substitution": false,
+      "source_geometry_modifications": [],
+      "size_mm": 8.0,
+      "threads": 1,
+      "metrics": {},
+      "reason": "자동 회전 분할에 필요한 원형 경계 없음",
+      "fallback_allowed": false,
+      "fallback_reasons": [],
+      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
+      "measurement_scope": "API generation and published-mesh extraction in isolated process",
+      "api_seconds": 0.17405271000006906,
+      "error_type": "GmshBackendError",
+      "error_code": "sdk_error",
+      "error_details": {
+        "returncode": 1,
+        "stderr": ""
+      },
+      "backend_outcome": "rejected",
+      "wall_seconds": 0.3020451849999972,
+      "returncode": 0,
+      "wall_timeout_seconds": 180.0,
+      "sampled_process_tree_rss_bytes": 101040128,
+      "peak_tree_rss_bytes": 101040128,
+      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
+      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
+      "rss_limit_gib": 2.5,
+      "pipeline_seconds": 0.3020451849999972,
+      "timing_basis": "product API",
+      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
+      "api_timeout_seconds": 165.0
+    },
+    {
+      "model": "radial_16_crankcase",
+      "model_metadata": {
+        "id": "radial_16_crankcase",
+        "name": "방사형 엔진 크랭크케이스 · 공개 기계 설계",
+        "category": "engine_housing",
+        "classification": "author_published_radial_engine_component_design",
+        "original_title": "16-Crankcase",
+        "original_assembly_title": "Radial Engine — Multi-Cylinder Mechanical Assembly",
+        "author": "Sivakumar Thirumurugan",
+        "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+        "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+        "file_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
+        "license": "MIT",
+        "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
+        "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
+        "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
+        "description": "원작 방사형 엔진 조립체의 이름 있는 부품 16-Crankcase 전체를 선택했습니다. 141면 단일 솔리드이며 형상 단순화 없이 원부품 BREP를 보존했습니다. 전체 엔진 조립체를 메시한 결과로 표기하면 안 됩니다.",
+        "size_mm": 8.0,
+        "camera": [
+          25,
+          -55
+        ],
+        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+        "unit": "mm",
+        "brep_unit": "mm",
+        "synthetic_test_fixture": false,
+        "source_id": "radial_engine_assembly",
+        "filename": "radial_16_crankcase.brep",
+        "expected_geometry": {
+          "faces": 141,
+          "solids": 1,
+          "bbox_mm": [
+            -176.36570477373857,
+            -150.02562943135848,
+            -85.0,
+            176.36570477373857,
+            185.4418762207448,
+            85.0000001
+          ],
+          "volume_mm3": 4452085.277495339
+        },
+        "selection": {
+          "kind": "named_component_definition",
+          "name": "16-Crankcase",
+          "definition_label": "0:1:1:23",
+          "placement_matrix_3x4": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "coordinates": "original component-local placement; no assembly-instance transform is substituted"
+        },
+        "geometry_modifications": [],
+        "geometry": {
+          "faces": 141,
+          "solids": 1,
+          "bbox_mm": [
+            -176.36570477373857,
+            -150.02562943135848,
+            -85.0,
+            176.36570477373857,
+            185.4418762207448,
+            85.0000001
+          ],
+          "volume_mm3": 4452085.277495339
+        }
+      },
+      "model_id": "radial_16_crankcase",
+      "method": "hybrid_hex",
+      "method_title": "Hex-Core · 혼합 Hex/Pyramid/Tet",
+      "status": "failed",
+      "seconds": 93.17298303899997,
+      "attempted": true,
+      "geometry_substitution": false,
+      "source_geometry_modifications": [],
+      "size_mm": 8.0,
+      "threads": 1,
+      "metrics": {},
+      "reason": "Gmsh 2D meshing failed: Edge 386577056 398682320 has no common node with edge 16995 27075",
+      "fallback_allowed": false,
+      "fallback_reasons": [],
+      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
+      "measurement_scope": "API generation and published-mesh extraction in isolated process",
+      "api_seconds": 93.17298303899997,
+      "error_type": "PrepError",
+      "error_code": "hybrid_hex_core",
+      "error_details": {},
+      "wall_seconds": 93.317287265,
+      "returncode": 0,
+      "wall_timeout_seconds": 180.0,
+      "sampled_process_tree_rss_bytes": 212709376,
+      "peak_tree_rss_bytes": 212709376,
+      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
+      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
+      "rss_limit_gib": 2.5,
+      "pipeline_seconds": 93.317287265,
+      "timing_basis": "product API",
+      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
+      "api_timeout_seconds": 165.0
+    },
+    {
+      "model": "radial_33_came_housing",
+      "model_metadata": {
+        "id": "radial_33_came_housing",
+        "name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
+        "category": "engine_housing",
+        "classification": "author_published_radial_engine_component_design",
+        "original_title": "33-Came Housing",
+        "original_assembly_title": "Radial Engine — Multi-Cylinder Mechanical Assembly",
+        "author": "Sivakumar Thirumurugan",
+        "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+        "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+        "file_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
+        "license": "MIT",
+        "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
+        "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
+        "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
+        "description": "원작 방사형 엔진 조립체의 이름 있는 부품 33-Came Housing 전체를 선택했습니다. 223면 단일 솔리드이며 형상 단순화 없이 원부품 BREP를 보존했습니다. 전체 엔진 조립체를 메시한 결과로 표기하면 안 됩니다.",
+        "size_mm": 8.0,
+        "camera": [
+          25,
+          -55
+        ],
+        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+        "unit": "mm",
+        "brep_unit": "mm",
+        "synthetic_test_fixture": false,
+        "source_id": "radial_engine_assembly",
+        "filename": "radial_33_came_housing.brep",
+        "expected_geometry": {
+          "faces": 223,
+          "solids": 1,
+          "bbox_mm": [
+            -176.36570477373854,
+            -150.025629431358,
+            -15.0,
+            176.36570477373863,
+            185.44187622074475,
+            60.0000001
+          ],
+          "volume_mm3": 1573209.126615531
+        },
+        "selection": {
+          "kind": "named_component_definition",
+          "name": "33-Came Housing",
+          "definition_label": "0:1:1:48",
+          "placement_matrix_3x4": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "coordinates": "original component-local placement; no assembly-instance transform is substituted"
+        },
+        "geometry_modifications": [],
+        "geometry": {
+          "faces": 223,
+          "solids": 1,
+          "bbox_mm": [
+            -176.36570477373854,
+            -150.025629431358,
+            -15.0,
+            176.36570477373863,
+            185.44187622074475,
+            60.0000001
+          ],
+          "volume_mm3": 1573209.126615531
+        }
+      },
+      "model_id": "radial_33_came_housing",
+      "method": "prepared_hex",
+      "method_title": "준비된 CAD 블록 · 순수 Hex",
+      "status": "not_applicable",
+      "seconds": 0.2770734139999149,
+      "attempted": true,
+      "geometry_substitution": false,
+      "source_geometry_modifications": [],
+      "size_mm": 8.0,
+      "threads": 1,
+      "metrics": {},
+      "reason": "6면체 블록으로 형상을 분할해야 함",
+      "fallback_allowed": false,
+      "fallback_reasons": [],
+      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
+      "measurement_scope": "API generation and published-mesh extraction in isolated process",
+      "api_seconds": 0.2770734139999149,
+      "error_type": "GmshBackendError",
+      "error_code": "sdk_error",
+      "error_details": {
+        "returncode": 1,
+        "stderr": ""
+      },
+      "backend_outcome": "rejected",
+      "wall_seconds": 0.4082315569999082,
+      "returncode": 0,
+      "wall_timeout_seconds": 180.0,
+      "sampled_process_tree_rss_bytes": 102305792,
+      "peak_tree_rss_bytes": 102305792,
+      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
+      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
+      "rss_limit_gib": 2.5,
+      "pipeline_seconds": 0.4082315569999082,
+      "timing_basis": "product API",
+      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
+      "api_timeout_seconds": 165.0
+    },
+    {
+      "model": "radial_33_came_housing",
+      "model_metadata": {
+        "id": "radial_33_came_housing",
+        "name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
+        "category": "engine_housing",
+        "classification": "author_published_radial_engine_component_design",
+        "original_title": "33-Came Housing",
+        "original_assembly_title": "Radial Engine — Multi-Cylinder Mechanical Assembly",
+        "author": "Sivakumar Thirumurugan",
+        "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+        "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+        "file_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
+        "license": "MIT",
+        "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
+        "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
+        "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
+        "description": "원작 방사형 엔진 조립체의 이름 있는 부품 33-Came Housing 전체를 선택했습니다. 223면 단일 솔리드이며 형상 단순화 없이 원부품 BREP를 보존했습니다. 전체 엔진 조립체를 메시한 결과로 표기하면 안 됩니다.",
+        "size_mm": 8.0,
+        "camera": [
+          25,
+          -55
+        ],
+        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+        "unit": "mm",
+        "brep_unit": "mm",
+        "synthetic_test_fixture": false,
+        "source_id": "radial_engine_assembly",
+        "filename": "radial_33_came_housing.brep",
+        "expected_geometry": {
+          "faces": 223,
+          "solids": 1,
+          "bbox_mm": [
+            -176.36570477373854,
+            -150.025629431358,
+            -15.0,
+            176.36570477373863,
+            185.44187622074475,
+            60.0000001
+          ],
+          "volume_mm3": 1573209.126615531
+        },
+        "selection": {
+          "kind": "named_component_definition",
+          "name": "33-Came Housing",
+          "definition_label": "0:1:1:48",
+          "placement_matrix_3x4": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "coordinates": "original component-local placement; no assembly-instance transform is substituted"
+        },
+        "geometry_modifications": [],
+        "geometry": {
+          "faces": 223,
+          "solids": 1,
+          "bbox_mm": [
+            -176.36570477373854,
+            -150.025629431358,
+            -15.0,
+            176.36570477373863,
+            185.44187622074475,
+            60.0000001
+          ],
+          "volume_mm3": 1573209.126615531
+        }
+      },
+      "model_id": "radial_33_came_housing",
+      "method": "revolved_hex",
+      "method_title": "자동 회전 분할 · 순수 Hex",
+      "status": "not_applicable",
+      "seconds": 0.29316796600005546,
+      "attempted": true,
+      "geometry_substitution": false,
+      "source_geometry_modifications": [],
+      "size_mm": 8.0,
+      "threads": 1,
+      "metrics": {},
+      "reason": "Revolved block partition cannot represent CAD surface 1 (Torus)",
+      "fallback_allowed": false,
+      "fallback_reasons": [],
+      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
+      "measurement_scope": "API generation and published-mesh extraction in isolated process",
+      "api_seconds": 0.29316796600005546,
+      "error_type": "GmshBackendError",
+      "error_code": "sdk_error",
+      "error_details": {
+        "returncode": 1,
+        "stderr": ""
+      },
+      "backend_outcome": "rejected",
+      "wall_seconds": 0.4024739070000578,
+      "returncode": 0,
+      "wall_timeout_seconds": 180.0,
+      "sampled_process_tree_rss_bytes": 102391808,
+      "peak_tree_rss_bytes": 102391808,
+      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
+      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
+      "rss_limit_gib": 2.5,
+      "pipeline_seconds": 0.4024739070000578,
+      "timing_basis": "product API",
+      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
+      "api_timeout_seconds": 165.0
+    },
+    {
+      "model": "radial_33_came_housing",
+      "model_metadata": {
+        "id": "radial_33_came_housing",
+        "name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
+        "category": "engine_housing",
+        "classification": "author_published_radial_engine_component_design",
+        "original_title": "33-Came Housing",
+        "original_assembly_title": "Radial Engine — Multi-Cylinder Mechanical Assembly",
+        "author": "Sivakumar Thirumurugan",
+        "source_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+        "repository_url": "https://github.com/SivakumarThirumurugan/Radial-Engine",
+        "file_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Radial%20Engine.STEP",
+        "license": "MIT",
+        "license_url": "https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/LICENSE",
+        "attribution": "Radial-Engine by Sivakumar Thirumurugan, Copyright (c) 2026, MIT License",
+        "manufacturing_status": "Author-published mechanical design/portfolio assembly. Physical manufacture and a production aircraft-engine model are not established by the source.",
+        "description": "원작 방사형 엔진 조립체의 이름 있는 부품 33-Came Housing 전체를 선택했습니다. 223면 단일 솔리드이며 형상 단순화 없이 원부품 BREP를 보존했습니다. 전체 엔진 조립체를 메시한 결과로 표기하면 안 됩니다.",
+        "size_mm": 8.0,
+        "camera": [
+          25,
+          -55
+        ],
+        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+        "unit": "mm",
+        "brep_unit": "mm",
+        "synthetic_test_fixture": false,
+        "source_id": "radial_engine_assembly",
+        "filename": "radial_33_came_housing.brep",
+        "expected_geometry": {
+          "faces": 223,
+          "solids": 1,
+          "bbox_mm": [
+            -176.36570477373854,
+            -150.025629431358,
+            -15.0,
+            176.36570477373863,
+            185.44187622074475,
+            60.0000001
+          ],
+          "volume_mm3": 1573209.126615531
+        },
+        "selection": {
+          "kind": "named_component_definition",
+          "name": "33-Came Housing",
+          "definition_label": "0:1:1:48",
+          "placement_matrix_3x4": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "coordinates": "original component-local placement; no assembly-instance transform is substituted"
+        },
+        "geometry_modifications": [],
+        "geometry": {
+          "faces": 223,
+          "solids": 1,
+          "bbox_mm": [
+            -176.36570477373854,
+            -150.025629431358,
+            -15.0,
+            176.36570477373863,
+            185.44187622074475,
+            60.0000001
+          ],
+          "volume_mm3": 1573209.126615531
+        }
+      },
+      "model_id": "radial_33_came_housing",
+      "method": "hybrid_hex",
+      "method_title": "Hex-Core · 혼합 Hex/Pyramid/Tet",
+      "status": "failed",
+      "seconds": 12.441816331000155,
+      "attempted": true,
+      "geometry_substitution": false,
+      "source_geometry_modifications": [],
+      "size_mm": 8.0,
+      "threads": 1,
+      "metrics": {},
+      "reason": "Hybrid worker did not produce a readable report.",
+      "fallback_allowed": false,
+      "fallback_reasons": [],
+      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
+      "measurement_scope": "API generation and published-mesh extraction in isolated process",
+      "api_seconds": 12.441816331000155,
+      "error_type": "PrepError",
+      "error_code": "hybrid_worker",
+      "error_details": {
+        "exit_code": -11,
+        "stderr": ""
+      },
+      "wall_seconds": 12.564448747999904,
+      "returncode": 0,
+      "wall_timeout_seconds": 180.0,
+      "sampled_process_tree_rss_bytes": 143982592,
+      "peak_tree_rss_bytes": 143982592,
+      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
+      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
+      "rss_limit_gib": 2.5,
+      "pipeline_seconds": 12.564448747999904,
+      "timing_basis": "product API",
+      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
+      "api_timeout_seconds": 165.0
+    },
+    {
+      "model": "v6_cylinder_head",
+      "model_metadata": {
+        "id": "v6_cylinder_head",
+        "name": "V6 실린더 헤드 · 공개 교육용 설계",
+        "category": "engine",
+        "classification": "author_published_educational_engine_cad",
+        "original_title": "Engine cylinder head.STEP",
+        "author": "Pranjali Chauhan",
+        "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
+        "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
+        "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/01_block/Engine%20cylinder%20head.STEP",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
+        "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
+        "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
+        "description": "172면 단일 솔리드. 밸브/체결구멍과 엔진 헤드의 복합 형상을 포함하는 원작자 STEP.",
+        "size_mm": 8.0,
+        "camera": [
+          30,
+          -60
+        ],
+        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+        "unit": "mm",
+        "brep_unit": "mm",
+        "synthetic_test_fixture": false,
+        "source_id": "v6_cylinder_head",
+        "filename": "v6_cylinder_head.step",
+        "expected_geometry": {
+          "faces": 172,
+          "solids": 1,
+          "bbox_mm": [
+            -266.70000010000007,
+            -85.73,
+            -82.5500001,
+            241.30000009999995,
+            1e-07,
+            82.55000010000003
+          ],
+          "volume_mm3": 4258207.503905686
+        },
+        "selection": {
+          "kind": "whole_original_file",
+          "coordinates": "unchanged original STEP file"
+        },
+        "geometry_modifications": [],
+        "geometry": {
+          "faces": 172,
+          "solids": 1,
+          "bbox_mm": [
+            -266.70000010000007,
+            -85.73,
+            -82.5500001,
+            241.30000009999995,
+            1e-07,
+            82.55000010000003
+          ],
+          "volume_mm3": 4258207.503905686
+        }
+      },
+      "model_id": "v6_cylinder_head",
+      "method": "prepared_hex",
+      "method_title": "준비된 CAD 블록 · 순수 Hex",
+      "status": "not_applicable",
+      "seconds": 0.4793845079998391,
+      "attempted": true,
+      "geometry_substitution": false,
+      "source_geometry_modifications": [],
+      "size_mm": 8.0,
+      "threads": 1,
+      "metrics": {},
+      "reason": "6면체 블록으로 형상을 분할해야 함",
+      "fallback_allowed": false,
+      "fallback_reasons": [],
+      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
+      "measurement_scope": "API generation and published-mesh extraction in isolated process",
+      "api_seconds": 0.4793845079998391,
+      "error_type": "GmshBackendError",
+      "error_code": "sdk_error",
+      "error_details": {
+        "returncode": 1,
+        "stderr": "0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\n"
+      },
+      "backend_outcome": "rejected",
+      "wall_seconds": 0.6105656170000202,
+      "returncode": 0,
+      "wall_timeout_seconds": 180.0,
+      "sampled_process_tree_rss_bytes": 110268416,
+      "peak_tree_rss_bytes": 110268416,
+      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
+      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
+      "rss_limit_gib": 2.5,
+      "pipeline_seconds": 0.6105656170000202,
+      "timing_basis": "product API",
+      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
+      "api_timeout_seconds": 165.0
+    },
+    {
+      "model": "v6_cylinder_head",
+      "model_metadata": {
+        "id": "v6_cylinder_head",
+        "name": "V6 실린더 헤드 · 공개 교육용 설계",
+        "category": "engine",
+        "classification": "author_published_educational_engine_cad",
+        "original_title": "Engine cylinder head.STEP",
+        "author": "Pranjali Chauhan",
+        "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
+        "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
+        "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/01_block/Engine%20cylinder%20head.STEP",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
+        "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
+        "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
+        "description": "172면 단일 솔리드. 밸브/체결구멍과 엔진 헤드의 복합 형상을 포함하는 원작자 STEP.",
+        "size_mm": 8.0,
+        "camera": [
+          30,
+          -60
+        ],
+        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+        "unit": "mm",
+        "brep_unit": "mm",
+        "synthetic_test_fixture": false,
+        "source_id": "v6_cylinder_head",
+        "filename": "v6_cylinder_head.step",
+        "expected_geometry": {
+          "faces": 172,
+          "solids": 1,
+          "bbox_mm": [
+            -266.70000010000007,
+            -85.73,
+            -82.5500001,
+            241.30000009999995,
+            1e-07,
+            82.55000010000003
+          ],
+          "volume_mm3": 4258207.503905686
+        },
+        "selection": {
+          "kind": "whole_original_file",
+          "coordinates": "unchanged original STEP file"
+        },
+        "geometry_modifications": [],
+        "geometry": {
+          "faces": 172,
+          "solids": 1,
+          "bbox_mm": [
+            -266.70000010000007,
+            -85.73,
+            -82.5500001,
+            241.30000009999995,
+            1e-07,
+            82.55000010000003
+          ],
+          "volume_mm3": 4258207.503905686
+        }
+      },
+      "model_id": "v6_cylinder_head",
+      "method": "revolved_hex",
+      "method_title": "자동 회전 분할 · 순수 Hex",
+      "status": "not_applicable",
+      "seconds": 0.5665149630001451,
+      "attempted": true,
+      "geometry_substitution": false,
+      "source_geometry_modifications": [],
+      "size_mm": 8.0,
+      "threads": 1,
+      "metrics": {},
+      "reason": "자동 회전 분할에 필요한 원형 경계 없음",
+      "fallback_allowed": false,
+      "fallback_reasons": [],
+      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
+      "measurement_scope": "API generation and published-mesh extraction in isolated process",
+      "api_seconds": 0.5665149630001451,
+      "error_type": "GmshBackendError",
+      "error_code": "sdk_error",
+      "error_details": {
+        "returncode": 1,
+        "stderr": "0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\nInfo    :  - Color (0.996078, 0.870588, 0.760784) (Surface)\n"
+      },
+      "backend_outcome": "rejected",
+      "wall_seconds": 0.7043107929998769,
+      "returncode": 0,
+      "wall_timeout_seconds": 180.0,
+      "sampled_process_tree_rss_bytes": 109027328,
+      "peak_tree_rss_bytes": 109027328,
+      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
+      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
+      "rss_limit_gib": 2.5,
+      "pipeline_seconds": 0.7043107929998769,
+      "timing_basis": "product API",
+      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
+      "api_timeout_seconds": 165.0
+    },
+    {
+      "model": "v6_cylinder_head",
+      "model_metadata": {
+        "id": "v6_cylinder_head",
+        "name": "V6 실린더 헤드 · 공개 교육용 설계",
+        "category": "engine",
+        "classification": "author_published_educational_engine_cad",
+        "original_title": "Engine cylinder head.STEP",
+        "author": "Pranjali Chauhan",
+        "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
+        "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
+        "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/01_block/Engine%20cylinder%20head.STEP",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
+        "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
+        "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
+        "description": "172면 단일 솔리드. 밸브/체결구멍과 엔진 헤드의 복합 형상을 포함하는 원작자 STEP.",
+        "size_mm": 8.0,
+        "camera": [
+          30,
+          -60
+        ],
+        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+        "unit": "mm",
+        "brep_unit": "mm",
+        "synthetic_test_fixture": false,
+        "source_id": "v6_cylinder_head",
+        "filename": "v6_cylinder_head.step",
+        "expected_geometry": {
+          "faces": 172,
+          "solids": 1,
+          "bbox_mm": [
+            -266.70000010000007,
+            -85.73,
+            -82.5500001,
+            241.30000009999995,
+            1e-07,
+            82.55000010000003
+          ],
+          "volume_mm3": 4258207.503905686
+        },
+        "selection": {
+          "kind": "whole_original_file",
+          "coordinates": "unchanged original STEP file"
+        },
+        "geometry_modifications": [],
+        "geometry": {
+          "faces": 172,
+          "solids": 1,
+          "bbox_mm": [
+            -266.70000010000007,
+            -85.73,
+            -82.5500001,
+            241.30000009999995,
+            1e-07,
+            82.55000010000003
+          ],
+          "volume_mm3": 4258207.503905686
+        }
+      },
+      "model_id": "v6_cylinder_head",
+      "method": "hybrid_hex",
+      "method_title": "Hex-Core · 혼합 Hex/Pyramid/Tet",
+      "status": "failed",
+      "seconds": 2.98247431599998,
+      "attempted": true,
+      "geometry_substitution": false,
+      "source_geometry_modifications": [],
+      "size_mm": 8.0,
+      "threads": 1,
+      "metrics": {},
+      "reason": "Hybrid worker did not produce a readable report.",
+      "fallback_allowed": false,
+      "fallback_reasons": [],
+      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
+      "measurement_scope": "API generation and published-mesh extraction in isolated process",
+      "api_seconds": 2.98247431599998,
+      "error_type": "PrepError",
+      "error_code": "hybrid_worker",
+      "error_details": {
+        "exit_code": -11,
+        "stderr": ""
+      },
+      "wall_seconds": 3.124428898999895,
+      "returncode": 0,
+      "wall_timeout_seconds": 180.0,
+      "sampled_process_tree_rss_bytes": 117362688,
+      "peak_tree_rss_bytes": 117362688,
+      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
+      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
+      "rss_limit_gib": 2.5,
+      "pipeline_seconds": 3.124428898999895,
+      "timing_basis": "product API",
+      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
+      "api_timeout_seconds": 165.0
+    },
+    {
+      "model": "v6_exhaust_manifold",
+      "model_metadata": {
+        "id": "v6_exhaust_manifold",
+        "name": "V6 배기 매니폴드 · 공개 교육용 설계",
+        "category": "engine",
+        "classification": "author_published_educational_engine_cad",
+        "original_title": "Exhaust manifold 1.STEP",
+        "author": "Pranjali Chauhan",
+        "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
+        "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
+        "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/05_Intake_Exhaust/Exhaust%20manifold%201.STEP",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
+        "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
+        "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
+        "description": "90면 단일 솔리드. 여러 곡선 유로가 만나는 분기부와 플랜지를 포함하며 STEP의 B-spline 표면을 그대로 사용합니다.",
+        "size_mm": 6.0,
+        "camera": [
+          25,
+          -60
+        ],
+        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+        "unit": "mm",
+        "brep_unit": "mm",
+        "synthetic_test_fixture": false,
+        "source_id": "v6_exhaust_manifold",
+        "filename": "v6_exhaust_manifold.step",
+        "expected_geometry": {
+          "faces": 90,
+          "solids": 1,
+          "bbox_mm": [
+            -146.05000009999998,
+            -63.500000100000015,
+            -1.0000000890953977e-07,
+            429.26000010000007,
+            31.575000100000008,
+            95.0750001
+          ],
+          "volume_mm3": 515717.29504922975
+        },
+        "selection": {
+          "kind": "whole_original_file",
+          "coordinates": "unchanged original STEP file"
+        },
+        "geometry_modifications": [],
+        "geometry": {
+          "faces": 90,
+          "solids": 1,
+          "bbox_mm": [
+            -146.05000009999998,
+            -63.500000100000015,
+            -1.0000000890953977e-07,
+            429.26000010000007,
+            31.575000100000008,
+            95.0750001
+          ],
+          "volume_mm3": 515717.29504922975
+        }
+      },
+      "model_id": "v6_exhaust_manifold",
+      "method": "prepared_hex",
+      "method_title": "준비된 CAD 블록 · 순수 Hex",
+      "status": "not_applicable",
+      "seconds": 2.512570769999911,
+      "attempted": true,
+      "geometry_substitution": false,
+      "source_geometry_modifications": [],
+      "size_mm": 6.0,
+      "threads": 1,
+      "metrics": {},
+      "reason": "6면체 블록으로 형상을 분할해야 함",
+      "fallback_allowed": false,
+      "fallback_reasons": [],
+      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
+      "measurement_scope": "API generation and published-mesh extraction in isolated process",
+      "api_seconds": 2.512570769999911,
+      "error_type": "GmshBackendError",
+      "error_code": "sdk_error",
+      "error_details": {
+        "returncode": 1,
+        "stderr": "Info    :  - Label 'Shapes/Exhaust manifold 1' (3D)\nInfo    :  - Color (0.792157, 0.819608, 0.933333) (3D & Surfaces)\n"
+      },
+      "backend_outcome": "rejected",
+      "wall_seconds": 2.6204246639999837,
+      "returncode": 0,
+      "wall_timeout_seconds": 180.0,
+      "sampled_process_tree_rss_bytes": 127434752,
+      "peak_tree_rss_bytes": 127434752,
+      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
+      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
+      "rss_limit_gib": 2.5,
+      "pipeline_seconds": 2.6204246639999837,
+      "timing_basis": "product API",
+      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
+      "api_timeout_seconds": 165.0
+    },
+    {
+      "model": "v6_exhaust_manifold",
+      "model_metadata": {
+        "id": "v6_exhaust_manifold",
+        "name": "V6 배기 매니폴드 · 공개 교육용 설계",
+        "category": "engine",
+        "classification": "author_published_educational_engine_cad",
+        "original_title": "Exhaust manifold 1.STEP",
+        "author": "Pranjali Chauhan",
+        "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
+        "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
+        "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/05_Intake_Exhaust/Exhaust%20manifold%201.STEP",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
+        "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
+        "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
+        "description": "90면 단일 솔리드. 여러 곡선 유로가 만나는 분기부와 플랜지를 포함하며 STEP의 B-spline 표면을 그대로 사용합니다.",
+        "size_mm": 6.0,
+        "camera": [
+          25,
+          -60
+        ],
+        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+        "unit": "mm",
+        "brep_unit": "mm",
+        "synthetic_test_fixture": false,
+        "source_id": "v6_exhaust_manifold",
+        "filename": "v6_exhaust_manifold.step",
+        "expected_geometry": {
+          "faces": 90,
+          "solids": 1,
+          "bbox_mm": [
+            -146.05000009999998,
+            -63.500000100000015,
+            -1.0000000890953977e-07,
+            429.26000010000007,
+            31.575000100000008,
+            95.0750001
+          ],
+          "volume_mm3": 515717.29504922975
+        },
+        "selection": {
+          "kind": "whole_original_file",
+          "coordinates": "unchanged original STEP file"
+        },
+        "geometry_modifications": [],
+        "geometry": {
+          "faces": 90,
+          "solids": 1,
+          "bbox_mm": [
+            -146.05000009999998,
+            -63.500000100000015,
+            -1.0000000890953977e-07,
+            429.26000010000007,
+            31.575000100000008,
+            95.0750001
+          ],
+          "volume_mm3": 515717.29504922975
+        }
+      },
+      "model_id": "v6_exhaust_manifold",
+      "method": "revolved_hex",
+      "method_title": "자동 회전 분할 · 순수 Hex",
+      "status": "not_applicable",
+      "seconds": 2.8708999099999346,
+      "attempted": true,
+      "geometry_substitution": false,
+      "source_geometry_modifications": [],
+      "size_mm": 6.0,
+      "threads": 1,
+      "metrics": {},
+      "reason": "Revolved block partition cannot represent CAD surface 1 (BSpline surface)",
+      "fallback_allowed": false,
+      "fallback_reasons": [],
+      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
+      "measurement_scope": "API generation and published-mesh extraction in isolated process",
+      "api_seconds": 2.8708999099999346,
+      "error_type": "GmshBackendError",
+      "error_code": "sdk_error",
+      "error_details": {
+        "returncode": 1,
+        "stderr": "Info    :  - Label 'Shapes/Exhaust manifold 1' (3D)\nInfo    :  - Color (0.792157, 0.819608, 0.933333) (3D & Surfaces)\n"
+      },
+      "backend_outcome": "rejected",
+      "wall_seconds": 2.9247794959999283,
+      "returncode": 0,
+      "wall_timeout_seconds": 180.0,
+      "sampled_process_tree_rss_bytes": 127488000,
+      "peak_tree_rss_bytes": 127488000,
+      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
+      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
+      "rss_limit_gib": 2.5,
+      "pipeline_seconds": 2.9247794959999283,
+      "timing_basis": "product API",
+      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
+      "api_timeout_seconds": 165.0
+    },
+    {
+      "model": "v6_exhaust_manifold",
+      "model_metadata": {
+        "id": "v6_exhaust_manifold",
+        "name": "V6 배기 매니폴드 · 공개 교육용 설계",
+        "category": "engine",
+        "classification": "author_published_educational_engine_cad",
+        "original_title": "Exhaust manifold 1.STEP",
+        "author": "Pranjali Chauhan",
+        "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
+        "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
+        "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/05_Intake_Exhaust/Exhaust%20manifold%201.STEP",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
+        "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
+        "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
+        "description": "90면 단일 솔리드. 여러 곡선 유로가 만나는 분기부와 플랜지를 포함하며 STEP의 B-spline 표면을 그대로 사용합니다.",
+        "size_mm": 6.0,
+        "camera": [
+          25,
+          -60
+        ],
+        "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+        "unit": "mm",
+        "brep_unit": "mm",
+        "synthetic_test_fixture": false,
+        "source_id": "v6_exhaust_manifold",
+        "filename": "v6_exhaust_manifold.step",
+        "expected_geometry": {
+          "faces": 90,
+          "solids": 1,
+          "bbox_mm": [
+            -146.05000009999998,
+            -63.500000100000015,
+            -1.0000000890953977e-07,
+            429.26000010000007,
+            31.575000100000008,
+            95.0750001
+          ],
+          "volume_mm3": 515717.29504922975
+        },
+        "selection": {
+          "kind": "whole_original_file",
+          "coordinates": "unchanged original STEP file"
+        },
+        "geometry_modifications": [],
+        "geometry": {
+          "faces": 90,
+          "solids": 1,
+          "bbox_mm": [
+            -146.05000009999998,
+            -63.500000100000015,
+            -1.0000000890953977e-07,
+            429.26000010000007,
+            31.575000100000008,
+            95.0750001
+          ],
+          "volume_mm3": 515717.29504922975
+        }
+      },
+      "model_id": "v6_exhaust_manifold",
+      "method": "hybrid_hex",
+      "method_title": "Hex-Core · 혼합 Hex/Pyramid/Tet",
+      "status": "timeout",
+      "seconds": 165.05423136600007,
+      "attempted": true,
+      "geometry_substitution": false,
+      "source_geometry_modifications": [],
+      "size_mm": 6.0,
+      "threads": 1,
+      "metrics": {},
+      "reason": "165초 API 제한 초과",
+      "fallback_allowed": false,
+      "fallback_reasons": [],
+      "engine": "Gmsh compiled engine with BeidPrep geometry preparation",
+      "measurement_scope": "API generation and published-mesh extraction in isolated process",
+      "api_seconds": 165.05423136600007,
+      "error_type": "PrepError",
+      "error_code": "mesh_timeout",
+      "error_details": {},
+      "wall_seconds": 165.1511720399999,
+      "returncode": 0,
+      "wall_timeout_seconds": 180.0,
+      "sampled_process_tree_rss_bytes": 340189184,
+      "peak_tree_rss_bytes": 340189184,
+      "memory_measurement": "Maximum sum of process-tree RSS sampled at 100 ms; shared pages can be counted twice.",
+      "timing_definition": "api_seconds: complete product API call; wall_seconds/seconds: isolated process including imports, extraction, diagnostics and NPZ compression.",
+      "rss_limit_gib": 2.5,
+      "pipeline_seconds": 165.1511720399999,
+      "timing_basis": "product API",
+      "rss_scope": "whole isolated process including extraction; sampled at 100 ms",
+      "api_timeout_seconds": 165.0,
+      "timeout_scope": "api"
     }
   ],
   "supplemental_results": [
@@ -14394,8 +14394,761 @@
       "model_name": "V6 엔진 블록 · 공개 교육용 설계",
       "wall_timeout_seconds": 180,
       "tree_rss_limit_bytes": 2684354560,
-      "measurement_stage": "after_integrity_guard",
-      "measurement_batch": "quad-boundary-final-reviewed"
+      "measurement_stage": "after_meshing_repair",
+      "measurement_batch": "fixed"
+    },
+    {
+      "model": "v6_engine_block",
+      "method": "quad-dom-structured",
+      "fallback": false,
+      "runtime_configuration": {
+        "faulthandler": "1"
+      },
+      "seconds": 22.11766780400285,
+      "status": "generated",
+      "metrics": {
+        "stored_points": 110565,
+        "referenced_nodes": 110565,
+        "triangles": 2548,
+        "quads": 109301,
+        "tetrahedra": 0,
+        "array_bytes": 7401216,
+        "quad_percent": 97.7219286716913,
+        "triangle_min_angle_degrees": 1.4950314867970602,
+        "triangles_below_10_degrees": 151,
+        "triangles_below_001_degrees": 0,
+        "quad_min_scaled_jacobian": 0.27213225048461315,
+        "quads_below_01_scaled_jacobian": 0,
+        "quads_nonpositive_scaled_jacobian": 0,
+        "cad_faces": 380,
+        "covered_faces": 380,
+        "cad_bodies": 1,
+        "covered_bodies": 0,
+        "structured_faces": 286,
+        "face_area": {
+          "cad_total": 1757114.118931104,
+          "mesh_total": 1756234.46512099,
+          "total_relative_error_percent": 0.050062417724411466,
+          "maximum_absolute_error": 126.74747864410892,
+          "maximum_relative_error_percent": 3.3233614691452633,
+          "worst_relative_error_id": 308,
+          "worst_reference_measure": 71.18094970797597,
+          "over_5_percent_ids": [],
+          "zero_reference_nonzero_ids": [],
+          "per_region_mesh_measure": [
+            1126.9884229525078,
+            1126.9884229525057,
+            1126.988422952512,
+            1126.9884229525044,
+            1126.9884229525105,
+            1126.9884229525048,
+            1126.9884229525078,
+            1126.9884229525062,
+            1295.647496746716,
+            1295.6474967467038,
+            31117.372529434295,
+            31130.44107270982,
+            31128.895403788647,
+            1296.4455544041107,
+            2092.947901659168,
+            1296.1315193100513,
+            2092.3769404218597,
+            1126.9884229525078,
+            1126.988422952506,
+            1126.988422952511,
+            1126.988422952504,
+            1126.9884229525112,
+            1126.9884229525037,
+            1126.9884229525073,
+            1126.988422952506,
+            1295.6474967467136,
+            1295.6474967467022,
+            31117.372529434026,
+            31122.92731465993,
+            31125.177599463936,
+            1298.341368190473,
+            2092.9479016591686,
+            1296.1315193100518,
+            2092.3769404218597,
+            1.1977165538491013,
+            1.1977165538509595,
+            1451.6100000001366,
+            43517.13168966185,
+            40166.82126927815,
+            40186.10598818809,
+            19775.199088572746,
+            19775.19908857273,
+            5059.867657264236,
+            3794.9007429481762,
+            13136.66200063112,
+            13136.716293008189,
+            2636.263485796313,
+            1295.6474967467138,
+            1056.958891678796,
+            2599.945359818426,
+            4101.371268071436,
+            330.51018208075226,
+            4833.97137388696,
+            1298.3413681904742,
+            3284.969830157344,
+            330.02115971065274,
+            1295.647496746701,
+            14265.583716023068,
+            304.6968849416897,
+            230.86465450913767,
+            3284.7796469088053,
+            2593.570765205174,
+            4101.269585728792,
+            4835.274419918223,
+            4835.274419918333,
+            2600.0824061594026,
+            330.67816832533225,
+            330.8131980239168,
+            305.50204500540514,
+            3384.3996175268476,
+            14265.583716022944,
+            230.58442902426128,
+            3284.2267009328484,
+            1296.1315193100525,
+            4100.874569276771,
+            2600.2621290561337,
+            4833.971373887154,
+            4833.971373886983,
+            330.75929399088955,
+            330.0446865776228,
+            3383.8300919300773,
+            2636.8004480171494,
+            1056.958891678796,
+            2599.0326517273857,
+            4102.565820296396,
+            330.4232787433327,
+            4835.274419918252,
+            3285.465547973645,
+            2593.570765205173,
+            330.2910124081781,
+            12489.76721157737,
+            49111.93823385349,
+            42480.196262797646,
+            34355.18929840838,
+            43517.13168966224,
+            31114.693011794632,
+            31122.9273146599,
+            31127.152582608243,
+            4101.120527458428,
+            3284.9698301573444,
+            2600.266427193719,
+            3284.7796469088053,
+            4835.274419918316,
+            4101.68311667001,
+            2600.0824061593985,
+            230.93707929998982,
+            2092.947901659169,
+            11457.653006734494,
+            2092.376940421858,
+            672.1009493165653,
+            6284.787630352753,
+            2636.263485796311,
+            6286.090676383961,
+            672.6690574179923,
+            304.6968849416897,
+            183.55285292800318,
+            183.4279458091116,
+            470.3281997741976,
+            374.8847489731034,
+            375.46019860518436,
+            470.72468358804286,
+            747.083266317769,
+            1399.4219416299406,
+            1126.9884229525044,
+            68.81534945200973,
+            1126.9884229525073,
+            68.81534945200985,
+            182.98476845653423,
+            182.85981410209786,
+            374.92246490446786,
+            470.1348012691077,
+            470.5314566262499,
+            375.4980538546722,
+            1398.630802318912,
+            746.6398134917181,
+            1126.9884229525037,
+            68.8153494520094,
+            1126.988422952511,
+            68.81534945201024,
+            3284.2267009328534,
+            4833.9713738870305,
+            2601.0438061512627,
+            4100.763052370592,
+            230.5844290242613,
+            4102.454165338592,
+            3285.5228919490073,
+            2598.4906463645075,
+            3383.8300919300805,
+            672.6690574179921,
+            6286.09067638394,
+            2636.800448017148,
+            6284.787630352749,
+            672.1009493165653,
+            3384.3996175268503,
+            11457.65300673449,
+            305.50204500540525,
+            37952.80676014164,
+            183.55285292800315,
+            183.42794580911186,
+            470.3281997741976,
+            374.88474897310334,
+            375.4601986051837,
+            470.7246835880428,
+            1399.4219416299413,
+            747.0832663177691,
+            182.9847684565342,
+            182.85981410209783,
+            470.134801269108,
+            374.9224649044682,
+            375.4980538546722,
+            470.53145662624974,
+            746.6398134917179,
+            1398.6308023189126,
+            1126.9884229525042,
+            68.81534945200941,
+            1126.98842295251,
+            68.81534945201024,
+            1126.9884229525048,
+            68.81534945200973,
+            1126.9884229525073,
+            68.81534945200985,
+            12489.767211577473,
+            49111.9382338539,
+            37916.9003318029,
+            42480.19626279785,
+            2636.2634857963108,
+            1295.6474967467161,
+            1056.958891678798,
+            2600.2664271937615,
+            4101.534013295126,
+            330.2371653185275,
+            4833.971373887147,
+            1296.4455544041098,
+            3284.7574215537534,
+            329.92357040650745,
+            1295.6474967467016,
+            14265.58371602293,
+            304.6968849416897,
+            230.45523853527322,
+            3284.7796469088057,
+            2595.8714830572408,
+            4101.269585728786,
+            4835.274419918172,
+            4835.274419918143,
+            2600.337126066235,
+            330.3566309851067,
+            330.7596366573365,
+            305.5020450054047,
+            3384.3996175268453,
+            14265.583716022955,
+            230.8369425977159,
+            3284.283980055919,
+            1296.1315193100531,
+            4100.763052370614,
+            2600.8381812811863,
+            4833.971373886954,
+            4833.971373887132,
+            331.28427883984347,
+            330.0644044643212,
+            3383.8300919300787,
+            2636.800448017149,
+            1056.9588916787957,
+            2599.4449366576414,
+            4102.454165338607,
+            330.47763294305975,
+            4835.274419918213,
+            3285.4655479736425,
+            2595.8714830572435,
+            330.2374510415985,
+            1451.6099999999972,
+            31138.931011600733,
+            31127.152582608345,
+            31120.348083314922,
+            4100.704704070734,
+            3285.0271481765467,
+            2600.2664271937674,
+            3284.779646908799,
+            4835.2744199183435,
+            4101.683116670015,
+            2600.3371260662107,
+            230.455238535273,
+            2092.9479016591677,
+            11457.653006734492,
+            2092.3769404218556,
+            672.1009493165609,
+            6284.787630352748,
+            2636.2634857963126,
+            6286.0906763839375,
+            672.6690574179917,
+            304.69688494168935,
+            183.55285292800306,
+            183.42794580911266,
+            470.32819977419643,
+            374.8847489731011,
+            375.4601986051825,
+            470.7246835880418,
+            747.0832663177656,
+            1399.4219416299372,
+            1126.988422952506,
+            68.81534945200973,
+            1126.9884229525085,
+            68.81534945200991,
+            182.98476845653417,
+            182.8598141020954,
+            374.922464904468,
+            470.1348012691068,
+            470.53145662625144,
+            375.49805385467477,
+            1398.6308023189117,
+            746.639813491718,
+            1126.9884229525026,
+            68.81534945200943,
+            1126.9884229525114,
+            68.81534945201021,
+            3284.2839800559177,
+            4833.971373886978,
+            2600.838181281222,
+            4100.8745692767625,
+            231.177584453556,
+            4102.45416533863,
+            3285.4655479736457,
+            2600.0204451901377,
+            3383.8300919300827,
+            672.669057417991,
+            6286.090676383945,
+            2636.8004480171485,
+            6284.787630352754,
+            672.1009493165625,
+            3384.3996175268476,
+            11457.653006734481,
+            305.50204500540525,
+            183.552852928001,
+            183.42794580910945,
+            470.32819977419945,
+            374.88474897310357,
+            375.46019860518544,
+            470.7246835880437,
+            1399.421941629938,
+            747.0832663177656,
+            182.9847684565333,
+            182.8598141020947,
+            470.1348012691066,
+            374.92246490446803,
+            375.4980538546713,
+            470.5314566262501,
+            746.6398134917142,
+            1398.6308023189124,
+            1126.988422952503,
+            68.81534945200943,
+            1126.98842295251,
+            68.81534945201037,
+            1126.988422952505,
+            68.81534945200977,
+            1126.9884229525087,
+            68.8153494520099,
+            2665.4240088681236,
+            3505.162474752787,
+            2347.390885788127,
+            564.5249718888529,
+            4047.557391652315,
+            112.5374757729233,
+            17569.600099608015,
+            2666.4607201371764,
+            3505.1624747528062,
+            2347.390885788138,
+            564.5249718888564,
+            4047.4393372259356,
+            112.53747577293161,
+            17569.600099608022,
+            11229.67228055144,
+            11229.6722805519,
+            11487.196111263826,
+            2181.6674697981584,
+            1627.5071294243776,
+            1627.5071294243692,
+            252.5116381305785,
+            252.51163813057872,
+            1627.5071294243612,
+            1619.809186449371,
+            2181.6674697981566,
+            80.18920158082011,
+            4489.808416106366,
+            80.18920158082071,
+            80.18920158082072,
+            4489.808416106367,
+            80.18920158082071,
+            556.510206338621,
+            115.87658777511717,
+            556.5104146914721,
+            115.96014532591273,
+            556.5102063386207,
+            115.56395180503533,
+            556.5104146914676,
+            115.7907868413102,
+            1548.6434397543533,
+            4737.639357562157,
+            2764.1277536894618,
+            3691.69947282496,
+            4160.137976551286,
+            1547.6237306439127,
+            3145.637854977659,
+            1547.6092145543523,
+            3146.7078914790295,
+            1548.6434397543535,
+            4735.537490801307,
+            2764.293960183817,
+            3686.557473694641,
+            4158.482980841238,
+            977.8307220764545,
+            18222.721271919527,
+            1065.2119472587726,
+            1067.371304390797,
+            18222.72127191963,
+            980.0455636186455,
+            1063.96710697849,
+            18222.721271919494,
+            923.4811371357616,
+            924.0521758065621,
+            18222.721271919436,
+            1060.9374507670211
+          ]
+        },
+        "surface_free_edges": 0,
+        "surface_nonmanifold_edges": 0,
+        "free_edges_not_on_cad_edges": 0,
+        "original_cad_faces": 380,
+        "original_cad_bodies": 1,
+        "original_topology_counts_match": true
+      },
+      "parameters": {
+        "size": 12.5,
+        "dimension": 2,
+        "surface_mode": "quad-dom",
+        "structured": true,
+        "threads": 1,
+        "timeout": 180,
+        "grading": 0.3,
+        "curvature_safety": 2,
+        "segments_per_edge": 1,
+        "brep_unit": "mm"
+      },
+      "engine": "v6.2.2608-0-g96e5682-dirty",
+      "actual_family": "triangles_and_quads",
+      "key": "v6_engine_block--quad-dom-structured",
+      "peak_tree_rss_bytes": 367886336,
+      "rss_samples": 1070,
+      "isolated_process_seconds": 23.073243648999778,
+      "size_mm": 12.5,
+      "model_name": "V6 엔진 블록 · 공개 교육용 설계",
+      "wall_timeout_seconds": 180,
+      "tree_rss_limit_bytes": 2684354560,
+      "measurement_stage": "after_meshing_repair",
+      "measurement_batch": "structured-native-sizing-v6-20261201",
+      "boundary_warning": false,
+      "comparison_image": "images/complex-meshing/v6_engine_block-post-fix-quad-dom-structured-structured-native-sizing-v6-20261201.png"
+    },
+    {
+      "model": "radial_33_came_housing",
+      "method": "quad-dom-structured",
+      "fallback": false,
+      "runtime_configuration": {
+        "faulthandler": "1"
+      },
+      "seconds": 25.625694606998877,
+      "status": "generated",
+      "metrics": {
+        "stored_points": 42848,
+        "referenced_nodes": 42848,
+        "triangles": 6644,
+        "quads": 39646,
+        "tetrahedra": 0,
+        "array_bytes": 3039744,
+        "quad_percent": 85.64700799308706,
+        "triangle_min_angle_degrees": 5.557256052931173,
+        "triangles_below_10_degrees": 384,
+        "triangles_below_001_degrees": 0,
+        "quad_min_scaled_jacobian": 0.09087201197835683,
+        "quads_below_01_scaled_jacobian": 1,
+        "quads_nonpositive_scaled_jacobian": 0,
+        "cad_faces": 223,
+        "covered_faces": 223,
+        "cad_bodies": 1,
+        "covered_bodies": 0,
+        "structured_faces": 73,
+        "face_area": {
+          "cad_total": 288866.9357112482,
+          "mesh_total": 288774.28863523825,
+          "total_relative_error_percent": 0.03207257894775382,
+          "maximum_absolute_error": 35.59441001642335,
+          "maximum_relative_error_percent": 2.9044192410596796,
+          "worst_relative_error_id": 78,
+          "worst_reference_measure": 22.448657324510535,
+          "over_5_percent_ids": [],
+          "zero_reference_nonzero_ids": [],
+          "per_region_mesh_measure": [
+            367.12239322906436,
+            3202.756509830254,
+            135.47595207170062,
+            135.47595207170843,
+            46.55130285031097,
+            46.551302850313235,
+            590.896813839556,
+            28.312186097371047,
+            28.31339492745472,
+            28.31375460252903,
+            28.3112540011037,
+            28.31339492744726,
+            28.310743675509954,
+            28.31339492745348,
+            28.311734024302705,
+            28.313014707774805,
+            28.3117340242801,
+            61.848978379608646,
+            81.1235115237323,
+            61.8489195778577,
+            54.05037867342372,
+            54.18043143925127,
+            61.81837305726283,
+            81.09969018362354,
+            61.81749999355756,
+            61.85129175752762,
+            81.12275145120685,
+            61.84826323305458,
+            54.15245711638248,
+            54.18091645761446,
+            61.81698895604255,
+            81.10485022736614,
+            61.81824066788628,
+            61.84689087517569,
+            81.10043108491438,
+            61.8470660199756,
+            54.14888960935552,
+            54.17945141599797,
+            61.80648324394797,
+            81.1041551339472,
+            61.81322380982489,
+            61.847728167722,
+            81.10203442819818,
+            61.84767135055972,
+            54.05165008042882,
+            54.18011829304092,
+            61.81441136660465,
+            81.10612180818768,
+            61.82151706087171,
+            463.6963332911722,
+            463.6748648628843,
+            463.748393727164,
+            463.76532077329983,
+            463.7770002098665,
+            463.65892302322476,
+            463.7221838968791,
+            463.6820516001853,
+            62.60978330083835,
+            82.75765409554879,
+            62.611532883317665,
+            54.26927864454691,
+            54.07860660209685,
+            61.00860026171872,
+            79.566849330833,
+            61.00687897237771,
+            511.42061009728627,
+            415.9919889388676,
+            194.7058172117753,
+            194.7058172117746,
+            194.7058172117774,
+            194.7058172117752,
+            196.9170334742993,
+            22.033654691304438,
+            196.91703347429825,
+            22.033359410215933,
+            196.91703347429907,
+            22.016115501750143,
+            196.26346374946831,
+            21.796654201817898,
+            194.70581721177518,
+            196.65104459225685,
+            21.93726361757404,
+            51.40233574390829,
+            51.4023357439083,
+            51.4023357439083,
+            51.4023357439083,
+            1963.315539273062,
+            2120.4571346039675,
+            19294.622462948064,
+            17270.961590131254,
+            251.11392486129907,
+            753.9110582606739,
+            3863.628507989446,
+            3863.6443933110045,
+            3863.631296197498,
+            3863.625625298091,
+            3863.6527611378465,
+            45642.19607607413,
+            1778.2930025363096,
+            1778.3034144605526,
+            1778.2930025363107,
+            1778.2930025363191,
+            47639.8845426913,
+            2180.000000000007,
+            2180.000000000002,
+            2180.0000000000005,
+            2180.000000000003,
+            2180.0000000000055,
+            23930.443968778298,
+            1778.2919653010788,
+            753.8961112667378,
+            251.11392486129918,
+            12384.277434956544,
+            12238.831169016421,
+            20355.50430566372,
+            426.68315358158134,
+            426.6536094000131,
+            426.66032404774046,
+            426.67790446161416,
+            426.6506545388362,
+            8168.399544243976,
+            2120.411402339697,
+            1963.3660319256778,
+            51.40233574390827,
+            51.402335743908296,
+            51.40233574390827,
+            51.4023357439083,
+            21.9254215354794,
+            196.6510445922568,
+            194.70581721177524,
+            22.02739347107844,
+            196.9170334742976,
+            22.026344184435633,
+            196.91703347429805,
+            22.026306274148716,
+            196.91703347429853,
+            21.796760220274585,
+            196.26346374946937,
+            194.7058172117753,
+            194.70581721177288,
+            194.70581721177567,
+            194.70581721177533,
+            511.4741513942732,
+            415.9819067772779,
+            62.608936397172045,
+            82.66321376365542,
+            62.60996571569908,
+            54.28238451568938,
+            54.079460780175644,
+            60.99456932999169,
+            79.55346761488025,
+            60.99853930226032,
+            463.72461957366403,
+            463.8074808790937,
+            463.7099997933306,
+            463.7432332276649,
+            463.7308616072027,
+            463.6896799119164,
+            463.6419346705321,
+            463.69139667576,
+            61.80582400402937,
+            81.0975006892216,
+            61.800896589286076,
+            54.16458032897714,
+            54.19018606674125,
+            61.808053785599526,
+            81.06972678113036,
+            61.82444102098726,
+            61.80075842771644,
+            81.09806380388541,
+            61.80215363459992,
+            54.15605267816034,
+            54.16789078122765,
+            61.80371074022904,
+            81.08602496519775,
+            61.80435110069132,
+            61.807410667168014,
+            81.09784939999375,
+            61.80769328402219,
+            54.15811448087732,
+            54.1716487286657,
+            61.80485280976225,
+            81.09644750005246,
+            61.80512706042907,
+            61.80505405833426,
+            81.09762766704608,
+            61.809959539396026,
+            54.17085353901779,
+            54.19320012242293,
+            61.80534761635228,
+            81.11104171628408,
+            61.80639185689867,
+            28.31472427940533,
+            28.31218609734387,
+            28.31441800773992,
+            28.31173402431246,
+            28.3150151139336,
+            28.31125400112125,
+            28.314724279413916,
+            28.311734024321414,
+            28.311254001128685,
+            28.31301470780197,
+            590.8967699465305,
+            46.551302850313235,
+            46.551302850311,
+            135.46923791552447,
+            135.4692379155167,
+            3202.7565098302784,
+            35.886569285449625,
+            71.42665924949674,
+            35.92035630289509,
+            35.88418929640173,
+            438.5490260346993,
+            35.884935102540034,
+            35.84890819928485,
+            438.5490260346976,
+            35.82815011333972,
+            35.89102879785032,
+            436.387938032751,
+            35.83231766653952,
+            35.88899766655403,
+            438.5490260346977,
+            35.903188650261555
+          ]
+        },
+        "surface_free_edges": 0,
+        "surface_nonmanifold_edges": 0,
+        "free_edges_not_on_cad_edges": 0,
+        "original_cad_faces": 223,
+        "original_cad_bodies": 1,
+        "original_topology_counts_match": true
+      },
+      "parameters": {
+        "size": 8.0,
+        "dimension": 2,
+        "surface_mode": "quad-dom",
+        "structured": true,
+        "threads": 1,
+        "timeout": 180,
+        "grading": 0.3,
+        "curvature_safety": 2,
+        "segments_per_edge": 1,
+        "brep_unit": "mm"
+      },
+      "engine": "v6.2.2608-0-g96e5682-dirty",
+      "actual_family": "triangles_and_quads",
+      "key": "radial_33_came_housing--quad-dom-structured",
+      "peak_tree_rss_bytes": 297172992,
+      "rss_samples": 1245,
+      "isolated_process_seconds": 26.03616054899976,
+      "size_mm": 8.0,
+      "model_name": "방사형 엔진 캠 하우징 · 공개 기계 설계",
+      "wall_timeout_seconds": 180,
+      "tree_rss_limit_bytes": 2684354560,
+      "measurement_stage": "after_meshing_repair",
+      "measurement_batch": "radial-success-regression",
+      "boundary_warning": false,
+      "comparison_image": "images/complex-meshing/radial_33_came_housing-post-fix-quad-dom-structured-radial-success-regression.png"
     }
   ]
 }

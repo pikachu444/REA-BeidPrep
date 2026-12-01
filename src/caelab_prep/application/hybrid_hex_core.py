@@ -85,6 +85,29 @@ def _run_worker(source, stage, request, cancel_event, timeout):
     return report
 
 
+def _check_assembly_source(report, owners, parts, *, interface_policy="conformal"):
+    """Apply the same source-preservation contract at publication and recovery."""
+    preparation = report["preparation"]
+    require(interface_policy in ("conformal", "independent")
+            and preparation.get("interface_policy", "conformal") == interface_policy,
+            "Generated assembly interface policies are inconsistent.")
+    mapping = preparation["source_volume_map"]
+    require({entry["backend_tag"] for entry in mapping} == parts and
+            len({entry["source_backend_tag"] for entry in mapping}) == len(mapping) == len(parts),
+            "Assembly source-to-mesh solid ownership must be one to one.")
+    if interface_policy == "independent":
+        require(preparation["operation"] == "none" and all(len(value) == 1 for value in owners.values()),
+                "Independent assembly topology was changed or its CAD surfaces are shared.")
+        for entry in mapping:
+            solid = entry["backend_tag"]
+            actual_faces = {face for face, values in owners.items() if solid in values}
+            require(solid == entry["source_backend_tag"] and actual_faces == set(entry["source_face_tags"]),
+                    f"Independent solid {solid} lost its original CAD face ownership.")
+            require(report["parts"][str(solid)]["cad_volume"] == entry["source_volume"],
+                    f"Independent solid {solid} changed its exact CAD volume.")
+    return mapping
+
+
 def _check_export(output, report, *, assembly, interface_policy="conformal"):
     """Tie the neutral representation to the published MSH records."""
     try:
@@ -99,19 +122,11 @@ def _check_export(output, report, *, assembly, interface_policy="conformal"):
         all(abs(a-b) <= 8*math.ulp(b) for a, b in zip(point, original[i])) for i, point in nodes.items()),
         "MSH round-trip changed node IDs or coordinates.")
     if assembly:
-        require(report["preparation"].get("interface_policy", "conformal") == interface_policy,
-                "Assembly interface policy differs from the requested policy.")
         inventory = report.pop("blocks")
         expected_skin = {int(face): Counter(map(tuple, surface.pop("triangles")))
                          for face, surface in report["surfaces"].items()}
         owners = {int(face): surface["owners"] for face, surface in report["surfaces"].items()}
         parts = {int(solid) for solid in report["parts"]}
-        mapping = report["preparation"]["source_volume_map"]
-        require({entry["backend_tag"] for entry in mapping} == parts and
-                len({entry["source_backend_tag"] for entry in mapping}) == len(mapping) == len(parts),
-                "Assembly source-to-mesh solid ownership must be one to one.")
-        for entry in mapping:
-            report["parts"][str(entry["backend_tag"])]["source_backend_tag"] = entry["source_backend_tag"]
         for face, surface in report["surfaces"].items():
             surface["triangle_count"] = sum(expected_skin[int(face)].values())
         report.pop("mesh_path")
@@ -148,22 +163,16 @@ def _check_export(output, report, *, assembly, interface_policy="conformal"):
             "MSH round-trip changed cell connectivity or CAD skin ownership.")
     require(solid_groups.keys() == parts and len(set(solid_groups.values())) == len(parts),
             "An assembly physical group owns more than one solid or is missing a solid.")
+    if assembly:
+        mapping = _check_assembly_source(report, owners, set(by_part), interface_policy=interface_policy)
+        for entry in mapping:
+            report["parts"][str(entry["backend_tag"])]["source_backend_tag"] = entry["source_backend_tag"]
     skin = [triangle for face, facets in observed_skin.items() if len(owners[face]) == 1
             for triangle in facets.elements()]
     audit = (audit_assembly_faces(nodes, by_part, skin, interface_policy=interface_policy)
              if assembly else audit_faces(nodes, by_family, skin))
     require(audit == report["face_audit"], "MSH round-trip failed face audit.")
     if assembly:
-        if interface_policy == "independent":
-            require(report["preparation"]["operation"] == "none" and all(len(value) == 1 for value in owners.values()),
-                    "Independent assembly topology was changed or its CAD surfaces are shared.")
-            for entry in mapping:
-                solid = entry["backend_tag"]
-                actual_faces = {face for face, values in owners.items() if solid in values}
-                require(solid == entry["source_backend_tag"] and actual_faces == set(entry["source_face_tags"]),
-                        f"Independent solid {solid} lost its original CAD face ownership.")
-                require(report["parts"][str(solid)]["cad_volume"] == entry["source_volume"],
-                        f"Independent solid {solid} changed its exact CAD volume.")
         for solid, families in by_part.items():
             skin = [triangle if owners[face][0] == solid else triangle[::-1]
                     for face, facets in observed_skin.items() if solid in owners[face]

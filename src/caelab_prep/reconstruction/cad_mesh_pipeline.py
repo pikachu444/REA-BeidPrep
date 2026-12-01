@@ -78,10 +78,10 @@ class CadSurfacePlan:
         self.structured_reasons = {}
         self.effective_seeds = dict(request.get("edge_seeds", {}))
         self.locked_partitions = {}
+        self.native_minimum_counts = {}
 
     def apply(self):
-        from .surface_geometry import seed_parameters
-        from .structured_surface import classify_faces, assign_intervals, curvature_intervals
+        from .structured_surface import classify_faces, assign_intervals, native_interval_minima
 
         if self.request.get("locked_boundary") is not None:
             from caelab_prep.reconstruction.cad_boundary_constraints import recover_partitions
@@ -106,21 +106,43 @@ class CadSurfacePlan:
                 for side in candidate.sides:
                     for edge, _ in side.edges:
                         edge_sizes[edge] = min(edge_sizes.get(edge, local_size), local_size)
-            minimum_counts = {
-                edge: curvature_intervals(self.topology.complete.edges[edge], self.request["curvaturesafety"])
+            automatic = {
+                edge: float(self.topology.complete.edges[edge].mass)
                 for edge in edge_sizes if str(edge) not in self.effective_seeds
             }
+            if automatic:
+                from netgen.meshing import MeshingStep
+
+                # Apply user/locked partitions and local face sizes before the
+                # native probe. It stops after 1D edges, before any surface mesh.
+                self._apply_partitions()
+                self.topology.set_face_sizes(self.request["face_sizes"])
+                native_edges = self.topology.geometry.GenerateMesh(
+                    maxh=self.request["size"], grading=self.request["grading"],
+                    segmentsperedge=self.request["segmentsperedge"],
+                    curvaturesafety=self.request["curvaturesafety"],
+                    facethreads=self.request["threads"], perfstepsend=MeshingStep.MESHEDGES,
+                )
+                self.native_minimum_counts = native_interval_minima(
+                    native_edges, self.topology.edge_map, automatic,
+                )
             counts, self.candidates, rejected = assign_intervals(
                 self.candidates,
                 {i: float(e.mass) for i, e in enumerate(self.topology.complete.edges)},
                 self.request["size"],
                 fixed={int(key): seed["n_nodes"] - 1 for key, seed in self.effective_seeds.items()},
                 edge_sizes=edge_sizes,
-                minimum_counts=minimum_counts,
+                minimum_counts=self.native_minimum_counts,
             )
             self.structured_reasons.update(rejected)
             for edge, count in counts.items():
                 self.effective_seeds.setdefault(str(edge), {"n_nodes": count + 1, "bias": 1.0})
+        self._apply_partitions()
+        self.topology.set_face_sizes(self.request["face_sizes"])
+
+    def _apply_partitions(self):
+        from .surface_geometry import seed_parameters
+
         for key, seed in self.effective_seeds.items():
             edge = int(key)
             if edge not in self.topology.edge_map:
@@ -132,7 +154,6 @@ class CadSurfacePlan:
             )
         if self.effective_seeds:
             self.topology.rebuild()
-        self.topology.set_face_sizes(self.request["face_sizes"])
 
 
 def read_netgen_mesh(mesh, topology):

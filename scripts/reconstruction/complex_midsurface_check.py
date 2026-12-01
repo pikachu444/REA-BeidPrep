@@ -81,7 +81,7 @@ def worker(request):
         # Observation-only wrappers: call each original function with identical
         # arguments and do not retain shape/array references after return.
         import functools
-        from caelab_prep.reconstruction.cad import midsurface, bends, thickness
+        from caelab_prep.reconstruction.cad import midsurface, bends, thickness, freeform
         from caelab_prep.reconstruction.cad import __main__ as cad_main
         trace_start = time.monotonic()
         def trace(module, name):
@@ -104,6 +104,7 @@ def worker(request):
                 return result
             setattr(module, name, observed)
         for module, names in ((midsurface, ("_sample_walls", "_group", "_cylinder_face", "_plane_face", "_offset_face", "_step_bridges", "_imprint")),
+                              (freeform, ("fit_medial_surface", "_tensor_surface", "_trim_medial_surface")),
                               (bends, ("bend_bridges",)), (thickness, ("build_thickness_field",)),
                               (cad_main, ("write_preview",))):
             for name in names:

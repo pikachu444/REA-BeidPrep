@@ -180,6 +180,36 @@ def test_saved_assembly_cannot_change_its_interface_policy(generated_solid, poli
         read_generated_solid_candidate(path)
 
 
+@pytest.mark.parametrize("generated_solid", ["independent_fallback"], indirect=True)
+@pytest.mark.parametrize("change,message", [
+    ("operation", "topology was changed"),
+    ("swapped_sources", "original CAD face ownership"),
+    ("source_faces", "original CAD face ownership"),
+    ("source_volume", "exact CAD volume"),
+])
+def test_saved_independent_assembly_rechecks_original_body_preservation(
+        generated_solid, change, message, tmp_path):
+    _, saved, _ = generated_solid
+    folder = tmp_path / "altered-source-record"
+    shutil.copytree(saved.parent, folder)
+    path = folder / saved.name
+    report = json.loads(path.read_text())
+    preparation = report["preparation"]
+    first, second = preparation["source_volume_map"]
+    if change == "operation":
+        preparation["operation"] = "occ.fragment"
+    elif change == "swapped_sources":
+        first["source_backend_tag"], second["source_backend_tag"] = (
+            second["source_backend_tag"], first["source_backend_tag"])
+    elif change == "source_faces":
+        first["source_face_tags"] = []
+    else:
+        first["source_volume"] = 12345.
+    path.write_text(json.dumps(report))
+    with pytest.raises(PrepError, match=message):
+        read_generated_solid_candidate(path)
+
+
 @pytest.mark.parametrize("generated_solid", ["assembly_fallback"], indirect=True)
 def test_legacy_assembly_without_policy_remains_conformal(generated_solid, tmp_path):
     _, saved, candidate = generated_solid
