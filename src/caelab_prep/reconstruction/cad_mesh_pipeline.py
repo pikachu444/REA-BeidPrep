@@ -7,7 +7,7 @@ contracts without loading the native geometry runtime.
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 import numpy as np
 
 
@@ -174,6 +174,68 @@ class CadSurfaceConverter:
         self.topology = topology
         self.plan = plan
 
+    def _validate_face_boundaries(self, arrays, stage):
+        """Reject partial kernel output without assuming the whole CAD is closed.
+
+        Netgen can return triangles after reporting a surface meshing error.
+        Having at least one triangle on every CAD face is not complete coverage:
+        an unfinished patch may have an open front inside that face. Compare
+        each face to its own native CAD edge segments, so intentional open
+        shells, periodic seams and shared assembly edges remain valid.
+        """
+        native_edges = defaultdict(set)
+        for identity, endpoints in zip(arrays["boundary_edge_ids"], arrays["boundary_edges"]):
+            native_edges[int(identity)].add(tuple(sorted(map(int, endpoints))))
+        cells_by_face = defaultdict(list)
+        for cell_key, face_key in (("triangles", "face_ids"), ("quads", "quad_face_ids")):
+            cells = arrays[cell_key]
+            if not len(cells):
+                continue
+            order = np.argsort(arrays[face_key], kind="stable")
+            sorted_faces = arrays[face_key][order]
+            starts = np.r_[0, np.flatnonzero(np.diff(sorted_faces)) + 1]
+            for start, end in zip(starts, np.r_[starts[1:], len(cells)]):
+                selected = cells[order[start:end]]
+                cells_by_face[int(sorted_faces[start])].extend(
+                    selected[:, [column, (column + 1) % selected.shape[1]]]
+                    for column in range(selected.shape[1])
+                )
+        issues = []
+        for face_index in self.topology.chosen:
+            expected = set()
+            # A periodic face uses its seam twice in one wire. It is an
+            # interior mesh line, which a valid triangle-to-quad merge may
+            # remove; it must not be mistaken for an open CAD boundary.
+            uses = Counter(self.topology.complete.faces[face_index].edges)
+            for edge, count in uses.items():
+                if count == 1:
+                    expected.update(native_edges[self.topology.original_edges[edge]])
+            pieces = cells_by_face[face_index]
+            if not pieces:
+                issues.append((face_index, 0, 0, len(expected), "no elements"))
+                continue
+            edges, counts = np.unique(np.sort(np.concatenate(pieces), axis=1), axis=0, return_counts=True)
+            free = {tuple(edge) for edge in edges[counts == 1]}
+            interior = len(free - expected)
+            nonmanifold = int(np.count_nonzero(counts > 2))
+            # True CAD boundaries must be used once. Merely finding their
+            # node pairs would also accept a duplicated entire face patch.
+            missing = len(expected - free)
+            if interior or nonmanifold or missing:
+                issues.append((face_index, interior, nonmanifold, missing, ""))
+        if issues:
+            details = "; ".join(
+                f"face {face}: {free} open interior edges, {nonmanifold} nonmanifold edges, "
+                f"{missing} CAD boundary mismatches" + (f" ({extra})" if extra else "")
+                for face, free, nonmanifold, missing, extra in issues[:20]
+            )
+            if len(issues) > 20:
+                details += f"; {len(issues) - 20} more faces"
+            raise ValueError(
+                f"Incomplete CAD surface mesh after {stage}: {len(issues)} face(s). {details}. "
+                "No partial mesh was published; adjust the boundary seeding or use free surface meshing."
+            )
+
     def _edge_chains(self, points, edges, edge_ids):
         """Recover oriented native boundary chains for mapped face interpolation."""
         by_edge = defaultdict(set)
@@ -243,6 +305,7 @@ class CadSurfaceConverter:
     def convert(self, arrays, uv_rows):
         from .surface_geometry import convert_face_quads
 
+        self._validate_face_boundaries(arrays, "kernel generation")
         request = self.plan.request
         complete = self.topology.complete
         points = arrays["points"]
@@ -339,6 +402,8 @@ class CadSurfaceConverter:
             quads=np.asarray(quads, np.int64).reshape(-1, 4),
             quad_face_ids=np.asarray(quad_faces, np.int64),
         )
+        if request.get("surface_mode", "tri-only") != "tri-only":
+            self._validate_face_boundaries(arrays, "surface conversion")
         if self.plan.candidates:
             active_mask = np.zeros(len(points), bool)
             for key in ("triangles", "quads", "tetrahedra", "boundary_edges"):
