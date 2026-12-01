@@ -332,13 +332,14 @@ def run(source, destination, request):
         gmsh.finalize()
 
 
-def mesh_solid(gmsh, solid_skin, request):
-    """Mesh one pretriangulated solid, leaving its discrete result model active."""
+def prepare_solid(model, solid_skin, request):
+    """Certify a core against its original CAD and fixed PLC without a Tet fill.
+
+    The returned data contain no native CAD handles. A caller using another
+    OCC runtime can serialize them before starting the isolated Gmsh fill.
+    """
     solid, mass, nodes, skin_by_face, shells, skin_volume = solid_skin
     skin = list(chain.from_iterable(shells))
-    model = gmsh.model
-    gmsh.option.setNumber("Mesh.Renumber", 0)
-    reason = None
     metrics = {}
     try:
         bounds = model.getBoundingBox(3, solid)
@@ -357,20 +358,42 @@ def mesh_solid(gmsh, solid_skin, request):
         expected = pitch**3 * (len(core_cells[5]) + len(core_cells[7])/12)
         require(math.isclose(inner_volume, expected, rel_tol=1e-8), "Pyramid cavity volume differs from its cell union.")
         require(inner_volume < skin_volume, "No positive volume remains for the tet annulus.")
-        outcome = _candidate(gmsh, hybrid_nodes, core_cells, shells + [cavity],
-                             skin_by_face, request, skin_volume)
+        return {"nodes": hybrid_nodes, "cells": core_cells, "cavity": cavity,
+                "metrics": metrics, "fallback_reason": None}
     except PrepError as error:
         if not request["allow_tet_fallback"]:
+            raise
+        return {"nodes": nodes, "cells": {}, "cavity": [], "metrics": metrics,
+                "fallback_reason": str(error)}
+
+
+def fill_prepared_solid(gmsh, solid_skin, prepared, request):
+    """Fill previously certified fixed shells, retaining all existing audits."""
+    solid, mass, nodes, skin_by_face, shells, skin_volume = solid_skin
+    gmsh.option.setNumber("Mesh.Renumber", 0)
+    reason = prepared["fallback_reason"]
+    try:
+        outcome = _candidate(gmsh, prepared["nodes"], prepared["cells"],
+                             shells + ([prepared["cavity"]] if prepared["cavity"] else []),
+                             skin_by_face, request, skin_volume)
+    except PrepError as error:
+        # A failed pure-Tet fill cannot become a different, unverified fallback.
+        if not request["allow_tet_fallback"] or reason is not None:
             raise
         reason = str(error)
         outcome = _candidate(gmsh, nodes, {}, shells, skin_by_face, request, skin_volume)
     final_nodes, cells, ids_by_type, paired, quality, volume, algorithm = outcome
-
     return {"nodes": sorted(final_nodes.items()), "cells": [[family, ids_by_type[family], data]
             for family, data in sorted(cells.items())], "skin_by_face": skin_by_face,
-            "quality": quality, "face_audit": paired, "core_audit": metrics, "cad_volume": mass,
+            "quality": quality, "face_audit": paired, "core_audit": prepared["metrics"], "cad_volume": mass,
             "faceted_volume": skin_volume, "mesh_volume": volume, "tet_algorithm": algorithm,
             "fallback_reason": reason, "backend_version": gmsh.__version__}
+
+
+def mesh_solid(gmsh, solid_skin, request):
+    """Mesh one pretriangulated solid, leaving its discrete result model active."""
+    return fill_prepared_solid(gmsh, solid_skin,
+                               prepare_solid(gmsh.model, solid_skin, request), request)
 
 
 def main():

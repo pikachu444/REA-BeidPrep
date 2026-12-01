@@ -1,0 +1,43 @@
+From badc8b9c979f5cf944c68e164c6a9d4a38a8b0d6 Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Tue, 1 Dec 2026 19:48:36 +0900
+Subject: [PATCH 1/5] Keep scalar type visible in Python-disabled callback
+ stubs
+
+---
+ common_source/modules/cpp_python_funct.cpp | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/common_source/modules/cpp_python_funct.cpp b/common_source/modules/cpp_python_funct.cpp
+index 7d3402d50..d8f8354a0 100644
+--- a/common_source/modules/cpp_python_funct.cpp
++++ b/common_source/modules/cpp_python_funct.cpp
+@@ -30,6 +30,11 @@
+ #include <regex>
+ #include <iomanip>
+ #include <limits>
++#ifdef MYREAL8
++typedef double my_real;
++#else
++typedef float my_real;
++#endif
+ #ifndef PYTHON_DISABLED
+ #ifdef _WIN32
+ /* Windows includes */
+@@ -40,13 +45,6 @@
+ #include <dirent.h>
+ #endif
+ 
+-#ifdef MYREAL8
+-// double precision define my_real as double
+-typedef double my_real;
+-#else
+-typedef float my_real;
+-#endif
+-
+ #include "cpp_python_funct.h"
+ #include "cpp_python_sampling.h"
+ #include "python_signal.h"
+-- 
+2.56.1
+

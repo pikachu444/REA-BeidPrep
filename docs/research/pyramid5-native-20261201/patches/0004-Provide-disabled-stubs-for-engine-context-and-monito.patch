@@ -1,0 +1,28 @@
+From 6f85a24425518fa5405e373c117425f4b2cbae78 Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Tue, 1 Dec 2026 19:58:38 +0900
+Subject: [PATCH 4/5] Provide disabled stubs for engine context and monitored
+ volume bindings
+
+---
+ common_source/modules/cpp_python_funct.cpp | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/common_source/modules/cpp_python_funct.cpp b/common_source/modules/cpp_python_funct.cpp
+index fa1f5b0a3..c549c6f4d 100644
+--- a/common_source/modules/cpp_python_funct.cpp
++++ b/common_source/modules/cpp_python_funct.cpp
+@@ -1590,6 +1590,10 @@ extern "C"
+     void cpp_python_update_active_node_ids(int id, int uid) {}
+     void cpp_python_add_ints_to_dict(void *context_ptr, const char *name, int len_name, int *values, int nvalues) {}
+     void cpp_python_add_doubles_to_dict(void *context_ptr, const char *name, int len_name, double *values, int nvalues) {}
++    void *cpp_python_create_context() { return nullptr; }
++    void cpp_python_free_context(void *context) {}
++    void cpp_python_sync(void *context) {}
++    void cpp_python_update_reals(char *basename, int *uid, my_real *reals, int num_reals) {}
+     void cpp_python_get_number_elemental_entities(int *nb) {}
+     void cpp_python_get_elemental_entity(int nb, char *name, int *uid) {}
+     void cpp_python_load_environment() {}
+-- 
+2.56.1
+

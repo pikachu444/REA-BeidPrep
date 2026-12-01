@@ -1,6 +1,6 @@
 # Pyramid5 native 해석 차단의 소스 원인
 
-2026-12-01 · OpenCourant `latest-20261011`에 대한 후속 조사입니다. **Pyramid5가 포함된 Hybrid 후보의 native 채택·내보내기 차단을 유지합니다.** 설정 변경으로 해결되지 않았고 솔버 수정본을 만들거나 배포하지 않았습니다. 원래 [실행 기록](../tests/data/solver_gates/generated_mixed_pyramid_20261011.json)은 그대로 두고 [후속 수치·입력 해시·소스 위치](../tests/data/solver_gates/generated_mixed_pyramid_source_20261201.json)를 분리했습니다.
+2026-12-01 · **기존 OpenCourant `latest-20261011`에 대한 Pyramid5 native 채택·내보내기 차단은 유지합니다.** 설정 변경으로는 해결되지 않았습니다. 후속으로 별도 소스 수정본을 실제 빌드했고, 아래의 작은 아핀·자유진동 사례에서는 질량 분포·체적·평균장을 고쳤습니다. 실험 solver는 제품에 배포하거나 연결하지 않았습니다. 원래 [실행 기록](../tests/data/solver_gates/generated_mixed_pyramid_20261011.json), [배포본 원인 조사](../tests/data/solver_gates/generated_mixed_pyramid_source_20261201.json), [소스 수정본 실제 결과](../tests/data/solver_gates/generated_mixed_pyramid_experimental_20261201.json)를 분리했습니다.
 
 Hybrid의 `mesh.msh`와 후보 패키지는 Hex8·Pyramid5·Tet4의 실제 연결과 소유 관계를 보존하는 중립 메시입니다. 이 파일을 생성·검토·보관할 수 있다는 사실은 OpenCourant에서 혼합 요소를 해석할 수 있다는 뜻이 아닙니다. 5절점 Pyramid를 서로 다른 8절점 Hex라고 표시하거나, 요소를 삭제하거나, 출력 모델을 Tet으로 바꾸지 않았습니다.
 
@@ -55,7 +55,50 @@ Hybrid의 `mesh.msh`와 후보 패키지는 Hex8·Pyramid5·Tet4의 실제 연�
 | 질량 분포 수정 | 반복 corner를 합친 실제 절점에 형상함수 적분에 따른 질량을 조립하고 `MSS`, nodal mass, part 첫 모멘트와 병렬 합산을 일치시킴 | 높음. 총질량 보존 외에도 동적 응답·시간간격 검증 필요 |
 | 제품 지원 연결 | 별도 검증된 solver 버전 프로필, 명시적 Pyramid native 매핑, 조건 DOF·저장/재열기·결과 읽기와 Linux/Windows 배포 확인 | 별도 구현 작업. 기존 지원표의 type7 추가만으로 끝나지 않음 |
 
-첫 수정 후보는 충분히 좁혀졌지만 이번에는 솔버 전체를 빌드하지 않았습니다. 현재 환경에는 Fortran 컴파일러가 없고, 확보된 바이너리는 변경하지 않았습니다. 소스 수정 후에는 이 작은 아핀 패치에서 질량·첫 모멘트·에너지·평균/적분점 응력·체적을 모두 통과시키고, 변형된 Pyramid·회전·자유 동적 응답·혼합 접합부로 확인을 넓혀야 합니다. 접촉·비선형 재료·Windows는 이번 조사에서 확인하지 않았습니다.
+위 배포본 조사 단계에서는 Fortran 컴파일러가 없어 소스 원인까지만 좁혔습니다. 후속으로 격리 컴파일러를 확보하고 별도 checkout을 빌드한 결과는 다음 절에 기록합니다. 원래 설치된 solver 바이너리는 변경하지 않았습니다.
+
+## 별도 소스 수정본의 실제 검증
+
+물리 패치 `d89afa395`는 세 파일을 수정합니다. [패치·격리 빌드 절차·라이선스](research/pyramid5-native-20261201/README.md)를 함께 보존했습니다. 소스 checkout은 최종 `6054eb5d8`이며 추가 커밋은 빌드와 독립 검사 드라이버입니다. 초기 실제 빌드의 Python 비활성화 분기에서 타입 선언과 8개 callback stub가 빠진 원본 문제를 별도 커밋으로 고쳤습니다. 최종 Linux double-precision Starter와 Engine을 GNU Fortran 14.4.0, CMake 3.31, 단일 빌드 스레드로 만들었습니다.
+
+형상함수는 [GetFEM 공식 Pyramid5 정의](https://getfem.org/userdoc/appendixA.html#lagrange-elements-on-3d-pyramid)와 대조했습니다. 자연좌표 큐브의 Q1 함수 `N₁…N₈`에서 같은 apex에 연결된 네 함수를 합치면 물리 Pyramid의 다섯 함수가 됩니다. `z=(1+t)/2`, `x=(1-z)r`, `y=(1-z)s`를 대입하면 문서의 유리 형상함수와 같습니다. 자유도를 늘리거나 Tet으로 나누지 않습니다.
+
+사용한 수치 정의는 다음과 같습니다.
+
+\[
+V=\int_{[-1,1]^3}\det J\,dr\,ds\,dt,\quad
+m_i=\int\rho N_i\det J\,dr\,ds\,dt,\quad
+\bar{\sigma}=\frac{\sum_q\sigma_q\,dV_q}{\sum_qdV_q}.
+\]
+
+Explicit 해석의 대각 절점 질량은 consistent mass matrix의 행 합 `Σⱼ∫ρNᵢNⱼdV=∫ρNᵢdV`입니다. 전체 consistent mass matrix를 시간 적분에 넣었다는 뜻이 아닙니다. 정사각 Pyramid의 네 바닥 절점은 각각 총질량의 3/16, 물리 apex는 1/4를 받습니다. 체적 1/3과 중심 z=1/4는 같은 적분에서 나옵니다. 2×2×2 적분은 이 저차 collapsed geometry의 체적·형상함수 질량 적분에 사용하며, 일반 변형 상태의 모든 stiffness 적분이 정확하다고 확대하지 않습니다.
+
+| 소스 | 실제 변경 |
+|---|---|
+| `common_source/elements/pyramid8_integrals_mod.F90` | 한 참조 사각면의 네 절점이 같은 apex인 연결만 식별. Jacobian·형상함수 체적 적분, 절점 질량과 첫 모멘트·관성·운동량·운동에너지 배분 |
+| `starter/.../s8zinit3.F` | 중심 Jacobian을 strain operator에 남기고 초기 물리 체적을 별도로 적분. 각 적분점의 밀도·체적에서 절점 질량을 누적해 실제 `MSS`와 part mass state에 조립 |
+| `engine/.../s8eforc3.F` | 현재 물리 체적으로 평균 응력·밀도 정규화. 초기 적분체적으로 에너지 밀도 정규화. 동일 질량 가중치로 전체 질량·운동량·운동에너지 balance 계산 |
+
+TH 출력에 상수 보정이나 후처리를 넣지 않았습니다. 물리 상태의 분모와 실제 절점 질량 조립을 수정했습니다. 중심 Jacobian은 기존 B operator에서 계속 사용하고 물리 체적과 구분합니다.
+
+| 새 solver 실제 실행 | 결과 |
+|---|---|
+| 원래 Pyramid·연결 혼합·기울어진 혼합의 인장/전단 6조건 | 원래 입력을 그대로 사용. 총질량·COM·총 IE·8점 응력·평균 응력·IE 밀도·VOL이 기존 물리 문턱 통과 |
+| 변형 절점 좌표에서 독립 재적분한 체적 | native VOL 상대오차 최대 1.42×10⁻⁷ |
+| 단독/연결/기울어진 초기 COM | 각각 해석값과 일치. 단독 `(0.5,0.5,0.25)` mm |
+| 행 합 절점 질량에 의한 KE·운동량 | 세 형상군의 인장/전단 모두 독립 절점 합산과 일치 |
+| 바닥 고정, apex z만 자유인 1요소 진동 | 초기 z 속도 1 mm/s로 실제 운동방정식을 적분. 주기 오차 0.00530%, 진폭 오차 0.01588%, 총 IE+KE 최대 변동 0.03193% |
+| 순수 Hex8 인장 / Tet4 전단 | 응력·에너지·밀도·체적 기존 2×10⁻⁴ 문턱 통과. Pyramid 없는 분기의 회귀 확인 |
+
+자유진동의 독립 값은 `m_apex=ρV/4`, `k=C₃₃₃₃V/h²`, `T=2π√(m/k)`입니다. 이론 주기는 5.2184338002×10⁻⁷ s, native 주기는 5.2181570579×10⁻⁷ s입니다. 초기 운동에너지도 3.25×10⁻¹⁰과 일치합니다. 변위를 강제하지 않았으므로 질량·강성이 실제 해에 작용한 검사입니다. 이 사례는 거의 감쇠 없는 비교를 위해 양의 인공점성 계수 `qa=qb=10⁻¹²`와 `/DT` 계수 0.2를 명시했으며 mass scaling을 사용하지 않았습니다. 기존 6조건의 설정은 바꾸지 않았습니다.
+
+추가로 실제 Fortran helper를 bounds-check 모드로 컴파일해 정사각·아핀 변환·비직사각·비평면 바닥 4형상 × 참조 큐브의 24개 proper orientation을 검산했습니다. 독립 3×3×3 NumPy 적분과 비교한 질량·열질량·COM 모멘트·관성·운동량·에너지 값의 최대 절대 차이는 8.53×10⁻¹⁴입니다. 잘못된 apex 반복 패턴은 선택하지 않고, 반전 Jacobian은 invalid로 반환합니다. 이것은 96개 실제 구조해석이 아니라 수치 모듈의 독립 검사입니다.
+
+### 남은 solver 범위
+
+실제 해석으로 확인한 범위는 **LAW1·Isolid17·Ismstr4·구조 Lagrange·한 process/thread**입니다. Isolid18, 다른 적분/strain 옵션, 큰 변형·소성·접촉·파괴, 일반 왜곡 요소의 안정 시간간격, MPI·single precision·Windows는 미확인입니다. 특히 erosion mass restoration의 `MSSA`는 기존 단일 corner 질량 스칼라이며, ALE/Eulerian의 `MSSF`에도 균등 corner 배분 경로가 남아 있습니다. 이 옵션들을 검증된 지원으로 포함하려면 해당 저장·복구·조립 계약을 추가로 수정해야 합니다. 현 패치는 검증된 조건의 solver 실증이며 범용 Pyramid 지원 완료가 아닙니다.
+
+다음 제품 연결은 기존 `20261011` 프로필을 바꾸지 않고 실험 프로필을 따로 만들어야 합니다. 실제 사용자가 선택한 Starter·Engine의 해시 쌍과 해당 검증 기록을 연결하고, 내보내기·실행·재시작에서 동일성을 확인해야 합니다. 검증되지 않은 재빌드·다른 Engine과의 혼합·선택 후 파일 변경은 이 실험 결과를 계승하지 않습니다. 상세 파일 계약은 [재개 안내](research/pyramid5-native-20261201/README.md)에 있습니다.
 
 ## 재현
 

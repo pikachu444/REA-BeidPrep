@@ -1,0 +1,351 @@
+From d89afa395c536350435f62db1fc2c4624344d85b Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Tue, 1 Dec 2026 19:54:38 +0900
+Subject: [PATCH 3/5] Prototype integrated Pyramid5 volumes and row-sum nodal
+ masses
+
+---
+ .../elements/pyramid8_integrals_mod.F90       | 131 ++++++++++++++++++
+ .../source/elements/solid/solide8e/s8eforc3.F |  49 ++++++-
+ .../source/elements/solid/solide8z/s8zinit3.F |  33 +++++
+ 3 files changed, 206 insertions(+), 7 deletions(-)
+ create mode 100644 common_source/elements/pyramid8_integrals_mod.F90
+
+diff --git a/common_source/elements/pyramid8_integrals_mod.F90 b/common_source/elements/pyramid8_integrals_mod.F90
+new file mode 100644
+index 000000000..1fbbb91fa
+--- /dev/null
++++ b/common_source/elements/pyramid8_integrals_mod.F90
+@@ -0,0 +1,131 @@
++! SPDX-License-Identifier: AGPL-3.0-or-later
++! Geometry integrals for a BRICK whose one quadrilateral face is a single apex.
++! The eight trilinear functions are retained; functions sharing the apex are
++! assembled onto the same physical node. No tetrahedral replacement is used.
++module pyramid8_integrals_mod
++  use precision_mod, only: WP
++  implicit none
++  private
++  public :: is_pyramid8, pyramid8_shape, pyramid8_integrals, pyramid8_reweight_mass
++  public :: brick8_mass_moments
++  integer, parameter :: corner(3,8) = reshape([ &
++       -1,-1,-1,  1,-1,-1,  1,1,-1, -1,1,-1, &
++       -1,-1,1,   1,-1,1,   1,1,1,  -1,1,1], [3,8])
++contains
++  pure logical function is_pyramid8(nodes) result(found)
++    integer, intent(in) :: nodes(8)
++    integer :: k, axis, other
++    found = .false.
++    do k=1,8
++      if (count(nodes == nodes(k)) /= 4) cycle
++      do other=1,8
++        if (nodes(other) == nodes(k)) cycle
++        if (count(nodes == nodes(other)) /= 1) return
++      end do
++      do axis=1,3
++        if (count((nodes == nodes(k)).and.(corner(axis,:) == -1)) == 4 .or. &
++            count((nodes == nodes(k)).and.(corner(axis,:) ==  1)) == 4) found=.true.
++      end do
++      return
++    end do
++  end function
++
++  pure function pyramid8_shape(r,s,t) result(shape)
++    real(WP), intent(in) :: r,s,t
++    real(WP) :: shape(8)
++    integer :: k
++    do k=1,8
++      shape(k)=product(1._WP+real(corner(:,k),WP)*[r,s,t])/8._WP
++    end do
++  end function
++
++  pure subroutine pyramid8_integrals(x, volume, nodal_volume, valid)
++    real(WP), intent(in) :: x(3,8)
++    real(WP), intent(out) :: volume, nodal_volume(8)
++    logical, intent(out) :: valid
++    real(WP) :: g, r, s, t, f(3,8), shape(8), dn(3,8), jac(3,3), det
++    integer :: ir, is, it, k
++    g=1._WP/sqrt(3._WP)
++    volume=0._WP
++    nodal_volume=0._WP
++    valid=.true.
++    do it=-1,1,2
++      do is=-1,1,2
++        do ir=-1,1,2
++          r=ir*g; s=is*g; t=it*g
++          do k=1,8
++            f(:,k)=1._WP+real(corner(:,k),WP)*[r,s,t]
++            shape(k)=product(f(:,k))/8._WP
++            dn(1,k)=corner(1,k)*f(2,k)*f(3,k)/8._WP
++            dn(2,k)=corner(2,k)*f(1,k)*f(3,k)/8._WP
++            dn(3,k)=corner(3,k)*f(1,k)*f(2,k)/8._WP
++          end do
++          ! Subtracting a common origin avoids cancellation for translated CAD.
++          jac=matmul(x-spread(x(:,1),2,8),transpose(dn))
++          det=jac(1,1)*(jac(2,2)*jac(3,3)-jac(2,3)*jac(3,2)) &
++             -jac(1,2)*(jac(2,1)*jac(3,3)-jac(2,3)*jac(3,1)) &
++             +jac(1,3)*(jac(2,1)*jac(3,2)-jac(2,2)*jac(3,1))
++          if (.not.(det > 0._WP)) valid=.false.
++          volume=volume+det
++          nodal_volume=nodal_volume+shape*det
++        end do
++      end do
++    end do
++  end subroutine
++
++  subroutine pyramid8_reweight_mass(nel, active, nodes, nodal_volume, nodal_mass, fill, &
++                                   x, v, part, mss, partsav, thermal, rhocp, mcps)
++    integer, intent(in) :: nel, nodes(8,*), part(*), thermal
++    logical, intent(in) :: active(*)
++    real(WP), intent(in) :: nodal_volume(8,*),nodal_mass(8,*),fill(*),x(3,*),v(3,*),rhocp(*)
++    real(WP), intent(inout) :: mss(8,*),partsav(20,*),mcps(8,*)
++    real(WP) :: dm, position(3), velocity(3), newmass
++    integer :: i, k, node, ip
++    do i=1,nel
++      if (.not.active(i)) cycle
++      ip=part(i)
++      do k=1,8
++        node=nodes(k,i)
++        position=x(:,node); velocity=v(:,node)
++        newmass=nodal_mass(k,i)
++        dm=newmass-mss(k,i)
++        mss(k,i)=newmass
++        ! Replace each old equal-corner contribution in all mass statistics.
++        partsav(1,ip)=partsav(1,ip)+dm
++        partsav(2:4,ip)=partsav(2:4,ip)+dm*position
++        partsav(5,ip)=partsav(5,ip)+dm*(position(2)**2+position(3)**2)
++        partsav(6,ip)=partsav(6,ip)+dm*(position(3)**2+position(1)**2)
++        partsav(7,ip)=partsav(7,ip)+dm*(position(1)**2+position(2)**2)
++        partsav(8,ip)=partsav(8,ip)-dm*position(1)*position(2)
++        partsav(9,ip)=partsav(9,ip)-dm*position(2)*position(3)
++        partsav(10,ip)=partsav(10,ip)-dm*position(3)*position(1)
++        partsav(11:13,ip)=partsav(11:13,ip)+dm*velocity
++        partsav(14,ip)=partsav(14,ip)+.5_WP*dm*sum(velocity**2)
++        if (thermal < 0) mcps(k,i)=fill(i)*rhocp(i)*nodal_volume(k,i)
++      end do
++    end do
++  end subroutine
++
++  pure subroutine brick8_mass_moments(nodes, weights, x, v, vx, vy, vz, v2, &
++                                    xx, yy, zz, xx2, yy2, zz2, xy, yz, zx)
++    integer, intent(in) :: nodes(8)
++    real(WP), intent(in) :: weights(8), x(3,*), v(3,*)
++    real(WP), intent(out) :: vx,vy,vz,v2,xx,yy,zz,xx2,yy2,zz2,xy,yz,zx
++    real(WP) :: a(3), b(3), meanx(3), meanv(3), squares(3), cross(3)
++    integer :: k
++    meanx=0._WP; meanv=0._WP; squares=0._WP; cross=0._WP; v2=0._WP
++    do k=1,8
++      a=x(:,nodes(k)); b=v(:,nodes(k))
++      meanx=meanx+weights(k)*a
++      meanv=meanv+weights(k)*b
++      squares=squares+weights(k)*a*a
++      cross=cross+weights(k)*[a(1)*a(2),a(2)*a(3),a(3)*a(1)]
++      v2=v2+weights(k)*sum(b*b)
++    end do
++    ! SRBILAN's interface takes sums and divides them by eight internally.
++    vx=8._WP*meanv(1); vy=8._WP*meanv(2); vz=8._WP*meanv(3); v2=8._WP*v2
++    xx=8._WP*meanx(1); yy=8._WP*meanx(2); zz=8._WP*meanx(3)
++    xx2=8._WP*squares(1); yy2=8._WP*squares(2); zz2=8._WP*squares(3)
++    xy=8._WP*cross(1); yz=8._WP*cross(2); zx=8._WP*cross(3)
++  end subroutine
++end module
+diff --git a/engine/source/elements/solid/solide8e/s8eforc3.F b/engine/source/elements/solid/solide8e/s8eforc3.F
+index 9943fd51f..697f66093 100644
+--- a/engine/source/elements/solid/solide8e/s8eforc3.F
++++ b/engine/source/elements/solid/solide8e/s8eforc3.F
+@@ -165,6 +165,7 @@ C-----------------------------------------------
+       USE sz_dt1_mod, only : sz_dt1
+       use element_mod , only : nixs
+       use s8dlenmax_sm_mod
++      USE PYRAMID8_INTEGRALS_MOD, ONLY : IS_PYRAMID8, PYRAMID8_SHAPE, BRICK8_MASS_MOMENTS
+ C-----------------------------------------------
+ C   I m p l i c i t   T y p e s
+ C-----------------------------------------------
+@@ -328,6 +329,9 @@ C variables used only in solid routines (as arguments).
+      .   R31(MVSIZ),R32(MVSIZ),R33(MVSIZ)
+       my_real
+      .   WI,SMAX(MVSIZ),VOLG(MVSIZ),PP(MVSIZ),BID(MVSIZ)
++      my_real :: VOLG_INTEGRATED(MVSIZ)
++      my_real :: PYRAMID_WEIGHTS(8,MVSIZ), PYRAMID_NI(8)
++      LOGICAL :: PYRAMID(MVSIZ)
+       my_real
+      .   SIGY(MVSIZ), ET(MVSIZ), NU(MVSIZ),NU1(MVSIZ),
+      . R1_FREE(MVSIZ),R3_FREE(MVSIZ)
+@@ -1041,6 +1045,16 @@ C
+           IF (GBUF%OFF(I)==ZERO) OFFG(I)=ZERO
+         ENDDO
+       END IF 
++C     Keep the central Jacobian in VOLG for the existing B operator.
++C     Average physical fields with the sum of their integration volumes.
++      VOLG_INTEGRATED(1:NEL)=VOLG(1:NEL)
++      PYRAMID_WEIGHTS=ZERO
++      DO I=1,NEL
++        PYRAMID(I)=IS_PYRAMID8([NC1(I),NC2(I),NC3(I),NC4(I),NC5(I),NC6(I),NC7(I),NC8(I)])
++        IF (PYRAMID(I)) THEN
++          VOLG_INTEGRATED(I)=SUM(VOLP(I,1:NPTR*NPTS*NPTT))
++        ENDIF
++      ENDDO
+ C --------------------------
+ C  --- UPDATE REF CONFIGURATION (possible future change to small strain option)
+ C  --- ! Total strain option doesn't change the Ref CONF.
+@@ -1694,12 +1708,18 @@ C----------------------------
+      1   LBUF%SIG,   VOLN,       QVIS,       PP,
+      2   LBUF%EINT,  LBUF%RHO,   LBUF%QVIS,  LBUF%PLA,
+      3   LBUF%EPSD,  GBUF%EPSD,  GBUF%SIG,   GBUF%EINT,
+-     4   GBUF%RHO,   GBUF%QVIS,  GBUF%PLA,   VOLG,
++     4   GBUF%RHO,   GBUF%QVIS,  GBUF%PLA,   VOLG_INTEGRATED,
+      5   STI,        STIN,       ICP,        OFF,
+      6   LBUF%VOL,   GBUF%VOL,   GBUF%G_PLA, GBUF%G_EPSD,
+      7   LBUF%EINTTH,GBUF%EINTTH,IEXPAN,     NEL,
+      8   CONDE,      CONDEN,SVIS,GLOB_THERM%NODADT_THERM,
+      9   GBUF%WPLA,  LBUF%WPLA, GBUF%G_WPLA)
++C     The natural shape functions and conserved integration-point masses
++C     also determine the nodal mass moments used in global balance outputs.
++          PYRAMID_NI=PYRAMID8_SHAPE(A_GAUSS(IR,NPTR),A_GAUSS(IS,NPTS),A_GAUSS(IT,NPTT))
++          DO I=1,NEL
++            IF (PYRAMID(I)) PYRAMID_WEIGHTS(:,I)=PYRAMID_WEIGHTS(:,I)+PYRAMID_NI*LBUF%RHO(I)*VOLN(I)
++          ENDDO
+ c-------------------------
+ c     Virtual internal forces of regularized non local ddl 
+ c--------------------------
+@@ -1821,7 +1841,7 @@ c-------------------
+      5   Z1,      Z2,      Z3,      Z4,      
+      6   Z5,      Z6,      Z7,      Z8,      
+      7   NEL)
+-         VOLGS(1:NEL) =VOLG(1:NEL)
++         VOLGS(1:NEL) =VOLG_INTEGRATED(1:NEL)
+          L_MIN(1:NEL) =DELTAX(1:NEL)
+         END IF
+         CALL SGEODEL3(NGL,GBUF%OFF,VOLGS,L_MIN,GBUF%VOL,GEO(1,NGEO(1)),L_MAX,DT,NEL,IDEL7NOK)
+@@ -1830,7 +1850,7 @@ C-----------------------------
+ C     SMALL STRAIN 
+ C-----------------------------
+       CALL SMALLB3(GBUF%OFF,OFFG,NEL,ISMSTR)
+-      CALL SMALLGEO3(NGL, GBUF%OFF ,VOLG ,DELTAX, GBUF%VOL ,ITET, NEL, ISMSTR,DT )
++      CALL SMALLGEO3(NGL, GBUF%OFF ,VOLG_INTEGRATED ,DELTAX, GBUF%VOL ,ITET, NEL, ISMSTR,DT )
+       IF (ISMSTR==11.OR.ISMSTR==12.OR.(JCVT == 0 .AND. ISMSTR>0)) THEN
+          CALL S8EDEFW3(
+      1   PXC1,    PXC2,    PXC3,    PXC4,
+@@ -1879,7 +1899,7 @@ C-----------------------------
+       END IF
+       IF(IINT==2.AND.MTN==1.AND.ISMSTR/=1.AND.ISMSTR/=11) THEN
+          DO I=LFT,LLT
+-          CAQ=GBUF%RHO(I)*VOLG(I)**THIRD
++          CAQ=GBUF%RHO(I)*VOLG_INTEGRATED(I)**THIRD
+           FLD(I)=FOURTH*EM02*CAQ*CXX(I)*OFFG(I)
+           IF (ISMSTR==12.AND.GBUF%OFF(I) > ONE) FLD(I)=ZERO
+          ENDDO
+@@ -1908,21 +1928,36 @@ C       balances by material
+ C--------------------------
+       IFLAG=MOD(NCYCLE,NCPRI)
+       IF(IOUTPRT>0)THEN
+-           IF(JCVT == 0) THEN
++           IF(JCVT == 0.AND..NOT.ANY(PYRAMID(1:NEL))) THEN
+             IFVM22 = 0
+             CALL SBILAN(PARTSAV,GBUF%EINT,GBUF%RHO,GBUF%RK,GBUF%VOL,
+      .                  VX1, VX2, VX3, VX4, VX5, VX6, VX7, VX8,
+      .                  VY1, VY2, VY3, VY4, VY5, VY6, VY7, VY8,
+      .                  VZ1, VZ2, VZ3, VZ4, VZ5, VZ6, VZ7, VZ8,
+-     .                  VOLG,IPARTS,GRESAV,GRTH,IGRTH,GBUF%OFF,
++     .                  VOLG_INTEGRATED,IPARTS,GRESAV,GRTH,IGRTH,GBUF%OFF,
+      .                  IEXPAN,GBUF%EINTTH,GBUF%FILL,GBUF%MOM,NEL,IFVM22,
+      .                  X1, X2, X3, X4, X5, X6, X7, X8,
+      .                  Y1, Y2, Y3, Y4, Y5, Y6, Y7, Y8,
+      .                  Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8,
+      .                  ITASK,IPARG(1,NG),SENSORS,GBUF%G_WPLA,GBUF%WPLA)
+            ELSE
++             DO I=1,NEL
++               IF (PYRAMID(I)) THEN
++                 IF (SUM(PYRAMID_WEIGHTS(:,I)) > ZERO) THEN
++                   PYRAMID_WEIGHTS(:,I)=PYRAMID_WEIGHTS(:,I)/SUM(PYRAMID_WEIGHTS(:,I))
++                 ELSE
++                   PYRAMID_WEIGHTS(:,I)=ZERO
++                 ENDIF
++               ELSE
++                 IF (JCVT /= 0) CYCLE
++                 PYRAMID_WEIGHTS(:,I)=ONE_OVER_8
++               ENDIF
++               CALL BRICK8_MASS_MOMENTS([NC1(I),NC2(I),NC3(I),NC4(I),NC5(I),NC6(I),NC7(I),NC8(I)],
++     .              PYRAMID_WEIGHTS(:,I),X,V,VGXA(I),VGYA(I),VGZA(I),VGA2(I),
++     .              XGXA(I),XGYA(I),XGZA(I),XGXA2(I),XGYA2(I),XGZA2(I),XGXYA(I),XGYZA(I),XGZXA(I))
++             ENDDO
+              CALL SRBILAN(PARTSAV,GBUF%EINT,GBUF%RHO,GBUF%RK,GBUF%VOL,
+-     .       VGXA, VGYA, VGZA, VGA2, VOLG,IPARTS,
++     .       VGXA, VGYA, VGZA, VGA2, VOLG_INTEGRATED,IPARTS,
+      .       GRESAV,GRTH,IGRTH,GBUF%OFF,IEXPAN,GBUF%EINTTH,
+      .       GBUF%FILL,XGXA, XGYA, XGZA,
+      .       XGXA2,XGYA2,XGZA2,XGXYA,XGYZA,XGZXA,ITASK,IPARG(1,NG),SENSORS,
+diff --git a/starter/source/elements/solid/solide8z/s8zinit3.F b/starter/source/elements/solid/solide8z/s8zinit3.F
+index 9fb42e2c5..28ef66a6c 100644
+--- a/starter/source/elements/solid/solide8z/s8zinit3.F
++++ b/starter/source/elements/solid/solide8z/s8zinit3.F
+@@ -75,6 +75,7 @@ C-----------------------------------------------
+       USE ALE_CONNECTIVITY_MOD
+       USE MATPARAM_DEF_MOD
+       USE NAMES_AND_TITLES_MOD , ONLY : NCHARTITLE
++      USE PYRAMID8_INTEGRALS_MOD
+       use glob_therm_mod
+       use element_mod , only : nixs
+ C-----------------------------------------------
+@@ -168,6 +169,10 @@ C-----------------------------------------------
+      .   ZD1(MVSIZ), ZD2(MVSIZ), ZD3(MVSIZ), ZD4(MVSIZ),
+      .   ZD5(MVSIZ), ZD6(MVSIZ), ZD7(MVSIZ), ZD8(MVSIZ)     
+       my_real :: TEMPEL(NEL)
++      LOGICAL :: PYRAMID(MVSIZ), PYRAMID_VALID
++      INTEGER :: PYRAMID_NODES(8,MVSIZ), PYRAMID_K
++      my_real :: PYRAMID_X(3,8), PYRAMID_VOL(MVSIZ), PYRAMID_NODAL_VOL(8,MVSIZ)
++      my_real :: PYRAMID_NODAL_MASS(8,MVSIZ), PYRAMID_NI(8)
+ C-----------------------------------------------
+       TYPE(L_BUFEL_) ,POINTER :: LBUF     
+       TYPE(G_BUFEL_) ,POINTER :: GBUF     
+@@ -444,6 +449,26 @@ c
+      .     XD1  ,XD2  ,XD3  ,XD4  ,XD5  ,XD6  ,XD7  ,XD8   ,
+      .     YD1  ,YD2  ,YD3  ,YD4  ,YD5  ,YD6  ,YD7  ,YD8   ,
+      .     ZD1  ,ZD2  ,ZD3  ,ZD4  ,ZD5  ,ZD6  ,ZD7  ,ZD8   )
++C     The central Jacobian above remains available for the strain operator.
++C     A collapsed-face Pyramid needs the integrated volume for material
++C     averages and reference energy, and integral(N_i dV) for nodal mass.
++      PYRAMID=.FALSE.
++      PYRAMID_NODAL_MASS=ZERO
++      DO I=1,NEL
++        PYRAMID_NODES(:,I)=[IX1(I),IX2(I),IX3(I),IX4(I),IX5(I),IX6(I),IX7(I),IX8(I)]
++        PYRAMID(I)=IS_PYRAMID8(PYRAMID_NODES(:,I))
++        IF (.NOT.PYRAMID(I)) CYCLE
++        DO PYRAMID_K=1,8
++          PYRAMID_X(:,PYRAMID_K)=X(3*PYRAMID_NODES(PYRAMID_K,I)-2:3*PYRAMID_NODES(PYRAMID_K,I))
++        ENDDO
++        CALL PYRAMID8_INTEGRALS(PYRAMID_X,PYRAMID_VOL(I),PYRAMID_NODAL_VOL(:,I),PYRAMID_VALID)
++        IF (.NOT.PYRAMID_VALID) THEN
++          CALL ANCMSG(MSGID=245,MSGTYPE=MSGERROR,ANMODE=ANINFO,I1=NGL(I))
++          CALL ARRET(2)
++        ENDIF
++        GBUF%VOL(I)=PYRAMID_VOL(I)
++        VOLU(I)=PYRAMID_VOL(I)
++      ENDDO
+ C
+       IP=8
+       DO IR=1,NPTR
+@@ -568,6 +593,12 @@ C
+      .     MAT      ,LBUF%PLA ,L_PLA    ,PTSOL    ,LBUF%SIGB,
+      .     L_SIGB   ,IPM      ,BUFMAT   ,LBUF%VOL0DP)
+ c
++          PYRAMID_NI=PYRAMID8_SHAPE(ZR,ZS,ZT)
++          DO I=1,NEL
++            IF (.NOT.PYRAMID(I)) CYCLE
++            PYRAMID_NODAL_MASS(:,I)=PYRAMID_NODAL_MASS(:,I)
++     .                  +PYRAMID_NI*LBUF%RHO(I)*LBUF%VOL(I)*GBUF%FILL(I)
++          ENDDO
+           CALL SVALUE0(
+      .      LBUF%RHO,LBUF%VOL,LBUF%OFF,LBUF%SIG,LBUF%EINT,DTX,
+      .      GBUF%RHO,GBUF%VOL,GBUF%OFF,GBUF%SIG,GBUF%EINT,DTX0,
+@@ -593,6 +624,8 @@ C----------------------------------------
+      .     BID(1)     ,BID(1)         ,WMA  ,RHOCP     ,MCP     ,
+      .     MCPS(1,NF1) ,MSSA ,BID(1)   ,BID(1),GBUF%FILL, 
+      .     IX1, IX2, IX3, IX4, IX5, IX6, IX7, IX8)
++      CALL PYRAMID8_REWEIGHT_MASS(NEL,PYRAMID,PYRAMID_NODES,PYRAMID_NODAL_VOL,
++     .     PYRAMID_NODAL_MASS,GBUF%FILL,X,V,IPARTS(NF1),MSS(1,NF1),PARTSAV,JTHE,RHOCP,MCPS(1,NF1))
+ C----------------------------------------
+ c Failure model initialisation
+ C----------------------------------------
+-- 
+2.56.1
+

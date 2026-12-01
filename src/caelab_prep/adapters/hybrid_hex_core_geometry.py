@@ -270,9 +270,10 @@ def select_core(model, solid, cad_faces, skin, nodes, pitch, safety_margin, kern
     require(math.isfinite(clearance), "CAD clearance is outside the supported numeric range.")
     face_bounds = [(tag, model.getBoundingBox(2, tag)) for tag in cad_faces]
     candidates = set()
+    clearance_first = getattr(model, "core_clearance_before_inside", False)
     for cube in product(*(range(n) for n in dimensions)):
         center = add(origin, scale(add(cube, (.5, .5, .5)), pitch))
-        if not model.isInside(3, solid, center):
+        if not clearance_first and not model.isInside(3, solid, center):
             continue
         nearby = [tag for tag, box in face_bounds if all(
             lo - clearance <= value <= hi + clearance for lo, hi, value in zip(box[:3], box[3:], center))]
@@ -284,7 +285,11 @@ def select_core(model, solid, cad_faces, skin, nodes, pitch, safety_margin, kern
                 if distance <= clearance:
                     break
             else:
-                candidates.add(cube)
+                # Both predicates are required. Netgen's exact whole-SOLID
+                # distance classifier is costly for outside points, so reject
+                # insufficient original-face clearance first on that adapter.
+                if not clearance_first or model.isInside(3, solid, center):
+                    candidates.add(cube)
         finally:
             model.occ.remove([(0, point)])
     admissible, skin_trimmed = _filter_skin_clearance(candidates, skin, nodes, origin, dimensions, pitch, clearance)

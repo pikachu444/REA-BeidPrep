@@ -16,7 +16,13 @@
 | CAD 실패 위치 | OCCT 삼각분할 실패의 정확한 원래 face ID·상태를 worker에서 GUI로 전달합니다. 실제 흡입 팬 마운트의 face206은 SelfIntersectingWire로 실패하며 원형을 수정하거나 부분 메시로 성공 처리하지 않습니다 | bbox Locate를 실제 Qt/VTK에서 확인·통합했습니다. 저장프로젝트+실패기록으로 재임포트/재메싱 없이11.47초에 재개했고 stale표시/렌더실패 P2도 수정·독립 재확인했습니다. CAD 수리 성공은 아닙니다 |
 | 명시적 Tet→Hex | 별도 배열커널에서 V6 저장155,518Tet→622,072Hex, 변환6.812초·187.5MiB. 전체 공유면/체적 유지·Jacobian양수 | 기본J하한0.1 미달3,622개로V6채택불가. 큰좌표ULP 오탐은 기존1e-9 체적기준을 유지하며 수정·독립 종결했고18검사 통과. GUI/패키지 연결 검토 중이며 원래9옵션 성공수에 합산하지 않음 |
 
-최신 표면 배치는 `structured-integrated-cad-projection-20261201`, `cad-quad-constrained-v1-20261201`, `cad-quad-constrained-dom-v1-20261201`입니다. 중립면은 `midsurface-duct-adaptive-full-01`과 `midsurface-pair-8063-cell-feedback-*`, 조립체는 별도 worktree의 `evaluation-output/assembly-continuation`에 있습니다. 장시간 계산 전에 기존 배열·완료 단계와 각 배치의 실제 코드 기준을 먼저 읽습니다. PR #4는 진행 중입니다. 원격2863cd0의 CI10개는 모두 통과했고, 이후 중간면 재개·Tet→Hex·Netgen 경계 재사용 변경의 통과로 확대하지 않습니다. 새 CI에 실제 PythonOCC 적합·재개 검사를 추가합니다.
+최신 표면 배치는 `structured-integrated-cad-projection-20261201`, `cad-quad-constrained-v1-20261201`, `cad-quad-constrained-dom-v1-20261201`입니다. 중립면은 `midsurface-duct-verified-checkpoint-full-02`가 최신 전체 partial이며, 조립체는 별도 worktree의 `evaluation-output/assembly-continuation`에 있습니다. 장시간 계산 전에 기존 배열·완료 단계와 각 배치의 실제 코드 기준을 먼저 읽습니다. PR #4는 진행 중입니다. 원격2863cd0의 CI10개는 모두 통과했습니다. 후속 feb229b의 새 실제 PythonOCC 검사77개도 통과했으나 Tet 검산의 SciPy 설치 누락으로 document job이 실패했습니다. 설치 단계를 수정했으며 새 원격 검사를 기다립니다.
+
+후속 Netgen 경계 재사용 API는 원형 31개 native library·CAD 소유·설정에 묶인 경계 및 부품별 core checkpoint를 구현했고, 통합 checkout의 실제 native 검사12개가 통과했습니다. Framework `framework-netgen-boundary-hybrid-v2`는400.45초·801.1MiB에15부품 판정과 prepared checkpoint를 완료한 뒤 최종 집계에서 제한 종료했습니다. 이3mm 설정의 모든 부품은 Hex0·명시 Tet fallback이며 아직 완성 후보가 아닙니다. v3는 같은 prepared 자료로 fill부터 이어갑니다.
+
+Tet 변환의 실제 V6 패키지·파일선택·전체 외피 표시는24.673초·846.2MiB에 완료했습니다. 낮은 품질 때문에 native 생성/채택은 차단됐습니다. 앱 연결은 공유 CAD 내부면과 화면 갱신 실패 시 채택 대상 불일치 두 P2 수정·재검토 뒤 통합합니다. 측정은 `tet-hex-package-v6-20261201`에 고정했습니다.
+
+Pyramid의 별도 소스 수정본은 기존6아핀 조건, 자유 apex 진동, 순수 Hex/Tet 회귀와 실제 Fortran 모듈96조건을 통과했습니다. [소스·격리 빌드·측정·한계](docs/research/pyramid5-native-20261201/README.md)를 보존했습니다. LAW1·Isolid17·Ismstr4·한 process/thread의 실증이며 기존 배포본 차단을 해제하지 않습니다. 실제 검증한 실행파일에 한정한 제품 profile 연결과 독립 검토를 진행합니다.
 
 ## 이전 복구 단계에서 확인한 상태
 

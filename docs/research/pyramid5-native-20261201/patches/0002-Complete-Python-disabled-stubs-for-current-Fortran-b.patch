@@ -1,0 +1,28 @@
+From 89b09a67cac4af83d83323412f14d351cc685038 Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Tue, 1 Dec 2026 19:49:27 +0900
+Subject: [PATCH 2/5] Complete Python-disabled stubs for current Fortran
+ bindings
+
+---
+ common_source/modules/cpp_python_funct.cpp | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/common_source/modules/cpp_python_funct.cpp b/common_source/modules/cpp_python_funct.cpp
+index d8f8354a0..fa1f5b0a3 100644
+--- a/common_source/modules/cpp_python_funct.cpp
++++ b/common_source/modules/cpp_python_funct.cpp
+@@ -1586,6 +1586,10 @@ extern "C"
+     void cpp_python_create_node_mapping(int *itab, int *num_nodes) {}
+     void cpp_python_update_nodal_entity(int numnod, int name_len, char *name, my_real *values) {}
+     void cpp_python_update_elemental_entity(char *name, my_real value, int uid) {}
++    void cpp_python_update_active_node(int name_len, char *name, double *values) {}
++    void cpp_python_update_active_node_ids(int id, int uid) {}
++    void cpp_python_add_ints_to_dict(void *context_ptr, const char *name, int len_name, int *values, int nvalues) {}
++    void cpp_python_add_doubles_to_dict(void *context_ptr, const char *name, int len_name, double *values, int nvalues) {}
+     void cpp_python_get_number_elemental_entities(int *nb) {}
+     void cpp_python_get_elemental_entity(int nb, char *name, int *uid) {}
+     void cpp_python_load_environment() {}
+-- 
+2.56.1
+
