@@ -10,6 +10,7 @@
 |---|---|---|
 | `CadMeshRequest` | CAD 파일·단위·크기·면 선택·경계 분할을 검증하고 호출자의 설정을 복사 | CAD 메시 입력 옵션을 추가할 때 |
 | `CadMeshJob` | 입력 사본 준비, 외부 작업 실행, 결과 읽기·검사·출력 | 파일과 실행 흐름을 바꿀 때 |
+| `CadMeshArchive` | Netgen 메시 배열·CAD 소유 관계·원본 사본·생성 옵션의 저장과 복원; 이동한 패키지 검사 | 메시를 다시 생성하지 않고 저장 후보를 회수할 때 |
 | `CadTopology` | 원래 CAD 면·변·솔리드의 대응과 소유 관계 | 선택 면이나 복수 부품을 다룰 때 |
 | `CadSurfacePlan` | 공유 경계 분할, 정확한 seed, 기존 경계 유지, 구조화 가능 면 | 구조화/부분 재메시 제약을 추가할 때 |
 | `CadSurfaceConverter` | 구조화 면과 자유 Quad 생성의 조합 | 표면 메시 전략을 바꿀 때 |
@@ -44,11 +45,22 @@ flowchart TD
 - 품질 계산은 작업 스레드에서 나눠 처리합니다. 기존 품질 화면의 지표와 기준을 재사용하며, 경고를 위해 메시 좌표나 요소를 바꾸지 않습니다.
 - `mesh_cad()`와 `generate_candidate()` 호출은 호환 진입점으로 유지합니다. 기존 호출부를 한꺼번에 바꿀 필요가 없습니다.
 
+## 저장 후보와 모델 적용의 경계
+
+Netgen CAD 창의 **Open saved mesh…**는 `report.json` 또는 `archive.json`을 선택하고 작업 스레드에서 `CadMeshArchive.load()`를 호출합니다. 이 경로는 메셔를 실행하지 않습니다. 배열과 CAD 면·부품 소유 관계를 검사하고 패키지의 `source.*`에 경로를 다시 연결한 뒤 기존 품질 표시와 영역별 채택 흐름을 사용합니다. 파일 열기 자체는 현재 모델을 변경하지 않습니다.
+
+저장은 `archive.json`·`report.json`·`mesh.npz`·원본 CAD 사본을 새 하위 폴더로 함께 발행하며 기존 패키지나 원본 CAD를 덮어쓰지 않습니다. 원래 CAD 경로는 별도로 유지해 모델 저장·내보내기의 원본 보호에도 연결합니다. 구버전 패키지에 생성 옵션이 없으면 `options=None`으로 유지하고 화면에 미기록 상태를 표시합니다. 부분적인 진단값이나 현재 창의 기본값으로 과거 생성 옵션을 만들어 내지 않습니다.
+
+같은 CAD 범위에 이미 채택한 메시가 있으면 기존 PART와 참조 영향을 검토하고 **Use saved mesh to replace**의 명시적 확인을 받습니다. 이후 **Adopt all regions**에서 저장 배열을 기존 세션의 교체·Undo 경로에 적용합니다. 확인 이후 문서나 원본이 바뀌면 다시 검토하며, 저장 후보를 열었다는 이유로 중복 메시를 추가하지 않습니다.
+
+이 객체는 Hex/Gmsh 생성 창의 `metadata.json`·MSH·XAO 후보를 읽는 객체와 별개입니다. 두 창 모두 기존 채택 경계를 사용하지만 파일 형식을 섞지 않습니다. 사용법과 정상 메뉴·파일 선택 경로의 검증은 [저장 CAD 메시 복구](saved-cad-mesh-recovery.md)에 연결합니다. 기존 [대형 메시 앱 실측](complex-mesh-session-check.md)은 내부 `_finished` 경계로 저장 배열을 복원한 기록으로 유지하며 새 메뉴 경로의 측정으로 바꾸어 해석하지 않습니다.
+
 ## 파일 위치
 
 | 파일 | 내용 |
 |---|---|
 | [`cad_mesh_job.py`](../src/caelab_prep/reconstruction/cad_mesh_job.py) | CAD 요청과 작업 객체 |
+| [`cad_mesh_archive.py`](../src/caelab_prep/reconstruction/cad_mesh_archive.py) | Netgen 저장 패키지의 검사·복원·새 폴더 저장 |
 | [`cad_mesh_pipeline.py`](../src/caelab_prep/reconstruction/cad_mesh_pipeline.py) | CAD 위상·경계 제약·표면 변환 |
 | [`cad_meshing.py`](../src/caelab_prep/reconstruction/cad_meshing.py) | 공개 호환 API, 결과 검사, worker 진입점 |
 | [`mesh_generation.py`](../src/caelab_prep/reconstruction/mesh_generation.py) | GUI와 독립된 메시 생성 서비스·전략 |

@@ -151,8 +151,8 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
         if not fit.IsDone():
             raise ValueError('NURBS medial-surface fit failed')
         extended = BRepBuilderAPI_MakeFace(fit.Surface(), 1e-7).Face()
+        # The two-shape constructor already builds the Boolean result.
         trim = BRepAlgoAPI_Common(extended, solid)
-        trim.Build()
         if not trim.IsDone() or trim.Shape().IsNull():
             raise ValueError('Medial surface could not be trimmed against the solid')
         shape = trim.Shape()

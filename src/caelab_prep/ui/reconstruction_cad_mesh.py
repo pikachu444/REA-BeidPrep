@@ -1,16 +1,18 @@
 """Native CAD-to-analysis-mesh workflow with explicit region adoption."""
 from __future__ import annotations
+from copy import deepcopy
 import json
 from pathlib import Path
 import threading
 from uuid import uuid4
 import numpy as np
-from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Qt, Signal
+from PySide6.QtCore import QObject, QRunnable, QSignalBlocker, QThreadPool, QTimer, Qt, Signal
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (QCheckBox,QComboBox,QDialog,QDoubleSpinBox,QFileDialog,QFormLayout,
     QHBoxLayout,QLabel,QLineEdit,QPushButton,QSpinBox,QSplitter,QTableWidget,
     QTableWidgetItem,QVBoxLayout,QWidget)
 from ..reconstruction.cad_meshing import mesh_cad
+from ..reconstruction.cad_mesh_archive import CadMeshArchive
 from ..reconstruction.adoption import adopt_generated_parts, PROPERTY_FAMILIES_BY_DIMENSION
 from .viewport import MeshViewport
 
@@ -21,12 +23,32 @@ class _Signals(QObject):
 
 class _MeshTask(QRunnable):
     def __init__(self, source, options, cancel):
-        super().__init__();self.source=source;self.options=options;self.cancel=cancel;self.signals=_Signals();self.completed=threading.Event();self.quality_summary=None
+        super().__init__();self.source=source;self.options=deepcopy(options);self.cancel=cancel;self.signals=_Signals();self.completed=threading.Event();self.quality_summary=None
     def run(self):
         try:
             result=mesh_cad(self.source,cancel=self.cancel,**self.options)
             from ..reconstruction.cad_mesh_quality import inspect_cad_surface_quality
             self.quality_summary=inspect_cad_surface_quality(result,cancel=self.cancel)
+            self.signals.finished.emit(result,None)
+        except Exception as exc:self.signals.finished.emit(None,str(exc))
+        finally:self.completed.set()
+
+
+class _ArchiveTask(QRunnable):
+    def __init__(self, path, cancel, stamp, archive=None):
+        super().__init__()
+        self.path=path;self.cancel=cancel;self.stamp=stamp;self.archive=archive
+        self.operation='save' if archive is not None else 'load'
+        self.signals=_Signals();self.completed=threading.Event();self.quality_summary=None
+
+    def run(self):
+        try:
+            if self.operation=='save':
+                result=self.archive.save(self.path,cancel=self.cancel)
+            else:
+                result=CadMeshArchive.load(self.path,cancel=self.cancel)
+                from ..reconstruction.cad_mesh_quality import inspect_cad_surface_quality
+                self.quality_summary=inspect_cad_surface_quality(result.mesh,cancel=self.cancel)
             self.signals.finished.emit(result,None)
         except Exception as exc:self.signals.finished.emit(None,str(exc))
         finally:self.completed.set()
@@ -40,9 +62,9 @@ class CadMeshingDialog(NativeDialog):
 
     def __init__(self,host,*,source=None,enable_preview=True,cad_metadata=None,cad_uid=None):
         super().__init__(host);self.host=host;self.session=host.session;self.mesh=None;self.quality_summary=None;self.task=None;self.cancel_event=threading.Event();self._closing=False
-        self._pending_replacement=None;self._replacement_parts={}
+        self._pending_replacement=None;self._replacement_parts={};self._candidate_options=None
+        self._saved_candidate=False;self._saved_replacement_signature=None
         self.generation_id=0;self.generation_state='idle';self._generation_invalidated=False
-        from copy import deepcopy
         self.cad_metadata=deepcopy(cad_metadata or {})
         self.cad_uid=cad_uid
         self.setWindowTitle('CAD analysis mesh');self.resize(1160,780)
@@ -86,6 +108,8 @@ class CadMeshingDialog(NativeDialog):
         self.generate=QPushButton('Generate analysis mesh');self.cancel=QPushButton('Cancel');self.cancel.setEnabled(False)
         row=QHBoxLayout();row.addWidget(self.generate);row.addWidget(self.cancel);layout.addLayout(row)
         self.generate.clicked.connect(self.start);self.cancel.clicked.connect(self.cancel_event.set)
+        self.open_button=QPushButton('Open saved mesh…');self.open_button.setObjectName('cad.mesh.open_saved')
+        layout.addWidget(self.open_button);self.open_button.clicked.connect(lambda:self.open_saved_mesh())
         self.replacement_bar=QWidget();review_layout=QVBoxLayout(self.replacement_bar);review_layout.setContentsMargins(0,0,0,0)
         self.replacement_note=QLabel();self.replacement_note.setWordWrap(True);review_layout.addWidget(self.replacement_note)
         review_buttons=QHBoxLayout();review_layout.addLayout(review_buttons)
@@ -165,7 +189,10 @@ class CadMeshingDialog(NativeDialog):
 
     def _buttons(self):
         self.generate.setEnabled(self.task is None);self.cancel.setEnabled(self.task is not None)
+        self.open_button.setEnabled(self.task is None)
         self.adopt_button.setEnabled(self.mesh is not None and self.task is None and self._stamp()==self.stamp and
+            self._pending_replacement is None and
+            not (self._saved_candidate and self._replacement_parts and self._saved_replacement_signature is None) and
             (self.mesh.report.get('thickness_mapping') or {}).get('adoptable',True))
         self.save_button.setEnabled(self.mesh is not None and self.task is None)
 
@@ -176,7 +203,8 @@ class CadMeshingDialog(NativeDialog):
         active=self.generation_state in {'awaiting_review','running','candidate'}
         if self.task is not None:self.cancel_event.set();self._generation_invalidated=True
         self._pending_replacement=None;self._replacement_parts={};self.replacement_bar.hide()
-        self.mesh=None;self.quality_summary=None;self.quality_warning.clear();self.quality_warning.hide();self.regions.setRowCount(0);self._buttons()
+        self._saved_candidate=False;self._saved_replacement_signature=None
+        self.mesh=None;self._candidate_options=None;self.quality_summary=None;self.quality_warning.clear();self.quality_warning.hide();self.regions.setRowCount(0);self._buttons()
         if active and self.task is None:
             self.status.setText('Mesh controls changed. Generate a new preview before adoption.')
             self._set_generation_state('stale')
@@ -184,6 +212,53 @@ class CadMeshingDialog(NativeDialog):
     def browse(self):
         path=QFileDialog.getOpenFileName(self,'CAD input',self.source.text(),'CAD (*.step *.stp *.iges *.igs *.brep *.brp)')[0]
         if path:self.source.setText(path)
+
+    def open_saved_mesh(self,path=None):
+        if self.task is not None:return
+        if path is None:
+            path=QFileDialog.getOpenFileName(self,'Open saved CAD mesh',
+                str(Path(self.source.text()).parent) if self.source.text() else '',
+                'Saved CAD mesh (report.json archive.json)')[0]
+        if not path:return
+        self._start_archive_task(path)
+
+    def _start_archive_task(self,path,archive=None):
+        self.cancel_event.clear();self._generation_invalidated=False;self.generation_id+=1
+        self.task=_ArchiveTask(path,self.cancel_event,self._stamp(),archive)
+        task=self.task;task.signals.finished.connect(lambda result,error,task=task:self._finished(result,error,task))
+        QThreadPool.globalInstance().start(task)
+        self.status.setText('Saving a complete CAD mesh package…' if archive else 'Reading and checking the saved CAD mesh…')
+        self._buttons();self._set_generation_state('running')
+
+    def _restore_archive_controls(self,archive):
+        # A recovered file is independent of the currently selected CAD body or
+        # a pending replacement review. Do not accidentally fill that old body.
+        controls=(self.source,self.dimension,self.surface_mode,self.structured,self.faces,self.seeds,
+            self.size,self.grading,self.curvature,self.segments,self.threads,self.local_sizes,self.unit,
+            self.operation,self.grouping)
+        blockers=[QSignalBlocker(control) for control in controls]
+        try:
+            options=archive.options or {};mesh=archive.mesh
+            self.source.setText(mesh.report['source_path'])
+            self.dimension.setCurrentIndex(self.dimension.findData(mesh.dimension))
+            for control,key in ((self.size,'size'),(self.grading,'grading'),(self.curvature,'curvature_safety'),
+                    (self.segments,'segments_per_edge'),(self.threads,'threads')):
+                if key in options:control.setValue(options[key])
+            if 'surface_mode' in options:self.surface_mode.setCurrentIndex(self.surface_mode.findData(options['surface_mode']))
+            if 'structured' in options:self.structured.setChecked(options['structured'])
+            self.faces.setText(', '.join(map(str,options.get('face_ids') or mesh.report['selected_face_ids'])) if mesh.dimension==2 else '')
+            self.seeds.setText(', '.join(f"{edge}:{seed['n_nodes']}:{seed.get('bias',1)}" for edge,seed in (options.get('edge_seeds') or {}).items()))
+            self.local_sizes.setText(', '.join(f'{face}:{size}' for face,size in (options.get('face_sizes') or {}).items()))
+            self._source_unit();self.unit.setCurrentText(mesh.report['coordinate_unit'])
+            self.cad_uid=None;self.cad_metadata={}
+            if options.get('thickness_field') is not None:self.cad_metadata['thickness_field']=deepcopy(options['thickness_field'])
+            self.operation.setCurrentIndex(self.operation.findData('append'))
+            self.grouping.setCurrentIndex(self.grouping.findData('body'))
+            self._operation_dimension=mesh.dimension;self._operations_by_dimension={2:'append',3:'append'}
+            self._pending_replacement=None;self._replacement_parts={};self.replacement_bar.hide()
+            self._dimension_controls()
+        finally:
+            del blockers
 
     def _options(self):
         sizes={}
@@ -251,6 +326,7 @@ class CadMeshingDialog(NativeDialog):
         for identity in identities:verify_current_cad_source(self.session,identity,digest)
         if self.cad_uid is None and len({b.get('cad_uid') for b in bindings if b.get('cad_uid')})>1:
             raise ValueError('This source is used by multiple CAD document bodies. Open meshing from the specific CAD body.')
+        if not bindings:return None
         cells=self.session.mesh_view(mutable=True)['cells'];meshed={cell.get('part_id') for cell in cells}
         from ..application.feature_archives import load_feature
         archive=load_feature(self.session,'cad-mesh-sources') or {'data':{}}
@@ -290,16 +366,52 @@ class CadMeshingDialog(NativeDialog):
             'signature':(self._stamp(),str(source),digest,json.dumps(options,sort_keys=True))}
 
     def _cancel_replacement(self):
-        self._pending_replacement=None;self._replacement_parts={};self.replacement_bar.hide()
+        saved=self._pending_replacement is not None and self._pending_replacement.get('saved_candidate')
+        self._pending_replacement=None;self.replacement_bar.hide()
+        if not saved:self._replacement_parts={}
+        self._saved_replacement_signature=None
         self.cancel_event.set()
         self.status.setText('Replacement cancelled. The current mesh and source model are unchanged.')
-        self._set_generation_state('cancelled')
+        self._buttons();self._set_generation_state('cancelled')
 
     def _confirm_replacement(self):
         review=self._pending_replacement
         if review is None:return
+        if review.get('saved_candidate'):
+            try:
+                current=self._existing_replacement(self._saved_mesh_scope())
+                if current is None or current['signature']!=review['signature']:
+                    raise ValueError('The model or source changed after review. Open the saved mesh again.')
+                self._saved_replacement_signature=current['signature']
+                self._pending_replacement=None;self.replacement_bar.hide();self.cancel_event.clear()
+                self._populate();self._buttons();self._set_generation_state('candidate')
+                self.status.setText(self.status.text()+' Reviewed: the saved arrays will replace these existing parts without meshing.')
+            except Exception as exc:
+                self.status.setText(str(exc));self._buttons();self._set_generation_state('stale')
+            return
         self.replacement_bar.hide();self._pending_replacement=None
         self.start(confirmed=review['signature'])
+
+    def _saved_mesh_scope(self):
+        return {'dimension':self.mesh.dimension,
+                'face_ids':self.mesh.report['selected_face_ids'] if self.mesh.dimension==2 else None}
+
+    def _review_saved_replacement(self,review):
+        """Review the existing native scope while retaining the saved arrays."""
+        self._replacement_parts=review['parts'];self._saved_replacement_signature=None
+        self._pending_replacement=dict(review,saved_candidate=True)
+        blockers=[QSignalBlocker(self.operation),QSignalBlocker(self.grouping)]
+        try:
+            self.operation.setCurrentIndex(self.operation.findData('replace'))
+            if self.grouping.findData('existing')<0:self.grouping.addItem('Preserve existing CAD parts','existing')
+            self.grouping.setCurrentIndex(self.grouping.findData('existing'))
+        finally:del blockers
+        self.replace_confirm.setText('Use saved mesh to replace')
+        self.replacement_note.setText(f"Existing mesh: {review['check']['element_count']:,} elements in "
+            +', '.join(f'PART {pid} / faces {faces}' for pid,faces in review['parts'].items())
+            +'. Review replacement with the saved mesh. Existing PART assignments and references are checked; no mesh will be generated.'
+            +review['boundary_note'])
+        self.replacement_bar.show()
 
     def start(self, *, confirmed=None):
         try:
@@ -308,6 +420,7 @@ class CadMeshingDialog(NativeDialog):
                 self.quality_summary=None;self._show_quality()
                 self.generation_id+=1;self._generation_invalidated=False
                 self._pending_replacement=None;self.replacement_bar.hide()
+                self._saved_candidate=False;self._saved_replacement_signature=None
             if getattr(self.host,'_busy',False) or self.host.file_edits.has_draft() or self.host.modeling.active:
                 raise ValueError('Finish the active model operation before CAD meshing.')
             options=self._options();review=self._existing_replacement(options)
@@ -329,7 +442,7 @@ class CadMeshingDialog(NativeDialog):
                 self.grouping.setCurrentIndex(self.grouping.findData('existing'))
             worker_options=dict(options)
             if review and review['boundary'] is not None:worker_options['locked_boundary']=review['boundary']
-            self.mesh=None;self.quality_summary=None;self.quality_warning.clear();self.quality_warning.hide();self.stamp=self._stamp();self.cancel_event.clear();self.task=_MeshTask(self.source.text(),worker_options,self.cancel_event)
+            self.mesh=None;self._candidate_options=None;self.quality_summary=None;self.quality_warning.clear();self.quality_warning.hide();self.stamp=self._stamp();self.cancel_event.clear();self.task=_MeshTask(self.source.text(),worker_options,self.cancel_event)
             task=self.task;task.signals.finished.connect(lambda result,error,task=task:self._finished(result,error,task))
             QThreadPool.globalInstance().start(task)
             self.status.setText('Generating a CAD-conforming analysis mesh…');self._buttons();self._set_generation_state('running')
@@ -347,15 +460,60 @@ class CadMeshingDialog(NativeDialog):
             self.status.setText('Mesh controls changed during generation. Generate a new preview.' if self._generation_invalidated else 'CAD meshing cancelled.');self._buttons()
             self._set_generation_state('stale' if self._generation_invalidated else 'cancelled');return
         if error:self.status.setText(error);self._buttons();self._set_generation_state('failed');return
-        if self._stamp()!=self.stamp:
-            self.status.setText('The model changed during meshing. Generate again before adoption.');self._buttons();self._set_generation_state('stale');return
-        self.mesh=result
+        if isinstance(task,_ArchiveTask) and task.operation=='save':
+            self.status.setText(f'Saved CAD mesh package: {result}');self._buttons()
+            self._set_generation_state('candidate' if self.mesh is not None else 'idle');return
+        loading=isinstance(task,_ArchiveTask)
+        if self._stamp()!=(task.stamp if loading else self.stamp):
+            self.status.setText('The model changed while preparing the mesh. Open or generate it again before adoption.');self._buttons();self._set_generation_state('stale');return
+        previous=self._candidate_state() if loading else None
+        self.mesh=result.mesh if loading else result
+        self._saved_candidate=loading;self._saved_replacement_signature=None
+        self._candidate_options=deepcopy(result.options if loading else getattr(task,'options',None))
         self.quality_summary=getattr(task,'quality_summary',None)
-        self._show_quality()
-        try:self._populate();self._display()
+        try:
+            if loading:
+                self._restore_archive_controls(result);self.stamp=task.stamp
+                review=self._existing_replacement(self._saved_mesh_scope())
+                if review is not None:self._review_saved_replacement(review)
+            self._show_quality();self._populate();self._display()
         except Exception as exc:
-            self.mesh=None;self.quality_summary=None;self._show_quality();self.status.setText(str(exc));self._buttons();self._set_generation_state('failed');return
-        self._buttons();self._set_generation_state('candidate')
+            if loading:self._restore_candidate_state(previous)
+            else:self.mesh=None;self._candidate_options=None;self.quality_summary=None;self._show_quality()
+            self.status.setText(str(exc));self._buttons();self._set_generation_state('failed');return
+        self._buttons();self._set_generation_state('awaiting_review' if self._pending_replacement is not None else 'candidate')
+
+    def _candidate_state(self):
+        # Only small UI state is copied; the previous large arrays remain owned
+        # until the new candidate has populated and displayed successfully.
+        controls=[]
+        for control in (self.source,self.dimension,self.surface_mode,self.structured,self.faces,self.seeds,
+                self.size,self.grading,self.curvature,self.segments,self.threads,self.local_sizes,self.unit,
+                self.operation,self.grouping):
+            getter,setter=('text','setText') if isinstance(control,QLineEdit) else ('currentIndex','setCurrentIndex') if isinstance(control,QComboBox) else ('isChecked','setChecked') if isinstance(control,QCheckBox) else ('value','setValue')
+            controls.append((control,setter,getattr(control,getter)()))
+        attributes={key:getattr(self,key,None) for key in ('mesh','quality_summary','_candidate_options','stamp',
+            'cad_uid','cad_metadata','_operation_dimension','_operations_by_dimension','_pending_replacement','_replacement_parts',
+            '_saved_candidate','_saved_replacement_signature')}
+        choices=[[self.regions.cellWidget(row,col).currentData() for col in (2,3,4)] for row in range(self.regions.rowCount())]
+        return controls,attributes,choices,self.replacement_bar.isVisible()
+
+    def _restore_candidate_state(self,state):
+        controls,attributes,choices,review=state
+        blockers=[QSignalBlocker(control) for control,_,_ in controls]
+        try:
+            for control,setter,value in controls:getattr(control,setter)(value)
+            for key,value in attributes.items():setattr(self,key,value)
+            self._source_unit();self._dimension_controls();self.replacement_bar.setVisible(review)
+        finally:del blockers
+        self._show_quality();self.regions.setRowCount(0)
+        if self.mesh is not None:
+            self._populate()
+            for row,values in enumerate(choices):
+                for col,value in zip((2,3,4),values):
+                    combo=self.regions.cellWidget(row,col);combo.setCurrentIndex(combo.findData(value))
+            try:self._display()
+            except Exception:pass  # Preserve the old candidate even if rendering failed.
 
     def _show_quality(self):
         summary=self.quality_summary
@@ -477,6 +635,8 @@ class CadMeshingDialog(NativeDialog):
             self.status.setText(self.status.text()+' '+message)
         if mesh.report.get('preserved_edge_partitions'):
             self.status.setText(self.status.text()+f" Preserved {len(mesh.report['preserved_edge_partitions'])} existing CAD interface edge partitions.")
+        if self._candidate_options is None:
+            self.status.setText(self.status.text()+' Original generation settings were not recorded. These controls apply only when generating a new mesh.')
 
     def _display(self):
         if self.viewport is None:return
@@ -490,6 +650,11 @@ class CadMeshingDialog(NativeDialog):
     def adopt(self):
         try:
             if self.mesh is None or self._stamp()!=self.stamp:raise ValueError('Generate a current mesh before adoption.')
+            if self._saved_candidate:
+                review=self._existing_replacement(self._saved_mesh_scope())
+                if review is not None and self._saved_replacement_signature!=review['signature']:
+                    self._review_saved_replacement(review);self._populate();self._buttons();self._set_generation_state('awaiting_review')
+                    raise ValueError('This CAD source already has a mesh. Review Use saved mesh to replace, or cancel.')
             if self._replacement_parts and self.operation.currentData()=='append':
                 raise ValueError('This source already has a mesh. Use the reviewed replacement operation before adoption.')
             if not (self.mesh.report.get('thickness_mapping') or {}).get('adoptable',True):raise ValueError('Complete the CAD thickness sample coverage before adopting this analysis mesh.')
@@ -507,6 +672,8 @@ class CadMeshingDialog(NativeDialog):
             existing_bindings=model_bindings(self.session)
             for row,(name,blocks,body,faces) in enumerate(self._parts):
                 binding={'body_id':body,'shape_path':self.mesh.report['source_path'],'shape_sha256':self.mesh.report['source_sha256'],'length_unit':source_unit}
+                if self.mesh.report.get('source_original_path') is not None:
+                    binding['source_original_path']=self.mesh.report['source_original_path']
                 if self.cad_uid is not None:
                     binding['cad_uid'] = self.cad_uid
                 elif self.operation.currentData() in {'replace','fill'}:
@@ -532,7 +699,8 @@ class CadMeshingDialog(NativeDialog):
                     parts[-1]['thickness']={'triangle':self.mesh.triangle_thickness[np.isin(self.mesh.face_ids,faces)]*factor,
                         'quad':self.mesh.quad_thickness[np.isin(self.mesh.quad_face_ids,faces)]*factor}
                     parts[-1]['thickness']={kind:values for kind,values in parts[-1]['thickness'].items() if len(values)}
-            recipe={'name':Path(self.source.text()).stem,'options':self._options(),'grouping':self.grouping.currentData(),'cad_uid':self.cad_uid}
+            recipe=({'name':Path(self.source.text()).stem,'options':deepcopy(self._candidate_options),'grouping':self.grouping.currentData(),'cad_uid':self.cad_uid}
+                    if self._candidate_options is not None else None)
             if self.operation.currentData()=='fill':
                 from ..reconstruction.cad_part_fill import CadPartFill
                 blocks={kind:values for kind,values in self.mesh.blocks().items() if len(values)}
@@ -564,24 +732,15 @@ class CadMeshingDialog(NativeDialog):
                 result=service.commit(candidate)
             else:
                 result=adopt_generated_parts(self.session,points,parts,length_unit=model_unit,expected_revision=self.stamp[2],recipe=recipe)
-            self.mesh=None;self._buttons();self.host.refresh_document(rebuild_viewport=True)
+            self.mesh=None;self._candidate_options=None;self._buttons();self.host.refresh_document(rebuild_viewport=True)
             self.status.setText(f"Adopted {len(result['parts'])} parts and shared interface nodes in one Undo operation.");self.adopted.emit(result);return result
         except Exception as exc:self.status.setText(str(exc));return None
 
     def save(self):
-        if self.mesh is None:return
+        if self.mesh is None or self.task is not None:return
         folder=QFileDialog.getExistingDirectory(self,'Save CAD mesh package')
         if not folder:return
-        try:
-            import shutil
-            from ..reconstruction.cad_meshing import _digest
-            source=Path(self.mesh.report['source_path'])
-            if _digest(source)!=self.mesh.report['source_sha256']:raise ValueError('The CAD source changed since generation.')
-            out=Path(folder)/('cad-mesh-'+uuid4().hex[:12]);out.mkdir()
-            np.savez_compressed(out/'mesh.npz',**{k:getattr(self.mesh,k) for k in ('points','triangles','face_ids','quads','quad_face_ids','tetrahedra','body_ids','boundary_edges','boundary_edge_ids','triangle_thickness','quad_thickness')})
-            shutil.copyfile(source,out/('source'+source.suffix.lower()))
-            (out/'report.json').write_text(json.dumps(self.mesh.report,indent=2),encoding='utf8');self.status.setText(str(out))
-        except Exception as exc:self.status.setText(str(exc))
+        self._start_archive_task(folder,CadMeshArchive(self.mesh,deepcopy(self._candidate_options)))
 
 
 

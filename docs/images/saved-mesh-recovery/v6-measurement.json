@@ -1,0 +1,231 @@
+{
+  "schema": "caelab-complex-mesh-session-check/1",
+  "started_utc": "2026-12-01T07:40:48.242610+00:00",
+  "status": "passed",
+  "scope": "Saved CAD Tet arrays and source metadata repackaged in the legacy Save layout; original test input removed and package moved; real menu action, Qt file picker, archive loader, preview/adoption/history, project save, fresh-process reopen and native RAD export/readback. No meshing, solver execution, Windows or native desktop input.",
+  "package_versions": {
+    "numpy": "2.3.5",
+    "PySide6": "6.12.0",
+    "vtk": "9.7.2",
+    "psutil": "7.2.2"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "wall_limit_seconds_total": 180.0,
+  "tree_rss_limit_bytes": 2684354560,
+  "rss_sample_interval_seconds": 0.02,
+  "rss_scope": "Sum of RSS for the dedicated worker and all descendants; shared pages may be counted more than once; short peaks may be missed.",
+  "measurement_source_stable": true,
+  "provenance": {
+    "model": {
+      "id": "v6_engine_block",
+      "name": "V6 엔진 블록 · 공개 교육용 설계",
+      "category": "engine",
+      "classification": "author_published_educational_engine_cad",
+      "original_title": "Engine block.STEP",
+      "author": "Pranjali Chauhan",
+      "source_url": "https://www.pranjalichauhan.work/en/projects/v6-engine-cad/",
+      "repository_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad",
+      "file_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/01_block/Engine%20block.STEP",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://codeberg.org/pranjali_chauhan/v6_engine_cad/src/commit/51f511436cc77c789d2b193b2a3181ff8e243ab636680dd59c875ed1d626da79/LICENSE",
+      "attribution": "V6 Engine — STEP CAD Design by pranjali_chauhan, CC BY-SA 4.0",
+      "manufacturing_status": "Author explicitly identifies this as visualization, education and portfolio CAD; not validated for manufacturing or operation. Not a manufacturer production-engine model.",
+      "description": "380면 단일 솔리드. V형 실린더보어, 크랭크케이스, 다수 체결구멍을 포함하는 원작자의 엔진 블록 STEP. 외형을 단순화하지 않았습니다.",
+      "size_mm": 12.5,
+      "camera": [
+        25,
+        -55
+      ],
+      "sizing_rationale": "복잡 형상에서 생성 경로를 비교하는 초기 크기입니다. 동일 부품의 모든 옵션에 같은 목표 크기를 사용하며, 해석 정확도나 메시 수렴을 보장하는 설정은 아닙니다.",
+      "unit": "mm",
+      "brep_unit": "mm",
+      "synthetic_test_fixture": false,
+      "source_id": "v6_engine_block",
+      "filename": "v6_engine_block.step",
+      "expected_geometry": {
+        "faces": 380,
+        "solids": 1,
+        "bbox_mm": [
+          -266.70000010000183,
+          -1.000001221284971e-07,
+          -255.93563476352136,
+          241.3000001000001,
+          255.93896433742046,
+          255.93563476352293
+        ],
+        "volume_mm3": 14466414.083098283
+      },
+      "selection": {
+        "kind": "whole_original_file",
+        "coordinates": "unchanged original STEP file"
+      },
+      "geometry_modifications": [],
+      "path": "/workspace/scratch/e9195aa3637a/complex-inputs/v6_engine_block.step",
+      "original_path": "/workspace/scratch/e9195aa3637a/complex-inputs/source-cache/v6_engine_block.step",
+      "geometry": {
+        "faces": 380,
+        "solids": 1,
+        "bbox_mm": [
+          -266.70000010000183,
+          -1.000001221284971e-07,
+          -255.93563476352136,
+          241.3000001000001,
+          255.93896433742046,
+          255.93563476352293
+        ],
+        "volume_mm3": 14466414.083098283
+      }
+    },
+    "measurement_seconds": 17.8132930459999,
+    "original_execution_signature": "48afae7e429bb2e4591ef272d1e85a74e01a6348158aaab1c3dbfe6834d59f23",
+    "source_signature_verified": true,
+    "npz_sha256": "339485109f44cf46d0c36950ddf67e127e55bb8adc9eb7790379f443a34db505",
+    "measurement_sha256": "0caa76c77f727ae4d3ea8ac73335231a325cc6f5508f2ae7d566a8849c424f50",
+    "source_sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+    "source": "/workspace/scratch/e9195aa3637a/complex-inputs/v6_engine_block.step",
+    "topology_runtime": {
+      "python": "/workspace/scratch/e9195aa3637a/netgen-runtime/.venv/bin/python",
+      "prefix": "/workspace/scratch/e9195aa3637a/netgen-runtime/patched-install"
+    },
+    "mesh_generated_in_this_check": false,
+    "nodes": 40843,
+    "tetrahedra": 155518,
+    "boundary_triangles": 60968,
+    "cad_faces": 380,
+    "cad_solids": 1
+  },
+  "workers": [
+    {
+      "worker": "gui",
+      "stages": [
+        {
+          "name": "recover_saved_candidate",
+          "status": "passed",
+          "seconds": 1.147283342999799,
+          "peak_tree_rss_bytes": 116408320,
+          "rss_samples": 56
+        },
+        {
+          "name": "prepare_relocated_legacy_package",
+          "status": "passed",
+          "former_source_absent": true,
+          "former_package_absent": true,
+          "request_options": "Legacy package: not recorded; defaults are not measured settings.",
+          "seconds": 0.4252297009988979,
+          "peak_tree_rss_bytes": 46198784,
+          "rss_samples": 20
+        },
+        {
+          "name": "gui_startup",
+          "status": "passed",
+          "seconds": 1.902008905000912,
+          "peak_tree_rss_bytes": 479899648,
+          "rss_samples": 93
+        },
+        {
+          "name": "gui_candidate_preview",
+          "status": "passed",
+          "file_picker": {
+            "accepted": true,
+            "screenshot_saved": true
+          },
+          "all_saved_arrays_unchanged": true,
+          "cad_ownership_and_measures_unchanged": true,
+          "completion_callback_injected": false,
+          "vtk_cells": 155518,
+          "adopt_button_enabled": true,
+          "seconds": 2.6286006640002597,
+          "peak_tree_rss_bytes": 754962432,
+          "rss_samples": 128
+        },
+        {
+          "name": "gui_adopt",
+          "status": "passed",
+          "seconds": 5.285035311000684,
+          "peak_tree_rss_bytes": 969216000,
+          "rss_samples": 258
+        },
+        {
+          "name": "gui_undo",
+          "status": "passed",
+          "seconds": 0.09212936199946853,
+          "peak_tree_rss_bytes": 927760384,
+          "rss_samples": 4
+        },
+        {
+          "name": "gui_redo",
+          "status": "passed",
+          "seconds": 3.059830972999407,
+          "peak_tree_rss_bytes": 968134656,
+          "rss_samples": 148
+        },
+        {
+          "name": "save_project",
+          "status": "passed",
+          "seconds": 0.5539923369997268,
+          "peak_tree_rss_bytes": 968138752,
+          "rss_samples": 27
+        },
+        {
+          "name": "remove_external_package_before_reopen",
+          "status": "passed",
+          "seconds": 0.1288688699987688,
+          "peak_tree_rss_bytes": 968151040,
+          "rss_samples": 6
+        },
+        {
+          "name": "gui_shutdown",
+          "status": "passed",
+          "seconds": 0.027948644999924,
+          "peak_tree_rss_bytes": 968151040,
+          "rss_samples": 40
+        }
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "process_seconds": 16.17678419100048,
+      "peak_tree_rss_bytes": 969216000,
+      "supervisor_stop": null
+    },
+    {
+      "worker": "reopen",
+      "stages": [
+        {
+          "name": "fresh_process_open_project",
+          "status": "passed",
+          "seconds": 1.6561000559995591,
+          "peak_tree_rss_bytes": 247496704,
+          "rss_samples": 81
+        },
+        {
+          "name": "fresh_process_gui_render",
+          "status": "passed",
+          "vtk_cells": 155518,
+          "seconds": 2.751334806998784,
+          "peak_tree_rss_bytes": 747536384,
+          "rss_samples": 133
+        },
+        {
+          "name": "native_export",
+          "status": "passed",
+          "seconds": 0.18930207100129337,
+          "peak_tree_rss_bytes": 800083968,
+          "rss_samples": 9
+        },
+        {
+          "name": "native_export_readback",
+          "status": "passed",
+          "seconds": 1.5966794490013854,
+          "peak_tree_rss_bytes": 912961536,
+          "rss_samples": 113
+        }
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "process_seconds": 7.068162431000019,
+      "peak_tree_rss_bytes": 912961536,
+      "supervisor_stop": null
+    }
+  ],
+  "full_observations": "See REA_saved_mesh_recovery_20261201.zip linked from HANDOFF.md; this summary omits full session snapshots."
+}

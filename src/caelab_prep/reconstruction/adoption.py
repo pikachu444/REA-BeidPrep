@@ -261,7 +261,9 @@ def adopt_generated_parts(session, points, parts, *, length_unit, expected_revis
             feature=FeatureArchive(session.document.id,'cad-mesh-sources',archive['data'],archive['files'])
             states[feature.id]=feature.snapshot()
             if feature.id not in session.document.resources:additions.append(feature)
-        change = session.dispatcher.execute_many(states, label,additions=tuple(additions),
-                  expected_revision=session.document.revision, kind='structure')
+        from .cad_bindings import protect_cad_sources
+        with protect_cad_sources(session, bound):
+            change = session.dispatcher.execute_many(states, label,additions=tuple(additions),
+                      expected_revision=session.document.revision, kind='structure')
         return {'node_ids': node_ids, 'parts': records, 'card_ids': card_ids,
                 'change': change.to_dict() if change else None}

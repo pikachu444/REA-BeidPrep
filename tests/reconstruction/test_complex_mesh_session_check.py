@@ -31,6 +31,32 @@ def test_new_native_import_can_allocate_a_new_resource_identity():
     check.verify_native_readback(actual, expected)
 
 
+def test_project_reopen_accepts_new_source_location_only_with_same_bytes(tmp_path):
+    expected = snapshot()
+    actual = deepcopy(expected)
+    restored = tmp_path / "restored-source.step"
+    restored.write_bytes(b"preserved CAD bytes")
+    for value in (expected, actual):
+        value["cad_bindings"][0]["shape_sha256"] = check.digest(restored)
+    expected["cad_bindings"][0]["shape_path"] = str(tmp_path / "removed-package" / "source.step")
+    actual["cad_bindings"][0]["shape_path"] = str(restored)
+    assert check.verify_project_reopen(actual, expected)["rebound_source_paths"] == 1
+    check.verify_native_readback(actual, expected)
+    restored.write_bytes(b"different CAD")
+    with pytest.raises(ValueError, match="source bytes"):
+        check.verify_project_reopen(actual, expected)
+    # The native deck does not embed the project's original CAD file.
+    check.verify_native_readback(actual, expected)
+
+
+def test_project_path_rebinding_does_not_allow_changed_ownership(tmp_path):
+    expected = snapshot()
+    actual = deepcopy(expected)
+    actual["cad_bindings"][0]["face_ids"] = [0]
+    with pytest.raises(ValueError, match="binding"):
+        check.verify_project_reopen(actual, expected)
+
+
 @pytest.mark.parametrize("changed", ["body", "face", "native", "count"])
 def test_new_import_identity_does_not_allow_physical_data_loss(changed):
     expected = snapshot()

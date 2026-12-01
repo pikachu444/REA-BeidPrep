@@ -1,0 +1,227 @@
+{
+  "schema": "caelab-complex-mesh-session-check/1",
+  "started_utc": "2026-12-01T07:41:42.830427+00:00",
+  "status": "passed",
+  "scope": "Saved CAD Tet arrays and source metadata repackaged in the legacy Save layout; original test input removed and package moved; real menu action, Qt file picker, archive loader, preview/adoption/history, project save, fresh-process reopen and native RAD export/readback. No meshing, solver execution, Windows or native desktop input.",
+  "package_versions": {
+    "numpy": "2.3.5",
+    "PySide6": "6.12.0",
+    "vtk": "9.7.2",
+    "psutil": "7.2.2"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "wall_limit_seconds_total": 180.0,
+  "tree_rss_limit_bytes": 2684354560,
+  "rss_sample_interval_seconds": 0.02,
+  "rss_scope": "Sum of RSS for the dedicated worker and all descendants; shared pages may be counted more than once; short peaks may be missed.",
+  "measurement_source_stable": true,
+  "provenance": {
+    "model": {
+      "id": "framework_mainboard_case_assembly",
+      "name": "Framework 메인보드 출력용 케이스 전체 조립체",
+      "relative_path": "source-cache/framework_mainboard_printable_case_full_original.step",
+      "filename": "framework_mainboard_printable_case_full_original.step",
+      "expected_bytes": 2506868,
+      "sha256": "5b2a62f7a61d026548a2581c44e2f52adf5792c2d7d00796d73b4ee5aadbb1c8",
+      "download_url": "https://raw.githubusercontent.com/FrameworkComputer/Framework-Laptop-13/9680262347b80efe2314673bf1f26eb955165fca/Mainboard/Printable%20Case/printable_case_full.stp",
+      "source_url": "https://github.com/FrameworkComputer/Framework-Laptop-13",
+      "repository_url": "https://github.com/FrameworkComputer/Framework-Laptop-13",
+      "author": "Framework Computer Inc.",
+      "license": "CC BY 4.0",
+      "license_url": "https://github.com/FrameworkComputer/Framework-Laptop-13/blob/main/LICENSE",
+      "attribution": "Framework Computer Inc., CC BY 4.0",
+      "manufacturing_status": "Official open printable enclosure example for a real Framework Mainboard; not the manufactured Laptop 13 chassis.",
+      "unit": "mm",
+      "brep_unit": "mm",
+      "size_mm": 3.0,
+      "core_size_mm": 3.0,
+      "boundary_size_mm": 3.0,
+      "camera": [
+        25,
+        -55
+      ],
+      "expected_geometry": {
+        "faces": 1875,
+        "solids": 15
+      },
+      "selection": {
+        "kind": "whole_original_file",
+        "coordinates": "all roots and original component placements; no component extraction or repositioning"
+      },
+      "geometry_modifications": [],
+      "synthetic_test_fixture": false,
+      "expected_methods": [
+        "source",
+        "tri",
+        "tet",
+        "hybrid_assembly",
+        "hybrid_assembly_tet_fallback"
+      ],
+      "path": "/workspace/scratch/e9195aa3637a/complex-inputs/source-cache/framework_mainboard_printable_case_full_original.step",
+      "geometry": {
+        "solids": 15,
+        "faces": 1875,
+        "bbox_mm": [
+          -149.81500000006798,
+          -14.750000101584265,
+          4.016799999998,
+          149.815000000177,
+          5.7500001,
+          138.84680010001284
+        ],
+        "volume_mm3": 239023.99457154004
+      }
+    },
+    "measurement_seconds": 76.03926769099962,
+    "original_execution_signature": "baa0380d98ff4b71fb88bf7ca286b797921eddd29da65d8b55a94603d31b917d",
+    "source_signature_verified": true,
+    "npz_sha256": "4c093c1dfc4abb5b6ccbe837283fa335286036e4e3c93e8c3ef0378131ea6a78",
+    "measurement_sha256": "ae5806fb0772af1016d606c43b212119cbf570d274d7dc1124cf189ef01be721",
+    "source_sha256": "5b2a62f7a61d026548a2581c44e2f52adf5792c2d7d00796d73b4ee5aadbb1c8",
+    "source": "/workspace/scratch/e9195aa3637a/complex-inputs/source-cache/framework_mainboard_printable_case_full_original.step",
+    "topology_runtime": {
+      "python": "/workspace/scratch/e9195aa3637a/netgen-runtime/.venv/bin/python",
+      "prefix": "/workspace/scratch/e9195aa3637a/netgen-runtime/patched-install"
+    },
+    "mesh_generated_in_this_check": false,
+    "nodes": 129546,
+    "tetrahedra": 476248,
+    "boundary_triangles": 183552,
+    "cad_faces": 1875,
+    "cad_solids": 15
+  },
+  "workers": [
+    {
+      "worker": "gui",
+      "stages": [
+        {
+          "name": "recover_saved_candidate",
+          "status": "passed",
+          "seconds": 5.232236226998793,
+          "peak_tree_rss_bytes": 160829440,
+          "rss_samples": 254
+        },
+        {
+          "name": "prepare_relocated_legacy_package",
+          "status": "passed",
+          "former_source_absent": true,
+          "former_package_absent": true,
+          "request_options": "Legacy package: not recorded; defaults are not measured settings.",
+          "seconds": 1.2550891069986392,
+          "peak_tree_rss_bytes": 86495232,
+          "rss_samples": 62
+        },
+        {
+          "name": "gui_startup",
+          "status": "passed",
+          "seconds": 1.9416415539999434,
+          "peak_tree_rss_bytes": 501727232,
+          "rss_samples": 94
+        },
+        {
+          "name": "gui_candidate_preview",
+          "status": "passed",
+          "file_picker": {
+            "accepted": true,
+            "screenshot_saved": true
+          },
+          "all_saved_arrays_unchanged": true,
+          "cad_ownership_and_measures_unchanged": true,
+          "completion_callback_injected": false,
+          "vtk_cells": 476248,
+          "adopt_button_enabled": true,
+          "seconds": 7.225446379999994,
+          "peak_tree_rss_bytes": 1302298624,
+          "rss_samples": 350
+        },
+        {
+          "name": "gui_adopt",
+          "status": "passed",
+          "seconds": 14.779754613999103,
+          "peak_tree_rss_bytes": 2021695488,
+          "rss_samples": 722
+        },
+        {
+          "name": "gui_undo",
+          "status": "passed",
+          "seconds": 0.21048799500022142,
+          "peak_tree_rss_bytes": 1888092160,
+          "rss_samples": 11
+        },
+        {
+          "name": "gui_redo",
+          "status": "passed",
+          "seconds": 8.141509093000423,
+          "peak_tree_rss_bytes": 1986543616,
+          "rss_samples": 396
+        },
+        {
+          "name": "save_project",
+          "status": "passed",
+          "seconds": 1.6590601000007155,
+          "peak_tree_rss_bytes": 1986551808,
+          "rss_samples": 82
+        },
+        {
+          "name": "remove_external_package_before_reopen",
+          "status": "passed",
+          "seconds": 0.2980578589995275,
+          "peak_tree_rss_bytes": 1986551808,
+          "rss_samples": 16
+        },
+        {
+          "name": "gui_shutdown",
+          "status": "passed",
+          "seconds": 0.009874407000097563,
+          "peak_tree_rss_bytes": 1983172608,
+          "rss_samples": 106
+        }
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "process_seconds": 43.120083834999605,
+      "peak_tree_rss_bytes": 2021695488,
+      "supervisor_stop": null
+    },
+    {
+      "worker": "reopen",
+      "stages": [
+        {
+          "name": "fresh_process_open_project",
+          "status": "passed",
+          "seconds": 5.52348768200136,
+          "peak_tree_rss_bytes": 729612288,
+          "rss_samples": 268
+        },
+        {
+          "name": "fresh_process_gui_render",
+          "status": "passed",
+          "vtk_cells": 476248,
+          "seconds": 5.30669647600007,
+          "peak_tree_rss_bytes": 1346330624,
+          "rss_samples": 254
+        },
+        {
+          "name": "native_export",
+          "status": "passed",
+          "seconds": 0.7391610190006759,
+          "peak_tree_rss_bytes": 1571524608,
+          "rss_samples": 37
+        },
+        {
+          "name": "native_export_readback",
+          "status": "passed",
+          "seconds": 4.8094097939992935,
+          "peak_tree_rss_bytes": 1929420800,
+          "rss_samples": 323
+        }
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "process_seconds": 18.39877624300061,
+      "peak_tree_rss_bytes": 1929420800,
+      "supervisor_stop": null
+    }
+  ],
+  "full_observations": "See REA_saved_mesh_recovery_20261201.zip linked from HANDOFF.md; this summary omits full session snapshots."
+}
