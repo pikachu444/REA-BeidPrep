@@ -96,6 +96,8 @@ class _Skin:
     thickness:float=math.nan
     ray_kernel_fallbacks:int=0
     sample_count:int=0
+    sample_area_measure:float=0.
+    hit_area_measure:dict[int,float]=field(default_factory=dict)
 
 
 @dataclass
@@ -135,7 +137,7 @@ def _faces(shape):
     return result
 
 
-def _normal(face,adaptor,u,v):
+def _normal(face,adaptor,u,v,with_density=False):
     from OCC.Core.gp import gp_Pnt,gp_Vec
     from OCC.Core.TopAbs import TopAbs_REVERSED
     point=gp_Pnt();du=gp_Vec();dv=gp_Vec();adaptor.D1(u,v,point,du,dv)
@@ -143,7 +145,7 @@ def _normal(face,adaptor,u,v):
     if length<1e-14:raise ValueError('undefined surface normal')
     n/=length
     if face.Orientation()==TopAbs_REVERSED:n=-n
-    return point,n
+    return (point,n,float(length)) if with_density else (point,n)
 
 
 def _measure(face,index):
@@ -158,7 +160,7 @@ def _measure(face,index):
     return _Skin(index,face,adaptor,int(adaptor.GetType()),a.Mass(),2*a.Mass()/max(p.Mass(),1e-12),_point(a.CentreOfMass()),normal)
 
 
-def _sample_walls(shape,skins,config,deadline,cancel):
+def _sample_walls(shape,skins,config,deadline,cancel,*,sample_indices=None):
     from OCC.Core.BRepClass import BRepClass_FaceClassifier
     from OCC.Core.BRepTools import breptools
     from OCC.Core.IntCurvesFace import IntCurvesFace_ShapeIntersector
@@ -185,6 +187,7 @@ def _sample_walls(shape,skins,config,deadline,cancel):
     hash_buckets=defaultdict(list)
     for face in skins:hash_buckets[face.shape.HashCode(2147483647)].append(face)
     for skin in skins:
+        if sample_indices is not None and skin.index not in sample_indices:continue
         _check_deadline(deadline,cancel)
         u0,u1,v0,v1=breptools.UVBounds(skin.shape)
         from OCC.Core.GeomAbs import GeomAbs_Plane
@@ -207,8 +210,10 @@ def _sample_walls(shape,skins,config,deadline,cancel):
                     classifier=BRepClass_FaceClassifier(skin.shape,gp_Pnt2d(float(u),float(v)),config.ray_tolerance)
                     if classifier.State() not in (TopAbs_IN,TopAbs_ON):continue
                     skin.sample_count+=1
-                    try:point,normal=_normal(skin.shape,skin.adaptor,u,v)
+                    try:point,normal,density=_normal(skin.shape,skin.adaptor,u,v,with_density=True)
                     except ValueError:continue
+                    area_measure=density*abs((u1-u0)*(v1-v0))/len(current_grid)**2
+                    skin.sample_area_measure+=area_measure
                     xyz=_point(point);start=xyz-normal*config.ray_tolerance*10
                     fallbacks_before=intersector.fallback_count
                     intersector.Perform(gp_Lin(gp_Pnt(*start),gp_Dir(*(-normal))),0,maxdist)
@@ -228,6 +233,7 @@ def _sample_walls(shape,skins,config,deadline,cancel):
                     except ValueError:continue
                     if float(np.dot(normal,opposite))>-config.angular_opposition:continue
                     skin.hits.append((index,float(distance),xyz.tolist(),(xyz-normal*distance/2).tolist()))
+                    skin.hit_area_measure[index]=skin.hit_area_measure.get(index,0.)+area_measure
         if skin.hits:skin.thickness=float(np.median([h[1] for h in skin.hits]))
 
 
@@ -655,7 +661,7 @@ def _imprint(faces,tolerance,history=None):
         return faces[0]
     arguments=TopTools_ListOfShape()
     for face in faces:arguments.Append(face)
-    op=BOPAlgo_Builder();op.SetArguments(arguments);op.SetFuzzyValue(tolerance);op.SetRunParallel(False);op.Perform()
+    op=BOPAlgo_Builder();op.SetArguments(arguments);op.SetNonDestructive(True);op.SetFuzzyValue(tolerance);op.SetRunParallel(False);op.Perform()
     if op.HasErrors():raise ValueError('mid-surface intersection/imprinting failed')
     shape=op.Shape()
     if shape.IsNull():raise ValueError('imprinting returned an empty shape')
@@ -708,7 +714,7 @@ def _step_bridges(built,built_walls,tolerance):
     return bridges,owners
 
 
-def extract_midsurface(shape,config=None,cancel:Callable[[],bool]|None=None):
+def extract_midsurface(shape,config=None,cancel:Callable[[],bool]|None=None,*,checkpoint_directory=None,input_sha256=None):
     """Return geometry, thickness, junctions and explicit unresolved regions.
 
     ``candidate`` means all detected walls were constructed and topology is
@@ -775,13 +781,19 @@ def extract_midsurface(shape,config=None,cancel:Callable[[],bool]|None=None):
                             paired_hits=sum(h[0]==target for h in skins[face_index].hits)
                             if paired_hits<.5*skins[face_index].sample_count:raise NotImplementedError('Variable curved wall lacks sufficient reciprocal overlap for one-face fitting')
                         from .freeform import fit_medial_surface
-                        fitted=fit_medial_surface(source.shape,skins[other].shape,shape,time_limit_seconds=None if math.isinf(deadline) else max(1e-6,deadline-time.monotonic()),cancel=cancel)
-                        wall.kind='fitted';faces=_faces(fitted.shape);built.extend(faces);built_walls.extend([wall]*len(faces))
+                        from pathlib import Path
+                        checkpoint=None if checkpoint_directory is None else Path(checkpoint_directory)/f'wall-{wall.index:04d}'
+                        fitted=fit_medial_surface(source.shape,skins[other].shape,shape,time_limit_seconds=None if math.isinf(deadline) else max(1e-6,deadline-time.monotonic()),cancel=cancel,
+                                                 checkpoint_directory=checkpoint,input_sha256=input_sha256)
+                        wall.kind='fitted';faces=_faces(fitted.shape)
+                        built.extend(faces);built_walls.extend([wall]*len(faces))
                         if fitted.thickness_samples:wall.thickness=float(np.median([sample['thickness'] for sample in fitted.thickness_samples]))
                         result.thickness_samples.extend({'wall_id':wall.index,**sample} for sample in fitted.thickness_samples)
-                        result.thickness_field_info.append({'wall_id':wall.index,'max_sampled_balance_error':fitted.maximum_sampled_balance_error,'sampling_grid':fitted.sampling_grid,'periodic':False,'source_faces':list(wall.members),'source_surfaces':(source.shape,skins[other].shape)})
+                        result.thickness_field_info.append({'wall_id':wall.index,'max_sampled_balance_error':fitted.maximum_sampled_balance_error,'balance_tolerance':fitted.balance_tolerance,'sampling_grid':fitted.sampling_grid,'periodic':False,'source_faces':list(wall.members),'source_surfaces':(source.shape,skins[other].shape)})
                         result.timing['freeform_fitting_seconds']=result.timing.get('freeform_fitting_seconds',0.)+fitted.elapsed_seconds
                         result.diagnostics.append(f'Wall {wall.index}: fitted variable-thickness surface; nominal face thickness is not a substitute for its spatial thickness field. Junction coverage remains unverified.')
+                        if checkpoint is not None:
+                            result.diagnostics.append(f'Wall {wall.index}: solved {fitted.solved_points} medial points and reused {fitted.checkpoint_reused_points} points from a matching geometry/algorithm checkpoint; final fit and boundary checks were rerun.')
                     else:
                         for face in _offset_face(source,wall):
                             built.append(face);built_walls.append(wall)

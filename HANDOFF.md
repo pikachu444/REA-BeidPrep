@@ -81,3 +81,9 @@ python scripts/reconstruction/mesh_checkpoint.py restore /path/to/REA_complex_me
 - GUI: `/workspace/scratch/e9195aa3637a/gui-runtime.venv/bin/python` — VTK 9.7.2. 앱의 기존 CAD용 `.venv`는 OCP가 요구하는 VTK 9.3.1을 유지하며 DISPLAY 없는 실제 GUI 시험에 사용하지 않습니다.
 - 새 저장 후보 GUI: `/workspace/scratch/e9195aa3637a/saved-mesh-ui-v6-reviewed`, `/workspace/scratch/e9195aa3637a/saved-mesh-ui-framework-reviewed`. 초기 `*-final`은 파일 선택 검사기 오류 배치이므로 이름만 보고 최종 결과로 선택하지 않습니다. 대기 방식 진단과 초기 실패는 위 ZIP에 그대로 남겼습니다.
 - 중립면: 제품의 별도 PythonOCC 7.7.2 런타임. Netgen/GUI Python과 섞지 않습니다.
+# 2026-12-01 23:50 KST · 독립 중립면 개선 작업의 재개
+
+현재 브랜치는 `codex/adaptive-medial-mesh-20261201`이다. 다른 세션의 원래 중립면 작업 브랜치를 덮어쓰지 않는다. [새 알고리즘·실측·현재 실패 좌표·재개 명령](docs/adaptive-medial-research.md)을 먼저 읽는다. 사용자는 세션 중단에 대비해 코드와 작업 문서를 주기적으로 원격 푸시하도록 명시했다.
+
+현재 실행/결과는 `/workspace/scratch/6b904b1c966e/midmesh-duct-cubic-03` (전환 정렬, 진행 중), `midmesh-duct-cubic-diagnostic` (344패치 중간 BREP·정확도 미달), `midmesh-duct-cubic-05` (경계층 추가 후 normal-root positive crossing)이다. 현재 환경의 경로이며 위 연구 문서의 명령은 다른 PC에서도 경로만 바꿔 재현할 수 있다. 다음 작업은 새 경계층 표본의 root crossing 원인을 고친 뒤 실제 BREP 검증과 수정 전후 그림까지 마치는 것이다.
+

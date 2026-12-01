@@ -1,0 +1,68 @@
+"""Native tests also runnable via the CAD runtime's standard-library unittest."""
+import unittest
+
+import numpy as np
+
+try:
+    import OCC.Core.BRepPrimAPI
+    NATIVE = True
+except ImportError:
+    NATIVE = False
+
+
+@unittest.skipUnless(NATIVE, 'PythonOCC runtime required')
+class NativeMedialQueryTests(unittest.TestCase):
+    def test_cached_distance_keeps_holes_and_trim_boundaries(self):
+        from OCC.Core.BRepBuilderAPI import BRepBuilderAPI_MakeFace
+        from OCC.Core.BRepAlgoAPI import BRepAlgoAPI_Cut
+        from OCC.Core.gp import gp_Pln, gp_Pnt, gp_Dir
+        from caelab_prep.reconstruction.cad.midsurface import _faces
+        from caelab_prep.reconstruction.cad.face_groups import FaceGroupProjector
+        from caelab_prep.reconstruction.cad.cached_face_distance import CachedFaceDistance
+        plane = gp_Pln(gp_Pnt(0, 0, 0), gp_Dir(0, 0, 1))
+        face = _faces(BRepAlgoAPI_Cut(BRepBuilderAPI_MakeFace(plane, 0., 10., 0., 10.).Face(),
+                                      BRepBuilderAPI_MakeFace(plane, 4., 6., 4., 6.).Face()).Shape())[0]
+        exact, cached = FaceGroupProjector((face,)), CachedFaceDistance((face,))
+        rng = np.random.default_rng(882)
+        points = np.column_stack((rng.uniform(-1, 11, 150), rng.uniform(-1, 11, 150), rng.uniform(-2, 2, 150)))
+        for point in points:
+            self.assertAlmostEqual(np.linalg.norm(point-exact(point)), np.linalg.norm(point-cached(point)), delta=1e-9)
+        self.assertAlmostEqual(np.linalg.norm(np.array((5., 5., 0.))-cached(np.array((5., 5., 0.)))), 1.)
+
+    def test_negative_classifications_are_confirmed_against_a_through_hole(self):
+        from OCC.Core.BRepPrimAPI import BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCylinder
+        from OCC.Core.BRepAlgoAPI import BRepAlgoAPI_Cut
+        from OCC.Core.gp import gp_Ax2, gp_Pnt, gp_Dir
+        from OCC.Core.TopAbs import TopAbs_OUT, TopAbs_IN
+        from caelab_prep.reconstruction.cad.solid_classification import ConfirmedSolidClassifier
+        solid = BRepAlgoAPI_Cut(BRepPrimAPI_MakeBox(6., 6., 6.).Shape(),
+                    BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(3, 3, -1), gp_Dir(0, 0, 1)), 1., 8.).Shape()).Shape()
+        class NegativeNative:
+            def Perform(self, point, tolerance):
+                pass
+            def State(self):
+                return TopAbs_OUT
+        query = ConfirmedSolidClassifier(solid)
+        query.native = NegativeNative()
+        for point in np.random.default_rng(617).uniform(-1, 7, (400, 3)):
+            expected = bool(np.all(point > 0) and np.all(point < 6) and np.sum((point[:2]-3)**2) > 1)
+            query.Perform(gp_Pnt(*point), 1e-7)
+            self.assertEqual(query.State() == TopAbs_IN, expected)
+
+    def test_curved_cubic_patches_sew_as_one_native_shell(self):
+        from OCC.Core.BRepCheck import BRepCheck_Analyzer
+        from caelab_prep.reconstruction.cad.adaptive_medial_patches import CubicMedialPatches
+        from caelab_prep.reconstruction.cad.audit import topology_summary
+        mesher = CubicMedialPatches(lambda u, v: (np.array((u, v, u*u+v*v)), 3.),
+                                    lambda p: abs(p[2]-p[0]**2-p[1]**2), tolerance=1e-8)
+        result = mesher.generate(divisions=2)
+        shape = mesher.brep(result)
+        self.assertTrue(result.converged)
+        self.assertTrue(BRepCheck_Analyzer(shape).IsValid())
+        topology = topology_summary(shape)
+        self.assertEqual(topology['face_count'], 8)
+        self.assertEqual(topology['components_by_shared_edges'], 1)
+
+
+if __name__ == '__main__':
+    unittest.main()
