@@ -5,7 +5,7 @@ from caelab_prep.reconstruction.cad.adaptive_medial_patches import CubicMedialPa
 from caelab_prep.reconstruction.cad.adaptive_mesh_checkpoint import AdaptiveMeshCheckpoint
 
 
-def make_mesher(counter, interrupt_after=None):
+def make_mesher(counter, interrupt_after=None, kind=CubicMedialPatches):
     def height(x, y):
         return np.sin(3*x)*np.cos(2*y)
     def point(u, v):
@@ -17,7 +17,7 @@ def make_mesher(counter, interrupt_after=None):
     def check():
         if interrupt_after is not None and counter['errors'] >= interrupt_after:
             raise TimeoutError('simulated interruption inside an audit')
-    return CubicMedialPatches(point, error, tolerance=1e-4, check=check)
+    return kind(point, error, tolerance=1e-4, check=check)
 
 
 @pytest.mark.parametrize('interrupted', (False, True))
@@ -56,6 +56,48 @@ def test_changed_source_or_options_are_rejected_before_mutating_the_mesher(tmp_p
     with pytest.raises(ValueError, match='does not match'):
         AdaptiveMeshCheckpoint.restore(target, path, dict(source='changed'))
     assert target.uv == [] and target.triangle_errors == {}
+
+
+def test_signal_between_vertex_appends_preserves_previous_checkpoint(tmp_path):
+    class InterruptedAppend(list):
+        def append(self, value):
+            super().append(value)
+            raise KeyboardInterrupt('signal between XYZ and thickness append')
+    first = make_mesher(dict(points=0, errors=0))
+    first.generate(divisions=1, max_rounds=0)
+    path = tmp_path/'state.npz'
+    assert AdaptiveMeshCheckpoint.save(first, path, {})
+    original_bytes = path.read_bytes()
+    first.xyz = InterruptedAppend(first.xyz)
+    with pytest.raises(KeyboardInterrupt):
+        first.generate(divisions=1, max_rounds=1)
+    assert not AdaptiveMeshCheckpoint.save(first, path, {})
+    assert path.read_bytes() == original_bytes
+    resumed = make_mesher(dict(points=0, errors=0))
+    AdaptiveMeshCheckpoint.restore(resumed, path, {})
+    result = resumed.generate(divisions=1, max_rounds=1)
+    full = make_mesher(dict(points=0, errors=0)).generate(divisions=1, max_rounds=1)
+    for name in ('parameters', 'points', 'triangles', 'thickness', 'errors'):
+        assert np.array_equal(getattr(result, name), getattr(full, name)), name
+
+
+def test_signal_between_round_attributes_keeps_the_new_triangulation(tmp_path):
+    class InterruptedRound(CubicMedialPatches):
+        def __setattr__(self, name, value):
+            super().__setattr__(name, value)
+            if name == 'current_iteration' and value == 1:
+                raise KeyboardInterrupt('signal before current_triangles assignment')
+    first = make_mesher(dict(points=0, errors=0), kind=InterruptedRound)
+    with pytest.raises(KeyboardInterrupt):
+        first.generate(divisions=1, max_rounds=1)
+    path = tmp_path/'state.npz'
+    assert AdaptiveMeshCheckpoint.save(first, path, {})
+    resumed = make_mesher(dict(points=0, errors=0))
+    AdaptiveMeshCheckpoint.restore(resumed, path, {})
+    result = resumed.generate(divisions=1, max_rounds=1)
+    full = make_mesher(dict(points=0, errors=0)).generate(divisions=1, max_rounds=1)
+    for name in ('parameters', 'points', 'triangles', 'thickness', 'errors'):
+        assert np.array_equal(getattr(result, name), getattr(full, name)), name
 
 
 @pytest.mark.parametrize('field, replacement', (

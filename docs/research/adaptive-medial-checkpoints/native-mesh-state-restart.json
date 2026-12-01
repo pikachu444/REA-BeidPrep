@@ -92,8 +92,8 @@
       "degenerate": 0
     },
     "original_unchanged": true,
-    "seconds": 0.4685426299984101,
-    "peak_rss_mib": 90.30859375,
+    "seconds": 0.4556283470010385,
+    "peak_rss_mib": 90.58984375,
     "source_face": 4,
     "source_face_count": 6,
     "scope": "One complete selected source chart; no whole-solid wall coverage or BREP replacement claim",
@@ -154,8 +154,8 @@
       "degenerate": 0
     },
     "original_unchanged": true,
-    "seconds": 0.23990293300448684,
-    "peak_rss_mib": 89.98046875,
+    "seconds": 0.275513732995023,
+    "peak_rss_mib": 90.27734375,
     "source_face": 4,
     "source_face_count": 6,
     "scope": "One complete selected source chart; no whole-solid wall coverage or BREP replacement claim",

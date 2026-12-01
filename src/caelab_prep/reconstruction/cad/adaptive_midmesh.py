@@ -155,6 +155,9 @@ class AdaptiveMidmesh:
                 raise ValueError('The requested budget is smaller than the saved refinement state')
         self.history = history
         for iteration in range(first_iteration, max_rounds+1):
+            # A signal between two attribute assignments must not pair a new
+            # iteration number with the previous iteration's triangulation.
+            self.checkpoint_state = (iteration, triangles)
             self.current_iteration, self.current_triangles = iteration, triangles
             self.check()
             errors = np.asarray([self.audit(triangle) for triangle in triangles])

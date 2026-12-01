@@ -10,13 +10,14 @@ class AdaptiveMeshCheckpoint:
 
     @classmethod
     def save(cls, mesher, path, fingerprint, *, auxiliary=None):
-        if not hasattr(mesher, 'current_iteration'):
+        if not hasattr(mesher, 'checkpoint_state'):
             return False
+        iteration, triangles = mesher.checkpoint_state
         path = Path(path)
         arrays = dict(schema=np.array(1), fingerprint=np.array(json.dumps(fingerprint, sort_keys=True)),
                       uv=np.array(mesher.uv), xyz=np.array(mesher.xyz), thickness=np.array(mesher.thickness),
-                      triangles=np.array(mesher.current_triangles, dtype=np.int64),
-                      iteration=np.array(mesher.current_iteration),
+                      triangles=np.array(triangles, dtype=np.int64),
+                      iteration=np.array(iteration),
                       history=np.array(json.dumps(mesher.history)),
                       auxiliary=np.array(json.dumps(auxiliary or {})),
                       audit=np.array(json.dumps([[list(map(int, key)), value] for key, value in getattr(mesher, 'audit_records', {}).items()])))
@@ -24,15 +25,19 @@ class AdaptiveMeshCheckpoint:
             values = getattr(mesher, name, {})
             arrays[name+'_keys'] = np.array(list(values))
             arrays[name+'_values'] = np.array(list(values.values()))
+        try:
+            cls._validated_state(mesher, arrays, fingerprint)
+        except (ValueError, TypeError, KeyError):
+            # SIGINT can interrupt a vertex append between its three arrays.
+            # Preserve the last complete checkpoint instead of replacing it.
+            return False
         temporary = path.with_name(path.name+'.next.npz')
         np.savez_compressed(temporary, **arrays)
         temporary.replace(path)
         return True
 
     @classmethod
-    def restore(cls, mesher, path, fingerprint):
-        with np.load(path, allow_pickle=False) as saved:
-            data = {key: saved[key].copy() for key in saved.files}
+    def _validated_state(cls, mesher, data, fingerprint):
         if int(data['schema']) != 1 or json.loads(str(data['fingerprint'])) != fingerprint:
             raise ValueError('Adaptive checkpoint does not match the source, algorithm and options')
         uv, xyz, thickness, triangles = (data[key] for key in ('uv', 'xyz', 'thickness', 'triangles'))
@@ -81,6 +86,14 @@ class AdaptiveMeshCheckpoint:
                 raise ValueError('Adaptive checkpoint is missing an audited edge')
             if hasattr(mesher, 'patches') and triangle not in maps['patches']:
                 raise ValueError('Adaptive checkpoint is missing an audited patch')
+        return uv, xyz, thickness, triangles, maps, history, audit, iteration, auxiliary
+
+    @classmethod
+    def restore(cls, mesher, path, fingerprint):
+        with np.load(path, allow_pickle=False) as saved:
+            data = {key: saved[key].copy() for key in saved.files}
+        uv, xyz, thickness, triangles, maps, history, audit, iteration, auxiliary = cls._validated_state(
+            mesher, data, fingerprint)
         # Do not mutate the target until identity and array checks have passed.
         mesher.uv, mesher.xyz, mesher.thickness = list(uv), list(xyz), list(map(float, thickness))
         mesher.vertices = {tuple(value): index for index, value in enumerate(uv)}
