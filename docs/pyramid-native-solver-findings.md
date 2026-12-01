@@ -248,7 +248,7 @@ Starter/Engine 실행과 cache 완료를 포함한 Runner 단계는 19.03 s입�
 
 원시는 `/workspace/scratch/e9195aa3637a/head-pyramid-gui-native-20261201/attempt-01/`입니다. `summary.json`의 코드/입력 해시·예산, `gui.json`, `reopen_run.json`, `results.json`의 단계 관측, `expected-native.npz`의 모든 native/원 경계 연결, `geometry-oracle.npz`, `rigid-translation.npz`, `frame-arrays/`의 10개 배열과 `frame-audit.json`, `head.caeprep`, 세 필드 PNG를 보존했습니다. 실제 실행 폴더는 `runs/5dc90adf9aec4c62b1a24b53a19f22d2/`이며 Starter/Engine·RST 해시 결합과 원 A/TH/cache를 포함합니다. 제품 기준은 `4c916ab1`, 검사 스크립트는 `eef8890`입니다. Linux Qt offscreen·DPR 1에서 확인했으며 관련 제품 코드는 이 측정으로 수정하지 않았습니다.
 
-별도 검토자는 원 RAD와 프로젝트의 native bytes, 후보→native 전체 ID·방향 연결·파트, 13개 원본과 코드/실행 파일/RST 결합, TH 23곡선, 10개 A/cache의 모든 배열·metadata를 다시 대조했습니다. 셀 체적·COM은 별도 면 사면체 분해식으로 검산했고 같은 물리 오차를 확인했습니다. 원시 읽기와 캡처 검토는 16.61 s이며 solver·메셔 호출은 0회, 남은 P1/P2는 없습니다. 검토 원시는 `head-pyramid-independent-review-20261201/review.md`와 같은 폴더의 결과입니다.
+별도 검토자는 원 RAD와 프로젝트의 native bytes, 후보→native 전체 ID·방향 연결·파트, 13개 원본과 코드/실행 파일/RST 결합, TH 23곡선, 10개 A/cache의 모든 배열·metadata를 다시 대조했습니다. 셀 체적·COM은 별도 면 사면체 분해식으로 검산했고 같은 물리 오차를 확인했습니다. 원시 수치 검산은 16.61 s이며, 보존 캡처도 별도로 확인했습니다. solver·메셔 호출은 0회, 남은 P1/P2는 없습니다. 검토 원시는 `head-pyramid-independent-review-20261201/review.md`와 같은 폴더의 결과입니다.
 
 [전용 측정 스크립트](../scripts/reconstruction/probe_large_pyramid_profile.py)는 새 출력 폴더에서만 전체 작업을 시작하며 실패하면 이후 단계를 실행하지 않습니다. 기존 결과가 있는 경우에는 원시 자료를 재판독하고 native를 반복하지 않습니다.
 

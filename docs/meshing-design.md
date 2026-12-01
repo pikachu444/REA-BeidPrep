@@ -71,8 +71,14 @@ Netgen CAD 창의 **Open saved mesh…**는 `report.json` 또는 `archive.json`�
 | [`revolved_mesh.py`](../src/caelab_prep/application/revolved_mesh.py) | GUI에서 분리한 회전체 후보와 이동한 자산 재결합 |
 | [`generated_mesh_adoption.py`](../src/caelab_prep/application/generated_mesh_adoption.py) | 생성된 솔리드의 회수·검증·native 적용 경계 |
 
-회전체 후보 구성 코드를 창 파일에서 이동했습니다. 창은 후보 열기·선택·표시를, 생성물 검증 객체는 파일과 전체 요소 대조를, 기존 세션은 재료·속성·ID 배정과 단일 Undo 명령을 담당합니다. 파일만 옮겼다는 이유로 원래 CAD나 MSH 검사를 생략하지 않습니다. 순수 Hex8·명시적 Tet fallback은 채택할 수 있으며, Pyramid5 native 변환은 물리 응답 검사가 해결되기 전까지 거부합니다.
+회전체 후보 구성 코드를 창 파일에서 이동했습니다. 창은 후보 열기·선택·표시를, 생성물 검증 객체는 파일과 전체 요소 대조를, 기존 세션은 재료·속성·ID 배정과 단일 Undo 명령을 담당합니다. 파일만 옮겼다는 이유로 원래 CAD나 MSH 검사를 생략하지 않습니다. 순수 Hex8·명시적 Tet fallback은 채택할 수 있습니다. Pyramid5는 기본 배포 솔버에서 계속 차단하며, 독립 검증한 실행파일 쌍을 명시적으로 선택한 실험 프로필에서만 제한된 LAW1·작은 변형 모델의 native 채택을 허용합니다. [실제 지원 조건](pyramid-native-solver-findings.md)을 따릅니다.
 
 이 구조 정리는 메시 알고리즘의 정확도나 상용 프로그램과의 동등성을 새로 보장하지 않습니다. 결과의 실제 차이는 [같은 입력의 옵션 비교](meshing-options.md), 어려운 형상의 처리 방법은 [설정·실패 해결 안내](meshing-guidance.md)에서 확인할 수 있습니다.
 
 주요 생성기는 C++이지만 Python 변환·표시와 일부 알고리즘의 대형 모델 비용은 남아 있습니다. [실제 시간·메모리와 최적화 대상](meshing-performance.md)을 확인하십시오.
+
+## 대형 CAD 창의 메모리 수명
+
+메시 후보의 원래 typed 배열과 품질 검사는 채택이 끝날 때까지 유지합니다. 채택을 시작하면 후보의 화면용 연결 목록·VTK 데이터만 먼저 해제하고, 성공하면 세션의 native 화면 데이터를 함께 사용합니다. 채택 전 오류에는 후보·선택·카메라·재료 선택을 복구합니다. 모델 변경 이후 표시 오류는 채택 실패로 바꾸지 않습니다.
+
+완료된 worker의 Qt signal 연결과 닫힌 VTK 창의 선택 observer도 해제합니다. offscreen interactor가 부모를 강하게 참조하지 않게 하되, Qt 자식 소멸 다음 이벤트까지 Python 객체를 유지하는 기존 보호는 보존합니다. 실제 메뉴에서 만든 창의 worker·dialog·viewport·grid가 함께 해제되는 소형 검사와 전체799,662Tet GUI 흐름에서 확인했습니다. [실제 비용과 실패 기록](complex-meshing-comparison.md#brush-housing-trim-update)을 참고하십시오.

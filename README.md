@@ -71,7 +71,7 @@ CAD·메시 엔진은 **Tools → CAD and meshing runtime setup**에서 설치�
 
 Quad 변환 중 새 절점을 CAD 곡면에 투영하고 뒤집힘을 검사하도록 개선했습니다. 실제 V6 블록과 Framework 덮개의 Quad-Dom·Quad-Only 네 조건에서 모든 면을 유지하고 열린 경계와 뒤집힌 사각형이 없음을 확인했습니다. 삼각형과 일부 낮은 품질의 사각형은 남아 있으며, Quad-Only도 100% 사각형을 보장하지 않습니다.
 
-로봇청소기 브러시 하우징도 좁은 CAD 경계의 분할을 보강해 원래1,873면을 유지한 Tri/Tet를 생성했습니다. 전체799,662 Tet는 뒤집힘0·체적오차0.0189%였으나 매우 얇은 부분의 낮은 품질 요소가 남아 있습니다. [수정 전후 이미지·시간·품질](docs/complex-meshing-comparison.md#brush-housing-trim-update)을 확인하십시오.
+로봇청소기 브러시 하우징도 좁은 CAD 경계의 분할을 보강해 원래1,873면을 유지한 Tri/Tet를 생성했습니다. 전체799,662 Tet는 뒤집힘0·체적오차0.0189%였으나 매우 얇은 부분의 낮은 품질 요소가 남아 있습니다. 실제 메뉴에서 저장 메시를 열고 품질 경고 확인·전체 채택·Undo/Redo·저장·새 프로세스 재열기까지106.02초·최대2,293.79MiB에 확인했습니다. 닫힌 창이 메시 메모리를 붙잡던 문제도 수정했습니다. [수정 전후 이미지·시간·품질](docs/complex-meshing-comparison.md#brush-housing-trim-update)을 확인하십시오.
 
 경계 삼각분할 실패 시 원래 면 번호와 원인을 표시합니다. **Locate failed CAD faces**로 같은 CAD 화면에서 문제 영역을 찾을 수 있습니다. [실제 실패면 위치와 사용법](docs/meshing-guidance.md#실패한-cad-면의-위치-찾기)을 참고하십시오.
 

@@ -253,7 +253,7 @@ class CadMeshingDialog(NativeDialog):
         self._failure_details=None;self.failure_select.hide()
         self.cancel_event.clear();self._generation_invalidated=False;self.generation_id+=1
         self.task=_ArchiveTask(path,self.cancel_event,self._stamp(),archive)
-        task=self.task;task.signals.finished.connect(lambda result,error,task=task:self._finished(result,error,task))
+        task=self.task;self._connect_task_completion(task)
         QThreadPool.globalInstance().start(task)
         self.status.setText('Saving a complete CAD mesh package…' if archive else 'Reading and checking the saved CAD mesh…')
         self._buttons();self._set_generation_state('running')
@@ -473,16 +473,26 @@ class CadMeshingDialog(NativeDialog):
             worker_options=dict(options)
             if review and review['boundary'] is not None:worker_options['locked_boundary']=review['boundary']
             self.mesh=None;self._candidate_options=None;self.quality_summary=None;self.quality_warning.clear();self.quality_warning.hide();self.stamp=self._stamp();self.cancel_event.clear();self.task=_MeshTask(self.source.text(),worker_options,self.cancel_event)
-            task=self.task;task.signals.finished.connect(lambda result,error,task=task:self._finished(result,error,task))
+            task=self.task;self._connect_task_completion(task)
             QThreadPool.globalInstance().start(task)
             self.status.setText('Generating a CAD-conforming analysis mesh…');self._buttons();self._set_generation_state('running')
         except Exception as exc:
             self.task=None;self.status.setText(str(exc));self._buttons();self._set_generation_state('failed')
 
+    def _connect_task_completion(self,task):
+        task.completion_slot=lambda result,error:self._finished(result,error,task)
+        task.signals.finished.connect(task.completion_slot)
+
     def _finished(self,result,error,task=None):
         task=task or self.task
         if task is not None and not task.completed.is_set():
             QTimer.singleShot(0,lambda:self._finished(result,error,task));return
+        if getattr(task,'completion_slot',None) is not None:
+            # Qt owns the lambda until disconnected. The lambda in turn owns
+            # this dialog and the task, so a finished worker would otherwise
+            # retain a closed dialog's entire Python/VTK mesh indefinitely.
+            task.signals.finished.disconnect(task.completion_slot)
+            task.completion_slot=None
         if task is not self.task:return
         self.task=None
         if self._closing:self._set_generation_state('cancelled');super().reject();return
@@ -787,6 +797,7 @@ class CadMeshingDialog(NativeDialog):
         self.viewport.set_mesh(projection)
 
     def adopt(self):
+        preview_state=None
         try:
             if self.mesh is None or self._stamp()!=self.stamp:raise ValueError('Generate a current mesh before adoption.')
             if self._saved_candidate:
@@ -840,6 +851,14 @@ class CadMeshingDialog(NativeDialog):
                     parts[-1]['thickness']={kind:values for kind,values in parts[-1]['thickness'].items() if len(values)}
             recipe=({'name':Path(self.source.text()).stem,'options':deepcopy(self._candidate_options),'grouping':self.grouping.currentData(),'cad_uid':self.cad_uid}
                     if self._candidate_options is not None else None)
+            if self.viewport is not None:
+                # The typed candidate remains available until publication. Its
+                # derived Python/VTK preview need not coexist with the growing
+                # native document; reconstruct it only if adoption fails.
+                camera=self.viewport._renderer.GetActiveCamera()
+                saved_camera=camera.NewInstance();saved_camera.DeepCopy(camera)
+                preview_state=(saved_camera,dict(self.viewport._selection),set(self.viewport._hidden_parts))
+                self.viewport.set_mesh({},reset_camera=False)
             if self.operation.currentData()=='fill':
                 from ..reconstruction.cad_part_fill import CadPartFill
                 blocks={kind:values for kind,values in self.mesh.blocks().items() if len(values)}
@@ -871,9 +890,37 @@ class CadMeshingDialog(NativeDialog):
                 result=service.commit(candidate)
             else:
                 result=adopt_generated_parts(self.session,points,parts,length_unit=model_unit,expected_revision=self.stamp[2],recipe=recipe)
-            self.mesh=None;self._candidate_options=None;self._buttons();self.host.refresh_document(rebuild_viewport=True)
-            self.status.setText(f"Adopted {len(result['parts'])} parts and shared interface nodes in one Undo operation.");self.adopted.emit(result);return result
-        except Exception as exc:self.status.setText(str(exc));return None
+            self.mesh=None;self._candidate_options=None;self._parts=[];self._buttons()
+            message=f"Adopted {len(result['parts'])} parts and shared interface nodes in one Undo operation."
+            try:
+                self.host.refresh_document(rebuild_viewport=True)
+                if self.viewport is not None:
+                    # Share the document's immutable projection instead of retaining
+                    # a second full Python connectivity graph for the old candidate.
+                    self.viewport.set_mesh(self.session.mesh_view(),reset_camera=False)
+                    self.viewport._renderer.GetActiveCamera().DeepCopy(preview_state[0])
+                    self.viewport.render()
+                    if self.viewport._render_failed:raise RuntimeError('Preview rendering failed.')
+            except Exception as exc:
+                # Publication already succeeded. A renderer error must not claim
+                # that adoption failed or invite a duplicate adoption.
+                message+=f' Mesh adopted; display refresh failed: {exc}'
+            self.status.setText(message);self.adopted.emit(result);return result
+        except Exception as exc:
+            message=str(exc)
+            if preview_state is not None and self.mesh is not None:
+                try:
+                    self._display()
+                    camera,selection,hidden=preview_state
+                    self.viewport._renderer.GetActiveCamera().DeepCopy(camera)
+                    self.viewport.set_hidden_parts(hidden)
+                    self.viewport.set_selection({**selection,**self.viewport._projection_stamp})
+                    self.viewport.render()
+                    if self.viewport._render_failed:raise RuntimeError('Preview rendering failed.')
+                except Exception:
+                    self.stamp=None;self._buttons()
+                    message+=' Preview restoration failed. Reopen the saved mesh before adoption.'
+            self.status.setText(message);return None
 
     def save(self):
         if self.mesh is None or self.task is not None:return

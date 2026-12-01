@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "model": "oomwoo brush housing",
+  "date": "2026-12-01",
+  "status": "passed",
+  "input": {
+    "nodes": 171064,
+    "tetrahedra": 799662,
+    "boundary_triangles": 173316,
+    "cad_faces": 1873,
+    "cad_bodies": 1,
+    "source_sha256": "2e04737e08317097ab320457d52d8927a75d379918f1c1375fc7b4d29775e1fd",
+    "mesh_regenerated": false,
+    "cad_reparsed": false,
+    "legacy_generation_options_known": false
+  },
+  "flow": [
+    "actual Mesh menu click",
+    "actual Open saved mesh button and QFileDialog",
+    "background package audit and volume quality warning",
+    "actual complete VTK preview",
+    "material/property assignment and whole adoption",
+    "all native coordinates/connectivity/body ownership comparison",
+    "source overwrite rejection",
+    "closed dialog/VTK owners released",
+    "one Undo and Redo",
+    "project save",
+    "selected package moved",
+    "fresh process project reopen and embedded CAD restoration",
+    "actual VTK render",
+    "RAD export",
+    "independent process native RAD readback"
+  ],
+  "limits": {
+    "whole_timeout_seconds": 420.0,
+    "tree_rss_limit_bytes": 2684354560,
+    "threads": 1,
+    "vtk_smp_backend": "Sequential",
+    "vtk_smp_estimated_threads": 1
+  },
+  "environment": {
+    "platform": "Linux",
+    "qt_platform": "offscreen",
+    "versions": {
+      "PySide6": "6.12.0",
+      "vtk": "9.7.2",
+      "numpy": "2.3.5"
+    }
+  },
+  "implementation_commit": "3291c709374253be5473d16cad63dc86c5bcb145",
+  "source_stable": true,
+  "input_package_stable": true,
+  "original_cad_stable": true,
+  "whole_seconds": 106.01900401299645,
+  "peak_tree_rss_bytes": 2405212160,
+  "memory_headroom_bytes": 279142400,
+  "observations": [
+    {
+      "attempt": "gui-v1",
+      "status": "failed",
+      "whole_seconds": 16.619823971996084,
+      "peak_tree_rss_bytes": 1675046912,
+      "stopping_stage": "verify_loaded_arrays_and_cad_ownership",
+      "reason": "TypeError: memoryview: cannot cast view with zeros in shape or strides",
+      "source_stable": true,
+      "input_package_stable": true,
+      "original_cad_stable": true
+    },
+    {
+      "attempt": "gui-v2",
+      "status": "failed",
+      "whole_seconds": 38.20764289699582,
+      "peak_tree_rss_bytes": 2686971904,
+      "stopping_stage": "gui_whole_adoption",
+      "reason": "tree_rss_limit",
+      "source_stable": true,
+      "input_package_stable": true,
+      "original_cad_stable": true
+    },
+    {
+      "attempt": "gui-v3",
+      "status": "failed",
+      "whole_seconds": 67.33600274300261,
+      "peak_tree_rss_bytes": 2697076736,
+      "stopping_stage": "gui_redo",
+      "reason": "tree_rss_limit",
+      "source_stable": true,
+      "input_package_stable": true,
+      "original_cad_stable": true
+    },
+    {
+      "attempt": "gui-v4",
+      "status": "passed",
+      "whole_seconds": 106.01900401299645,
+      "peak_tree_rss_bytes": 2405212160,
+      "stopping_stage": null,
+      "reason": null,
+      "source_stable": true,
+      "input_package_stable": true,
+      "original_cad_stable": true
+    }
+  ],
+  "workers": [
+    {
+      "worker": "gui",
+      "status": "passed",
+      "process_seconds": 72.45086986300157,
+      "peak_tree_rss_bytes": 2405212160,
+      "stages": [
+        {
+          "name": "gui_startup",
+          "status": "passed",
+          "seconds": 2.602784419999807,
+          "peak_tree_rss_bytes": 469413888
+        },
+        {
+          "name": "actual_menu_file_picker_load_quality_and_preview",
+          "status": "passed",
+          "seconds": 12.588143234002928,
+          "peak_tree_rss_bytes": 1676447744,
+          "vtk_cells": 799662,
+          "generation_options_known": false,
+          "quality": {
+            "count": 799662,
+            "below_point_2": 31794,
+            "minimum_height_over_longest_edge": 1.7294362235075025e-05,
+            "cad_body_ids": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "verify_loaded_arrays_and_cad_ownership",
+          "status": "passed",
+          "seconds": 0.1462904689979041,
+          "peak_tree_rss_bytes": 1461186560
+        },
+        {
+          "name": "gui_whole_adoption",
+          "status": "passed",
+          "seconds": 31.859612222993746,
+          "peak_tree_rss_bytes": 2405212160,
+          "closed_dialog_and_vtk_released": true
+        },
+        {
+          "name": "verify_native_coordinates_connectivity_and_source_protection",
+          "status": "passed",
+          "seconds": 2.0902182169957086,
+          "peak_tree_rss_bytes": 2218631168,
+          "all_nodes_and_tetrahedra_verified": true,
+          "maximum_native_rounding_mm": 4.678549214709449e-15,
+          "cad_body_to_native_part": {
+            "0": 1
+          }
+        },
+        {
+          "name": "gui_undo",
+          "status": "passed",
+          "seconds": 0.32030126600147923,
+          "peak_tree_rss_bytes": 1992019968
+        },
+        {
+          "name": "gui_redo",
+          "status": "passed",
+          "seconds": 17.864666787005262,
+          "peak_tree_rss_bytes": 2052399104
+        },
+        {
+          "name": "save_project_and_move_external_package",
+          "status": "passed",
+          "seconds": 3.2635403489985038,
+          "peak_tree_rss_bytes": 2006421504
+        }
+      ]
+    },
+    {
+      "worker": "reopen",
+      "status": "passed",
+      "process_seconds": 22.991156618998502,
+      "peak_tree_rss_bytes": 2139037696,
+      "stages": [
+        {
+          "name": "fresh_process_project_reopen",
+          "status": "passed",
+          "seconds": 10.78578057699633,
+          "peak_tree_rss_bytes": 1191260160,
+          "verified_source_bindings": 1,
+          "rebound_source_paths": 1
+        },
+        {
+          "name": "fresh_process_vtk_render",
+          "status": "passed",
+          "seconds": 8.801419925999653,
+          "peak_tree_rss_bytes": 1824636928,
+          "vtk_cells": 799662
+        },
+        {
+          "name": "native_rad_export",
+          "status": "passed",
+          "seconds": 1.8190528199993423,
+          "peak_tree_rss_bytes": 2139037696
+        }
+      ]
+    },
+    {
+      "worker": "readback",
+      "status": "passed",
+      "process_seconds": 10.445460796996485,
+      "peak_tree_rss_bytes": 1089445888,
+      "stages": [
+        {
+          "name": "independent_native_rad_readback",
+          "status": "passed",
+          "seconds": 9.396828566001204,
+          "peak_tree_rss_bytes": 1089445888,
+          "all_native_records_and_cad_ownership_unchanged": true
+        }
+      ]
+    }
+  ],
+  "scope_notes": [
+    "Whole Linux Qt/VTK workflow, not Windows acceptance.",
+    "Tet quality uses existing normalized minimum height/longest edge, not scaled Jacobian. The 31,794 values below 0.2 remain warnings; no solver-fitness claim.",
+    "The first observation failed in the measurement script when hashing empty arrays, after successful product preview.",
+    "Second and third observations preserve actual RSS-limit interruptions at adoption and Redo.",
+    "Project contains native mesh and embedded CAD source. The separately retained portable saved package retains original boundary arrays and ownership for candidate recovery.",
+    "Original legacy package does not record a complete generation recipe. Displayed controls apply only to a new generation.",
+    "No CAD repair, mesh recomputation, element omission, source movement or budget increase was used. Only independent package copies were moved."
+  ],
+  "images": {
+    "candidate": "../images/complex-meshing/brush-housing-saved-tet-candidate.png",
+    "reopened": "../images/complex-meshing/brush-housing-saved-tet-reopened.png"
+  }
+}

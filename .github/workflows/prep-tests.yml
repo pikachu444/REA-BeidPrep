@@ -224,6 +224,7 @@ jobs:
           tests/reconstruction/test_netgen_runtime_patches.py
           tests/reconstruction/test_cad_mesh_archive.py
           tests/reconstruction/test_cad_mesh_archive_ui.py
+          tests/reconstruction/test_cad_adoption_preview_lifetime.py
           tests/reconstruction/test_cad_refactor_review.py
           tests/reconstruction/test_mesh_generation.py
           tests/reconstruction/native/test_meshing_ui.py
