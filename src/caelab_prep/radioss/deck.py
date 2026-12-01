@@ -794,14 +794,20 @@ class DeckResource:
                         diagnostics.append({"severity": "warning", "code": "node_display_parse", "message": "일부 절점 행을 표시하지 못했습니다.", "line": index + 1})
                 continue
             formulation = ELEMENT_ALIASES.get(key[1], key[1])
-            if formulation not in shapes or not card.data:
+            if formulation not in shapes:
                 continue
             kind, count = shapes[formulation]
             token = key[2].strip() if len(key) > 2 else ""
             part = int(token) if token.isdecimal() else None
+            if part is not None and (formulation != "BRICK" or not card.data):
+                # The header still constrains property assignment when every
+                # connectivity row is malformed or absent. QUAD/BEAM/TRUSS have
+                # distinct mechanical formulations despite shared viewport shapes.
+                part_kind = formulation if formulation in ("QUAD", "BEAM", "TRUSS") else kind
+                part_element_kinds.setdefault(part, set()).add(part_kind)
+            if not card.data:
+                continue
             if formulation == "TETRA10":
-                if part is not None:
-                    part_element_kinds.setdefault(part, set()).add(kind)
                 from .tetra10 import records
                 offset = 0
                 while offset < len(card.data):
@@ -852,14 +858,17 @@ class DeckResource:
                             diagnostics.append({"severity": "warning", "code": "unverified_pyramid_mapping",
                                 "message": "Pyramid5 marker has no valid model solver requirement; original BRICK connectivity is retained.",
                                 "element_id": identifier, "part_id": part, "card_id": card.id, "resource_id": self.id})
-                        if part is not None:
+                        if part is not None and formulation == "BRICK":
                             # Geometric type is determined per row; a pure
                             # Pyramid part must not acquire a phantom Hex kind.
-                            part_kind = formulation if formulation in ("QUAD", "BEAM", "TRUSS") else cell_kind
-                            part_element_kinds.setdefault(part, set()).add(part_kind)
+                            part_element_kinds.setdefault(part, set()).add(cell_kind)
                         cells.append({"id": identifier, "type": cell_kind, "formulation": key[1], "nodes": connectivity, "part_id": part,
                                       "card_id": card.id, "resource_id": self.id})
                     except ValueError:
+                        if part is not None and formulation == "BRICK":
+                            # An invalid row cannot establish a Pyramid mapping;
+                            # retain the original BRICK constraint for editing.
+                            part_element_kinds.setdefault(part, set()).add(kind)
                         diagnostics.append({"severity": "warning", "code": "element_display_parse",
                                             "message": "Invalid element connectivity." if identifier > 0 else "Invalid or missing element ID.",
                                             "line": index + 1, "part_id": part, "card_id": card.id, "resource_id": self.id})

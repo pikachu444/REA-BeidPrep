@@ -155,3 +155,46 @@ def test_pyramid_marker_needs_model_requirement_and_inherits_parent_include_cont
     # Source preservation remains available; this is explicitly unverified raw.
     output=tmp_path/"preserved"/"raw.rad";session.export_rad(output)
     assert b"# REA Pyramid5 element 1" in (output.parent/"body.inc").read_bytes()
+
+
+@pytest.mark.parametrize("keep_valid", [False, True], ids=["all_bad", "pyramid_and_bad_brick"])
+@pytest.mark.parametrize("bad_kind", ["missing_nodes", "invalid_pyramid_apex", "empty_block"])
+def test_invalid_brick_keeps_property_guard_without_polluting_valid_pyramid(selected_pair, tmp_path, keep_valid, bad_kind):
+    from caelab_prep.application.contracts import SetProperties
+    from caelab_prep.application.rad_provider import RadProvider
+    from caelab_prep.application.solver_capabilities import requirement_comment, requirement_for_selection
+    from caelab_prep.radioss import DeckResource
+    from test_generated_mixed_solver import _deck, _integers
+    from test_rad_provider import node
+    selected, _ = selected_pair
+    text, _, _ = _deck("pyramid", "extension", 17)
+    before, body = text.split("/BRICK/1\n", 1)
+    valid, after = body.split("\n", 1)
+    bad = (_integers(2) if bad_kind == "missing_nodes" else
+           "/BRICK/1\n# no element rows\n   \n" if bad_kind == "empty_block" else
+           _integers(2, 1, 2, 3, 4, 5, 1, 5, 5))
+    comments = "# REA Pyramid5 element 1\n" + ("# REA Pyramid5 element 2\n" if bad_kind == "invalid_pyramid_apex" else "")
+    text = before + "/BRICK/1\n" + comments + (valid + "\n" if keep_valid else "") + bad + after
+    text = text.replace("#RADIOSS STARTER\n", "#RADIOSS STARTER\n" + requirement_comment(requirement_for_selection(selected)) + "\n", 1)
+    raw = text.encode()
+    resource = DeckResource(raw, name="mixed.rad")
+    projection = resource.mesh_projection(experimental_pyramid_mapping=True)
+    assert projection["part_element_kinds"] == {1: ({"pyramid", "hexahedron"} if keep_valid else {"hexahedron"})}
+    assert [c["type"] for c in projection["cells"] if not c.get("parse_error")] == (["pyramid"] if keep_valid else [])
+    assert any(d["code"] == "element_display_parse" for d in projection["diagnostics"]) is (bad_kind != "empty_block")
+    assert resource.render() == raw
+    source = tmp_path / "mixed_0000.rad"; source.write_bytes(raw)
+    session = PrepSession(); session.open_rad(source)
+    provider = RadProvider(session); part = node(provider, "/PART/1").ref
+    shell = session.create_shell_property("Incompatible shell", 1.)["card_id"]
+    prop = next(item.ref for item in provider.tree_nodes() if item.ref.object_id == shell)
+    revision = session.document.revision
+    snapshot = {r.id: r.render() for r in session.document.resources.values() if isinstance(r, DeckResource)}
+    for edit in (lambda: session.assign_part(part.object_id, property_id=shell),
+                 lambda: provider.submit(SetProperties(part, {"property": prop}, revision))):
+        with pytest.raises(PrepError) as error:
+            edit()
+        assert error.value.code == "incompatible_property"
+        assert session.document.revision == revision
+        assert snapshot == {r.id: r.render() for r in session.document.resources.values() if isinstance(r, DeckResource)}
+    assert source.read_bytes() == raw

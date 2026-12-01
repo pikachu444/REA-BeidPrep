@@ -7,8 +7,10 @@ Install the pinned project CAD extra (Gmsh 4.15.2), then::
       --solver-root /path/to/OpenCourant --budget 120
 
 The public STEP is bundled in the pinned Gmsh SDK wheel. Its hash is checked.
-Preparation uses the production candidate/adoption/case APIs. Native runs use
-the exact exported Engine first; a separate observation run adds only TFILE.
+Preparation uses the production candidate/adoption/case APIs. Original Engine
+run controls remain byte-exact; the current writer's three additional animation
+field requests are recorded separately. Native runs use the exact exported
+Engine first; a separate observation run adds only TFILE.
 No solver is downloaded, patched or shimmed. Inputs, logs, hashes and partial
 history remain evidence even on failure. Upload evidence/, not solver binaries.
 """
@@ -58,6 +60,20 @@ def code_receipt():
 def check(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def engine_reference_match(path, original_sha256):
+    """Allow only the three specified output cards after the exact old Engine."""
+    raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() == original_sha256:
+        return {"byte_identical_to_original_gui": True, "additional_output_cards": []}
+    extension = b"/ANIM/VECT/DISP\n/ANIM/VECT/VEL\n/ANIM/ELEM/VONM\n"
+    check(raw.endswith(extension), "Generated Engine differs from the original and the declared output extension")
+    base = raw[:-len(extension)]
+    check(hashlib.sha256(base).hexdigest() == original_sha256,
+          "Generated Engine run controls differ from original GUI Engine")
+    return {"byte_identical_to_original_gui": False, "original_run_controls_byte_identical": True,
+            "additional_output_cards": extension.decode("ascii").splitlines()}
 
 
 def native_oracle(path):
@@ -194,7 +210,8 @@ def prepare(output, source=None, candidate_path=None):
                       original_gui_sha256=reference["original_gui_sha256"],
                       semantic_match=oracle["semantic_sha256"] == reference["oracle"]["semantic_sha256"])
         check(report["semantic_match"], "Native semantic digest differs from original GUI output; do not claim an identical reproduction")
-        check(report["input_sha256"]["assembly_0001.rad"] == reference["original_gui_sha256"]["assembly_0001.rad"], "Generated Engine differs from original GUI Engine")
+        report["engine_reference_match"] = engine_reference_match(
+            exported["engine_path"], reference["original_gui_sha256"]["assembly_0001.rad"])
         report["status"] = "prepared"
     except BaseException:
         report.update(status="failed", error=traceback.format_exc())

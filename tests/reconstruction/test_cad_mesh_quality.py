@@ -72,6 +72,46 @@ def test_quality_inspection_honors_cancellation():
         inspect_cad_surface_quality(mesh([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 1, 2]]), cancel=cancel)
 
 
+def test_volume_warning_keeps_native_height_metric_and_original_body_ids():
+    points = np.array([[0., 0., 0.], [1., 0., 0.], [.5, np.sqrt(3) / 2, 0.],
+                       [.5, np.sqrt(3) / 6, np.sqrt(2 / 3)], [0., 0., 1e-6]])
+    value = replace(mesh(points), report={"dimension": 3},
+                    tetrahedra=np.array([[0, 1, 2, 3], [0, 1, 2, 4]], np.int64),
+                    body_ids=np.array([7, 11], np.int64))
+    before = {name: getattr(value, name).copy() for name in ("points", "tetrahedra", "body_ids")}
+    summary = inspect_cad_surface_quality(value, chunk_size=1)
+    assert summary == inspect_cad_surface_quality(value, chunk_size=64)
+    assert summary.tetrahedra.count == 2 and summary.tetrahedra.below_threshold == 1
+    assert 0 < summary.tetrahedra.minimum_quality < 1e-5
+    assert summary.tetrahedra.body_ids == (11,)
+    assert "TET QUALITY WARNING — 1/2" in summary.text()
+    assert "normalized height/longest edge" in summary.text()
+    assert "body IDs (zero-based): 11" in summary.text()
+    assert "not scaled Jacobian" in summary.text() and "not solver acceptance" in summary.text()
+    assert "not assessed" not in summary.text()
+    for name, original in before.items():
+        np.testing.assert_array_equal(getattr(value, name), original)
+
+
+def test_volume_inspection_can_cancel_between_native_batches(monkeypatch):
+    from caelab_prep.reconstruction.native import tetra
+    value = replace(mesh([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.], [0., 0., 1e-6]]),
+                    report={"dimension": 3}, tetrahedra=np.array([[0, 1, 2, 3]] * 2, np.int64),
+                    body_ids=np.zeros(2, np.int64))
+    cancel = Event()
+    native = tetra.quality_values
+    calls = []
+    def interrupt(points, cells):
+        calls.append(len(cells))
+        result = native(points, cells)
+        cancel.set()
+        return result
+    monkeypatch.setattr(tetra, "quality_values", interrupt)
+    with pytest.raises(InterruptedError):
+        inspect_cad_surface_quality(value, chunk_size=1, cancel=cancel)
+    assert calls == [1]
+
+
 def test_background_warning_is_visible_without_blocking_adoption(tmp_path, qt_widgets, monkeypatch):
     from PySide6.QtTest import QTest
     from caelab_prep.ui.main_window import MainWindow

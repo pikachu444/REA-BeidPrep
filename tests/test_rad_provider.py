@@ -150,6 +150,41 @@ def test_assign_part_checks_quad_header_when_all_connectivity_rows_are_invalid(t
     assert session.part_assignments(part.object_id)["property_id"] == solid
 
 
+@pytest.mark.parametrize("formulation", ["SHELL", "SH3N", "QUAD", "BEAM", "TRUSS", "TETRA4", "BRICK"])
+@pytest.mark.parametrize("bad_row, parse_error", [(b"         1\n", True), (b"       bad\n", True),
+                                                (b"", False), (b"# no element rows\n   \n", False)],
+                         ids=["missing_nodes", "invalid_id", "empty", "comments_and_blank"])
+def test_malformed_element_headers_still_reject_incompatible_property_edits(tmp_path, formulation, bad_row, parse_error):
+    from caelab_prep.radioss import DeckResource
+    source = tmp_path / "malformed_0000.rad"
+    raw = (INPUTS / "shell_panels_0000.rad").read_bytes().replace(b"\r\n", b"\n")
+    before, rows = raw.split(b"\n/SHELL/1\n", 1)
+    _, after = rows.split(b"/SHELL/2\n", 1)
+    original = before + f"\n/{formulation}/         1\n".encode() + bad_row + b"/SHELL/2\n" + after
+    source.write_bytes(original)
+    session = PrepSession(); session.open_rad(source)
+    provider = RadProvider(session)
+    part = node(provider, "/PART/1").ref
+    if formulation in ("SHELL", "SH3N"):
+        identifier = session.create_solid_property("Incompatible solid")["card_id"]
+        prop = next(item.ref for item in provider.tree_nodes() if item.ref.object_id == identifier)
+    else:
+        prop = node(provider, "/PROP/SHELL/2").ref
+    revision = session.document.revision
+    snapshot = {r.id: r.render() for r in session.document.resources.values() if isinstance(r, DeckResource)}
+    projection = session.mesh_view()
+    assert not any(cell["part_id"] == 1 for cell in projection["cells"])
+    assert any(item["code"] == "element_display_parse" for item in projection["diagnostics"]) is parse_error
+    for edit in (lambda: session.assign_part(part.object_id, property_id=prop.object_id),
+                 lambda: provider.submit(SetProperties(part, {"property": prop}, revision))):
+        with pytest.raises(PrepError) as error:
+            edit()
+        assert error.value.code == "incompatible_property"
+        assert session.document.revision == revision
+        assert snapshot == {r.id: r.render() for r in session.document.resources.values() if isinstance(r, DeckResource)}
+    assert source.read_bytes() == original
+
+
 def test_quad_property_only_provider_edits_preserve_existing_law3(tmp_path):
     source = tmp_path / "ale_0000.rad"
     raw = (INPUTS / "shell_panels_0000.rad").read_bytes()

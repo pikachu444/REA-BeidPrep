@@ -200,6 +200,66 @@ QT_QPA_PLATFORM=offscreen python scripts/reconstruction/probe_pyramid_profile_fi
   --output /path/to/native-fields-v1 --inspect-existing
 ```
 
+### 실제 엔진 Head의 저장 후보부터 native 결과까지
+
+이미 완성된 공개 V6 엔진 Head의 Netgen 경계 Hybrid 후보를 **실제 Mesh 메뉴**에서 열었습니다. 경계 패키지·후보·Starter·Engine의 네 Qt 파일 선택창을 거쳐 실험 프로필과 속성을 명시적으로 선택하고 전체를 채택했습니다. `.caeprep` 저장 후 **별도 프로세스**에서 다시 열어 전량 native 입력을 대조하고, 제품 Runner에서 한 번의 제한된 강체병진 해석을 실행했습니다. CAD와 메시를 다시 생성하지 않았습니다.
+
+| 보존한 대상 | 결과 |
+|---|---|
+| 전체 모델 | 35,675절점, Hex8 4,059개 + Pyramid5 3,906개 + Tet4 115,094개 = 123,059요소, 1파트 |
+| 원래 CAD 경계 — 외부 후보·검산 배열 | 172면·39,780 Tri의 연결과 면 ID 유지. 원 Netgen→MSH 좌표 차이 최대 5.68×10⁻¹⁴ mm, 4 ULP로 기존 기록과 동일 |
+| 저장·새 프로세스 복구·native 내보내기 | 문서 native 내용·보호 원본 경로·출처 식별 hash 및 모든 native 절점 ID/좌표·요소 ID/연결·파트 일치. native 수치 필드 변환의 최대 좌표 차이 3.56×10⁻¹⁶ mm |
+| 기하 독립 계산 | Tet4 해석식 + 3×3×3 Q1/축약 Pyramid 적분. 체적 4,268,857.544357 mm³, COM `(-15.15724762615, -33.71786287056, 3.25444348698)` mm |
+| native 조건 | X 방향 초기속도 100 mm/s, 종료 1 μs, 출력 간격 0.1 μs, 27 cycles. LAW1·Isolid17·Ismstr4, 검증된 Linux double 실행 파일 쌍, 1 process/thread |
+
+원 CAD 대비 체적 오차 **0.20086%**는 앞서 생성한 이 메시의 관측값을 그대로 유지했습니다. 경계 좌표가 bitwise 동일하다는 뜻은 아닙니다. 생성 당시의 원형·품질·연결 감사는 원시 `head-netgen-hybrid-product-20261201/REPORT.md`와 `arrays.npz`에 있으며, 이번 단계에서는 그 완성 후보를 검증해 재사용했습니다. 이번 `.caeprep`에는 native 모델과 13개 보호 원본 경로, mesh/part UUID와 원 CAD·request·MSH·report의 출처 hash가 저장됩니다. STEP/BREP asset과 면별 CAD 연결/소유 mapping은 프로젝트 안에 없습니다. 원 CAD bytes와 완전 경계·면 mapping은 외부 후보 패키지에, 대조한 39,780 Tri/172 face ID는 `expected-native.npz`에 보존했습니다.
+
+![실제 Head 후보의 전체 요소와 선택한 실험 프로필](research/pyramid5-native-20261201/images/head-candidate.png)
+
+위 화면은 실제 채택 직전입니다. Y 50% 절단과 요소 계열 표시를 선택했으며, 이 카메라에서는 외부 Tet 표면이 주로 보입니다. 전체 Hex·Pyramid·Tet 수와 명시적 실행 파일/속성 선택을 함께 확인할 수 있습니다.
+
+| 같은 강체병진 해의 독립 대조 | 최대 오차 |
+|---|---:|
+| TH 질량 0.03329708884598252 Mg | 상대 2.55×10⁻⁸ |
+| TH X 운동량 / 운동에너지 | 상대 2.11×10⁻⁸ / 6.70×10⁻⁹ |
+| 불필요한 내부에너지 / 초기 운동에너지 | 1.56×10⁻¹⁹ 미만 |
+| 10프레임 전체 절점 변위 | 절대 2.96×10⁻¹² mm 미만 |
+| 10프레임 전체 절점 속도 | 절대 2.36×10⁻⁷ mm/s 미만 |
+| 10프레임 전체 요소 von Mises | 절대 1.41×10⁻⁸ MPa 미만; 강체 운동의 해석값은 0 |
+
+10개 native A파일의 모든 절점·요소 ID, 연결, 파트, 시간과 저장 필드를 제품 reader 및 live cache와 대조했습니다. 실제 저장 Runner의 결과 버튼으로 마지막 프레임 `t=9.028075×10⁻⁷ s`를 열고 `Displacement`·`Velocity`·`Von Mises`를 각각 선택했습니다. VTK에는 35,675절점과 123,059요소가 모두 남아 있습니다. 고정 색범위는 변위 0–0.0001 mm, 속도 0–100 mm/s, von Mises 0–10⁻⁶ MPa입니다.
+
+A파일의 표시 좌표는 float32로 저장되어 전체 프레임에서 `float32(기준 좌표 + U)`와 일치하며, 위치의 최대 반올림 오차는 1.53×10⁻⁵ mm 미만입니다. 위 표의 2.96×10⁻¹² mm는 별도 저장된 변위 필드의 오차로, 표시 좌표의 정밀도와 구별합니다.
+
+![Head 강체병진의 실제 native 변위 표시](research/pyramid5-native-20261201/images/head-displacement.png)
+
+![Head 강체병진에서 거의 0인 native von Mises 표시](research/pyramid5-native-20261201/images/head-von-mises.png)
+
+| 이번 실제 작업 비용 | 시간 | 최대 프로세스 트리 RSS |
+|---|---:|---:|
+| 메뉴 진입·파일 선택·후보 표시·채택·저장 프로세스 | 50.72 s | 1,318.2 MiB |
+| 새 프로세스 복구·native 대조·적분·실행·cache | 26.09 s | 973.1 MiB |
+| 보존 결과 전량 대조·실제 결과 창 선택 | 25.61 s | 587.8 MiB |
+| 세 프로세스와 supervisor 대기 전체 | **102.44 s** | **1.287 GiB** |
+
+Starter/Engine 실행과 cache 완료를 포함한 Runner 단계는 19.03 s입니다. 한 supervisor가 전체 420 s, native 단계별 120 s, 프로세스 트리 2.5 GiB 한도와 1 thread를 시작 전에 적용했습니다. RSS는 20 ms 간격으로 부모·자손을 합산한 관측치이며 공유 페이지를 중복 계산할 수 있습니다. 원본 13파일과 실행 제품/검사 코드 해시는 전후 불변이고, 후처리도 원 run 파일을 바꾸지 않았습니다.
+
+**이 사례는 복잡한 실제 형상의 GUI·저장 복구·실행 연결과 강체병진 보존을 확인합니다. 변형하는 Head의 응력 정확성이나 일반 왜곡 요소의 시간간격 안정성, 접촉·소성·열·MPI·Windows 지원을 입증하지 않습니다.** 기존 20261011 release gate와 실험 프로필의 제한은 그대로입니다. 이전 소형 아핀·자유진동 실증과 범위를 구별합니다.
+
+원시는 `/workspace/scratch/e9195aa3637a/head-pyramid-gui-native-20261201/attempt-01/`입니다. `summary.json`의 코드/입력 해시·예산, `gui.json`, `reopen_run.json`, `results.json`의 단계 관측, `expected-native.npz`의 모든 native/원 경계 연결, `geometry-oracle.npz`, `rigid-translation.npz`, `frame-arrays/`의 10개 배열과 `frame-audit.json`, `head.caeprep`, 세 필드 PNG를 보존했습니다. 실제 실행 폴더는 `runs/5dc90adf9aec4c62b1a24b53a19f22d2/`이며 Starter/Engine·RST 해시 결합과 원 A/TH/cache를 포함합니다. 제품 기준은 `4c916ab1`, 검사 스크립트는 `eef8890`입니다. Linux Qt offscreen·DPR 1에서 확인했으며 관련 제품 코드는 이 측정으로 수정하지 않았습니다.
+
+별도 검토자는 원 RAD와 프로젝트의 native bytes, 후보→native 전체 ID·방향 연결·파트, 13개 원본과 코드/실행 파일/RST 결합, TH 23곡선, 10개 A/cache의 모든 배열·metadata를 다시 대조했습니다. 셀 체적·COM은 별도 면 사면체 분해식으로 검산했고 같은 물리 오차를 확인했습니다. 원시 읽기와 캡처 검토는 16.61 s이며 solver·메셔 호출은 0회, 남은 P1/P2는 없습니다. 검토 원시는 `head-pyramid-independent-review-20261201/review.md`와 같은 폴더의 결과입니다.
+
+[전용 측정 스크립트](../scripts/reconstruction/probe_large_pyramid_profile.py)는 새 출력 폴더에서만 전체 작업을 시작하며 실패하면 이후 단계를 실행하지 않습니다. 기존 결과가 있는 경우에는 원시 자료를 재판독하고 native를 반복하지 않습니다.
+
+```bash
+python scripts/reconstruction/probe_large_pyramid_profile.py \
+  --candidate /path/to/completed-Head-candidate/report.json \
+  --boundary /path/to/original-saved-Netgen-boundary \
+  --solver /path/to/OpenCourant-pyramid --netgen-root /path/to/Netgen-runtime \
+  --output /path/to/new-Head-gui-native-results
+```
+
 ## 재현
 
 보존 자료 재검산은 솔버를 실행하지 않습니다.
