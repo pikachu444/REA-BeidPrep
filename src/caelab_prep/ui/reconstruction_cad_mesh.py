@@ -10,7 +10,7 @@ import numpy as np
 from PySide6.QtCore import QObject, QRunnable, QSignalBlocker, QThreadPool, QTimer, Qt, Signal
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (QCheckBox,QComboBox,QDialog,QDoubleSpinBox,QFileDialog,QFormLayout,
-    QHBoxLayout,QLabel,QLineEdit,QPushButton,QSpinBox,QSplitter,QTableWidget,
+    QHBoxLayout,QLabel,QLineEdit,QPushButton,QScrollArea,QSpinBox,QSplitter,QTableWidget,
     QTableWidgetItem,QVBoxLayout,QWidget)
 from ..reconstruction.cad_meshing import CadMeshingError, mesh_cad
 from ..reconstruction.cad_mesh_archive import CadMeshArchive
@@ -75,7 +75,12 @@ class CadMeshingDialog(NativeDialog):
         outer=QVBoxLayout(self);split=QSplitter();outer.addWidget(split,1)
         self.viewport=MeshViewport(self) if enable_preview else None
         if self.viewport:split.addWidget(self.viewport)
-        panel=QWidget();layout=QVBoxLayout(panel);split.addWidget(panel);form=QFormLayout();layout.addLayout(form)
+        panel=QWidget();layout=QVBoxLayout(panel)
+        self.controls_scroll=QScrollArea();self.controls_scroll.setObjectName('cad.mesh.controls_scroll')
+        self.controls_scroll.setAccessibleName('CAD mesh controls and results')
+        self.controls_scroll.setWidgetResizable(True);self.controls_scroll.setWidget(panel)
+        split.addWidget(self.controls_scroll)
+        form=QFormLayout();form.setRowWrapPolicy(QFormLayout.WrapLongRows);layout.addLayout(form)
         self.source=QLineEdit(str(source or ''));row=QHBoxLayout();row.addWidget(self.source);browse=QPushButton('Browse…');row.addWidget(browse);form.addRow('CAD file',row);browse.clicked.connect(self.browse)
         self.dimension=QComboBox();self.dimension.addItem('Surface mesh',2);self.dimension.addItem('Solid tetrahedra',3);form.addRow('Analysis mesh',self.dimension)
         self.surface_mode=QComboBox()
@@ -131,12 +136,12 @@ class CadMeshingDialog(NativeDialog):
         self.quality_warning=QLabel();self.quality_warning.setObjectName('cad.mesh.quality_summary')
         self.quality_warning.setWordWrap(True);self.quality_warning.setTextFormat(Qt.PlainText)
         self.quality_warning.setTextInteractionFlags(Qt.TextSelectableByMouse)
-        outer.addWidget(self.quality_warning);self.quality_warning.hide()
-        self.status=QLabel('Choose CAD geometry and element size. Surface and solid identities are retained.');self.status.setWordWrap(True);outer.addWidget(self.status)
+        layout.addWidget(self.quality_warning);self.quality_warning.hide()
+        self.status=QLabel('Choose CAD geometry and element size. Surface and solid identities are retained.');self.status.setWordWrap(True);layout.addWidget(self.status)
         self.status.setTextFormat(Qt.PlainText);self.status.setTextInteractionFlags(Qt.TextSelectableByMouse)
         self.failure_select=QPushButton('Locate failed CAD faces');self.failure_select.setObjectName('cad.mesh.select_failed_faces')
         self.failure_select.setToolTip('Select in the same exact CAD body and show its CAD bounds. Bounds are not a face mesh or a repair.')
-        self.failure_select.hide();outer.addWidget(self.failure_select);self.failure_select.clicked.connect(self._select_failed_faces)
+        self.failure_select.hide();layout.addWidget(self.failure_select);self.failure_select.clicked.connect(self._select_failed_faces)
         self.grouping.currentIndexChanged.connect(self._populate)
         self.operation.currentIndexChanged.connect(self._operation_changed)
         for control in (self.source,self.dimension,self.surface_mode,self.structured,self.faces,self.seeds,self.size,self.grading,self.curvature,self.segments,self.threads,self.local_sizes,self.unit):
@@ -154,6 +159,13 @@ class CadMeshingDialog(NativeDialog):
         self.seeds.setToolTip('Node count includes both endpoints. Bias is the adjacent segment-length ratio, in CAD edge direction.')
         self.surface_mode.setToolTip('Quad-Dom combines triangles into quads. Quad-Only also advances a quad front; unconverted triangles remain visible in the result.')
         self._dimension_controls()
+        if self.viewport:split.setSizes([580,560])
+
+    def showEvent(self,event):
+        super().showEvent(event)
+        self.fit_to_available_screen()
+        # Native window-frame margins can become available only after show.
+        QTimer.singleShot(0,self.fit_to_available_screen)
 
     def _dimension_controls(self,*_):
         dimension=self.dimension.currentData();surface=dimension==2

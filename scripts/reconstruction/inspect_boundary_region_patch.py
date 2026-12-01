@@ -71,6 +71,7 @@ def worker(args):
     domain = [float(s[0]), float(s[-1]), float(t[0]), float(t[-1])]
     save('patch-plan.json', dict(source=str(source), source_sha256=source_request['source_sha256'],
         source_domain=domain, distance_method=DISTANCE_METHOD, input_point_fingerprint=sample.signature,
+        initial_s_values=s.tolist(), initial_t_values=t.tolist(),
         scope='Only the first left boundary region of original source82; remaining left/right/whole-duct coverage is separate'))
 
     def error(surface, u, v):
@@ -150,7 +151,12 @@ def worker(args):
             save('refinement-plan.json', dict(added_s=sorted(additions_s), added_t=sorted(additions_t), feedback=feedback))
         write_brep(solid, args.output/'original-before.brep')
         mark('points_enter', initial_points=initial_points, grid=[len(s),len(t)])
-        nodes = np.array([[sample.point(float(u),float(v)) for v in t] for u in s])
+        def point(u,v):
+            mark('point_enter',source_st=[float(u),float(v)])
+            try:return sample.point(float(u),float(v))
+            except ValueError as exc:
+                raise ValueError(f'Original medial anchor S={u:g}, T={v:g}: {exc}') from exc
+        nodes = np.array([[point(u,v) for v in t] for u in s])
         sample.save()
         np.savez_compressed(args.output/'nodes.npz', points=nodes, s_values=s, t_values=t)
         mark('fit_enter', new_points=sample.solved_points)
