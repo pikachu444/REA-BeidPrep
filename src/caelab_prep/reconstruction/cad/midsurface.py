@@ -708,7 +708,7 @@ def _step_bridges(built,built_walls,tolerance):
     return bridges,owners
 
 
-def extract_midsurface(shape,config=None,cancel:Callable[[],bool]|None=None):
+def extract_midsurface(shape,config=None,cancel:Callable[[],bool]|None=None,*,checkpoint_directory=None,input_sha256=None):
     """Return geometry, thickness, junctions and explicit unresolved regions.
 
     ``candidate`` means all detected walls were constructed and topology is
@@ -775,13 +775,18 @@ def extract_midsurface(shape,config=None,cancel:Callable[[],bool]|None=None):
                             paired_hits=sum(h[0]==target for h in skins[face_index].hits)
                             if paired_hits<.5*skins[face_index].sample_count:raise NotImplementedError('Variable curved wall lacks sufficient reciprocal overlap for one-face fitting')
                         from .freeform import fit_medial_surface
-                        fitted=fit_medial_surface(source.shape,skins[other].shape,shape,time_limit_seconds=None if math.isinf(deadline) else max(1e-6,deadline-time.monotonic()),cancel=cancel)
+                        from pathlib import Path
+                        checkpoint=None if checkpoint_directory is None else Path(checkpoint_directory)/f'wall-{wall.index:04d}'
+                        fitted=fit_medial_surface(source.shape,skins[other].shape,shape,time_limit_seconds=None if math.isinf(deadline) else max(1e-6,deadline-time.monotonic()),cancel=cancel,
+                                                 checkpoint_directory=checkpoint,input_sha256=input_sha256)
                         wall.kind='fitted';faces=_faces(fitted.shape);built.extend(faces);built_walls.extend([wall]*len(faces))
                         if fitted.thickness_samples:wall.thickness=float(np.median([sample['thickness'] for sample in fitted.thickness_samples]))
                         result.thickness_samples.extend({'wall_id':wall.index,**sample} for sample in fitted.thickness_samples)
                         result.thickness_field_info.append({'wall_id':wall.index,'max_sampled_balance_error':fitted.maximum_sampled_balance_error,'balance_tolerance':fitted.balance_tolerance,'sampling_grid':fitted.sampling_grid,'periodic':False,'source_faces':list(wall.members),'source_surfaces':(source.shape,skins[other].shape)})
                         result.timing['freeform_fitting_seconds']=result.timing.get('freeform_fitting_seconds',0.)+fitted.elapsed_seconds
                         result.diagnostics.append(f'Wall {wall.index}: fitted variable-thickness surface; nominal face thickness is not a substitute for its spatial thickness field. Junction coverage remains unverified.')
+                        if checkpoint is not None:
+                            result.diagnostics.append(f'Wall {wall.index}: solved {fitted.solved_points} medial points and reused {fitted.checkpoint_reused_points} points from a matching geometry/algorithm checkpoint; final fit and boundary checks were rerun.')
                     else:
                         for face in _offset_face(source,wall):
                             built.append(face);built_walls.append(wall)

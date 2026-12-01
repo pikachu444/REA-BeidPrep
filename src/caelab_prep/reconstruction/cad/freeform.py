@@ -20,6 +20,9 @@ class FittedMedialSurface:
     sampling_grid: int
     elapsed_seconds: float
     balance_tolerance: float = 1e-4
+    checkpoint_reused_points: int = 0
+    checkpoint_reclassified_points: int = 0
+    solved_points: int = 0
     coverage_verified: bool = False
     junctions_verified: bool = False
 
@@ -197,6 +200,7 @@ def _boundary_samples(shape, count):
 
 def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1e-4,
                        grids=(13, 21, 33, 49), max_grid_size=129,
+                       initial_grid=None, checkpoint_directory=None,input_sha256=None,observer=None,
                        time_limit_seconds=300., cancel=None):
     """Fit and trim an equidistant surface between two nonperiodic face supports.
 
@@ -206,6 +210,12 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
     ``grids`` retains the initial sampling preference; adaptive refinement may
     use up to ``max_grid_size`` nodes per direction without changing tolerance.
     An explicitly larger requested grid is retained.
+    ``initial_grid`` can reuse saved nonuniform parameter lines after an
+    interrupted job. Medial points are always solved again on the current
+    original geometry; cached coordinates are not trusted as geometric input.
+    ``checkpoint_directory`` enables hash-checked reuse of solved points on
+    identical input geometry and point algorithms. Fit and final boundary
+    checks always run again. ``observer`` receives explicit stage events.
     """
     from OCC.Core.BRep import BRep_Tool
     from OCC.Core.BRepTools import breptools
@@ -226,6 +236,16 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
         raise ValueError('Fitting grid sizes must be integers of at least 5')
     if type(max_grid_size) is not int or max_grid_size<5:
         raise ValueError('The adaptive grid limit must be an integer of at least 5')
+    if observer is not None and not callable(observer):raise ValueError('The fit observer must be callable')
+    if initial_grid is None:
+        u_values=np.linspace(0.,1.,grids[0]);v_values=np.linspace(0.,1.,grids[0])
+    else:
+        if len(initial_grid)!=2:raise ValueError('An initial grid requires two parameter arrays')
+        u_values,v_values=(np.asarray(values,dtype=float).copy() for values in initial_grid)
+        for values in (u_values,v_values):
+            if (values.ndim!=1 or len(values)<5 or not np.isfinite(values).all()
+                    or values[0]!=0. or values[-1]!=1. or np.any(np.diff(values)<=0)):
+                raise ValueError('Initial grid arrays must increase strictly from zero to one with at least five entries')
     if solid is None or solid.IsNull() or not BRepCheck_Analyzer(solid).IsValid():
         raise ValueError('A valid trimming solid is required')
     started = time.monotonic()
@@ -243,9 +263,26 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
     u0, u1, v0, v1 = _support_bounds(a,a_domain,.1)
     # Refine the actual error instead of raising the polynomial degree. Reuse
     # already solved medial points when adding parameter lines.
-    maximum_grid=max(max_grid_size,max(grids))
-    u_values=np.linspace(0.,1.,grids[0]);v_values=np.linspace(0.,1.,grids[0])
-    cache={}
+    cache={};checkpoint=None;reused_points=0;solved_points=0
+    point_tolerance=min(1e-7,balance_tolerance/100)
+    if checkpoint_directory is not None:
+        from .fit_checkpoint import MedialPointCheckpoint,point_fingerprint
+        signature=point_fingerprint(solid,source_face,opposite_face,point_tolerance,
+                                    (a_bounds,b_bounds,(u0,u1,v0,v1)),input_sha256=input_sha256)
+        checkpoint=MedialPointCheckpoint(checkpoint_directory,signature)
+        saved=checkpoint.load()
+        if saved is not None:
+            u_values,v_values,cache=saved;reused_points=len(cache)
+            # Solid classification is a current extraction policy, distinct
+            # from the fingerprinted point solver. Reuse the expensive coordinates
+            # and thickness, but never trust a cached inside/outside decision.
+            for key,(centre,thickness,_) in cache.items():
+                _check_deadline(deadline,cancel)
+                classifier.Perform(gp_Pnt(*centre),1e-7)
+                cache[key]=centre,thickness,classifier.State() in (TopAbs_IN,TopAbs_ON)
+        if observer:observer('checkpoint_loaded',state=checkpoint.state,reused_points=reused_points,
+                             reclassified_points=reused_points)
+    maximum_grid=max(max_grid_size,max(grids),len(u_values),len(v_values))
     last_error = math.inf
     while True:
         _check_deadline(deadline, cancel)
@@ -258,12 +295,17 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
                 key=float(u),float(v)
                 if key not in cache:
                     centre,thickness=_middle(_xyz(a.Value(float(u0+u*(u1-u0)),float(v0+v*(v1-v0)))),a,b,
-                        a_bounds,b_bounds,min(1e-7,balance_tolerance/100),(project_a,project_b))
+                        a_bounds,b_bounds,point_tolerance,(project_a,project_b))
                     classifier.Perform(gp_Pnt(*centre),1e-7)
                     cache[key]=centre,thickness,classifier.State() in (TopAbs_IN,TopAbs_ON)
+                    solved_points+=1
                 centre,thickness,inside=cache[key];points[i,j]=centre
                 if inside:samples.append({'position':centre.tolist(),'thickness':thickness,'uv':[float(u),float(v)]})
+        if checkpoint is not None:checkpoint.save(u_values,v_values,cache)
+        if observer:observer('fit_enter',grid=grid,u_values=u_values,v_values=v_values,points=points,
+                             reused_points=reused_points,solved_points=solved_points)
         surface = _tensor_surface(u_values,v_values,points)
+        if observer:observer('fit_exit',grid=grid,u_values=u_values,v_values=v_values,surface=surface)
         bad_u={};bad_v={};errors=[];preflight_max=0.
         def record_error(u,v,error):
             i=int(np.clip(np.searchsorted(u_values,u)-1,0,len(u_values)-2))
@@ -315,24 +357,27 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
             # Two Gauss locations per axis detect mixed U/V deviations; the
             # observed error drives the same local refinement as above.
             fractions=(.5-math.sqrt(3.)/6,.5+math.sqrt(3.)/6)
+            probes=[(fraction_u,fraction_v) for fraction_u in fractions for fraction_v in fractions]+[(.5,.5)]
             for i,(left,right) in enumerate(zip(u_values[:-1],u_values[1:])):
                 for j,(bottom,top) in enumerate(zip(v_values[:-1],v_values[1:])):
-                    for fraction_u in fractions:
-                        for fraction_v in fractions:
-                            u=left+fraction_u*(right-left);v=bottom+fraction_v*(top-bottom)
-                            error=inside_error(u,v)
-                            if error:
-                                # Distinguish a one-direction interpolation
-                                # error from a mixed error. Refining both axes
-                                # for a purely U-dependent bend needlessly
-                                # doubles the straight V direction each time.
-                                error_u=max(inside_error(u,bottom),inside_error(u,top))
-                                error_v=max(inside_error(left,v),inside_error(right,v))
-                                if error_u:bad_u[i]=max(bad_u.get(i,0.),error,error_u)
-                                if error_v:bad_v[j]=max(bad_v.get(j,0.),error,error_v)
-                                if not error_u and not error_v:record_error(u,v,error)
+                    for fraction_u,fraction_v in probes:
+                        u=left+fraction_u*(right-left);v=bottom+fraction_v*(top-bottom)
+                        error=inside_error(u,v)
+                        if error:
+                            # Distinguish a one-direction interpolation
+                            # error from a mixed error. Refining both axes
+                            # for a purely U-dependent bend needlessly
+                            # doubles the straight V direction each time.
+                            error_u=max(inside_error(u,bottom),inside_error(u,top))
+                            error_v=max(inside_error(left,v),inside_error(right,v))
+                            if error_u:bad_u[i]=max(bad_u.get(i,0.),error,error_u)
+                            if error_v:bad_v[j]=max(bad_v.get(j,0.),error,error_v)
+                            if not error_u and not error_v:record_error(u,v,error)
         if not bad_u and not bad_v:
+            if observer:observer('common_enter',grid=grid,u_values=u_values,v_values=v_values,
+                                 surface=surface,points=points,preflight_max=preflight_max)
             shape = _trim_medial_surface(surface,solid)
+            if observer:observer('common_exit',grid=grid,u_values=u_values,v_values=v_values,shape=shape)
             if not BRepCheck_Analyzer(shape).IsValid() or surface_area(shape)<=1e-12:
                 raise ValueError('Trimmed medial surface has invalid or empty topology')
             uv_query=GeomAPI_ProjectPointOnSurf()
@@ -349,8 +394,12 @@ def fit_medial_surface(source_face, opposite_face, solid, *, balance_tolerance=1
             if not errors:raise ValueError('No interior points are available to verify the fitted surface')
             if not bad_u and not bad_v and max(errors)<=balance_tolerance:
                 return FittedMedialSurface(shape,samples,max(max(errors),preflight_max),grid,time.monotonic()-started,
-                                          balance_tolerance=balance_tolerance)
+                                          balance_tolerance=balance_tolerance,
+                                          checkpoint_reused_points=reused_points,
+                                          checkpoint_reclassified_points=reused_points,solved_points=solved_points)
         last_error=max(errors)
+        if observer:observer('balance_result',grid=grid,u_values=u_values,v_values=v_values,
+                             maximum_balance_error=last_error,bad_u_intervals=len(bad_u),bad_v_intervals=len(bad_v))
         def refined(values,failures):
             available=maximum_grid-len(values)
             selected=sorted(failures,key=failures.get,reverse=True)[:available]

@@ -130,7 +130,8 @@ def test_known_v_only_error_cannot_return_a_medial_candidate(monkeypatch):
         freeform.fit_medial_surface(*paired_faces(solid),solid,grids=(13,),max_grid_size=13)
 
 
-def test_local_cell_probe_rejects_mixed_error_between_all_global_probes(monkeypatch):
+@pytest.mark.parametrize('inner_knots',[[.013,.014,.015,.018,.019,.020],[.039,.040,.041,.042,.043,.044]])
+def test_local_cell_probe_rejects_mixed_error_between_all_global_probes(monkeypatch,inner_knots):
     from fixture_geometry import box
     from caelab_prep.reconstruction.cad import freeform
     from OCC.Core.Geom import Geom_BSplineSurface
@@ -140,17 +141,27 @@ def test_local_cell_probe_rejects_mixed_error_between_all_global_probes(monkeypa
     # Both axes contain a compact cubic bump inside the first interpolation
     # cell. Node lines, axis midpoint probes, the 19x19 grid and boundaries
     # all miss it; a local cell Gauss point measures the actual deviation.
-    knots=[0.]*4+[.013,.014,.015,.018,.019,.020]+[1.]*4
+    knots=[0.]*4+inner_knots+[1.]*4
     poles=TColgp_Array2OfPnt(1,10,1,10)
     for i in range(10):
         for j in range(10):
             poles.SetValue(i+1,j+1,gp_Pnt(10.*sum(knots[i+1:i+4])/3,
                 10.*sum(knots[j+1:j+4])/3,1.+(.01 if i==4 and j==4 else 0.)))
     positions=TColStd_Array1OfReal(1,8);multiplicities=TColStd_Array1OfInteger(1,8)
-    for i,(value,count) in enumerate(zip([0.,.013,.014,.015,.018,.019,.020,1.],[4,1,1,1,1,1,1,4]),1):
+    for i,(value,count) in enumerate(zip([0.]+inner_knots+[1.],[4,1,1,1,1,1,1,4]),1):
         positions.SetValue(i,value);multiplicities.SetValue(i,count)
     bad=Geom_BSplineSurface(poles,positions,positions,multiplicities,multiplicities,3,3,False,False)
     monkeypatch.setattr(freeform,'_tensor_surface',lambda *args:bad)
     solid=box(10,10,2)
     with pytest.raises(ValueError,match='distance balance'):
         freeform.fit_medial_surface(*paired_faces(solid),solid,grids=(13,),max_grid_size=13)
+
+
+def test_resume_parameter_grid_keeps_input_checks_and_cancellation():
+    solid=make_fixture('variable_curved_plate');faces=paired_faces(solid)
+    valid=np.array([0.,.1,.2,.7,1.])
+    with pytest.raises(ExtractionCancelled):
+        fit_medial_surface(*faces,solid,initial_grid=(valid,valid),cancel=lambda:True)
+    for invalid in ([0.,.5,1.],[0.,.1,.1,.7,1.],[0.,.1,float('nan'),.7,1.],[0.,.1,.2,.7,2.]):
+        with pytest.raises(ValueError,match='Initial grid'):
+            fit_medial_surface(*faces,solid,initial_grid=(invalid,valid))

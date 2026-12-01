@@ -6,7 +6,6 @@ the fitted surface before each Boolean so a failed kernel call is reproducible.
 from __future__ import annotations
 import argparse
 import hashlib
-import inspect
 import json
 import os
 from pathlib import Path
@@ -107,76 +106,73 @@ def worker(request):
     solid=read_shape(request['source']);faces=_faces(solid)
     a,b=faces[request['face_a']],faces[request['face_b']]
     save(folder,'source-pair.json',dict(face_count=len(faces),a=surface_info(a),b=surface_info(b)))
+    if request.get('trim_surface'):
+        from OCC.Core.BRep import BRep_Tool
+        from OCC.Core.BRepTools import breptools
+        from OCC.Core.BRepCheck import BRepCheck_Analyzer
+        from caelab_prep.reconstruction.cad.audit import surface_samples
+        surface=BRep_Tool.Surface(_faces(read_shape(request['trim_surface']))[0])
+        mark('resume_common_enter')
+        result=freeform._trim_medial_surface(surface,solid)
+        mark('resume_common_exit')
+        write_brep(result,folder/'resumed-midsurface.brep')
+        mark('resume_brep_saved')
+        valid=BRepCheck_Analyzer(result).IsValid();mark('resume_validated',valid=valid)
+        supports=[BRep_Tool.Surface(face) for face in (a,b)]
+        projectors=[freeform._SupportProjector(surf,freeform._support_bounds(surf,breptools.UVBounds(face),.25))
+                    for surf,face in zip(supports,(a,b))]
+        records={}
+        for tag,points in [('interior',surface_samples(result,51)),('boundary',freeform._boundary_samples(result,101))]:
+            errors=[];failures=[]
+            for point in points:
+                xyz=freeform._xyz(point)
+                error=abs(np.linalg.norm(xyz-projectors[0](xyz))-np.linalg.norm(xyz-projectors[1](xyz)))
+                errors.append(float(error))
+                if error>1e-4:failures.append(dict(position=xyz.tolist(),balance_error=float(error)))
+            records[tag]=dict(samples=len(errors),maximum_balance_error=max(errors,default=None),failures=failures)
+        save(folder,'worker-result.json',dict(status='returned',valid=valid,area=surface_area(result),
+             faces=len(_faces(result)),audits=records,seconds=time.monotonic()-started,
+             limitation='Reopened fitted support and exact trim only; no full extraction, shared-junction repair or continuous error bound'))
+        faulthandler.cancel_dump_traceback_later()
+        return
     if request.get('fit_samples'):
         compare_fits(request,solid,a,b,folder)
         faulthandler.cancel_dump_traceback_later()
         return
-    lines,first=inspect.getsourcelines(freeform.fit_medial_surface)
-    phases={}
-    needles={'fit = GeomAPI_PointsToBSplineSurface':'fit_enter','if not fit.IsDone()':'fit_exit',
-             'trim = BRepAlgoAPI_Common':'common_enter','if not trim.IsDone()':'common_exit',
-             'if last_error <= balance_tolerance':'balance_result',
-             'surface = _tensor_surface':'fit_enter','bad_u={};bad_v={}':'fit_exit',
-             'shape = _trim_medial_surface':'common_enter','if not BRepCheck_Analyzer(shape)':'common_exit',
-             'new_u,new_v=refined':'balance_result'}
-    for offset,line in enumerate(lines):
-        for text,event in needles.items():
-            if text in line:phases[first+offset]=event
-    observed=set()
-    def trace(frame,event,arg):
-        if event!='line' or frame.f_code is not freeform.fit_medial_surface.__code__:return trace
-        phase=phases.get(frame.f_lineno)
-        if phase is None:return trace
-        grid=frame.f_locals.get('grid')
-        uv_shape=[len(frame.f_locals.get(k,())) for k in ('u_values','v_values')]
-        key=(grid,tuple(uv_shape),phase)
-        if key in observed:return trace
-        observed.add(key)
-        record=dict(grid=grid,uv_shape=uv_shape,line=frame.f_lineno)
-        if phase=='fit_enter' and isinstance(frame.f_locals.get('points'),np.ndarray):
-            # Preserve solved points even if later native fitting/trimming is
-            # interrupted, together with the nonuniform rectangular grid.
-            np.savez_compressed(folder/f'grid-{uv_shape[0]}x{uv_shape[1]}-solved-points.npz',
-                                points=frame.f_locals['points'],u_values=frame.f_locals['u_values'],
-                                v_values=frame.f_locals['v_values'])
+    def observe(phase,**state):
+        record={key:value for key,value in state.items()
+                if key not in {'u_values','v_values','points','surface','shape'}}
+        if 'u_values' in state:record['uv_shape']=[len(state['u_values']),len(state['v_values'])]
+        grid=state.get('grid')
         if phase=='common_enter':
-            extended=frame.f_locals.get('extended')
-            if extended is None:
-                from OCC.Core.BRepBuilderAPI import BRepBuilderAPI_MakeFace
-                extended=BRepBuilderAPI_MakeFace(frame.f_locals['surface'],1e-7).Face()
+            from OCC.Core.BRepBuilderAPI import BRepBuilderAPI_MakeFace
+            extended=BRepBuilderAPI_MakeFace(state['surface'],1e-7).Face()
             record['surface']=surface_info(extended)
             write_brep(extended,folder/f'grid-{grid}-untrimmed.brep')
-            p=frame.f_locals['points']
-            points=p if isinstance(p,np.ndarray) else np.array([[[p.Value(i,j).X(),p.Value(i,j).Y(),p.Value(i,j).Z()]
-                              for j in range(1,grid+1)] for i in range(1,grid+1)])
-            np.savez_compressed(folder/f'grid-{grid}-points.npz',points=points,
-                                u_values=frame.f_locals.get('u_values',np.linspace(0,1,len(points))),
-                                v_values=frame.f_locals.get('v_values',np.linspace(0,1,points.shape[1])))
-        if phase=='balance_result':
-            record['maximum_balance_error']=frame.f_locals['last_error']
-            record['bad_u_intervals']=len(frame.f_locals.get('bad_u',{}))
-            record['bad_v_intervals']=len(frame.f_locals.get('bad_v',{}))
-            shape=frame.f_locals.get('shape')
-            if shape is not None:
-                record['trimmed_area']=surface_area(shape);record['trimmed_faces']=len(_faces(shape))
-                write_brep(shape,folder/f'grid-{grid}-trimmed.brep')
+        if phase=='common_exit':
+            write_brep(state['shape'],folder/f'grid-{grid}-native-trim.brep')
         mark(phase,**record)
-        return trace
-    def global_trace(frame,event,arg):
-        return trace if frame.f_code is freeform.fit_medial_surface.__code__ else None
-    sys.settrace(global_trace)
+        if phase=='checkpoint_loaded' and request.get('resume_checkpoint') and state['state']!='matched':
+            raise ValueError('Requested resume checkpoint did not match; refusing an unplanned full point solve: '+state['state'])
     try:
-        result=freeform.fit_medial_surface(a,b,solid,time_limit_seconds=request['timeout']-2)
+        options={}
+        if request.get('resume_grid'):
+            with np.load(request['resume_grid']) as saved:
+                options['initial_grid']=(saved['u_values'],saved['v_values'])
+        result=freeform.fit_medial_surface(a,b,solid,time_limit_seconds=request['timeout']-2,
+            checkpoint_directory=folder/'point-checkpoint',input_sha256=request['source_sha256'],observer=observe,**options)
         write_brep(result.shape,folder/'midsurface.brep')
         save(folder,'worker-result.json',dict(status='returned',maximum_balance_error=result.maximum_sampled_balance_error,
              sampling_grid=result.sampling_grid,area=surface_area(result.shape),faces=len(_faces(result.shape)),
-             thickness_samples=result.thickness_samples,seconds=result.elapsed_seconds))
+             thickness_samples=result.thickness_samples,seconds=result.elapsed_seconds,
+             checkpoint_reused_points=result.checkpoint_reused_points,
+             checkpoint_reclassified_points=result.checkpoint_reclassified_points,solved_points=result.solved_points))
     except BaseException as exc:
         save(folder,'worker-result.json',dict(status='failed',exception=type(exc).__name__,message=str(exc)))
         traceback.print_exc()
         raise
     finally:
-        sys.settrace(None);faulthandler.cancel_dump_traceback_later()
+        faulthandler.cancel_dump_traceback_later()
 
 
 def execute(args):
@@ -186,10 +182,22 @@ def execute(args):
                  work=str(folder),face_a=args.face_a,face_b=args.face_b,timeout=args.timeout,memory_mib=args.memory_mib,
                  purpose='Identified-pair diagnostic with the unchanged whole solid; not whole-model validation')
     if args.fit_samples:request['fit_samples']=str(args.fit_samples.resolve())
+    if args.trim_surface:
+        request['trim_surface']=str(args.trim_surface.resolve())
+        request['trim_surface_sha256']=hashlib.sha256(args.trim_surface.read_bytes()).hexdigest()
+    if args.resume_grid:
+        request['resume_grid']=str(args.resume_grid.resolve())
+        request['resume_grid_sha256']=hashlib.sha256(args.resume_grid.read_bytes()).hexdigest()
+    if args.resume_checkpoint:
+        import shutil
+        request['resume_checkpoint']=str(args.resume_checkpoint.resolve())
+        shutil.copytree(args.resume_checkpoint,folder/'point-checkpoint')
     save(folder,'request.json',request)
     save(folder,'code.json',dict(head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
          diff=subprocess.check_output(['git','diff','--','src/caelab_prep/reconstruction/cad'],cwd=ROOT,text=True)))
-    (folder/'freeform.py').write_bytes((ROOT/'src/caelab_prep/reconstruction/cad/freeform.py').read_bytes())
+    for name in ('freeform.py','fit_checkpoint.py'):
+        (folder/name).write_bytes((ROOT/'src/caelab_prep/reconstruction/cad'/name).read_bytes())
+    (folder/Path(__file__).name).write_bytes(Path(__file__).read_bytes())
     env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONNOUSERSITE='1')
     for key in ('PYTHONPATH','PYTHONHOME','PYTHONUSERBASE'):env.pop(key,None)
     started=time.monotonic();peak=0;reason=None
@@ -230,5 +238,8 @@ if __name__=='__main__':
         parser.add_argument('--python',type=Path,required=True)
         parser.add_argument('--face-a',type=int,required=True);parser.add_argument('--face-b',type=int,required=True)
         parser.add_argument('--fit-samples',type=Path)
+        parser.add_argument('--trim-surface',type=Path)
+        parser.add_argument('--resume-grid',type=Path)
+        parser.add_argument('--resume-checkpoint',type=Path)
         parser.add_argument('--timeout',type=float,default=90);parser.add_argument('--memory-mib',type=float,default=768)
         execute(parser.parse_args())

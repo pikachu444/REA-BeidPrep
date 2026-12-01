@@ -1,0 +1,104 @@
+{
+  "scope": "Explicit whole linear FE Tet4-to-Hex8 subdivision. No CAD fitting, new Tet meshing, structured-hex claim or solver suitability claim.",
+  "conversion": {
+    "status": "passed",
+    "conversion_seconds": 6.8119781040004455,
+    "serialization_seconds": 3.022813871000835,
+    "source_tetrahedra": 155518,
+    "source_stored_nodes": 40843,
+    "source_referenced_nodes": 40843,
+    "source_boundary_triangles": 60968,
+    "hex8": 622072,
+    "stored_nodes": 764731,
+    "referenced_nodes": 764731,
+    "boundary_quads": 182904,
+    "output_array_bytes": 111338456,
+    "source_array_bytes": 9304080,
+    "original_linear_nodes_identical": true,
+    "body_ids_preserved": true,
+    "cad_face_tags_preserved": true,
+    "source_covered_faces": 380,
+    "covered_faces": 380,
+    "covered_bodies": 1,
+    "scope": "Explicit whole linear FE Tet4-to-Hex8 subdivision. No CAD fitting, new Tet meshing, structured-hex claim or solver suitability claim.",
+    "original_generation_seconds": 17.8132930459999,
+    "original_CAD_body_volume_comparison": {
+      "cad_total": 14466411.598061569,
+      "mesh_total": 14482826.00917073,
+      "total_relative_error_percent": 0.1134656718281131,
+      "maximum_absolute_error": 16414.411109160632,
+      "maximum_relative_error_percent": 0.1134656718281131,
+      "worst_relative_error_id": 0,
+      "worst_reference_measure": 14466411.598061569,
+      "over_5_percent_ids": [],
+      "zero_reference_nonzero_ids": [],
+      "per_region_mesh_measure": [
+        14482826.00917073
+      ]
+    },
+    "corner_minimum_determinant": 0.0004921791926724056,
+    "gauss_minimum_determinant": 0.0009365957233344003,
+    "minimum_scaled_jacobian": 0.015753386735377028,
+    "scaled_jacobian_p01": 0.14361477246010115,
+    "scaled_jacobian_p05": 0.23718918757691845,
+    "scaled_jacobian_p50": 0.5072334244692688,
+    "scaled_jacobian_below_01": 3622,
+    "scaled_jacobian_below_02": 14682,
+    "nonpositive_corner_or_gauss_jacobians": 0,
+    "independently_checked_samples": 9953152,
+    "independently_recomputed_quality_matches": true,
+    "source_volume": 14482826.009170668,
+    "converted_volume": 14482826.009170668,
+    "maximum_parent_volume_relative_error": 1.24339245141639e-13,
+    "per_body_volume": [
+      {
+        "body_id": 0,
+        "source": 14482826.009170668,
+        "converted": 14482826.009170668
+      }
+    ],
+    "internal_quad_faces": 1774764,
+    "exterior_quad_faces": 182904,
+    "nonmanifold_volume_faces": 0,
+    "interior_faces_same_orientation": 0,
+    "exterior_faces_equal_declared_skin": true,
+    "surface_free_edges": 0,
+    "surface_nonmanifold_edges": 0,
+    "linear_skin_total_area": 1755425.8692015675,
+    "source_skin_area": 1755425.8692015675,
+    "maximum_triangle_area_relative_error": 1.4762414491966966e-13,
+    "maximum_linear_skin_plane_distance": 3.241851231905457e-14,
+    "audit_seconds": 7.536507943001197,
+    "numpy_version": "2.3.5"
+  },
+  "resources": {
+    "status": "completed",
+    "wall_seconds": 17.77408647699849,
+    "peak_tree_rss_bytes": 757477376,
+    "conversion_peak_tree_rss_bytes": 196644864,
+    "rss_samples": 856,
+    "code_and_source_after": {
+      "head": "5042f3e367c83ceb9a5c0cb50ac693977fe1ec35",
+      "dirty": "",
+      "sha256": {
+        "/workspace/scratch/e9195aa3637a/complex-basic/v6_engine_block--tet.npz": "339485109f44cf46d0c36950ddf67e127e55bb8adc9eb7790379f443a34db505",
+        "/workspace/scratch/e9195aa3637a/complex-basic/v6_engine_block--tet.json": "0caa76c77f727ae4d3ea8ac73335231a325cc6f5508f2ae7d566a8849c424f50",
+        "/workspace/scratch/e9195aa3637a/complex-inputs/v6_engine_block.step": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+        "/workspace/scratch/e9195aa3637a/rea-tet-hex-conversion/src/caelab_prep/reconstruction/tet_hex.py": "7ee4bacaaf16a0726adbc5d1c91254b3a5d57e5320c44f3935574a46b8a5fa29",
+        "/workspace/scratch/e9195aa3637a/rea-tet-hex-conversion/src/caelab_prep/reconstruction/meshing_process.py": "17d8d95a6ef08c8fd41629fb43b4013ba907f5a48bc833d77e4c7d28afd56a77",
+        "/workspace/scratch/e9195aa3637a/tet-hex-v6-20261201/measure.py": "e1e3793513667d5ec3d425e7d821367cfdaed3d760c125bbc5132128fe535ea1"
+      }
+    },
+    "code_and_source_stable": true
+  },
+  "visualization": {
+    "cut_axis": 1,
+    "cut_value": 127.96948211871016,
+    "camera": [
+      24,
+      -55
+    ],
+    "all_visible_facets_drawn": true,
+    "projection": "orthographic; centroid-depth painter ordering"
+  }
+}
