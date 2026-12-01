@@ -25,7 +25,7 @@ def _brep_digest(shape):
 
 
 def point_fingerprint(solid,source_face,opposite_face,point_tolerance,bounds,*,input_sha256=None,support_groups=None,
-                      group_point_method='newton',group_distance_method='native'):
+                      group_point_method='newton',group_distance_method='native',solid_classification_method='native'):
     """Exclude fit/probe choices: they do not change the solved median points."""
     import OCC
     from . import freeform
@@ -34,6 +34,12 @@ def point_fingerprint(solid,source_face,opposite_face,point_tolerance,bounds,*,i
         from .boundary_distance import DISTANCE_METHOD
         if group_distance_method!=DISTANCE_METHOD or support_groups is None or group_point_method!='normal_first_exit':
             raise ValueError('The explicit boundary distance metric requires original groups and normal-first-exit points')
+    if solid_classification_method!='native':
+        from .support_classification import CLASSIFICATION_METHOD
+        from .boundary_distance import DISTANCE_METHOD
+        if (solid_classification_method!=CLASSIFICATION_METHOD or group_distance_method!=DISTANCE_METHOD
+                or support_groups is None or group_point_method!='normal_first_exit'):
+            raise ValueError('The selected solid recheck requires explicit boundary-distance normal points')
     functions=(freeform._middle,freeform._SupportProjector,freeform._support_bounds,freeform._expanded,freeform._xyz)
     algorithm='\n'.join(inspect.getsource(function) for function in functions)
     faces=_faces(solid)
@@ -69,6 +75,14 @@ def point_fingerprint(solid,source_face,opposite_face,point_tolerance,bounds,*,i
                 result.update(schema=4,group_distance_method=group_distance_method,
                     group_distance_algorithm_sha256=hashlib.sha256(distance_algorithm.encode()).hexdigest(),
                     point_algorithm_sha256=hashlib.sha256((algorithm+'\n'+inspect.getsource(BoundaryNormalMedialSolver)).encode()).hexdigest())
+                if solid_classification_method!='native':
+                    from .support_classification import SupportRayClassifier
+                    from .support_normal import SupportRayNormalMedialSolver
+                    classification_algorithm=inspect.getsource(SupportRayClassifier)
+                    result.update(schema=5,solid_classification_method=solid_classification_method,
+                        solid_classification_algorithm_sha256=hashlib.sha256(classification_algorithm.encode()).hexdigest(),
+                        point_algorithm_sha256=hashlib.sha256((algorithm+'\n'+inspect.getsource(BoundaryNormalMedialSolver)
+                            +'\n'+inspect.getsource(SupportRayNormalMedialSolver)+'\n'+classification_algorithm).encode()).hexdigest())
         elif group_point_method!='newton':raise ValueError('Unknown medial group point method')
     return result
 

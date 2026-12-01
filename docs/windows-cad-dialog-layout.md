@@ -23,10 +23,18 @@
 
 관련 UI·보관 파일·닫기 동작 46검사가 통과했다. 새 화면 검사 6개가 포함되며, 실제 VTK 미리보기와 보이는 Adopt 버튼 클릭으로 1Tet를 채택하고 한 번의 Undo로 되돌리는 검사도 있다. 이후 Windows 측정기의 상태·경고 접근 검사를 보강한 뒤 영향 검사 1개를 다시 통과했다.
 
-## 실제 Windows 후속 확인
+후속 XCB CI에서는 Tab 검사 4조건이 모두 방문 위젯 0개로 실패했다. 시험이 창 노출·활성화를 기다리지 않고 키를 보낸 문제를 확인해, 활성화와 첫 입력 포커스를 얻은 뒤 기존 8개 위젯을 모두 방문하도록 보강했다. 활성화 자체가 실패해도 검사 실패로 남긴다. 별도 offscreen 반례에서 비활성 창은 0개, 활성화 후에는 8개 모두 방문했고 수정 후 6검사가 통과했다. 제품 키보드 코드는 바꾸지 않았으며, 이 보강의 실제 XCB 재확인은 CI 후속으로 남긴다.
 
-새 배치는 아직 실제 Windows에서 실행하지 않았다. Linux offscreen Qt/VTK EGL 결과를 Windows 검증으로 확대하지 않는다. Qt 위젯 그림은 native OpenGL 자식을 일부 프레임에서 담지 못하므로, 메시 표시는 별도 VTK framebuffer와 구분했다.
+## 실제 Windows 확인
 
-[Windows 측정기](../scripts/evaluation/netgen_windows_workflow.py)는 기존 동일한 표면/체적 작업 중 초기·결과 생성 뒤·채택 뒤의 실제 창 테두리를 검사한다. 스크롤한 버튼의 화면/접근성 좌표, 상태·경고 접근을 검사하고, 실제 Adopt 버튼을 클릭한다. 하단 버튼을 보여 주는 desktop/native-window 그림을 추가하고 원래 상단/전체 메시 그림도 유지한다. 실제 Windows CI 결과가 이 후속 확인을 결정한다.
+후속 실제 Windows Server 2022의 설치·Netgen 빌드·앱 작업이 통과했다. 같은23면 CAD에서1,886 Tri 표면과5,057 Tet 체적을 생성했다. 작업 영역1024×728 안에 창 테두리984×688이 들어갔고, 실제로 보이는 Adopt 버튼을 클릭한 뒤 Undo·보관 패키지 재열기·native 내보내기 재열기도 통과했다. 별도 회귀81개는36.57초에 통과했다. 원형 파일은 바뀌지 않았다.
+
+| 수정 전 | 수정 후: 아래로 스크롤한 상태 |
+|---|---|
+| ![채택·저장 버튼이 가려진 실제 Windows 화면](images/windows-cad-dialog/before.png) | ![화면 안에서 채택·저장 버튼에 접근하는 실제 Windows 화면](images/windows-cad-dialog/after.png) |
+
+품질 경고와 상태의 처음·끝은 스크롤하여 모두 접근할 수 있는지 검사했다. 위 그림 한 장에 모든 상태 문구가 동시에 보인다는 뜻은 아니다. 확인한 실제 Windows 배율은 이1024×728 작업 영역의 실행뿐이며, 다른 배율6조건은 앞의 Linux Qt 결과와 구분한다. 작은 공개 CAD의 성공을 대형 Windows 성능·전체 배포 검증으로 확대하지 않는다. Linux offscreen 위젯 그림은 native OpenGL 자식을 일부 프레임에서 담지 못하므로 메시 표시를 별도 VTK framebuffer로도 확인했다.
+
+[Windows 측정기](../scripts/evaluation/netgen_windows_workflow.py)는 기존 동일한 표면/체적 작업 중 초기·결과 생성 뒤·채택 뒤의 실제 창 테두리를 검사한다. 스크롤한 버튼의 화면/접근성 좌표, 상태·경고 접근을 검사하고, 실제 Adopt 버튼을 클릭한다. 하단 버튼을 보여 주는 desktop/native-window 그림을 추가하고 원래 상단/전체 메시 그림도 유지한다. 이번 실제 Windows 기록은 [해당 실행](https://github.com/pikachu444/REA-BeidPrep/actions/runs/46688450937)의 `workflow.json`과 원시 PNG에 남겼다. 이후 native exact-state 패치와 새 재개 UI는 이 실행의 검증 범위에 포함하지 않는다.
 
 원래 관측은 `netgen-windows-c2c43e6.zip`의 `workflow.json`, `cad-mesh-2-desktop.png`, `cad-mesh-3-desktop.png`다. 수정의 소형 회귀는 [화면 크기 검사](../tests/reconstruction/test_cad_dialog_geometry.py)에 보존했다. 원제품의 정확한 폰트·작은 화면 규칙이 확보됐다는 주장은 하지 않는다.

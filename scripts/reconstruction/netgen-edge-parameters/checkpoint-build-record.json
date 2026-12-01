@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "platform": "Linux x86_64",
+  "source_commit": "e483683be1f17c134ecb78802f94c3e70a8e3d5b",
+  "pinned_upstream": "96e5682f6ea43ba77ba3bb2ae4bb4bd1791f506e",
+  "existing_ten_patch_baseline": "a21e82b",
+  "source_license": "LGPL-2.1",
+  "build": "Separate Release CMake/Ninja build; one compiler job; reused existing Python 3.12/OCCT 7.8.1 dependencies; no existing runtime changed.",
+  "compile_options": {
+    "USE_SUPERBUILD": "OFF",
+    "USE_GUI": "OFF",
+    "USE_MPI": "OFF",
+    "USE_PYTHON": "ON",
+    "USE_OCC": "ON",
+    "USE_NATIVE_ARCH": "OFF",
+    "BUILD_STUB_FILES": "OFF",
+    "NG_FP_CONTRACT": "OFF"
+  },
+  "binary_sha256": {
+    "lib/libnglib.so": "f0180abf4215e297b8e91c5ba03139ce5b8adaa2d3f53ae7299bc8aa337770e5",
+    "lib/libngcore.so": "41d460cc0b4b08b90bbb8de3629b49b50d0a4a1fe1dd0570f3bfc5c7ce0ddb51",
+    "lib/python3.12/site-packages/netgen/libngpy.so": "1be1f74cd76c7cf2f16707133307a5d8175718c982a22acd2a16bd1a4e5d02a0",
+    "lib/python3.12/site-packages/pyngcore/pyngcore.cpython-312-x86_64-linux-gnu.so": "a424f74d010bcc976fede7f90f08c2d6d3142ab892fb5b45b8da4879bd045b08"
+  },
+  "probes": {
+    "layers-v5": {
+      "native_info": {
+        "domains": 2,
+        "geometry_type": 0,
+        "global_h": 0.45,
+        "local_h_slots": [
+          0,
+          1,
+          null,
+          0
+        ],
+        "locked_points": [
+          5
+        ],
+        "max_h_domain": [
+          0.31,
+          0.42
+        ],
+        "minimal_h": 0.005,
+        "points": 10,
+        "schema": 1,
+        "surface_elements": 8,
+        "task_threads": 1,
+        "volume_elements": 8
+      },
+      "all_before_arrays_exact": true,
+      "all_after_arrays_exact": true,
+      "array_count": 19,
+      "returncode": 0,
+      "seconds": 1.5218834089973825,
+      "peak_process_tree_rss": 148209664,
+      "pending_sha256": "8f387586b3603486e9424bee0bdbe59eea15be4456b7def59ebcae73472fcb57"
+    },
+    "single-v1": {
+      "native_info": {
+        "domains": 2,
+        "geometry_type": 0,
+        "global_h": 0.45,
+        "local_h_slots": [
+          0
+        ],
+        "locked_points": [
+          5
+        ],
+        "max_h_domain": [
+          0.31,
+          0.42
+        ],
+        "minimal_h": 0.005,
+        "points": 10,
+        "schema": 1,
+        "surface_elements": 8,
+        "task_threads": 1,
+        "volume_elements": 8
+      },
+      "all_before_arrays_exact": true,
+      "all_after_arrays_exact": true,
+      "array_count": 19,
+      "returncode": 0,
+      "seconds": 1.395823234001,
+      "peak_process_tree_rss": 148111360,
+      "pending_sha256": "64d13e6da6284f393f54a4911929a32e05f3f6d2bb08dd524bdbc8ebb54ee9ed"
+    },
+    "cad-v2": {
+      "native_info": {
+        "domains": 2,
+        "geometry_type": 12,
+        "global_h": 0.65,
+        "local_h_slots": [
+          0
+        ],
+        "locked_points": [],
+        "max_h_domain": [
+          0.32,
+          0.55
+        ],
+        "minimal_h": 0.0,
+        "points": 71,
+        "schema": 1,
+        "surface_elements": 122,
+        "task_threads": 1,
+        "volume_elements": 142
+      },
+      "all_before_arrays_exact": true,
+      "all_after_arrays_exact": true,
+      "array_count": 23,
+      "returncode": 0,
+      "seconds": 1.479562120999617,
+      "peak_process_tree_rss": 152383488,
+      "pending_sha256": "69fba7b0b13bdbf27011e743ffc5b0d283247a042e5f8a3e892f6c572c52ba80"
+    }
+  },
+  "limits": [
+    "Linux only validated",
+    "Serial linear Tet4 ms call boundaries",
+    "Not a stack/iteration checkpoint",
+    "Not GUI automatic recovery",
+    "Windows/MPI/high-order/refinement/user-data states excluded",
+    "Checkpoint requires exact retained loaded native binaries/ABI/CPU; rebuilding source alone does not grant compatibility"
+  ],
+  "source_files": {
+    "src/caelab_prep/reconstruction/native_volume_checkpoint.py": "69ddf302a6d7d7f989a066ad4577d794ba00cc594f71985b45c2fc03a164cae4",
+    "scripts/reconstruction/probe_native_volume_checkpoint.py": "14120b1d62e15e950cae6c544d0157e93b74d06baf2566deae9502e64d7c833c",
+    "scripts/reconstruction/check_native_volume_checkpoint.py": "5c2f411400d0e79167ad019f8cf3925fe692c5aa673db80eda6776355f18bd6d",
+    "scripts/reconstruction/netgen-edge-parameters/0011-volume-optimizer-checkpoint.patch": "b73fbce2bf1836977119d8ddb9b7814f0047a913774612fc10c6b41c19620fdc"
+  }
+}

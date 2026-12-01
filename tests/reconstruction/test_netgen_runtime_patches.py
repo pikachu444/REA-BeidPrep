@@ -39,3 +39,19 @@ def test_runtime_patch_lock_matches_distributed_patch():
     assert any('triangulation' in row['path'] for row in lock['independent_runtime_patches'])
     for row in [lock['independent_wrapper'], *lock['independent_runtime_patches']]:
         assert hashlib.sha256((module.HERE / row['path']).read_bytes()).hexdigest() == row['sha256']
+
+
+def test_portable_installer_includes_every_independent_patch():
+    import runpy
+    module = builder()
+    assets = runpy.run_path(str(module.HERE / 'build_assets.py'))['resource_names']
+    lock = json.loads((module.HERE / 'source-lock.json').read_text())
+    names = assets(lock)
+    assert all((module.HERE / name).is_file() for name in names)
+    assert all(patch['path'] in names for patch in lock['independent_runtime_patches'])
+    assert '0010-occt-face-triangulation-diagnostics.patch' in names
+    future = dict(lock, independent_runtime_patches=lock['independent_runtime_patches'] +
+                  [{'path': '0012-future.patch', 'sha256': 'unused'}])
+    assert '0012-future.patch' in assets(future)
+    with pytest.raises(ValueError, match='simple filename'):
+        assets(dict(lock, independent_runtime_patches=[{'path': '../outside.patch'}]))

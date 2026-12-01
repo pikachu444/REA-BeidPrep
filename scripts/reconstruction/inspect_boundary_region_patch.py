@@ -59,18 +59,21 @@ def worker(args):
     faces = _faces(solid)
     a, b = [faces[i] for i in signature['pair_indices']]
     groups = tuple(tuple(faces[i] for i in group) for group in signature['support_group_indices'])
-    seeds = [args.previous/'transition-points']
+    seeds = [args.previous/'transition-points'] if args.solid_classification_method == 'native' else []
+    if args.seed_points:
+        seeds.append(args.seed_points)
     if args.refine_from:
         seeds.append(args.refine_from/'transition-points')
     sample = MedialTransitionSampler(solid, a, b, groups, input_sha256=source_request['source_sha256'],
         distance_method=DISTANCE_METHOD, checkpoint_directory=args.output/'transition-points',
-        seed_directories=seeds, check=check)
+        seed_directories=seeds, check=check, solid_classification_method=args.solid_classification_method)
     initial_points = len(sample.cache)
     s = np.array([0., .00025, .0005, .001, .002, .004, .006, .008, .01, 1/96, .012, 1/64, 1/48, 1/32])
     t = np.array([0., 1/96, 1/32, 1/16, 1/8])
     domain = [float(s[0]), float(s[-1]), float(t[0]), float(t[-1])]
     save('patch-plan.json', dict(source=str(source), source_sha256=source_request['source_sha256'],
         source_domain=domain, distance_method=DISTANCE_METHOD, input_point_fingerprint=sample.signature,
+        solid_classification_method=args.solid_classification_method, seed_directories=list(map(str,seeds)),
         initial_s_values=s.tolist(), initial_t_values=t.tolist(),
         scope='Only the first left boundary region of original source82; remaining left/right/whole-duct coverage is separate'))
 
@@ -129,26 +132,50 @@ def worker(args):
             old_surface = BRep_Tool.Surface(_faces(read_shape(args.refine_from/'support.brep'))[0])
             old_audit = json.loads((args.refine_from/'support-audit.json').read_text())
             additions_s, additions_t, feedback = set(), set(), []
-            for section in old_audit.values():
+            representatives = {}
+            failed_positions = 0
+            for kind, section in old_audit.items():
                 for row in section['points']:
                     if row['error']<=1e-4 and row['inside']:
                         continue
+                    failed_positions += 1
                     if row['uv'] is None:
                         raise ValueError('Saved failed position has no support parameters')
                     u, v = row['uv']; lo_u, hi_u = interval(s, u); lo_v, hi_v = interval(t, v)
-                    along_s = [error(old_surface, u, value) for value in (lo_v, hi_v)]
-                    along_t = [error(old_surface, value, v) for value in (lo_u, hi_u)]
-                    add_s = any(r['error']>1e-4 or not r['inside'] for r in along_s)
-                    add_t = any(r['error']>1e-4 or not r['inside'] for r in along_t)
-                    if not add_s and not add_t: add_s = add_t = True
-                    if add_s: additions_s.add((lo_u+hi_u)/2)
-                    if add_t: additions_t.add((lo_v+hi_v)/2)
-                    feedback.append(dict(uv=[u,v],refine_s=add_s,refine_t=add_t,previous_error=row['error']))
+                    boundary = tuple(axis for axis, value, bound in
+                        (('s0',u,s[0]),('s1',u,s[-1]),('t0',v,t[0]),('t1',v,t[-1]))
+                        if kind == 'boundary' and abs(value-bound) <= 1e-10)
+                    key = (lo_u,hi_u,lo_v,hi_v,boundary,bool(row['inside']))
+                    if key not in representatives or row['error'] > representatives[key]['error']:
+                        representatives[key] = row
+            axis_cache = {}
+            def axis_error(u,v):
+                key = float(u),float(v)
+                if key not in axis_cache:
+                    check();axis_cache[key]=error(old_surface,*key)
+                return axis_cache[key]
+            # A cell can contain many failed audit points. Its worst interior
+            # and each failed boundary-side representative choose the added
+            # axes; every original audit point remains in the saved raw data.
+            # Acceptance still uses the full final interior/3D-edge/cell audit.
+            for (lo_u,hi_u,lo_v,hi_v,boundary,_), row in representatives.items():
+                u,v=row['uv']
+                along_s = [axis_error(u,value) for value in (lo_v,hi_v)]
+                along_t = [axis_error(value,v) for value in (lo_u,hi_u)]
+                add_s = any(r['error']>1e-4 or not r['inside'] for r in along_s)
+                add_t = any(r['error']>1e-4 or not r['inside'] for r in along_t)
+                if not add_s and not add_t: add_s = add_t = True
+                if add_s: additions_s.add((lo_u+hi_u)/2)
+                if add_t: additions_t.add((lo_v+hi_v)/2)
+                feedback.append(dict(uv=[u,v],refine_s=add_s,refine_t=add_t,previous_error=row['error'],
+                    cell=[lo_u,hi_u,lo_v,hi_v],boundary_sides=boundary))
             if not additions_s and not additions_t:
                 raise ValueError('No support errors require refinement; inspect any saved trimming failure separately')
             s = np.unique(np.concatenate((s, sorted(additions_s))))
             t = np.unique(np.concatenate((t, sorted(additions_t))))
-            save('refinement-plan.json', dict(added_s=sorted(additions_s), added_t=sorted(additions_t), feedback=feedback))
+            save('refinement-plan.json', dict(added_s=sorted(additions_s), added_t=sorted(additions_t), feedback=feedback,
+                observed_failed_positions=failed_positions,representative_count=len(representatives),
+                axis_probes=len(axis_cache), final_full_audit_retained=True))
         write_brep(solid, args.output/'original-before.brep')
         mark('points_enter', initial_points=initial_points, grid=[len(s),len(t)])
         def point(u,v):
@@ -169,6 +196,10 @@ def worker(args):
             reused_points=len(sample.reused), source_domain=domain, grid=[len(s),len(t)],
             support_audit={key:{k:v for k,v in row.items() if k!='points'} for key,row in measure.items()},
             distance_method=DISTANCE_METHOD, scope='Local first left boundary region only; not the whole original face or duct')
+        record['solid_classification_method']=args.solid_classification_method
+        if args.solid_classification_method != 'native':
+            record['classification_rechecks']=sample.classifier.rechecks
+            record['classification_promotions']=sample.classifier.promotions
         if passed(measure):
             mark('trim_enter')
             trimmed = _trim_medial_surface(surface, solid)
@@ -201,9 +232,14 @@ if __name__=='__main__':
     parser.add_argument('--timeout',type=float,default=180)
     parser.add_argument('--memory-mib',type=float,default=512)
     parser.add_argument('--refine-from',type=Path)
+    parser.add_argument('--seed-points',type=Path)
+    parser.add_argument('--solid-classification-method',default='native',
+        choices=('native','native_out_with_oriented_support_rays'))
     args=parser.parse_args()
     if args.worker:worker(args)
     else:
         from inspect_partition_error_faces import run
-        extra=('--refine-from',str(args.refine_from.resolve())) if args.refine_from else ()
+        extra=['--solid-classification-method',args.solid_classification_method]
+        if args.refine_from:extra.extend(('--refine-from',str(args.refine_from.resolve())))
+        if args.seed_points:extra.extend(('--seed-points',str(args.seed_points.resolve())))
         run(args,worker_script=__file__,worker_arguments=extra)

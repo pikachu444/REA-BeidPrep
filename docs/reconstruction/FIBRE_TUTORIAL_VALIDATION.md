@@ -106,6 +106,45 @@ Reproduction drivers are `scripts/reconstruction/experiment_fibre_failure_refere
 
 An author-independent, read-only check took 0.965 s. It reused only the binary TH reader and directly evaluated the nonuniform three-point derivative, rather than calling the product's derivative/trace/comparison helpers. It obtained 15.635580868024123 N RMSE, 0.5101805435186079% normalization and 48.66045331386931 N maximum difference, and confirmed the stated A006–A010 deletion counts and ID intersections. Its frozen script, numerical arrays and log are in `fibre-response-ablation-independent-review-20261201/` in the recovery backup. Review also identified a diagnostic reuse gap: a different completed `run.json` could previously point to unrelated native inputs. The reader now compares the actual work-directory Starter and Engine hashes with both prepared input hashes before reading histories; two mismatch regressions and the matching case pass. JSON reads in both experiment drivers explicitly use UTF-8. This hardening does not alter the already verified executed inputs or require another solver run.
 
+## Isolating the remaining axis and material differences
+
+The follow-up began with a read-only comparison of the completed experiment. It reconstructed two missing original mapping files from the recovered public inputs: the element-ID NPY and the tensor NPY have exactly the SHA-256 values recorded by the earlier author-independent comparison in `fibre-cutout-public-comparison.json`. The tensor file is a binary64 array whose values are exactly the mapped public decimal values rounded to binary32 and then promoted. This recovers the recorded final array bytes; it does **not** identify which internal original-product stage performed that rounding. The source XML contains decimal components and an element-data classification, not a declared binary32 storage type. The retained module hashes and original Windows logs do not supply that missing internal observation.
+
+For all 6,080 elements, the diagnostic compares normalized direction-line projectors, so equivalent opposite signs do not become false direction errors. The first two axes remain dimensionless directions in the global model frame; the third is their cross product, as defined by the official [INIBRI/ORTHO format](https://help.altair.com/2024/hwsolvers/rad/topics/solvers/rad/inibri_ortho_starter_r.htm).
+
+| Axis calculation input | Maximum difference from the public axis line projectors |
+|---|---:|
+| Current binary64 mapped values, binary64 eigensolve | 1.62149 × 10⁻⁶ |
+| Reconstructed original values, binary64 eigensolve | **6.39837 × 10⁻¹¹** |
+| Binary32 mapped values and binary32 eigensolve | 3.88346 × 10⁻⁸ |
+
+Thus the recorded final input precision explains almost all of the axis discrepancy. The 69 material groups retain exactly the same member IDs and order, property/material bindings, node coordinates, connectivity, unit system, grips and loading. Residual LAW93 differences remain separate: the largest relative field difference is 2.12554 × 10⁻⁵ in `nu13`; the largest Young's-modulus absolute difference is 0.114363 MPa in `E33`. None was changed to obtain the axis comparison.
+
+An **axis-only experimental input** was prepared for the bounded comparison below. It keeps the previous inferred failure-reference spectrum, all material and failure cards, hardening and loading. Only the two ORTHO vector data rows for each of the 6,080 elements change; all other Starter bytes, including the orientation headers and measurement cards, and the complete 3.04 ms Engine are identical to the already executed experiment. The serialized new axes retain the 6.39837 × 10⁻¹¹ maximum projector difference. An author-independent check confirmed the original NPY hashes, the 12,160 changed vector rows and all unchanged input bytes before execution. No product precision option/default was added.
+
+`diagnose_fibre_input_precision.py` preserves the reconstructed original NPY files, all compared axes/eigenvalues and LAW93 fields, 2,711 selected lexical XML records, per-group membership and the nine differing deletion IDs. `prepare_fibre_axis_experiment.py` preserves the separate native input, complete diff and byte-equality checks. Eight focused tests cover exact element identity, frame validity, preservation of non-axis bytes/line endings, and rejection of changed physics even if an input hash is updated. Together with the three earlier completed-run input guards, 11 tests pass. The frozen files and source snapshots are under `evaluation-output/fibre-input-differences/`; the diagnosis took 2.65 s and input preparation 11.30 s.
+
+### Axis-only native result
+
+One subsequent official-solver run used the frozen `61c6a6b` code and reviewed axis-only input. It completed in **80.15 s total and 272.06 MiB peak process-tree RSS**, within the same 180 s solver / 210 s whole-process / 2.5 GiB limits, with one process/thread. Starter and Engine returned 0 without warnings; the source and actual native input hashes stayed unchanged. The original two completed failure-reference attempts were not rerun or edited.
+
+| Quantity at the same 150 reference times | Previous inferred-reference experiment | Same input with reconstructed original axes |
+|---|---:|---:|
+| Force RMSE against public reference | 15.635581 N | 15.630636 N |
+| RMSE / reference peak | 0.5101805% | 0.5100192% |
+| Maximum absolute force difference | 48.660453 N | 48.666497 N |
+| Peak fixed-grip force | 3,064.703284 N | 3,064.703284 N |
+
+Changing the axes alters the compared force by only 0.019969 N RMS and 0.110919 N maximum. The normalized RMSE reduction is **0.00016134 percentage points**; it does not close the remaining response difference. The initial modulus and peak force are unchanged at the retained output precision.
+
+![Actual axis-only experiment, unchanged reference times and small force change](fibre-axis-only-experiment.png)
+
+The local deletion pattern is sensitive even though its counts stay the same. A007 retains the same 54 deleted IDs as the previous experiment and 52 in common with the reference. From A008 onward, both experiments have 59 deletions, but the axis-only input deletes **105093 instead of 105245**. Both IDs are absent from the reference's 54 deleted elements, so the count of common reference IDs remains 52. This affects A008–A011; equal summary counts did not establish equal ID sets. Among the 58 common deleted elements, the printed deletion time for 103572 changes from 2.2740 to 2.2891 ms; the other common printed event times are unchanged. The first printed event remains 1.9529 ms, and the first affected saved frame remains 2.000115 ms. The reference's exact event onset remains unavailable between its saved frames.
+
+An author-independent check reused only the native raw TH reader, directly differentiated the histories, and compared all 11 animation frames by element ID. It reproduced 15.6306362587 N / 0.5100192036% force RMSE and the stated ID changes in 1.647 s, and confirmed that the executed native inputs match the reviewed preparation. Its script and numerical record are in `fibre-axis-result-independent-review-20261201/`. The experiment's complete raw output is in `evaluation-output/fibre-axis-experiment/`; `analyze_fibre_axis_experiment.py` only rereads completed results. An initial plot annotation incorrectly assumed unchanged deletion IDs despite the numerical comparison detecting a difference. That unreviewed plot is retained under `comparison-v1`, and `comparison-v2` derives the annotation from the full ID comparison. No extra solve was used to correct the plot.
+
+The supported conclusion is narrow: matching the recorded original tensor precision reproduces the public axes, but axis differences alone do not explain the remaining force discrepancy. Residual LAW93 fields, material averaging and other export differences remain candidates for a separate investigation. Next, compare the unchanged calibrated material's element/group constants under the two recorded tensor precisions, keeping the already matched group membership fixed; also distinguish different BRICK text-block ordering from actual solver output ordering. Any later material-only or order-only solve needs its own unchanged-physics preparation. No such solve has been performed here, and neither the inferred spectrum nor tensor rounding is a shipped default. The original default's 34.17% recorded gap, missing original specimen profile and independent physical calibration remain unresolved.
+
 ## Reproduce the original full validation with files you provide
 
 Download the tutorial inputs from [the publisher](https://beidersim.com/download/tutorials). The reference results are distributed in [the corresponding result archive](https://pub-3d346e5fed0845b883a9ed3f431dd593.r2.dev/BeidPrep_tutorial_results_2.0b.zip). Vendor model files, supplier data and built-in profiles are not bundled in this repository.

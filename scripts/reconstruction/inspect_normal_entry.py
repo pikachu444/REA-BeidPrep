@@ -14,6 +14,7 @@ def worker(args):
     sys.path.insert(0,str(ROOT/'src'))
     import numpy as np
     from OCC.Core.BRepClass import BRepClass_FaceClassifier
+    from OCC.Core.BRepClass3d import BRepClass3d_SolidClassifier
     from OCC.Core.TopAbs import TopAbs_IN,TopAbs_ON,TopAbs_OUT
     from OCC.Core.gp import gp_Pnt,gp_Pnt2d,gp_Lin,gp_Dir
     from caelab_prep.reconstruction.cad.io import read_shape
@@ -30,16 +31,19 @@ def worker(args):
         raise ValueError('Original shape and failed patch fingerprint differ')
     a,b=[faces[i] for i in signature['pair_indices']]
     groups=tuple(tuple(faces[i] for i in side) for side in signature['support_group_indices'])
-    sample=MedialTransitionSampler(solid,a,b,groups,input_sha256=plan['source_sha256'],distance_method=plan['distance_method'])
+    classification_method=plan.get('solid_classification_method','native')
+    sample=MedialTransitionSampler(solid,a,b,groups,input_sha256=plan['source_sha256'],distance_method=plan['distance_method'],
+        solid_classification_method=classification_method)
     if sample.signature!=signature:
         raise ValueError('The diagnostic must use the failed patch point semantics')
     uv=sample.grid(args.s,args.t)
     point,normal=_normal(a,sample.solver.adaptor,*uv)
     anchor=np.array(point.Coord());direction=-normal
     names={TopAbs_IN:'inside',TopAbs_ON:'on',TopAbs_OUT:'outside'}
+    native_classifier=BRepClass3d_SolidClassifier();native_classifier.Load(solid)
     def classify(position):
-        sample.classifier.Perform(gp_Pnt(*map(float,position)),1e-7)
-        return names.get(sample.classifier.State(),'unknown')
+        native_classifier.Perform(gp_Pnt(*map(float,position)),1e-7)
+        return names.get(native_classifier.State(),'unknown')
     ray=sample.solver.ray
     ray.Perform(gp_Lin(point,gp_Dir(*direction)),0.,sample.solver.ray_limit)
     hits=[]
@@ -63,11 +67,11 @@ def worker(args):
         intervals.append(dict(bounds=[low,high],probes=probes))
     result=dict(source_st=[args.s,args.t],anchor_uv=list(uv),anchor=anchor.tolist(),inward_normal=direction.tolist(),
         anchor_solid_state=classify(anchor),anchor_face_state=names.get(BRepClass_FaceClassifier(a,gp_Pnt2d(*uv),1e-7).State(),'unknown'),
-        ray_tolerance=sample.solver.ray_tolerance,hits=hits,intervals=intervals,fallback_count=ray.fallback_count,
+        ray_tolerance=sample.solver.ray_tolerance,input_solid_classification_method=classification_method,
+        hits=hits,intervals=intervals,fallback_count=ray.fallback_count,
         original_brep_identical=_brep_digest(solid)==signature['solid_brep_sha256'],new_points=0,native_fits=0,
         scope='One original normal and finite native interval classifications only; no inside-gate relaxation or solved midpoint')
     if args.cross_check:
-        from OCC.Core.BRepClass3d import BRepClass3d_SolidClassifier
         if not positive:
             raise ValueError('There is no initial native interval to compare')
         witness=anchor+positive[0]/2*direction
@@ -75,7 +79,7 @@ def worker(args):
         probe=dict(position=witness.tolist(),fresh_classifier=names.get(fresh.State(),'unknown'),
                    fresh_rejected=bool(fresh.Rejected()),
                    fresh_face_index=next((i for i,face in enumerate(faces) if face.IsSame(fresh.Face())),None),
-                   reused_classifier=classify(witness),reused_rejected=bool(sample.classifier.Rejected()),rays=[])
+                   reused_classifier=classify(witness),reused_rejected=bool(native_classifier.Rejected()),rays=[])
         directions=[direction,np.array([1.,.3141592653589793,.2718281828459045]),
                     np.array([.1618033988749895,1.,.4142135623730951]),np.array([.2718281828459045,.5772156649015329,1.])]
         for index,vector in enumerate(directions):
@@ -113,6 +117,36 @@ def worker(args):
                 independent_support_hits=sorted(exact_hits,key=lambda h:h['parameter']),support_failures=failures))
         result['cross_check']=probe
         result['original_brep_identical']=_brep_digest(solid)==signature['solid_brep_sha256']
+    if args.solve_selected_point:
+        from caelab_prep.reconstruction.cad.support_classification import CLASSIFICATION_METHOD
+        selected=MedialTransitionSampler(solid,a,b,groups,input_sha256=plan['source_sha256'],
+            distance_method=plan['distance_method'],solid_classification_method=CLASSIFICATION_METHOD,
+            checkpoint_directory=args.output/'transition-points')
+        try:
+            solved=selected.point(args.s,args.t)
+            distances=[float(np.linalg.norm(solved-project(solved))) for project in selected.projectors]
+            result['selected_point']=dict(position=solved.tolist(),distances=distances,balance_error=abs(distances[0]-distances[1]),
+                native_solid_state=classify(solved),point_fingerprint=selected.signature,
+                solved_points=selected.solved_points,promotions=selected.classifier.promotions,rechecks=selected.classifier.rechecks,
+                scope='One fresh schema5 anchor; old schema4 points were not loaded; no surface fitting')
+            result['new_points']=selected.solved_points
+            result['scope']='Original normal interval inspection plus one fresh schema5 point; no surface fitting'
+        finally:
+            selected.save()
+        result['original_brep_identical']=_brep_digest(solid)==signature['solid_brep_sha256']
+    if args.support_recheck:
+        import inspect
+        from caelab_prep.reconstruction.cad.support_classification import SupportRayClassifier, CLASSIFICATION_METHOD
+        if not positive:
+            raise ValueError('There is no initial interval to recheck')
+        witness=anchor+positive[0]/2*direction
+        classifier=SupportRayClassifier(solid)
+        classifier.Perform(gp_Pnt(*map(float,witness)),1e-7)
+        result['selected_classification']=dict(method=CLASSIFICATION_METHOD,
+            class_sha256=hashlib.sha256(inspect.getsource(SupportRayClassifier).encode()).hexdigest(),
+            position=witness.tolist(),state=names.get(classifier.State(),'unknown'),evidence=classifier.last_evidence,
+            promotions=classifier.promotions,rechecks=classifier.rechecks)
+        result['original_brep_identical']=_brep_digest(solid)==signature['solid_brep_sha256']
     (args.output/'observations.json').write_text(json.dumps(result,indent=2)+'\n')
 
 
@@ -125,10 +159,14 @@ if __name__=='__main__':
     parser.add_argument('--t',type=float,required=True)
     parser.add_argument('--worker',action='store_true')
     parser.add_argument('--cross-check',action='store_true')
+    parser.add_argument('--support-recheck',action='store_true')
+    parser.add_argument('--solve-selected-point',action='store_true')
     args=parser.parse_args()
     if args.worker:worker(args)
     else:
         from inspect_partition_error_faces import run
         extra=['--s',args.s,'--t',args.t]
         if args.cross_check:extra.append('--cross-check')
+        if args.support_recheck:extra.append('--support-recheck')
+        if args.solve_selected_point:extra.append('--solve-selected-point')
         run(args,worker_script=__file__,worker_arguments=extra)

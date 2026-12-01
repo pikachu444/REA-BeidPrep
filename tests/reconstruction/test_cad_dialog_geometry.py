@@ -33,10 +33,12 @@ def host():
 @pytest.mark.parametrize("width,height", [(1024, 728), (1280, 720)])
 @pytest.mark.parametrize("font_scale", [1., 1.5])
 def test_cad_controls_and_feedback_are_scrollable_within_screen(
-    qt_widgets, monkeypatch, width, height, font_scale
+    qt_widgets, monkeypatch, request, width, height, font_scale
 ):
     parent = host()
     dialog = CadMeshingDialog(parent, enable_preview=False)
+    request.addfinalizer(parent.close)
+    request.addfinalizer(dialog.close)
     # Real widget/layout geometry under explicit screen bounds. The separate
     # platform probe uses real QScreen/DPI configurations; this is not Windows.
     area = QRect(40, 30, width, height)
@@ -48,7 +50,14 @@ def test_cad_controls_and_feedback_are_scrollable_within_screen(
     dialog.size.setValue(12.5)
     before = parent.session.document.tokens()
     dialog.show()
-    qt_widgets.processEvents()
+    # Native XCB/Windows mapping and activation are asynchronous. setFocus on
+    # an inactive window only records its future focus child; it does not make
+    # QApplication.focusWidget() belong to this dialog. Wait for the same
+    # active/exposed state a user establishes before typing.
+    dialog.raise_()
+    dialog.activateWindow()
+    assert QTest.qWaitForWindowExposed(dialog, 5000), 'The CAD dialog was not exposed.'
+    assert QTest.qWaitForWindowActive(dialog, 5000), 'The CAD dialog did not become active.'
     assert area.contains(dialog.frameGeometry())
 
     # Late result/warning growth must add scroll range, not enlarge the window.
@@ -69,6 +78,10 @@ def test_cad_controls_and_feedback_are_scrollable_within_screen(
                dialog.generate, dialog.cancel, dialog.adopt_button, dialog.save_button}
     seen = set()
     dialog.source.setFocus(Qt.FocusReason.TabFocusReason)
+    deadline = time.monotonic() + 2
+    while qt_widgets.focusWidget() is not dialog.source and time.monotonic() < deadline:
+        QTest.qWait(10)
+    assert qt_widgets.focusWidget() is dialog.source, 'The active dialog did not focus the CAD input.'
     for _ in range(120):
         qt_widgets.processEvents()
         focused = qt_widgets.focusWidget()

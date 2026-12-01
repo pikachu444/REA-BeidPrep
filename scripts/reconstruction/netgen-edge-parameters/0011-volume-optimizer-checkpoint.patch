@@ -1,0 +1,303 @@
+diff --git a/libsrc/meshing/CMakeLists.txt b/libsrc/meshing/CMakeLists.txt
+index ade62d5..83d56c1 100644
+--- a/libsrc/meshing/CMakeLists.txt
++++ b/libsrc/meshing/CMakeLists.txt
+@@ -10,7 +10,7 @@ target_sources(nglib PRIVATE
+         smoothing2.cpp smoothing3.cpp specials.cpp
+         topology.cpp validate.cpp bcfunctions.cpp   
+         parallelmesh.cpp  paralleltop.cpp  basegeom.cpp
+-        python_mesh.cpp surfacegeom.cpp
++        python_mesh.cpp volume_optimizer_archive.cpp surfacegeom.cpp
+         debugging.cpp fieldlines.cpp visual_interface.cpp
+         boundarylayer2d.cpp boundarylayer_interpolate.cpp
+ )
+diff --git a/libsrc/meshing/localh.cpp b/libsrc/meshing/localh.cpp
+index c3247c0..08efe63 100644
+--- a/libsrc/meshing/localh.cpp
++++ b/libsrc/meshing/localh.cpp
+@@ -87,7 +87,7 @@ namespace netgen
+ 
+   LocalH :: ~LocalH ()
+   {
+-    root->DeleteChilds();
++    if (root) root->DeleteChilds();
+     delete root;
+   }
+ 
+diff --git a/libsrc/meshing/localh.hpp b/libsrc/meshing/localh.hpp
+index ac22866..52dcd4e 100644
+--- a/libsrc/meshing/localh.hpp
++++ b/libsrc/meshing/localh.hpp
+@@ -79,7 +79,7 @@ namespace netgen
+   class LocalH 
+   {
+     ///
+-    GradingBox * root;
++    GradingBox * root = nullptr;
+     ///
+     double grading;
+     ///
+diff --git a/libsrc/meshing/meshclass.hpp b/libsrc/meshing/meshclass.hpp
+index cdb3533..80d4a3d 100644
+--- a/libsrc/meshing/meshclass.hpp
++++ b/libsrc/meshing/meshclass.hpp
+@@ -602,6 +602,16 @@ namespace netgen
+ 
+ 
+     DLL_HEADER void DoArchive (Archive & archive);
++
++    // REA optimizer checkpoints are a separate, pinned protocol. Legacy Mesh
++    // archives deliberately keep their existing layout and compatibility rules.
++    DLL_HEADER void CheckVolumeOptimizerState() const;
++    DLL_HEADER void DoVolumeOptimizerArchive(Archive & archive);
++    DLL_HEADER string ExportVolumeOptimizerState();
++    DLL_HEADER static shared_ptr<Mesh> ImportVolumeOptimizerState(const string & data);
++    const auto & LocalHSlots() const { return lochfunc; }
++    const auto & MaxHDomainValues() const { return maxhdomain; }
++
+     ///
+         DLL_HEADER void ImproveMesh (const MeshingParameters & mp, OPTIMIZEGOAL goal = OPT_QUALITY);
+ 
+diff --git a/libsrc/meshing/meshfunc.cpp b/libsrc/meshing/meshfunc.cpp
+index a3109bd..8599555 100644
+--- a/libsrc/meshing/meshfunc.cpp
++++ b/libsrc/meshing/meshfunc.cpp
+@@ -697,6 +697,9 @@ namespace netgen
+     //                            const CSGeometry * geometry)
+   {
+     static Timer t("OptimizeVolume"); RegionTimer reg(t);
++    std::unique_lock<std::mutex> state_lock(mesh3d.MajorMutex(), std::try_to_lock);
++    if (!state_lock.owns_lock())
++      throw Exception("Mesh is busy; cannot start volume optimization");
+   #ifndef EMSCRIPTEN
+     RegionTaskManager rtm(mp.parallel_meshing ? mp.nthreads : 0);
+   #endif // EMSCRIPTEN
+diff --git a/libsrc/meshing/python_mesh.cpp b/libsrc/meshing/python_mesh.cpp
+index b28121d..2b72681 100644
+--- a/libsrc/meshing/python_mesh.cpp
++++ b/libsrc/meshing/python_mesh.cpp
+@@ -58,6 +58,7 @@ DLL_HEADER void ExportNetgenMeshing(py::module &m)
+ {
+   py::register_exception<NgException>(m, "NgException");
+   m.attr("_netgen_executable_started") = py::cast(netgen::netgen_executable_started);
++  m.def("VolumeOptimizerStateVersion", []() { return 1; });
+   string script;
+   const char ** hcp = ngscript;
+   while (*hcp)
+@@ -337,6 +338,8 @@ DLL_HEADER void ExportNetgenMeshing(py::module &m)
+ 
+   py::class_<MeshPoint /* ,py::bases<Point<3>> */ >(m, "MeshPoint")
+     .def(py::init<Point<3>>())
++    .def(py::init<Point<3>,int>(), py::arg("p"), py::arg("layer"))
++    .def_property_readonly("layer", &MeshPoint::GetLayer)
+     .def("__str__", &ToString<MeshPoint>)
+     .def("__repr__", &ToString<MeshPoint>)
+     .def_property_readonly("p", [](const MeshPoint & self)
+@@ -1700,6 +1703,49 @@ py::arg("point_tolerance") = -1.)
+             else mp.optsteps3d = 5;
+             OptimizeVolume (mp, self);
+           }, py::arg("mp"), py::call_guard<py::gil_scoped_release>())
++    .def("ExportVolumeOptimizerState", [](Mesh & self)
++         { return py::bytes(self.ExportVolumeOptimizerState()); },
++         "Export a quiescent serial linear Tet4 optimizer state; not a live stack checkpoint.")
++    .def_static("ImportVolumeOptimizerState", [](py::bytes data)
++         { return Mesh::ImportVolumeOptimizerState(py::cast<string>(data)); })
++    .def("VolumeOptimizerStateInfo", [](Mesh & self)
++         {
++           std::unique_lock<std::mutex> state_lock(self.MajorMutex(), std::try_to_lock);
++           if (!state_lock.owns_lock()) throw Exception("Mesh is busy; cannot inspect optimizer state");
++           self.CheckVolumeOptimizerState();
++           py::dict result;
++           result["schema"] = 1;
++           result["points"] = self.GetNP();
++           result["volume_elements"] = self.GetNE();
++           result["surface_elements"] = self.GetNSE();
++           result["domains"] = self.GetNDomains();
++           result["global_h"] = self.GetGlobalH();
++           result["minimal_h"] = self.GetMinimalH();
++           py::list slots, caps, locks;
++           std::map<const LocalH*,int> aliases;
++           for (const auto & lh : self.LocalHSlots())
++             if (!lh) slots.append(py::none());
++             else {
++               auto [it, inserted] = aliases.emplace(lh.get(), aliases.size());
++               slots.append(it->second);
++             }
++           for (double h : self.MaxHDomainValues()) caps.append(h);
++           for (auto pi : self.LockedPoints()) locks.append(pi.Nr1());
++           result["local_h_slots"] = slots;
++           result["max_h_domain"] = caps;
++           result["locked_points"] = locks;
++           result["geometry_type"] = int(self.geomtype);
++           result["task_threads"] = TaskManager::GetNumThreads();
++           return result;
++         })
++    .def("SetGlobalH", &Mesh::SetGlobalH)
++    .def("SetMinimalH", &Mesh::SetMinimalH)
++    .def("AddLockedPoint", &Mesh::AddLockedPoint)
++    .def("GetH", [](const Mesh & self, const Point<3> & p, int layer) {
++          if (layer < 1 || (self.LocalHSlots().Size() != 1 && layer > self.LocalHSlots().Size()))
++            throw Exception("Invalid local size layer");
++          return self.GetH(p, layer);
++         }, py::arg("p"), py::arg("layer")=1)
+     .def("SetLocalH",[](Mesh& self, shared_ptr<LocalH> localh, int layer)
+          {
+            self.SetLocalH(localh, layer);
+diff --git a/libsrc/meshing/volume_optimizer_archive.cpp b/libsrc/meshing/volume_optimizer_archive.cpp
+new file mode 100644
+index 0000000..edbbe3f
+--- /dev/null
++++ b/libsrc/meshing/volume_optimizer_archive.cpp
+@@ -0,0 +1,152 @@
++// SPDX-License-Identifier: LGPL-2.1-only
++// Independent REA extension for the pinned 96e5682 Netgen optimizer layout.
++#include <mystdlib.h>
++#include "meshing.hpp"
++#include <zlib.h>
++#include <cstdint>
++#include <cstring>
++#include <sstream>
++
++namespace netgen
++{
++namespace
++{
++  // This protocol is NOT Mesh pickle/vol. Pin the *new* archive's layout rather
++  // than changing the process-wide library version or legacy archive checks.
++  template <class Base> class OptimizerArchive : public Base
++  {
++  public:
++    template <class T> explicit OptimizerArchive(T stream) : Base(std::move(stream))
++    { this->version_map["netgen"] = "v6.2.2608"; }
++  };
++
++  string Header()
++  {
++    uint32_t endian = 1;
++    return string("REA-NG-OPT1:96e5682f6ea43ba77ba3bb2ae4bb4bd1791f506e:")
++      + ToString(sizeof(size_t)) + ":" + ToString(sizeof(int)) + ":"
++      + ToString(sizeof(double)) + ":" + ToString(PointIndex::BASE) + ":"
++      + ToString(int(*reinterpret_cast<unsigned char*>(&endian))) + "\n";
++  }
++
++  uint32_t Checksum(const string & value)
++  {
++    uLong crc = crc32(0, nullptr, 0);
++    for(size_t start=0; start<value.size(); start+=65536)
++      crc = crc32(crc, reinterpret_cast<const Bytef*>(value.data()+start),
++                  uInt(min(size_t(65536), value.size()-start)));
++    return uint32_t(crc);
++  }
++}
++
++void Mesh::CheckVolumeOptimizerState() const
++{
++#ifdef PARALLEL
++  throw Exception("Optimizer checkpoint v1 does not support MPI builds");
++#endif
++  if (comm.Size() != 1 || TaskManager::GetNumThreads() != 1)
++    throw Exception("Optimizer checkpoint v1 requires a serial task manager");
++  if (dimension != 3 || !volelements.Size())
++    throw Exception("Optimizer checkpoint v1 requires a 3D Tet4 volume mesh");
++  if (curvedelems->IsHighOrder() || curvedelems->GetOrder() != 1 ||
++      hpelements || coarsemesh || hp_volinfo.Size() || hp_surfinfo.Size() || hp_seginfo.Size() ||
++      (bisectioninfo.mtets && bisectioninfo.mtets->Size()) ||
++      (bisectioninfo.mprisms && bisectioninfo.mprisms->Size()) ||
++      (bisectioninfo.mids && bisectioninfo.mids->Size()) ||
++      (bisectioninfo.mtris && bisectioninfo.mtris->Size()) ||
++      (bisectioninfo.mquads && bisectioninfo.mquads->Size()) || level_nv.Size() > 1 ||
++      mlparentelement.Size() || mlparentsurfaceelement.Size())
++    throw Exception("Optimizer checkpoint v1 does not support hp/refinement state");
++  for (const auto & parents : mlbetweennodes)
++    if (parents[0].IsValid() || parents[1].IsValid())
++      throw Exception("Optimizer checkpoint v1 does not support refinement ancestry");
++  if (userdata_int.Size() || userdata_double.Size() || pointcurves.Size())
++    throw Exception("Optimizer checkpoint v1 does not support attached user data/curves");
++  if (!isfinite(hglob) || hglob <= 0 || !isfinite(hmin) || hmin < 0 || !lochfunc.Size())
++    throw Exception("Invalid optimizer global size state");
++  for (double h : maxhdomain)
++    if (!isfinite(h) || h <= 0) throw Exception("Invalid domain size limit");
++  for (auto pi : points.Range()) {
++    const auto & p = points[pi];
++    if (p.GetLayer() < 1 || (lochfunc.Size() != 1 && p.GetLayer() > lochfunc.Size()))
++      throw Exception("Point layer is outside the local size slots");
++    for(int j=0;j<3;j++) if (!isfinite(p[j])) throw Exception("Nonfinite mesh point");
++    if (!isfinite(GetH(pi)) || GetH(pi) <= 0) throw Exception("Invalid local mesh size");
++  }
++  for (auto pi : lockedpoints)
++    if (!points.Range().Contains(pi)) throw Exception("Invalid locked point");
++  for (const auto & el : volelements)
++    if (el.GetType() != TET || el.IsDeleted() || el.IsCurved())
++      throw Exception("Optimizer checkpoint v1 only supports live linear Tet4 elements");
++  for (const auto & el : surfelements)
++    if (el.GetType() != TRIG || el.IsDeleted() || el.IsCurved())
++      throw Exception("Optimizer checkpoint v1 only supports live linear Tri3 surfaces");
++  for (const auto & seg : segments)
++    if (seg.GetType() != SEGMENT)
++      throw Exception("Optimizer checkpoint v1 only supports linear segments");
++}
++
++void Mesh::DoVolumeOptimizerArchive(Archive & ar)
++{
++  if (ar.Output()) CheckVolumeOptimizerState();
++  DoArchive(ar);
++  // Array/shared_ptr archive preserves every layer slot, including gaps/nulls
++  // and aliases. LocalH::DoArchive preserves the actual grading-box graph.
++  ar & lochfunc & hglob & hmin & maxhdomain & lockedpoints & geomtype;
++  ar & openelements & opensegments & opensegment_faces;
++  ar & level_nv & mlbetweennodes & mlparentelement & mlparentsurfaceelement;
++  if (ar.Input()) {
++    CheckVolumeOptimizerState();
++    // Legacy DoArchive reconstructs point types before lockedpoints is read.
++    CalcSurfacesOfNode();
++  }
++}
++
++string Mesh::ExportVolumeOptimizerState()
++{
++  // The caller owns the mesh exclusively at a completed native-call boundary.
++  // The lock also excludes entry points using MajorMutex, including OptimizeVolume.
++  std::unique_lock<std::mutex> lock(majormutex, std::try_to_lock);
++  if (!lock.owns_lock()) throw Exception("Mesh is busy; no checkpoint was written");
++  auto stream = make_shared<std::ostringstream>(std::ios::binary);
++  {
++    OptimizerArchive<BinaryOutArchive> ar{shared_ptr<std::ostream>(stream)};
++    DoVolumeOptimizerArchive(ar);
++    ar.FlushBuffer();
++  }
++  auto payload = stream->str();
++  auto length = uint64_t(payload.size());
++  auto crc = Checksum(payload);
++  string result = Header();
++  result.append(reinterpret_cast<const char*>(&length), sizeof(length));
++  result.append(reinterpret_cast<const char*>(&crc), sizeof(crc));
++  result += payload;
++  return result;
++}
++
++shared_ptr<Mesh> Mesh::ImportVolumeOptimizerState(const string & data)
++{
++  auto header = Header();
++  size_t start = header.size()+sizeof(uint64_t)+sizeof(uint32_t);
++  if (data.size() < start || data.compare(0, header.size(), header) != 0)
++    throw Exception("Unsupported optimizer state version/source/ABI");
++  uint64_t length;
++  uint32_t crc;
++  memcpy(&length, data.data()+header.size(), sizeof(length));
++  memcpy(&crc, data.data()+header.size()+sizeof(length), sizeof(crc));
++  if (length != data.size()-start) throw Exception("Incomplete optimizer state");
++  auto payload = data.substr(start);
++  if (Checksum(payload) != crc) throw Exception("Corrupt optimizer state");
++  // The product envelope also verifies SHA256 and exact loaded runtime hashes
++  // BEFORE decoding. Like native Mesh archives this is a trusted local format,
++  // not a deserializer for arbitrary third-party bytes.
++  auto stream = make_shared<std::istringstream>(payload, std::ios::binary);
++  stream->exceptions(std::ios::badbit | std::ios::failbit);
++  auto mesh = make_shared<Mesh>();
++  OptimizerArchive<BinaryInArchive> ar{shared_ptr<std::istream>(stream)};
++  mesh->DoVolumeOptimizerArchive(ar);
++  if (size_t(stream->tellg()) != payload.size())
++    throw Exception("Trailing optimizer state data");
++  return mesh;
++}
++}

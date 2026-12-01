@@ -1396,5 +1396,126 @@
         ]
       }
     }
+  },
+  "midsurface-left-boundary-region-selected-01": {
+    "raw_directory": "midsurface-left-boundary-region-selected-01",
+    "execution": {
+      "status": "completed",
+      "returncode": 0,
+      "seconds": 42.223521829000674,
+      "peak_tree_rss_bytes": 174407680
+    },
+    "observed": {
+      "status": "support_unaccepted",
+      "new_points": 70,
+      "initial_points": 0,
+      "reused_points": 0,
+      "source_domain": [
+        0.0,
+        0.03125,
+        0.0,
+        0.125
+      ],
+      "grid": [
+        14,
+        5
+      ],
+      "support_audit": {
+        "interior": {
+          "samples": 441,
+          "maximum_balance_error": 0.002085659081961899,
+          "above_tolerance": 344,
+          "outside_count": 0
+        },
+        "boundary": {
+          "samples": 404,
+          "maximum_balance_error": 0.0019642337904116625,
+          "above_tolerance": 189,
+          "outside_count": 0
+        },
+        "local_cells": {
+          "samples": 208,
+          "maximum_balance_error": 0.0016124076711316881,
+          "above_tolerance": 134,
+          "outside_count": 0
+        }
+      },
+      "distance_method": "native_plus_parametric_boundaries",
+      "scope": "Local first left boundary region only; not the whole original face or duct",
+      "solid_classification_method": "native_out_with_oriented_support_rays",
+      "classification_rechecks": 18,
+      "classification_promotions": 13,
+      "original_brep_identical": true,
+      "seconds": 41.79344719099754
+    }
+  },
+  "midsurface-left-boundary-region-selected-02": {
+    "raw_directory": "midsurface-left-boundary-region-selected-02",
+    "execution": {
+      "status": "completed",
+      "returncode": 0,
+      "seconds": 55.15503903399804,
+      "peak_tree_rss_bytes": 175538176
+    },
+    "observed": {
+      "status": "support_unaccepted",
+      "new_points": 83,
+      "initial_points": 70,
+      "reused_points": 70,
+      "source_domain": [
+        0.0,
+        0.03125,
+        0.0,
+        0.125
+      ],
+      "grid": [
+        17,
+        9
+      ],
+      "support_audit": {
+        "interior": {
+          "samples": 441,
+          "maximum_balance_error": 0.00044264507807734166,
+          "above_tolerance": 40,
+          "outside_count": 0
+        },
+        "boundary": {
+          "samples": 404,
+          "maximum_balance_error": 0.0011805575606064211,
+          "above_tolerance": 26,
+          "outside_count": 0
+        },
+        "local_cells": {
+          "samples": 512,
+          "maximum_balance_error": 0.001181469140504987,
+          "above_tolerance": 41,
+          "outside_count": 0
+        }
+      },
+      "distance_method": "native_plus_parametric_boundaries",
+      "scope": "Local first left boundary region only; not the whole original face or duct",
+      "solid_classification_method": "native_out_with_oriented_support_rays",
+      "classification_rechecks": 16,
+      "classification_promotions": 14,
+      "original_brep_identical": true,
+      "seconds": 54.70198602999881
+    },
+    "refinement": {
+      "added_s": [
+        0.000375,
+        0.011208333333333334,
+        0.026041666666666664
+      ],
+      "added_t": [
+        0.005208333333333333,
+        0.020833333333333332,
+        0.046875,
+        0.09375
+      ],
+      "observed_failed_positions": 667,
+      "representative_count": 52,
+      "axis_probes": 191,
+      "final_full_audit_retained": true
+    }
   }
 }
