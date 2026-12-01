@@ -78,6 +78,22 @@ def test_portable_restore_renders_after_old_host_is_deleted(observation, tmp_pat
     assert "--render-only" in restored["render_command"]
 
 
+def test_custom_campaign_does_not_invent_nine_option_requirements(observation, tmp_path):
+    _, work, manifest = observation
+    payload = json.loads(manifest.read_text())
+    payload["models"][0]["expected_methods"] = ["source", "tri", "tet", "hybrid_assembly"]
+    write(manifest, payload)
+    archive = tmp_path / "assembly.zip"
+    result = checkpoint.pack(archive, works=[("surface", work)], manifests=[manifest])
+    assert result["missing_cases"] == [{"model": "part", "method": "tet"},
+                                       {"model": "part", "method": "hybrid_assembly"}]
+    assert result["expected_case_count"] == 4
+    restored = checkpoint.restore(archive, tmp_path / "assembly-restored")
+    assert restored["render_command"] is None
+    assert restored["summary"]["render_profile"] == "custom"
+    assert (tmp_path / "assembly-restored/render/work/surface/part--tri.npz").is_file()
+
+
 def test_timeouts_are_complete_but_worker_partial_results_are_not(observation, tmp_path):
     _, work, manifest = observation
     for method, values in {

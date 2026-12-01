@@ -185,13 +185,28 @@ def path_aliases(value, original_members):
 
 
 def plan(cases, models, *, surface_methods=SURFACE_METHODS, hex_methods=HEX_METHODS):
-    ids = sorted({row["id"] for row in models if row.get("recommended", True) is not False})
+    default_methods = (*surface_methods, *hex_methods)
+    requirements = {}
+    for row in models:
+        if row.get("recommended", True) is False:
+            continue
+        methods = row.get("expected_methods", default_methods)
+        if (not isinstance(methods, (tuple, list)) or not methods
+                or any(not isinstance(method, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", method) for method in methods)
+                or len(set(methods)) != len(methods)):
+            raise ValueError(f"Invalid expected_methods for {row['id']}")
+        required = tuple(methods)
+        if row["id"] in requirements and requirements[row["id"]] != required:
+            raise ValueError(f"Conflicting expected_methods for {row['id']}; use separate campaign archives.")
+        requirements[row["id"]] = required
     completed = {(row["model"], row["method"]) for row in cases if row["state"] == "complete"}
-    missing = [{"model": model, "method": method} for model in ids
-               for method in (*surface_methods, *hex_methods) if (model, method) not in completed]
+    missing = [{"model": model, "method": method} for model, methods in sorted(requirements.items())
+               for method in methods if (model, method) not in completed]
     return {"observations": len(cases), "states": dict(Counter(row["state"] for row in cases)),
             "completed_statuses": dict(Counter(row["status"] for row in cases if row["state"] == "complete")),
             "missing_cases": missing,
+            "expected_case_count": sum(map(len, requirements.values())),
+            "render_profile": "complex_options" if all(methods == default_methods for methods in requirements.values()) else "custom",
             "note": "Failures and timeouts are completed observations, not automatically scheduled retries. Different batches retain their own code/runtime provenance."}
 
 
@@ -353,7 +368,7 @@ def restore(archive, destination, *, max_bytes=1024**3):
             target.write_bytes(json_bytes(rows))
         surface = [root for root in metadata["roots"] if root["kind"] == "surface"]
         command = None
-        if surface:
+        if surface and metadata["summary"].get("render_profile", "complex_options") == "complex_options":
             argv = ["python", "scripts/reconstruction/complex_mesh_comparison.py"]
             for member in metadata["manifests"]:
                 argv += ["--manifest", str(destination / "render" / member)]
@@ -369,7 +384,7 @@ def restore(archive, destination, *, max_bytes=1024**3):
         recovery = {"schema": SCHEMA, "summary": metadata["summary"], "cases": metadata["cases"],
                     "render_command": command, "original_files": "original/",
                     "render_only_files": "render/", "inputs_included": metadata["inputs_included"],
-                    "instruction": "Do not run mesh workers in original/ or render/. Use a new batch for missing cases; keep old measurements unchanged and add the new batch when rendering."}
+                    "instruction": "Do not run mesh workers in original/ or render/. Use a new batch for missing cases; keep old measurements unchanged and add the new batch when rendering. Custom campaigns must use their own render-only entry point; a standard nine-option report is not inferred."}
         (stage / "checkpoint.json").write_bytes(json_bytes(metadata))
         (stage / "recovery.json").write_bytes(json_bytes(recovery))
         os.rename(stage, destination)
