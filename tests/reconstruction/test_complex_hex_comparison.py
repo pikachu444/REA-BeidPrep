@@ -284,8 +284,17 @@ def test_child_is_reaped_when_worker_parent_has_already_exited(worker_script, tm
                     pass
 
 
-@pytest.mark.parametrize("changed", ["wall_timeout", "rss_limit", "python", "script"])
+@pytest.mark.parametrize("changed", ["wall_timeout", "rss_limit", "python", "script", "backend"])
 def test_cached_result_refuses_changed_execution_settings(worker_script, tmp_path, monkeypatch, changed):
+    code_root = tmp_path / "product-code"
+    backend = code_root / "src/caelab_prep/adapters/gmsh_backend.py"
+    backend.parent.mkdir(parents=True)
+    backend.write_text("QUALITY_FLOOR = 0.025\n", encoding="utf-8")
+    helpers = code_root / "scripts/reconstruction"
+    helpers.mkdir(parents=True)
+    for name in ("complex_mesh_geometry_metrics.py", "complex_mesh_comparison.py"):
+        (helpers / name).write_text("# Unchanged comparison helper\n", encoding="utf-8")
+    monkeypatch.setattr(comparison, "REPO", code_root)
     source = tmp_path / "unchanged.step"
     source.write_text("Same input for each execution policy", encoding="utf-8")
     model = {"id": "unchanged", "path": str(source)}
@@ -339,6 +348,10 @@ def test_cached_result_refuses_changed_execution_settings(worker_script, tmp_pat
         worker_script.write_text(
             worker_script.read_text() + "\n# Changed worker implementation\n", encoding="utf-8"
         )
+    elif changed == "backend":
+        runner_before = worker_script.read_bytes()
+        backend.write_text("QUALITY_FLOOR = 0.15\n", encoding="utf-8")
+        assert worker_script.read_bytes() == runner_before
     else:
         option, replacement = {
             "wall_timeout": ("--timeout", "7"),

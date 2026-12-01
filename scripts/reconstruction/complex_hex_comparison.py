@@ -13,6 +13,7 @@ import argparse
 from collections import Counter
 import json
 import hashlib
+from functools import cached_property
 import platform
 from datetime import datetime, timezone
 import os
@@ -49,6 +50,57 @@ FAMILIES = {
     6: ("wedges", 6),
     7: ("pyramids", 5),
 }
+
+# Query the selected worker interpreter, not the driver's Python environment.
+# Imports and library fingerprints happen before timed meshing processes start.
+RUNTIME_PROBE = r"""
+import hashlib, importlib, json, os, platform, sys
+from pathlib import Path
+import gmsh, numpy
+try:
+    numpy_native = importlib.import_module('numpy._core._multiarray_umath')
+except ImportError:
+    numpy_native = importlib.import_module('numpy.core._multiarray_umath')
+def identity(path):
+    path = Path(path).resolve()
+    with path.open('rb') as stream:
+        digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+    return {'path': str(path), 'content': digest}
+gmsh.initialize(readConfigFiles=False, interruptible=False)
+try:
+    engine = {key: gmsh.option.getString('General.' + key) for key in ('Version', 'BuildInfo')}
+    names = [gmsh.option.getString('General.' + key) for key in ('OptionsFileName', 'SessionFileName')]
+finally:
+    gmsh.finalize()
+directories = {Path.home(), Path.cwd()}
+for key in ('GMSH_HOME', 'XDG_CONFIG_HOME', 'APPDATA', 'USERPROFILE'):
+    if os.environ.get(key):
+        root = Path(os.environ[key])
+        directories.update((root, root / 'gmsh'))
+configs = sorted({str((directory / name).resolve()) for directory in directories for name in names})
+print(json.dumps({'python': identity(sys.executable), 'version': sys.version,
+    'prefix': sys.prefix, 'platform': platform.platform(),
+    'numpy_version': numpy.__version__, 'numpy_module': identity(numpy.__file__),
+    'numpy_native': identity(numpy_native.__file__),
+    'gmsh_wrapper': identity(gmsh.__file__), 'gmsh_library': identity(gmsh.libpath),
+    'gmsh_engine': engine,
+    'gmsh_configurations': {path: identity(path)['content'] if Path(path).is_file() else None for path in configs}}))
+"""
+
+
+def product_code_identity():
+    """Conservative content stamp, including dirty/new product Python sources."""
+    paths = list((REPO / "src" / "caelab_prep").rglob("*.py"))
+    paths.extend(
+        REPO / "scripts" / "reconstruction" / name
+        for name in ("complex_mesh_geometry_metrics.py", "complex_mesh_comparison.py")
+    )
+    digest = hashlib.sha256()
+    for path in sorted(paths):
+        digest.update(path.relative_to(REPO).as_posix().encode() + b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
 
 
 def write_json(path, value):
@@ -454,13 +506,99 @@ class IsolatedHexRunner:
         )
         self.worker_script = Path(worker_script or __file__).resolve()
 
+    @staticmethod
+    def worker_environment():
+        env = os.environ.copy()
+        env.update(
+            {
+                key: "1"
+                for key in (
+                    "OMP_NUM_THREADS",
+                    "OPENBLAS_NUM_THREADS",
+                    "MKL_NUM_THREADS",
+                    "NUMEXPR_NUM_THREADS",
+                )
+            }
+        )
+        env["PYTHONPATH"] = os.pathsep.join(
+            [str(REPO / "src"), env.get("PYTHONPATH", "")]
+        )
+        return env
+
+    @cached_property
+    def runtime_context(self):
+        try:
+            probe = subprocess.run(
+                [self.python_executable, "-c", RUNTIME_PROBE],
+                env=self.worker_environment(),
+                capture_output=True,
+                text=True,
+                encoding="utf8",
+                errors="replace",
+                timeout=20,
+                check=True,
+            )
+            return json.loads(probe.stdout)
+        except (OSError, subprocess.SubprocessError, ValueError) as exc:
+            details = getattr(exc, "stderr", "") or str(exc)
+            raise ValueError(
+                "Input/settings changed or worker runtime unavailable; cannot inspect "
+                f"selected Python {self.python_executable}: {details[-2000:]}"
+            ) from exc
+
     @property
     def execution_settings(self):
+        import psutil
+
+        env = self.worker_environment()
+        names = {
+            "PATH",
+            "PYTHONPATH",
+            "PYTHONHOME",
+            "PYTHONUSERBASE",
+            "PYTHONNOUSERSITE",
+            "VIRTUAL_ENV",
+            "CONDA_PREFIX",
+            "LD_LIBRARY_PATH",
+            "LD_PRELOAD",
+            "DYLD_LIBRARY_PATH",
+            "DYLD_FALLBACK_LIBRARY_PATH",
+            "DYLD_INSERT_LIBRARIES",
+            "HOME",
+            "USERPROFILE",
+            "APPDATA",
+            "XDG_CONFIG_HOME",
+        }
+        names.update(
+            key
+            for key in env
+            if key.startswith(
+                (
+                    "GMSH_",
+                    "OMP_",
+                    "OPENBLAS_",
+                    "MKL_",
+                    "NUMEXPR_",
+                    "VECLIB_",
+                    "BLIS_",
+                    "NPY_",
+                )
+            )
+        )
+        environment_identity = hashlib.sha256(
+            json.dumps(
+                {key: env.get(key) for key in sorted(names)}, sort_keys=True
+            ).encode()
+        ).hexdigest()
         return {
             "wall_timeout_seconds": self.wall_timeout,
             "rss_limit_gib": self.rss_limit_gib,
             "worker_python": self.python_executable,
             "worker_script_identity": input_identity(self.worker_script),
+            "product_code_identity": product_code_identity(),
+            "runtime_context": self.runtime_context,
+            "environment_identity": environment_identity,
+            "rss_monitor_version": psutil.__version__,
             "threads_per_case": 1,
             "rss_sample_interval_seconds": 0.1,
         }
@@ -494,21 +632,7 @@ class IsolatedHexRunner:
         directory = Path(directory).resolve()
         directory.mkdir(parents=True, exist_ok=False)
         write_json(directory / "request.json", request)
-        env = os.environ.copy()
-        env.update(
-            {
-                key: "1"
-                for key in (
-                    "OMP_NUM_THREADS",
-                    "OPENBLAS_NUM_THREADS",
-                    "MKL_NUM_THREADS",
-                    "NUMEXPR_NUM_THREADS",
-                )
-            }
-        )
-        env["PYTHONPATH"] = os.pathsep.join(
-            [str(REPO / "src"), env.get("PYTHONPATH", "")]
-        )
+        env = self.worker_environment()
         started = time.monotonic()
         peak_rss, timeout, resource_limit = 0, False, False
         with (directory / "worker.log").open("w", encoding="utf8") as log:
@@ -735,12 +859,17 @@ def main():
     for model in models:
         identity = input_identity(source_path(model))
         for method in methods:
+            settings = runner.execution_settings
+            if settings != run_policy["execution_settings"]:
+                raise ValueError(
+                    "Input/settings changed during the run; use a new work directory."
+                )
             request = {
                 "model": model,
                 "method": method,
                 "api_timeout": args.api_timeout,
                 "input_identity": identity,
-                "execution_settings": runner.execution_settings,
+                "execution_settings": settings,
             }
             directory = root / model["id"] / method
             if (directory / "result.json").is_file():
