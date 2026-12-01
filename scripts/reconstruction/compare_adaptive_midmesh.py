@@ -8,6 +8,8 @@ import resource
 import time
 import hashlib
 import inspect
+import platform
+from importlib import import_module
 
 import numpy as np
 
@@ -58,6 +60,16 @@ def run(args):
                            (NativeMedialOracle, NormalMedialSolver, first_distance_root, OriginalTrimGrid,
                             ConfirmedSolidClassifier, CachedFaceDistance, ParametricFaceDistance,
                             ParametricBoundaryProjector, SurfaceProjectionCandidates)).encode()).hexdigest())
+    # Include helper functions and import/runtime behavior, not only the public
+    # classes. A changed normal, trim chain or ray solver invalidates old roots.
+    point_modules = ('normal_medial', 'trimmed_grid', 'solid_classification',
+                     'cached_face_distance', 'parametric_face_distance',
+                     'midsurface', 'rays', 'face_groups', 'io')
+    fingerprint.update(schema=2,
+        dependencies={name: hashlib.sha256(inspect.getsource(import_module(
+            'caelab_prep.reconstruction.cad.'+name)).encode()).hexdigest() for name in point_modules},
+        runtime={'python': platform.python_version(), 'pythonocc': import_module('OCC').VERSION,
+                 'numpy': np.__version__, 'scipy': import_module('scipy').__version__})
     save('point-fingerprint.json', fingerprint)
     if args.resume_points:
         previous = Path(args.resume_points)
@@ -89,8 +101,27 @@ def run(args):
                                    boundary_tolerance=args.tolerance*.75, check=check)
     else:
         mesher = AdaptiveMidmesh(point_function, oracle.error, tolerance=args.tolerance*.75, check=check)
+    from caelab_prep.reconstruction.cad.adaptive_mesh_checkpoint import AdaptiveMeshCheckpoint
+    modules = ('adaptive_midmesh', 'adaptive_medial_patches', 'adaptive_mesh_checkpoint',
+               'medial_transition_chart', 'medial_feature_seeds', 'interior_ball_classifier')
+    mesh_fingerprint = dict(points=fingerprint,
+        options={name: getattr(args, name) for name in ('tolerance', 'divisions', 'cubic_patches',
+                   'transition_face', 'feature_seeds', 'cached_containment')},
+        algorithm=hashlib.sha256((inspect.getsource(run)+'\n'+''.join(inspect.getsource(
+            import_module('caelab_prep.reconstruction.cad.'+name)) for name in modules)).encode()).hexdigest())
+    if args.resume_mesh:
+        auxiliary = AdaptiveMeshCheckpoint.restore(mesher, Path(args.resume_mesh)/'mesh-state.npz', mesh_fingerprint)
+        if transition is not None:
+            transition.rows.update({float(t): float(s) for t, s in auxiliary['transition_rows']})
+    def save_work():
+        save_points()
+        AdaptiveMeshCheckpoint.save(mesher, folder/'mesh-state.npz', mesh_fingerprint,
+            auxiliary={'transition_rows': [] if transition is None else sorted(transition.rows.items())})
+        if transition is not None:
+            save('transition-rows.json', sorted(transition.rows.items()))
+    cache_writer = save_work
     u_parameters = v_parameters = None
-    if args.feature_seeds:
+    if args.feature_seeds and not args.resume_mesh:
         from caelab_prep.reconstruction.cad.medial_feature_seeds import feature_seed_axes
         (u_parameters, v_parameters), seed_records = feature_seed_axes(oracle, point_function, args.divisions)
         save('feature-seeds.json', dict(u=u_parameters.tolist(), v=v_parameters.tolist(), transitions=seed_records))
@@ -103,15 +134,13 @@ def run(args):
             selected = np.argsort(mesher.current_errors)[-12:][::-1]
             save('worst-patches.json', [dict(error=float(mesher.current_errors[i]),
                 **mesher.audit_records[mesher.current_triangles[i]]) for i in selected])
-        save_points()
+        save_work()
     try:
         result = mesher.generate(divisions=args.divisions, max_rounds=args.rounds,
                                 max_triangles=args.max_triangles, progress=progress,
                                 u_parameters=u_parameters, v_parameters=v_parameters)
     finally:
-        save_points()
-        if transition is not None:
-            save('transition-rows.json', sorted(transition.rows.items()))
+        save_work()
     coefficients = mesher.coefficients(result) if args.cubic_patches else None
     np.savez_compressed(folder/'midmesh.npz', parameters=result.parameters, points=result.points,
                         triangles=result.triangles, thickness=result.thickness, errors=result.errors,
@@ -273,6 +302,7 @@ if __name__ == '__main__':
     parser.add_argument('--cached-containment', action='store_true')
     parser.add_argument('--parametric-boundaries', action='store_true')
     parser.add_argument('--resume-points')
+    parser.add_argument('--resume-mesh', help='Folder containing a compatible mesh-state.npz')
     parser.add_argument('--transition-face', type=int)
     parser.add_argument('--feature-seeds', action='store_true')
     run(parser.parse_args())

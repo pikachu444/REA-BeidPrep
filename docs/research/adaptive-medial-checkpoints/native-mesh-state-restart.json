@@ -1,0 +1,164 @@
+{
+  "array_equal": {
+    "parameters": true,
+    "points": true,
+    "triangles": true,
+    "thickness": true,
+    "errors": true,
+    "coefficients": true
+  },
+  "brep_bytes_equal": true,
+  "point_identity": {
+    "source_sha256": "3a266081eaeeabb5c42b96eedd2005396bae13936136a673de034cc1fba85602",
+    "face": 4,
+    "groups": [
+      "4",
+      "5"
+    ],
+    "cached": true,
+    "parametric_boundaries": true,
+    "algorithm": "7ab9f357c8d08415c47ef2530591982d7a66cb7c34e0ee2b1adaa5fc4317857b",
+    "schema": 2,
+    "dependencies": {
+      "normal_medial": "c957685d154477daf9db91a77e3aa4a27347b57388443e5cc9f51837590d9dc8",
+      "trimmed_grid": "0fb696d0754f589241f039abfcec324a78936c930542ea1abafe3515f9bbe616",
+      "solid_classification": "27f2b30255aad3456c85a4ebddf5b5b70ba588c96e2da3915dbb10513aab6204",
+      "cached_face_distance": "b60bd1fc777d44aaaa4d4fd4b969b0a32bee04bfd08c64f76c7918430540b4c0",
+      "parametric_face_distance": "318a2d59d1c24cb3103f76333e0ae7d69d9e55cf12b1f4d03b4bc073fbf68266",
+      "midsurface": "cfb565df7e7250ea9ff299e14569f584c4639acf422e04e8e30f2eca397243bd",
+      "rays": "da12fb59f9f75a201ec36c9c2bd908740f59a0ec734d09cd6ae517ff3666b97d",
+      "face_groups": "2b26849dc51c9689a1c306ddeaec26eae47fa3e5228eb732f3a16a78b8a2047c",
+      "io": "e28e8c706d49aeb967d19ef34d9bdca71ccd2a17688b810739cbaf4d38781fbd"
+    },
+    "runtime": {
+      "python": "3.10.22",
+      "pythonocc": "7.7.2",
+      "numpy": "1.26.4",
+      "scipy": "1.11.4"
+    }
+  },
+  "first": {
+    "converged": true,
+    "tolerance": 0.0001,
+    "refinement_tolerance": 7.500000000000001e-05,
+    "nodes": 9,
+    "triangles": 8,
+    "maximum_interpolation_error": 8.37979394235408e-15,
+    "history": [
+      {
+        "round": 0,
+        "nodes": 9,
+        "triangles": 8,
+        "failed": 0,
+        "maximum_error": 8.37979394235408e-15
+      }
+    ],
+    "representation": "cubic_C0_patches",
+    "distance_representation": "original_surface_pcurves",
+    "parameter_area": 1.0,
+    "reversed_parameter_triangles": 0,
+    "internal_free_edges": 0,
+    "nonmanifold_edges": 0,
+    "minimum_angle_degrees": 30.963756532073518,
+    "below_10_degree_elements": 0,
+    "containment_cache": {
+      "hits": 0,
+      "misses": 200
+    },
+    "normal_check": {
+      "positive": 8,
+      "negative": 0,
+      "degenerate": 0,
+      "minimum_alignment": 1.0
+    },
+    "brep": {
+      "faces": 8,
+      "valid": true
+    },
+    "maximum_boundary_chord_error": 8.37979394235408e-15,
+    "independent_probes": {
+      "count": 9,
+      "maximum_error": 1.7763568394002505e-15,
+      "failures": 0
+    },
+    "legacy_native_probes": {
+      "count": 9,
+      "maximum_error": 1.7763568394002505e-15,
+      "failures": 0
+    },
+    "independent_normals": {
+      "positive": 9,
+      "negative": 0,
+      "degenerate": 0
+    },
+    "original_unchanged": true,
+    "seconds": 0.4685426299984101,
+    "peak_rss_mib": 90.30859375,
+    "source_face": 4,
+    "source_face_count": 6,
+    "scope": "One complete selected source chart; no whole-solid wall coverage or BREP replacement claim",
+    "accepted_geometry": true
+  },
+  "resumed": {
+    "converged": true,
+    "tolerance": 0.0001,
+    "refinement_tolerance": 7.500000000000001e-05,
+    "nodes": 9,
+    "triangles": 8,
+    "maximum_interpolation_error": 8.37979394235408e-15,
+    "history": [
+      {
+        "round": 0,
+        "nodes": 9,
+        "triangles": 8,
+        "failed": 0,
+        "maximum_error": 8.37979394235408e-15
+      }
+    ],
+    "representation": "cubic_C0_patches",
+    "distance_representation": "original_surface_pcurves",
+    "parameter_area": 1.0,
+    "reversed_parameter_triangles": 0,
+    "internal_free_edges": 0,
+    "nonmanifold_edges": 0,
+    "minimum_angle_degrees": 30.963756532073518,
+    "below_10_degree_elements": 0,
+    "containment_cache": {
+      "hits": 0,
+      "misses": 0
+    },
+    "normal_check": {
+      "positive": 8,
+      "negative": 0,
+      "degenerate": 0,
+      "minimum_alignment": 1.0
+    },
+    "brep": {
+      "faces": 8,
+      "valid": true
+    },
+    "maximum_boundary_chord_error": 8.37979394235408e-15,
+    "independent_probes": {
+      "count": 9,
+      "maximum_error": 1.7763568394002505e-15,
+      "failures": 0
+    },
+    "legacy_native_probes": {
+      "count": 9,
+      "maximum_error": 1.7763568394002505e-15,
+      "failures": 0
+    },
+    "independent_normals": {
+      "positive": 9,
+      "negative": 0,
+      "degenerate": 0
+    },
+    "original_unchanged": true,
+    "seconds": 0.23990293300448684,
+    "peak_rss_mib": 89.98046875,
+    "source_face": 4,
+    "source_face_count": 6,
+    "scope": "One complete selected source chart; no whole-solid wall coverage or BREP replacement claim",
+    "accepted_geometry": true
+  }
+}

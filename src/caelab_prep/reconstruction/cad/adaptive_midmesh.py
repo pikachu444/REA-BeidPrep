@@ -48,6 +48,7 @@ class AdaptiveMidmesh:
         self.vertices = {}
         self.edge_errors = {}
         self.triangle_errors = {}
+        self.restored_state = None
 
     def vertex(self, uv):
         key = tuple(map(float, uv))
@@ -138,14 +139,23 @@ class AdaptiveMidmesh:
         us, vs = axes
         if 2*(len(us)-1)*(len(vs)-1) > max_triangles:
             raise ValueError('The element budget does not admit the selected initial axes')
-        ids = [[self.vertex((u, v)) for v in vs] for u in us]
-        triangles = []
-        for i in range(len(us)-1):
-            for j in range(len(vs)-1):
-                a, b, c, d = ids[i][j], ids[i+1][j], ids[i+1][j+1], ids[i][j+1]
-                triangles.extend(((a, b, c), (a, c, d)))
-        history = []
-        for iteration in range(max_rounds+1):
+        if self.restored_state is None:
+            ids = [[self.vertex((u, v)) for v in vs] for u in us]
+            triangles = []
+            for i in range(len(us)-1):
+                for j in range(len(vs)-1):
+                    a, b, c, d = ids[i][j], ids[i+1][j], ids[i+1][j+1], ids[i][j+1]
+                    triangles.extend(((a, b, c), (a, c, d)))
+            history, first_iteration = [], 0
+        else:
+            triangles = self.restored_state['triangles']
+            first_iteration = self.restored_state['iteration']
+            history = [record for record in self.restored_state['history'] if record['round'] < first_iteration]
+            if len(triangles) > max_triangles or first_iteration > max_rounds:
+                raise ValueError('The requested budget is smaller than the saved refinement state')
+        self.history = history
+        for iteration in range(first_iteration, max_rounds+1):
+            self.current_iteration, self.current_triangles = iteration, triangles
             self.check()
             errors = np.asarray([self.audit(triangle) for triangle in triangles])
             self.current_triangles, self.current_errors = triangles, errors
