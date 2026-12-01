@@ -65,6 +65,15 @@ returned with reasons so the caller can mesh them through its free-face path.
         if not boundary:
             rejected[index] = "The face has no boundary edges."
             continue
+        # A degenerate OCCT edge can have no 3D curve. Netgen's start/end
+        # getters dereference that curve, so reject this mapped-face candidate
+        # before evaluating endpoints or tangents. The full face remains in the
+        # free-meshing path; no CAD edge or face is removed.
+        lengths = np.asarray([float(edge.mass) for edge in boundary])
+        if (not np.isfinite(lengths).all() or
+                np.any(lengths <= max(float(lengths.max()), 0.) * 1e-12)):
+            rejected[index] = "Boundary has a zero or numerically negligible edge; use free meshing for this face."
+            continue
         endpoints = [(_vector(edge.start), _vector(edge.end)) for edge in boundary]
         scale = max(float(np.ptp(np.array(endpoints).reshape(-1, 3), axis=0).max()), 1.)
         tolerance = scale * 1e-9
