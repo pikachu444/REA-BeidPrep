@@ -138,7 +138,7 @@ class Model:
     def read(cls, paths):
         result = {}
         catalog_path=ROOT/"docs/complex-meshing-inputs.json"
-        catalog={m["id"]:m for m in json.loads(catalog_path.read_text()).get("models",[])} if catalog_path.exists() else {}
+        catalog={m["id"]:m for m in json.loads(catalog_path.read_text(encoding="utf8")).get("models",[])} if catalog_path.exists() else {}
         for path in paths:
             payload = json.loads(Path(path).read_text(encoding="utf8"))
             for raw in payload if isinstance(payload, list) else payload["models"]:

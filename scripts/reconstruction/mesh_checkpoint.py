@@ -40,7 +40,7 @@ def json_bytes(value):
 
 def safe_member(name):
     path = PurePosixPath(name)
-    if (not name or "\\" in name or ":" in name or path.is_absolute()
+    if (not name or "\x00" in name or "\\" in name or ":" in name or path.is_absolute()
             or any(part in {"", ".", ".."} for part in name.split("/"))):
         raise ValueError(f"Unsafe archive path: {name!r}")
     return path
@@ -333,6 +333,11 @@ def inspect_archive(archive, max_bytes=1024**3):
         if sum(entry.file_size for entry in infos) > max_bytes:
             raise ValueError("Checkpoint exceeds the uncompressed-size limit.")
         for entry in infos:
+            # ZipInfo normalizes separators on Windows and truncates NULs.
+            # Validate the original central-directory name, not only its alias.
+            safe_member(entry.orig_filename)
+            if entry.orig_filename != entry.filename:
+                raise ValueError(f"Unsafe archive path was normalized: {entry.orig_filename!r}")
             safe_member(entry.filename)
             mode = entry.external_attr >> 16
             if entry.is_dir() or stat.S_ISLNK(mode) or (stat.S_IFMT(mode) not in (0, stat.S_IFREG)) or entry.flag_bits & 1:

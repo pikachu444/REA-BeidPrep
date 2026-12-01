@@ -242,14 +242,65 @@ def test_comparison_pack_syncs_with_writable_descriptor(observation, tmp_path, m
     assert calls and checkpoint.inspect_archive(archive)["schema"] == checkpoint.SCHEMA
 
 
-@pytest.mark.parametrize("name", ["../escape", "/absolute", "C:/windows", "work\\escape", "work/../escape"])
+def unsafe_zip(path, name):
+    # ZipInfo rewrites backslashes while writing on Windows. Put the actual
+    # malformed spelling in both ZIP headers after creating a same-size name.
+    assert name.isascii()
+    placeholder = "x" * len(name)
+    with zipfile.ZipFile(path, "w") as output:
+        output.writestr(placeholder, b"untrusted")
+    data = path.read_bytes()
+    assert data.count(placeholder.encode("ascii")) == 2
+    malformed = data.replace(placeholder.encode("ascii"), name.encode("ascii"))
+    assert malformed.count(name.encode("ascii")) == 2
+    path.write_bytes(malformed)
+    with zipfile.ZipFile(path) as stream:
+        assert stream.infolist()[0].orig_filename == name
+
+
+@pytest.mark.parametrize("name", ["../escape", "/absolute", "C:/windows", "work\\escape", "work/../escape", "work\x00hidden"])
 def test_restore_rejects_traversal_before_writing(tmp_path, name):
     archive = tmp_path / "bad.zip"
-    with zipfile.ZipFile(archive, "w") as output:
-        output.writestr(name, b"untrusted")
+    unsafe_zip(archive, name)
     with pytest.raises(ValueError, match="Unsafe archive"):
         checkpoint.restore(archive, tmp_path / "new")
     assert not (tmp_path / "new").exists()
+
+
+def test_original_zip_name_is_checked_before_separator_normalization(tmp_path, monkeypatch):
+    archive = tmp_path / "raw-backslash.zip"
+    unsafe_zip(archive, "work\\escape")
+    original_info = zipfile.ZipInfo
+    class NormalizedInfo(original_info):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.filename = self.filename.replace("\\", "/")
+    monkeypatch.setattr(checkpoint.zipfile, "ZipInfo", NormalizedInfo)
+    with zipfile.ZipFile(archive) as stream:
+        info = stream.infolist()[0]
+        assert info.orig_filename == "work\\escape" and info.filename == "work/escape"
+    with pytest.raises(ValueError, match="Unsafe archive"):
+        checkpoint.restore(archive, tmp_path / "new")
+    assert not (tmp_path / "new").exists() and not list(tmp_path.glob(".checkpoint-restore-*"))
+
+
+def test_restore_catalog_uses_utf8_under_legacy_locale(observation, tmp_path, monkeypatch):
+    _, _, manifest = observation
+    report = load_script("complex_mesh_comparison")
+    catalog_root = tmp_path / "catalog-root"
+    (catalog_root / "docs").mkdir(parents=True)
+    catalog = {"models": [{"id": "part", "author": "원본 저작자", "source_url": "example"}]}
+    (catalog_root / "docs/complex-meshing-inputs.json").write_text(json.dumps(catalog, ensure_ascii=False), encoding="utf8")
+    payload = checkpoint.read_json(manifest)
+    payload["models"][0].update(name="검증 부품", source_url="example")
+    manifest.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf8")
+    monkeypatch.setattr(report, "ROOT", catalog_root)
+    read_text = Path.read_text
+    def legacy_default(path, encoding=None, errors=None):
+        return read_text(path, encoding=encoding or "cp1252", errors=errors)
+    monkeypatch.setattr(Path, "read_text", legacy_default)
+    model = report.Model.read([manifest])[0]
+    assert model.data["name"] == "검증 부품" and model.data["author"] == "원본 저작자"
 
 
 def test_restore_rejects_symlinks_and_metadata_path_injection(observation, tmp_path):
