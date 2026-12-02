@@ -1,0 +1,4371 @@
+[
+  {
+    "id": "i01o_m1",
+    "view": "whole",
+    "frame_sha256": "c972872a3081411df9e85d086646b44ba032b826bb61a2623e9e136daae5a064",
+    "origin": [
+      37.03981419994049,
+      -25.377628694503905,
+      15.333691937076237
+    ],
+    "axes": [
+      [
+        0.99861447905693,
+        0.03283129930938808,
+        -0.0411245425933686
+      ],
+      [
+        -0.03574101668314874,
+        0.9967538464328489,
+        -0.07214117650673436
+      ],
+      [
+        0.03862255745430767,
+        0.07351105635874301,
+        0.9965462471198768
+      ]
+    ],
+    "common_bounds_uv": [
+      -96.18587437382588,
+      -33.50366140538875,
+      23.912652276624463,
+      86.8052557988839
+    ],
+    "detail_bounds_uv": [
+      -69.72698801462334,
+      34.92048162911879,
+      -59.9100219248215,
+      44.73744771892064
+    ],
+    "section_families": {
+      "reference": {
+        "4": 8642
+      },
+      "pure": {
+        "5": 19173
+      },
+      "hybrid": {
+        "4": 3192,
+        "5": 100,
+        "7": 109
+      }
+    },
+    "official_vtk_sha256": "d0cb7aa611bc02e3269450aaec9b48ca73ccb64fdffde6cd09c495cf77d5248f",
+    "pure_connectivity_sha256": "e7ec51750098cc32f838b56c54416984777da5f7215b0ef1ef8d450aed1a0016",
+    "pure_cell_sj_sha256": "d3fd6fc849dd2445ec9ce078d08045d937e6bf7c902996f18f8e878818006f89",
+    "source_cad_sha256": "ee9f5271e93387baa4a9916d318a8a4b643ce3bcae92ef299c27e9a28eb3c763",
+    "hybrid_replay_msh_sha256": "4e2acd980a3289ca33130a54bce0edd8e457f1d9edfb3418414be2a53d4b78bb",
+    "section_counts": {
+      "reference": 8642,
+      "pure": 19173,
+      "hybrid": 3401
+    },
+    "image": "images/i01o_m1.webp",
+    "image_sha256": "5830a6b521a73fb4ee89a315c2a8bbfc49ac0f49097006a5a71ad1e2518dfe29",
+    "preview_sha256": "6e7ffd290e4589026650a3f5889fa16f75779243cc81856e3951f719b955257f",
+    "displayed_counts": {
+      "reference": 8642,
+      "pure": 19173,
+      "hybrid": 3401
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i02o_m2",
+    "view": "whole",
+    "frame_sha256": "15454f0ff4896bce4f002ba76565236a42b1e03200ce35addfe6add0e27df8a2",
+    "origin": [
+      -2.15928499316768,
+      5.2783231570534905,
+      -2.9940376506134774
+    ],
+    "axes": [
+      [
+        -0.0405233159808815,
+        -0.0732637869526344,
+        0.9964889755452755
+      ],
+      [
+        0.07256257054897587,
+        -0.9948905841557735,
+        -0.07019543370838957
+      ],
+      [
+        0.9965402822852866,
+        0.06946324984870066,
+        0.045632474217583846
+      ]
+    ],
+    "common_bounds_uv": [
+      -9.697817205620954,
+      -4.435699973216853,
+      15.602538607039268,
+      6.781264675438241
+    ],
+    "detail_bounds_uv": [
+      0.41538980504204626,
+      0.8528529441818496,
+      1.5116983371693773,
+      1.9491614763091807
+    ],
+    "section_families": {
+      "reference": {
+        "4": 8663
+      },
+      "pure": {
+        "5": 18735
+      },
+      "hybrid": {
+        "4": 433,
+        "5": 88,
+        "7": 282
+      }
+    },
+    "official_vtk_sha256": "4f1a78228396b98b65d495247efe0ed09c91a278a41d9b364bd6ac55491e02de",
+    "pure_connectivity_sha256": "6e5cd67f09cc313fbbc436308d35b6b1ad9ee4f50f9cbacd43b8666330419fe2",
+    "pure_cell_sj_sha256": "1596593cc0478f7e8db1c1afe5ace5a794b804836bb2020dea9d0fa1480291b5",
+    "source_cad_sha256": "36ff0fe720642e7e8f1335414115ccdaefd066376857e5b356c87cff2f6bf61c",
+    "hybrid_replay_msh_sha256": "f51afbaa6791b3549ee9f3b8c9592ef81472d0471e3339d3f187ce52f66cd0f8",
+    "section_counts": {
+      "reference": 8663,
+      "pure": 18735,
+      "hybrid": 803
+    },
+    "image": "images/i02o_m2.webp",
+    "image_sha256": "0de827fda98a207d7ba5fa50df84b2d9fd072cd501c34808ee01ca3a95b941ad",
+    "preview_sha256": "942f29c549d495df02a5732b0ec926fdc230a869c04c600cb35d029554a83756",
+    "displayed_counts": {
+      "reference": 8663,
+      "pure": 18735,
+      "hybrid": 803
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i03o_m3",
+    "view": "whole",
+    "frame_sha256": "92b11944a528287b8d3cbd0b5ec19fc01575c0634ef00d7920707e2940576431",
+    "origin": [
+      -30.178356462055767,
+      29.00727669453914,
+      19.162220491480255
+    ],
+    "axes": [
+      [
+        0.9992058554406308,
+        -0.03689006146964676,
+        0.015059276806108425
+      ],
+      [
+        -0.0014859447648065665,
+        -0.4121787345724371,
+        -0.9111017960329244
+      ],
+      [
+        0.03981771491827795,
+        0.9103558722450416,
+        -0.4119062216666029
+      ]
+    ],
+    "common_bounds_uv": [
+      -38.65142948171841,
+      -6.635897078386845,
+      96.2990813348616,
+      106.80389497175628
+    ],
+    "detail_bounds_uv": [
+      18.47673898371821,
+      7.390531656739436,
+      27.6931632381179,
+      16.606955911139128
+    ],
+    "section_families": {
+      "reference": {
+        "4": 6609
+      },
+      "pure": {
+        "5": 14102
+      },
+      "hybrid": {
+        "4": 1161,
+        "5": 383,
+        "7": 824
+      }
+    },
+    "official_vtk_sha256": "63dbd814ba628df620390210ade0421b1f4b172178fccdd8dc296121bb86206c",
+    "pure_connectivity_sha256": "6ff063351334f159c2f56c3cfe5626f91ca25935955a92c484f9c7b8cb49ea7a",
+    "pure_cell_sj_sha256": "fd1f10e431ddd5eb65feef0dc6811920f5360bbc506d13d5ced2ff83f601fb40",
+    "source_cad_sha256": "c42862fa6bc1e94a9bb70e43a7dc9901aa5281d7b58de6ee4699494088286008",
+    "hybrid_replay_msh_sha256": "387cdbaf11881ef6986dc7ab9c43ef79196082c3760ffeb032c71664957745d7",
+    "section_counts": {
+      "reference": 6609,
+      "pure": 14102,
+      "hybrid": 2368
+    },
+    "image": "images/i03o_m3.webp",
+    "image_sha256": "22fb5b260736ce4fd6249df76900e0ebdfe2560ee92c016a617eb6355a169613",
+    "preview_sha256": "831e187da921d3f150596d8d58a881268ea74e49f81ea83aa0705b4df2d4be2b",
+    "displayed_counts": {
+      "reference": 6609,
+      "pure": 14102,
+      "hybrid": 2368
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i04o_m4",
+    "view": "whole",
+    "frame_sha256": "e5d17f750d9e6bb72f6e551a7aa0b2888f69d8a41bc499b1815b16237575fcee",
+    "origin": [
+      -3.1457380694368,
+      -10.82949463536944,
+      1.6751419258763598
+    ],
+    "axes": [
+      [
+        -0.2738401758119233,
+        0.9212349809433997,
+        -0.2762927215789604
+      ],
+      [
+        0.05707633658464381,
+        0.30233337274512406,
+        0.9514918935685339
+      ],
+      [
+        0.9600801268193042,
+        0.24478693104569912,
+        -0.13537174179220993
+      ]
+    ],
+    "common_bounds_uv": [
+      -3.976326448124706,
+      -7.845747820969758,
+      21.05482302773658,
+      8.732930814113978
+    ],
+    "detail_bounds_uv": [
+      15.083472378543743,
+      -2.366608832215567,
+      16.252457278813868,
+      -1.1976239319454427
+    ],
+    "section_families": {
+      "reference": {
+        "4": 14246
+      },
+      "pure": {
+        "5": 31099
+      },
+      "hybrid": {
+        "4": 835,
+        "5": 245,
+        "7": 649
+      }
+    },
+    "official_vtk_sha256": "fa5b33c53a67db518c3409718286b8a261d34d0a2f7a02afb8c5d318b6bd95c1",
+    "pure_connectivity_sha256": "9f55f666d197db3377ae3ef9c40af427931867c84aee106654e6f82962d8fe88",
+    "pure_cell_sj_sha256": "ae05a46e9780d2c00f9af81b852391ae56c5662258af68a3673cd3335cbb20b9",
+    "source_cad_sha256": "4db1184484bfa5a3aa8b426b59354ae68f04efe8133d141ca456ba0a94a0c23a",
+    "hybrid_replay_msh_sha256": "cc26f6496ce15056084d9189069855328dddfecc09058a0c5670157b459ef7ea",
+    "section_counts": {
+      "reference": 14246,
+      "pure": 31099,
+      "hybrid": 1729
+    },
+    "image": "images/i04o_m4.webp",
+    "image_sha256": "56837cab50e9de02950f43a3ef90565be29725794282f107ea1f1cc1504a770e",
+    "preview_sha256": "915e9946cca023ef0b496bc341be626a9ab7040f5cd90a7b72d47fc10f448e0a",
+    "displayed_counts": {
+      "reference": 14246,
+      "pure": 31099,
+      "hybrid": 1729
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i05o_m5",
+    "view": "whole",
+    "frame_sha256": "b04ca098e6a7dc14dd0c553f9bfffa4418f50466188ae7a8ba527c5c978a1aa9",
+    "origin": [
+      -9.58746981787953,
+      2.6373335591652785,
+      -6.317125300301131
+    ],
+    "axes": [
+      [
+        0.9950291822637277,
+        0.08512067578308644,
+        -0.051685558890353374
+      ],
+      [
+        -0.09568773022463006,
+        0.9609958223882035,
+        -0.25948196013765396
+      ],
+      [
+        0.027582326370992068,
+        0.2631377964235683,
+        0.9643638915706626
+      ]
+    ],
+    "common_bounds_uv": [
+      -2.0536870919900254,
+      -18.385242104125677,
+      20.731585093124565,
+      4.750371379800186
+    ],
+    "detail_bounds_uv": [
+      15.671027713405792,
+      -8.714002682266926,
+      16.900163952045048,
+      -7.484866443627669
+    ],
+    "section_families": {
+      "reference": {
+        "4": 16468
+      },
+      "pure": {
+        "5": 36043
+      },
+      "hybrid": {
+        "4": 1004,
+        "5": 173,
+        "7": 548
+      }
+    },
+    "official_vtk_sha256": "901acaa015ceffba9df29e9348cb6cab2473f39ca11685a6f6545af4a1dfa5ad",
+    "pure_connectivity_sha256": "2242d5cc8879a6991c585d0ebdc28cb4488d14acdbeb11af03faa613eafb5615",
+    "pure_cell_sj_sha256": "2fbefbeba67bd6a749630c748bce1910fc71590996ea0f2207ff147d75f38dce",
+    "source_cad_sha256": "895f67c0669096b287077ac1bb56dad0e117cd96f78334d3129d783fd78b96cb",
+    "hybrid_replay_msh_sha256": "1c21f2f57106ec67d62094ec6fa40c2562063a636d1b9c2387469d8f112fed54",
+    "section_counts": {
+      "reference": 16468,
+      "pure": 36043,
+      "hybrid": 1725
+    },
+    "image": "images/i05o_m5.webp",
+    "image_sha256": "f19ff2ac0e8081afb6ce1fb0b19bcd053ae53cfd0fd9536951346d3418b6b1d9",
+    "preview_sha256": "a061374f5f0d2e4735e51633e7cef5e5fa0bb50d849e26d7be6f0d86961a4c6e",
+    "displayed_counts": {
+      "reference": 16468,
+      "pure": 36043,
+      "hybrid": 1725
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i06o_m6",
+    "view": "whole",
+    "frame_sha256": "0469c6a54164a327f38f47e836e777f3c9299e7e7dd616d1ae0904fab943cab0",
+    "origin": [
+      8.943930268694688,
+      40.570400616339924,
+      12.729867190560125
+    ],
+    "axes": [
+      [
+        0.9542845013463372,
+        -0.0032124357784024333,
+        -0.2988825367038731
+      ],
+      [
+        -0.01876052756307437,
+        0.9973269404299162,
+        -0.07061881122093282
+      ],
+      [
+        0.2983104642746003,
+        0.0729976311195936,
+        0.9516733750374655
+      ]
+    ],
+    "common_bounds_uv": [
+      -99.73256977562885,
+      -82.11027073675425,
+      46.17799120610884,
+      0.579492232041982
+    ],
+    "detail_bounds_uv": [
+      -79.32029597684799,
+      -44.79689499948493,
+      -70.88122633573023,
+      -36.35782535836719
+    ],
+    "section_families": {
+      "reference": {
+        "4": 11110
+      },
+      "pure": {
+        "5": 24561
+      },
+      "hybrid": {
+        "4": 770,
+        "5": 259,
+        "7": 560
+      }
+    },
+    "official_vtk_sha256": "d4876e5540a6dfbdc3d70622bcf5f0cf07ca6a591f6f8ef3b610dc8a2d4692c9",
+    "pure_connectivity_sha256": "c80586d69b0ac8c72fc096da5bec39756305cc21e6a08e3a05cbaad25030a859",
+    "pure_cell_sj_sha256": "544a6820813cbe453ab42d25d8f7781f428bf35e18a09f1ac1091f7e08a37078",
+    "source_cad_sha256": "e482dfe024a18cec468816256264afc8d5db786ae8897b680b716d7baee825a6",
+    "hybrid_replay_msh_sha256": "3cbacbfe2ec1b8c28bb9d5980e05604698d389f109cdcf991c1429d163338e13",
+    "section_counts": {
+      "reference": 11110,
+      "pure": 24561,
+      "hybrid": 1589
+    },
+    "image": "images/i06o_m6.webp",
+    "image_sha256": "d0703ae3296fa6127824013671d370bacfdd5cd007496a35a514b6f3dbd05165",
+    "preview_sha256": "036a9ae4739dd0fe4c232dd97dd6fa7a20f404cbf8f4012075ea528d1ec2493d",
+    "displayed_counts": {
+      "reference": 11110,
+      "pure": 24561,
+      "hybrid": 1589
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i07o_m7",
+    "view": "whole",
+    "frame_sha256": "1d0cf4a92c83d23ca09b312ecbed081066137c25caf07649ea66f9bbb68995d7",
+    "origin": [
+      7.097863696999988,
+      38.29110091750367,
+      8.812822367588588
+    ],
+    "axes": [
+      [
+        -0.038764286956023374,
+        -0.16113581970009622,
+        0.9861706635599993
+      ],
+      [
+        0.05667111949218783,
+        -0.9856785074377894,
+        -0.1588277815456551
+      ],
+      [
+        0.9976400725072613,
+        0.04973054981387451,
+        0.04734087180139906
+      ]
+    ],
+    "common_bounds_uv": [
+      -9.616034518170558,
+      -18.003494109247097,
+      91.79201502453944,
+      45.13112539092211
+    ],
+    "detail_bounds_uv": [
+      27.943905855579498,
+      3.0333407675292063,
+      29.925506074830555,
+      5.014940986780265
+    ],
+    "section_families": {
+      "reference": {
+        "4": 65501
+      }
+    },
+    "official_vtk_sha256": "27730eeb785625d03de25b694d3bcc9e4b52b196ff09d2c967cd14fdd2254964",
+    "pure_connectivity_sha256": null,
+    "pure_cell_sj_sha256": null,
+    "source_cad_sha256": "3abf099030d5d243c7546b859e904a0a68b7aab3a65baea36e8241847c3cc06b",
+    "hybrid_replay_msh_sha256": null,
+    "section_counts": {
+      "reference": 65501,
+      "pure": null,
+      "hybrid": null
+    },
+    "image": "images/i07o_m7.webp",
+    "image_sha256": "dd14f1c5364bd07f75b5fede35a03fb23948969560e55bcab2c955fa5a592762",
+    "preview_sha256": "a2f69b5fe3fee225cb3d34c2c743f87424dc1171f65343eb9b065e5db0c811fe",
+    "displayed_counts": {
+      "reference": 65501
+    },
+    "displayed_pure_below_limit": null
+  },
+  {
+    "id": "i08o_m8",
+    "view": "whole",
+    "frame_sha256": "c547a9168adf2608a05d167b6e148536d56a4fab62c4e1124c462cc8251a2a60",
+    "origin": [
+      28.98771674975255,
+      46.64598730232926,
+      13.276023302770142
+    ],
+    "axes": [
+      [
+        -0.6989621524205143,
+        0.7139871107372309,
+        -0.04091839665459727
+      ],
+      [
+        -0.7147634259853385,
+        -0.6955295425334636,
+        0.07315668347384556
+      ],
+      [
+        0.023772975358234288,
+        0.08038072632349232,
+        0.9964806995011618
+      ]
+    ],
+    "common_bounds_uv": [
+      -83.28428003277388,
+      -16.26848537994624,
+      20.91384616315912,
+      118.78276752553968
+    ],
+    "detail_bounds_uv": [
+      -8.708189828941492,
+      61.20363955856598,
+      -6.672761715310898,
+      63.23906767219657
+    ],
+    "section_families": {
+      "reference": {
+        "4": 30861
+      }
+    },
+    "official_vtk_sha256": "a1f3ffbe1acc2aa5f867b5759e6299abdef3996b0e7f9f940a7b42700945eec0",
+    "pure_connectivity_sha256": null,
+    "pure_cell_sj_sha256": null,
+    "source_cad_sha256": "eecb20fa79b3e906fdb6fbe57cdb990f0b622ac75f4c911833f588ae95b4fb8c",
+    "hybrid_replay_msh_sha256": null,
+    "section_counts": {
+      "reference": 30861,
+      "pure": null,
+      "hybrid": null
+    },
+    "image": "images/i08o_m8.webp",
+    "image_sha256": "cb9d8adf86c40a7809339007cfa28a9cbb462feccd558856793d55a5e2225c68",
+    "preview_sha256": "76f7bfbce31d01edf19f95379d963274d53262365fc6e5da8d8bda5698731f64",
+    "displayed_counts": {
+      "reference": 30861
+    },
+    "displayed_pure_below_limit": null
+  },
+  {
+    "id": "i09o_m9",
+    "view": "whole",
+    "frame_sha256": "51cb7398ae6f140e766b6b8a48f048d3b8fd479da5ddc51d882f2d08cce955f7",
+    "origin": [
+      -12.251137763089446,
+      -77.86904896635974,
+      121.42089075693653
+    ],
+    "axes": [
+      [
+        -0.04130913776141759,
+        0.7055983826024913,
+        -0.7074068685036615
+      ],
+      [
+        -0.06839474389070141,
+        0.7043535025827634,
+        0.70654674467265
+      ],
+      [
+        0.9968027458557354,
+        0.07756974840839465,
+        0.019162984796862164
+      ]
+    ],
+    "common_bounds_uv": [
+      -37.00780986528018,
+      -61.77463370723799,
+      157.60987379208012,
+      29.854842754364316
+    ],
+    "detail_bounds_uv": [
+      141.06737068120447,
+      -22.470559223531,
+      148.571186525313,
+      -14.966743379422471
+    ],
+    "section_families": {
+      "reference": {
+        "4": 3579
+      },
+      "pure": {
+        "5": 7770
+      },
+      "hybrid": {
+        "4": 371,
+        "5": 167,
+        "7": 222
+      }
+    },
+    "official_vtk_sha256": "65e64d7747aa6aa131ca392006a738c76fab86cd92cd107336549f616d47377c",
+    "pure_connectivity_sha256": "c961bcc0ad0a2975c9f15cda3d3cbb6bcb71a6a00ac19acf8bdb19beaa6de7cc",
+    "pure_cell_sj_sha256": "192b52409348f56c1e95cef0b7d373fccfe24b700262645481655d86d2f75aa7",
+    "source_cad_sha256": "da2122cd2ca7f078cfb5a538a5c90bd36b0385d42afd468bd24eb9d2f095f38c",
+    "hybrid_replay_msh_sha256": "873b48b26ca2e1e188bad789de211c84e15cbb5804d179a1341ba20a949bb969",
+    "section_counts": {
+      "reference": 3579,
+      "pure": 7770,
+      "hybrid": 760
+    },
+    "image": "images/i09o_m9.webp",
+    "image_sha256": "ace52f59e7cf8e1a699464ba199bd819b80f5586ad6da3f8f042aa973d292bba",
+    "preview_sha256": "1a02276c12fa01cddc4fc1a5de7effcd81f43410681aff5e62b3acf22fd880df",
+    "displayed_counts": {
+      "reference": 3579,
+      "pure": 7770,
+      "hybrid": 760
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i10o_simp",
+    "view": "whole",
+    "frame_sha256": "6b4e650c74b566d3cfde97a8d96b06026095a6d4819c221546fac7459d96f7fb",
+    "origin": [
+      60.65468168671174,
+      5.0842572692343975,
+      41.299502256535305
+    ],
+    "axes": [
+      [
+        0.9960706574251981,
+        -0.04147532721731171,
+        -0.07824987315485421
+      ],
+      [
+        -0.07504139121867182,
+        0.0739659320715593,
+        -0.9944334218522385
+      ],
+      [
+        0.04703227636953263,
+        0.9963979316141732,
+        0.07056292832994888
+      ]
+    ],
+    "common_bounds_uv": [
+      -75.55896017989794,
+      -20.724644468571082,
+      104.58532883839386,
+      55.49409294593934
+    ],
+    "detail_bounds_uv": [
+      -5.484106753503097,
+      15.040883274079038,
+      5.238466374957083,
+      25.76345640253922
+    ],
+    "section_families": {
+      "reference": {
+        "4": 4542
+      },
+      "pure": {
+        "5": 10278
+      },
+      "hybrid": {
+        "4": 780,
+        "5": 167,
+        "7": 604
+      }
+    },
+    "official_vtk_sha256": "41bae3440b1b0edbec86642575000eb56350f30e70f29e5fc3e72d7211f99811",
+    "pure_connectivity_sha256": "e9fb70a96c00b8d91fc7ec1d99513fb5cc1e76800c3f276a331b565922ef1d0e",
+    "pure_cell_sj_sha256": "21ffc9be6e9c211a5e9211b4f6994016a865b4a32227643599a0bf951b79a5e0",
+    "source_cad_sha256": "4a68724ea8f795bd8d768203a47e359388f6dc0a69034ed5e7a04402446d89ac",
+    "hybrid_replay_msh_sha256": "db3df6c13d993e433f6cbfa73255a89faba6cbf9f222548275e2188ad359990d",
+    "section_counts": {
+      "reference": 4542,
+      "pure": 10278,
+      "hybrid": 1551
+    },
+    "image": "images/i10o_simp.webp",
+    "image_sha256": "c0921e449fb33967a4b89598b5d4976bea66fd56872508cd6a53c38f622a8a17",
+    "preview_sha256": "ea56b49d7e8305b6d3e15e7217c56a9529cf551989892ecbae91ca2ee18e2c87",
+    "displayed_counts": {
+      "reference": 4542,
+      "pure": 10278,
+      "hybrid": 1551
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i11o_s1",
+    "view": "whole",
+    "frame_sha256": "c2802fbcac8d40fb91e5ef7fa6387653aa50532011c351350d912f5f384a87cb",
+    "origin": [
+      38.02338181442806,
+      53.100150648386276,
+      -6.850893274753451
+    ],
+    "axes": [
+      [
+        -0.19399374109655074,
+        0.9562536682348152,
+        0.21896426741097372
+      ],
+      [
+        -0.4608916084816317,
+        -0.28587908465241463,
+        0.8401500307620728
+      ],
+      [
+        0.8659938531228607,
+        0.062065054142870876,
+        0.496188044402184
+      ]
+    ],
+    "common_bounds_uv": [
+      -87.68109570680878,
+      -21.488769865582196,
+      62.33159488995623,
+      87.66564502856443
+    ],
+    "detail_bounds_uv": [
+      -16.56652818243859,
+      66.31320181080208,
+      -8.396341988546009,
+      74.48338800469467
+    ],
+    "section_families": {
+      "reference": {
+        "4": 8892
+      },
+      "pure": {
+        "5": 19446
+      },
+      "hybrid": {
+        "4": 560,
+        "5": 157,
+        "7": 392
+      }
+    },
+    "official_vtk_sha256": "da4d01370a83a3ab4c0db4851cf56ffae0d07a20ec800910519504edf7572f9f",
+    "pure_connectivity_sha256": "ed4b75541d966fb3ffa26379b8a99d2fd126bef8ad4ad869460c4df1f45889de",
+    "pure_cell_sj_sha256": "1084108a090f5011dc0dc71e858df82fec7f87d4b0f226dd8ed4bfc92e21e646",
+    "source_cad_sha256": "050e679fdf2c5ada14fa958b331aa197449b970b5aad308a740666f31b9cc84b",
+    "hybrid_replay_msh_sha256": "74c7ec5f37cabbdcab6e7e9f2895879f2de7834596529bdeb9e1cec8eb6d69cf",
+    "section_counts": {
+      "reference": 8892,
+      "pure": 19446,
+      "hybrid": 1109
+    },
+    "image": "images/i11o_s1.webp",
+    "image_sha256": "86977f74263f004f08c6cd6c32621acbf7cab6999c8d679a63a3008e1267bbea",
+    "preview_sha256": "35f4c0b02b30e9570080019a60572e7bca96b84f723d3f3f16c3dba1ebf679a1",
+    "displayed_counts": {
+      "reference": 8892,
+      "pure": 19446,
+      "hybrid": 1109
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i12o_s5",
+    "view": "whole",
+    "frame_sha256": "e0a3b06949fc99b2d9503c7270d4d49ec76ee3fe90f8f7530b3fda48b27b36f5",
+    "origin": [
+      -39.39576409714501,
+      26.02566207459025,
+      17.129679040814185
+    ],
+    "axes": [
+      [
+        0.9603984088556192,
+        -0.2786161381526182,
+        -0.0028184798235906454
+      ],
+      [
+        0.013084196273589104,
+        0.055201332121781875,
+        -0.9983895115333771
+      ],
+      [
+        0.27832301391632897,
+        0.9588148207515892,
+        0.056660739773048176
+      ]
+    ],
+    "common_bounds_uv": [
+      -29.291207841629618,
+      -11.060640503956295,
+      84.72627900722841,
+      45.27481461580886
+    ],
+    "detail_bounds_uv": [
+      42.52791344050238,
+      29.566588896127037,
+      50.81503350731983,
+      37.85370896294449
+    ],
+    "section_families": {
+      "reference": {
+        "4": 4892
+      },
+      "pure": {
+        "5": 10708
+      }
+    },
+    "official_vtk_sha256": "109165560471ea9fc1d81282ec45b833e8fc0db815af82fdc0e3cd722b7e3e4b",
+    "pure_connectivity_sha256": "cd46d044652cdde66bfdf410e8855d8be9eb795c48e17f229088ed547f76bada",
+    "pure_cell_sj_sha256": "b23af0f95fd86f55a55bd78c5075c0276464f012b53db8c3312fa617bb1e1e7a",
+    "source_cad_sha256": "826da53e3af7eb79badd4490060e71b03adc8d59438a47bcd60e7ae5b5b7139e",
+    "hybrid_replay_msh_sha256": null,
+    "section_counts": {
+      "reference": 4892,
+      "pure": 10708,
+      "hybrid": null
+    },
+    "image": "images/i12o_s5.webp",
+    "image_sha256": "19b0592b32f07f602fd3dc398e908166a3e2468b5112e46380a39c26944e0c42",
+    "preview_sha256": "72cacd26a1f2c55ca42282384dd8c55a6d0a1f66853d8458680befcae8f5c1b6",
+    "displayed_counts": {
+      "reference": 4892,
+      "pure": 10708
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i13o_s6",
+    "view": "whole",
+    "frame_sha256": "fbbfc6b654f80dbc66cfdab5695afb362f05daf46625ed213dedbb767d4c232e",
+    "origin": [
+      -27.616415774240696,
+      61.24845999378601,
+      -0.8105698331750042
+    ],
+    "axes": [
+      [
+        -0.007734062688006851,
+        0.9901959413876936,
+        -0.13947107920166546
+      ],
+      [
+        -0.9972314003213947,
+        0.0026780639398462118,
+        0.07431259776487922
+      ],
+      [
+        0.073957545168621,
+        0.13965967790623518,
+        0.987433772908218
+      ]
+    ],
+    "common_bounds_uv": [
+      -70.01254532695408,
+      -27.840538935858554,
+      23.113838305891687,
+      52.88452588371094
+    ],
+    "detail_bounds_uv": [
+      -20.210902270062828,
+      8.319934681873374,
+      -11.086735327971265,
+      17.444101623964936
+    ],
+    "section_families": {
+      "reference": {
+        "4": 9492
+      },
+      "pure": {
+        "5": 20935
+      }
+    },
+    "official_vtk_sha256": "b6590214b5f5ccc4e7d04210f99b8cb0aa788ae172ced1c5c23235b01dc0ad6a",
+    "pure_connectivity_sha256": "d2077aad3e107251ce264c3435eb6b1b02fb32d250460e77167ec32849929125",
+    "pure_cell_sj_sha256": "3369294b235068c5ec1f57b4e60c7d991d46ba487a4f6e38670796ff88fa1073",
+    "source_cad_sha256": "49d0d503faa4c984f916bfc8e56dd9246273c06862cbf8e8fc5c8948f3be8142",
+    "hybrid_replay_msh_sha256": null,
+    "section_counts": {
+      "reference": 9492,
+      "pure": 20935,
+      "hybrid": null
+    },
+    "image": "images/i13o_s6.webp",
+    "image_sha256": "47e95c0eea896edb8e16c531c9d612f478cab8cdf0326dd5bdca8220701dce3b",
+    "preview_sha256": "191c96c297ee7ae1b6f15148b9b8d1e273fbe710a15fbc541ef76254d4c849b5",
+    "displayed_counts": {
+      "reference": 9492,
+      "pure": 20935
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i14o_s7",
+    "view": "whole",
+    "frame_sha256": "113cda78e7601ca27569583679433ddc08fe95ccb0a763ccae29ec1ce888bc38",
+    "origin": [
+      29.28345719378796,
+      -24.78096637982345,
+      61.23935428589267
+    ],
+    "axes": [
+      [
+        -0.00045276440057514963,
+        -0.04022023171334597,
+        0.9991907365289784
+      ],
+      [
+        0.9979808821907663,
+        -0.06348020166951182,
+        -0.00210304011799272
+      ],
+      [
+        0.06351341422201573,
+        0.9971723005363331,
+        0.04016776390265933
+      ]
+    ],
+    "common_bounds_uv": [
+      -92.22976344448855,
+      -69.46547452408755,
+      28.72162608922285,
+      10.721986433774177
+    ],
+    "detail_bounds_uv": [
+      -58.84986373591174,
+      -35.269875939781286,
+      -49.23571873100532,
+      -25.655730934874867
+    ],
+    "section_families": {
+      "reference": {
+        "4": 9177
+      },
+      "pure": {
+        "5": 19924
+      },
+      "hybrid": {
+        "4": 653,
+        "5": 193,
+        "7": 542
+      }
+    },
+    "official_vtk_sha256": "50a39f02f25e76acd0f2aa5abb6bc7adb737ad8d0db559feb1e63712fb1035de",
+    "pure_connectivity_sha256": "d27a8ee5f8e08358e39f42a6374c2644b03c161cd7a84a5ddc0f81f8fee59504",
+    "pure_cell_sj_sha256": "a9857a0f8c0a8bbdea31094f3d316c1afcc00ad7038ce148aae29d520ecfd6e4",
+    "source_cad_sha256": "07b96675108d31b0cc86adfaa7d5931c5a8e4f270219e0d609f0b239276d0b38",
+    "hybrid_replay_msh_sha256": "3899e58f17f328414665adba6e0fed473c11bda956eaaa062e5c27280b5f6795",
+    "section_counts": {
+      "reference": 9177,
+      "pure": 19924,
+      "hybrid": 1388
+    },
+    "image": "images/i14o_s7.webp",
+    "image_sha256": "3c38a362335ad5e9b05d469581643f08cc4049eea0fd78ed3d1086ba1f69900a",
+    "preview_sha256": "cb045f240c590c425b846a0cdb371f2b58513c4ccaa899d3056c43fa2aa9995e",
+    "displayed_counts": {
+      "reference": 9177,
+      "pure": 19924,
+      "hybrid": 1388
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i15o_s8",
+    "view": "whole",
+    "frame_sha256": "5104619812d0e9f26888b621387879b51a6404a4b3c9e86bfb007da8d1d537da",
+    "origin": [
+      3.784208247067781,
+      -41.946394950706136,
+      -2.7192410634702977
+    ],
+    "axes": [
+      [
+        -0.03966343644401134,
+        -0.011789341341033486,
+        0.9991435448623969
+      ],
+      [
+        0.07026910051802994,
+        -0.9974876479093525,
+        -0.008980299586010914
+      ],
+      [
+        0.9967392163057691,
+        0.0698527286439986,
+        0.04039221433827342
+      ]
+    ],
+    "common_bounds_uv": [
+      -35.1832686518954,
+      -89.57160697326267,
+      65.6339261224891,
+      5.187395213360867
+    ],
+    "detail_bounds_uv": [
+      17.905962961094747,
+      -11.974826810745196,
+      24.76413061510139,
+      -5.116659156738552
+    ],
+    "section_families": {
+      "reference": {
+        "4": 6042
+      },
+      "pure": {
+        "5": 12889
+      },
+      "hybrid": {
+        "4": 1981,
+        "5": 3,
+        "7": 8
+      }
+    },
+    "official_vtk_sha256": "4f5fc9380499100ad4e51787668cfd9e88fa6083058f43bf96034ab1cc9e8d25",
+    "pure_connectivity_sha256": "dc1590b58ee6f183f013aa21ca9b6a89d6b72f4eac343eb62bb0209d3b8386d2",
+    "pure_cell_sj_sha256": "034c888be25929ea159821c1696cfc64350efc75f81bd894428127c464a743e8",
+    "source_cad_sha256": "1d70a06d7fde50504cceaf207a758af6c2eb2488261d3f1cd740c2062d249274",
+    "hybrid_replay_msh_sha256": "cc3f46f34f85d75b8727474731ee5bafb88b412ebc33ce31df3838fc84ac5d76",
+    "section_counts": {
+      "reference": 6042,
+      "pure": 12889,
+      "hybrid": 1992
+    },
+    "image": "images/i15o_s8.webp",
+    "image_sha256": "3ad5f1e4bfefd8ceb3a3c8eb8af5d52bb06c5e77ab3dd8910392221bfb019cda",
+    "preview_sha256": "acefa1bc59e1f068281b3a54b079244d61939f0925adcce9fdfe631e42724eda",
+    "displayed_counts": {
+      "reference": 6042,
+      "pure": 12889,
+      "hybrid": 1992
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i16o_s9",
+    "view": "whole",
+    "frame_sha256": "7ae60b7c4166188a1a3b9c056d5e36cdfffd5de7f26f82ff42fdfe050f18e4d3",
+    "origin": [
+      20.291884677257435,
+      -64.504229189947,
+      3.175358905431025
+    ],
+    "axes": [
+      [
+        -0.041207379237426914,
+        0.9822098658352533,
+        -0.18320952855208358
+      ],
+      [
+        -0.0738478647790693,
+        0.1798697237589966,
+        0.9809145606740859
+      ],
+      [
+        0.9964178063262195,
+        0.05395055079196236,
+        0.06512214143660137
+      ]
+    ],
+    "common_bounds_uv": [
+      -10.989476809612546,
+      -66.46993713342158,
+      453.45749213072713,
+      100.653355288566
+    ],
+    "detail_bounds_uv": [
+      161.41139376298517,
+      27.89376313742285,
+      169.73299240490368,
+      36.21536177934139
+    ],
+    "section_families": {
+      "reference": {
+        "4": 51109
+      }
+    },
+    "official_vtk_sha256": "b4d03eac6f024bd909fdabcd5d0c69abadaa0771d3c8726ea6878a2da7c033fb",
+    "pure_connectivity_sha256": null,
+    "pure_cell_sj_sha256": null,
+    "source_cad_sha256": "dc6a767962030199feaa1b006b7ab1fea89628674dc064ca6c784c9fa98271b5",
+    "hybrid_replay_msh_sha256": null,
+    "section_counts": {
+      "reference": 51109,
+      "pure": null,
+      "hybrid": null
+    },
+    "image": "images/i16o_s9.webp",
+    "image_sha256": "c7f530e588dd694c68746eaa1341825fd34f6f2a266c11f0864e99ae451589a3",
+    "preview_sha256": "1ef11f677d49042b7768ca342481eaf078501802dc35983e09dc83f5c49f6e72",
+    "displayed_counts": {
+      "reference": 51109
+    },
+    "displayed_pure_below_limit": null
+  },
+  {
+    "id": "i17o_s20",
+    "view": "whole",
+    "frame_sha256": "78174fd3f6f88fd5f14bdb818b6c88080401753c5a07cd048c4fcf379e066a62",
+    "origin": [
+      13.827113997247935,
+      18.896285234090833,
+      21.43975289097205
+    ],
+    "axes": [
+      [
+        0.9783555564877026,
+        -0.0011819473754067814,
+        0.20692754309187467
+      ],
+      [
+        0.016367015958903726,
+        0.9972928836836669,
+        -0.07168699284052474
+      ],
+      [
+        -0.20628263591063323,
+        0.07352215417354298,
+        0.9757263791491153
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.3568931781607752,
+      -1.3357824004748986,
+      2.709758003571886,
+      1.6723013535203977
+    ],
+    "detail_bounds_uv": [
+      1.3147750792295423,
+      0.8440564738658627,
+      1.5202178958869605,
+      1.0494992905232812
+    ],
+    "section_families": {
+      "reference": {
+        "4": 12588
+      },
+      "pure": {
+        "5": 27715
+      },
+      "hybrid": {
+        "4": 1061,
+        "5": 178,
+        "7": 644
+      }
+    },
+    "official_vtk_sha256": "37ca251d4d78516f8d04109d8c63820f426a1917e126391cd4330217b51a0f82",
+    "pure_connectivity_sha256": "411395cf92d9d32cd13c86edf39c0aef8b0dff1d1440c6cc42b5cb11a72f9765",
+    "pure_cell_sj_sha256": "9dbdc71cb23a20d3c0da666358b2b1b5cb5ef3cdfcc3329b6649019e7311f812",
+    "source_cad_sha256": "61a211379f845053b2d9c02faf0fbbb63b59db4c3498cb374b17b227f2afa7d2",
+    "hybrid_replay_msh_sha256": "fbf451a4c11029f273bee18c27dcccef11b50a6ef61eaed9a41c6371211c2d42",
+    "section_counts": {
+      "reference": 12588,
+      "pure": 27715,
+      "hybrid": 1883
+    },
+    "image": "images/i17o_s20.webp",
+    "image_sha256": "06c051db6598d1a7db26ac63283e9fd13da7671f0a8b433611dfea3aedc43638",
+    "preview_sha256": "7ef99eded1217e4a97d6392ac40c3cf770a54028646122d0aead798b70136d36",
+    "displayed_counts": {
+      "reference": 12588,
+      "pure": 27715,
+      "hybrid": 1883
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i18o_s22",
+    "view": "whole",
+    "frame_sha256": "8f5117b8a965aa8aa8101b0debdf7f5c1b89b7284cf54f6b2af908dbda7c9bdd",
+    "origin": [
+      14.964310588841677,
+      -44.913868046607334,
+      79.9229502306896
+    ],
+    "axes": [
+      [
+        0.1653057387103819,
+        0.03859757340317029,
+        0.9854868036035804
+      ],
+      [
+        0.11883636100497524,
+        -0.9927330467970967,
+        0.01894774656915044
+      ],
+      [
+        0.9790566541587419,
+        0.1139794943151637,
+        -0.16869126480985736
+      ]
+    ],
+    "common_bounds_uv": [
+      -81.33135274475767,
+      -62.930718187539995,
+      29.34089115558406,
+      33.713632561795215
+    ],
+    "detail_bounds_uv": [
+      -30.047223047925073,
+      -28.9290937786135,
+      -22.228476283259724,
+      -21.11034701394815
+    ],
+    "section_families": {
+      "reference": {
+        "4": 7907
+      },
+      "pure": {
+        "5": 17120
+      },
+      "hybrid": {
+        "4": 804,
+        "5": 138,
+        "7": 529
+      }
+    },
+    "official_vtk_sha256": "f1e76afd0a49f3cc4c64dedbd9659eb90510e00b9af3029e49cd0103b1491a71",
+    "pure_connectivity_sha256": "79761f17cd9ce7518c06cce85c217b80e4ca16df8dda79d97f62dac209e7ab13",
+    "pure_cell_sj_sha256": "010d2090e2f4c784433270cab22ab6cbf1ab90d3af1d6bdc625e4ddb65a02fef",
+    "source_cad_sha256": "9746cf12420ae6c6c97f42423e161531c6c2bf7c59ee006bb0f3df86998aff64",
+    "hybrid_replay_msh_sha256": "63d7aa0dda5d79cbf4ab775470a9b5d86f4957c235e221b5bc7c34d36cbbe969",
+    "section_counts": {
+      "reference": 7907,
+      "pure": 17120,
+      "hybrid": 1471
+    },
+    "image": "images/i18o_s22.webp",
+    "image_sha256": "3887408d564c4a98593265b4718dcefea758411f5c2b233a46f9cdbe8d079759",
+    "preview_sha256": "697e8f93f7922b4e636b65ce1459b589eefe70cd67cb16f983aac0f098b08361",
+    "displayed_counts": {
+      "reference": 7907,
+      "pure": 17120,
+      "hybrid": 1471
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i19o_s24",
+    "view": "whole",
+    "frame_sha256": "2a40be65eeb164af3c27b79833c50ca7da7d5b115feaf51098265179d69c4c97",
+    "origin": [
+      -3.9152967607394142,
+      3.6351625512212533,
+      54.19773887184256
+    ],
+    "axes": [
+      [
+        -0.13605925517375883,
+        -0.04057654809959733,
+        0.9898693968528793
+      ],
+      [
+        0.9889332752193909,
+        -0.06521895263130123,
+        0.13325714007708808
+      ],
+      [
+        0.059151130550569905,
+        0.9970456518946348,
+        0.04900114072745944
+      ]
+    ],
+    "common_bounds_uv": [
+      -84.29298061864132,
+      -68.79987379960141,
+      82.26437342741691,
+      26.535187395552274
+    ],
+    "detail_bounds_uv": [
+      -20.139988412946774,
+      -5.486225810030731,
+      -6.357096047930518,
+      8.296666554985528
+    ],
+    "section_families": {
+      "reference": {
+        "4": 2709
+      },
+      "pure": {
+        "5": 5759
+      },
+      "hybrid": {
+        "4": 834,
+        "5": 36,
+        "7": 61
+      }
+    },
+    "official_vtk_sha256": "c5f67de0ee46bc5265fe82a9647e3247f757e58266521e653378302f4fa2afcd",
+    "pure_connectivity_sha256": "7cf5a31b3f5fae41c5b75a36718d26ae392d29fe9800c688a8f94c5d7bad38e5",
+    "pure_cell_sj_sha256": "656dcf62d065d24bab231e469f4372828a585c8ff00a068fd848dec5c103d945",
+    "source_cad_sha256": "dd3f69dfee0604340738f4e489f67e6e23332040bf95b98ecf48660785bf9585",
+    "hybrid_replay_msh_sha256": "95ab2e2171779e5ff7ae173868449dda62922d732aa691af597feb1fef61a0c6",
+    "section_counts": {
+      "reference": 2709,
+      "pure": 5759,
+      "hybrid": 931
+    },
+    "image": "images/i19o_s24.webp",
+    "image_sha256": "3932ad96bceb79c9313738cf519f64a33b9459592843053f4a1e5ec48a48ef64",
+    "preview_sha256": "2c2310007e033f811a4cb55d6add011a379a5d260ef84b2fde3c735e65756160",
+    "displayed_counts": {
+      "reference": 2709,
+      "pure": 5759,
+      "hybrid": 931
+    },
+    "displayed_pure_below_limit": 12
+  },
+  {
+    "id": "i20o_s25",
+    "view": "whole",
+    "frame_sha256": "d5cf45aa05f72f0b7e1d83cb05ea29af15bd01e9a44fd7607961e579945e2ca5",
+    "origin": [
+      32.037076702469,
+      44.967571674527974,
+      9.071409266355747
+    ],
+    "axes": [
+      [
+        0.7479355462632772,
+        -0.0021632440204819854,
+        -0.6637678351736856
+      ],
+      [
+        -0.04940484979365388,
+        0.9970394785840659,
+        -0.058918918537939936
+      ],
+      [
+        0.6619301922806662,
+        0.07686090371653037,
+        0.7456143923149274
+      ]
+    ],
+    "common_bounds_uv": [
+      -165.05995785818104,
+      -91.24929417982163,
+      21.761001806559307,
+      1.0649406759866544
+    ],
+    "detail_bounds_uv": [
+      -1.8231871860961881,
+      -48.93497567690713,
+      8.269897257500869,
+      -38.841891233310065
+    ],
+    "section_families": {
+      "reference": {
+        "4": 10421
+      },
+      "pure": {
+        "5": 22755
+      },
+      "hybrid": {
+        "4": 1683,
+        "5": 11,
+        "7": 24
+      }
+    },
+    "official_vtk_sha256": "891fc57f6bf32bf76b5ec806a6d69d73d369bd4934969ec527f40a45be8e9789",
+    "pure_connectivity_sha256": "bf41090005d8ff7416bf914a8a186b406f69e72d03dd755a454cd489ca547bb3",
+    "pure_cell_sj_sha256": "047dad517f10aa717f79f3e3f76def46a229e98e89048eec487b2dc3c150ca05",
+    "source_cad_sha256": "d71f88fb54e4fe4a109e60e91c712e1218b08b10ffd9d52b41797ff2e01c180b",
+    "hybrid_replay_msh_sha256": "8c6166a5ae17bb75050cde02e0c52178a0796e758f3546701394f4b4da5d4ffb",
+    "section_counts": {
+      "reference": 10421,
+      "pure": 22755,
+      "hybrid": 1718
+    },
+    "image": "images/i20o_s25.webp",
+    "image_sha256": "7ec1079f4c6c31b33c1efe2659d5a7d4847f3c2830da766d4c96558fbff6a1ca",
+    "preview_sha256": "e828848bf442d404bb8e894308397877c60d0127fcb22218b4bd45c2637b33b3",
+    "displayed_counts": {
+      "reference": 10421,
+      "pure": 22755,
+      "hybrid": 1718
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i21o_s26",
+    "view": "whole",
+    "frame_sha256": "b30e3421974f5be08727837edfc9735ad4b9ccaa8082178dd06ac9c80319b5f7",
+    "origin": [
+      73.88996119497241,
+      53.41620819134238,
+      74.59733786713139
+    ],
+    "axes": [
+      [
+        0.9632698820388504,
+        -0.04031723346646437,
+        -0.2654913464549641
+      ],
+      [
+        -0.2624331205849506,
+        0.06822886969685608,
+        -0.9625350271859898
+      ],
+      [
+        0.056920923893625804,
+        0.9968547246341866,
+        0.05514223787257841
+      ]
+    ],
+    "common_bounds_uv": [
+      -85.9314473844238,
+      -39.18364079945706,
+      138.99246117659985,
+      91.76313446115269
+    ],
+    "detail_bounds_uv": [
+      -31.046230964188624,
+      19.146978158223387,
+      -23.13740236680384,
+      27.05580675560817
+    ],
+    "section_families": {
+      "reference": {
+        "4": 14500
+      },
+      "pure": {
+        "5": 31478
+      }
+    },
+    "official_vtk_sha256": "13e6dfa381931b3e61111c0fac81cbb71d9d5609ad59c9cfa39d934e181692ea",
+    "pure_connectivity_sha256": "1742baefe70786dfdf2f696e25109d50038abc99d30d2c576629e4dae7387e56",
+    "pure_cell_sj_sha256": "2ad319cc5e7af6064db01b6a3dd31eceb199c3ba5ddad8b3087a3d47f5ed2599",
+    "source_cad_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389",
+    "hybrid_replay_msh_sha256": null,
+    "section_counts": {
+      "reference": 14500,
+      "pure": 31478,
+      "hybrid": null
+    },
+    "image": "images/i21o_s26.webp",
+    "image_sha256": "6242a2883d5d4376103f4b0ebea2a99783f9d67db992f057ebe3640e67bb0b21",
+    "preview_sha256": "cc6a917a06152db339fccbf14b438cb4bb0cbe0bf07a630e4433d3bc04e35831",
+    "displayed_counts": {
+      "reference": 14500,
+      "pure": 31478
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i22o_s27",
+    "view": "whole",
+    "frame_sha256": "8225f3f41edad8a4bb2d027f45cb5ed19c630f807b04f9067d81404d3b94b580",
+    "origin": [
+      13.296127652310158,
+      122.25775188276798,
+      8.096682457951916
+    ],
+    "axes": [
+      [
+        -0.0010983303981478044,
+        0.9992334505290775,
+        -0.03913189254418919
+      ],
+      [
+        -0.997274565230655,
+        0.0017923234984183287,
+        0.07375790886735303
+      ],
+      [
+        0.07377150679187897,
+        0.039106251677071824,
+        0.9965081363769316
+      ]
+    ],
+    "common_bounds_uv": [
+      -80.7733002065397,
+      -31.725974349491214,
+      10.161515436445702,
+      18.425606165025577
+    ],
+    "detail_bounds_uv": [
+      -22.257212245484276,
+      -3.210595296387625,
+      -17.652353841024443,
+      1.3942631080722059
+    ],
+    "section_families": {
+      "reference": {
+        "4": 11699
+      },
+      "pure": {
+        "5": 25724
+      },
+      "hybrid": {
+        "4": 590,
+        "5": 132,
+        "7": 440
+      }
+    },
+    "official_vtk_sha256": "309ae276283c02c5c0ba51f34a3babd8267f091730afc5888c6004a92b8cfa41",
+    "pure_connectivity_sha256": "aedbc81c72d15b54335bcf5c06b0232a6ea74d25a4cc6a79667d63dfd3d1fabc",
+    "pure_cell_sj_sha256": "d6d9e5e6bf0700b5efa7bddfa1cdab902dc89ebe5936e7078a389d77c122d6f9",
+    "source_cad_sha256": "b4a60c43cabd3c72bf61d54a23f36e6e539ad985015d2a7c377885b5d170f8c5",
+    "hybrid_replay_msh_sha256": "8d8659a62e4f78e226a1fe7266b068cefd4a0b6e342b92712b5cf23617ed0b69",
+    "section_counts": {
+      "reference": 11699,
+      "pure": 25724,
+      "hybrid": 1162
+    },
+    "image": "images/i22o_s27.webp",
+    "image_sha256": "bab5685f389dd0b29e806f5e16c1be8cd278d6f33fdbd1784d63853473d5b556",
+    "preview_sha256": "be4767b15ad13737e0c676520bacd82c4327ae0a5be9a9e716f3a657cae10dc8",
+    "displayed_counts": {
+      "reference": 11699,
+      "pure": 25724,
+      "hybrid": 1162
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i23o_s31",
+    "view": "whole",
+    "frame_sha256": "7e0913792f5d990ad0df67095b35162de58849c09259024b85844a5579c6a622",
+    "origin": [
+      33.13992844592827,
+      35.77134675124255,
+      3.5412453588607935
+    ],
+    "axes": [
+      [
+        0.9992700726276788,
+        -0.0018561136482054506,
+        -0.03815595356950896
+      ],
+      [
+        -0.000972341187577389,
+        0.997259482696181,
+        -0.07397687966628783
+      ],
+      [
+        0.03818869601450825,
+        0.07395998252210742,
+        0.9965297509267053
+      ]
+    ],
+    "common_bounds_uv": [
+      -31.558562114241358,
+      -36.04856027057871,
+      8.500000619437273,
+      4.117311623693784
+    ],
+    "detail_bounds_uv": [
+      -24.797546905960253,
+      -20.848747122629355,
+      -21.76012005276099,
+      -17.81132026943009
+    ],
+    "section_families": {
+      "reference": {
+        "4": 12805
+      },
+      "pure": {
+        "5": 27909
+      },
+      "hybrid": {
+        "4": 1301,
+        "5": 308,
+        "7": 926
+      }
+    },
+    "official_vtk_sha256": "e7f0c2e33b75a980ce70c783fb0bdbff44b1a5ba2a3a78eaa5d2706d7eecb03b",
+    "pure_connectivity_sha256": "210e19f97cc3795f7c8e888e9e44f8228c0169993f29d80241c0d9ca54005f49",
+    "pure_cell_sj_sha256": "d39775ee7f5752a8b0987b9dbfcc0bf4486c5a709ddd6fd14a28c6cbff9576c3",
+    "source_cad_sha256": "a44b6a5dde0d2464953617e1d9e52717a075bc96da7471c754f26cf828ca42a3",
+    "hybrid_replay_msh_sha256": "2191a36a593da91652e2b5e5fbd8e27433bd8c568448116a50bd6844ce76927c",
+    "section_counts": {
+      "reference": 12805,
+      "pure": 27909,
+      "hybrid": 2535
+    },
+    "image": "images/i23o_s31.webp",
+    "image_sha256": "214e19313bd52a67145736672544edc47777ac8d930ad91264aa43199ddea8f6",
+    "preview_sha256": "36ccd4ec6deed45c596ec0c7b65533b9d304a254e42eec4dfa751b2396f0070c",
+    "displayed_counts": {
+      "reference": 12805,
+      "pure": 27909,
+      "hybrid": 2535
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i24o_s34",
+    "view": "whole",
+    "frame_sha256": "cf7271d16d42cab92984992086a9ea4e74739be6eef9210e317125f5a47cae87",
+    "origin": [
+      -13.194191373885552,
+      -13.64193658221388,
+      14.140055016788837
+    ],
+    "axes": [
+      [
+        -0.04039285188288813,
+        0.9991790946668694,
+        0.0030910026629022993
+      ],
+      [
+        -0.08294798597867081,
+        -0.006436075569334886,
+        0.996533094560009
+      ],
+      [
+        0.9957349291547672,
+        0.039996421239416144,
+        0.08313986498178771
+      ]
+    ],
+    "common_bounds_uv": [
+      -19.22312175671021,
+      -54.47055678942283,
+      46.17801796470526,
+      5.835886495041201
+    ],
+    "detail_bounds_uv": [
+      -5.8386149200379585,
+      -34.86829697144896,
+      -1.7612147557045499,
+      -30.79089680711555
+    ],
+    "section_families": {
+      "reference": {
+        "4": 15689
+      },
+      "pure": {
+        "5": 34310
+      },
+      "hybrid": {
+        "4": 3296,
+        "5": 8,
+        "7": 18
+      }
+    },
+    "official_vtk_sha256": "8f991dea1164faba83b6cc6c9cf7adb1b28587ddb3f418359502d08f1ddd309f",
+    "pure_connectivity_sha256": "bd3fb6f52d49baca98d6d26abfd19c2b76b64c6f212e7e41bf2ec8d4d26afea9",
+    "pure_cell_sj_sha256": "03b5815b1c74d39f5c78f7b3b08d65ccc6d2ac16d9ca3f8de7fab5130d81d5bd",
+    "source_cad_sha256": "678425c3cc34dd0897bee49e06ded11c4c1b961a3a947bfe2ea37ac9767f7597",
+    "hybrid_replay_msh_sha256": "d672c4e165066dad85ed160842373fc61fb4c42334df4687368320b39f5072d7",
+    "section_counts": {
+      "reference": 15689,
+      "pure": 34310,
+      "hybrid": 3322
+    },
+    "image": "images/i24o_s34.webp",
+    "image_sha256": "cb6401a4407029ae89fc6657af25832a527c5daa5640a83a827b669163d9fa2c",
+    "preview_sha256": "5b6cb010a09ad58538dff6ce4a213cc80da7ce0748dfdaf84adb3b8e5129ff99",
+    "displayed_counts": {
+      "reference": 15689,
+      "pure": 34310,
+      "hybrid": 3322
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i25o_s40",
+    "view": "whole",
+    "frame_sha256": "dcbd51aac06d2629ef1ce2f370375981d539ee197880f190e78c7a14c76b4ba4",
+    "origin": [
+      26.568838705958683,
+      -42.98090274900767,
+      -30.42282481777295
+    ],
+    "axes": [
+      [
+        -0.0031344642475916265,
+        0.7972982475097136,
+        0.6035774015416913
+      ],
+      [
+        -0.9978540680369958,
+        -0.04196937887123542,
+        0.05025763762037745
+      ],
+      [
+        0.06540209504212423,
+        -0.6021246347352864,
+        0.7957188512339008
+      ]
+    ],
+    "common_bounds_uv": [
+      -10.068573617439158,
+      -1.5407240033412963,
+      110.10062730399085,
+      54.71781900673923
+    ],
+    "detail_bounds_uv": [
+      50.963771030435474,
+      22.271146287661935,
+      59.28885902314506,
+      30.596234280371526
+    ],
+    "section_families": {
+      "reference": {
+        "4": 6086
+      },
+      "pure": {
+        "5": 13284
+      },
+      "hybrid": {
+        "4": 1497,
+        "5": 592,
+        "7": 1223
+      }
+    },
+    "official_vtk_sha256": "53e138f00581aa6e2d8cce4281a2b480bdcb184374349a2c07d0a83af85534aa",
+    "pure_connectivity_sha256": "63ca4434c3679a5aa25d141bf950b4662dfd2f49ee9950355e3ce408596ec709",
+    "pure_cell_sj_sha256": "aae78a1abbdc265bf63a66bd0907f137ae7c9faf5d044d5e988d66ebd98ec9fa",
+    "source_cad_sha256": "b79eb5be1fde71b6a8d086fe14800a1ec62e3a3c4618910c81c64d23718abf3b",
+    "hybrid_replay_msh_sha256": "73d8591909de0bd465196a604c622b0a8c8b6b896655332189f5611b327e51ce",
+    "section_counts": {
+      "reference": 6086,
+      "pure": 13284,
+      "hybrid": 3312
+    },
+    "image": "images/i25o_s40.webp",
+    "image_sha256": "66796a76c28bdade2848f0b87addb5fa07d704d5cc166da326c5bc439d708019",
+    "preview_sha256": "55529c3e1d4683c390b1a815042ebf3535f2bdee2dc6d89b93f729fd2fdbc745",
+    "displayed_counts": {
+      "reference": 6086,
+      "pure": 13284,
+      "hybrid": 3312
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i26o_gc_turbo_vol1",
+    "view": "detail",
+    "frame_sha256": "03daf43f476bb920528f8e6c4156cd520c5b8ed81dcf10592dddfaf24be80805",
+    "origin": [
+      68.83914706408177,
+      -161.8899713955406,
+      54.594132209906945
+    ],
+    "axes": [
+      [
+        0.6452472278403332,
+        -0.05464528066036652,
+        0.7620169999848526
+      ],
+      [
+        0.7611981429100844,
+        -0.03896250635145847,
+        -0.6473479051708217
+      ],
+      [
+        0.06506460016478904,
+        0.9977453665141033,
+        0.016455436944481393
+      ]
+    ],
+    "common_bounds_uv": [
+      -178.08232379180282,
+      -107.8745961537155,
+      62.90386225995859,
+      66.77635105081136
+    ],
+    "detail_bounds_uv": [
+      -26.165976683626262,
+      -39.43484029954972,
+      -21.312757323367457,
+      -34.581620939290914
+    ],
+    "section_families": {
+      "reference": {
+        "4": 105994
+      }
+    },
+    "official_vtk_sha256": "52b1ebc36775c21d3ae0074db9360aacfa3ee56f1b9b57ab9aa9b1514fbd418b",
+    "pure_connectivity_sha256": null,
+    "pure_cell_sj_sha256": null,
+    "source_cad_sha256": "45efd575f37949f6b878bcee61ccb894ceca75575ae1029a39658eb172edfb32",
+    "hybrid_replay_msh_sha256": null,
+    "section_counts": {
+      "reference": 105994,
+      "pure": null,
+      "hybrid": null
+    },
+    "image": "images/i26o_gc_turbo_vol1.webp",
+    "image_sha256": "bffba286e4bc3f2a5066e8305f01ba964c8f5f102d9b9a19ddba5d9e35630cf5",
+    "preview_sha256": "5d52eebd6d75368582d8ffd5981f01addb1a43c152a090b6b32df780631757f3",
+    "displayed_counts": {
+      "reference": 140
+    },
+    "displayed_pure_below_limit": null
+  },
+  {
+    "id": "i27o_gc_turbo_vol2",
+    "view": "detail",
+    "frame_sha256": "5665779e147b54d92adafc816dd91f4896683980f173c3ce6fe67ddd62c6a4fe",
+    "origin": [
+      -8.15961581789871,
+      -62.685884355439455,
+      24.699608222575247
+    ],
+    "axes": [
+      [
+        0.7360791408236825,
+        0.02133090932703291,
+        0.6765593032037555
+      ],
+      [
+        0.6733416996298471,
+        0.0792111449581831,
+        -0.7350758804735757
+      ],
+      [
+        -0.06927087399375077,
+        0.9966296136588034,
+        0.0439426807835651
+      ]
+    ],
+    "common_bounds_uv": [
+      -146.48196712371393,
+      -44.062269202661284,
+      58.57168167727956,
+      105.1748695640437
+    ],
+    "detail_bounds_uv": [
+      -18.077341446318155,
+      30.0096621791117,
+      -14.341621515311278,
+      33.74538211011858
+    ],
+    "section_families": {
+      "reference": {
+        "4": 97542
+      }
+    },
+    "official_vtk_sha256": "6e35dcc0afb7c74de05777df31d874d8513fc32eb1737dd49771d35058df8651",
+    "pure_connectivity_sha256": null,
+    "pure_cell_sj_sha256": null,
+    "source_cad_sha256": "62e8516037c2b59946d76cbaf3baf5fa675caf34ae5868f51d45cffbb63b8be1",
+    "hybrid_replay_msh_sha256": null,
+    "section_counts": {
+      "reference": 97542,
+      "pure": null,
+      "hybrid": null
+    },
+    "image": "images/i27o_gc_turbo_vol2.webp",
+    "image_sha256": "c304603cef5e83ca753c6ed55a87b8793e2082b08dee916a5013b6f3a21ba66e",
+    "preview_sha256": "0729af575491d6cb00cbaac69b45c1d178d9ac9353dee0c1e8028ee1fcd656d7",
+    "displayed_counts": {
+      "reference": 94
+    },
+    "displayed_pure_below_limit": null
+  },
+  {
+    "id": "i28o_gc_tire_1218",
+    "view": "detail",
+    "frame_sha256": "fbd90f9f04bba94c17404c88e919f470334076aa227bf1bd959a1bbcc3a66951",
+    "origin": [
+      18.269858537664856,
+      -435.2248768087302,
+      -86.82173619882366
+    ],
+    "axes": [
+      [
+        -0.0389797394667969,
+        0.9136461815644451,
+        0.4046371644125259
+      ],
+      [
+        -0.07245488810797998,
+        -0.4064632923767547,
+        0.9107897019287761
+      ],
+      [
+        0.996609687440555,
+        0.006184404818385431,
+        0.08204196509519744
+      ]
+    ],
+    "common_bounds_uv": [
+      -78.30940411913814,
+      -594.142968702333,
+      960.2808997860424,
+      436.35961614916386
+    ],
+    "detail_bounds_uv": [
+      122.23700159333455,
+      -309.3067111020863,
+      141.3985141712587,
+      -290.1451985241621
+    ],
+    "section_families": {
+      "reference": {
+        "4": 62772
+      }
+    },
+    "official_vtk_sha256": "c15cbe3abd278be001888cf9291567077c5b3d7b4fbfec6278bbfd4ceabc5f5a",
+    "pure_connectivity_sha256": null,
+    "pure_cell_sj_sha256": null,
+    "source_cad_sha256": "9ba4ff39f3d087f7f6195f46a3e2ea9417c11e738d9dd9619d33844d66b6c427",
+    "hybrid_replay_msh_sha256": null,
+    "section_counts": {
+      "reference": 62772,
+      "pure": null,
+      "hybrid": null
+    },
+    "image": "images/i28o_gc_tire_1218.webp",
+    "image_sha256": "f40dcdbac0e6e56ea92c7f0482138cf616d46b61c1be0bdb639ba8773b1ed17f",
+    "preview_sha256": "7b6a7853d53300772790cc444d04ec829e2613a50c25787bbf8897375d492933",
+    "displayed_counts": {
+      "reference": 116
+    },
+    "displayed_pure_below_limit": null
+  },
+  {
+    "id": "i29o_bracket",
+    "view": "detail",
+    "frame_sha256": "c914a54d44f1dc00bb1fddf7c9f97bae339d0dfdc51535978c848e88df1329af",
+    "origin": [
+      38.58674379074188,
+      28.303955545713922,
+      1.3783245638846293
+    ],
+    "axes": [
+      [
+        0.9524243858965306,
+        0.30181681663499454,
+        -0.042360339303820216
+      ],
+      [
+        -0.3041216503473081,
+        0.9502540125545447,
+        -0.06728546212977167
+      ],
+      [
+        0.019945198410804974,
+        0.07696701124706179,
+        0.9968341227305816
+      ]
+    ],
+    "common_bounds_uv": [
+      -49.28142273395808,
+      -62.225228893680104,
+      72.62261559334024,
+      22.566145377008965
+    ],
+    "detail_bounds_uv": [
+      57.61110551115485,
+      -19.76013988250468,
+      65.32694340429322,
+      -12.044301989366316
+    ],
+    "section_families": {
+      "reference": {
+        "4": 4240
+      },
+      "pure": {
+        "5": 9303
+      }
+    },
+    "official_vtk_sha256": "b6011118f89090c2e41f21af800b478046ec19e3837d0cf39ad2f8e3aa7740d5",
+    "pure_connectivity_sha256": "7dea0769ff310e764d8785a9364c151c63a5fda52d65aa71504c595f12aba201",
+    "pure_cell_sj_sha256": "16d6c5950b1ae52fe58e0397ff3cfb7c51f5b476bcd6590c62749fe093e55ccc",
+    "source_cad_sha256": "f5a555d9882c1f4dd5d61a97c6aeaa668f09734b4758257ac727f19eb342274e",
+    "hybrid_replay_msh_sha256": null,
+    "section_counts": {
+      "reference": 4240,
+      "pure": 9303,
+      "hybrid": null
+    },
+    "image": "images/i29o_bracket.webp",
+    "image_sha256": "06100f9fca7f003f766614e1f4d55f1811279e06b5101507b0401173a0e29677",
+    "preview_sha256": "51644e0c7f2b82fd35d2ea60ba932f888d88541daeb946547789b9d3a0948bd3",
+    "displayed_counts": {
+      "reference": 148,
+      "pure": 313
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "i30o_9858_screw",
+    "view": "detail",
+    "frame_sha256": "8bd163c3cc8a106a3aef12d67d1be7ac812bd17353ac6ff20c6d1f3c90b9b8c6",
+    "origin": [
+      0.1195716049170778,
+      -1.3520498022065384,
+      -4.7620034882427
+    ],
+    "axes": [
+      [
+        -0.027056163396271867,
+        -0.03178226344123167,
+        0.999128546160516
+      ],
+      [
+        0.7727787693222047,
+        -0.6346750582307752,
+        0.0007376615897064995
+      ],
+      [
+        0.6340985236594807,
+        0.7721252865891094,
+        0.04173253050741932
+      ]
+    ],
+    "common_bounds_uv": [
+      -16.5242721672937,
+      -6.659828113408169,
+      8.533552785229135,
+      4.77151496579838
+    ],
+    "detail_bounds_uv": [
+      -10.852942600442752,
+      -1.0852090835700698,
+      -10.377091511691866,
+      -0.6093579948191822
+    ],
+    "section_families": {
+      "reference": {
+        "4": 50317
+      }
+    },
+    "official_vtk_sha256": "f398ad4b8422e02f6aa36b905061fc5952a8b8d2c73fa136aa9bd0be9760bd34",
+    "pure_connectivity_sha256": null,
+    "pure_cell_sj_sha256": null,
+    "source_cad_sha256": "51696bdb0827d41158ac68ec9ee9c2b0522484078d6d244f7266ff978c28a147",
+    "hybrid_replay_msh_sha256": null,
+    "section_counts": {
+      "reference": 50317,
+      "pure": null,
+      "hybrid": null
+    },
+    "image": "images/i30o_9858_screw.webp",
+    "image_sha256": "1193a607a81721e705d18dcb94e4ef3a0cde32c454b01063bb4d60e66a090e3c",
+    "preview_sha256": "e92c81fc80d4e35a74d72d50e15f9499aa22a6acb7d48ddeeec88ac83e3eb7c8",
+    "displayed_counts": {
+      "reference": 153
+    },
+    "displayed_pure_below_limit": null
+  },
+  {
+    "id": "i31o_dlr_f6",
+    "view": "detail",
+    "frame_sha256": "4ba8f6a54f6431ab22d77b1402a98a59347abc7fd70058e72bdd7379de21b7bd",
+    "origin": [
+      162.74863919112687,
+      -509.1898662999289,
+      75.17791589253406
+    ],
+    "axes": [
+      [
+        0.9992235455756965,
+        -0.0021110462489035142,
+        -0.03934271788869081
+      ],
+      [
+        -0.0006881841811731829,
+        0.9974760150273504,
+        -0.07100088624580386
+      ],
+      [
+        0.0393933036145346,
+        0.07097283232964419,
+        0.9967000675737115
+      ]
+    ],
+    "common_bounds_uv": [
+      -663.3963472189922,
+      -192.69695829716122,
+      838.2547514037875,
+      512.2523781531679
+    ],
+    "detail_bounds_uv": [
+      491.57365950836436,
+      130.45587083430175,
+      515.3852245833835,
+      154.26743590932088
+    ],
+    "section_families": {
+      "reference": {
+        "4": 194129
+      }
+    },
+    "official_vtk_sha256": "d99b729414116cfe8f20fd6cda07e81e4067efd110cb73d56263c9b05b0a781f",
+    "pure_connectivity_sha256": null,
+    "pure_cell_sj_sha256": null,
+    "source_cad_sha256": "a2ecfefc6b94baf3054cb8dca766e3f6270e103fe92da3c4ddf4a5af8effc371",
+    "hybrid_replay_msh_sha256": null,
+    "section_counts": {
+      "reference": 194129,
+      "pure": null,
+      "hybrid": null
+    },
+    "image": "images/i31o_dlr_f6.webp",
+    "image_sha256": "1a6d2234dd2d18b942338caf6bd22fdc8a6ea07941da48e6f8005acdf6572f42",
+    "preview_sha256": "7191bddab84862936f2da2639cc646cce7bd0db9dfa2b659c19aef3b4660f234",
+    "displayed_counts": {
+      "reference": 132
+    },
+    "displayed_pure_below_limit": null
+  },
+  {
+    "id": "n01o_cross_cyls_sr",
+    "view": "whole",
+    "frame_sha256": "7a8e817fc4cf9f658a046f8ea5f90ce6ee8103ffd5893e5f68bb32fd7b69c66f",
+    "origin": [
+      0.1091243451128848,
+      -0.45162354587588605,
+      -0.050987096240777
+    ],
+    "axes": [
+      [
+        0.19232361525868008,
+        0.980484508591216,
+        -0.040764634506798646
+      ],
+      [
+        -0.9781822819771927,
+        0.1948662444968048,
+        0.07201784488308056
+      ],
+      [
+        0.07855603248461038,
+        0.026024510914773615,
+        0.9965699546905494
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.10750790969403737,
+      -0.3318646868581053,
+      0.9483291008521352,
+      0.7247929186247485
+    ],
+    "detail_bounds_uv": [
+      0.34692537186369027,
+      0.13387226954407488,
+      0.4857257862623236,
+      0.2726726839427082
+    ],
+    "section_families": {
+      "reference": {
+        "4": 3512
+      },
+      "pure": {
+        "5": 7594
+      },
+      "hybrid": {
+        "4": 649,
+        "5": 13,
+        "7": 28
+      }
+    },
+    "official_vtk_sha256": "15cbc0260d644af4440e9822c4f3ea7bfe382c24d15e27afb784b8f99d499f06",
+    "pure_connectivity_sha256": "02b6a7a7a9eb593e5b396a141d5160cb1827ca0520aeb8f3c0c7f35de36ef308",
+    "pure_cell_sj_sha256": "fab7e780fe1bd3eeadaa5c2e211b72d367d91565975044321d22a5f5d7128259",
+    "source_cad_sha256": "c7a1eb5915f57505c1a529ba546c0820724422077ad49a15ed99cec0d8aa9828",
+    "hybrid_replay_msh_sha256": "4da0c2c239328c63a033776b9ef6ce16dd2310a73342e5e363392d559c5150e2",
+    "section_counts": {
+      "reference": 3512,
+      "pure": 7594,
+      "hybrid": 690
+    },
+    "image": "images/n01o_cross_cyls_sr.webp",
+    "image_sha256": "2e26f73d2269832f3f318bc15c2c7dafff6e193c10e0cb082b2407cead3d2666",
+    "preview_sha256": "cb09b0b5817a334620e9740d757a4713d45450691dc8f6356f4cf3878d57726d",
+    "displayed_counts": {
+      "reference": 3512,
+      "pure": 7594,
+      "hybrid": 690
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "n02o_skijump_anti_box_cyl",
+    "view": "whole",
+    "frame_sha256": "d75db664a71474c0baa5fec4750129ecc782735be3c793f64bf425d5577660e3",
+    "origin": [
+      0.0742685436855641,
+      -0.8032136648853503,
+      -0.4849940729350311
+    ],
+    "axes": [
+      [
+        0.23462807813221162,
+        0.22641605982808538,
+        0.94534937076401
+      ],
+      [
+        0.9610828632009074,
+        0.09187144809423252,
+        -0.26053669048065914
+      ],
+      [
+        -0.1458403065463414,
+        0.9696883029494549,
+        -0.19604897375267125
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.16916772602971122,
+      -0.8586766383873079,
+      1.3384200885651758,
+      0.4186765736312131
+    ],
+    "detail_bounds_uv": [
+      0.40471760496999293,
+      -0.2911136117462588,
+      0.5896856553573016,
+      -0.10614556135895012
+    ],
+    "section_families": {
+      "reference": {
+        "4": 4076
+      },
+      "pure": {
+        "5": 8775
+      },
+      "hybrid": {
+        "4": 325,
+        "5": 46,
+        "7": 29
+      }
+    },
+    "official_vtk_sha256": "e51acc86f8bfb47a6ac8a6f45192332baee1739cdf8fe0f89ce8885a9b93bfde",
+    "pure_connectivity_sha256": "53bda0f8930c3e2c8131a0f195658c172dadfea4d3c0a3ac46c9a1394df0837a",
+    "pure_cell_sj_sha256": "aca52a2423b43b54c9f9224c9adef49479f5f4cb6296d9c567e46bb4977ca673",
+    "source_cad_sha256": "cbb468a8b35f0c2918ee45b953af80aae9372d0bbf4ddb20a2084e7d82b10dfd",
+    "hybrid_replay_msh_sha256": "0509686ad5b08e32b9f9451688d0a43c7e5c0cba380ec247ca348f01db8e33ee",
+    "section_counts": {
+      "reference": 4076,
+      "pure": 8775,
+      "hybrid": 400
+    },
+    "image": "images/n02o_skijump_anti_box_cyl.webp",
+    "image_sha256": "716a11f8ecdce80cad3fb411338153a40166b6cd2e66fe580dac5fe98310dafe",
+    "preview_sha256": "c4bd7e679820eb5b261e59a7589be6805a1409ec9826f60093916b4c2ca33073",
+    "displayed_counts": {
+      "reference": 4076,
+      "pure": 8775,
+      "hybrid": 400
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "n03o_skijump_box_cyl",
+    "view": "whole",
+    "frame_sha256": "19a2b5e73065e870ec6bada54ab2ced3c547bbbdb273fb297f4f7161cd3d9c9a",
+    "origin": [
+      -0.08694955463751446,
+      -0.47954803347484526,
+      0.06912835495083236
+    ],
+    "axes": [
+      [
+        -0.47503827065739285,
+        -0.005368641589198337,
+        0.8799487593594983
+      ],
+      [
+        0.06466549656020769,
+        -0.9974906342696446,
+        0.02882374193202847
+      ],
+      [
+        0.8775859017586003,
+        0.07059470399278645,
+        0.4741933917746172
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.6475602044507202,
+      -0.9859697156416113,
+      0.7923336921792767,
+      0.023988681545665764
+    ],
+    "detail_bounds_uv": [
+      -0.3040699230970263,
+      -0.6570495798391232,
+      0.05175926922916618,
+      -0.3012203875129306
+    ],
+    "section_families": {
+      "reference": {
+        "4": 1207
+      },
+      "pure": {
+        "5": 2642
+      },
+      "hybrid": {
+        "4": 382,
+        "5": 51,
+        "7": 30
+      }
+    },
+    "official_vtk_sha256": "e60526b4790bb691b63eb4103e7018310a3b1da6563ae94c2356285dd03a30cb",
+    "pure_connectivity_sha256": "5422f67e8fd03e1a40291abe74fa5e6b649aadf6323779c6496df6a980056152",
+    "pure_cell_sj_sha256": "7361fc06c295e4c6e69ee9960eebb5a0709540f8cad9ee7fe9916a5f050c43d5",
+    "source_cad_sha256": "179b37b756bbcaf98abae78a83063ce5d802bc65d45fbc20b95302ce377b910b",
+    "hybrid_replay_msh_sha256": "df2577b8c244d5139d1e165f3710d1eee356608adcf30c77b367d33567920b65",
+    "section_counts": {
+      "reference": 1207,
+      "pure": 2642,
+      "hybrid": 463
+    },
+    "image": "images/n03o_skijump_box_cyl.webp",
+    "image_sha256": "e76e3849770b600aa765adc6f15cdcf0cdbb7bb92cbfa8801b748a32c703d73a",
+    "preview_sha256": "481ad2211c323a25d8e6e068b2b9c8d9d5090adfaadd2f9dfed1fd3447e9afb1",
+    "displayed_counts": {
+      "reference": 1207,
+      "pure": 2642,
+      "hybrid": 463
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "n04o_transition_prism",
+    "view": "whole",
+    "frame_sha256": "ea18e577c6e090dd92465bc351970644d831831a91ced5eabafec4cb81849ca8",
+    "origin": [
+      0.6553594472251911,
+      1.7189058061289422,
+      3.88050862115999
+    ],
+    "axes": [
+      [
+        -0.03942106013219699,
+        0.09748326729707006,
+        0.9944561290550437
+      ],
+      [
+        0.07208141737805318,
+        -0.9923594262076277,
+        0.10013510116656706
+      ],
+      [
+        0.9966194104505613,
+        0.07562923914701059,
+        0.032093128535866974
+      ]
+    ],
+    "common_bounds_uv": [
+      -4.118634788482602,
+      -0.3511424772357329,
+      1.1610899994342319,
+      5.115236532243319
+    ],
+    "detail_bounds_uv": [
+      -1.4425205034034945,
+      1.530716759868864,
+      -0.7119737610564583,
+      2.2612635022159004
+    ],
+    "section_families": {
+      "reference": {
+        "4": 3081
+      },
+      "pure": {
+        "5": 7024
+      },
+      "hybrid": {
+        "4": 328,
+        "5": 123,
+        "7": 236
+      }
+    },
+    "official_vtk_sha256": "0bb06ad1f3d77bf40d77a0f82d9b5bdb06e8b40c3744fa2bab01e6662465b80a",
+    "pure_connectivity_sha256": "8d9d7fd857a08bbd730a3d8b974dc71e4d3da81bd1370308a147b16358a26379",
+    "pure_cell_sj_sha256": "d862c219dc18ded52f057b921c5cc7e227c59834706e35abda46f915c8a3520d",
+    "source_cad_sha256": "6471b51da9c577bb8ac6576dfc66c8465f428a2eec79a1bab3eb3c914021ba87",
+    "hybrid_replay_msh_sha256": "7b7db677378eb35e9ce2f22b65fbc36da1ef18b32bc94e74cef2f215cb316f1b",
+    "section_counts": {
+      "reference": 3081,
+      "pure": 7024,
+      "hybrid": 687
+    },
+    "image": "images/n04o_transition_prism.webp",
+    "image_sha256": "c6ef4aba6f39d03ae239f4c72878da0cd83bf18c91c5a3469021c88f7b078366",
+    "preview_sha256": "aeed6b54e22ae5685940c2d7c16c4b9089be82ff3e5dc4bbb95e6c9540f8ffbe",
+    "displayed_counts": {
+      "reference": 3081,
+      "pure": 7024,
+      "hybrid": 687
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "n05o_box_min_pcyls",
+    "view": "whole",
+    "frame_sha256": "c0f8522afaded40a4ee6b08d14979fa61a7aa08c938e6ee8f67f4ff15cb1b232",
+    "origin": [
+      0.0059375622877069325,
+      0.13698164182989372,
+      1.1376382578795754
+    ],
+    "axes": [
+      [
+        -0.037738674964602634,
+        -0.004745848525126195,
+        0.9992763728487193
+      ],
+      [
+        0.06454155792593344,
+        -0.9979123651832345,
+        -0.002301893763060485
+      ],
+      [
+        0.9972011731403095,
+        0.0644079834817051,
+        0.03796619485030006
+      ]
+    ],
+    "common_bounds_uv": [
+      -1.1392875830263758,
+      -0.36311876445778446,
+      0.3127378098891971,
+      0.6437214282909423
+    ],
+    "detail_bounds_uv": [
+      -0.22749801311888296,
+      0.049145527335995656,
+      -0.04892873744461225,
+      0.22771480301026636
+    ],
+    "section_families": {
+      "reference": {
+        "4": 3697
+      },
+      "pure": {
+        "5": 7969
+      },
+      "hybrid": {
+        "4": 714,
+        "5": 211,
+        "7": 576
+      }
+    },
+    "official_vtk_sha256": "c3c2adfc96a2eb3106f79dd5735cc4a6b8fa698917f03fc61faf4ea6e5cfd0fe",
+    "pure_connectivity_sha256": "d989ef9bfc329669c287dc543214577c7a7aabc70ca0f025b1d34d1916a04991",
+    "pure_cell_sj_sha256": "320053c9eb2fa8e99411cdda3f78c5d365a9c237a2c8b458287e925280ee66ce",
+    "source_cad_sha256": "812d91f26567c55cff4ae3896f637786ae1c7607ec6cb7526a810c317b46ce93",
+    "hybrid_replay_msh_sha256": "0db3dc8c27cbf27d044ef7341f8984f6385ade24dcdb41d29952a16e361daaab",
+    "section_counts": {
+      "reference": 3697,
+      "pure": 7969,
+      "hybrid": 1501
+    },
+    "image": "images/n05o_box_min_pcyls.webp",
+    "image_sha256": "2df345aae3820fcc64fe0cd475dfcc6d951010c39dc9bea7922bb87f21b32408",
+    "preview_sha256": "828a229b3c1a2042892d5b4abf1032701a34f55674a525f94253524e155674af",
+    "displayed_counts": {
+      "reference": 3697,
+      "pure": 7969,
+      "hybrid": 1501
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "n06o_anti_pentapyr",
+    "view": "whole",
+    "frame_sha256": "a6ef2d61731f6720e7baa3d11101e9220297f221b164f6d687bf50258fcfffab",
+    "origin": [
+      0.4146530515715863,
+      0.5008286107880942,
+      0.558206315013272
+    ],
+    "axes": [
+      [
+        0.1320594180622803,
+        0.990923885112046,
+        -0.025103067850375815
+      ],
+      [
+        -0.988532595965185,
+        0.13352733926618066,
+        0.07052486357893029
+      ],
+      [
+        0.07323671767210971,
+        0.015501728385666946,
+        0.9971941032726139
+      ]
+    ],
+    "common_bounds_uv": [
+      -2.2398275530991465,
+      -1.3434941827448499,
+      1.1358239821906153,
+      2.034935250869613
+    ],
+    "detail_bounds_uv": [
+      -0.41244210891913424,
+      0.6855479347550715,
+      0.605825098857394,
+      1.7038151425315997
+    ],
+    "section_families": {
+      "reference": {
+        "4": 139
+      },
+      "pure": {
+        "5": 262
+      },
+      "hybrid": {
+        "4": 493,
+        "5": 25,
+        "7": 50
+      }
+    },
+    "official_vtk_sha256": "fd26de9f2b7c9876d03d67dc67feef006ad07170f9cf9fa037f538d5a5157d66",
+    "pure_connectivity_sha256": "90c9044eb6f091c668cbe5abc502551318bc0c111e18551223e0fe8f0a39cdab",
+    "pure_cell_sj_sha256": "52e0cc8d4c2688dbf13123dfb1481a78dc97def36aa1abf3fbc2c6db5b449a10",
+    "source_cad_sha256": "6c639157693e40f93a9e89947d88c2daaf5f52a635ff39e2c1e6b6f8d8fc6b20",
+    "hybrid_replay_msh_sha256": "8e7f0e6d79a4796593360d1987e7cc76edc93e40b25911bceb682e84d82910cd",
+    "section_counts": {
+      "reference": 139,
+      "pure": 262,
+      "hybrid": 568
+    },
+    "image": "images/n06o_anti_pentapyr.webp",
+    "image_sha256": "1d342b84d1c54fafe87433ceaad3392bef9fa341924746d7028ff43be27e86e2",
+    "preview_sha256": "2fdb2db1634d81fe820ac8dc633b172e072b3b1b24a5169fc6f6b533548e7872",
+    "displayed_counts": {
+      "reference": 139,
+      "pure": 262,
+      "hybrid": 568
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "n07o_anti_pyramid",
+    "view": "whole",
+    "frame_sha256": "be45c911e11a26727c7ba6a948d01a50c0753dcbc49e41315c4a344145a7cd8d",
+    "origin": [
+      -1.1521077256304,
+      -0.2725058912351782,
+      1.358813056360641
+    ],
+    "axes": [
+      [
+        0.7527917146219143,
+        -0.6572321984812246,
+        -0.036748764280373186
+      ],
+      [
+        0.6541992284796123,
+        0.7531729616262932,
+        -0.06894823661094099
+      ],
+      [
+        0.07299317675836761,
+        0.027862648018708438,
+        0.9969431623678991
+      ]
+    ],
+    "common_bounds_uv": [
+      -1.4259539508340322,
+      -1.1562277997936248,
+      2.80910851781214,
+      3.086814230067257
+    ],
+    "detail_bounds_uv": [
+      0.4692882701616634,
+      -0.14278550030070705,
+      0.7717025174654355,
+      0.1596287470030651
+    ],
+    "section_families": {
+      "reference": {
+        "4": 6926
+      },
+      "pure": {
+        "5": 15099
+      },
+      "hybrid": {
+        "4": 399,
+        "5": 32,
+        "7": 32
+      }
+    },
+    "official_vtk_sha256": "360e03bfc0b6f9d35645b326360c339ca58a5c55a14c59fbe3c0a230ed51d8bd",
+    "pure_connectivity_sha256": "c6eb814ab140af74df8193ac005f5b9b512375139e6b334021047af8fd88ab2e",
+    "pure_cell_sj_sha256": "cc45110e12a74472728ebb97be3a15eb99cd26b4ad46291cad9d6a9e906aa178",
+    "source_cad_sha256": "00c4595eb513a1d1175ad20266b7dda74e8ef5086ccd7e81cbb9d6dbe6be4050",
+    "hybrid_replay_msh_sha256": "7e430075c46815cc4376805e0fbf928b73a3419bbff276b0512ab175a57312a9",
+    "section_counts": {
+      "reference": 6926,
+      "pure": 15099,
+      "hybrid": 463
+    },
+    "image": "images/n07o_anti_pyramid.webp",
+    "image_sha256": "267f075d448e2aaaa391a23ee97164f36cd6a3bb383674e98edfacb1de57e4e6",
+    "preview_sha256": "1f67b2d5f43104c610cdf7e46e309881a7ab83a5abfe1b726b607327ecbab307",
+    "displayed_counts": {
+      "reference": 6926,
+      "pure": 15099,
+      "hybrid": 463
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "n08o_pentapyr",
+    "view": "whole",
+    "frame_sha256": "6001ef57c01bb2b0719644d8ced2e72cba49efb72e2382c0d2b0d57882e3f841",
+    "origin": [
+      -0.7010670188528524,
+      0.032363078874573604,
+      0.13818380143471526
+    ],
+    "axes": [
+      [
+        0.9292295084680577,
+        -0.36565495762108013,
+        -0.053188086629787426
+      ],
+      [
+        0.36232297715660283,
+        0.9299225857616814,
+        -0.06297654098697465
+      ],
+      [
+        0.07248848747620266,
+        0.03924839432937708,
+        0.9965967001380138
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.24043568942182403,
+      -0.6424816102242922,
+      1.464624450289965,
+      1.1281185982240796
+    ],
+    "detail_bounds_uv": [
+      0.5526882295826097,
+      0.11496130416202677,
+      0.8312196222538124,
+      0.3934926968332294
+    ],
+    "section_families": {
+      "reference": {
+        "4": 2015
+      },
+      "pure": {
+        "5": 4440
+      },
+      "hybrid": {
+        "4": 574,
+        "5": 145,
+        "7": 484
+      }
+    },
+    "official_vtk_sha256": "fed8f40d47d83fcb001f2ea50d3fe203589f7e4179ee722e64a730596a4f2f1b",
+    "pure_connectivity_sha256": "47a87fa71eeb2afb11b9e41efa5bfc7cf6f53e08d4072ee1ec4515146185a08a",
+    "pure_cell_sj_sha256": "bf5d54ba9da04a23fd6bf73eaa01ebbfc1c08e43d9746eef7901ba101653014c",
+    "source_cad_sha256": "8033e9fd2317592643d8c1423b6b47193b40a022746f22e3a4939d80fcd5575d",
+    "hybrid_replay_msh_sha256": "5ffaba40c7a36fd81e491152dd8f8a5a27a61aaaef2eca3f62c8fd5efb183287",
+    "section_counts": {
+      "reference": 2015,
+      "pure": 4440,
+      "hybrid": 1203
+    },
+    "image": "images/n08o_pentapyr.webp",
+    "image_sha256": "448bb5b0942b9d4d353fc37d9dae31a2fd06d507c65c93fc2994459f945439a8",
+    "preview_sha256": "18df22aec046e6b1e15515122de6d7c30bb3a1e57fb78057ad5810ab6e6be990",
+    "displayed_counts": {
+      "reference": 2015,
+      "pure": 4440,
+      "hybrid": 1203
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "n09o_pyramid",
+    "view": "whole",
+    "frame_sha256": "9e3121fbed7bd305a71f4da6f318b9f1cd4703c4dc9e8f37e02ce8382cd1b2fa",
+    "origin": [
+      -0.8225065997867358,
+      0.619109467976601,
+      0.1533984528418069
+    ],
+    "axes": [
+      [
+        0.35606722554277825,
+        0.933697998959197,
+        -0.0377382780987626
+      ],
+      [
+        -0.930635349903017,
+        0.35797073397805323,
+        0.07599209910315025
+      ],
+      [
+        0.08446286997940232,
+        0.008062279752348737,
+        0.9963940100382166
+      ]
+    ],
+    "common_bounds_uv": [
+      -1.4202310765773234,
+      -2.274806215567213,
+      0.9928247504767841,
+      0.15886624231955473
+    ],
+    "detail_bounds_uv": [
+      -0.4322240511261164,
+      -1.2137673577438313,
+      -0.0892675504081897,
+      -0.8708108570259045
+    ],
+    "section_families": {
+      "reference": {
+        "4": 3356
+      },
+      "pure": {
+        "5": 7595
+      },
+      "hybrid": {
+        "4": 659,
+        "5": 255,
+        "7": 517
+      }
+    },
+    "official_vtk_sha256": "46bd20dd94e9cf0e50ef69852969150dfcb51dbcdf4b9a9394f175dc4735c7a3",
+    "pure_connectivity_sha256": "af87e589a9a44a705b68eb530d4baa4d6ade546cd4de505f4df3d3478a7ece83",
+    "pure_cell_sj_sha256": "f80569e2cb2b7370736f805bcd6b66b6c583bcb8c998ee8b407d81ce6b4b9203",
+    "source_cad_sha256": "7b83e71b7ecb11e06097860a7e7a2a183f349d450658aae269a8f112e92274b2",
+    "hybrid_replay_msh_sha256": "6f5287f42d77c505de2f872eec83e44872e3d684e693c27fd6aafcd87f21085c",
+    "section_counts": {
+      "reference": 3356,
+      "pure": 7595,
+      "hybrid": 1431
+    },
+    "image": "images/n09o_pyramid.webp",
+    "image_sha256": "c2a107b21bdaac016ae706d0811ff90a8781d03bcd4fdffebe44c78fbdecb208",
+    "preview_sha256": "b13f5f5f4914327354e5291560f14fbe4b58397894aed333461fd739417d47a6",
+    "displayed_counts": {
+      "reference": 3356,
+      "pure": 7595,
+      "hybrid": 1431
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "n10o_qtorus_cyl",
+    "view": "whole",
+    "frame_sha256": "e9b3522279e807142ae65abdd7b676c263d4295c7296f12b47943683bef60b0e",
+    "origin": [
+      2.373294630741795,
+      1.0724315846440082,
+      0.796261138916678
+    ],
+    "axes": [
+      [
+        -0.73498130156666,
+        0.6780823084166233,
+        0.0026209463485249804
+      ],
+      [
+        0.005433991058425207,
+        0.002024797763196785,
+        0.9999831858262395
+      ],
+      [
+        0.6780656001365618,
+        0.7349831856623671,
+        -0.0051728816962158895
+      ]
+    ],
+    "common_bounds_uv": [
+      -1.5383072595310108,
+      -1.8007824757781148,
+      3.2278982052873384,
+      0.2021007642695151
+    ],
+    "detail_bounds_uv": [
+      -0.11719564217316703,
+      -1.0488579580235062,
+      0.3941225970683859,
+      -0.5375397187819533
+    ],
+    "section_families": {
+      "reference": {
+        "4": 3835
+      },
+      "pure": {
+        "5": 8361
+      },
+      "hybrid": {
+        "4": 570,
+        "5": 162,
+        "7": 428
+      }
+    },
+    "official_vtk_sha256": "ee9c75ed430432841d27af1e4f255312cae54fbd643f0b67f34f64c2fc429364",
+    "pure_connectivity_sha256": "5e1ff0bcf9ce6ce531a9f583cf098f04c71c54210b09e7b1d5409b87225cfae6",
+    "pure_cell_sj_sha256": "cff4e8bec10c66ece610b62f33f81dbf306af94c0851b434e729f8a96f9b682e",
+    "source_cad_sha256": "c17ad4e502bde700924c7121eefb654edcf2f298e669f9b2bfd8ab96bb0216f2",
+    "hybrid_replay_msh_sha256": "3e0c3f74ba6aca0a6c627462dc4546270bb9147d373a1952ce0c4621a7b19a2c",
+    "section_counts": {
+      "reference": 3835,
+      "pure": 8361,
+      "hybrid": 1160
+    },
+    "image": "images/n10o_qtorus_cyl.webp",
+    "image_sha256": "14f4ff15e3195871c94dae69bcd30b91f44c1bdcb90f383b85e35fdfa1330338",
+    "preview_sha256": "195ab534489114a13902adccbf213a207c3fd74dcf6637d5da37117899dcddf2",
+    "displayed_counts": {
+      "reference": 3835,
+      "pure": 8361,
+      "hybrid": 1160
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "n11o_limit_cycle",
+    "view": "whole",
+    "frame_sha256": "70dfe3cbf0c067d9ede18e111bae457543e4e51f06e99c5131022541d0abce84",
+    "origin": [
+      -9.129454678314575,
+      4.05883520919194,
+      4.809170934557438
+    ],
+    "axes": [
+      [
+        0.9546955147643736,
+        -0.2948548403372161,
+        -0.04021314733395555
+      ],
+      [
+        0.2916910038936625,
+        0.95396542655069,
+        -0.06975903664377586
+      ],
+      [
+        0.05893074186106118,
+        0.05486882608253116,
+        0.9967530183490945
+      ]
+    ],
+    "common_bounds_uv": [
+      -2.5247704416870445,
+      -11.206231962034678,
+      19.93236414205533,
+      8.836939508041203
+    ],
+    "detail_bounds_uv": [
+      -1.3340634320667906,
+      -3.4088127752135997,
+      2.1303230460070877,
+      0.055573702860278296
+    ],
+    "section_families": {
+      "reference": {
+        "4": 1657
+      },
+      "pure": {
+        "5": 3618
+      },
+      "hybrid": {
+        "4": 283,
+        "5": 256,
+        "7": 279
+      }
+    },
+    "official_vtk_sha256": "c2daceec14835f3d827c212d7cd07321e6878e03b3ec2b95ddaf582f222d4b11",
+    "pure_connectivity_sha256": "cabe07a3709825debdf1ac7f8495a0eb9fdb8b82e493157e05e8d5d0e73d77c7",
+    "pure_cell_sj_sha256": "e4bc42025ecfab21ec08cd7d79c8a85f52d076227b3dfbae2e70f9fa263dc0be",
+    "source_cad_sha256": "aeed7d144821bfef246995adc75732eeb79aa63e8368b76d994b4e5172943f0d",
+    "hybrid_replay_msh_sha256": "28c818ef34c05453db98f13b9a4e0a0eed3804633bcef9eaeba1f23acceab374",
+    "section_counts": {
+      "reference": 1657,
+      "pure": 3618,
+      "hybrid": 818
+    },
+    "image": "images/n11o_limit_cycle.webp",
+    "image_sha256": "6d22091a5b1402b9476df550b241c3060eace3f0389bbe9018dbdff93fb33860",
+    "preview_sha256": "5fff84c1b1b795051aeda2e8775815507e59369a8d7c838d248f5b8813127bd2",
+    "displayed_counts": {
+      "reference": 1657,
+      "pure": 3618,
+      "hybrid": 818
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "n12o_limit_cycle_genus0",
+    "view": "whole",
+    "frame_sha256": "8ced4992d7d71d1d200c33882d5db35eba1a65e46f5f0dda17cd7761aa1a3bcc",
+    "origin": [
+      -11.696261604536165,
+      2.7958076227722994,
+      5.834526942617542
+    ],
+    "axes": [
+      [
+        0.9537777460387199,
+        -0.29794293961513646,
+        -0.03921754575174611
+      ],
+      [
+        0.2947253901764075,
+        0.9528981329521482,
+        -0.07156879628493718
+      ],
+      [
+        0.058693743675655344,
+        0.056702318733907214,
+        0.9966643825799812
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.430677329047067,
+      -9.20306239116927,
+      22.01094904923662,
+      10.844609622369578
+    ],
+    "detail_bounds_uv": [
+      10.151568891066411,
+      -1.0324174615311938,
+      13.800111802086107,
+      2.6161254494885027
+    ],
+    "section_families": {
+      "reference": {
+        "4": 2965
+      },
+      "pure": {
+        "5": 6339
+      },
+      "hybrid": {
+        "4": 685,
+        "5": 241,
+        "7": 585
+      }
+    },
+    "official_vtk_sha256": "ce0ac3f22a23d311d3ddaed8ddf2f8fe84249af14a3333cb7eb142de72b9730b",
+    "pure_connectivity_sha256": "1ec893684382b0c26198456e30a7fdd6af58ee153504b50018a3bc4fd13280fa",
+    "pure_cell_sj_sha256": "d69d774dfb0c3bcc6cf326cb6878a8dd60eda85c3d8d5166343fbd99b37e1941",
+    "source_cad_sha256": "8c8e1edb2c6c55d86657b9101647ebceca29439c41975de17faac97f9d88bbf9",
+    "hybrid_replay_msh_sha256": "d0e3691fbe8577688859a52ce623a32c086df7340abaeebebf5353af723accad",
+    "section_counts": {
+      "reference": 2965,
+      "pure": 6339,
+      "hybrid": 1511
+    },
+    "image": "images/n12o_limit_cycle_genus0.webp",
+    "image_sha256": "d750a0fa4370a95ac3c293f4ff40c7808fd7ca872bfb3a2d5011a9739a163512",
+    "preview_sha256": "8bcad51824d5a4306f196c298f06ad9c3a956de613a71d060264b18233ccd1e2",
+    "displayed_counts": {
+      "reference": 2965,
+      "pure": 6339,
+      "hybrid": 1511
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "n13o_acute_line",
+    "view": "whole",
+    "frame_sha256": "6d48c8b132dcc5eee701ce60af814d00c9295b0d7686f511a22da5c95faad6eb",
+    "origin": [
+      0.6655282414310749,
+      -0.015522069948437783,
+      0.1636307625143707
+    ],
+    "axes": [
+      [
+        0.9990315552940783,
+        -0.03886128005405895,
+        -0.020633769390373206
+      ],
+      [
+        -0.014156445570862545,
+        0.16012579633115934,
+        -0.9869950984671156
+      ],
+      [
+        0.041659891688461084,
+        0.986331349122531,
+        0.15942058575552157
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.6778720476631355,
+      -0.840381409989865,
+      0.3339188076388095,
+      0.1603263817691939
+    ],
+    "detail_bounds_uv": [
+      -0.22892414812586911,
+      -0.5012833778221804,
+      -0.002897631130457795,
+      -0.27525686082676903
+    ],
+    "section_families": {
+      "reference": {
+        "4": 1195
+      },
+      "pure": {
+        "5": 2868
+      },
+      "hybrid": {
+        "4": 1085,
+        "5": 445,
+        "7": 912
+      }
+    },
+    "official_vtk_sha256": "cae4bbdf2c8f4dd631a2594254132060b5b390c97ef3582988ef9b6d53511106",
+    "pure_connectivity_sha256": "947700b3ae4f716364d446eb4a9644eec0bacb29e6bf9960e770b6ae0c1df80e",
+    "pure_cell_sj_sha256": "24fce34041e27c0fe79ba8f81e5b19888510c58c5b821a0adb1e65d85ea359f8",
+    "source_cad_sha256": "7d8c72840249c5f71ce348414a3432715e40f2376024f89588515d0f1582c175",
+    "hybrid_replay_msh_sha256": "05a209d703e3e53940b28bb57ff7169969bd2ede407268592bc5b18ee551ac73",
+    "section_counts": {
+      "reference": 1195,
+      "pure": 2868,
+      "hybrid": 2442
+    },
+    "image": "images/n13o_acute_line.webp",
+    "image_sha256": "9306f44abccc80ad64193d12e9a252e1eac7a3c81685752720059daa9d49390c",
+    "preview_sha256": "96f0de1b06cefb6ef0c821012f55c58ee3454905dbb0be4a11931f15f335eaf4",
+    "displayed_counts": {
+      "reference": 1195,
+      "pure": 2868,
+      "hybrid": 2442
+    },
+    "displayed_pure_below_limit": 2
+  },
+  {
+    "id": "n14o_octahedron",
+    "view": "whole",
+    "frame_sha256": "9d9013e848c84b7294e5017e2517965ddc8c02653907849d070aa94b369f4693",
+    "origin": [
+      0.1143689056004383,
+      0.11156548582390219,
+      -0.5106490596642033
+    ],
+    "axes": [
+      [
+        0.08846399183525451,
+        0.3612031523262171,
+        0.9282814254837676
+      ],
+      [
+        -0.5741760149756112,
+        -0.7430320335652141,
+        0.3438390625316866
+      ],
+      [
+        0.8139385885773561,
+        -0.5634143056805941,
+        0.14166260684865037
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.4246012461411474,
+      -0.3549770173329767,
+      1.2040891981847999,
+      0.9929439539063943
+    ],
+    "detail_bounds_uv": [
+      0.21690656248420193,
+      0.11676246425866804,
+      0.6255462263246289,
+      0.525402128099095
+    ],
+    "section_families": {
+      "reference": {
+        "4": 754
+      },
+      "pure": {
+        "5": 1608
+      },
+      "hybrid": {
+        "4": 298,
+        "5": 126,
+        "7": 276
+      }
+    },
+    "official_vtk_sha256": "13150a85b1b126407c604fa5c43a13dd8fa13c919e71cf05af2e7696391558fe",
+    "pure_connectivity_sha256": "a70008ea7a209c1e90b759b96512420e34308137611cb63bcebe75d8592d1176",
+    "pure_cell_sj_sha256": "6206eebb7499e120542f56f27f830422b2dc25df56e68b63bea25d1b5c44e7d1",
+    "source_cad_sha256": "9b9794e74df5e4d35bfc9e56223d0257051b254aceadbc346176d803979a59f8",
+    "hybrid_replay_msh_sha256": "308f5403977e099fb10b8d8c0e864ad800f0a981f227e5b283bce97f5f950743",
+    "section_counts": {
+      "reference": 754,
+      "pure": 1608,
+      "hybrid": 700
+    },
+    "image": "images/n14o_octahedron.webp",
+    "image_sha256": "1e4368b8990f839bfd90b5d83c495af342a9f1802b70e0b0b3d9412f9b641d70",
+    "preview_sha256": "50827d0e7f92a212a5afddd3f3eb0bbddc884e360ce423dacd0bb05c61d14c43",
+    "displayed_counts": {
+      "reference": 754,
+      "pure": 1608,
+      "hybrid": 700
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "n15o_icosahedron",
+    "view": "whole",
+    "frame_sha256": "caf4a85c4761dc80397e532558c26f4a668699df905c14cca524e71db8f70d03",
+    "origin": [
+      0.5482826885136735,
+      0.6740211117301413,
+      -0.16519180255151014
+    ],
+    "axes": [
+      [
+        0.297558573398796,
+        0.8309186700875232,
+        0.4701415309211208
+      ],
+      [
+        -0.7661476064890071,
+        -0.08599223118603644,
+        0.6368855322951001
+      ],
+      [
+        0.569628598709755,
+        -0.5497085590343571,
+        0.6110186246394883
+      ]
+    ],
+    "common_bounds_uv": [
+      -2.2557452170087267,
+      -1.1001944550965699,
+      0.9858025952696432,
+      2.3974871747333886
+    ],
+    "detail_bounds_uv": [
+      -1.211192705608835,
+      0.02735174819986408,
+      -0.12185241976120154,
+      1.1166920340474977
+    ],
+    "section_families": {
+      "reference": {
+        "4": 721
+      },
+      "pure": {
+        "5": 1540
+      },
+      "hybrid": {
+        "4": 314,
+        "5": 33,
+        "7": 28
+      }
+    },
+    "official_vtk_sha256": "585e28c313b9e40d2f9c5853ed3ece48104c89c6ea63018d697056f90877c321",
+    "pure_connectivity_sha256": "2b9dbd365239bb37e9c8ca8200802f5c8ad8c15dba59a556db605da2e4929d7e",
+    "pure_cell_sj_sha256": "b413551b3fc95d98f023cd0012351f2587c1a5063b7007fb24ff6bfcd865b9d5",
+    "source_cad_sha256": "b437fb32ddaaf997b689a77a68f83057f6dcaa43410dcd1369e374be64f04aff",
+    "hybrid_replay_msh_sha256": "26e9305720e3111770f1b9aaff61069c38f48d90732a55fec08afddd55a6f031",
+    "section_counts": {
+      "reference": 721,
+      "pure": 1540,
+      "hybrid": 375
+    },
+    "image": "images/n15o_icosahedron.webp",
+    "image_sha256": "0c2f97edfe771fc5c90160c648298c8a0fa8fb500e394721011384bbe4d7e182",
+    "preview_sha256": "bf167fa49fa213856bf7601b9abaa2658524f6dfbe9129887d079313544b3bfe",
+    "displayed_counts": {
+      "reference": 721,
+      "pure": 1540,
+      "hybrid": 375
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s01o_cube",
+    "view": "whole",
+    "frame_sha256": "4c11c9da2d51222facffc971a4dd7b79c6270e45e7b147bd4e7667ef1934871f",
+    "origin": [
+      -0.21017524517346284,
+      0.401092940968684,
+      0.980843340550565
+    ],
+    "axes": [
+      [
+        0.8513725163168735,
+        -0.4637896605934939,
+        -0.245079556852151
+      ],
+      [
+        0.03813235221005312,
+        0.5206916869134033,
+        -0.8528927780760035
+      ],
+      [
+        0.5231737399518476,
+        0.7167840106376858,
+        0.46098798240187394
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.8661351517300269,
+      -0.6487494208440929,
+      0.7083637344691608,
+      0.7667033196387749
+    ],
+    "detail_bounds_uv": [
+      -0.14989105465574365,
+      -0.16217390897170642,
+      0.2071929388602301,
+      0.19491008454426734
+    ],
+    "section_families": {
+      "reference": {
+        "4": 1002
+      },
+      "pure": {
+        "5": 2183
+      },
+      "hybrid": {
+        "4": 426,
+        "5": 193,
+        "7": 371
+      }
+    },
+    "official_vtk_sha256": "99031524b9b27072f9810bfe3c57af428be442073600b02b07335f70b3e2ddc7",
+    "pure_connectivity_sha256": "493fecf8b8fd52ca79f8981bf1367315860e0acaf9ee728d6e47a3c831fffca7",
+    "pure_cell_sj_sha256": "20251a2282c01c85b64f7a72f7614f55a14c4f9dbd418584e52aeca8bc42b505",
+    "source_cad_sha256": "e17e585866ec93fcb0f2ed2ca6412ad962ef0dd84d76c594406d4bde74425f28",
+    "hybrid_replay_msh_sha256": "7fce94c786be5c1e866df4fc1ff8b77416964f5fcddb0af97e5e27e8e0a4871c",
+    "section_counts": {
+      "reference": 1002,
+      "pure": 2183,
+      "hybrid": 990
+    },
+    "image": "images/s01o_cube.webp",
+    "image_sha256": "0da9faa9130786b01a97c6eece64b79ba0797f70f50ad065c453044ab7e6ac31",
+    "preview_sha256": "144a142b17a7d0ffea5b3d0a317d3c83862126da2917aa965a58a8be891c3dfb",
+    "displayed_counts": {
+      "reference": 1002,
+      "pure": 2183,
+      "hybrid": 990
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s02o_prism",
+    "view": "whole",
+    "frame_sha256": "7896b7b203cf13c7e5257ebcf97731bdb57f231a00aab8ea1a4b80f81193d8fe",
+    "origin": [
+      -0.2056738429800949,
+      0.021349357156518506,
+      0.11161446199912316
+    ],
+    "axes": [
+      [
+        0.9940213492999398,
+        -0.10081104193238792,
+        -0.04193674952155148
+      ],
+      [
+        0.09780167890517506,
+        0.9928454374368981,
+        -0.06850378795412401
+      ],
+      [
+        0.048542648663377014,
+        0.06399274322328179,
+        0.9967690505204819
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.2910728207207045,
+      -0.05105800921283253,
+      0.7049908481085642,
+      0.8631490050663386
+    ],
+    "detail_bounds_uv": [
+      0.03813664581352555,
+      0.1448048514951795,
+      0.32187071908615206,
+      0.428538924767806
+    ],
+    "section_families": {
+      "reference": {
+        "4": 472
+      },
+      "pure": {
+        "5": 966
+      },
+      "hybrid": {
+        "4": 559,
+        "5": 133,
+        "7": 391
+      }
+    },
+    "official_vtk_sha256": "efe37d108b6192b33417f92f5e56934f39af6f8fedce93161fcc64448981ce56",
+    "pure_connectivity_sha256": "4fb01aef68c60d6bc5a58e2a5bec5a5115f62494a4d5472f376a666afbe9a271",
+    "pure_cell_sj_sha256": "d26f5bcec700f40ce70fb711cea94bb27f41660e93abd62f74ac509ff331d18e",
+    "source_cad_sha256": "e83703ebd21a5f2d029162aff10afb9029800412660ce5971078f92dffd0dd35",
+    "hybrid_replay_msh_sha256": "a6fc5ec6d6dfcee7ced75dfd58a030af68aea662bdadf7e3ade35b41c42a9f43",
+    "section_counts": {
+      "reference": 472,
+      "pure": 966,
+      "hybrid": 1083
+    },
+    "image": "images/s02o_prism.webp",
+    "image_sha256": "e9f175f47d8f103bb209d462205566d01b7a3bdabc972670dffe3988f8ee3006",
+    "preview_sha256": "62fe3b4ba047b9fe2128ebaa9067e85b54cdd78e058e44fcb61b5a59841bc9c5",
+    "displayed_counts": {
+      "reference": 472,
+      "pure": 966,
+      "hybrid": 1083
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s03o_pentagon",
+    "view": "whole",
+    "frame_sha256": "9cd5bf9b01632e9efe716ce70c063941e05c2eb9a717822479840593ef46828a",
+    "origin": [
+      0.44366608356661874,
+      -0.33698638070952996,
+      0.4294262834606321
+    ],
+    "axes": [
+      [
+        0.9987238093621108,
+        0.02235761141484273,
+        -0.04528675109849555
+      ],
+      [
+        -0.025490044096641712,
+        0.9972341667715405,
+        -0.06981600300377157
+      ],
+      [
+        0.04360057643180253,
+        0.0708812657568576,
+        0.9965314023649834
+      ]
+    ],
+    "common_bounds_uv": [
+      -1.379182203361947,
+      -0.47630247462429787,
+      0.524272219307369,
+      1.3498816413706212
+    ],
+    "detail_bounds_uv": [
+      -0.64042350318901,
+      0.1404222959604655,
+      -0.22920391196868137,
+      0.5516418871807941
+    ],
+    "section_families": {
+      "reference": {
+        "4": 1820
+      },
+      "pure": {
+        "5": 4058
+      },
+      "hybrid": {
+        "4": 339,
+        "5": 32,
+        "7": 28
+      }
+    },
+    "official_vtk_sha256": "05b25f776be715e4c06f07cebbbcabecd12749fc256ab70dcc7db8fe097d778d",
+    "pure_connectivity_sha256": "c024794d457f0a28b7998538a45287e81fa8dfc4417a07934ef873d560f5e5b1",
+    "pure_cell_sj_sha256": "b442493d40514e9a890370220725db62b6f7267d610ac48806fade8ed151d826",
+    "source_cad_sha256": "6cd0226440f4490e36a1d7ea4b74c770d2d1a9003e03cf855b9af1611bf7cb06",
+    "hybrid_replay_msh_sha256": "527763cfcd4833418802dacfbeac32a98236532d1e8d5fc31bf1d00969bef074",
+    "section_counts": {
+      "reference": 1820,
+      "pure": 4058,
+      "hybrid": 399
+    },
+    "image": "images/s03o_pentagon.webp",
+    "image_sha256": "c9c39bf77c867112dec73473562ca9b6d22aaef187a82e3aa24b7e638dbd1df4",
+    "preview_sha256": "9c9656db64a2798a78c8c8088bf681177a54d9cf5f6746fc1f8ffc14626a908b",
+    "displayed_counts": {
+      "reference": 1820,
+      "pure": 4058,
+      "hybrid": 399
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s04o_tetrahedron",
+    "view": "whole",
+    "frame_sha256": "4275fba9465fdfbc03a950bb6b0bd2234839beb2fec3c92b1702d5b08eae7dff",
+    "origin": [
+      0.28019769978787734,
+      -0.1670314962366397,
+      0.042217200233277706
+    ],
+    "axes": [
+      [
+        0.3000109166509933,
+        0.5270467672820873,
+        0.7951195853377855
+      ],
+      [
+        0.8151478486292034,
+        -0.574595916872984,
+        0.07330427810214188
+      ],
+      [
+        0.4955072499625127,
+        0.6261479357231773,
+        -0.6020060862019518
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.8440906180176887,
+      -1.094237992618493,
+      0.8982477255870545,
+      0.3725449263981197
+    ],
+    "detail_bounds_uv": [
+      -0.1848513769491975,
+      -0.6401349049628071,
+      0.16266891791732452,
+      -0.2926146100962851
+    ],
+    "section_families": {
+      "reference": {
+        "4": 1071
+      },
+      "pure": {
+        "5": 2337
+      },
+      "hybrid": {
+        "4": 340,
+        "5": 82,
+        "7": 281
+      }
+    },
+    "official_vtk_sha256": "820455bc32f28cc773e9a4c9a290537db26a8370c3c721ea842a729d5fdb253a",
+    "pure_connectivity_sha256": "9eeeb1f43d8506e7bdb6b1de21d4d4d9a2cfc17688dbe6705f724c3143e90ee3",
+    "pure_cell_sj_sha256": "95d63571c008931c917aa755ab277f6fe0230960e4372f9c56dddf0f0667ab31",
+    "source_cad_sha256": "1eca4438d40b68c1776053b69a14472de292809e597cf9f6a455a8c04ced6f3d",
+    "hybrid_replay_msh_sha256": "de04d0f61705b4f76f1f1f94197d4d230526ff24ec03e3f5c2b5f5091d91122b",
+    "section_counts": {
+      "reference": 1071,
+      "pure": 2337,
+      "hybrid": 703
+    },
+    "image": "images/s04o_tetrahedron.webp",
+    "image_sha256": "1c46c2b0e6719826f2030ed7395a710719c03c3ff6cbd150d5101c3e23e2c8c4",
+    "preview_sha256": "a436a55a847d7400c481f527cda0e6f016d14a4b17415c25745590118921d3ed",
+    "displayed_counts": {
+      "reference": 1071,
+      "pure": 2337,
+      "hybrid": 703
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s05o_cube_sphere",
+    "view": "whole",
+    "frame_sha256": "191500ae50472ec857d4be57e6ff5b19f621d51c16b7ec2cdea73d08eadffefc",
+    "origin": [
+      0.2908426780454794,
+      0.06599950755564736,
+      0.646830092259284
+    ],
+    "axes": [
+      [
+        -0.05174287781283266,
+        0.9986294835801721,
+        0.007863149499079078
+      ],
+      [
+        0.23068792798826082,
+        0.004291350067929441,
+        0.9730183267519051
+      ],
+      [
+        0.9716510456311613,
+        0.05216070205617521,
+        -0.23059381319731384
+      ]
+    ],
+    "common_bounds_uv": [
+      -1.0690593475283876,
+      -1.7001137162451496,
+      1.6876267149789999,
+      0.3716025395130222
+    ],
+    "detail_bounds_uv": [
+      -0.23066885595307476,
+      -0.8489650787522555,
+      0.14585498580515258,
+      -0.4724412369940282
+    ],
+    "section_families": {
+      "reference": {
+        "4": 3864
+      },
+      "pure": {
+        "5": 8410
+      },
+      "hybrid": {
+        "4": 325,
+        "5": 35,
+        "7": 26
+      }
+    },
+    "official_vtk_sha256": "4d2441267d11749325786548cce6268047bd5aa75f836cc2cfdad0dc5e5d1bb7",
+    "pure_connectivity_sha256": "8ab5516479811514223a87bc519cd770ad91322341a94879c0286aab00265cbe",
+    "pure_cell_sj_sha256": "475b299985cb9e4b84d93e6d12c29f2e456581289315b48dbfd4f5656d4eac38",
+    "source_cad_sha256": "5744dcc16704030d319096fd97a121e54a8b548c75f04b8ff31f9aaf7202cbeb",
+    "hybrid_replay_msh_sha256": "477db36c18429f63312ff670e9ab70ab35f095a17807751fc1889a5a23f0a66c",
+    "section_counts": {
+      "reference": 3864,
+      "pure": 8410,
+      "hybrid": 386
+    },
+    "image": "images/s05o_cube_sphere.webp",
+    "image_sha256": "148f32864b89682ea294abf8a235c7095d8d35c244653c0cdbfd4276f696bc85",
+    "preview_sha256": "c0945b7a737d0c377f3748db4b373245e957e1378130c9318cec0bc171b29799",
+    "displayed_counts": {
+      "reference": 3864,
+      "pure": 8410,
+      "hybrid": 386
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s06o_dodecahedron",
+    "view": "whole",
+    "frame_sha256": "46c3342aec0652eb5df783604b762b82779d37b979b3a7667cbb775e6f5c16fc",
+    "origin": [
+      -0.8935726343814625,
+      0.9598764075980042,
+      0.16543175928644932
+    ],
+    "axes": [
+      [
+        0.7153930361934877,
+        -0.5610107826159374,
+        -0.41650895014935324
+      ],
+      [
+        0.6857097561715,
+        0.6782056227850085,
+        0.2642711931218019
+      ],
+      [
+        0.13421972305546254,
+        -0.47466202187604195,
+        0.8698741466048194
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.23257292248072312,
+      -1.7015496681862874,
+      2.805098896820058,
+      1.4615048509831612
+    ],
+    "detail_bounds_uv": [
+      0.3677279218304429,
+      -0.9977964620958201,
+      2.1803414454019108,
+      0.8148170614756479
+    ],
+    "section_families": {
+      "reference": {
+        "4": 222
+      },
+      "pure": {
+        "5": 439
+      },
+      "hybrid": {
+        "4": 281,
+        "5": 19,
+        "7": 21
+      }
+    },
+    "official_vtk_sha256": "c057d8905349a2837815efbcab9a847861e1015af9966fd65f469e69c482526c",
+    "pure_connectivity_sha256": "fb56fba56b62956e6045fd6f3d96a7a4173ea90bb30e813b458a042f0764a284",
+    "pure_cell_sj_sha256": "f0134a1037eb0e6622b8e3ee68c324bad1e5e1097a66e95b44667c1aac3676fe",
+    "source_cad_sha256": "7a16464323271936afbd80fd539a8d53f46a0a936de30c8ec164a5eaf797b039",
+    "hybrid_replay_msh_sha256": "6af873a0a359bcca5c57e203be584b4fbc1d80520f89ab0142292780d3dd3565",
+    "section_counts": {
+      "reference": 222,
+      "pure": 439,
+      "hybrid": 321
+    },
+    "image": "images/s06o_dodecahedron.webp",
+    "image_sha256": "64ca14998306250ec5f749a528fe64e261ebe5069ac864df66355a0f487d8ef4",
+    "preview_sha256": "abedb73903457a61c2b3f5cec308e56301dd05525989965c1fb0ae5de14d5062",
+    "displayed_counts": {
+      "reference": 222,
+      "pure": 439,
+      "hybrid": 321
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s07o_notch",
+    "view": "whole",
+    "frame_sha256": "2cb6145fd82d2d164da87ac4efe4ad14eec4addafad5e4a370fb2f3d718df0d5",
+    "origin": [
+      -0.15699981160659324,
+      0.3540857023774716,
+      0.7784035489973635
+    ],
+    "axes": [
+      [
+        0.6638655168730045,
+        -0.13457851223457093,
+        0.7356433915639207
+      ],
+      [
+        0.3668300362875138,
+        -0.7986097365169944,
+        -0.4771354244001991
+      ],
+      [
+        0.6517041506575202,
+        0.5866098471599214,
+        -0.4808020249861412
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.7657548620403711,
+      -0.2104682152702462,
+      0.6729619695535441,
+      1.1248338584092041
+    ],
+    "detail_bounds_uv": [
+      -0.22307176414283125,
+      0.3175878343812445,
+      0.0672423094469925,
+      0.6079019079710682
+    ],
+    "section_families": {
+      "reference": {
+        "4": 1109
+      },
+      "pure": {
+        "5": 2393
+      },
+      "hybrid": {
+        "4": 326,
+        "5": 79,
+        "7": 36
+      }
+    },
+    "official_vtk_sha256": "e1f309be667d9a52f1ce298e736fe4927ca026cb92342490b8e46adfdca717c5",
+    "pure_connectivity_sha256": "79caad9d00be6f6de3a6c06f82297af8426b30fd4a5c80e6e6db8d1315aa1bfa",
+    "pure_cell_sj_sha256": "a185b6bf27142a0ce6b26a6dfc593ebb048ae568e0a34518999cce8ef1382191",
+    "source_cad_sha256": "9163fa5aee2668eba16451f8a5f52ff0960481d7d05546dd3d339bad27301cb5",
+    "hybrid_replay_msh_sha256": "9df1569c5512c3da0032fd808d3604c4d8e16f54a6ff978c232833b2d3be0622",
+    "section_counts": {
+      "reference": 1109,
+      "pure": 2393,
+      "hybrid": 441
+    },
+    "image": "images/s07o_notch.webp",
+    "image_sha256": "a9e10f1a715784f75179297ae9e609f6a316193256ff274c6fa5978aa58cbebc",
+    "preview_sha256": "af4133128ff9a31826cec21d468c2b4891716c17b615889bce9d4331b6a45238",
+    "displayed_counts": {
+      "reference": 1109,
+      "pure": 2393,
+      "hybrid": 441
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s08o_cross_cyls_dr",
+    "view": "whole",
+    "frame_sha256": "654b03f8f9dbeece130066b07f0c39ff76fe62a9aca9a345d999b064244f8e51",
+    "origin": [
+      -0.02113591593485681,
+      0.4702873907614398,
+      -0.01303360729093332
+    ],
+    "axes": [
+      [
+        0.9990953739405506,
+        -0.011040670122052232,
+        -0.041067473429069266
+      ],
+      [
+        0.008075076766943646,
+        0.9973942699305991,
+        -0.07169005122620162
+      ],
+      [
+        0.041751968885302325,
+        0.07129357553709499,
+        0.9965811553412685
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.4770435227514948,
+      -0.973372735608401,
+      0.5269819343504352,
+      0.031085358527790687
+    ],
+    "detail_bounds_uv": [
+      -0.052096694793238,
+      -0.5456207796120438,
+      0.10462391591314793,
+      -0.3889001689056578
+    ],
+    "section_families": {
+      "reference": {
+        "4": 1711
+      },
+      "pure": {
+        "5": 3703
+      },
+      "hybrid": {
+        "4": 515,
+        "5": 143,
+        "7": 434
+      }
+    },
+    "official_vtk_sha256": "76b36b81f7555bc75a2ab2d13a47179bfc160e15de14a60d12044af1bda48cdc",
+    "pure_connectivity_sha256": "7a1d63385e9645cce7ace7fb9dd58485a00310f14b41522e9e718cc58f589a82",
+    "pure_cell_sj_sha256": "d8689d137d385512973125da0676cd434f9ca1a18c11fd0fb300165f5a7c580c",
+    "source_cad_sha256": "7a61c3fddb2511de60115bb382d0364308a613ededa4cecea8134d23872fcb34",
+    "hybrid_replay_msh_sha256": "a8a48fb1a62ecb0f2cd613be372755350f4f6c88681783d8e3cb9716d22363df",
+    "section_counts": {
+      "reference": 1711,
+      "pure": 3703,
+      "hybrid": 1092
+    },
+    "image": "images/s08o_cross_cyls_dr.webp",
+    "image_sha256": "68273e9d56fed163efa9f3e539176b9ade7da83c34ccf1a7bc89149fab6bbf01",
+    "preview_sha256": "32e798a46265b11e1a1a56b732ac2c44829c14683cc0f8e90d2ddd332db3b742",
+    "displayed_counts": {
+      "reference": 1711,
+      "pure": 3703,
+      "hybrid": 1092
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s09o_bridge",
+    "view": "whole",
+    "frame_sha256": "457c14ad08ef073bed50b077b411f5c4e41131e93c5f053d5b7d1c909c6d2bf0",
+    "origin": [
+      4.258819003551461,
+      4.29115669672601,
+      2.5942438511991557
+    ],
+    "axes": [
+      [
+        0.9991472772426759,
+        -0.0043240500853263236,
+        -0.04106118567950344
+      ],
+      [
+        0.001605293681175438,
+        0.9978172863274442,
+        -0.06601580218654161
+      ],
+      [
+        0.041257016503187034,
+        0.06589359374776128,
+        0.9969733661900206
+      ]
+    ],
+    "common_bounds_uv": [
+      -4.263565373870772,
+      -4.318984862039403,
+      5.752950282754075,
+      0.735289462583054
+    ],
+    "detail_bounds_uv": [
+      0.3210883888218495,
+      -2.2412675273495863,
+      1.245743806066284,
+      -1.316612110105152
+    ],
+    "section_families": {
+      "reference": {
+        "4": 4172
+      },
+      "pure": {
+        "5": 9079
+      },
+      "hybrid": {
+        "4": 526,
+        "5": 28,
+        "7": 30
+      }
+    },
+    "official_vtk_sha256": "6ef3e4a84689eccebda713a1fd49b8921e452c2414db604aec38f7d01e486b64",
+    "pure_connectivity_sha256": "0c7c46bfcf165c15bd8b9dea8f1ba673a8a052440d0b74ef77be94357b6bc4bb",
+    "pure_cell_sj_sha256": "086b44db91ebc41f664d40209c815c7b96c1ac86d965e97a20b452826a556052",
+    "source_cad_sha256": "826c78291847afe454a1ab63db7165ada6a24189949cba087f502224f4503043",
+    "hybrid_replay_msh_sha256": "5a39e07402b83571f9fdf760e3773c77be19e2ddf316a6baac6928fd310a2dca",
+    "section_counts": {
+      "reference": 4172,
+      "pure": 9079,
+      "hybrid": 584
+    },
+    "image": "images/s09o_bridge.webp",
+    "image_sha256": "cc80527aabf4506819bb57e01c43c140dc8ac57a09e3b3f4eb9de142b59d558d",
+    "preview_sha256": "20908705424c09972ec63c2413500b8369ca55516ef23e7cfc9da263e8945b7c",
+    "displayed_counts": {
+      "reference": 4172,
+      "pure": 9079,
+      "hybrid": 584
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s10o_cyl_cutsphere",
+    "view": "whole",
+    "frame_sha256": "f5a46fe53971a52570fd9c95ace17ab7bd5657e0a072e9e83b370928a16eaca8",
+    "origin": [
+      -1.1743319889344992,
+      -0.4461710744384052,
+      7.84633936743737
+    ],
+    "axes": [
+      [
+        -0.3247761800632371,
+        -0.3057147476347612,
+        0.895018952839629
+      ],
+      [
+        0.7280601294225413,
+        -0.6848447731277523,
+        0.0302668905708825
+      ],
+      [
+        0.6036960168899279,
+        0.6614575797420509,
+        0.4449999880820495
+      ]
+    ],
+    "common_bounds_uv": [
+      -8.916304797008786,
+      -4.528725378093939,
+      1.9224327484205312,
+      5.444570466424986
+    ],
+    "detail_bounds_uv": [
+      -7.190809452116845,
+      -2.8186984148170513,
+      -4.2447101988509495,
+      0.12740083844884498
+    ],
+    "section_families": {
+      "reference": {
+        "4": 865
+      },
+      "pure": {
+        "5": 1888
+      },
+      "hybrid": {
+        "4": 423,
+        "5": 28,
+        "7": 44
+      }
+    },
+    "official_vtk_sha256": "22fe5aa57610e35ada7153288aae00ac4d661537033b0a82fd890e3fb021e02a",
+    "pure_connectivity_sha256": "ca3e0decec95d879057b9ef5b0321eef87a1a9a712dffb6803cf5a06995b2a50",
+    "pure_cell_sj_sha256": "93970824d06430ae1c9cbf00dc3cad537b01df254159f2945698637095fb44b4",
+    "source_cad_sha256": "5c367fe3dde1e7ff9187a4c6ded82d8e07910518828eca217b5463600eef65f7",
+    "hybrid_replay_msh_sha256": "aaa7e4c49774f0c836f2a063c63e1e942b9165fe5cff23f7f6d65dc8dc831fe1",
+    "section_counts": {
+      "reference": 865,
+      "pure": 1888,
+      "hybrid": 495
+    },
+    "image": "images/s10o_cyl_cutsphere.webp",
+    "image_sha256": "03960ee21bf94fffb4f94000d5dc91bd8106aa8fc321e3c2c7bd3e5e82fab182",
+    "preview_sha256": "566e7eeeff9409b2804bcd7edd129a2e3ac50f6a0ceef1a46466085bdc555e2b",
+    "displayed_counts": {
+      "reference": 865,
+      "pure": 1888,
+      "hybrid": 495
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s11o_cube_cyl",
+    "view": "whole",
+    "frame_sha256": "b19bf2b4c051be0625c1c8999d5e3cb86e7b12a09c081fa2536f435cda315c7e",
+    "origin": [
+      5.865920465572949,
+      2.079688960303082,
+      8.576297877960272
+    ],
+    "axes": [
+      [
+        -0.032671785428085624,
+        0.023892064793526898,
+        0.9991805260696603
+      ],
+      [
+        -0.5081834132657013,
+        -0.8612396899770428,
+        0.003976793918301753
+      ],
+      [
+        0.8606289403212993,
+        -0.5076370412491085,
+        0.040279789389820714
+      ]
+    ],
+    "common_bounds_uv": [
+      -8.591993916930061,
+      -15.238423938335984,
+      16.478453971766125,
+      2.5928249820391986
+    ],
+    "detail_bounds_uv": [
+      -1.8650373386207977,
+      -7.349589669538981,
+      1.1577613903728596,
+      -4.326790940545324
+    ],
+    "section_families": {
+      "reference": {
+        "4": 3249
+      },
+      "pure": {
+        "5": 7026
+      },
+      "hybrid": {
+        "4": 396,
+        "5": 37,
+        "7": 29
+      }
+    },
+    "official_vtk_sha256": "5e393cb1c6884efab6d4b7b44a73bb12d94a53aef56f109e06bce703afe0e2a4",
+    "pure_connectivity_sha256": "1b3e1068b0b5804536fba2c17bc2b2e7961bdfd251da012a0c201f641eb4481c",
+    "pure_cell_sj_sha256": "92e80cff8287c5f483556e243d2272e2e3606262cbd09ab6f589a4eef6861b29",
+    "source_cad_sha256": "f7a5bf00e82cfe72e5509f4ebbd0983e6340a4d30cf63f563c7d61cb1d93a3ec",
+    "hybrid_replay_msh_sha256": "961680a8643ac0d1e12166a1676aa0de67f9cbc649424cb1825ad68ebd141321",
+    "section_counts": {
+      "reference": 3249,
+      "pure": 7026,
+      "hybrid": 462
+    },
+    "image": "images/s11o_cube_cyl.webp",
+    "image_sha256": "8c4db67ecc982f8bf07a486c2f3fcae1145bd957cee3a0ae7f6338db6e7cbff5",
+    "preview_sha256": "9a60ca8ad73a631b388ff63c02457df9acc2679c09d58401bb93a68211409cb0",
+    "displayed_counts": {
+      "reference": 3249,
+      "pure": 7026,
+      "hybrid": 462
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s12o_cube_rounded_1",
+    "view": "whole",
+    "frame_sha256": "c3ed2e66dc5cb6c695ee924434572f0893806fd274728236f57480606a2fa79c",
+    "origin": [
+      0.839100163863967,
+      2.005629711858742,
+      8.888522083568878
+    ],
+    "axes": [
+      [
+        -0.31039828768842403,
+        -0.5995597238549029,
+        0.7376862751408129
+      ],
+      [
+        0.020546356245348285,
+        -0.7800664880816964,
+        -0.6253591939173259
+      ],
+      [
+        0.9503845275703584,
+        -0.1789536579758039,
+        0.2544500698603665
+      ]
+    ],
+    "common_bounds_uv": [
+      -12.129132379328473,
+      -6.499560080494093,
+      1.5620226214511514,
+      6.757341345909645
+    ],
+    "detail_bounds_uv": [
+      -6.929751716015312,
+      -1.6847528166318313,
+      -3.334232920978673,
+      1.9107659784048077
+    ],
+    "section_families": {
+      "reference": {
+        "4": 943
+      },
+      "pure": {
+        "5": 2015
+      },
+      "hybrid": {
+        "4": 897,
+        "5": 52,
+        "7": 29
+      }
+    },
+    "official_vtk_sha256": "16e7bd4da5f198c1699de8ec61656e53867f8be5de8db68c46a2da0dfcc25a89",
+    "pure_connectivity_sha256": "00fc0128aca2bdae1ee23d3bbdc6ebc9c0b0956881f32129058e719c97f31681",
+    "pure_cell_sj_sha256": "a846003db93b3ceead68660585916cdb31e89fbea732112f289d40a6013ac58f",
+    "source_cad_sha256": "d715bff6a2b728ce480f2d9c9e664e2589d3eb8185333bfd52a38358b009d6f9",
+    "hybrid_replay_msh_sha256": "74a86bd3ee3301f6249358d4efc6490e73dc38f94c553a17b12fa719cca11a62",
+    "section_counts": {
+      "reference": 943,
+      "pure": 2015,
+      "hybrid": 978
+    },
+    "image": "images/s12o_cube_rounded_1.webp",
+    "image_sha256": "1fe03d9375fceb138020524efae4adf053a2497828419b2483c43b9c59e5d58f",
+    "preview_sha256": "032b7bdab7946a2ced2c4ba860a3cb111881347c6d3ef576071a211c08ddf15d",
+    "displayed_counts": {
+      "reference": 943,
+      "pure": 2015,
+      "hybrid": 978
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s13o_cube_rounded_2",
+    "view": "whole",
+    "frame_sha256": "3910bfca8182a6ec79453071dfcb4353c0d32975adb608977152da240ab89981",
+    "origin": [
+      0.19833243650809204,
+      7.641228440162923,
+      1.8996397568876255
+    ],
+    "axes": [
+      [
+        0.6730737453294316,
+        -0.5145314954857122,
+        0.5312523632902239
+      ],
+      [
+        -0.03341597353838677,
+        -0.7387446706910437,
+        -0.6731565079816604
+      ],
+      [
+        0.7388200769204185,
+        0.43533165710618604,
+        -0.5144232131819955
+      ]
+    ],
+    "common_bounds_uv": [
+      -0.3000647761054643,
+      -6.507318930504938,
+      13.38221136013216,
+      5.985415203411388
+    ],
+    "detail_bounds_uv": [
+      3.7879731329757806,
+      -2.379701064654294,
+      7.708115868990632,
+      1.5404416713605567
+    ],
+    "section_families": {
+      "reference": {
+        "4": 1086
+      },
+      "pure": {
+        "5": 2335
+      },
+      "hybrid": {
+        "4": 543,
+        "5": 58,
+        "7": 35
+      }
+    },
+    "official_vtk_sha256": "ef5283a98640463e893878536fb85fb0ae8e75740166c22725467a0eef51d3bd",
+    "pure_connectivity_sha256": "527fb6e8ef5f93b921a523a12dbfc4c44dcc06910e62543961aeb3076ddf2895",
+    "pure_cell_sj_sha256": "fee6531f8a1191e20af6284fc968aa10f629968c42b11de46f2384974ee3f038",
+    "source_cad_sha256": "5bb37e8fdb307420b37697f1d3dff140c62a195c57ac4e46ac8effdcdefb9cee",
+    "hybrid_replay_msh_sha256": "b5b59c93d338e5606b9603233901882312cfcdd265182f267e2064877ca181da",
+    "section_counts": {
+      "reference": 1086,
+      "pure": 2335,
+      "hybrid": 636
+    },
+    "image": "images/s13o_cube_rounded_2.webp",
+    "image_sha256": "74a6273501ede0e630260edffe4cac356c78b4a3830023448dac6adb625809c7",
+    "preview_sha256": "e19095028db3c1471a76afa206b78088d5c34c03b54a81bb1788ddd8f250dc9e",
+    "displayed_counts": {
+      "reference": 1086,
+      "pure": 2335,
+      "hybrid": 636
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s14o_cube_corner_sub_sphere",
+    "view": "whole",
+    "frame_sha256": "dd369256aea47e63798d8cf9db84e2b00868db72251fa0b857fe0dfccb83f838",
+    "origin": [
+      0.48756335801030914,
+      6.1069636474391515,
+      1.6450882480101372
+    ],
+    "axes": [
+      [
+        0.05163228054662131,
+        0.7193068334936786,
+        0.6927710927101768
+      ],
+      [
+        -0.8549718039926874,
+        0.3903316604584226,
+        -0.3415617209542964
+      ],
+      [
+        -0.5160981708774455,
+        -0.574664140288106,
+        0.6351407748553758
+      ]
+    ],
+    "common_bounds_uv": [
+      -5.285883955048713,
+      -11.2694341529581,
+      8.895398264347433,
+      0.8686483723819888
+    ],
+    "detail_bounds_uv": [
+      0.5004803075604263,
+      -6.248821862284791,
+      2.633887947995638,
+      -4.115414221849578
+    ],
+    "section_families": {
+      "reference": {
+        "4": 2710
+      },
+      "pure": {
+        "5": 5861
+      },
+      "hybrid": {
+        "4": 341,
+        "5": 79,
+        "7": 36
+      }
+    },
+    "official_vtk_sha256": "970bf52956a50cff2c0e1618f79fc63b79552d13b958eff980438ac7d3ba1c96",
+    "pure_connectivity_sha256": "04e94d58f58810a9fd0357a18609e8e66d3da0baa6859e5301e9915aed655b31",
+    "pure_cell_sj_sha256": "7c454d095d7714ad390782a4d4d9aab177ac61dbe41915b2dffd1b86b0330ee4",
+    "source_cad_sha256": "4033aaac3594a307ba45ba25ee9a61821cc3eb8b8d1ec7313d09795dd4155da8",
+    "hybrid_replay_msh_sha256": "f09e398e9eac43cc879b09f172f8a8cefd9baa2df802ba17a1b51c5fef81f6d2",
+    "section_counts": {
+      "reference": 2710,
+      "pure": 5861,
+      "hybrid": 456
+    },
+    "image": "images/s14o_cube_corner_sub_sphere.webp",
+    "image_sha256": "7aa3f0bb0b8ce63fd936f8ebe9918ca6280a236e6f6044dfcf57db9f16ad2bc5",
+    "preview_sha256": "d655fa65557dca3b94742d4dafc6e423b5cb1dff1d46a95bce89645e45995f10",
+    "displayed_counts": {
+      "reference": 2710,
+      "pure": 5861,
+      "hybrid": 456
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s15o_cylinder",
+    "view": "whole",
+    "frame_sha256": "b7d23529c86e927c261b186f16f8d20fcacfcc687f9892762ef6d574542fc069",
+    "origin": [
+      8.10418539779499,
+      -2.42464345128716,
+      19.09714837853918
+    ],
+    "axes": [
+      [
+        -0.008320237271841247,
+        -0.038093893794119225,
+        0.9992395252927813
+      ],
+      [
+        0.982817528664741,
+        -0.18457624420612048,
+        0.0011469193928994323
+      ],
+      [
+        0.18439218801530474,
+        0.9820796634338607,
+        0.038975064702493595
+      ]
+    ],
+    "common_bounds_uv": [
+      -19.113477954468394,
+      -18.43135467378006,
+      10.932166956594674,
+      1.5645125595998643
+    ],
+    "detail_bounds_uv": [
+      -11.161000873838255,
+      -10.934969912010253,
+      -6.080465934845718,
+      -5.8544349730177165
+    ],
+    "section_families": {
+      "reference": {
+        "4": 3040
+      },
+      "pure": {
+        "5": 6567
+      },
+      "hybrid": {
+        "4": 629,
+        "5": 395,
+        "7": 610
+      }
+    },
+    "official_vtk_sha256": "d643a423fbc09286b4215be009b61be3895fb89f946033e3a465ef18457d722b",
+    "pure_connectivity_sha256": "eb8db5188959520b925b9a8b5cb209ede56b7b361553ab53b1b8987875776f20",
+    "pure_cell_sj_sha256": "cd65a65fed718246773e529be6ef9848d393b6b1f804a7033343b70ff1edb214",
+    "source_cad_sha256": "8749e3becc3bac964332723f214b5d63d65adda987c77be8eece6dae39ab475e",
+    "hybrid_replay_msh_sha256": "7b3ae5b55ccac39eb22545ed3354c8d48c626d7ba50ade072de2e1a3ace183cc",
+    "section_counts": {
+      "reference": 3040,
+      "pure": 6567,
+      "hybrid": 1634
+    },
+    "image": "images/s15o_cylinder.webp",
+    "image_sha256": "f49c838272851ae0b71f9b1ee457127fae295367488ebc3b5f816c9629da0070",
+    "preview_sha256": "018a5408ebcbf9da44ac058994bd0fcb880dc1236087476d69afd505c2f9eb51",
+    "displayed_counts": {
+      "reference": 3040,
+      "pure": 6567,
+      "hybrid": 1634
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s16o_torus",
+    "view": "whole",
+    "frame_sha256": "92b72b9a1f8a67bf714ef888ce6a056c41a0a340f3955328a0f9fa78a552ab6a",
+    "origin": [
+      19.15305260106205,
+      6.107980096220391,
+      -2.632170742199963
+    ],
+    "axes": [
+      [
+        0.0648376713270221,
+        0.9970834652485541,
+        -0.040257169607715644
+      ],
+      [
+        -0.9950142777840929,
+        0.06766139645388451,
+        0.07327020155363279
+      ],
+      [
+        0.0757803627774951,
+        0.03530578929645382,
+        0.9964992914495552
+      ]
+    ],
+    "common_bounds_uv": [
+      -32.4157024463694,
+      -5.47977311719277,
+      17.227538913227974,
+      43.747112331814144
+    ],
+    "detail_bounds_uv": [
+      -9.908083197035234,
+      36.267587723876744,
+      -4.896723054933771,
+      41.27894786597821
+    ],
+    "section_families": {
+      "reference": {
+        "4": 6076
+      },
+      "pure": {
+        "5": 13169
+      },
+      "hybrid": {
+        "4": 3366,
+        "5": 2,
+        "7": 6
+      }
+    },
+    "official_vtk_sha256": "1e1b8098d53ff82c96a4fb161ff05adb9a387b395495ac4f848e60feef5c4188",
+    "pure_connectivity_sha256": "bd4d5c2b43b9cdc75752be3978849b2c4e55dc37c9d339a0326f06695af57270",
+    "pure_cell_sj_sha256": "0af0083ac79cc164aa4d198ed9ac1d581336992404b2236915a5d67538f42ffe",
+    "source_cad_sha256": "11b66b2754825c44d15036e2b702a49b1412ec58787e221690043e64f3a85aef",
+    "hybrid_replay_msh_sha256": "ba529957599300521161ca5c179535c0ce78457cf5fbbb79ffa767d17bfb5668",
+    "section_counts": {
+      "reference": 6076,
+      "pure": 13169,
+      "hybrid": 3374
+    },
+    "image": "images/s16o_torus.webp",
+    "image_sha256": "edb718a699729f20987dc0ab57050b71109825cef27dfc3acc11bf0137a09dec",
+    "preview_sha256": "37e60a4db6d67a0c8942d303d16046399f0f33e0cbda18c2c47fd8d79a5d7426",
+    "displayed_counts": {
+      "reference": 6076,
+      "pure": 13169,
+      "hybrid": 3374
+    },
+    "displayed_pure_below_limit": 0
+  },
+  {
+    "id": "s17o_sphere",
+    "view": "whole",
+    "frame_sha256": "643ce56e051e052da97de68bcacafee0e21cfa54f90cbac6c010282fa11199cc",
+    "origin": [
+      -0.3503698836774982,
+      -1.4899394227692209,
+      -0.7856289551188954
+    ],
+    "axes": [
+      [
+        0.1500090543905679,
+        0.6220216717597589,
+        0.7684961440775369
+      ],
+      [
+        0.8485268213177894,
+        0.317948450150916,
+        -0.4229787424338939
+      ],
+      [
+        -0.5074441024439791,
+        0.7155402315089104,
+        -0.48010692557700024
+      ]
+    ],
+    "common_bounds_uv": [
+      -3.384385735128454,
+      -4.530357199210661,
+      6.551038968892859,
+      5.408653487914655
+    ],
+    "detail_bounds_uv": [
+      0.3145455137753925,
+      -0.8305836888477649,
+      2.8264966137340144,
+      1.6813674111108572
+    ],
+    "section_families": {
+      "reference": {
+        "4": 1586
+      },
+      "pure": {
+        "5": 3467
+      },
+      "hybrid": {
+        "4": 294,
+        "5": 21,
+        "7": 19
+      }
+    },
+    "official_vtk_sha256": "c70e96ededd810754dfd07d7247c793d737b37285452bdd5d2670edf857e217e",
+    "pure_connectivity_sha256": "4d3fd784a941d7ff8f3d35537ef620e059619d25129414b2b4da5b106ec23bc9",
+    "pure_cell_sj_sha256": "d54d948bad974f6319e9492846b6d4121cff842a1ca189ac3a34884a3a213eac",
+    "source_cad_sha256": "91e226398b4542f4cc2ffd082280aa8546051fb5876ce064385a2b84892da549",
+    "hybrid_replay_msh_sha256": "46c88ffea2b84f9f04d20c1e6eccc70a34b4aaabada38a8f0d38f40c14d67aac",
+    "section_counts": {
+      "reference": 1586,
+      "pure": 3467,
+      "hybrid": 334
+    },
+    "image": "images/s17o_sphere.webp",
+    "image_sha256": "7141a96a22f23cf02cdda6ba717d874376b8c3eba86d22edcfe4d6397f15b344",
+    "preview_sha256": "38bf8f42afe35e508e27eb1f222479e379c3ba358ec0c086eaf6e1f641aea307",
+    "displayed_counts": {
+      "reference": 1586,
+      "pure": 3467,
+      "hybrid": 334
+    },
+    "displayed_pure_below_limit": 0
+  }
+]

@@ -2,6 +2,14 @@
 
 새 CAD의 혼합 메시에서는 형상을 읽어 Cartesian 내부 격자의 방향·위치·피치를 정하고, Gmsh 방향장·사면체 재조합 방식도 같은 품질 조건에서 평가한다. 검사를 통과한 후보 중 전체 메시 체적에서 실제 Hex8이 차지하는 비율이 큰 것을 고른다. 기존의 CAD 경계 삼각망이나 부품 사이 공유면을 유지해야 하는 경우에는 해당 경계를 고정하는 전용 코어 생성기를 사용한다. 순수 Hex가 필요하면 Tet4를 Hex8로 분할하고 CAD 표면과 부품 접합면을 고정한 채 내부 저품질 요소를 개선한다.
 
+## 63종 모델별 실제 단면
+
+**[63종 전체 갤러리](mesher-evidence/2026-12-02/hexme-gallery/README.md)**에서 형상 하나를 누르면 외형, 같은 위치에서 자른 공식 Tet·적응 순수 Hex·CAD 혼합 Hex, 모델별 기준 실행과 그림에 사용한 재실행 수치가 열린다. [합성 17종 개관](mesher-evidence/2026-12-02/hexme-gallery/overview-simple.webp) · [난형 15종 개관](mesher-evidence/2026-12-02/hexme-gallery/overview-nasty.webp) · [산업 31종 개관](mesher-evidence/2026-12-02/hexme-gallery/overview-industrial.webp)
+
+[![산업형 31개의 실제 체적 요소 단면 미리보기](mesher-evidence/2026-12-02/hexme-gallery/overview-industrial.webp)](mesher-evidence/2026-12-02/hexme-gallery/README.md)
+
+아래 세 그림은 이전 실험에서 별도로 보존한 혼합 메시 단면이다.
+
 ![교량, limit cycle, 자동차 부품의 실제 혼합 체적 메시 단면](mesher-evidence/2026-12-02/adaptive-portfolio/sections.png)
 
 청록은 Hex8, 황색은 Pyramid5, 회색은 Tet4다. 그림은 사전 지정한 독립 검증용 세 형상의 실제 요소를 절단했다. 그림 위 숫자의 분모는 3차원 전체 요소 체적이다. PCA로 잡은 단면 한 장의 면적비와 다를 수 있다.
