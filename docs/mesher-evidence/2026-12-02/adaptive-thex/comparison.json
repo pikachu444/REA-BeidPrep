@@ -9,6 +9,15 @@
       "elapsed_seconds": 10.44,
       "external_quads": 32214,
       "saved_project_reopened_hex8": 62776
+    },
+    "software": {
+      "platform": "Linux 6.18.64 x86_64 glibc 2.41",
+      "cpu_model": "AMD EPYC 7763",
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "gmsh": "4.15.2",
+      "psutil": "7.2.2",
+      "openblas_threads": 1
     }
   },
   "cases": {
@@ -54,7 +63,9 @@
         "conversion_seconds": 2.0064401109993923,
         "reopen_seconds": 1.2693568959984987,
         "admissible": false,
-        "peak_tree_rss_mib": 90.0546875
+        "peak_tree_rss_mib": 90.0546875,
+        "below_limit_with_fixed_cad_upper_bound": 0,
+        "smallest_fixed_cad_upper_bound": null
       },
       "adaptive": {
         "source_tetrahedra": 15694,
@@ -103,7 +114,9 @@
         "reopen_seconds": 1.2209663140001794,
         "admissible": true,
         "original_child_scores_sha256": "b45520c114ef04e7a28299efde6150a28869844951f30a1496299d2225cc5c16",
-        "peak_tree_rss_mib": 95.73828125
+        "peak_tree_rss_mib": 95.73828125,
+        "below_limit_with_fixed_cad_upper_bound": 0,
+        "smallest_fixed_cad_upper_bound": null
       }
     },
     "v6_engine_block": {
@@ -148,7 +161,9 @@
         "conversion_seconds": 17.025439502000154,
         "reopen_seconds": 14.35282650100089,
         "admissible": false,
-        "peak_tree_rss_mib": 362.546875
+        "peak_tree_rss_mib": 362.546875,
+        "below_limit_with_fixed_cad_upper_bound": 12,
+        "smallest_fixed_cad_upper_bound": 0.024665326678899386
       },
       "adaptive": {
         "source_tetrahedra": 165356,
@@ -197,7 +212,9 @@
         "reopen_seconds": 15.040104314999553,
         "admissible": false,
         "original_child_scores_sha256": "8f409e42de8f900fd5d496de90ca3a59c349d02abebb83ad45de982385841c86",
-        "peak_tree_rss_mib": 426.94921875
+        "peak_tree_rss_mib": 426.94921875,
+        "below_limit_with_fixed_cad_upper_bound": 12,
+        "smallest_fixed_cad_upper_bound": 0.024665326678899386
       }
     },
     "s11o_cube_cyl": {
@@ -242,7 +259,9 @@
         "conversion_seconds": 4.202441600000384,
         "reopen_seconds": 2.941791422999813,
         "admissible": true,
-        "peak_tree_rss_mib": 124.94921875
+        "peak_tree_rss_mib": 124.94921875,
+        "below_limit_with_fixed_cad_upper_bound": 0,
+        "smallest_fixed_cad_upper_bound": null
       },
       "adaptive": {
         "source_tetrahedra": 41518,
@@ -291,7 +310,9 @@
         "reopen_seconds": 3.076899007000975,
         "admissible": true,
         "original_child_scores_sha256": "92e80cff8287c5f483556e243d2272e2e3606262cbd09ab6f589a4eef6861b29",
-        "peak_tree_rss_mib": 133.53515625
+        "peak_tree_rss_mib": 133.53515625,
+        "below_limit_with_fixed_cad_upper_bound": 0,
+        "smallest_fixed_cad_upper_bound": null
       }
     },
     "n10o_qtorus_cyl": {
@@ -336,7 +357,9 @@
         "conversion_seconds": 4.5530571649997,
         "reopen_seconds": 3.673448830999405,
         "admissible": true,
-        "peak_tree_rss_mib": 132.265625
+        "peak_tree_rss_mib": 132.265625,
+        "below_limit_with_fixed_cad_upper_bound": 0,
+        "smallest_fixed_cad_upper_bound": null
       },
       "adaptive": {
         "source_tetrahedra": 45282,
@@ -385,7 +408,9 @@
         "reopen_seconds": 3.2825000150005508,
         "admissible": true,
         "original_child_scores_sha256": "cff4e8bec10c66ece610b62f33f81dbf306af94c0851b434e729f8a96f9b682e",
-        "peak_tree_rss_mib": 141.640625
+        "peak_tree_rss_mib": 141.640625,
+        "below_limit_with_fixed_cad_upper_bound": 0,
+        "smallest_fixed_cad_upper_bound": null
       }
     },
     "i11o_s1": {
@@ -430,7 +455,9 @@
         "conversion_seconds": 14.095169055999577,
         "reopen_seconds": 11.11011352100104,
         "admissible": false,
-        "peak_tree_rss_mib": 322.015625
+        "peak_tree_rss_mib": 322.015625,
+        "below_limit_with_fixed_cad_upper_bound": 13,
+        "smallest_fixed_cad_upper_bound": 0.007686460655180519
       },
       "adaptive": {
         "source_tetrahedra": 155266,
@@ -479,7 +506,9 @@
         "reopen_seconds": 11.95401943899924,
         "admissible": false,
         "original_child_scores_sha256": "5c343f4076312b13066fa46cebf088cb464fe398b8441fec91551b675737bffa",
-        "peak_tree_rss_mib": 376.7734375
+        "peak_tree_rss_mib": 376.7734375,
+        "below_limit_with_fixed_cad_upper_bound": 13,
+        "smallest_fixed_cad_upper_bound": 0.007686460655180519
       }
     }
   }

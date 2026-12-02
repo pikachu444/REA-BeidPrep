@@ -31,6 +31,28 @@
       ]
     },
     {
+      "id": "frontal-hex",
+      "title": "A frontal approach to hex-dominant mesh generation",
+      "authors": ["Tristan Carrier Baudouin", "Jean-François Remacle", "Emilie Marchandise", "François Henrotte", "Christophe Geuzaine"],
+      "year": 2014,
+      "doi": "10.1186/2213-7467-1-8",
+      "publisher": "https://link.springer.com/article/10.1186/2213-7467-1-8",
+      "publisher_pdf": "https://link.springer.com/content/pdf/10.1186/2213-7467-1-8.pdf",
+      "publisher_license": "https://creativecommons.org/licenses/by/2.0/",
+      "archived_files": [
+        {
+          "local": "publications/frontal-2014.txt",
+          "format": "Complete text layer of the 30-page publisher PDF. Figures and original math typesetting remain available at publisher_pdf.",
+          "source_pdf_bytes": 12241308,
+          "source_pdf_sha256": "21338c7e998d40ee9fa7c450c960eb8988fd1ef7443a9dca418df5e03ebc6023",
+          "extraction": "Poppler pdftotext 25.03.0 -enc UTF-8 -nopgbrk -layout",
+          "bytes": 75747,
+          "sha256": "3017a008ec7f69824de39a84d7ae48028f4aac4bdad947eab853018a152fea04"
+        }
+      ],
+      "rea_runtime": "Gmsh 4.15.2 old_algo_hexa() returns true, selecting Filler::treat_region, FIFO and R-tree."
+    },
+    {
       "id": "smooth-frames",
       "title": "Frame field smoothness-based approach for hex-dominant meshing",
       "authors": ["Paul-Emile Bernard", "Jean-François Remacle", "Nicolas Kowalski", "Christophe Geuzaine"],
@@ -59,7 +81,14 @@
       "publisher": "https://doi.org/10.1145/3592457",
       "authors_page": "https://www.algohex.eu/publications/locally-meshable-frame-fields/",
       "authors_pdf": "https://www.algohex.eu/publications/locally-meshable-frame-fields/locally-meshable-frame-fields-sg-2023-lowres.pdf",
-      "experiment_data": "https://doi.org/10.5281/zenodo.8211557"
+      "experiment_data": "https://doi.org/10.5281/zenodo.8211557",
+      "experiment_archive": {
+        "url": "https://zenodo.org/api/records/8211557/files/hexmeshes+pdf.zip/content",
+        "metadata": "https://zenodo.org/api/records/8211557",
+        "license": "CC-BY-4.0",
+        "bytes": 442830957,
+        "provider_md5": "c88e842bafed6543d8676da3e6625aa6"
+      }
     },
     {
       "id": "shape-optimization",
@@ -107,6 +136,16 @@
       "publisher": "https://doi.org/10.1145/3554920",
       "authors_page": "https://cgg.unibe.ch/publications/hex-survey/",
       "authors_preprint": "https://arxiv.org/abs/2202.12670"
+    },
+    {
+      "id": "area-covariance",
+      "title": "OBBTree: A Hierarchical Structure for Rapid Interference Detection",
+      "authors": ["Stefan Gottschalk", "Ming C. Lin", "Dinesh Manocha"],
+      "year": 1996,
+      "doi": "10.1145/237170.237244",
+      "publisher": "https://doi.org/10.1145/237170.237244",
+      "institution_pdf": "https://www.cs.cornell.edu/courses/cs667/2005sp/readings/gottschalk96.pdf",
+      "implementation_note": "hybrid-core.md"
     },
     {
       "id": "gmsh",

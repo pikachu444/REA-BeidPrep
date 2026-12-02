@@ -48,6 +48,11 @@
             "requested_pitch": 2.732266708807225,
             "phase": null,
             "strategy": "fixed-world",
+            "core_layers": [
+              4,
+              4,
+              7
+            ],
             "axes": [
               [
                 1,
@@ -73,16 +78,18 @@
                 "phase": null,
                 "strategy": "fixed-world",
                 "status": "mixed_accepted",
-                "core_voxels": 73
+                "core_voxels": 73,
+                "tet_algorithm": 10
               }
             ]
           },
           "external_triangles": 1978,
           "cad_relative_volume_error": 0.001571708510286056,
           "source_alias_count": {},
+          "tet_algorithm": 10,
           "sdk_reopened": true,
-          "seconds": 0.71,
-          "sampled_process_tree_peak_MiB": 163.71
+          "seconds": 0.783,
+          "sampled_process_tree_peak_MiB": 159.07
         },
         {
           "adaptive_core": true,
@@ -112,6 +119,11 @@
             "requested_pitch": 2.732266708807225,
             "phase": 0.0,
             "strategy": "requested",
+            "core_layers": [
+              4,
+              4,
+              8
+            ],
             "axes": [
               [
                 1.0,
@@ -137,16 +149,18 @@
                 "phase": 0.0,
                 "strategy": "requested",
                 "status": "mixed_accepted",
-                "core_voxels": 80
+                "core_voxels": 80,
+                "tet_algorithm": 10
               }
             ]
           },
           "external_triangles": 1978,
           "cad_relative_volume_error": 0.0015717085102937072,
           "source_alias_count": {},
+          "tet_algorithm": 10,
           "sdk_reopened": true,
-          "seconds": 0.705,
-          "sampled_process_tree_peak_MiB": 172.66
+          "seconds": 0.799,
+          "sampled_process_tree_peak_MiB": 166.77
         }
       ]
     },
@@ -170,8 +184,8 @@
           "adaptive_core": false,
           "status": "rejected",
           "reason": "The CAD input contains unowned faces, curves or points.",
-          "seconds": 0.216,
-          "sampled_process_tree_peak_MiB": 158.63
+          "seconds": 0.161,
+          "sampled_process_tree_peak_MiB": 154.47
         },
         {
           "adaptive_core": true,
@@ -201,6 +215,11 @@
             "requested_pitch": 0.47655840316577547,
             "phase": 0.0,
             "strategy": "requested",
+            "core_layers": [
+              4,
+              3,
+              3
+            ],
             "axes": [
               [
                 1.0,
@@ -226,7 +245,8 @@
                 "phase": 0.0,
                 "strategy": "requested",
                 "status": "mixed_accepted",
-                "core_voxels": 16
+                "core_voxels": 16,
+                "tet_algorithm": 10
               }
             ]
           },
@@ -237,9 +257,10 @@
             "1": 48,
             "2": 8
           },
+          "tet_algorithm": 10,
           "sdk_reopened": true,
-          "seconds": 1.113,
-          "sampled_process_tree_peak_MiB": 180.76
+          "seconds": 1.013,
+          "sampled_process_tree_peak_MiB": 174.91
         }
       ]
     },
@@ -263,8 +284,8 @@
           "adaptive_core": false,
           "status": "rejected",
           "reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
-          "seconds": 0.54,
-          "sampled_process_tree_peak_MiB": 170.55
+          "seconds": 0.519,
+          "sampled_process_tree_peak_MiB": 165.27
         },
         {
           "adaptive_core": true,
@@ -294,6 +315,11 @@
             "requested_pitch": 15.225504033166155,
             "phase": 0.0,
             "strategy": "volume-to-surface",
+            "core_layers": [
+              8,
+              19,
+              10
+            ],
             "axes": [
               [
                 1.0,
@@ -335,16 +361,18 @@
                 "phase": 0.0,
                 "strategy": "volume-to-surface",
                 "status": "mixed_accepted",
-                "core_voxels": 176
+                "core_voxels": 176,
+                "tet_algorithm": 10
               }
             ]
           },
           "external_triangles": 3388,
           "cad_relative_volume_error": 0.0019082535703554516,
           "source_alias_count": {},
+          "tet_algorithm": 10,
           "sdk_reopened": true,
-          "seconds": 3.627,
-          "sampled_process_tree_peak_MiB": 196.15
+          "seconds": 3.439,
+          "sampled_process_tree_peak_MiB": 183.67
         }
       ]
     },
@@ -392,6 +420,11 @@
             "requested_pitch": 1.25,
             "phase": null,
             "strategy": "fixed-world",
+            "core_layers": [
+              10,
+              2,
+              1
+            ],
             "axes": [
               [
                 1,
@@ -417,16 +450,18 @@
                 "phase": null,
                 "strategy": "fixed-world",
                 "status": "mixed_accepted",
-                "core_voxels": 20
+                "core_voxels": 20,
+                "tet_algorithm": 10
               }
             ]
           },
           "external_triangles": 1264,
           "cad_relative_volume_error": 1.6674069532503683e-13,
           "source_alias_count": {},
+          "tet_algorithm": 10,
           "sdk_reopened": true,
-          "seconds": 0.462,
-          "sampled_process_tree_peak_MiB": 172.56
+          "seconds": 0.504,
+          "sampled_process_tree_peak_MiB": 168.0
         },
         {
           "adaptive_core": true,
@@ -456,6 +491,11 @@
             "requested_pitch": 1.25,
             "phase": 0.0,
             "strategy": "requested",
+            "core_layers": [
+              11,
+              3,
+              2
+            ],
             "axes": [
               [
                 1.0,
@@ -481,16 +521,18 @@
                 "phase": 0.0,
                 "strategy": "requested",
                 "status": "mixed_accepted",
-                "core_voxels": 66
+                "core_voxels": 66,
+                "tet_algorithm": 10
               }
             ]
           },
           "external_triangles": 1264,
           "cad_relative_volume_error": 1.0023389525789147e-13,
           "source_alias_count": {},
+          "tet_algorithm": 10,
           "sdk_reopened": true,
-          "seconds": 0.515,
-          "sampled_process_tree_peak_MiB": 170.32
+          "seconds": 0.499,
+          "sampled_process_tree_peak_MiB": 167.16
         }
       ]
     },
@@ -538,6 +580,11 @@
             "requested_pitch": 1.25,
             "phase": null,
             "strategy": "fixed-world",
+            "core_layers": [
+              9,
+              7,
+              4
+            ],
             "axes": [
               [
                 1,
@@ -563,16 +610,18 @@
                 "phase": null,
                 "strategy": "fixed-world",
                 "status": "mixed_accepted",
-                "core_voxels": 36
+                "core_voxels": 36,
+                "tet_algorithm": 10
               }
             ]
           },
           "external_triangles": 1258,
           "cad_relative_volume_error": 1.4097167877480383e-13,
           "source_alias_count": {},
+          "tet_algorithm": 10,
           "sdk_reopened": true,
-          "seconds": 0.786,
-          "sampled_process_tree_peak_MiB": 169.26
+          "seconds": 0.762,
+          "sampled_process_tree_peak_MiB": 167.74
         },
         {
           "adaptive_core": true,
@@ -602,6 +651,11 @@
             "requested_pitch": 1.25,
             "phase": 0.0,
             "strategy": "requested",
+            "core_layers": [
+              11,
+              3,
+              2
+            ],
             "axes": [
               [
                 -0.79346038169729,
@@ -627,16 +681,18 @@
                 "phase": 0.0,
                 "strategy": "requested",
                 "status": "mixed_accepted",
-                "core_voxels": 66
+                "core_voxels": 66,
+                "tet_algorithm": 10
               }
             ]
           },
           "external_triangles": 1258,
           "cad_relative_volume_error": 1.0004441719502207e-13,
           "source_alias_count": {},
+          "tet_algorithm": 10,
           "sdk_reopened": true,
-          "seconds": 0.555,
-          "sampled_process_tree_peak_MiB": 168.92
+          "seconds": 0.519,
+          "sampled_process_tree_peak_MiB": 166.43
         }
       ]
     },
@@ -660,20 +716,20 @@
           "adaptive_core": false,
           "status": "rejected",
           "reason": "The core pitch exceeds at least one CAD extent.",
-          "seconds": 0.202,
-          "sampled_process_tree_peak_MiB": 157.22
+          "seconds": 0.212,
+          "sampled_process_tree_peak_MiB": 157.32
         },
         {
           "adaptive_core": true,
           "status": "mixed",
           "elements": {
-            "tet4": 11483,
+            "tet4": 11532,
             "hex8": 756,
             "pyramid5": 1626
           },
-          "hex_volume_fraction": 0.40790627214734476,
-          "minimum_scaled_jacobian": 0.055317156815783655,
-          "minimum_tet_sicn": 0.1997611413463388,
+          "hex_volume_fraction": 0.4079062721473448,
+          "minimum_scaled_jacobian": 0.02908265355150639,
+          "minimum_tet_sicn": 0.11795328824485331,
           "core": {
             "grid_voxels": 756,
             "cad_clear_voxels": 756,
@@ -691,6 +747,11 @@
             "requested_pitch": 1.25,
             "phase": 0.0,
             "strategy": "span-limited",
+            "core_layers": [
+              36,
+              21,
+              1
+            ],
             "axes": [
               [
                 1.0,
@@ -724,16 +785,18 @@
                 "phase": 0.0,
                 "strategy": "span-limited",
                 "status": "mixed_accepted",
-                "core_voxels": 756
+                "core_voxels": 756,
+                "tet_algorithm": 1
               }
             ]
           },
           "external_triangles": 668,
-          "cad_relative_volume_error": 1.0322606966737012e-13,
+          "cad_relative_volume_error": 1.0302869668521453e-13,
           "source_alias_count": {},
+          "tet_algorithm": 1,
           "sdk_reopened": true,
-          "seconds": 12.611,
-          "sampled_process_tree_peak_MiB": 215.08
+          "seconds": 2.023,
+          "sampled_process_tree_peak_MiB": 213.95
         }
       ]
     },
@@ -757,20 +820,20 @@
           "adaptive_core": false,
           "status": "rejected",
           "reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
-          "seconds": 0.247,
-          "sampled_process_tree_peak_MiB": 173.86
+          "seconds": 0.224,
+          "sampled_process_tree_peak_MiB": 171.22
         },
         {
           "adaptive_core": true,
           "status": "mixed",
           "elements": {
-            "tet4": 11454,
+            "tet4": 11561,
             "hex8": 756,
             "pyramid5": 1626
           },
           "hex_volume_fraction": 0.40790627214736797,
-          "minimum_scaled_jacobian": 0.05247759325933012,
-          "minimum_tet_sicn": 0.1899607319909901,
+          "minimum_scaled_jacobian": 0.030071040570708626,
+          "minimum_tet_sicn": 0.13114266035435193,
           "core": {
             "grid_voxels": 756,
             "cad_clear_voxels": 756,
@@ -788,6 +851,11 @@
             "requested_pitch": 1.25,
             "phase": 0.0,
             "strategy": "span-limited",
+            "core_layers": [
+              36,
+              21,
+              1
+            ],
             "axes": [
               [
                 -0.7934603816972899,
@@ -821,18 +889,289 @@
                 "phase": 0.0,
                 "strategy": "span-limited",
                 "status": "mixed_accepted",
-                "core_voxels": 756
+                "core_voxels": 756,
+                "tet_algorithm": 1
               }
             ]
           },
           "external_triangles": 664,
           "cad_relative_volume_error": 1.0362081563168128e-13,
           "source_alias_count": {},
+          "tet_algorithm": 1,
           "sdk_reopened": true,
-          "seconds": 12.394,
-          "sampled_process_tree_peak_MiB": 226.77
+          "seconds": 2.272,
+          "sampled_process_tree_peak_MiB": 217.1
         }
       ]
     }
-  ]
+  ],
+  "annulus_algorithm_comparison": [
+    {
+      "source": "axis-plate.brep",
+      "strategy": "HXT-first, all other settings and generated core unchanged",
+      "before": {
+        "adaptive_core": true,
+        "status": "mixed",
+        "elements": {
+          "tet4": 11483,
+          "hex8": 756,
+          "pyramid5": 1626
+        },
+        "hex_volume_fraction": 0.40790627214734476,
+        "minimum_scaled_jacobian": 0.055317156815783655,
+        "minimum_tet_sicn": 0.1997611413463388,
+        "core": {
+          "grid_voxels": 756,
+          "cad_clear_voxels": 756,
+          "skin_trimmed": 0,
+          "component_trimmed": 0,
+          "pinch_trimmed": 0,
+          "channel_trimmed": 0,
+          "channels": 0,
+          "restored_voxels": 0,
+          "seeded_from_single_cell": false,
+          "core_voxels": 756,
+          "clearance": 0.23279725107898502,
+          "frame": "world",
+          "pitch": 0.26881099568406,
+          "requested_pitch": 1.25,
+          "phase": 0.0,
+          "strategy": "span-limited",
+          "axes": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hex_volume_fraction": 0.4079062721473871,
+          "attempts": [
+            {
+              "frame": "world",
+              "pitch": 1.25,
+              "phase": 0.0,
+              "strategy": "requested",
+              "status": "core_rejected",
+              "reason": "The core pitch exceeds at least one CAD extent."
+            },
+            {
+              "frame": "world",
+              "pitch": 0.26881099568406,
+              "phase": 0.0,
+              "strategy": "span-limited",
+              "status": "mixed_accepted",
+              "core_voxels": 756
+            }
+          ]
+        },
+        "external_triangles": 668,
+        "cad_relative_volume_error": 1.0322606966737012e-13,
+        "source_alias_count": {},
+        "sdk_reopened": true,
+        "seconds": 12.611,
+        "sampled_process_tree_peak_MiB": 215.08
+      }
+    },
+    {
+      "source": "oblique-plate.brep",
+      "strategy": "HXT-first, all other settings and generated core unchanged",
+      "before": {
+        "adaptive_core": true,
+        "status": "mixed",
+        "elements": {
+          "tet4": 11454,
+          "hex8": 756,
+          "pyramid5": 1626
+        },
+        "hex_volume_fraction": 0.40790627214736797,
+        "minimum_scaled_jacobian": 0.05247759325933012,
+        "minimum_tet_sicn": 0.1899607319909901,
+        "core": {
+          "grid_voxels": 756,
+          "cad_clear_voxels": 756,
+          "skin_trimmed": 0,
+          "component_trimmed": 0,
+          "pinch_trimmed": 0,
+          "channel_trimmed": 0,
+          "channels": 0,
+          "restored_voxels": 0,
+          "seeded_from_single_cell": false,
+          "core_voxels": 756,
+          "clearance": 0.23279725107898944,
+          "frame": "surface-covariance",
+          "pitch": 0.2688109956840651,
+          "requested_pitch": 1.25,
+          "phase": 0.0,
+          "strategy": "span-limited",
+          "axes": [
+            [
+              -0.7934603816972899,
+              -0.5359313394078595,
+              0.28844102017100265
+            ],
+            [
+              -0.47238068762241037,
+              0.8411233705363768,
+              0.26337798218321856
+            ],
+            [
+              -0.38376699784917645,
+              0.07272602682687085,
+              -0.9205616852681886
+            ]
+          ],
+          "hex_volume_fraction": 0.4079062721474104,
+          "attempts": [
+            {
+              "frame": "surface-covariance",
+              "pitch": 1.25,
+              "phase": 0.0,
+              "strategy": "requested",
+              "status": "core_rejected",
+              "reason": "The core pitch exceeds at least one CAD extent."
+            },
+            {
+              "frame": "surface-covariance",
+              "pitch": 0.2688109956840651,
+              "phase": 0.0,
+              "strategy": "span-limited",
+              "status": "mixed_accepted",
+              "core_voxels": 756
+            }
+          ]
+        },
+        "external_triangles": 664,
+        "cad_relative_volume_error": 1.0362081563168128e-13,
+        "source_alias_count": {},
+        "sdk_reopened": true,
+        "seconds": 12.394,
+        "sampled_process_tree_peak_MiB": 226.77
+      }
+    }
+  ],
+  "qt_sequence": {
+    "dialog": "MeshCandidateDialog, automatic topology retained during consecutive source changes",
+    "viewport": false,
+    "inputs": "OCC STEP scenes from tests/test_mesher_complex_3d_benchmarks.py::_write_fixture",
+    "cases": [
+      {
+        "scene": "bracket",
+        "source_sha256": "14fc213d0440d6cd3c9eb1c2ca3abaecae10bab48ae7367d40a9d3f73b66e3c8",
+        "msh_sha256": "3a98994f0249b30add3e4675822c8432e8a5c765c14c38ce278abdc3184c0d6e",
+        "sdk_reopened": true,
+        "seconds": 6.418,
+        "parts": {
+          "1": {
+            "elements": {
+              "tet4": 19655,
+              "hex8": 143,
+              "pyramid5": 398
+            },
+            "hex_volume_fraction": 0.25637342196531543,
+            "minimum_tet_sicn": 0.26208479160414416,
+            "fallback_reason": null
+          }
+        },
+        "elements": {
+          "tet4": 19655,
+          "hex8": 143,
+          "pyramid5": 398
+        }
+      },
+      {
+        "scene": "assembly",
+        "source_sha256": "e99c87ff2482a27d0a995201922428c0a0ec57c438a1bffd3a84680a5225a34a",
+        "msh_sha256": "80fe7f2f97f4948fca793473d62bfa78e715fca87597063c4c21bc830b6a8e4d",
+        "sdk_reopened": true,
+        "seconds": 43.38,
+        "parts": {
+          "1": {
+            "elements": {
+              "tet4": 19802,
+              "hex8": 64,
+              "pyramid5": 196
+            },
+            "hex_volume_fraction": 0.19894316743610468,
+            "minimum_tet_sicn": 0.3090335233794269,
+            "fallback_reason": null
+          },
+          "2": {
+            "elements": {
+              "tet4": 41560,
+              "hex8": 2274,
+              "pyramid5": 4988
+            },
+            "hex_volume_fraction": 0.39737522115676005,
+            "minimum_tet_sicn": 0.17499913460387212,
+            "fallback_reason": null
+          },
+          "3": {
+            "elements": {
+              "tet4": 17136,
+              "hex8": 64,
+              "pyramid5": 196
+            },
+            "hex_volume_fraction": 0.2299111492430204,
+            "minimum_tet_sicn": 0.27513663344650413,
+            "fallback_reason": null
+          },
+          "4": {
+            "elements": {
+              "tet4": 6174,
+              "hex8": 127,
+              "pyramid5": 294
+            },
+            "hex_volume_fraction": 0.32094326305708937,
+            "minimum_tet_sicn": 0.28617191148617444,
+            "fallback_reason": null
+          },
+          "5": {
+            "elements": {
+              "tet4": 5999,
+              "hex8": 121,
+              "pyramid5": 282
+            },
+            "hex_volume_fraction": 0.3057587064420812,
+            "minimum_tet_sicn": 0.29380836055173987,
+            "fallback_reason": null
+          },
+          "6": {
+            "elements": {
+              "tet4": 6165,
+              "hex8": 127,
+              "pyramid5": 294
+            },
+            "hex_volume_fraction": 0.32091469852494575,
+            "minimum_tet_sicn": 0.28657197638467485,
+            "fallback_reason": null
+          },
+          "7": {
+            "elements": {
+              "tet4": 6014,
+              "hex8": 121,
+              "pyramid5": 282
+            },
+            "hex_volume_fraction": 0.30580720679688095,
+            "minimum_tet_sicn": 0.2919620584010105,
+            "fallback_reason": null
+          }
+        },
+        "elements": {
+          "tet4": 102850,
+          "hex8": 2898,
+          "pyramid5": 6532
+        }
+      }
+    ]
+  }
 }

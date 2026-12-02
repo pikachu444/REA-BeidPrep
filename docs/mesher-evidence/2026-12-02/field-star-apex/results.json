@@ -1,0 +1,144 @@
+{
+  "i08o_m8": [
+    {
+      "before_sj": 0.00015474476583983042,
+      "before_tet_sicn": 0.0011963933140436815,
+      "maximum_derivative_error": 1.1377405684243058e-08,
+      "accepted": false
+    },
+    {
+      "before_sj": 0.024227613856277117,
+      "before_tet_sicn": 0.10157104709990782,
+      "maximum_derivative_error": 1.2043963604213559e-09,
+      "accepted": true,
+      "after_sj": 0.031209495165593494,
+      "after_tet_sicn": 0.12191541660892183
+    },
+    {
+      "before_sj": 0.024536200108275764,
+      "before_tet_sicn": 0.061251220979064804,
+      "maximum_derivative_error": 9.335594519654933e-10,
+      "accepted": true,
+      "after_sj": 0.03723305246995748,
+      "after_tet_sicn": 0.11914576790194041
+    },
+    {
+      "before_sj": 0.0010070071318391096,
+      "before_tet_sicn": 0.004227641822202112,
+      "maximum_derivative_error": 1.1027172508448757e-09,
+      "accepted": false
+    },
+    {
+      "before_sj": 0.03147675062967214,
+      "before_tet_sicn": 0.07819581354263785,
+      "maximum_derivative_error": 1.0767660096888676e-09,
+      "accepted": true,
+      "after_sj": 0.03371399132065073,
+      "after_tet_sicn": 0.10788477222607752
+    },
+    {
+      "before_sj": 0.016675750208730414,
+      "before_tet_sicn": 0.1809063926985324,
+      "maximum_derivative_error": 1.5659076257890092e-09,
+      "accepted": true,
+      "after_sj": 0.039505478634173634,
+      "after_tet_sicn": 0.1264175316291401
+    },
+    {
+      "before_sj": 0.022736795228905766,
+      "before_tet_sicn": 0.24954629146218266,
+      "maximum_derivative_error": 1.4347798504843468e-09,
+      "accepted": true,
+      "after_sj": 0.1051544631723286,
+      "after_tet_sicn": 0.33649428215144417
+    },
+    {
+      "before_sj": 0.018568826095820494,
+      "before_tet_sicn": 0.06951520669597878,
+      "maximum_derivative_error": 1.4970213957354872e-09,
+      "accepted": true,
+      "after_sj": 0.03981172283770658,
+      "after_tet_sicn": 0.12739751308005462
+    },
+    {
+      "before_sj": 0.021111974970728625,
+      "before_tet_sicn": 0.08149079176307378,
+      "maximum_derivative_error": 1.2940544191764047e-09,
+      "accepted": true,
+      "after_sj": 0.040531706185853694,
+      "after_tet_sicn": 0.1297014597951024
+    },
+    {
+      "before_sj": 0.018368648903566796,
+      "before_tet_sicn": 0.16280917911231818,
+      "maximum_derivative_error": 1.3577658997121489e-09,
+      "accepted": true,
+      "after_sj": 0.03219992702936624,
+      "after_tet_sicn": 0.103039766494196
+    },
+    {
+      "before_sj": 0.005845600888439039,
+      "before_tet_sicn": 0.2425434638811487,
+      "maximum_derivative_error": 1.6225421006765828e-09,
+      "accepted": false
+    },
+    {
+      "before_sj": 0.02409092921280321,
+      "before_tet_sicn": 0.23864032220939022,
+      "maximum_derivative_error": 9.84406334225696e-10,
+      "accepted": true,
+      "after_sj": 0.06202966067712731,
+      "after_tet_sicn": 0.1984949141668096
+    },
+    {
+      "before_sj": -0.17527027793092007,
+      "before_tet_sicn": -0.0016548534119939149,
+      "maximum_derivative_error": 2.764763280538318e-07,
+      "accepted": false
+    },
+    {
+      "before_sj": 0.03417377262780874,
+      "before_tet_sicn": 0.07767377385780508,
+      "maximum_derivative_error": 1.1139718036901058e-09,
+      "accepted": true,
+      "after_sj": 0.0687990218022695,
+      "after_tet_sicn": 0.22015686976726206
+    },
+    {
+      "before_sj": 0.005031983895403236,
+      "before_tet_sicn": 0.17381702730590656,
+      "maximum_derivative_error": 1.4259606828659344e-09,
+      "accepted": false
+    },
+    {
+      "before_sj": 0.006459394351061756,
+      "before_tet_sicn": 0.014958550574022674,
+      "maximum_derivative_error": 9.808740486505485e-10,
+      "accepted": false
+    }
+  ],
+  "i21o_s26": [
+    {
+      "before_sj": -0.08125722378075118,
+      "before_tet_sicn": -0.002313386637192327,
+      "maximum_derivative_error": 1.8484911379346158e-09,
+      "accepted": false
+    },
+    {
+      "before_sj": 0.008542214888631881,
+      "before_tet_sicn": 0.02933908144290508,
+      "maximum_derivative_error": 1.405435268164723e-09,
+      "accepted": false
+    }
+  ],
+  "thin_warped_hex": [
+    {
+      "before_sj": 0.0116611169814979,
+      "before_tet_sicn": 0.07654939924192317,
+      "maximum_derivative_error": 7.283497138743655e-10,
+      "accepted": true,
+      "after_sj": 0.025655090580356296,
+      "after_tet_sicn": 0.08209628985587547
+    }
+  ]
+}

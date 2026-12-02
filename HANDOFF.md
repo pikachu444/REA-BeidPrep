@@ -4,7 +4,7 @@
 
 ## 12월 2일 적응형 Hex 후속
 
-[개발·검증 기록](docs/adaptive-hex-meshing.md)과 [저자 기술자료 모음](docs/research/adaptive-hex/README.md)에 형상 독립 적응형 순수·혼합 Hex와 CAD 벽 두께 크기장을 기록합니다. 작업 브랜치는 `codex/adaptive-hex-methods-20261202`입니다.
+순수 Hex 변환은 같은 V6의 기준 미달 요소를 3,748 → 43개로 줄였다. 새 CAD의 혼합 메시는 Cartesian과 방향장/HXT를 같은 품질 조건으로 평가한다. HexMe 63종 시험과 형상별 후보, 브래킷·V6 측정값, 검증한 솔버 프로필, 재현 명령은 [알고리즘·전체 결과](docs/adaptive-hex-meshing.md)에 있다. [원저자 자료와 구현 근거](docs/research/adaptive-hex/README.md)도 저장했다. [PR #6](https://github.com/pikachu444/REA-BeidPrep/pull/6)에 코드와 검증 자료가 있다.
 
 ## 12월 2일 마감
 

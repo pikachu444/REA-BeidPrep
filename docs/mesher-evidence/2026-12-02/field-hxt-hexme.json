@@ -1,5 +1,5 @@
 {
-  "engine": "Gmsh RTree/Filler3D and HXTCombine with local conforming transition",
+  "engine": "Gmsh RTree/Filler and HXTCombine with local conforming transition",
   "gmsh": "4.15.2",
   "initial_size": "longest CAD bounding-box side / 8",
   "limits": {
