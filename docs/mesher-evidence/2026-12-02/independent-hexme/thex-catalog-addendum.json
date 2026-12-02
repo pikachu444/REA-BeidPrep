@@ -1,0 +1,639 @@
+{
+  "status_at_last_already_submitted_completion_KST": "2026-12-02T17:45:46+09:00",
+  "source_cutoff_snapshot": {
+    "file": "thex-catalog-benchmark.json",
+    "recorded_KST": "2026-12-02T17:40:20+09:00",
+    "sha256": "9b0165d629d3445fe379789fb182df947702df2542947d8f9db15f9f113590b6"
+  },
+  "upstream_commit": "8f00f02579037cc893042f2ee2c910b20e3fb1b0",
+  "official_uniform_catalog_size": 63,
+  "scope": "Paired conversion of the exact official linear Tet FE domain: closure, oriented volume integral, connectivity and official FE boundary ownership IDs. Same-numbered CAD entities reconstructed by a newer OCC/Gmsh may represent a different entity. CAD projection residuals are measured separately.",
+  "pre_cutoff": {
+    "verified_models": 50,
+    "canonical": {
+      "hex8": 11866180,
+      "elements_below_0_1": 5670,
+      "full_mesh_floor_met": 21
+    },
+    "adaptive": {
+      "hex8": 11866180,
+      "elements_below_0_1": 3709,
+      "full_mesh_floor_met": 37
+    }
+  },
+  "post_cutoff_already_submitted": {
+    "verified_models": 5,
+    "canonical": {
+      "hex8": 7239400,
+      "elements_below_0_1": 105,
+      "full_mesh_floor_met": 0
+    },
+    "adaptive": {
+      "hex8": 7239400,
+      "elements_below_0_1": 71,
+      "full_mesh_floor_met": 3
+    }
+  },
+  "final": {
+    "verified_models": 55,
+    "canonical": {
+      "hex8": 19105580,
+      "elements_below_0_1": 5775,
+      "full_mesh_floor_met": 21
+    },
+    "adaptive": {
+      "hex8": 19105580,
+      "elements_below_0_1": 3780,
+      "full_mesh_floor_met": 40
+    }
+  },
+  "final_by_category": {
+    "simple": {
+      "catalog_denominator": 17,
+      "verified_models": 17,
+      "canonical": {
+        "hex8": 1549488,
+        "elements_below_0_1": 61,
+        "full_mesh_floor_met": 11
+      },
+      "adaptive": {
+        "hex8": 1549488,
+        "elements_below_0_1": 0,
+        "full_mesh_floor_met": 17
+      }
+    },
+    "nasty": {
+      "catalog_denominator": 15,
+      "verified_models": 15,
+      "canonical": {
+        "hex8": 1891432,
+        "elements_below_0_1": 63,
+        "full_mesh_floor_met": 8
+      },
+      "adaptive": {
+        "hex8": 1891432,
+        "elements_below_0_1": 24,
+        "full_mesh_floor_met": 12
+      }
+    },
+    "industrial": {
+      "catalog_denominator": 31,
+      "verified_models": 23,
+      "canonical": {
+        "hex8": 15664660,
+        "elements_below_0_1": 5651,
+        "full_mesh_floor_met": 2
+      },
+      "adaptive": {
+        "hex8": 15664660,
+        "elements_below_0_1": 3756,
+        "full_mesh_floor_met": 11
+      }
+    }
+  },
+  "remaining_outcome_counts": {
+    "not_submitted_input_resource_limit": 4,
+    "product_memory_guard": 3,
+    "product_volume_precision_guard": 1
+  },
+  "remaining_original_models": [
+    {
+      "id": "i07o_m7",
+      "category": "industrial",
+      "outcome_class": "not_submitted_input_resource_limit",
+      "reason": "not submitted; published VTK exceeds 128 MiB single-worker limit",
+      "official_uniform_bytes": 185937886
+    },
+    {
+      "id": "i08o_m8",
+      "category": "industrial",
+      "outcome_class": "product_memory_guard",
+      "reason": "ResourceCapacityError: Tet-to-Hex working arrays needs at least 8,535,779,464 bytes of additional memory; 6,616,854,528 bytes are currently available. Allocation depends on currently available memory. Close other models or use a machine with sufficient memory.",
+      "official_uniform_bytes": 106485552
+    },
+    {
+      "id": "i16o_s9",
+      "category": "industrial",
+      "outcome_class": "product_volume_precision_guard",
+      "reason": "PrepError: ValueError: Coordinate precision changes a child FE volume by more than 1e-9; move the source coordinate origin nearer the mesh before subdivision",
+      "official_uniform_bytes": 56158204
+    },
+    {
+      "id": "i26o_gc_turbo_vol1",
+      "category": "industrial",
+      "outcome_class": "not_submitted_input_resource_limit",
+      "reason": "not submitted; published VTK exceeds 128 MiB single-worker limit",
+      "official_uniform_bytes": 217526587
+    },
+    {
+      "id": "i27o_gc_turbo_vol2",
+      "category": "industrial",
+      "outcome_class": "not_submitted_input_resource_limit",
+      "reason": "not submitted; published VTK exceeds 128 MiB single-worker limit",
+      "official_uniform_bytes": 199893088
+    },
+    {
+      "id": "i28o_gc_tire_1218",
+      "category": "industrial",
+      "outcome_class": "product_memory_guard",
+      "reason": "ResourceCapacityError: Tet-to-Hex working arrays needs at least 9,805,606,480 bytes of additional memory; 5,911,351,296 bytes are currently available. Allocation depends on currently available memory. Close other models or use a machine with sufficient memory.",
+      "official_uniform_bytes": 131694904
+    },
+    {
+      "id": "i30o_9858_screw",
+      "category": "industrial",
+      "outcome_class": "product_memory_guard",
+      "reason": "ResourceCapacityError: Tet-to-Hex working arrays needs at least 7,931,002,208 bytes of additional memory; 6,596,698,112 bytes are currently available. Allocation depends on currently available memory. Close other models or use a machine with sufficient memory.",
+      "official_uniform_bytes": 91025679
+    },
+    {
+      "id": "i31o_dlr_f6",
+      "category": "industrial",
+      "outcome_class": "not_submitted_input_resource_limit",
+      "reason": "not submitted; published VTK exceeds 128 MiB single-worker limit",
+      "official_uniform_bytes": 913244036
+    }
+  ],
+  "additional_run_records": [
+    {
+      "id": "i04o_m4",
+      "run_record_name": "i04o_m4.json",
+      "record_sha256": "bbd3bd1e2e7c92aab3b2dc3f897eac47af2f1b76df2dcf011769a27cd1932856",
+      "completed_KST": "2026-12-02T17:41:47+09:00",
+      "raw_product_and_independent_vtk_record": {
+        "id": "i04o_m4",
+        "original": "i04o_m4.step",
+        "original_sha256": "4db1184484bfa5a3aa8b426b59354ae68f04efe8133d141ca456ba0a94a0c23a",
+        "official_vtk_url": "https://hexme.algohex.eu/catalog/meshes/i04u_m4.vtk",
+        "runs": {
+          "canonical": {
+            "source_tetrahedra": 308531,
+            "hex8": 1234124,
+            "source_nodes": 64267,
+            "nodes": 1419968,
+            "cad_faces": 38,
+            "cad_quads": 171924,
+            "minimum_scaled_jacobian": 0.09917730859737095,
+            "below_limit": 1,
+            "source_volume": 1134.1115308921906,
+            "converted_volume": 1134.1115308921903,
+            "boundary_quads": 171924,
+            "cad_sha256": "4db1184484bfa5a3aa8b426b59354ae68f04efe8133d141ca456ba0a94a0c23a",
+            "admissible": false,
+            "seconds": 52.5758,
+            "hex_connectivity": "9f55f666d197db3377ae3ef9c40af427931867c84aee106654e6f82962d8fe88",
+            "part_owners": "6293ad37d739eb242f6ecd296849425aa17fecb1eeb1b17456cbea563b5bc259",
+            "surface_tags": "82e868010305f5ed2944e30816071aa1460d7f0947dce310b16d0a06bb7af51c",
+            "cad_quads_digest": "36bda1f8b30ccde95477770eacd3ca5e321dd0b368880d2725446cf767c9b390",
+            "cad_skin_coordinates": "075ab5be38b9cc139405ff88194df0c19cb1aa98c18a8d0e522a9e5506bf8244",
+            "child_sj": "bddd8c0c9c6d9952df50cacf5412801b688dc1db496b74ecc2a899de5b259197"
+          },
+          "adaptive": {
+            "source_tetrahedra": 308531,
+            "hex8": 1234124,
+            "source_nodes": 64267,
+            "nodes": 1419968,
+            "cad_faces": 38,
+            "cad_quads": 171924,
+            "minimum_scaled_jacobian": 0.10275710580180529,
+            "below_limit": 0,
+            "source_volume": 1134.1115308921906,
+            "converted_volume": 1134.1115308921903,
+            "boundary_quads": 171924,
+            "cad_sha256": "4db1184484bfa5a3aa8b426b59354ae68f04efe8133d141ca456ba0a94a0c23a",
+            "admissible": true,
+            "seconds": 52.7369,
+            "hex_connectivity": "9f55f666d197db3377ae3ef9c40af427931867c84aee106654e6f82962d8fe88",
+            "part_owners": "6293ad37d739eb242f6ecd296849425aa17fecb1eeb1b17456cbea563b5bc259",
+            "surface_tags": "82e868010305f5ed2944e30816071aa1460d7f0947dce310b16d0a06bb7af51c",
+            "cad_quads_digest": "36bda1f8b30ccde95477770eacd3ca5e321dd0b368880d2725446cf767c9b390",
+            "cad_skin_coordinates": "075ab5be38b9cc139405ff88194df0c19cb1aa98c18a8d0e522a9e5506bf8244",
+            "child_sj": "ae05a46e9780d2c00f9af81b852391ae56c5662258af68a3673cd3335cbb20b9"
+          }
+        },
+        "external_vtk_audit": {
+          "canonical": {
+            "hex8": 1234124,
+            "points": 1419968,
+            "exterior_quads": 171924,
+            "cells_below_0_1": 1,
+            "minimum_scaled_jacobian": 0.09917730859737098,
+            "max_abs_deviation_from_stored_sj": 2.3314683517128287e-15,
+            "minimum_sampled_det_vtk": 2.540897143323717e-05,
+            "integrated_mesh_volume": 1134.1115308921906,
+            "original_tet_volume": 1134.1115308921906,
+            "cad_surface_tags": 38,
+            "source_cad_sha256": "4db1184484bfa5a3aa8b426b59354ae68f04efe8133d141ca456ba0a94a0c23a"
+          },
+          "adaptive": {
+            "hex8": 1234124,
+            "points": 1419968,
+            "exterior_quads": 171924,
+            "cells_below_0_1": 0,
+            "minimum_scaled_jacobian": 0.10275710580180523,
+            "max_abs_deviation_from_stored_sj": 2.3314683517128287e-15,
+            "minimum_sampled_det_vtk": 2.540897143323717e-05,
+            "integrated_mesh_volume": 1134.1115308921908,
+            "original_tet_volume": 1134.1115308921906,
+            "cad_surface_tags": 38,
+            "source_cad_sha256": "4db1184484bfa5a3aa8b426b59354ae68f04efe8133d141ca456ba0a94a0c23a"
+          }
+        },
+        "official_uniform_vtk_sha256": "fa5b33c53a67db518c3409718286b8a261d34d0a2f7a02afb8c5d318b6bd95c1",
+        "coordinate_unit_policy": "mm for STEP, original GEO/BREP numerical units declared mm",
+        "input_point_curve_surface_max_residual": [
+          0.0,
+          9.424778079789442e-08,
+          0.0016003483385878634
+        ],
+        "status": "verified",
+        "total_seconds": 140.8611,
+        "vtk_bytes": 14286876
+      }
+    },
+    {
+      "id": "i05o_m5",
+      "run_record_name": "i05o_m5.json",
+      "record_sha256": "8d7dd437509acc74e736834b90628619d125690b9198c6b86e14401f65b5ff07",
+      "completed_KST": "2026-12-02T17:43:51+09:00",
+      "raw_product_and_independent_vtk_record": {
+        "id": "i05o_m5",
+        "original": "i05o_m5.step",
+        "original_sha256": "895f67c0669096b287077ac1bb56dad0e117cd96f78334d3129d783fd78b96cb",
+        "official_vtk_url": "https://hexme.algohex.eu/catalog/meshes/i05u_m5.vtk",
+        "runs": {
+          "canonical": {
+            "source_tetrahedra": 360799,
+            "hex8": 1443196,
+            "source_nodes": 76716,
+            "nodes": 1670064,
+            "cad_faces": 41,
+            "cad_quads": 220290,
+            "minimum_scaled_jacobian": 0.08029314775982437,
+            "below_limit": 6,
+            "source_volume": 2268.8761598208403,
+            "converted_volume": 2268.87615982084,
+            "boundary_quads": 220290,
+            "cad_sha256": "895f67c0669096b287077ac1bb56dad0e117cd96f78334d3129d783fd78b96cb",
+            "admissible": false,
+            "seconds": 58.2928,
+            "hex_connectivity": "2242d5cc8879a6991c585d0ebdc28cb4488d14acdbeb11af03faa613eafb5615",
+            "part_owners": "d99ba03bb4291bb31e11e16ba0c765e6133172b3e12e77c54a1d6a725a26d9b5",
+            "surface_tags": "1a870c434770dd726e8a661fa36bd47668c78a89da71dae483ca47373c2ac07d",
+            "cad_quads_digest": "786a5e48646f1180b4cac2aae489dae6845a8ac04f523e4290832c6fc93a57ed",
+            "cad_skin_coordinates": "60e1b2e633af4aff04f551ab42083ba33bdc6aa9a9a9ff2374ce4147c3fe731f",
+            "child_sj": "b22885615088340bc5039f30d71c6086b45df77ec494cf044b64bb3a685c074d"
+          },
+          "adaptive": {
+            "source_tetrahedra": 360799,
+            "hex8": 1443196,
+            "source_nodes": 76716,
+            "nodes": 1670064,
+            "cad_faces": 41,
+            "cad_quads": 220290,
+            "minimum_scaled_jacobian": 0.10197847181533697,
+            "below_limit": 0,
+            "source_volume": 2268.8761598208403,
+            "converted_volume": 2268.87615982084,
+            "boundary_quads": 220290,
+            "cad_sha256": "895f67c0669096b287077ac1bb56dad0e117cd96f78334d3129d783fd78b96cb",
+            "admissible": true,
+            "seconds": 61.8672,
+            "hex_connectivity": "2242d5cc8879a6991c585d0ebdc28cb4488d14acdbeb11af03faa613eafb5615",
+            "part_owners": "d99ba03bb4291bb31e11e16ba0c765e6133172b3e12e77c54a1d6a725a26d9b5",
+            "surface_tags": "1a870c434770dd726e8a661fa36bd47668c78a89da71dae483ca47373c2ac07d",
+            "cad_quads_digest": "786a5e48646f1180b4cac2aae489dae6845a8ac04f523e4290832c6fc93a57ed",
+            "cad_skin_coordinates": "60e1b2e633af4aff04f551ab42083ba33bdc6aa9a9a9ff2374ce4147c3fe731f",
+            "child_sj": "2fbefbeba67bd6a749630c748bce1910fc71590996ea0f2207ff147d75f38dce"
+          }
+        },
+        "external_vtk_audit": {
+          "adaptive": {
+            "hex8": 1443196,
+            "points": 1670064,
+            "exterior_quads": 220290,
+            "cells_below_0_1": 0,
+            "minimum_scaled_jacobian": 0.101978471815337,
+            "max_abs_deviation_from_stored_sj": 2.3314683517128287e-15,
+            "minimum_sampled_det_vtk": 2.943662296872734e-05,
+            "integrated_mesh_volume": 2268.876159820842,
+            "original_tet_volume": 2268.8761598208403,
+            "cad_surface_tags": 41,
+            "source_cad_sha256": "895f67c0669096b287077ac1bb56dad0e117cd96f78334d3129d783fd78b96cb"
+          },
+          "canonical": {
+            "hex8": 1443196,
+            "points": 1670064,
+            "exterior_quads": 220290,
+            "cells_below_0_1": 6,
+            "minimum_scaled_jacobian": 0.08029314775982438,
+            "max_abs_deviation_from_stored_sj": 2.3314683517128287e-15,
+            "minimum_sampled_det_vtk": 2.943662296872734e-05,
+            "integrated_mesh_volume": 2268.8761598208434,
+            "original_tet_volume": 2268.8761598208403,
+            "cad_surface_tags": 41,
+            "source_cad_sha256": "895f67c0669096b287077ac1bb56dad0e117cd96f78334d3129d783fd78b96cb"
+          }
+        },
+        "official_uniform_vtk_sha256": "901acaa015ceffba9df29e9348cb6cab2473f39ca11685a6f6545af4a1dfa5ad",
+        "coordinate_unit_policy": "mm for STEP, original GEO/BREP numerical units declared mm",
+        "input_point_curve_surface_max_residual": [
+          0.0,
+          4.204186510037289e-08,
+          0.0016268518894974973
+        ],
+        "status": "verified",
+        "total_seconds": 163.9527,
+        "vtk_bytes": 16972622
+      }
+    },
+    {
+      "id": "i21o_s26",
+      "run_record_name": "i21o_s26.json",
+      "record_sha256": "4d377bdeb824878a1baee6c6d775e75b1c7490a838784e82d789892e552066b0",
+      "completed_KST": "2026-12-02T17:42:39+09:00",
+      "raw_product_and_independent_vtk_record": {
+        "id": "i21o_s26",
+        "original": "i21o_s26.step",
+        "original_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389",
+        "official_vtk_url": "https://hexme.algohex.eu/catalog/meshes/i21u_s26.vtk",
+        "runs": {
+          "canonical": {
+            "source_tetrahedra": 326445,
+            "hex8": 1305780,
+            "source_nodes": 67942,
+            "nodes": 1502315,
+            "cad_faces": 38,
+            "cad_quads": 181944,
+            "minimum_scaled_jacobian": 0.014604830624311314,
+            "below_limit": 36,
+            "source_volume": 613373.3513938268,
+            "converted_volume": 613373.3513938268,
+            "boundary_quads": 181944,
+            "cad_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389",
+            "admissible": false,
+            "seconds": 53.7584,
+            "hex_connectivity": "1742baefe70786dfdf2f696e25109d50038abc99d30d2c576629e4dae7387e56",
+            "part_owners": "1e2ec4e9c877c67bcdd6b9dec292bb8a8d379c21398fa71dfd78ac561f5da279",
+            "surface_tags": "e21dd01a158005e54b9bc236ed0e2514f9c66ca0c63a8ae0239d2077a00c4ad0",
+            "cad_quads_digest": "6d353f866644948da28204f1bf292c7f4db7c0a6c05fe2f39ff5d618ca384ba3",
+            "cad_skin_coordinates": "35741b247f5fa53942ea2bc9b68fd70a3c1acc5602086d0a9de33fbf4b885e44",
+            "child_sj": "29dc2fdf70b471460283f789e6bd9d32998810ba78cc9458d479254d59c9c946"
+          },
+          "adaptive": {
+            "source_tetrahedra": 326445,
+            "hex8": 1305780,
+            "source_nodes": 67942,
+            "nodes": 1502315,
+            "cad_faces": 38,
+            "cad_quads": 181944,
+            "minimum_scaled_jacobian": 0.018504589458252268,
+            "below_limit": 32,
+            "source_volume": 613373.3513938268,
+            "converted_volume": 613373.3513938268,
+            "boundary_quads": 181944,
+            "cad_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389",
+            "admissible": false,
+            "seconds": 56.038,
+            "hex_connectivity": "1742baefe70786dfdf2f696e25109d50038abc99d30d2c576629e4dae7387e56",
+            "part_owners": "1e2ec4e9c877c67bcdd6b9dec292bb8a8d379c21398fa71dfd78ac561f5da279",
+            "surface_tags": "e21dd01a158005e54b9bc236ed0e2514f9c66ca0c63a8ae0239d2077a00c4ad0",
+            "cad_quads_digest": "6d353f866644948da28204f1bf292c7f4db7c0a6c05fe2f39ff5d618ca384ba3",
+            "cad_skin_coordinates": "35741b247f5fa53942ea2bc9b68fd70a3c1acc5602086d0a9de33fbf4b885e44",
+            "child_sj": "2ad319cc5e7af6064db01b6a3dd31eceb199c3ba5ddad8b3087a3d47f5ed2599"
+          }
+        },
+        "external_vtk_audit": {
+          "canonical": {
+            "hex8": 1305780,
+            "points": 1502315,
+            "exterior_quads": 181944,
+            "cells_below_0_1": 36,
+            "minimum_scaled_jacobian": 0.014604830624311305,
+            "max_abs_deviation_from_stored_sj": 1.1102230246251565e-15,
+            "minimum_sampled_det_vtk": 0.0008811994131037034,
+            "integrated_mesh_volume": 613373.3513938253,
+            "original_tet_volume": 613373.3513938268,
+            "cad_surface_tags": 38,
+            "source_cad_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389"
+          },
+          "adaptive": {
+            "hex8": 1305780,
+            "points": 1502315,
+            "exterior_quads": 181944,
+            "cells_below_0_1": 32,
+            "minimum_scaled_jacobian": 0.01850458945825227,
+            "max_abs_deviation_from_stored_sj": 1.1102230246251565e-15,
+            "minimum_sampled_det_vtk": 0.00010513336273309807,
+            "integrated_mesh_volume": 613373.3513938256,
+            "original_tet_volume": 613373.3513938268,
+            "cad_surface_tags": 38,
+            "source_cad_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389"
+          }
+        },
+        "official_uniform_vtk_sha256": "13e6dfa381931b3e61111c0fac81cbb71d9d5609ad59c9cfa39d934e181692ea",
+        "coordinate_unit_policy": "mm for STEP, original GEO/BREP numerical units declared mm",
+        "input_point_curve_surface_max_residual": [
+          0.0,
+          5.038391538118243e-08,
+          9.483871018021248e-05
+        ],
+        "status": "verified",
+        "total_seconds": 149.9275,
+        "vtk_bytes": 14710988
+      }
+    },
+    {
+      "id": "i22o_s27",
+      "run_record_name": "i22o_s27.json",
+      "record_sha256": "b11bc94ff34ad61efb26bbdc92ae6492d7a75cb2fc07701f9c41701cc19d66f3",
+      "completed_KST": "2026-12-02T17:41:06+09:00",
+      "raw_product_and_independent_vtk_record": {
+        "id": "i22o_s27",
+        "original": "i22o_s27.step",
+        "original_sha256": "b4a60c43cabd3c72bf61d54a23f36e6e539ad985015d2a7c377885b5d170f8c5",
+        "official_vtk_url": "https://hexme.algohex.eu/catalog/meshes/i22u_s27.vtk",
+        "runs": {
+          "canonical": {
+            "source_tetrahedra": 280050,
+            "hex8": 1120200,
+            "source_nodes": 58997,
+            "nodes": 1292478,
+            "cad_faces": 52,
+            "cad_quads": 162840,
+            "minimum_scaled_jacobian": 0.022537961060148874,
+            "below_limit": 56,
+            "source_volume": 65850.37693368673,
+            "converted_volume": 65850.37693368671,
+            "boundary_quads": 162840,
+            "cad_sha256": "b4a60c43cabd3c72bf61d54a23f36e6e539ad985015d2a7c377885b5d170f8c5",
+            "admissible": false,
+            "seconds": 48.1702,
+            "hex_connectivity": "aedbc81c72d15b54335bcf5c06b0232a6ea74d25a4cc6a79667d63dfd3d1fabc",
+            "part_owners": "d6599e85c159f9a3f07b001093a4adb306eefdf796f040ddaf437e6bf69bc170",
+            "surface_tags": "1896490960d270e1cb100e0782790817ae1c48e428a3605591d9e83d94b6644f",
+            "cad_quads_digest": "911b0395e003acd9c845ff9b60bcc4cf04201cbebd9ae61eb778c6cf1165de69",
+            "cad_skin_coordinates": "317ba8e6c807f0879c1863f5b78b24066f0a6148f1054875ab874fe34662125c",
+            "child_sj": "fe62d42a37b9d6e922ea12f5a3554adcac4c4a2827c5367ef1714a0f502722db"
+          },
+          "adaptive": {
+            "source_tetrahedra": 280050,
+            "hex8": 1120200,
+            "source_nodes": 58997,
+            "nodes": 1292478,
+            "cad_faces": 52,
+            "cad_quads": 162840,
+            "minimum_scaled_jacobian": 0.022537961060148874,
+            "below_limit": 39,
+            "source_volume": 65850.37693368673,
+            "converted_volume": 65850.37693368671,
+            "boundary_quads": 162840,
+            "cad_sha256": "b4a60c43cabd3c72bf61d54a23f36e6e539ad985015d2a7c377885b5d170f8c5",
+            "admissible": false,
+            "seconds": 51.0083,
+            "hex_connectivity": "aedbc81c72d15b54335bcf5c06b0232a6ea74d25a4cc6a79667d63dfd3d1fabc",
+            "part_owners": "d6599e85c159f9a3f07b001093a4adb306eefdf796f040ddaf437e6bf69bc170",
+            "surface_tags": "1896490960d270e1cb100e0782790817ae1c48e428a3605591d9e83d94b6644f",
+            "cad_quads_digest": "911b0395e003acd9c845ff9b60bcc4cf04201cbebd9ae61eb778c6cf1165de69",
+            "cad_skin_coordinates": "317ba8e6c807f0879c1863f5b78b24066f0a6148f1054875ab874fe34662125c",
+            "child_sj": "d6d9e5e6bf0700b5efa7bddfa1cdab902dc89ebe5936e7078a389d77c122d6f9"
+          }
+        },
+        "external_vtk_audit": {
+          "adaptive": {
+            "hex8": 1120200,
+            "points": 1292478,
+            "exterior_quads": 162840,
+            "cells_below_0_1": 39,
+            "minimum_scaled_jacobian": 0.022537961060148923,
+            "max_abs_deviation_from_stored_sj": 1.5543122344752192e-15,
+            "minimum_sampled_det_vtk": 1.8301707653836293e-05,
+            "integrated_mesh_volume": 65850.37693368683,
+            "original_tet_volume": 65850.37693368673,
+            "cad_surface_tags": 52,
+            "source_cad_sha256": "b4a60c43cabd3c72bf61d54a23f36e6e539ad985015d2a7c377885b5d170f8c5"
+          },
+          "canonical": {
+            "hex8": 1120200,
+            "points": 1292478,
+            "exterior_quads": 162840,
+            "cells_below_0_1": 56,
+            "minimum_scaled_jacobian": 0.022537961060148923,
+            "max_abs_deviation_from_stored_sj": 1.5543122344752192e-15,
+            "minimum_sampled_det_vtk": 0.00012282843277430309,
+            "integrated_mesh_volume": 65850.37693368684,
+            "original_tet_volume": 65850.37693368673,
+            "cad_surface_tags": 52,
+            "source_cad_sha256": "b4a60c43cabd3c72bf61d54a23f36e6e539ad985015d2a7c377885b5d170f8c5"
+          }
+        },
+        "official_uniform_vtk_sha256": "309ae276283c02c5c0ba51f34a3babd8267f091730afc5888c6004a92b8cfa41",
+        "coordinate_unit_policy": "mm for STEP, original GEO/BREP numerical units declared mm",
+        "input_point_curve_surface_max_residual": [
+          0.0,
+          4.1115370461081604e-08,
+          2.2311512811153753e-10
+        ],
+        "status": "verified",
+        "total_seconds": 132.0872,
+        "vtk_bytes": 12751839
+      }
+    },
+    {
+      "id": "i24o_s34",
+      "run_record_name": "i24o_s34.json",
+      "record_sha256": "1696cd13f0c54fe847f2520c5db34a5ee797b16e9c1f45d0c123727e6433fd24",
+      "completed_KST": "2026-12-02T17:45:46+09:00",
+      "raw_product_and_independent_vtk_record": {
+        "id": "i24o_s34",
+        "original": "i24o_s34.step",
+        "original_sha256": "678425c3cc34dd0897bee49e06ded11c4c1b961a3a947bfe2ea37ac9767f7597",
+        "official_vtk_url": "https://hexme.algohex.eu/catalog/meshes/i24u_s34.vtk",
+        "runs": {
+          "canonical": {
+            "source_tetrahedra": 534025,
+            "hex8": 2136100,
+            "source_nodes": 102342,
+            "nodes": 2406502,
+            "cad_faces": 46,
+            "cad_quads": 197148,
+            "minimum_scaled_jacobian": 0.07946177832069455,
+            "below_limit": 6,
+            "source_volume": 130833.27829735412,
+            "converted_volume": 130833.2782973541,
+            "boundary_quads": 197148,
+            "cad_sha256": "678425c3cc34dd0897bee49e06ded11c4c1b961a3a947bfe2ea37ac9767f7597",
+            "admissible": false,
+            "seconds": 85.3384,
+            "hex_connectivity": "bd3fb6f52d49baca98d6d26abfd19c2b76b64c6f212e7e41bf2ec8d4d26afea9",
+            "part_owners": "d2272232ed0bb10c48f8768985ee117acdc854af06bb5c1385b0672ca1d4ce60",
+            "surface_tags": "9ca0c2ecf54d0899b450b8b7a11ae4ccc162a8743d2657f7abf63abde3b3ccc0",
+            "cad_quads_digest": "f7ba0fca328914b218bffe25e0ba08ba6c43a7ea318ca1150651eb2d4bf3cbb3",
+            "cad_skin_coordinates": "87b3f92180ce57d51dd454614a880592a669c251bc2f655bef56d602a0a0d46a",
+            "child_sj": "399297fe75b6ccfc4bb414d65e6750c50fecf08045e63983213e70cb80ed6d5e"
+          },
+          "adaptive": {
+            "source_tetrahedra": 534025,
+            "hex8": 2136100,
+            "source_nodes": 102342,
+            "nodes": 2406502,
+            "cad_faces": 46,
+            "cad_quads": 197148,
+            "minimum_scaled_jacobian": 0.10129982807652492,
+            "below_limit": 0,
+            "source_volume": 130833.27829735412,
+            "converted_volume": 130833.27829735409,
+            "boundary_quads": 197148,
+            "cad_sha256": "678425c3cc34dd0897bee49e06ded11c4c1b961a3a947bfe2ea37ac9767f7597",
+            "admissible": true,
+            "seconds": 90.9274,
+            "hex_connectivity": "bd3fb6f52d49baca98d6d26abfd19c2b76b64c6f212e7e41bf2ec8d4d26afea9",
+            "part_owners": "d2272232ed0bb10c48f8768985ee117acdc854af06bb5c1385b0672ca1d4ce60",
+            "surface_tags": "9ca0c2ecf54d0899b450b8b7a11ae4ccc162a8743d2657f7abf63abde3b3ccc0",
+            "cad_quads_digest": "f7ba0fca328914b218bffe25e0ba08ba6c43a7ea318ca1150651eb2d4bf3cbb3",
+            "cad_skin_coordinates": "87b3f92180ce57d51dd454614a880592a669c251bc2f655bef56d602a0a0d46a",
+            "child_sj": "03b5815b1c74d39f5c78f7b3b08d65ccc6d2ac16d9ca3f8de7fab5130d81d5bd"
+          }
+        },
+        "external_vtk_audit": {
+          "canonical": {
+            "hex8": 2136100,
+            "points": 2406502,
+            "exterior_quads": 197148,
+            "cells_below_0_1": 6,
+            "minimum_scaled_jacobian": 0.07946177832069456,
+            "max_abs_deviation_from_stored_sj": 1.5543122344752192e-15,
+            "minimum_sampled_det_vtk": 0.0016643909745912302,
+            "integrated_mesh_volume": 130833.27829735477,
+            "original_tet_volume": 130833.27829735412,
+            "cad_surface_tags": 46,
+            "source_cad_sha256": "678425c3cc34dd0897bee49e06ded11c4c1b961a3a947bfe2ea37ac9767f7597"
+          },
+          "adaptive": {
+            "hex8": 2136100,
+            "points": 2406502,
+            "exterior_quads": 197148,
+            "cells_below_0_1": 0,
+            "minimum_scaled_jacobian": 0.1012998280765249,
+            "max_abs_deviation_from_stored_sj": 1.5543122344752192e-15,
+            "minimum_sampled_det_vtk": 0.0016643909745912302,
+            "integrated_mesh_volume": 130833.27829735466,
+            "original_tet_volume": 130833.27829735412,
+            "cad_surface_tags": 46,
+            "source_cad_sha256": "678425c3cc34dd0897bee49e06ded11c4c1b961a3a947bfe2ea37ac9767f7597"
+          }
+        },
+        "official_uniform_vtk_sha256": "8f991dea1164faba83b6cc6c9cf7adb1b28587ddb3f418359502d08f1ddd309f",
+        "coordinate_unit_policy": "mm for STEP, original GEO/BREP numerical units declared mm",
+        "input_point_curve_surface_max_residual": [
+          0.0,
+          7.192165796254835e-08,
+          0.00364012728331385
+        ],
+        "status": "verified",
+        "total_seconds": 238.0928,
+        "vtk_bytes": 23493835
+      }
+    }
+  ]
+}
