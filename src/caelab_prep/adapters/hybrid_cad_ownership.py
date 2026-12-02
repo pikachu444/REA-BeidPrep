@@ -2,7 +2,12 @@
 import math
 
 from .gmsh_worker import _entity_closure
-from .hybrid_hex_core_geometry import require
+from ..cae_core.errors import PrepError
+
+
+def _require_owned(condition, message):
+    if not condition:
+        raise PrepError("invalid_cad_ownership", message)
 
 
 def _remove(occ, entities):
@@ -35,7 +40,8 @@ def certify_boundary_aliases(gmsh, solids, adaptive):
     if not free:
         return []
     message = 'The CAD input contains unowned faces, curves or points.'
-    require(adaptive, message)
+    _require_owned(adaptive, message)
+    _require_owned(owned, message)
     bounds = {e: model.getBoundingBox(*e) for e in owned if e[0] < 3}
     extent = max(abs(v) for box in bounds.values() for v in box)
     tolerance = max(1e-7, 64 * math.ulp(extent))
@@ -54,7 +60,7 @@ def certify_boundary_aliases(gmsh, solids, adaptive):
         else:
             lower = {aliases.get(e, e) for e in boundary(entity)}
             matches = [e for e in candidates if boundary(e) == lower and _same_trim(occ, entity, e, original)]
-        require(len(matches) == 1, f'{message} Entity {dimension}:{source_tag} has {len(matches)} '
+        _require_owned(len(matches) == 1, f'{message} Entity {dimension}:{source_tag} has {len(matches)} '
                 'verified equivalents in the solid boundary.')
         owner = aliases[entity] = matches[0]
         record.append(dict(dimension=dimension, source_tag=source_tag, boundary_tag=owner[1],
@@ -63,5 +69,5 @@ def certify_boundary_aliases(gmsh, solids, adaptive):
     # are removed from the in-memory meshing model, with their mapping saved.
     _remove(occ, free)
     occ.synchronize()
-    require(set(occ.getEntities()) == original - set(free), 'CAD alias cleanup changed owned topology.')
+    _require_owned(set(occ.getEntities()) == original - set(free), 'CAD alias cleanup changed owned topology.')
     return record

@@ -1,0 +1,838 @@
+{
+  "protocol": "Application service, one Gmsh thread; HexMe diagonal/12 core, diagonal/20 boundary; rigid controls fixed 1.25 / 0.8 mm.",
+  "python": "3.12.16",
+  "platform": "Linux x86_64",
+  "peak_memory": "Runner plus child processes, RSS sum sampled every 50 ms (MiB). Timings are single observations.",
+  "cases": [
+    {
+      "source": "s11o_cube_cyl.stp",
+      "source_sha256": "f7a5bf00e82cfe72e5509f4ebbd0983e6340a4d30cf63f563c7d61cb1d93a3ec",
+      "gmsh": "4.15.2",
+      "diagonal": 32.7872005056867,
+      "options": {
+        "core_size": 2.732266708807225,
+        "boundary_size": 1.639360025284335,
+        "length_unit": "mm",
+        "timeout": 120.0,
+        "min_scaled_jacobian": 0.025,
+        "min_tet_sicn": 0.08,
+        "relative_volume_tolerance": 0.03,
+        "allow_tet_fallback": false
+      },
+      "runs": [
+        {
+          "adaptive_core": false,
+          "status": "mixed",
+          "elements": {
+            "tet4": 3817,
+            "hex8": 73,
+            "pyramid5": 120
+          },
+          "hex_volume_fraction": 0.3584597164978701,
+          "minimum_scaled_jacobian": 0.10931999901749599,
+          "minimum_tet_sicn": 0.33903892395393376,
+          "core": {
+            "grid_voxels": 225,
+            "cad_clear_voxels": 73,
+            "skin_trimmed": 0,
+            "component_trimmed": 0,
+            "pinch_trimmed": 0,
+            "channel_trimmed": 0,
+            "channels": 0,
+            "restored_voxels": 0,
+            "seeded_from_single_cell": false,
+            "core_voxels": 73,
+            "clearance": 2.366212479741556,
+            "frame": "world",
+            "pitch": 2.732266708807225,
+            "requested_pitch": 2.732266708807225,
+            "phase": null,
+            "strategy": "fixed-world",
+            "axes": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "hex_volume_fraction": 0.3584597164979128,
+            "attempts": [
+              {
+                "frame": "world",
+                "pitch": 2.732266708807225,
+                "phase": null,
+                "strategy": "fixed-world",
+                "status": "mixed_accepted",
+                "core_voxels": 73
+              }
+            ]
+          },
+          "external_triangles": 1978,
+          "cad_relative_volume_error": 0.001571708510286056,
+          "source_alias_count": {},
+          "sdk_reopened": true,
+          "seconds": 0.71,
+          "sampled_process_tree_peak_MiB": 163.71
+        },
+        {
+          "adaptive_core": true,
+          "status": "mixed",
+          "elements": {
+            "tet4": 3724,
+            "hex8": 80,
+            "pyramid5": 128
+          },
+          "hex_volume_fraction": 0.39283256602506605,
+          "minimum_scaled_jacobian": 0.11627098778480555,
+          "minimum_tet_sicn": 0.3522924032669757,
+          "core": {
+            "grid_voxels": 128,
+            "cad_clear_voxels": 80,
+            "skin_trimmed": 0,
+            "component_trimmed": 0,
+            "pinch_trimmed": 0,
+            "channel_trimmed": 0,
+            "channels": 0,
+            "restored_voxels": 0,
+            "seeded_from_single_cell": false,
+            "core_voxels": 80,
+            "clearance": 2.366212479741556,
+            "frame": "world",
+            "pitch": 2.732266708807225,
+            "requested_pitch": 2.732266708807225,
+            "phase": 0.0,
+            "strategy": "requested",
+            "axes": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "hex_volume_fraction": 0.3928325660251099,
+            "attempts": [
+              {
+                "frame": "world",
+                "pitch": 2.732266708807225,
+                "phase": 0.0,
+                "strategy": "requested",
+                "status": "mixed_accepted",
+                "core_voxels": 80
+              }
+            ]
+          },
+          "external_triangles": 1978,
+          "cad_relative_volume_error": 0.0015717085102937072,
+          "source_alias_count": {},
+          "sdk_reopened": true,
+          "seconds": 0.705,
+          "sampled_process_tree_peak_MiB": 172.66
+        }
+      ]
+    },
+    {
+      "source": "n10o_qtorus_cyl.step",
+      "source_sha256": "c17ad4e502bde700924c7121eefb654edcf2f298e669f9b2bfd8ab96bb0216f2",
+      "gmsh": "4.15.2",
+      "diagonal": 5.718700837989306,
+      "options": {
+        "core_size": 0.47655840316577547,
+        "boundary_size": 0.2859350418994653,
+        "length_unit": "mm",
+        "timeout": 120.0,
+        "min_scaled_jacobian": 0.025,
+        "min_tet_sicn": 0.08,
+        "relative_volume_tolerance": 0.03,
+        "allow_tet_fallback": false
+      },
+      "runs": [
+        {
+          "adaptive_core": false,
+          "status": "rejected",
+          "reason": "The CAD input contains unowned faces, curves or points.",
+          "seconds": 0.216,
+          "sampled_process_tree_peak_MiB": 158.63
+        },
+        {
+          "adaptive_core": true,
+          "status": "mixed",
+          "elements": {
+            "tet4": 5547,
+            "hex8": 16,
+            "pyramid5": 50
+          },
+          "hex_volume_fraction": 0.1662498601907661,
+          "minimum_scaled_jacobian": 0.04455212382284474,
+          "minimum_tet_sicn": 0.29860444282108595,
+          "core": {
+            "grid_voxels": 108,
+            "cad_clear_voxels": 16,
+            "skin_trimmed": 0,
+            "component_trimmed": 0,
+            "pinch_trimmed": 0,
+            "channel_trimmed": 0,
+            "channels": 0,
+            "restored_voxels": 0,
+            "seeded_from_single_cell": false,
+            "core_voxels": 16,
+            "clearance": 0.41271178352850796,
+            "frame": "world",
+            "pitch": 0.47655840316577547,
+            "requested_pitch": 0.47655840316577547,
+            "phase": 0.0,
+            "strategy": "requested",
+            "axes": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "hex_volume_fraction": 0.16624986019079252,
+            "attempts": [
+              {
+                "frame": "world",
+                "pitch": 0.47655840316577547,
+                "phase": 0.0,
+                "strategy": "requested",
+                "status": "mixed_accepted",
+                "core_voxels": 16
+              }
+            ]
+          },
+          "external_triangles": 2726,
+          "cad_relative_volume_error": 0.005294145421666336,
+          "source_alias_count": {
+            "0": 63,
+            "1": 48,
+            "2": 8
+          },
+          "sdk_reopened": true,
+          "seconds": 1.113,
+          "sampled_process_tree_peak_MiB": 180.76
+        }
+      ]
+    },
+    {
+      "source": "i11o_s1.step",
+      "source_sha256": "050e679fdf2c5ada14fa958b331aa197449b970b5aad308a740666f31b9cc84b",
+      "gmsh": "4.15.2",
+      "diagonal": 182.70604839799387,
+      "options": {
+        "core_size": 15.225504033166155,
+        "boundary_size": 9.135302419899693,
+        "length_unit": "mm",
+        "timeout": 120.0,
+        "min_scaled_jacobian": 0.025,
+        "min_tet_sicn": 0.08,
+        "relative_volume_tolerance": 0.03,
+        "allow_tet_fallback": false
+      },
+      "runs": [
+        {
+          "adaptive_core": false,
+          "status": "rejected",
+          "reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+          "seconds": 0.54,
+          "sampled_process_tree_peak_MiB": 170.55
+        },
+        {
+          "adaptive_core": true,
+          "status": "mixed",
+          "elements": {
+            "tet4": 8972,
+            "hex8": 176,
+            "pyramid5": 496
+          },
+          "hex_volume_fraction": 0.1675511734279864,
+          "minimum_scaled_jacobian": 0.029575167712467196,
+          "minimum_tet_sicn": 0.08882587682018218,
+          "core": {
+            "grid_voxels": 2400,
+            "cad_clear_voxels": 209,
+            "skin_trimmed": 8,
+            "component_trimmed": 25,
+            "pinch_trimmed": 0,
+            "channel_trimmed": 0,
+            "channels": 0,
+            "restored_voxels": 0,
+            "seeded_from_single_cell": false,
+            "core_voxels": 176,
+            "clearance": 5.613191032513249,
+            "frame": "world",
+            "pitch": 6.481554591798581,
+            "requested_pitch": 15.225504033166155,
+            "phase": 0.0,
+            "strategy": "volume-to-surface",
+            "axes": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "hex_volume_fraction": 0.16755117342801312,
+            "attempts": [
+              {
+                "frame": "world",
+                "pitch": 15.225504033166155,
+                "phase": 0.0,
+                "strategy": "requested",
+                "status": "core_rejected",
+                "reason": "No connected hexahedral core with the requested CAD clearance survives trimming."
+              },
+              {
+                "frame": "world",
+                "pitch": 12.180403226532924,
+                "phase": 0.0,
+                "strategy": "span-limited",
+                "status": "core_rejected",
+                "reason": "No connected hexahedral core with the requested CAD clearance survives trimming."
+              },
+              {
+                "frame": "world",
+                "pitch": 6.481554591798581,
+                "phase": 0.0,
+                "strategy": "volume-to-surface",
+                "status": "mixed_accepted",
+                "core_voxels": 176
+              }
+            ]
+          },
+          "external_triangles": 3388,
+          "cad_relative_volume_error": 0.0019082535703554516,
+          "source_alias_count": {},
+          "sdk_reopened": true,
+          "seconds": 3.627,
+          "sampled_process_tree_peak_MiB": 196.15
+        }
+      ]
+    },
+    {
+      "source": "axis-bar.brep",
+      "source_sha256": "0702a634b937bf5a3eb0bdf9a7668a141aaac0ee8ce282eabd7c448958cfcf81",
+      "gmsh": "4.15.2",
+      "diagonal": 16.309506724606972,
+      "options": {
+        "core_size": 1.25,
+        "boundary_size": 0.8,
+        "length_unit": "mm",
+        "timeout": 120.0,
+        "min_scaled_jacobian": 0.025,
+        "min_tet_sicn": 0.08,
+        "relative_volume_tolerance": 0.03,
+        "allow_tet_fallback": false
+      },
+      "runs": [
+        {
+          "adaptive_core": false,
+          "status": "mixed",
+          "elements": {
+            "tet4": 2499,
+            "hex8": 20,
+            "pyramid5": 64
+          },
+          "hex_volume_fraction": 0.13020833333331155,
+          "minimum_scaled_jacobian": 0.11754907932760023,
+          "minimum_tet_sicn": 0.344645051372758,
+          "core": {
+            "grid_voxels": 144,
+            "cad_clear_voxels": 20,
+            "skin_trimmed": 0,
+            "component_trimmed": 0,
+            "pinch_trimmed": 0,
+            "channel_trimmed": 0,
+            "channels": 0,
+            "restored_voxels": 0,
+            "seeded_from_single_cell": false,
+            "core_voxels": 20,
+            "clearance": 1.0825318547305482,
+            "frame": "world",
+            "pitch": 1.25,
+            "requested_pitch": 1.25,
+            "phase": null,
+            "strategy": "fixed-world",
+            "axes": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "hex_volume_fraction": 0.13020833333333334,
+            "attempts": [
+              {
+                "frame": "world",
+                "pitch": 1.25,
+                "phase": null,
+                "strategy": "fixed-world",
+                "status": "mixed_accepted",
+                "core_voxels": 20
+              }
+            ]
+          },
+          "external_triangles": 1264,
+          "cad_relative_volume_error": 1.6674069532503683e-13,
+          "source_alias_count": {},
+          "sdk_reopened": true,
+          "seconds": 0.462,
+          "sampled_process_tree_peak_MiB": 172.56
+        },
+        {
+          "adaptive_core": true,
+          "status": "mixed",
+          "elements": {
+            "tet4": 2718,
+            "hex8": 66,
+            "pyramid5": 122
+          },
+          "hex_volume_fraction": 0.4296874999999565,
+          "minimum_scaled_jacobian": 0.1521221559150086,
+          "minimum_tet_sicn": 0.3340519341657549,
+          "core": {
+            "grid_voxels": 66,
+            "cad_clear_voxels": 66,
+            "skin_trimmed": 0,
+            "component_trimmed": 0,
+            "pinch_trimmed": 0,
+            "channel_trimmed": 0,
+            "channels": 0,
+            "restored_voxels": 0,
+            "seeded_from_single_cell": false,
+            "core_voxels": 66,
+            "clearance": 1.0825318547305482,
+            "frame": "world",
+            "pitch": 1.25,
+            "requested_pitch": 1.25,
+            "phase": 0.0,
+            "strategy": "requested",
+            "axes": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "hex_volume_fraction": 0.4296875,
+            "attempts": [
+              {
+                "frame": "world",
+                "pitch": 1.25,
+                "phase": 0.0,
+                "strategy": "requested",
+                "status": "mixed_accepted",
+                "core_voxels": 66
+              }
+            ]
+          },
+          "external_triangles": 1264,
+          "cad_relative_volume_error": 1.0023389525789147e-13,
+          "source_alias_count": {},
+          "sdk_reopened": true,
+          "seconds": 0.515,
+          "sampled_process_tree_peak_MiB": 170.32
+        }
+      ]
+    },
+    {
+      "source": "oblique-bar.brep",
+      "source_sha256": "2323b5dc65b72806be757e29bcf0722dd026592efd3186db1855c808063ea7bc",
+      "gmsh": "4.15.2",
+      "diagonal": 22.219647158136357,
+      "options": {
+        "core_size": 1.25,
+        "boundary_size": 0.8,
+        "length_unit": "mm",
+        "timeout": 120.0,
+        "min_scaled_jacobian": 0.025,
+        "min_tet_sicn": 0.08,
+        "relative_volume_tolerance": 0.03,
+        "allow_tet_fallback": false
+      },
+      "runs": [
+        {
+          "adaptive_core": false,
+          "status": "mixed",
+          "elements": {
+            "tet4": 2713,
+            "hex8": 36,
+            "pyramid5": 108
+          },
+          "hex_volume_fraction": 0.23437499999996664,
+          "minimum_scaled_jacobian": 0.07821282670676069,
+          "minimum_tet_sicn": 0.3214020285040957,
+          "core": {
+            "grid_voxels": 840,
+            "cad_clear_voxels": 36,
+            "skin_trimmed": 0,
+            "component_trimmed": 0,
+            "pinch_trimmed": 0,
+            "channel_trimmed": 0,
+            "channels": 0,
+            "restored_voxels": 0,
+            "seeded_from_single_cell": false,
+            "core_voxels": 36,
+            "clearance": 1.0825318547305482,
+            "frame": "world",
+            "pitch": 1.25,
+            "requested_pitch": 1.25,
+            "phase": null,
+            "strategy": "fixed-world",
+            "axes": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "hex_volume_fraction": 0.23437500000000008,
+            "attempts": [
+              {
+                "frame": "world",
+                "pitch": 1.25,
+                "phase": null,
+                "strategy": "fixed-world",
+                "status": "mixed_accepted",
+                "core_voxels": 36
+              }
+            ]
+          },
+          "external_triangles": 1258,
+          "cad_relative_volume_error": 1.4097167877480383e-13,
+          "source_alias_count": {},
+          "sdk_reopened": true,
+          "seconds": 0.786,
+          "sampled_process_tree_peak_MiB": 169.26
+        },
+        {
+          "adaptive_core": true,
+          "status": "mixed",
+          "elements": {
+            "tet4": 2698,
+            "hex8": 66,
+            "pyramid5": 122
+          },
+          "hex_volume_fraction": 0.42968749999995637,
+          "minimum_scaled_jacobian": 0.17430115131457266,
+          "minimum_tet_sicn": 0.35955420664176924,
+          "core": {
+            "grid_voxels": 66,
+            "cad_clear_voxels": 66,
+            "skin_trimmed": 0,
+            "component_trimmed": 0,
+            "pinch_trimmed": 0,
+            "channel_trimmed": 0,
+            "channels": 0,
+            "restored_voxels": 0,
+            "seeded_from_single_cell": false,
+            "core_voxels": 66,
+            "clearance": 1.0825318547305482,
+            "frame": "surface-covariance",
+            "pitch": 1.25,
+            "requested_pitch": 1.25,
+            "phase": 0.0,
+            "strategy": "requested",
+            "axes": [
+              [
+                -0.79346038169729,
+                -0.5359313394078594,
+                0.28844102017100265
+              ],
+              [
+                -0.47238068762241053,
+                0.8411233705363769,
+                0.26337798218321784
+              ],
+              [
+                -0.3837669978491761,
+                0.07272602682687027,
+                -0.9205616852681888
+              ]
+            ],
+            "hex_volume_fraction": 0.42968750000000017,
+            "attempts": [
+              {
+                "frame": "surface-covariance",
+                "pitch": 1.25,
+                "phase": 0.0,
+                "strategy": "requested",
+                "status": "mixed_accepted",
+                "core_voxels": 66
+              }
+            ]
+          },
+          "external_triangles": 1258,
+          "cad_relative_volume_error": 1.0004441719502207e-13,
+          "source_alias_count": {},
+          "sdk_reopened": true,
+          "seconds": 0.555,
+          "sampled_process_tree_peak_MiB": 168.92
+        }
+      ]
+    },
+    {
+      "source": "axis-plate.brep",
+      "source_sha256": "7db2e9e872d213bd9f4f39941c1fec4bf5301b2b18fb8dd2bad423bc9a31ba98",
+      "gmsh": "4.15.2",
+      "diagonal": 11.677328745907605,
+      "options": {
+        "core_size": 1.25,
+        "boundary_size": 0.8,
+        "length_unit": "mm",
+        "timeout": 120.0,
+        "min_scaled_jacobian": 0.025,
+        "min_tet_sicn": 0.08,
+        "relative_volume_tolerance": 0.03,
+        "allow_tet_fallback": false
+      },
+      "runs": [
+        {
+          "adaptive_core": false,
+          "status": "rejected",
+          "reason": "The core pitch exceeds at least one CAD extent.",
+          "seconds": 0.202,
+          "sampled_process_tree_peak_MiB": 157.22
+        },
+        {
+          "adaptive_core": true,
+          "status": "mixed",
+          "elements": {
+            "tet4": 11483,
+            "hex8": 756,
+            "pyramid5": 1626
+          },
+          "hex_volume_fraction": 0.40790627214734476,
+          "minimum_scaled_jacobian": 0.055317156815783655,
+          "minimum_tet_sicn": 0.1997611413463388,
+          "core": {
+            "grid_voxels": 756,
+            "cad_clear_voxels": 756,
+            "skin_trimmed": 0,
+            "component_trimmed": 0,
+            "pinch_trimmed": 0,
+            "channel_trimmed": 0,
+            "channels": 0,
+            "restored_voxels": 0,
+            "seeded_from_single_cell": false,
+            "core_voxels": 756,
+            "clearance": 0.23279725107898502,
+            "frame": "world",
+            "pitch": 0.26881099568406,
+            "requested_pitch": 1.25,
+            "phase": 0.0,
+            "strategy": "span-limited",
+            "axes": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "hex_volume_fraction": 0.4079062721473871,
+            "attempts": [
+              {
+                "frame": "world",
+                "pitch": 1.25,
+                "phase": 0.0,
+                "strategy": "requested",
+                "status": "core_rejected",
+                "reason": "The core pitch exceeds at least one CAD extent."
+              },
+              {
+                "frame": "world",
+                "pitch": 0.26881099568406,
+                "phase": 0.0,
+                "strategy": "span-limited",
+                "status": "mixed_accepted",
+                "core_voxels": 756
+              }
+            ]
+          },
+          "external_triangles": 668,
+          "cad_relative_volume_error": 1.0322606966737012e-13,
+          "source_alias_count": {},
+          "sdk_reopened": true,
+          "seconds": 12.611,
+          "sampled_process_tree_peak_MiB": 215.08
+        }
+      ]
+    },
+    {
+      "source": "oblique-plate.brep",
+      "source_sha256": "b756d1f621d8a9e3b27edb24400394fb565b752c09347dae17ccfb7397e5b640",
+      "gmsh": "4.15.2",
+      "diagonal": 15.979603126210549,
+      "options": {
+        "core_size": 1.25,
+        "boundary_size": 0.8,
+        "length_unit": "mm",
+        "timeout": 120.0,
+        "min_scaled_jacobian": 0.025,
+        "min_tet_sicn": 0.08,
+        "relative_volume_tolerance": 0.03,
+        "allow_tet_fallback": false
+      },
+      "runs": [
+        {
+          "adaptive_core": false,
+          "status": "rejected",
+          "reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+          "seconds": 0.247,
+          "sampled_process_tree_peak_MiB": 173.86
+        },
+        {
+          "adaptive_core": true,
+          "status": "mixed",
+          "elements": {
+            "tet4": 11454,
+            "hex8": 756,
+            "pyramid5": 1626
+          },
+          "hex_volume_fraction": 0.40790627214736797,
+          "minimum_scaled_jacobian": 0.05247759325933012,
+          "minimum_tet_sicn": 0.1899607319909901,
+          "core": {
+            "grid_voxels": 756,
+            "cad_clear_voxels": 756,
+            "skin_trimmed": 0,
+            "component_trimmed": 0,
+            "pinch_trimmed": 0,
+            "channel_trimmed": 0,
+            "channels": 0,
+            "restored_voxels": 0,
+            "seeded_from_single_cell": false,
+            "core_voxels": 756,
+            "clearance": 0.23279725107898944,
+            "frame": "surface-covariance",
+            "pitch": 0.2688109956840651,
+            "requested_pitch": 1.25,
+            "phase": 0.0,
+            "strategy": "span-limited",
+            "axes": [
+              [
+                -0.7934603816972899,
+                -0.5359313394078595,
+                0.28844102017100265
+              ],
+              [
+                -0.47238068762241037,
+                0.8411233705363768,
+                0.26337798218321856
+              ],
+              [
+                -0.38376699784917645,
+                0.07272602682687085,
+                -0.9205616852681886
+              ]
+            ],
+            "hex_volume_fraction": 0.4079062721474104,
+            "attempts": [
+              {
+                "frame": "surface-covariance",
+                "pitch": 1.25,
+                "phase": 0.0,
+                "strategy": "requested",
+                "status": "core_rejected",
+                "reason": "The core pitch exceeds at least one CAD extent."
+              },
+              {
+                "frame": "surface-covariance",
+                "pitch": 0.2688109956840651,
+                "phase": 0.0,
+                "strategy": "span-limited",
+                "status": "mixed_accepted",
+                "core_voxels": 756
+              }
+            ]
+          },
+          "external_triangles": 664,
+          "cad_relative_volume_error": 1.0362081563168128e-13,
+          "source_alias_count": {},
+          "sdk_reopened": true,
+          "seconds": 12.394,
+          "sampled_process_tree_peak_MiB": 226.77
+        }
+      ]
+    }
+  ]
+}

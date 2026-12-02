@@ -45,7 +45,8 @@ def _verified_native(native, length_unit):
     return native
 
 
-def _run_worker(source, stage, request, cancel_event, timeout):
+def _run_worker(source, stage, request, cancel_event, timeout, *,
+                worker_module="caelab_prep.adapters.hybrid_hex_core_worker"):
     if cancel_event is not None and cancel_event.is_set():
         raise PrepError("cancelled", "Hybrid meshing was cancelled.")
     settings = stage / "request.json"
@@ -56,7 +57,7 @@ def _run_worker(source, stage, request, cancel_event, timeout):
     src = str(Path(__file__).resolve().parents[2])
     env["PYTHONPATH"] = os.pathsep.join(filter(None, (src, env.get("PYTHONPATH"))))
     deadline = time.monotonic() + timeout
-    command = [sys.executable, "-B", "-m", "caelab_prep.adapters.hybrid_hex_core_worker",
+    command = [sys.executable, "-B", "-m", worker_module,
                str(source), str(stage), str(settings)]
     with subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, env=env) as process:
         try:
@@ -81,7 +82,7 @@ def _run_worker(source, stage, request, cancel_event, timeout):
         raise PrepError("hybrid_worker", "Hybrid worker did not produce a readable report.",
                         {"exit_code": process.returncode, "stderr": stderr[-2000:].decode("utf-8", "replace")}) from None
     if process.returncode or not report["ok"]:
-        raise PrepError("hybrid_hex_core", report.get("error", "Hybrid worker rejected the mesh."))
+        raise PrepError(report.get("error_code", "hybrid_hex_core"), report.get("error", "Hybrid worker rejected the mesh."))
     return report
 
 
@@ -206,7 +207,7 @@ def _native_mesh(raw, identifier, unit, assets, *, assembly):
     inventory = tuple(CellInventory(dim, typ, name, order, count,
                                     "physical" if dim == 3 else "boundary", True)
                       for (dim, typ, name, order), count in sorted(inventory_counts.items()))
-    omitted = sum(record.count for record in inventory if record.dimension == 2)
+    omitted = sum(record.count for record in inventory if record.dimension < 3)
     return NativeMesh(nodes, tuple(elements), parts, unit, None, str(identifier), 3, inventory,
                       omitted, (), assets, "hybrid_assembly" if assembly else "hybrid_hex_core")
 

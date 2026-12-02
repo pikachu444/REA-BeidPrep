@@ -79,7 +79,8 @@ def _cad_skin(gmsh, source, request):
     model.occ.importShapes(str(source), highestDimOnly=False)
     model.occ.synchronize()
     volumes = model.getEntities(3)
-    require(len(volumes) == 1, "Hex core requires one closed OCC solid.")
+    if len(volumes) != 1:
+        raise PrepError("single_solid_required", "Hex core requires one closed OCC solid.")
     from .hybrid_cad_ownership import certify_boundary_aliases
     aliases = certify_boundary_aliases(gmsh, volumes, request.get("adaptive_core", False))
     gmsh.option.setNumber("Mesh.MeshSizeMax", request["boundary_size"])
@@ -378,16 +379,19 @@ def _certified_cores(model, solid_skin, request, attempts):
     extent = max(b-a for a, b in zip(bounds[:3], bounds[3:]))
     tol = max(1e-7, extent * 1e-10, 64*math.ulp(max(map(abs, bounds))))
     target = request["core_size"]
-    require(target >= 100 * tol, "Core pitch is too small relative to OCC/model tolerance.")
+    if target < 100 * tol:
+        attempts.append({"pitch": target, "status": "core_rejected",
+                         "reason": "Core pitch is too small relative to OCC/model tolerance."})
+        return
     if request.get("adaptive_core"):
         from .hybrid_core_frames import core_trials
         specs = core_trials(nodes, skin_by_face, skin_volume, target, request["safety_margin"], tol)
     else:
-        specs = [(None, target, None)]
-    for frame, pitch, phase in specs:
+        specs = [(None, target, None, "fixed-world")]
+    for frame, pitch, phase, strategy in specs:
         if phase is None:
             frame = None  # Preserve the original CAD-aligned, lower-corner lattice.
-        attempt = {"frame": frame.name if frame else "world", "pitch": pitch, "phase": phase}
+        attempt = {"frame": frame.name if frame else "world", "pitch": pitch, "phase": phase, "strategy": strategy}
         attempts.append(attempt)
         try:
             origin, cubes, faces, metrics = select_core(model, solid, skin_by_face, skin, nodes,
@@ -407,7 +411,7 @@ def _certified_cores(model, solid_skin, request, attempts):
             attempt.update(status="core_rejected", reason=str(error))
             continue
         attempt.update(status="core_certified", core_voxels=len(cubes))
-        metrics.update(frame=attempt["frame"], pitch=pitch, requested_pitch=target, phase=phase,
+        metrics.update(frame=attempt["frame"], pitch=pitch, requested_pitch=target, phase=phase, strategy=strategy,
                        axes=frame.axes if frame else ((1, 0, 0), (0, 1, 0), (0, 0, 1)),
                        hex_volume_fraction=len(cubes)*pitch**3/skin_volume)
         yield {"nodes": hybrid_nodes, "cells": core_cells, "cavity": cavity,
@@ -470,13 +474,20 @@ def _fill_cores(gmsh, solid_skin, candidates, attempts, request):
 
 def fill_prepared_solid(gmsh, solid_skin, prepared, request):
     """Fill certified saved-boundary alternatives before an explicit pure-Tet fallback."""
+    # Older portable prepared checkpoints predate trial provenance.
+    attempts = prepared.get("attempts")
+    if attempts is None:
+        attempts = [{"frame": "world", "pitch": request["core_size"], "phase": None,
+                     "status": "core_certified"}]
+        if prepared["fallback_reason"]:
+            attempts[0].update(status="core_rejected", reason=prepared["fallback_reason"])
     candidates = []
     if prepared["fallback_reason"] is None:
-        candidates.append(prepared)
+        candidates.append({**prepared, "attempt_index": prepared.get("attempt_index", 0)})
         if "alternate" in prepared:
             spare = prepared["alternate"]
             candidates.append({**spare, "nodes": solid_skin[2] | spare["nodes"]})
-    return _fill_cores(gmsh, solid_skin, candidates, prepared["attempts"], request)
+    return _fill_cores(gmsh, solid_skin, candidates, attempts, request)
 
 
 def mesh_solid(gmsh, solid_skin, request):
@@ -509,7 +520,7 @@ def main():
             result = run(source, folder, request)
         result = {"ok": True, **result}
     except Exception as error:
-        result = {"ok": False, "error": str(error)}
+        result = {"ok": False, "error": str(error), "error_code": getattr(error, "code", "hybrid_hex_core")}
     (folder / "report.json").write_text(json.dumps(result, allow_nan=False), encoding="utf-8")
     return 0 if result["ok"] else 1
 

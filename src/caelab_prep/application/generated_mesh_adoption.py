@@ -241,6 +241,13 @@ class GeneratedSolidAdmission:
         # MSH reconstruction. Release that duplicate before the face audit,
         # whose face-owner inventory can be larger than the physical mesh.
         del canonical
+        if request.get("field_backend") is not None or report.get("field_backend") is not None:
+            from .field_hex import ENGINE, verify_field_export
+            if assembly or request.get("field_backend") != ENGINE or report.get("field_backend") != ENGINE:
+                raise PrepError("invalid_native_mesh", "Inconsistent field-aligned CAD ownership or engine.")
+            verify_field_export(raw, report)
+            return cls(native, float(request["min_scaled_jacobian"]), float(request["min_tet_sicn"]),
+                       {report["solid"]: float(report["mesh_volume"])}, report.get("source_original_path"))
         nodes = {n.id: n.xyz for n in native.nodes}
         cells = {}
         by_part, by_surface, solid_groups = {}, {}, {}
