@@ -1,0 +1,486 @@
+{
+  "measurement": {
+    "floor": 0.1,
+    "samples": "8 corner and 8 full-integration points per Hex8",
+    "peak_memory": "sum of RSS of benchmark reader process and its process tree, sampled every 50 ms",
+    "wall_time": "conversion and independent reopen timed separately, each method in a fresh parent; source loading excluded from conversion",
+    "native_bracket": {
+      "adopted_hex8": 62776,
+      "elapsed_seconds": 10.44,
+      "external_quads": 32214,
+      "saved_project_reopened_hex8": 62776
+    }
+  },
+  "cases": {
+    "rounded_L": {
+      "canonical": {
+        "source_tetrahedra": 15694,
+        "hex8": 62776,
+        "source_nodes": 5412,
+        "nodes": 84337,
+        "boundary_quads": 32214,
+        "element_factor": 4,
+        "minimum_scaled_jacobian": 0.08574390982622504,
+        "below_limit": 4,
+        "minimum_corner_determinant": 0.0005763792110176893,
+        "minimum_gauss_determinant": 0.0010968247176936113,
+        "source_volume": 4263.958791715441,
+        "converted_volume": 4263.95879171544,
+        "array_bytes": 13836560,
+        "source_part_volumes": {
+          "0": 4263.958791715441
+        },
+        "part_volumes": {
+          "0": 4263.95879171544
+        },
+        "cad_quads": 32214,
+        "cad_faces": 10,
+        "internal_cad_quads": 0,
+        "algorithm": "global-barycentric-tet4-to-four-hex8-v1",
+        "cad_sha256": "48d59575dd900a7c6a4f175c8eb53c7fe899b0d2ffbe3d366c4fcd4cc7941bfe",
+        "tet_points_sha256": "7a5e73c120fef2f3f394085bbc9991aad6daf41ac2fee28dfde4de08ca041771",
+        "tet_connectivity_sha256": "54dce00557a204e0df4f4c3c0de76814dac8b86df20647bdc40e7b5946cee2ff",
+        "hex_connectivity_sha256": "df1a02142df5a8d5808bedd4ce128f1e2072a6fd645503f08f8eb5cff7e52723",
+        "cad_quads_sha256": "684a363c989f499fbede9aeb79ce12fa9c764e496a9ff27e5b1e12b35c83717d",
+        "cad_quad_coordinates_sha256": "0753663bc4bde9195b6cd1105a9bbe39babe52c941edc6ca8febebf98c5c2065",
+        "cad_owners_sha256": "e355e109721d8033ecdcd22ef540b6333754b5ed2a3718ad951232a5a2d6d512",
+        "hex_owners_sha256": "f29b10a783cc777da5e7761c0d387af40c36ab66e627f9dc64217354ca52cd39",
+        "child_scores_sha256": "b45520c114ef04e7a28299efde6150a28869844951f30a1496299d2225cc5c16",
+        "quantiles": {
+          "p1": 0.15968219819582566,
+          "p5": 0.1737276211574318,
+          "p50": 0.40602399298953396
+        },
+        "conversion_seconds": 2.0064401109993923,
+        "reopen_seconds": 1.2693568959984987,
+        "admissible": false,
+        "peak_tree_rss_mib": 90.0546875
+      },
+      "adaptive": {
+        "source_tetrahedra": 15694,
+        "hex8": 62776,
+        "source_nodes": 5412,
+        "nodes": 84337,
+        "boundary_quads": 32214,
+        "element_factor": 4,
+        "minimum_scaled_jacobian": 0.10055065695239712,
+        "below_limit": 0,
+        "minimum_corner_determinant": 0.0006130787207551271,
+        "minimum_gauss_determinant": 0.0011666622979494832,
+        "source_volume": 4263.958791715441,
+        "converted_volume": 4263.95879171544,
+        "array_bytes": 14841016,
+        "source_part_volumes": {
+          "0": 4263.958791715441
+        },
+        "part_volumes": {
+          "0": 4263.95879171544
+        },
+        "cad_quads": 32214,
+        "cad_faces": 10,
+        "internal_cad_quads": 0,
+        "original_minimum_scaled_jacobian": 0.08574390982622504,
+        "original_below_limit": 4,
+        "moved_split_centers": 0,
+        "relaxed_shared_nodes": 5,
+        "moved_interior_nodes": 0,
+        "algorithm": "interior-star-scaled-jacobian-thex-v1",
+        "cad_sha256": "48d59575dd900a7c6a4f175c8eb53c7fe899b0d2ffbe3d366c4fcd4cc7941bfe",
+        "tet_points_sha256": "7a5e73c120fef2f3f394085bbc9991aad6daf41ac2fee28dfde4de08ca041771",
+        "tet_connectivity_sha256": "54dce00557a204e0df4f4c3c0de76814dac8b86df20647bdc40e7b5946cee2ff",
+        "hex_connectivity_sha256": "df1a02142df5a8d5808bedd4ce128f1e2072a6fd645503f08f8eb5cff7e52723",
+        "cad_quads_sha256": "684a363c989f499fbede9aeb79ce12fa9c764e496a9ff27e5b1e12b35c83717d",
+        "cad_quad_coordinates_sha256": "0753663bc4bde9195b6cd1105a9bbe39babe52c941edc6ca8febebf98c5c2065",
+        "cad_owners_sha256": "e355e109721d8033ecdcd22ef540b6333754b5ed2a3718ad951232a5a2d6d512",
+        "hex_owners_sha256": "f29b10a783cc777da5e7761c0d387af40c36ab66e627f9dc64217354ca52cd39",
+        "child_scores_sha256": "e42c5f44577bd5e4988fadd2ae53b5bc3bee5e558bdb5bf5649eaec0e161a5d5",
+        "quantiles": {
+          "p1": 0.15968219819582566,
+          "p5": 0.17372711943981117,
+          "p50": 0.4060132471988169
+        },
+        "conversion_seconds": 2.0336096880000696,
+        "reopen_seconds": 1.2209663140001794,
+        "admissible": true,
+        "original_child_scores_sha256": "b45520c114ef04e7a28299efde6150a28869844951f30a1496299d2225cc5c16",
+        "peak_tree_rss_mib": 95.73828125
+      }
+    },
+    "v6_engine_block": {
+      "canonical": {
+        "source_tetrahedra": 165356,
+        "hex8": 661424,
+        "source_nodes": 43124,
+        "nodes": 811105,
+        "boundary_quads": 190284,
+        "element_factor": 4,
+        "minimum_scaled_jacobian": 0.015227956309216296,
+        "below_limit": 3748,
+        "minimum_corner_determinant": 0.00042949740072581005,
+        "minimum_gauss_determinant": 0.0008173149834293353,
+        "source_volume": 14485325.59096305,
+        "converted_volume": 14485325.590963047,
+        "array_bytes": 127199800,
+        "source_part_volumes": {
+          "0": 14485325.59096305
+        },
+        "part_volumes": {
+          "0": 14485325.590963047
+        },
+        "cad_quads": 190284,
+        "cad_faces": 380,
+        "internal_cad_quads": 0,
+        "algorithm": "global-barycentric-tet4-to-four-hex8-v1",
+        "cad_sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+        "tet_points_sha256": "0f8c842c1c1062c55405eef8bd881f9bacf63a5e70bb4a17faf36ff08a407b6c",
+        "tet_connectivity_sha256": "4d285a25b2486bb2173ca5ec0c770f4a16a50c194233a63c6a66102c7169db82",
+        "hex_connectivity_sha256": "72fcbe5c1be0da4dfcc97fc549183b9c7d3531911e9fd99aafb67dcaf2815174",
+        "cad_quads_sha256": "12567dcaa16a40764dd2a62c55bfb6541924f217ff59acbb7ccc76bd1c3069e9",
+        "cad_quad_coordinates_sha256": "1082e5602ef6050fc54fcda543845a2a82ea67143688ce598b3c200345c79c45",
+        "cad_owners_sha256": "28560b0486753d17457a1a15a4e31d797a5d3a54819420f0abcb04a1411ba860",
+        "hex_owners_sha256": "a063d967b20061a5bdc47be055a7848762e8a9c78597c36ccbbf0ef2eae37859",
+        "child_scores_sha256": "8f409e42de8f900fd5d496de90ca3a59c349d02abebb83ad45de982385841c86",
+        "quantiles": {
+          "p1": 0.14771351205550606,
+          "p5": 0.2401084282674125,
+          "p50": 0.5082949251639282
+        },
+        "conversion_seconds": 17.025439502000154,
+        "reopen_seconds": 14.35282650100089,
+        "admissible": false,
+        "peak_tree_rss_mib": 362.546875
+      },
+      "adaptive": {
+        "source_tetrahedra": 165356,
+        "hex8": 661424,
+        "source_nodes": 43124,
+        "nodes": 811105,
+        "boundary_quads": 190284,
+        "element_factor": 4,
+        "minimum_scaled_jacobian": 0.015227956309216296,
+        "below_limit": 43,
+        "minimum_corner_determinant": 0.00010703182719935738,
+        "minimum_gauss_determinant": 0.0006469200071978347,
+        "source_volume": 14485325.59096305,
+        "converted_volume": 14485325.590963045,
+        "array_bytes": 137812216,
+        "source_part_volumes": {
+          "0": 14485325.59096305
+        },
+        "part_volumes": {
+          "0": 14485325.590963045
+        },
+        "cad_quads": 190284,
+        "cad_faces": 380,
+        "internal_cad_quads": 0,
+        "original_minimum_scaled_jacobian": 0.015227956309216296,
+        "original_below_limit": 3748,
+        "moved_split_centers": 7,
+        "relaxed_shared_nodes": 3704,
+        "moved_interior_nodes": 73,
+        "algorithm": "interior-star-scaled-jacobian-thex-v1",
+        "cad_sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+        "tet_points_sha256": "0f8c842c1c1062c55405eef8bd881f9bacf63a5e70bb4a17faf36ff08a407b6c",
+        "tet_connectivity_sha256": "4d285a25b2486bb2173ca5ec0c770f4a16a50c194233a63c6a66102c7169db82",
+        "hex_connectivity_sha256": "72fcbe5c1be0da4dfcc97fc549183b9c7d3531911e9fd99aafb67dcaf2815174",
+        "cad_quads_sha256": "12567dcaa16a40764dd2a62c55bfb6541924f217ff59acbb7ccc76bd1c3069e9",
+        "cad_quad_coordinates_sha256": "1082e5602ef6050fc54fcda543845a2a82ea67143688ce598b3c200345c79c45",
+        "cad_owners_sha256": "28560b0486753d17457a1a15a4e31d797a5d3a54819420f0abcb04a1411ba860",
+        "hex_owners_sha256": "a063d967b20061a5bdc47be055a7848762e8a9c78597c36ccbbf0ef2eae37859",
+        "child_scores_sha256": "5a553a8c1b91e6864fa69b17a0e37d481241100990fb10de789ca652d2157dc1",
+        "quantiles": {
+          "p1": 0.14563434765156488,
+          "p5": 0.23653190108414554,
+          "p50": 0.5075410335612116
+        },
+        "conversion_seconds": 23.15289752100034,
+        "reopen_seconds": 15.040104314999553,
+        "admissible": false,
+        "original_child_scores_sha256": "8f409e42de8f900fd5d496de90ca3a59c349d02abebb83ad45de982385841c86",
+        "peak_tree_rss_mib": 426.94921875
+      }
+    },
+    "s11o_cube_cyl": {
+      "canonical": {
+        "source_tetrahedra": 41518,
+        "hex8": 166072,
+        "source_nodes": 8663,
+        "nodes": 190999,
+        "boundary_quads": 22806,
+        "element_factor": 4,
+        "minimum_scaled_jacobian": 0.10959110655610839,
+        "below_limit": 0,
+        "minimum_corner_determinant": 0.00013443286304424222,
+        "minimum_gauss_determinant": 0.0002558199259076292,
+        "source_volume": 4158.202766200828,
+        "converted_volume": 4158.202766200827,
+        "array_bytes": 28835792,
+        "source_part_volumes": {
+          "0": 4158.202766200828
+        },
+        "part_volumes": {
+          "0": 4158.202766200827
+        },
+        "cad_quads": 22806,
+        "cad_faces": 8,
+        "internal_cad_quads": 0,
+        "algorithm": "global-barycentric-tet4-to-four-hex8-v1",
+        "cad_sha256": "f7a5bf00e82cfe72e5509f4ebbd0983e6340a4d30cf63f563c7d61cb1d93a3ec",
+        "tet_points_sha256": "84ee69f18adfe9aaf9554a2c66670e3d84b5266f8a64b3087758ef21f4699cec",
+        "tet_connectivity_sha256": "3f82e0eedb5e76274ce557a25f180db8e54eba66ce2f62a7b2825b4a8535c3f6",
+        "hex_connectivity_sha256": "1b3e1068b0b5804536fba2c17bc2b2e7961bdfd251da012a0c201f641eb4481c",
+        "cad_quads_sha256": "b9e9ea6495ab729dc95b7c92a76cd8b397f4ef1906d8d047241845f479b0a933",
+        "cad_quad_coordinates_sha256": "146e3905f30d3748f84782a5c279b34e4db2b5e9404d0ace79ae0bfa1d464873",
+        "cad_owners_sha256": "9f569a22c21b316360fc2a33ced1581d8242ee17aa0543a1c5a59d75b8af6f60",
+        "hex_owners_sha256": "abad467b585775f0f9852e7c36104127bcba27d3b3d26f9289bb012226161565",
+        "child_scores_sha256": "92e80cff8287c5f483556e243d2272e2e3606262cbd09ab6f589a4eef6861b29",
+        "quantiles": {
+          "p1": 0.22275701806514336,
+          "p5": 0.28596559365822194,
+          "p50": 0.510579835260805
+        },
+        "conversion_seconds": 4.202441600000384,
+        "reopen_seconds": 2.941791422999813,
+        "admissible": true,
+        "peak_tree_rss_mib": 124.94921875
+      },
+      "adaptive": {
+        "source_tetrahedra": 41518,
+        "hex8": 166072,
+        "source_nodes": 8663,
+        "nodes": 190999,
+        "boundary_quads": 22806,
+        "element_factor": 4,
+        "minimum_scaled_jacobian": 0.10959110655610839,
+        "below_limit": 0,
+        "minimum_corner_determinant": 0.00013443286304424222,
+        "minimum_gauss_determinant": 0.0002558199259076292,
+        "source_volume": 4158.202766200828,
+        "converted_volume": 4158.202766200827,
+        "array_bytes": 31492944,
+        "source_part_volumes": {
+          "0": 4158.202766200828
+        },
+        "part_volumes": {
+          "0": 4158.202766200827
+        },
+        "cad_quads": 22806,
+        "cad_faces": 8,
+        "internal_cad_quads": 0,
+        "original_minimum_scaled_jacobian": 0.10959110655610839,
+        "original_below_limit": 0,
+        "moved_split_centers": 0,
+        "relaxed_shared_nodes": 0,
+        "moved_interior_nodes": 0,
+        "algorithm": "interior-star-scaled-jacobian-thex-v1",
+        "cad_sha256": "f7a5bf00e82cfe72e5509f4ebbd0983e6340a4d30cf63f563c7d61cb1d93a3ec",
+        "tet_points_sha256": "84ee69f18adfe9aaf9554a2c66670e3d84b5266f8a64b3087758ef21f4699cec",
+        "tet_connectivity_sha256": "3f82e0eedb5e76274ce557a25f180db8e54eba66ce2f62a7b2825b4a8535c3f6",
+        "hex_connectivity_sha256": "1b3e1068b0b5804536fba2c17bc2b2e7961bdfd251da012a0c201f641eb4481c",
+        "cad_quads_sha256": "b9e9ea6495ab729dc95b7c92a76cd8b397f4ef1906d8d047241845f479b0a933",
+        "cad_quad_coordinates_sha256": "146e3905f30d3748f84782a5c279b34e4db2b5e9404d0ace79ae0bfa1d464873",
+        "cad_owners_sha256": "9f569a22c21b316360fc2a33ced1581d8242ee17aa0543a1c5a59d75b8af6f60",
+        "hex_owners_sha256": "abad467b585775f0f9852e7c36104127bcba27d3b3d26f9289bb012226161565",
+        "child_scores_sha256": "92e80cff8287c5f483556e243d2272e2e3606262cbd09ab6f589a4eef6861b29",
+        "quantiles": {
+          "p1": 0.22275701806514336,
+          "p5": 0.28596559365822194,
+          "p50": 0.510579835260805
+        },
+        "conversion_seconds": 4.712116482000056,
+        "reopen_seconds": 3.076899007000975,
+        "admissible": true,
+        "original_child_scores_sha256": "92e80cff8287c5f483556e243d2272e2e3606262cbd09ab6f589a4eef6861b29",
+        "peak_tree_rss_mib": 133.53515625
+      }
+    },
+    "n10o_qtorus_cyl": {
+      "canonical": {
+        "source_tetrahedra": 45282,
+        "hex8": 181128,
+        "source_nodes": 9814,
+        "nodes": 210434,
+        "boundary_quads": 29034,
+        "element_factor": 4,
+        "minimum_scaled_jacobian": 0.11663056604313123,
+        "below_limit": 0,
+        "minimum_corner_determinant": 1.488706148710192e-07,
+        "minimum_gauss_determinant": 2.8329434338978034e-07,
+        "source_volume": 10.466758703302396,
+        "converted_volume": 10.466758703302395,
+        "array_bytes": 31967176,
+        "source_part_volumes": {
+          "0": 10.466758703302396
+        },
+        "part_volumes": {
+          "0": 10.466758703302395
+        },
+        "cad_quads": 29034,
+        "cad_faces": 4,
+        "internal_cad_quads": 0,
+        "algorithm": "global-barycentric-tet4-to-four-hex8-v1",
+        "cad_sha256": "c17ad4e502bde700924c7121eefb654edcf2f298e669f9b2bfd8ab96bb0216f2",
+        "tet_points_sha256": "cc00d52e5f330ff3ff29dbed14e18f36262c40ce930a8e8c43b8eca6bcd07bdc",
+        "tet_connectivity_sha256": "c105805ec99afc93d3c8f9ee5fa669f12b0dff74f63d9585a780f0f865c1260e",
+        "hex_connectivity_sha256": "5e1ff0bcf9ce6ce531a9f583cf098f04c71c54210b09e7b1d5409b87225cfae6",
+        "cad_quads_sha256": "84e7743850670b7c1cc889377bcdf157d4516bc3e288ee48214f32cdbff46754",
+        "cad_quad_coordinates_sha256": "bb5483609163751b4001e709bf574386de358675d1dece904d8d5f89367a83b1",
+        "cad_owners_sha256": "d128bc970a158ca99eae9fc713234efa2cef40f96ae482de4e45e6d8376f19a4",
+        "hex_owners_sha256": "1c3a309494e0b3cdecc6fa4febe567686e743429651b33cfc89ad36913a87943",
+        "child_scores_sha256": "cff4e8bec10c66ece610b62f33f81dbf306af94c0851b434e729f8a96f9b682e",
+        "quantiles": {
+          "p1": 0.21863003239342652,
+          "p5": 0.2787390593672428,
+          "p50": 0.508300885848715
+        },
+        "conversion_seconds": 4.5530571649997,
+        "reopen_seconds": 3.673448830999405,
+        "admissible": true,
+        "peak_tree_rss_mib": 132.265625
+      },
+      "adaptive": {
+        "source_tetrahedra": 45282,
+        "hex8": 181128,
+        "source_nodes": 9814,
+        "nodes": 210434,
+        "boundary_quads": 29034,
+        "element_factor": 4,
+        "minimum_scaled_jacobian": 0.11663056604313123,
+        "below_limit": 0,
+        "minimum_corner_determinant": 1.488706148710192e-07,
+        "minimum_gauss_determinant": 2.8329434338978034e-07,
+        "source_volume": 10.466758703302396,
+        "converted_volume": 10.466758703302395,
+        "array_bytes": 34865224,
+        "source_part_volumes": {
+          "0": 10.466758703302396
+        },
+        "part_volumes": {
+          "0": 10.466758703302395
+        },
+        "cad_quads": 29034,
+        "cad_faces": 4,
+        "internal_cad_quads": 0,
+        "original_minimum_scaled_jacobian": 0.11663056604313123,
+        "original_below_limit": 0,
+        "moved_split_centers": 0,
+        "relaxed_shared_nodes": 0,
+        "moved_interior_nodes": 0,
+        "algorithm": "interior-star-scaled-jacobian-thex-v1",
+        "cad_sha256": "c17ad4e502bde700924c7121eefb654edcf2f298e669f9b2bfd8ab96bb0216f2",
+        "tet_points_sha256": "cc00d52e5f330ff3ff29dbed14e18f36262c40ce930a8e8c43b8eca6bcd07bdc",
+        "tet_connectivity_sha256": "c105805ec99afc93d3c8f9ee5fa669f12b0dff74f63d9585a780f0f865c1260e",
+        "hex_connectivity_sha256": "5e1ff0bcf9ce6ce531a9f583cf098f04c71c54210b09e7b1d5409b87225cfae6",
+        "cad_quads_sha256": "84e7743850670b7c1cc889377bcdf157d4516bc3e288ee48214f32cdbff46754",
+        "cad_quad_coordinates_sha256": "bb5483609163751b4001e709bf574386de358675d1dece904d8d5f89367a83b1",
+        "cad_owners_sha256": "d128bc970a158ca99eae9fc713234efa2cef40f96ae482de4e45e6d8376f19a4",
+        "hex_owners_sha256": "1c3a309494e0b3cdecc6fa4febe567686e743429651b33cfc89ad36913a87943",
+        "child_scores_sha256": "cff4e8bec10c66ece610b62f33f81dbf306af94c0851b434e729f8a96f9b682e",
+        "quantiles": {
+          "p1": 0.21863003239342652,
+          "p5": 0.2787390593672428,
+          "p50": 0.508300885848715
+        },
+        "conversion_seconds": 4.751972157999262,
+        "reopen_seconds": 3.2825000150005508,
+        "admissible": true,
+        "original_child_scores_sha256": "cff4e8bec10c66ece610b62f33f81dbf306af94c0851b434e729f8a96f9b682e",
+        "peak_tree_rss_mib": 141.640625
+      }
+    },
+    "i11o_s1": {
+      "canonical": {
+        "source_tetrahedra": 155266,
+        "hex8": 621064,
+        "source_nodes": 33764,
+        "nodes": 722474,
+        "boundary_quads": 101640,
+        "element_factor": 4,
+        "minimum_scaled_jacobian": 0.007686460655180511,
+        "below_limit": 36,
+        "minimum_corner_determinant": 4.467043100114385e-05,
+        "minimum_gauss_determinant": 8.500589878256141e-05,
+        "source_volume": 286617.9352740331,
+        "converted_volume": 286617.935274033,
+        "array_bytes": 109866112,
+        "source_part_volumes": {
+          "0": 286617.9352740331
+        },
+        "part_volumes": {
+          "0": 286617.935274033
+        },
+        "cad_quads": 101640,
+        "cad_faces": 14,
+        "internal_cad_quads": 0,
+        "algorithm": "global-barycentric-tet4-to-four-hex8-v1",
+        "cad_sha256": "050e679fdf2c5ada14fa958b331aa197449b970b5aad308a740666f31b9cc84b",
+        "tet_points_sha256": "298d9256dc7f488d2e9ea45c4e0e797a77d6f5e7b777fb897bc84ffe97c9090e",
+        "tet_connectivity_sha256": "996c20ccd33b1a1713c4a3eb9cd08676a8ef1ffc2e523a785adb15079ff86a7d",
+        "hex_connectivity_sha256": "ed4b75541d966fb3ffa26379b8a99d2fd126bef8ad4ad869460c4df1f45889de",
+        "cad_quads_sha256": "42c14fe6a8956505c3ed4b94e99c80c5e08a93bdb7c427218c720c781077a64b",
+        "cad_quad_coordinates_sha256": "6040019d499456304c5dff8e62a689b7552da11702f9004d0bc2f2b6604e127b",
+        "cad_owners_sha256": "e5b4edb87e09354bcb3d3794d79d360ea57cabadd3602a5fcdf91bbe8fcc68a6",
+        "hex_owners_sha256": "07d82a470c0bbbf65e78b7b6203753e1bf1b63615c93934d62537345a3621735",
+        "child_scores_sha256": "5c343f4076312b13066fa46cebf088cb464fe398b8441fec91551b675737bffa",
+        "quantiles": {
+          "p1": 0.21649631780048129,
+          "p5": 0.2789062177481464,
+          "p50": 0.5073985666050846
+        },
+        "conversion_seconds": 14.095169055999577,
+        "reopen_seconds": 11.11011352100104,
+        "admissible": false,
+        "peak_tree_rss_mib": 322.015625
+      },
+      "adaptive": {
+        "source_tetrahedra": 155266,
+        "hex8": 621064,
+        "source_nodes": 33764,
+        "nodes": 722474,
+        "boundary_quads": 101640,
+        "element_factor": 4,
+        "minimum_scaled_jacobian": 0.007686460655180511,
+        "below_limit": 27,
+        "minimum_corner_determinant": 1.0982101198571488e-05,
+        "minimum_gauss_determinant": 6.801018859599319e-05,
+        "source_volume": 286617.9352740331,
+        "converted_volume": 286617.935274033,
+        "array_bytes": 119803248,
+        "source_part_volumes": {
+          "0": 286617.9352740331
+        },
+        "part_volumes": {
+          "0": 286617.935274033
+        },
+        "cad_quads": 101640,
+        "cad_faces": 14,
+        "internal_cad_quads": 0,
+        "original_minimum_scaled_jacobian": 0.007686460655180511,
+        "original_below_limit": 36,
+        "moved_split_centers": 6,
+        "relaxed_shared_nodes": 14,
+        "moved_interior_nodes": 1,
+        "algorithm": "interior-star-scaled-jacobian-thex-v1",
+        "cad_sha256": "050e679fdf2c5ada14fa958b331aa197449b970b5aad308a740666f31b9cc84b",
+        "tet_points_sha256": "298d9256dc7f488d2e9ea45c4e0e797a77d6f5e7b777fb897bc84ffe97c9090e",
+        "tet_connectivity_sha256": "996c20ccd33b1a1713c4a3eb9cd08676a8ef1ffc2e523a785adb15079ff86a7d",
+        "hex_connectivity_sha256": "ed4b75541d966fb3ffa26379b8a99d2fd126bef8ad4ad869460c4df1f45889de",
+        "cad_quads_sha256": "42c14fe6a8956505c3ed4b94e99c80c5e08a93bdb7c427218c720c781077a64b",
+        "cad_quad_coordinates_sha256": "6040019d499456304c5dff8e62a689b7552da11702f9004d0bc2f2b6604e127b",
+        "cad_owners_sha256": "e5b4edb87e09354bcb3d3794d79d360ea57cabadd3602a5fcdf91bbe8fcc68a6",
+        "hex_owners_sha256": "07d82a470c0bbbf65e78b7b6203753e1bf1b63615c93934d62537345a3621735",
+        "child_scores_sha256": "1084108a090f5011dc0dc71e858df82fec7f87d4b0f226dd8ed4bfc92e21e646",
+        "quantiles": {
+          "p1": 0.21650071941493462,
+          "p5": 0.2789188047130346,
+          "p50": 0.5073950915235869
+        },
+        "conversion_seconds": 16.63633953599856,
+        "reopen_seconds": 11.95401943899924,
+        "admissible": false,
+        "original_child_scores_sha256": "5c343f4076312b13066fa46cebf088cb464fe398b8441fec91551b675737bffa",
+        "peak_tree_rss_mib": 376.7734375
+      }
+    }
+  }
+}

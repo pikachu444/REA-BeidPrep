@@ -81,6 +81,11 @@ class TetHexConversionDialog(NativeDialog):
         panel = QWidget()
         controls = QVBoxLayout(panel)
         split.addWidget(panel)
+        self.quality_mode = QComboBox()
+        self.quality_mode.addItem('Barycentric split', False)
+        self.quality_mode.addItem('Improve low-quality Hex8', True)
+        self.quality_mode.setToolTip('Optimize interior vertices, split centers and shared interior Hex8 nodes while fixing CAD-tagged faces.')
+        controls.addWidget(self.quality_mode)
         self.convert_button = QPushButton('Convert complete Tet4 candidate…')
         self.open_button = QPushButton('Open saved Tet-to-Hex package…')
         self.save_button = QPushButton('Save complete package elsewhere…')
@@ -127,6 +132,7 @@ class TetHexConversionDialog(NativeDialog):
     def _buttons(self):
         idle = self.task is None
         self.convert_button.setEnabled(idle and self.archive is not None and self.archive.mesh.dimension == 3)
+        self.quality_mode.setEnabled(idle)
         self.open_button.setEnabled(idle)
         self.save_button.setEnabled(idle and self.candidate is not None)
         self.cancel_button.setEnabled(not idle)
@@ -152,7 +158,9 @@ class TetHexConversionDialog(NativeDialog):
             return
         parent = parent or QFileDialog.getExistingDirectory(self, 'Save complete Tet-to-Hex package')
         if parent:
-            self._start('convert', lambda: convert_tet4_archive(self.archive, parent, cancel=self.cancel_event))
+            adaptive = self.quality_mode.currentData()
+            self._start('convert', lambda: convert_tet4_archive(self.archive, parent, cancel=self.cancel_event,
+                                                               adaptive_quality=adaptive))
 
     def open_saved(self, path=None):
         if self.task is not None:
@@ -241,11 +249,17 @@ class TetHexConversionDialog(NativeDialog):
         c = self.candidate
         m = c.report['metrics']
         limit = c.request['settings']['minimum_scaled_jacobian']
+        improvement = ''
+        if 'original_below_limit' in m:
+            improvement = (f"Original minimum {m['original_minimum_scaled_jacobian']:.6g}, "
+                           f"originally below limit {m['original_below_limit']:,}. "
+                           f"Moved {m['moved_interior_nodes']:,} Tet controls, {m['moved_split_centers']:,} split centers "
+                           f"and {m['relaxed_shared_nodes']:,} shared interior nodes.\n")
         self.summary.setText(f"{m['source_tetrahedra']:,} Tet4 → {m['hex8']:,} Hex8 (4× elements)\n"
             f"{m['source_nodes']:,} → {m['nodes']:,} nodes; arrays {m['array_bytes']/1024**2:.1f} MiB\n"
             f"Minimum scaled Jacobian: {m['minimum_scaled_jacobian']:.6g}; limit {limit:g}\n"
             f"Below limit: {m['below_limit']:,}. Original linear FE skin retained; no CAD fitting.\n"
-            f"Internal CAD interface quads retained: {m.get('internal_cad_quads', 0):,}.\n"
+            f"{improvement}Internal CAD interface quads retained: {m.get('internal_cad_quads', 0):,}.\n"
             'Preview shows the complete exterior Quad4 mesh. Every physical Hex8 and CAD interface remains in the saved arrays.')
         self.status.setText(('Candidate ready for explicit adoption. ' if c.admissible else
             'Preview only: quality or source-volume precision blocks adoption. ') + f'Complete package: {c.folder}')

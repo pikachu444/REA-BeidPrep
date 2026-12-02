@@ -210,3 +210,19 @@ def test_nonexception_render_failure_is_not_reported_as_a_valid_preview(tmp_path
     assert dialog.candidate is None and not dialog._preview_consistent
     assert not dialog.adopt_button.isEnabled()
     assert 'could not be rendered' in dialog.status.text()
+
+
+def test_quality_mode_reaches_real_conversion_and_preserves_source(tmp_path, qt_widgets):
+    from test_tet_hex_adaptive import interior_star_archive
+    window = host()
+    archive = interior_star_archive(tmp_path)
+    dialog = ui.TetHexConversionDialog(window, archive, enable_preview=False)
+    dialog.quality_mode.setCurrentIndex(dialog.quality_mode.findData(True))
+    dialog.convert(tmp_path)
+    wait(dialog)
+    assert dialog.candidate and dialog.candidate.admissible, dialog.status.text()
+    assert 'originally below limit' in dialog.summary.text()
+    assert dialog.candidate.report['metrics']['moved_interior_nodes'] == 1
+    assert np.array_equal(dialog.candidate.source.mesh.points, archive.mesh.points)
+    dialog.reject()
+    window.hide()

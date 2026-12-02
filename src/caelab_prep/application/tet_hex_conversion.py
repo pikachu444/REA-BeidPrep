@@ -31,6 +31,10 @@ from .storage import preflight_archive, require_memory
 SOURCE_KIND = 'tet4_to_hex8'
 MINIMUM_SCALED_JACOBIAN = .1
 _FORMAT = 'caelab-tet4-to-hex8'
+_ADAPTIVE = 'interior-star-scaled-jacobian-thex-v1'
+_BASELINE = 'baseline_minimum_scaled_jacobian'
+_WEIGHTS = 'tet_split_center_weights'
+_RELAXED = 'relaxed_shared_node_ids'
 _ARRAYS = ('points', 'hexahedra', 'parent_tetrahedra', 'part_ids', 'boundary_quads',
            'boundary_parent_triangles', 'boundary_tags', 'source_boundary_triangles',
            'source_edges', 'source_faces', 'source_tetrahedron_volumes')
@@ -53,10 +57,12 @@ def _json(path, data):
     Path(path).write_text(json.dumps(data, indent=2, allow_nan=False) + '\n', encoding='utf8')
 
 
-def _settings(floor=MINIMUM_SCALED_JACOBIAN):
+def _settings(floor=MINIMUM_SCALED_JACOBIAN, adaptive_quality=False):
     if type(floor) not in (int, float) or not math.isfinite(floor) or not .1 <= floor <= 1:
         raise PrepError('invalid_quality_limit', 'Tet-to-Hex adoption requires a scaled Jacobian limit of at least 0.1.')
-    return {'algorithm': 'global-barycentric-tet4-to-four-hex8-v1',
+    if type(adaptive_quality) is not bool:
+        raise TypeError('adaptive_quality must be a boolean.')
+    return {'algorithm': _ADAPTIVE if adaptive_quality else 'global-barycentric-tet4-to-four-hex8-v1',
             'scope': 'complete-linear-fe-domain', 'cad_projection': False,
             'minimum_scaled_jacobian': float(floor)}
 
@@ -67,7 +73,7 @@ def _load_npz(path):
         preflight_archive(archive, label='Tet-to-Hex arrays')
     with np.load(path, allow_pickle=False) as archive:
         expected = set(_ARRAYS) | {'quality_' + name for name in _QUALITY}
-        if set(archive.files) not in (expected, expected | set(_CAD_ARRAYS)):
+        if set(archive.files) not in (expected, expected | set(_CAD_ARRAYS), expected | set(_CAD_ARRAYS) | {_BASELINE, _WEIGHTS, _RELAXED}):
             raise ValueError('The complete Tet-to-Hex physical arrays and provenance are required.')
         arrays = {name: archive[name] for name in archive.files}
     for value in arrays.values():
@@ -128,7 +134,7 @@ def _tagged_cad_arrays(source, arrays):
             'cad_quad_parent_triangles': np.repeat(np.arange(len(tri)), 3)}
 
 
-def _verify_arrays(source, arrays, cancel=None):
+def _verify_arrays(source, arrays, cancel=None, *, adaptive_floor=None):
     """Verify saved construction in bounded pieces, without regenerating a mesh."""
     p, t = source.points, source.tetrahedra
     n, m = len(p), len(t)
@@ -157,7 +163,35 @@ def _verify_arrays(source, arrays, cancel=None):
     xyz, cells = arrays['points'], arrays['hexahedra']
     if xyz.shape != (n+e+f+m, 3) or xyz.dtype != np.float64 or not np.isfinite(xyz).all():
         raise ValueError('Invalid saved Tet-to-Hex coordinates.')
-    _equal(xyz[:n], p, 'all original FE nodes')
+    if adaptive_floor is None:
+        _equal(xyz[:n], p, 'all original FE nodes')
+    else:
+        fixed = np.ones(n, bool)
+        fixed[t.ravel()] = False
+        fixed[source.triangles.ravel()] = True
+        _equal(xyz[:n][fixed], p[fixed], 'exterior, CAD interface and unused source nodes')
+    controls = xyz[:n]
+    nominal = xyz
+    relaxed = arrays.get(_RELAXED)
+    if adaptive_floor is not None:
+        if (relaxed is None or relaxed.ndim != 1 or relaxed.dtype.kind not in 'iu' or np.any(np.diff(relaxed) <= 0)
+                or np.any(relaxed < n) or np.any(relaxed >= n+e+f) or np.isin(relaxed, arrays['cad_quads']).any()):
+            raise ValueError('Only shared interior edge/face nodes can be relaxed.')
+        if len(relaxed):
+            nominal = xyz.copy()
+            edge_nodes, face_nodes = np.split(relaxed, [np.searchsorted(relaxed, n+e)])
+            a, b = edges[edge_nodes-n].T
+            nominal[edge_nodes] = controls[a]+(controls[b]-controls[a])/2
+            a, b, c = faces[face_nodes-n-e].T
+            nominal[face_nodes] = controls[a]+((controls[b]-controls[a])+(controls[c]-controls[a]))/3
+            if np.any(np.all(nominal[relaxed] == xyz[relaxed], axis=1)):
+                raise ValueError('Saved shared-node relaxation includes unchanged coordinates.')
+    split_weights = arrays.get(_WEIGHTS)
+    if adaptive_floor is not None:
+        if (split_weights is None or split_weights.shape != (m, 4) or split_weights.dtype != np.float64
+                or not np.isfinite(split_weights).all() or np.any(split_weights <= 0)
+                or not np.allclose(split_weights.sum(axis=1), 1, rtol=0, atol=4*np.finfo(float).eps)):
+            raise ValueError('Invalid interior Tet split center weights.')
     _equal(arrays['parent_tetrahedra'], np.repeat(np.arange(m), 4), 'parent tetrahedra')
     _equal(arrays['part_ids'], np.repeat(source.body_ids, 4), 'body owners')
     _equal(arrays['source_boundary_triangles'], skin, 'original exterior FE skin')
@@ -192,15 +226,25 @@ def _verify_arrays(source, arrays, cancel=None):
         check_cancelled(cancel)
         stop = start + 4096
         row = edges[start:stop]
-        _equal(xyz[n+start:n+min(stop, e)], p[row[:, 0]]+(p[row[:, 1]]-p[row[:, 0]])/2, 'edge midpoints')
+        _equal(nominal[n+start:n+min(stop, e)], controls[row[:, 0]]+(controls[row[:, 1]]-controls[row[:, 0]])/2, 'edge midpoints')
         row = faces[start:stop]
-        _equal(xyz[n+e+start:n+e+min(stop, f)], p[row[:, 0]]+((p[row[:, 1]]-p[row[:, 0]])+(p[row[:, 2]]-p[row[:, 0]]))/3,
+        _equal(nominal[n+e+start:n+e+min(stop, f)], controls[row[:, 0]]+((controls[row[:, 1]]-controls[row[:, 0]])+(controls[row[:, 2]]-controls[row[:, 0]]))/3,
                'face centroids')
         if start >= m:
             continue
-        parent = p[t[start:stop]]
-        _equal(xyz[n+e+f+start:n+e+f+min(stop, m)], parent[:, 0]+np.sum(parent[:, 1:]-parent[:, :1], axis=1)/4,
-               'cell centroids')
+        parent = controls[t[start:stop]]
+        centers = parent[:, 0]+np.sum(parent[:, 1:]-parent[:, :1], axis=1)/4
+        if split_weights is not None:
+            from ..reconstruction.tet_hex_optimization import jacobian_lower_bounds, weighted_centers
+            weights = split_weights[start:stop]
+            changed = np.any(weights != .25, axis=1)
+            centers[changed] = weighted_centers(parent[changed], weights[changed])
+            modified = np.flatnonzero(changed)+start
+            for pos in range(0, len(modified), 128):
+                children = (4*modified[pos:pos+128, None]+np.arange(4)).ravel()
+                if not np.all(jacobian_lower_bounds(xyz[cells[children]]) > 0):
+                    raise ValueError('Modified Hex8 has no positive full-cell Bernstein certificate.')
+        _equal(xyz[n+e+f+start:n+e+f+min(stop, m)], centers, 'cell split centers')
         expected = np.empty((len(parent), 4, 8), np.int64)
         for i, (v, a, b, c) in enumerate(kernel._FRAMES):
             def edge(j, k):
@@ -223,8 +267,125 @@ def _verify_arrays(source, arrays, cancel=None):
     quality = kernel._quality(xyz, cells, cancel)
     for name in _QUALITY:
         _equal(arrays['quality_'+name], getattr(quality, name), 'full quality: '+name)
-    kernel._check_child_volumes(p, t, xyz, cells, quality.volume, volumes, cancel)
+    if adaptive_floor is not None:
+        parent = controls[t]
+        volumes = np.linalg.det(np.swapaxes(parent[:, 1:]-parent[:, :1], 1, 2)) / 6
+        if not np.isfinite(volumes).all() or np.any(volumes <= 0):
+            raise ValueError('Every optimized control tetrahedron must retain positive volume.')
+        original = _physical_baseline(source, arrays, cancel)
+        _equal(arrays[_BASELINE], original, 'original corner/Gauss quality')
+        if not _nonregressing(original, quality.minimum_scaled_jacobian, adaptive_floor):
+            raise ValueError('Interior THex optimization worsened child quality.')
+        for part in np.unique(source.body_ids):
+            selected = source.body_ids == part
+            if not math.isclose(volumes[selected].sum(), arrays['source_tetrahedron_volumes'][selected].sum(), rel_tol=1e-9):
+                raise ValueError('Interior THex optimization changed source part volume.')
+    fractions = None
+    if split_weights is not None:
+        from ..reconstruction.tet_hex_optimization import child_volume_fractions
+        fractions = child_volume_fractions(split_weights)
+    precursor_volume = quality.volume
+    if relaxed is not None and len(relaxed):
+        from ..reconstruction.tet_hex_optimization import jacobian_lower_bounds
+        moved = np.zeros(len(xyz), bool)
+        moved[relaxed] = True
+        affected = np.flatnonzero(np.any(moved[cells], axis=1))
+        precursor_volume = quality.volume.copy()
+        for start in range(0, len(affected), 256):
+            group = affected[start:start+256]
+            if not np.all(jacobian_lower_bounds(xyz[cells[group]]) > 0):
+                raise ValueError('Relaxed Hex8 has no positive full-cell Bernstein certificate.')
+            precursor_volume[group] = kernel._quality(nominal, cells[group], cancel).volume
+        for part in np.unique(source.body_ids):
+            selected = source.body_ids == part
+            if not math.isclose(quality.volume[arrays['part_ids'] == part].sum(), arrays['source_tetrahedron_volumes'][selected].sum(), rel_tol=1e-9):
+                raise ValueError('Relaxed Hex8 change the enclosed source part volume.')
+    kernel._check_child_volumes(controls, t, nominal, cells, precursor_volume, volumes, cancel, fractions=fractions)
     return quality
+
+
+def _physical_baseline(source, arrays, cancel=None):
+    """Evaluate initial Hex coordinates for changed stars, reuse untouched children exactly."""
+    p, t = source.points, source.tetrahedra
+    edges, faces = arrays['source_edges'], arrays['source_faces']
+    n, e, f = len(p), len(edges), len(faces)
+    result = arrays['quality_minimum_scaled_jacobian'].copy()
+    moved = np.any(arrays['points'][:n] != p, axis=1)
+    changed = moved[t].any(axis=1) | np.any(arrays[_WEIGHTS] != .25, axis=1)
+    if len(arrays[_RELAXED]):
+        relaxed = np.zeros(len(arrays['points']), bool)
+        relaxed[arrays[_RELAXED]] = True
+        changed |= relaxed[arrays['hexahedra']].reshape(len(t), 32).any(axis=1)
+    changed = np.flatnonzero(changed)
+    for start in range(0, len(changed), 512):
+        check_cancelled(cancel)
+        parents = changed[start:start+512]
+        ids = (4*parents[:, None]+np.arange(4)).ravel()
+        nodes, local = np.unique(arrays['hexahedra'][ids], return_inverse=True)
+        original = np.empty((len(nodes), 3))
+        splits = np.searchsorted(nodes, [n, n+e, n+e+f])
+        vertices, midpoints, face_points, centers = np.split(nodes, splits)
+        original[:splits[0]] = p[vertices]
+        a, b = edges[midpoints-n].T
+        original[splits[0]:splits[1]] = p[a]+(p[b]-p[a])/2
+        a, b, c = faces[face_points-n-e].T
+        original[splits[1]:splits[2]] = p[a]+((p[b]-p[a])+(p[c]-p[a]))/3
+        coords = p[t[centers-n-e-f]]
+        original[splits[2]:] = coords[:, 0]+np.sum(coords[:, 1:]-coords[:, :1], axis=1)/4
+        result[ids] = kernel._quality(original, local.reshape(-1, 8), cancel).minimum_scaled_jacobian
+    return result
+
+
+def _nonregressing(before, after, floor):
+    # The physical coordinates and summed deficits are evaluated after rounding
+    # the affine construction at the input origin. Keep the exact published count.
+    return (after.min() >= before.min() and np.count_nonzero(after < floor) <= np.count_nonzero(before < floor)
+            and np.linalg.norm(np.maximum(floor-after, 0)) <= np.linalg.norm(np.maximum(floor-before, 0)))
+
+
+def _convert_arrays(source, exterior, floor, adaptive):
+    from ..reconstruction.tet_hex_optimization import child_volume_fractions, improve_cell_centers, improve_control_points
+    from ..reconstruction.tet_hex_relaxation import relax_shared_nodes
+
+    def subdivide(controls, adjust_centers=False):
+        result = kernel.subdivide_tet4(controls, source.tetrahedra, part_ids=source.body_ids,
+                                      boundary_triangles=source.triangles[exterior], boundary_tags=source.face_ids[exterior])
+        arrays = {name: getattr(result, name) for name in _ARRAYS}
+        quality = result.quality
+        if adjust_centers:
+            arrays['points'], quality, weights = improve_cell_centers(controls, source.tetrahedra, result, floor)
+            arrays[_WEIGHTS] = weights
+            kernel._check_child_volumes(controls, source.tetrahedra, arrays['points'], result.hexahedra,
+                                        quality.volume, result.source_tetrahedron_volumes, fractions=child_volume_fractions(weights))
+            eligible = np.zeros(len(arrays['points']), bool)
+            eligible[len(controls):len(arrays['points'])-len(source.tetrahedra)] = True
+            eligible[_tagged_cad_arrays(source, arrays)['cad_quads'].ravel()] = False
+            arrays['points'], quality, arrays[_RELAXED] = relax_shared_nodes(arrays['points'], result.hexahedra, quality, eligible, floor)
+        arrays['boundary_parent_triangles'] = exterior[arrays['boundary_parent_triangles']]
+        arrays.update({'quality_'+name: getattr(quality, name) for name in _QUALITY})
+        return arrays
+
+    if not adaptive:
+        return subdivide(source.points)
+    controls, _ = improve_control_points(source.points, source.tetrahedra, source.triangles, floor)
+    try:
+        arrays = subdivide(controls, adjust_centers=True)
+        baseline = _physical_baseline(source, arrays)
+        after = arrays['quality_minimum_scaled_jacobian']
+        if _nonregressing(baseline, after, floor):
+            original = source.points[source.tetrahedra]
+            arrays['source_tetrahedron_volumes'] = np.linalg.det(np.swapaxes(original[:, 1:]-original[:, :1], 1, 2))/6
+            arrays[_BASELINE] = baseline
+            return arrays
+    except (ValueError, FloatingPointError):
+        # The float64 physical construction can fail at extreme origins even
+        # when the normalized trial succeeded. Retry the canonical construction.
+        pass
+    arrays = subdivide(source.points)
+    arrays[_WEIGHTS] = np.full((len(source.tetrahedra), 4), .25)
+    arrays[_RELAXED] = np.array([], dtype=np.int64)
+    arrays[_BASELINE] = arrays['quality_minimum_scaled_jacobian'].copy()
+    return arrays
 
 
 def _metrics(source, arrays, floor):
@@ -245,6 +406,13 @@ def _metrics(source, arrays, floor):
     if 'cad_quads' in arrays:
         result.update(cad_quads=len(arrays['cad_quads']), cad_faces=len(np.unique(arrays['cad_quad_face_ids'])),
                       internal_cad_quads=len(arrays['cad_quads'])-len(arrays['boundary_quads']))
+    if _BASELINE in arrays:
+        baseline = arrays[_BASELINE]
+        result.update(original_minimum_scaled_jacobian=float(baseline.min()),
+                      original_below_limit=int(np.count_nonzero(baseline < floor)),
+                      moved_split_centers=int(np.any(arrays[_WEIGHTS] != .25, axis=1).sum()),
+                      relaxed_shared_nodes=len(arrays[_RELAXED]),
+                      moved_interior_nodes=int(np.any(arrays['points'][:len(source.points)] != source.points, axis=1).sum()))
     return result
 
 
@@ -259,7 +427,7 @@ def _folder(path):
 
 def _assets(folder, cancel=None):
     manifest = json.loads((folder/'archive.json').read_text(encoding='utf8'))
-    if manifest.get('format') != _FORMAT or manifest.get('version') not in (1, 2):
+    if manifest.get('format') != _FORMAT or manifest.get('version') not in (1, 2, 3):
         raise ValueError('Unsupported Tet-to-Hex package.')
     cad_manifest = json.loads((folder/'source-tet/archive.json').read_text(encoding='utf8'))
     cad_name = cad_manifest.get('source')
@@ -285,7 +453,9 @@ def _read(folder, *, verify, cancel=None):
     source = CadMeshArchive.load(folder/'source-tet', cancel)
     request = json.loads((folder/'request.json').read_text(encoding='utf8'))
     report = json.loads((folder/'report.json').read_text(encoding='utf8'))
-    if request.get('settings') != _settings(request.get('settings', {}).get('minimum_scaled_jacobian')):
+    settings = request.get('settings', {})
+    adaptive = settings.get('algorithm') == _ADAPTIVE
+    if settings != _settings(settings.get('minimum_scaled_jacobian'), adaptive):
         raise ValueError('Unsupported or incomplete Tet-to-Hex conversion settings.')
     UUID(request['mesh_uuid'])
     original_paths = request.get('original_input_paths')
@@ -295,10 +465,13 @@ def _read(folder, *, verify, cancel=None):
     if None in originals or len(originals) != 1 or not originals <= set(original_paths):
         raise ValueError('The original CAD source path is missing or inconsistent.')
     arrays = _load_npz(folder/'hex.npz')
-    if json.loads((folder/'archive.json').read_text(encoding='utf8'))['version'] == 2 and not set(_CAD_ARRAYS) <= arrays.keys():
-        raise ValueError('A version-2 conversion must preserve all tagged CAD faces, including internal interfaces.')
+    version = json.loads((folder/'archive.json').read_text(encoding='utf8'))['version']
+    if version >= 2 and not set(_CAD_ARRAYS) <= arrays.keys():
+        raise ValueError('A conversion must preserve all tagged CAD faces, including internal interfaces.')
+    if (version == 3) != adaptive or adaptive != (_BASELINE in arrays):
+        raise ValueError('The conversion algorithm and stored physical baseline disagree.')
     if verify:
-        _verify_arrays(source.mesh, arrays, cancel)
+        _verify_arrays(source.mesh, arrays, cancel, adaptive_floor=settings['minimum_scaled_jacobian'] if adaptive else None)
     metrics = _metrics(source.mesh, arrays, request['settings']['minimum_scaled_jacobian'])
     if report.get('source_kind') != SOURCE_KIND or report.get('metrics') != metrics:
         raise ValueError('Saved Tet-to-Hex report differs from its physical arrays.')
@@ -445,13 +618,15 @@ def _publish(staged, parent, cancel):
 
 
 def convert_tet4_archive(archive, parent, *, minimum_scaled_jacobian=.1, cancel=None,
-                         existing_subdivision=None):
+                         existing_subdivision=None, adaptive_quality=False):
     """Create a new complete neutral package; the original candidate stays intact.
 
     ``existing_subdivision`` imports and fully verifies a previously computed
     subdivision, so recovered evidence does not require another conversion.
+    With adaptive_quality, interior controls and split nodes of deficient Hex8
+    patches may move. Every original CAD facet and the complete original Tet package remain available.
     """
-    settings = _settings(minimum_scaled_jacobian)
+    settings = _settings(minimum_scaled_jacobian, adaptive_quality)
     parent = Path(parent).expanduser().resolve()
     if not parent.is_dir() or archive.mesh.dimension != 3 or not len(archive.mesh.tetrahedra):
         raise ValueError('Choose an existing output folder and a complete Tet4 candidate.')
@@ -488,30 +663,32 @@ def convert_tet4_archive(archive, parent, *, minimum_scaled_jacobian=.1, cancel=
 def _worker_build(folder, recover):
     archive = CadMeshArchive.load(folder/'source-tet')
     request = json.loads((folder/'request.json').read_text(encoding='utf8'))
-    settings = _settings(request['settings']['minimum_scaled_jacobian'])
+    adaptive = request['settings']['algorithm'] == _ADAPTIVE
+    floor = request['settings']['minimum_scaled_jacobian']
+    settings = _settings(floor, adaptive)
     if request['settings'] != settings:
         raise ValueError('Unsupported conversion settings.')
     source = archive.mesh
     exterior = _source_face_roles(source)
     if recover:
         arrays = _load_npz(folder/'hex.npz')
-        _verify_arrays(source, arrays)
+        if (_BASELINE in arrays) != adaptive:
+            raise ValueError('Recovered arrays must match the requested conversion algorithm.')
+        _verify_arrays(source, arrays, adaptive_floor=floor if adaptive else None)
     else:
-        converted = kernel.subdivide_tet4(source.points, source.tetrahedra, part_ids=source.body_ids,
-                                          boundary_triangles=source.triangles[exterior], boundary_tags=source.face_ids[exterior])
-        arrays = {name: getattr(converted, name) for name in _ARRAYS}
-        arrays['boundary_parent_triangles'] = exterior[arrays['boundary_parent_triangles']]
-        arrays.update({'quality_'+name: getattr(converted.quality, name) for name in _QUALITY})
+        arrays = _convert_arrays(source, exterior, floor, adaptive)
     arrays.update(_tagged_cad_arrays(source, arrays))
     np.savez_compressed(folder/'hex.npz', **arrays)
     original = source.report.get('source_original_path', source.report['source_path'])
     _json(folder/'report.json', {'source_kind': SOURCE_KIND, 'source_original_path': original,
           'metrics': _metrics(source, arrays, settings['minimum_scaled_jacobian']),
-          'scope': 'Linear FE subdivision only; original FE skin preserved, no CAD projection or quality improvement.'})
+          'scope': ('Interior controls, cell centers and shared edge/face nodes optimized against 8 corner and 8 Gauss-point scaled Jacobians. '
+                    'Original CAD-tagged linear FE faces are fixed.' if adaptive else
+                    'Linear FE subdivision only; original FE skin preserved, no CAD projection or quality improvement.')})
     cad_manifest = json.loads((folder/'source-tet/archive.json').read_text(encoding='utf8'))
     files = ['request.json', 'report.json', 'hex.npz', 'source-tet/archive.json',
              'source-tet/report.json', 'source-tet/mesh.npz', 'source-tet/'+cad_manifest['source']]
-    _json(folder/'archive.json', {'format': _FORMAT, 'version': 2,
+    _json(folder/'archive.json', {'format': _FORMAT, 'version': 3 if adaptive else 2,
                                 'sha256': {name: _digest(folder/name) for name in files}})
     return _assets(folder)
 
