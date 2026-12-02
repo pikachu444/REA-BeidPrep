@@ -14,13 +14,26 @@ from importlib import import_module
 import numpy as np
 
 
+class FitBudgetReached(TimeoutError):
+    """Stop fitting while leaving time to check a fully evaluated candidate."""
+
+
 def run(args):
     from caelab_prep.reconstruction.cad.io import read_shape, unique_solids, write_brep
     from caelab_prep.reconstruction.cad.midsurface import _faces
-    from caelab_prep.reconstruction.cad.adaptive_midmesh import AdaptiveMidmesh, NativeMedialOracle
+    from caelab_prep.reconstruction.cad.adaptive_midmesh import AdaptiveMidmesh, MidmeshResult, NativeMedialOracle
     started = time.monotonic()
     last_checkpoint = started
     cache_writer = None
+    fitting = True
+    completed = None
+    stop_reason = None
+    fit_error = None
+    seed_rows = sorted(set(args.seed_row))
+    if any(not np.isfinite(row) or not 0 < row < 1 for row in seed_rows):
+        raise ValueError('Seed rows must be finite and strictly inside the unit chart')
+    if args.fit_seconds is not None and not 0 < args.fit_seconds < args.timeout:
+        raise ValueError('The fit budget must be positive and shorter than the overall timeout')
     folder = Path(args.output)
     folder.mkdir(parents=True, exist_ok=False)
     def save(name, value):
@@ -41,8 +54,10 @@ def run(args):
         if cache_writer is not None and now-last_checkpoint >= 60:
             cache_writer()
             last_checkpoint = now
-        if time.monotonic()-started > args.timeout:
+        if now-started > args.timeout:
             raise TimeoutError('The explicit midmesh run budget was reached')
+        if fitting and args.fit_seconds is not None and now-started >= args.fit_seconds:
+            raise FitBudgetReached('The fitting budget expired')
     write_brep(solid, folder/'source-before.brep')
     oracle = NativeMedialOracle(solid, faces[args.face], groups, check=check, cached_distances=args.cached_distances)
     from caelab_prep.reconstruction.cad.normal_medial import NormalMedialSolver, first_distance_root
@@ -109,6 +124,7 @@ def run(args):
                    'transition_face', 'feature_seeds', 'cached_containment')},
         algorithm=hashlib.sha256((inspect.getsource(run)+'\n'+''.join(inspect.getsource(
             import_module('caelab_prep.reconstruction.cad.'+name)) for name in modules)).encode()).hexdigest())
+    mesh_fingerprint['options']['seed_rows'] = seed_rows
     if args.resume_mesh:
         auxiliary = AdaptiveMeshCheckpoint.restore(mesher, Path(args.resume_mesh)/'mesh-state.npz', mesh_fingerprint)
         if transition is not None:
@@ -124,8 +140,13 @@ def run(args):
     if args.feature_seeds and not args.resume_mesh:
         from caelab_prep.reconstruction.cad.medial_feature_seeds import feature_seed_axes
         (u_parameters, v_parameters), seed_records = feature_seed_axes(oracle, point_function, args.divisions)
+    if seed_rows and not args.resume_mesh:
+        base = np.linspace(0., 1., args.divisions+1) if v_parameters is None else v_parameters
+        v_parameters = np.union1d(base, seed_rows)
+    if args.feature_seeds and not args.resume_mesh:
         save('feature-seeds.json', dict(u=u_parameters.tolist(), v=v_parameters.tolist(), transitions=seed_records))
     def progress(record):
+        nonlocal completed
         value = dict(record, seconds=time.monotonic()-started)
         with (folder/'progress.jsonl').open('a') as stream:
             stream.write(json.dumps(value)+'\n')
@@ -134,12 +155,30 @@ def run(args):
             selected = np.argsort(mesher.current_errors)[-12:][::-1]
             save('worst-patches.json', [dict(error=float(mesher.current_errors[i]),
                 **mesher.audit_records[mesher.current_triangles[i]]) for i in selected])
+        if args.fit_seconds is not None:
+            # Splitting the next round can create vertices before its elements
+            # have been audited. Keep arrays from the same finished round.
+            completed = MidmeshResult(np.array(mesher.uv), np.array(mesher.xyz),
+                np.array(mesher.current_triangles, dtype=np.int64), np.array(mesher.thickness),
+                mesher.current_errors.copy(), record['failed'] == 0, [dict(r) for r in mesher.history])
         save_work()
     try:
         result = mesher.generate(divisions=args.divisions, max_rounds=args.rounds,
                                 max_triangles=args.max_triangles, progress=progress,
                                 u_parameters=u_parameters, v_parameters=v_parameters)
+    except FitBudgetReached:
+        if completed is None:
+            raise
+        result = completed
+        stop_reason = 'fit_time_budget'
+    except ValueError as exc:
+        if completed is None or not str(exc).startswith('Medial point at source chart '):
+            raise
+        result = completed
+        stop_reason = 'medial_point_failure'
+        fit_error = str(exc)
     finally:
+        fitting = False
         save_work()
     coefficients = mesher.coefficients(result) if args.cubic_patches else None
     np.savez_compressed(folder/'midmesh.npz', parameters=result.parameters, points=result.points,
@@ -150,6 +189,10 @@ def run(args):
                   triangles=len(result.triangles), maximum_interpolation_error=float(result.errors.max()),
                   history=result.history, representation='cubic_C0_patches' if args.cubic_patches else 'linear_triangles',
                   distance_representation='original_surface_pcurves' if args.parametric_boundaries else 'original_native_brep')
+    if stop_reason:
+        report.update(stop_reason=stop_reason, last_fully_audited_round=result.history[-1]['round'])
+    if fit_error:
+        report['fit_error'] = fit_error
     tris = result.triangles
     uv = result.parameters[tris]
     uv_area = np.cross(uv[:, 1]-uv[:, 0], uv[:, 2]-uv[:, 0])/2
@@ -305,4 +348,8 @@ if __name__ == '__main__':
     parser.add_argument('--resume-mesh', help='Folder containing a compatible mesh-state.npz')
     parser.add_argument('--transition-face', type=int)
     parser.add_argument('--feature-seeds', action='store_true')
+    parser.add_argument('--seed-row', action='append', type=float, default=[],
+                        help='Add an interior chart t row at a measured transition (repeatable)')
+    parser.add_argument('--fit-seconds', type=float,
+                        help='Reserve time for BREP export and verification by ending refinement early')
     run(parser.parse_args())
