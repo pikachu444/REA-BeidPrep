@@ -93,6 +93,12 @@ def generate_adaptive_hybrid_hex(source, output_dir, *, length_unit, core_size,
                 row.update(status="rejected", reason=str(error))
             finally:
                 row["seconds"] = round(monotonic() - start, 4)
+            if name == "hxt" and best is None:
+                # Preserve both original candidate budgets. Use only their remaining
+                # time for a fresh CAD surface and intermediate interior lattice.
+                methods.append(("thin_wall", generate_hybrid_hex_core,
+                                dict(core_size=core_size, boundary_size=boundary_size,
+                                     adaptive_core=True, thin_wall_retry=True, allow_tet_fallback=False)))
         if cancel_event is not None and cancel_event.is_set():
             raise PrepError("cancelled", "Hybrid meshing was cancelled.")
         check_active()

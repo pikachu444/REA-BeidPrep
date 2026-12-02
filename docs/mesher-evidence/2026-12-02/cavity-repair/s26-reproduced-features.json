@@ -1,0 +1,130 @@
+{
+  "CAD_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389",
+  "mesh_sha256": "d9505679ba57b106e057a280bc878c5bf8c8234a7f203046aca694ff6eaa8a21",
+  "Gmsh": "4.15.2",
+  "length_unit": "mm",
+  "exported_dim_entity_counts": [
+    0,
+    0,
+    38,
+    1
+  ],
+  "original_solid_entities": [
+    71,
+    107,
+    38,
+    1
+  ],
+  "curve_sampling_nodes_per_turn": 24,
+  "vertices": {
+    "count": 71,
+    "median": 0.0,
+    "p99": 0.0,
+    "maximum": 0.0,
+    "distinct_node_matches": 71,
+    "within_tolerance": 71
+  },
+  "curves": {
+    "nonempty_curves": 107,
+    "empty_curves": [],
+    "segments": 733,
+    "matching_mesh_edges": 733,
+    "matching_adjacent_faces": 733,
+    "endpoint_matching_tolerance": 1e-06,
+    "endpoint_distance": {
+      "count": 1466,
+      "median": 0.0,
+      "p99": 5.684341886080802e-14,
+      "maximum": 5.728578676879116e-14
+    },
+    "chord_midpoint_error": {
+      "count": 733,
+      "median": 0.05281747755895363,
+      "p99": 0.2319478052135175,
+      "maximum": 0.23194780521352606
+    },
+    "first_missing_segments": []
+  },
+  "saved_surface": {
+    "support": {
+      "surface_nodes": {
+        "count": 4156,
+        "median": 0.0,
+        "p99": 3.7320861138646285e-06,
+        "maximum": 7.624376361893254e-05,
+        "worst_face": 16
+      },
+      "centroids": {
+        "count": 6786,
+        "median": 0.02517218823905206,
+        "p99": 0.15463187950418864,
+        "maximum": 0.2358043302604376,
+        "worst_face": 37
+      },
+      "edge_midpoints": {
+        "count": 10912,
+        "median": 2.654205425729739e-09,
+        "p99": 0.1983886757963674,
+        "maximum": 0.3229733740672767,
+        "worst_face": 37
+      }
+    },
+    "trimmed_peak_sample": {
+      "surface_nodes": {
+        "distance": 6.355287432313019e-14,
+        "support_distance": 6.355287432313019e-14,
+        "cad_face": 1,
+        "cad_type": "Cylinder",
+        "mesh_coordinate": [
+          191.9178559144673,
+          50.89200870025701,
+          35.79575325958129
+        ],
+        "cad_coordinate": [
+          191.91785591446725,
+          50.89200870025704,
+          35.79575325958129
+        ]
+      },
+      "centroids": {
+        "distance": 0.2358043302604376,
+        "support_distance": 0.2358043302604376,
+        "cad_face": 37,
+        "cad_type": "Cylinder",
+        "mesh_coordinate": [
+          81.20549101687864,
+          49.464510879346534,
+          56.46124530298397
+        ],
+        "cad_coordinate": [
+          80.97736894762191,
+          49.40481160223531,
+          56.46124530298397
+        ]
+      },
+      "edge_midpoints": {
+        "distance": 0.3229733740672767,
+        "support_distance": 0.3229733740672767,
+        "cad_face": 37,
+        "cad_type": "Cylinder",
+        "mesh_coordinate": [
+          101.47311320696323,
+          28.57434062374181,
+          70.69208966832457
+        ],
+        "cad_coordinate": [
+          101.38031558836923,
+          28.26498580748759,
+          70.69208966832457
+        ]
+      }
+    }
+  },
+  "hex_core": {
+    "inside_centers": 298,
+    "cells": 298,
+    "minimum_distance_to_trimmed_CAD": 6.89006080744196,
+    "maximum_cube_radius": 6.739895651780409,
+    "minimum_clearance_beyond_cube_radius": 0.1501651556615693
+  }
+}

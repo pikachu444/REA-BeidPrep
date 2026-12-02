@@ -2,7 +2,7 @@
   {
     "status": "mixed",
     "method": "cartesian",
-    "seconds": 48.13545259600005,
+    "seconds": 43.15949822599987,
     "source_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389",
     "mesh_sha256": "d9505679ba57b106e057a280bc878c5bf8c8234a7f203046aca694ff6eaa8a21",
     "elements": {
@@ -29,7 +29,7 @@
       "method": "Netgen",
       "discrete_entities": true,
       "iterations": 1,
-      "seconds": 2.0520943280000665,
+      "seconds": 2.0147168849998707,
       "after_tets": 18892
     },
     "face_audit": {
@@ -41,7 +41,7 @@
   {
     "status": "mixed",
     "method": "cartesian",
-    "seconds": 46.74863334700012,
+    "seconds": 60.89539419899984,
     "source_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389",
     "mesh_sha256": "d9505679ba57b106e057a280bc878c5bf8c8234a7f203046aca694ff6eaa8a21",
     "elements": {
@@ -68,7 +68,7 @@
       "method": "Netgen",
       "discrete_entities": true,
       "iterations": 1,
-      "seconds": 1.7319619909999346,
+      "seconds": 2.1147707360000823,
       "after_tets": 18892
     },
     "face_audit": {
@@ -80,7 +80,7 @@
   {
     "status": "mixed",
     "method": "cartesian",
-    "seconds": 44.800612093999916,
+    "seconds": 48.575960390999626,
     "source_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389",
     "mesh_sha256": "d9505679ba57b106e057a280bc878c5bf8c8234a7f203046aca694ff6eaa8a21",
     "elements": {
@@ -107,7 +107,7 @@
       "method": "Netgen",
       "discrete_entities": true,
       "iterations": 1,
-      "seconds": 1.675446657000066,
+      "seconds": 2.038192009999875,
       "after_tets": 18892
     },
     "face_audit": {

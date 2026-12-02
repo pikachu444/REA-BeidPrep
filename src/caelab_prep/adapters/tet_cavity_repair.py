@@ -63,17 +63,28 @@ def repair_tet_stars(mesh, minimum_sj, minimum_sicn):
     cells = np.searchsorted(ids, flat).reshape(-1, 4)
     floors = np.array((minimum_sj, minimum_sicn))
     bad = []
+    severity = []
+    weights = np.where(floors > 0, floors, 1.)
     for first in range(0, len(cells), 16384):
         values = tet_quality(xyz[cells[first:first + 16384]])
-        bad.extend((first + np.flatnonzero(np.any((values < floors) | (values <= 0), axis=1))).tolist())
+        deficient = np.flatnonzero(np.any((values < floors) | (values <= 0), axis=1))
+        bad.extend(first + deficient)
+        severity.extend((values[deficient] / weights).min(axis=1))
     stats = {"below_before": len(bad), "stars_tried": 0, "nodes_relocated": 0}
     if not bad:
         return stats
     interior, _, _ = mesh.getNodes(3, -1)
     free = np.intersect1d(np.unique(cells[bad]), np.searchsorted(ids, interior))
-    # Index just the vertices eligible for a bounded local retry.
-    for node in free[:32]:
-        incident = cells[np.any(cells == node, axis=1)]
+    if len(free) > 32:
+        # Give the worst deficient stars priority independently of mesh numbering.
+        rank = np.full(len(ids), np.inf)
+        for corner in range(4):
+            np.minimum.at(rank, cells[bad, corner], severity)
+        x, y, z = xyz[free].T
+        free = free[np.lexsort((z, y, x, rank[free]))[:32]]
+    nearby = cells[np.isin(cells, free).any(axis=1)]
+    for node in free:
+        incident = nearby[np.any(nearby == node, axis=1)]
         patch = xyz[incident]
         if np.all(tet_quality(patch) > floors):
             continue

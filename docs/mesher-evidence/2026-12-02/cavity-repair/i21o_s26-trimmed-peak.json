@@ -1,0 +1,38 @@
+{
+  "model": "i21o_s26",
+  "source": "MSH FE coordinates versus Gmsh OpenCASCADE closest distance to trimmed faces",
+  "measurements": {
+    "saved24_centroids": {
+      "OCCT_trimmed_distance_mm": 0.2358043302604376,
+      "closest_parametric_support_mm": 0.2358043302604376,
+      "CAD_face": 37,
+      "CAD_surface": "Cylinder",
+      "FE_xyz_mm": [
+        81.20549101687864,
+        49.464510879346534,
+        56.46124530298397
+      ],
+      "CAD_xyz_mm": [
+        80.97736894762191,
+        49.40481160223531,
+        56.46124530298397
+      ]
+    },
+    "saved24_edge_midpoints": {
+      "OCCT_trimmed_distance_mm": 0.3229733740672767,
+      "closest_parametric_support_mm": 0.3229733740672767,
+      "CAD_face": 37,
+      "CAD_surface": "Cylinder",
+      "FE_xyz_mm": [
+        101.47311320696323,
+        28.57434062374181,
+        70.69208966832457
+      ],
+      "CAD_xyz_mm": [
+        101.38031558836923,
+        28.26498580748759,
+        70.69208966832457
+      ]
+    }
+  }
+}

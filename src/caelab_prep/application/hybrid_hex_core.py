@@ -215,7 +215,8 @@ def _native_mesh(raw, identifier, unit, assets, *, assembly):
 def generate_hybrid_hex_core(source, output_dir, *, length_unit, core_size,
                              boundary_size=None, safety_margin=0., min_scaled_jacobian=.025,
                              min_tet_sicn=.08, relative_volume_tolerance=.03,
-                             allow_tet_fallback=False, adaptive_core=False, cancel_event=None, timeout=120.):
+                             allow_tet_fallback=False, adaptive_core=False, cancel_event=None, timeout=120.,
+                             thin_wall_retry=False):
     """Mesh a single closed STEP or BREP solid. Sizes use the normalized coordinate unit.
 
     STEP coordinates are normalized to mm. BREP coordinates require a declaration.
@@ -227,7 +228,7 @@ def generate_hybrid_hex_core(source, output_dir, *, length_unit, core_size,
         core_size=core_size, boundary_size=boundary_size, safety_margin=safety_margin,
         min_scaled_jacobian=min_scaled_jacobian, min_tet_sicn=min_tet_sicn,
         relative_volume_tolerance=relative_volume_tolerance, allow_tet_fallback=allow_tet_fallback,
-        adaptive_core=adaptive_core, cancel_event=cancel_event, timeout=timeout)
+        adaptive_core=adaptive_core, cancel_event=cancel_event, timeout=timeout, thin_wall_retry=thin_wall_retry)
     return HybridHexCoreCandidate(native, folder / "mesh.msh", folder / "report.json", report["quality"],
                                   report["face_audit"], report["core_audit"], report["cad_volume"],
                                   report["mesh_volume"], report["backend_version"], report["fallback_reason"])
@@ -237,7 +238,7 @@ def generate_hybrid_hex_core(source, output_dir, *, length_unit, core_size,
 def _generate(source, output_dir, *, assembly, length_unit, core_size,
               boundary_size, safety_margin, min_scaled_jacobian, min_tet_sicn,
               relative_volume_tolerance, allow_tet_fallback, adaptive_core, cancel_event, timeout,
-              interface_policy="conformal"):
+              interface_policy="conformal", thin_wall_retry=False):
     source = Path(source).expanduser().resolve()
     if source.suffix.lower() not in (".step", ".stp", ".brep", ".brp") or not source.is_file():
         raise PrepError("invalid_hybrid_source", "Choose a readable STEP or BREP solid.")
@@ -258,6 +259,8 @@ def _generate(source, output_dir, *, assembly, length_unit, core_size,
         raise PrepError("invalid_hybrid_request", "Core size, boundary size and timeout must be positive.")
     if max(min_scaled_jacobian, min_tet_sicn, relative_volume_tolerance) > 1:
         raise PrepError("invalid_hybrid_request", "Quality floors and relative volume tolerance must be at most one.")
+    if type(thin_wall_retry) is not bool or (thin_wall_retry and (assembly or not adaptive_core or safety_margin > 0)):
+        raise PrepError("invalid_hybrid_request", "The thin-wall retry requires a single adaptive solid with automatic clearance.")
     if type(adaptive_core) is not bool:
         raise PrepError("invalid_hybrid_request", "Adaptive core requires a boolean setting.")
     if type(allow_tet_fallback) is not bool:
@@ -265,6 +268,8 @@ def _generate(source, output_dir, *, assembly, length_unit, core_size,
     if interface_policy not in {"conformal", "independent"}:
         raise PrepError("invalid_hybrid_request", "Choose conformal or independent assembly interfaces.")
     request = {**numbers, "length_unit": unit, "allow_tet_fallback": allow_tet_fallback, "adaptive_core": adaptive_core, "assembly": assembly}
+    if thin_wall_retry:
+        request["thin_wall_retry"] = True
     if assembly:
         request["interface_policy"] = interface_policy
     output_dir = Path(output_dir).expanduser().resolve()

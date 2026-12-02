@@ -1,6 +1,8 @@
 """Rigid-motion, original CAD ownership and mixed-fill retry regressions."""
 import json
 
+import numpy as np
+
 import pytest
 
 from caelab_prep.adapters import hybrid_hex_core_worker as worker
@@ -125,3 +127,30 @@ def test_dialog_default_generates_real_mixed_candidate_in_worker(tmp_path):
     chosen = candidate.core_audit['method_selection']
     assert chosen['selected'] in {'cartesian', 'hxt'}
     assert any(a['method'] == 'cartesian' and a['status'] == 'mixed' for a in chosen['attempts'])
+
+
+def test_thin_wall_column_screen_preserves_admissible_points_with_nested_shell():
+    from itertools import product
+    from caelab_prep.adapters.hybrid_lattice_columns import interior_lattice_cells
+    from caelab_prep.adapters.hybrid_hex_core_geometry import CORNERS, HEX_FACES
+
+    nodes, skin = {}, []
+    for part, (lo, hi) in enumerate(((-2., 2.), (-.7, .7))):
+        start = 8 * part
+        nodes.update({start+i: tuple(lo+(hi-lo)*v for v in corner) for i, corner in enumerate(CORNERS)})
+        for indices in HEX_FACES:
+            a, b, c, d = (start+i for i in indices)
+            skin.extend([(a, b, c), (a, c, d)])
+    pitch, clearance = .45, .1
+    dimensions = (14, 13, 12)
+    origin = np.array((-2.9, -2.76, -2.61))
+    eligible = set(interior_lattice_cells(skin, nodes, origin, dimensions, pitch, clearance))
+    for index in product(*(range(n) for n in dimensions)):
+        center = origin + (np.array(index)+.5)*pitch
+        dx = np.abs(center)
+        if max(dx) < 2.-clearance and np.linalg.norm(np.maximum(dx-.7, 0.)) > clearance:
+            assert index in eligible
+    # The cavity and unambiguous exterior columns are pruned.
+    assert len(eligible) < np.prod(dimensions) * .6
+    hollow = [pos for pos in eligible if max(abs(origin+(np.array(pos)+.5)*pitch)) < .5]
+    assert not hollow

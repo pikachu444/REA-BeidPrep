@@ -1,0 +1,226 @@
+[
+  {
+    "original": {
+      "model": "001-framework_mainboard_bottom_cover_right",
+      "original": "001-framework_mainboard_bottom_cover_right.step",
+      "sha256": "aa0f773ba0454f82c2b3abc267ed63aa260edfce2e5f333dd982c8fc9af3949e",
+      "core_size": 16.5015392494102,
+      "boundary_size": 9.90092354964612,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (377, 367, 372, 1258, 4808, 364, 375, 378) | Standard transition cannot meet cell quality at native hex (941, 70, 2875, 2540, 942, 2927, 2753, 944) | Standard transition cannot meet cell quality at native hex (2875, 982, 70, 3298, 985, 983, 3323, 3093) | Standard transition cannot meet cell quality at native hex (12850, 12655, 12656, 12657, 12914, 2198, 626, 633)",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5103
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (377, 367, 372, 1258, 4808, 364, 375, 378) | Standard transition cannot meet cell quality at native hex (941, 70, 2875, 2540, 942, 2927, 2753, 944) | Standard transition cannot meet cell quality at native hex (2875, 982, 70, 3298, 985, 983, 3323, 3093) | Standard transition cannot meet cell quality at native hex (12850, 12655, 12656, 12657, 12914, 2198, 626, 633)",
+          "seconds": 14.8509
+        }
+      ],
+      "seconds": 73.824
+    },
+    "changed": {
+      "model": "001-framework_mainboard_bottom_cover_right",
+      "original": "001-framework_mainboard_bottom_cover_right.step",
+      "sha256": "aa0f773ba0454f82c2b3abc267ed63aa260edfce2e5f333dd982c8fc9af3949e",
+      "core_size": 16.5015392494102,
+      "boundary_size": 9.90092354964612,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (377, 367, 372, 1258, 4808, 364, 375, 378) | Standard transition cannot meet cell quality at native hex (941, 70, 2875, 2540, 942, 2927, 2753, 944) | Standard transition cannot meet cell quality at native hex (2875, 982, 70, 3298, 985, 983, 3323, 3093) | Standard transition cannot meet cell quality at native hex (12850, 12655, 12656, 12657, 12914, 2198, 626, 633) | thin_wall: Hybrid meshing exceeded its worker time limit.",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5135
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (377, 367, 372, 1258, 4808, 364, 375, 378) | Standard transition cannot meet cell quality at native hex (941, 70, 2875, 2540, 942, 2927, 2753, 944) | Standard transition cannot meet cell quality at native hex (2875, 982, 70, 3298, 985, 983, 3323, 3093) | Standard transition cannot meet cell quality at native hex (12850, 12655, 12656, 12657, 12914, 2198, 626, 633)",
+          "seconds": 13.9337
+        },
+        {
+          "method": "thin_wall",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 44.5649
+        }
+      ],
+      "seconds": 117.632
+    }
+  },
+  {
+    "original": {
+      "model": "003-oomwoo_dust_bin",
+      "original": "003-oomwoo_dust_bin.step",
+      "sha256": "560af6f6f59093afd661523c69440d6d23d5fa0b682a6cbd727bbd0a5d3273b5",
+      "core_size": 19.6143123160536,
+      "boundary_size": 11.76858738963216,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (1145, 67, 1119, 1150, 1888, 970, 2772, 2796) | Standard transition cannot meet cell quality at native hex (20, 11, 3063, 3024, 44, 62, 1129, 1107) | Standard transition cannot meet cell quality at native hex (283, 1605, 6387, 6246, 3148, 2694, 1504, 220) | Standard transition cannot meet cell quality at native hex (33, 6261, 180, 34, 25, 24, 988, 987)",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5614
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (1145, 67, 1119, 1150, 1888, 970, 2772, 2796) | Standard transition cannot meet cell quality at native hex (20, 11, 3063, 3024, 44, 62, 1129, 1107) | Standard transition cannot meet cell quality at native hex (283, 1605, 6387, 6246, 3148, 2694, 1504, 220) | Standard transition cannot meet cell quality at native hex (33, 6261, 180, 34, 25, 24, 988, 987)",
+          "seconds": 21.5512
+        }
+      ],
+      "seconds": 80.828
+    },
+    "changed": {
+      "model": "003-oomwoo_dust_bin",
+      "original": "003-oomwoo_dust_bin.step",
+      "sha256": "560af6f6f59093afd661523c69440d6d23d5fa0b682a6cbd727bbd0a5d3273b5",
+      "core_size": 19.6143123160536,
+      "boundary_size": 11.76858738963216,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (1145, 67, 1119, 1150, 1888, 970, 2772, 2796) | Standard transition cannot meet cell quality at native hex (20, 11, 3063, 3024, 44, 62, 1129, 1107) | Standard transition cannot meet cell quality at native hex (283, 1605, 6387, 6246, 3148, 2694, 1504, 220) | Standard transition cannot meet cell quality at native hex (4053, 4054, 4020, 4021, 1026, 4060, 4025, 1021) | thin_wall: Hybrid meshing exceeded its worker time limit.",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5498
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (1145, 67, 1119, 1150, 1888, 970, 2772, 2796) | Standard transition cannot meet cell quality at native hex (20, 11, 3063, 3024, 44, 62, 1129, 1107) | Standard transition cannot meet cell quality at native hex (283, 1605, 6387, 6246, 3148, 2694, 1504, 220) | Standard transition cannot meet cell quality at native hex (4053, 4054, 4020, 4021, 1026, 4060, 4025, 1021)",
+          "seconds": 21.5036
+        },
+        {
+          "method": "thin_wall",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 36.9805
+        }
+      ],
+      "seconds": 117.98
+    }
+  },
+  {
+    "original": {
+      "model": "005-radial_16_crankcase",
+      "original": "005-radial_16_crankcase.brep",
+      "sha256": "bc05d677af46b84982109f6f940d5dca00d4d6addce7a76139bf4ba673540d1d",
+      "core_size": 42.96784124541898,
+      "boundary_size": 25.780704747251388,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid worker did not produce a readable report. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3699, 19, 248, 762, 1083, 21, 247, 5029) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 64 surface 106 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid worker did not produce a readable report.",
+          "seconds": 7.5877
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3699, 19, 248, 762, 1083, 21, 247, 5029) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 64 surface 106 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+          "seconds": 3.5023
+        }
+      ],
+      "seconds": 11.128
+    },
+    "changed": {
+      "model": "005-radial_16_crankcase",
+      "original": "005-radial_16_crankcase.brep",
+      "sha256": "bc05d677af46b84982109f6f940d5dca00d4d6addce7a76139bf4ba673540d1d",
+      "core_size": 42.96784124541898,
+      "boundary_size": 25.780704747251388,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid worker did not produce a readable report. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3699, 19, 248, 762, 1083, 21, 247, 5029) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 64 surface 106 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | thin_wall: Hybrid meshing exceeded its worker time limit.",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid worker did not produce a readable report.",
+          "seconds": 7.3006
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3699, 19, 248, 762, 1083, 21, 247, 5029) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 64 surface 106 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+          "seconds": 3.0957
+        },
+        {
+          "method": "thin_wall",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 106.6288
+        }
+      ],
+      "seconds": 117.065
+    }
+  },
+  {
+    "original": {
+      "model": "007-v6_cylinder_head",
+      "original": "007-v6_cylinder_head.step",
+      "sha256": "96c508e1d9b1f9c37ff5d4adb02b345eed66128f96ff9bdf680f0a7343f53e09",
+      "core_size": 45.29651560007486,
+      "boundary_size": 27.177909360044918,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid worker did not produce a readable report. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (95, 832, 3309, 518, 99, 833, 3325, 3326) | Standard transition cannot meet cell quality at native hex (1599, 1583, 901, 902, 432, 431, 428, 427) | Standard transition cannot meet cell quality at native hex (8246, 8245, 8247, 8248, 13, 14, 1162, 8497) | Standard transition cannot meet cell quality at native hex (315, 10475, 1349, 7, 1394, 10477, 306, 317)",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid worker did not produce a readable report.",
+          "seconds": 4.6469
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (95, 832, 3309, 518, 99, 833, 3325, 3326) | Standard transition cannot meet cell quality at native hex (1599, 1583, 901, 902, 432, 431, 428, 427) | Standard transition cannot meet cell quality at native hex (8246, 8245, 8247, 8248, 13, 14, 1162, 8497) | Standard transition cannot meet cell quality at native hex (315, 10475, 1349, 7, 1394, 10477, 306, 317)",
+          "seconds": 17.8867
+        }
+      ],
+      "seconds": 22.84
+    },
+    "changed": {
+      "model": "007-v6_cylinder_head",
+      "original": "007-v6_cylinder_head.step",
+      "sha256": "96c508e1d9b1f9c37ff5d4adb02b345eed66128f96ff9bdf680f0a7343f53e09",
+      "core_size": 45.29651560007486,
+      "boundary_size": 27.177909360044918,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid worker did not produce a readable report. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (258, 6025, 389, 2057, 2421, 343, 390, 2214) | Standard transition cannot meet cell quality at native hex (4231, 952, 953, 4208, 4209, 85, 89, 4210) | Standard transition cannot meet cell quality at native hex (355, 356, 4594, 4579, 1342, 1347, 4595, 4620) | Standard transition cannot meet cell quality at native hex (712, 1280, 103, 5498, 5583, 1279, 104, 5517) | thin_wall: Hybrid meshing exceeded its worker time limit.",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid worker did not produce a readable report.",
+          "seconds": 3.8728
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (258, 6025, 389, 2057, 2421, 343, 390, 2214) | Standard transition cannot meet cell quality at native hex (4231, 952, 953, 4208, 4209, 85, 89, 4210) | Standard transition cannot meet cell quality at native hex (355, 356, 4594, 4579, 1342, 1347, 4595, 4620) | Standard transition cannot meet cell quality at native hex (712, 1280, 103, 5498, 5583, 1279, 104, 5517)",
+          "seconds": 14.4036
+        },
+        {
+          "method": "thin_wall",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 98.7526
+        }
+      ],
+      "seconds": 117.339
+    }
+  }
+]

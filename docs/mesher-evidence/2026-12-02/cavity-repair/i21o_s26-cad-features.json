@@ -1,0 +1,73 @@
+{
+  "exported_dim_entity_counts": [
+    0,
+    0,
+    38,
+    1
+  ],
+  "source_solid_entities": [
+    71,
+    107,
+    38,
+    1
+  ],
+  "CAD_vertices_to_exported_surface_nodes": {
+    "count": 71,
+    "median_mm": 0.0,
+    "p99_mm": 0.0,
+    "maximum_mm": 0.0
+  },
+  "distinct_matched_vertex_nodes": 71,
+  "curve_comparison_against_fresh_CAD_1D": {
+    "nonempty_curves": 107,
+    "degenerate_or_empty_curve_ids": [],
+    "segments": 733,
+    "exact_mesh_edges": 733,
+    "correct_adjacent_faces": 733,
+    "endpoint_to_saved_node": {
+      "count": 1466,
+      "median_mm": 0.0,
+      "p99_mm": 5.684341886080802e-14,
+      "maximum_mm": 5.728578676879116e-14
+    },
+    "midpoint_to_analytic_curve": {
+      "count": 733,
+      "median_mm": 0.05281747755895363,
+      "p99_mm": 0.2319478052135175,
+      "maximum_mm": 0.23194780521352606
+    },
+    "missing_first8": []
+  },
+  "exported_surface_error": {
+    "surface_nodes": {
+      "count": 4156,
+      "median_mm": 0.0,
+      "p99_mm": 3.7320861138646285e-06,
+      "maximum_mm": 7.624376361893254e-05,
+      "worst_face": 16
+    },
+    "centroids": {
+      "count": 6786,
+      "median_mm": 0.02517218823905206,
+      "p99_mm": 0.15463187950418864,
+      "maximum_mm": 0.2358043302604376,
+      "worst_face": 37
+    },
+    "edge_midpoints": {
+      "count": 10912,
+      "median_mm": 2.654205425729739e-09,
+      "p99_mm": 0.1983886757963674,
+      "maximum_mm": 0.3229733740672767,
+      "worst_face": 37
+    }
+  },
+  "hex_core_geometry": {
+    "inside_centers": 298,
+    "all_cells": 298,
+    "minimum_distance_to_trimmed_face_mm": 6.89006080744196,
+    "maximum_corner_radius_mm": 6.739895651780409,
+    "minimum_clearance_beyond_actual_cube_radius_mm": 0.1501651556615693
+  },
+  "mesh_sha256": "d9505679ba57b106e057a280bc878c5bf8c8234a7f203046aca694ff6eaa8a21",
+  "cad_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389"
+}

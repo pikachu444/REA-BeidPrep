@@ -1,0 +1,82 @@
+[
+  {
+    "base_scale": 1,
+    "local_factor": 0.5,
+    "problem_cells": 85,
+    "tet": {
+      "count": 49192,
+      "min_sicn": 0.021100798179108246,
+      "min_sj": 0.01134778968290084,
+      "below": 11
+    },
+    "quad": {
+      "count": 6748,
+      "min_sicn": -0.02733691000813506,
+      "min_sj": -0.01015253407508964,
+      "below": 3
+    },
+    "status": "rejected",
+    "reason": "Standard transition cannot meet cell quality at native hex (1680, 1681, 24433, 1612, 24678, 24809, 23423, 23308)",
+    "seconds": 28.862811813999997
+  },
+  {
+    "base_scale": 1,
+    "local_factor": 0.28,
+    "problem_cells": 85,
+    "tet": {
+      "count": 49956,
+      "min_sicn": 0.023142525790504864,
+      "min_sj": 0.015146866557481542,
+      "below": 8
+    },
+    "quad": {
+      "count": 6830,
+      "min_sicn": -0.9939719937244974,
+      "min_sj": -0.013704996371915985,
+      "below": 5
+    },
+    "status": "rejected",
+    "reason": "Standard transition cannot meet cell quality at native hex (18005, 1984, 1872, 18140, 1339, 175, 17768, 1340)",
+    "seconds": 29.616364356000076
+  },
+  {
+    "base_scale": 0.8,
+    "local_factor": 0.5,
+    "problem_cells": 69,
+    "tet": {
+      "count": 45666,
+      "min_sicn": 0.014568766873882814,
+      "min_sj": 0.009289191346448594,
+      "below": 8
+    },
+    "quad": {
+      "count": 6093,
+      "min_sicn": -0.38648935851358635,
+      "min_sj": -0.026714353375781656,
+      "below": 2
+    },
+    "status": "rejected",
+    "reason": "Standard transition cannot meet cell quality at native hex (30844, 24463, 2670, 3439, 3414, 4417, 4412, 4051)",
+    "seconds": 24.408068589000095
+  },
+  {
+    "base_scale": 0.8,
+    "local_factor": 0.28,
+    "problem_cells": 69,
+    "tet": {
+      "count": 46457,
+      "min_sicn": 0.01851116142240938,
+      "min_sj": 0.012226508092266414,
+      "below": 8
+    },
+    "quad": {
+      "count": 6118,
+      "min_sicn": -0.9941294157109839,
+      "min_sj": -0.3430187198963162,
+      "below": 2
+    },
+    "status": "rejected",
+    "reason": "Standard transition cannot meet cell quality at native hex (919, 955, 13487, 12152, 920, 956, 13205, 11853)",
+    "seconds": 21.94525187499994
+  }
+]

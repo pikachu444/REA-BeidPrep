@@ -1,0 +1,137 @@
+[
+  {
+    "status": "mixed",
+    "method": "thin_wall",
+    "seconds": 115.55407332799996,
+    "source_sha256": "eecb20fa79b3e906fdb6fbe57cdb990f0b622ac75f4c911833f588ae95b4fb8c",
+    "mesh_sha256": "0959c3607576185b7cd783ff8082366212afc897f1e70db4323f2447ebd82c38",
+    "elements": {
+      "tet4": 71188,
+      "hex8": 14,
+      "pyramid5": 46
+    },
+    "hex_fraction": 0.0275420195096213,
+    "min_sj": 0.04407407930501868,
+    "min_tet_sicn": 0.19317411945780577,
+    "cad_volume_error": 0.0003223228689961388,
+    "sdk_reopened": true,
+    "reader_count": 71248,
+    "repair": {
+      "applied": true,
+      "before_tets": 72745,
+      "before_minimum_scaled_jacobian": 0.00837600640853383,
+      "before_minimum_sicn": 0.07186293239804524,
+      "interior_star_repair": {
+        "below_before": 0,
+        "stars_tried": 0,
+        "nodes_relocated": 0
+      },
+      "method": "Netgen",
+      "discrete_entities": true,
+      "iterations": 1,
+      "seconds": 6.650190709000071,
+      "after_tets": 71188
+    },
+    "face_audit": {
+      "external_triangle_faces": 32796,
+      "hex_pyramid_faces": 46,
+      "pyramid_tet_faces": 184
+    },
+    "cad_surface_sampling": {
+      "curvature_nodes_per_turn": 12,
+      "sample_count": 131184,
+      "maximum_distance": 0.5161306971979951,
+      "worst_cad_face": 26
+    }
+  },
+  {
+    "status": "mixed",
+    "method": "thin_wall",
+    "seconds": 106.07561034299988,
+    "source_sha256": "eecb20fa79b3e906fdb6fbe57cdb990f0b622ac75f4c911833f588ae95b4fb8c",
+    "mesh_sha256": "0959c3607576185b7cd783ff8082366212afc897f1e70db4323f2447ebd82c38",
+    "elements": {
+      "tet4": 71188,
+      "hex8": 14,
+      "pyramid5": 46
+    },
+    "hex_fraction": 0.0275420195096213,
+    "min_sj": 0.04407407930501868,
+    "min_tet_sicn": 0.19317411945780577,
+    "cad_volume_error": 0.0003223228689961388,
+    "sdk_reopened": true,
+    "reader_count": 71248,
+    "repair": {
+      "applied": true,
+      "before_tets": 72745,
+      "before_minimum_scaled_jacobian": 0.00837600640853383,
+      "before_minimum_sicn": 0.07186293239804524,
+      "interior_star_repair": {
+        "below_before": 0,
+        "stars_tried": 0,
+        "nodes_relocated": 0
+      },
+      "method": "Netgen",
+      "discrete_entities": true,
+      "iterations": 1,
+      "seconds": 7.0046221139996305,
+      "after_tets": 71188
+    },
+    "face_audit": {
+      "external_triangle_faces": 32796,
+      "hex_pyramid_faces": 46,
+      "pyramid_tet_faces": 184
+    },
+    "cad_surface_sampling": {
+      "curvature_nodes_per_turn": 12,
+      "sample_count": 131184,
+      "maximum_distance": 0.5161306971979951,
+      "worst_cad_face": 26
+    }
+  },
+  {
+    "status": "mixed",
+    "method": "thin_wall",
+    "seconds": 109.48277628300002,
+    "source_sha256": "eecb20fa79b3e906fdb6fbe57cdb990f0b622ac75f4c911833f588ae95b4fb8c",
+    "mesh_sha256": "0959c3607576185b7cd783ff8082366212afc897f1e70db4323f2447ebd82c38",
+    "elements": {
+      "tet4": 71188,
+      "hex8": 14,
+      "pyramid5": 46
+    },
+    "hex_fraction": 0.0275420195096213,
+    "min_sj": 0.04407407930501868,
+    "min_tet_sicn": 0.19317411945780577,
+    "cad_volume_error": 0.0003223228689961388,
+    "sdk_reopened": true,
+    "reader_count": 71248,
+    "repair": {
+      "applied": true,
+      "before_tets": 72745,
+      "before_minimum_scaled_jacobian": 0.00837600640853383,
+      "before_minimum_sicn": 0.07186293239804524,
+      "interior_star_repair": {
+        "below_before": 0,
+        "stars_tried": 0,
+        "nodes_relocated": 0
+      },
+      "method": "Netgen",
+      "discrete_entities": true,
+      "iterations": 1,
+      "seconds": 7.153018805000102,
+      "after_tets": 71188
+    },
+    "face_audit": {
+      "external_triangle_faces": 32796,
+      "hex_pyramid_faces": 46,
+      "pyramid_tet_faces": 184
+    },
+    "cad_surface_sampling": {
+      "curvature_nodes_per_turn": 12,
+      "sample_count": 131184,
+      "maximum_distance": 0.5161306971979951,
+      "worst_cad_face": 26
+    }
+  }
+]

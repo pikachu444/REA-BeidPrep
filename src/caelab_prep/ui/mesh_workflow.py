@@ -2673,10 +2673,19 @@ class MeshCandidateDialog(QDialog):
             if isinstance(candidate, HybridHexCoreCandidate):
                 selection = candidate.core_audit.get("method_selection")
                 if selection:
-                    method = {"cartesian": "Cartesian", "hxt": "HXT"}[selection["selected"]]
+                    method = {"cartesian": "Cartesian", "hxt": "HXT", "thin_wall": "Cartesian (thin wall)"}[selection["selected"]]
                     fraction = candidate.quality.get("hex8", {}).get("volume", 0.) / candidate.mesh_volume
                     note = (f"선택 방법 {method} · Hex 체적률 {fraction:.1%}" if ko
                             else f"Selected method {method} · Hex volume {fraction:.1%}")
+                    if selection["selected"] == "thin_wall":
+                        sampling = candidate.core_audit.get("cad_surface_sampling", {})
+                        error = sampling.get("maximum_distance")
+                        if error is None:
+                            note += " · CAD 곡면 편차 미측정" if ko else " · CAD surface deviation unmeasured"
+                        else:
+                            unit = native.length_unit
+                            note += (f" · CAD 곡면 최대 표본 편차 {error:.4g} {unit}" if ko else
+                                     f" · Max sampled CAD surface deviation {error:.4g} {unit}")
                     self.summary.setText(self.summary.text() + "\n" + note)
             self.local_entity.clear()
             self.local_entity.addItem("선택된 항목 없음" if ko else "No part selected", None)

@@ -1,0 +1,206 @@
+{
+  "CAD_sha256": "eecb20fa79b3e906fdb6fbe57cdb990f0b622ac75f4c911833f588ae95b4fb8c",
+  "mesh_sha256": "0959c3607576185b7cd783ff8082366212afc897f1e70db4323f2447ebd82c38",
+  "Gmsh": "4.15.2",
+  "length_unit": "mm",
+  "exported_dim_entity_counts": [
+    0,
+    0,
+    52,
+    1
+  ],
+  "original_solid_entities": [
+    100,
+    148,
+    52,
+    1
+  ],
+  "curve_sampling_nodes_per_turn": 12,
+  "vertices": {
+    "count": 100,
+    "median": 0.0,
+    "p99": 0.0,
+    "maximum": 0.0,
+    "distinct_node_matches": 100,
+    "within_tolerance": 100
+  },
+  "curves": {
+    "nonempty_curves": 148,
+    "empty_curves": [],
+    "segments": 2550,
+    "matching_mesh_edges": 2550,
+    "matching_adjacent_faces": 2550,
+    "endpoint_matching_tolerance": 1e-06,
+    "endpoint_distance": {
+      "count": 5100,
+      "median": 3.552713678800501e-15,
+      "p99": 8.702335715267317e-15,
+      "maximum": 1.2306961192854808e-14
+    },
+    "chord_midpoint_error": {
+      "count": 2550,
+      "median": 0.0005908487339565066,
+      "p99": 0.4518164931956657,
+      "maximum": 0.5161263243583389
+    },
+    "first_missing_segments": []
+  },
+  "saved_surface": {
+    "support": {
+      "surface_nodes": {
+        "count": 18996,
+        "median": 3.552713678800501e-15,
+        "p99": 8.678345661588303e-05,
+        "maximum": 0.00081138302250759,
+        "worst_face": 22
+      },
+      "centroids": {
+        "count": 32796,
+        "median": 0.002655521817160492,
+        "p99": 0.09077023393153849,
+        "maximum": 0.4544100673436709,
+        "worst_face": 46
+      },
+      "edge_midpoints": {
+        "count": 51744,
+        "median": 0.001364374360711303,
+        "p99": 0.08555138626189612,
+        "maximum": 0.5161306971979951,
+        "worst_face": 26
+      }
+    },
+    "trimmed_peak_sample": {
+      "surface_nodes": {
+        "distance": 7.936790248863699e-09,
+        "support_distance": 2.6024271376101393e-11,
+        "cad_face": 33,
+        "cad_type": "Torus",
+        "mesh_coordinate": [
+          -7.07152690975351,
+          -12.94434266260219,
+          49.93301270573274
+        ],
+        "cad_coordinate": [
+          -7.071526913048821,
+          -12.944342668634208,
+          49.933012701764326
+        ]
+      },
+      "centroids": {
+        "distance": 0.4544100673436708,
+        "support_distance": 0.4544100673436709,
+        "cad_face": 46,
+        "cad_type": "BSpline surface",
+        "mesh_coordinate": [
+          17.16592345104216,
+          -66.69216318992531,
+          9.040596159146176
+        ],
+        "cad_coordinate": [
+          17.175326800922253,
+          -67.14549335391189,
+          9.010732322583973
+        ]
+      },
+      "edge_midpoints": {
+        "distance": 0.5161263243583389,
+        "support_distance": 0.5161306971979951,
+        "cad_face": 26,
+        "cad_type": "BSpline surface",
+        "mesh_coordinate": [
+          -66.98757677989704,
+          16.96940101416837,
+          8.470246949247702
+        ],
+        "cad_coordinate": [
+          -67.45693245245076,
+          17.183704869567414,
+          8.457382544931846
+        ]
+      }
+    }
+  },
+  "hex_core": {
+    "inside_centers": 14,
+    "cells": 14,
+    "minimum_distance_to_trimmed_CAD": 4.497265018771735,
+    "maximum_cube_radius": 4.255434755579609,
+    "minimum_clearance_beyond_cube_radius": 0.24183026319213408
+  },
+  "reference_surface": {
+    "curvature_nodes_per_turn": 24,
+    "support": {
+      "surface_nodes": {
+        "count": 59160,
+        "median": 0.0,
+        "p99": 4.2145964066069364e-05,
+        "maximum": 0.0008113830224884132,
+        "worst_face": 22
+      },
+      "centroids": {
+        "count": 108504,
+        "median": 0.000917456184809901,
+        "p99": 0.02781902564834899,
+        "maximum": 0.16375322446102922,
+        "worst_face": 2
+      },
+      "edge_midpoints": {
+        "count": 167616,
+        "median": 0.00036067967078294165,
+        "p99": 0.030214566815552926,
+        "maximum": 0.19388080250850728,
+        "worst_face": 2
+      }
+    },
+    "trimmed_peak_sample": {
+      "surface_nodes": {
+        "distance": 5.403353894201712e-09,
+        "support_distance": 2.0835200000846044e-05,
+        "cad_face": 41,
+        "cad_type": "Cylinder",
+        "mesh_coordinate": [
+          -6.2154596469632395e-09,
+          -15.0000208352,
+          4.00000000371397
+        ],
+        "cad_coordinate": [
+          -1.888625145163303e-09,
+          -15.0000208352,
+          4.0000000004775
+        ]
+      },
+      "centroids": {
+        "distance": 0.16375322446102927,
+        "support_distance": 0.16375322446102922,
+        "cad_face": 2,
+        "cad_type": "BSpline surface",
+        "mesh_coordinate": [
+          4.519258032995809,
+          69.68992172440248,
+          23.355389202798904
+        ],
+        "cad_coordinate": [
+          4.5298710088207805,
+          69.85333065942311,
+          23.35544595619014
+        ]
+      },
+      "edge_midpoints": {
+        "distance": 0.19388080250850726,
+        "support_distance": 0.19388080250850728,
+        "cad_face": 2,
+        "cad_type": "BSpline surface",
+        "mesh_coordinate": [
+          2.9660941540555976,
+          69.74306850383817,
+          24.147655830970955
+        ],
+        "cad_coordinate": [
+          2.9743321872495643,
+          69.93677420945997,
+          24.14765584835422
+        ]
+      }
+    }
+  }
+}

@@ -257,7 +257,7 @@ def _add_back_core_cells(cubes, admissible):
             break
     return restored
 
-def select_core(model, solid, cad_faces, skin, nodes, pitch, safety_margin, kernel_tol, frame=None, phase=0.):
+def select_core(model, solid, cad_faces, skin, nodes, pitch, safety_margin, kernel_tol, frame=None, phase=0., *, screen_columns=False):
     # Every point in a cube and its h=s/4 transition pyramids lies in
     # the cube's circumradius ball; certify that ball against CAD and PLC.
     clearance = math.sqrt(3) * pitch / 2 + safety_margin + kernel_tol
@@ -276,7 +276,12 @@ def select_core(model, solid, cad_faces, skin, nodes, pitch, safety_margin, kern
     face_bounds = [(tag, model.getBoundingBox(2, tag)) for tag in cad_faces]
     candidates = set()
     clearance_first = getattr(model, "core_clearance_before_inside", False)
-    for cube in product(*(range(n) for n in dimensions)):
+    if screen_columns:
+        from .hybrid_lattice_columns import interior_lattice_cells
+        grid = interior_lattice_cells(skin, local_nodes, origin, dimensions, pitch, clearance)
+    else:
+        grid = product(*(range(n) for n in dimensions))
+    for cube in grid:
         center = add(origin, scale(add(cube, (.5, .5, .5)), pitch))
         if frame is not None:
             center = frame.world(center)
