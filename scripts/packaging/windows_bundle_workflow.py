@@ -10,6 +10,7 @@ import argparse
 import base64
 import io
 import json
+import runpy
 import os
 from pathlib import Path
 import shutil
@@ -121,12 +122,17 @@ def main():
                             'source_commit': manifest['source_commit'], 'packaging_commit': manifest['packaging_commit'],
                             'runtime_bytes': sum(item['bytes'] for item in manifest['files'])}
         internal = executable.parent / '_internal'
-        resources = ['geometry-build/build.py', 'geometry-build/fetch_sources.py',
-                     'geometry-build/source-lock.json', 'geometry-build/0009-public-occt-edge-parameters.patch',
+        geometry = internal / 'geometry-build'
+        geometry_lock = json.loads((geometry / 'source-lock.json').read_text(encoding='utf8'))
+        asset_names = runpy.run_path(str(geometry / 'build_assets.py'))['resource_names'](geometry_lock)
+        resources = ['geometry-build/' + name for name in asset_names] + [
                      'worker_source/caelab_prep/reconstruction/cad/operation_worker.py',
                      'caelab_prep/reconstruction/native/caelab_reconstruction.dll',
                      'caelab_prep/reconstruction/support/capability_reference.json']
         report['steps']['external_runtime_resources'] = {name:digest(internal / name) for name in resources}
+        for patch in [geometry_lock['independent_wrapper'], *geometry_lock.get('independent_runtime_patches', [])]:
+            if report['steps']['external_runtime_resources']['geometry-build/' + patch['path']] != patch['sha256']:
+                raise ValueError('Bundled geometry patch differs from source-lock: ' + patch['path'])
         mesa = Path(os.environ['BEIDPREP_MESA_DIR'])
         # This temporary renderer belongs only to this disposable runner. It is
         # added after ZIP verification and is not part of the measured bundle.

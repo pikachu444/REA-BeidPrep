@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import weakref
 
-from PySide6.QtCore import QObject, QTimer
+from PySide6.QtCore import QObject, QPoint, QTimer
 from PySide6.QtWidgets import QDialog, QWidget
 from shiboken6 import isValid
 
@@ -161,6 +161,30 @@ def request_dialog_close(dialog, result=QDialog.Rejected):
 
 class NativeDialog(QDialog):
     """Escape, reject, accept and window-close share the same worker gate."""
+
+    def fit_to_available_screen(self, margin=20):
+        """Opt in after layout/show; preserve the current size if it already fits.
+
+        The caller must make oversized content scrollable. Reducing a dialog's
+        requested size cannot override a layout's minimum size. Qt supplies
+        logical screen coordinates, including the platform's DPI scaling.
+        """
+        screen = self.screen()
+        if screen is None:
+            return False
+        area = screen.availableGeometry().adjusted(margin, margin, -margin, -margin)
+        if area.isEmpty():
+            return False
+        frame = self.frameGeometry()
+        frame_width = max(0, frame.width() - self.width())
+        frame_height = max(0, frame.height() - self.height())
+        self.resize(min(self.width(), max(1, area.width() - frame_width)),
+                    min(self.height(), max(1, area.height() - frame_height)))
+        frame = self.frameGeometry()
+        x = max(area.left(), min(frame.left(), area.right() - frame.width() + 1))
+        y = max(area.top(), min(frame.top(), area.bottom() - frame.height() + 1))
+        self.move(self.pos() + QPoint(x - frame.left(), y - frame.top()))
+        return area.contains(self.frameGeometry())
 
     def deleteLater(self):
         deferred_delete(self)

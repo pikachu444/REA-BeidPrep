@@ -17,6 +17,48 @@ SOURCE='https://raw.githubusercontent.com/tpaviot/pythonocc-demos/02ad16678a01f2
 SHA256='de7b8a513ae923cd11de2323e798ac084cc94f9aa7d7a2a8adab65fc592f8d0b'
 
 
+def check_dialog_access(dialog, app, controls=(), feedback=()):
+    """Measure native frame and actual scrolled controls, not requested sizes."""
+    from PySide6.QtCore import QPoint, QRect
+    from PySide6.QtGui import QAccessible
+    app.processEvents()
+    available=dialog.screen().availableGeometry()
+    if not available.contains(dialog.frameGeometry()):
+        raise RuntimeError(f'CAD dialog frame is outside available screen: {dialog.frameGeometry()} / {available}')
+    result={'available_screen':list(available.getRect()),'frame':list(dialog.frameGeometry().getRect()),'controls':{}}
+    scroll=dialog.controls_scroll
+    for name in controls:
+        widget=getattr(dialog,name)
+        scroll.ensureWidgetVisible(widget)
+        app.processEvents()
+        rect=QRect(widget.mapToGlobal(QPoint()),widget.rect().size())
+        view=QRect(scroll.viewport().mapToGlobal(QPoint()),scroll.viewport().rect().size())
+        interface=QAccessible.queryAccessibleInterface(widget)
+        if widget.isHidden() or not view.contains(rect) or not available.contains(rect):
+            raise RuntimeError(f'CAD control {name} cannot be fully exposed by scrolling: {rect} / {view}')
+        if interface is None or not available.contains(interface.rect()):
+            raise RuntimeError(f'CAD control {name} has no on-screen accessible rectangle')
+        result['controls'][name]={'rect':list(rect.getRect()),'accessible_rect':list(interface.rect().getRect()),'enabled':widget.isEnabled()}
+    result['feedback']={}
+    for name in feedback:
+        widget=getattr(dialog,name)
+        if widget.isHidden():
+            result['feedback'][name]={'shown':False}
+            continue
+        points=[]
+        for point in (QPoint(1,1),QPoint(max(1,widget.width()-2),max(1,widget.height()-2))):
+            content_point=widget.mapTo(scroll.widget(),point)
+            scroll.ensureVisible(content_point.x(),content_point.y(),2,2)
+            app.processEvents()
+            location=widget.mapToGlobal(point)
+            view=QRect(scroll.viewport().mapToGlobal(QPoint()),scroll.viewport().rect().size())
+            if not view.contains(location) or not available.contains(location):
+                raise RuntimeError(f'CAD feedback {name} is not fully reachable by scrolling')
+            points.append(list(location.toTuple()))
+        result['feedback'][name]={'shown':True,'reachable_corners':points}
+    return result
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=Path('evaluation-output/netgen'))
     args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
@@ -26,7 +68,8 @@ def main():
         import ctypes
         mesa=Path(os.environ['BEIDPREP_MESA_DIR']).resolve()
         handles.extend([os.add_dll_directory(str(mesa)),ctypes.WinDLL(str(mesa/'opengl32.dll'))])
-    from PySide6.QtCore import QCoreApplication,QEvent
+    from PySide6.QtCore import QCoreApplication,QEvent,Qt
+    from PySide6.QtTest import QTest
     from PySide6.QtWidgets import QApplication
     from caelab_prep.application import PrepSession
     from caelab_prep.product_identity import configure_application
@@ -84,6 +127,7 @@ def main():
                 available=app.primaryScreen().availableGeometry()
                 dialog.resize(max(640,available.width()-40),max(480,available.height()-60));dialog.move(available.left()+20,available.top()+20)
                 dialog.show();app.processEvents()
+                initial_access=check_dialog_access(dialog,app)
                 before=session.document.tokens();dialog.start();end=time.monotonic()+240
                 while dialog.task is not None and time.monotonic()<end:app.processEvents();time.sleep(.01)
                 if dialog.task is not None or dialog.mesh is None:raise RuntimeError(dialog.status.text())
@@ -93,8 +137,17 @@ def main():
                 for row in range(dialog.regions.rowCount()):
                     for column,value in ((2,material),(3,prop)):
                         combo=dialog.regions.cellWidget(row,column);combo.setCurrentIndex(combo.findData(value))
-                adopted=dialog.adopt()
-                if not adopted:raise RuntimeError(dialog.status.text())
+                result_access=check_dialog_access(dialog,app,('generate','cancel','adopt_button','save_button'))
+                dialog.grab().save(str(args.output/f'cad-mesh-{dimension}-bottom-window.png'))
+                dialog.screen().grabWindow(dialog.winId()).save(str(args.output/f'cad-mesh-{dimension}-bottom-window-native.png'))
+                if os.name=='nt':
+                    from PIL import ImageGrab
+                    ImageGrab.grab().save(args.output/f'cad-mesh-{dimension}-bottom-desktop.png')
+                check_dialog_access(dialog,app,('adopt_button',))
+                adopted=[];dialog.adopted.connect(adopted.append)
+                QTest.mouseClick(dialog.adopt_button,Qt.MouseButton.LeftButton)
+                if len(adopted)!=1:raise RuntimeError(dialog.status.text())
+                adopted_access=check_dialog_access(dialog,app,feedback=('quality_warning','status'))
                 after=session.document.tokens();session.undo()
                 if session.document.tokens()!=before:raise RuntimeError('Mesh adoption was not one complete Undo')
                 session.redo()
@@ -105,6 +158,11 @@ def main():
                 native=work/f'mesh-{dimension}.rad';session.export_rad(native)
                 native_session=PrepSession();native_session.open_rad(native)
                 if len(native_session.mesh_view()['cells'])!=len(session.mesh_view()['cells']):raise RuntimeError('Native export/reopen lost mesh elements')
+                # Keep the original top/full-preview captures as well as the
+                # new bottom-action captures; no result or geometry is hidden.
+                dialog.controls_scroll.verticalScrollBar().setValue(0)
+                dialog.controls_scroll.horizontalScrollBar().setValue(0)
+                app.processEvents()
                 render=dialog.viewport._widget.GetRenderWindow();render.Render()
                 capture=vtkWindowToImageFilter();capture.SetInput(render);capture.ReadFrontBufferOff();capture.Update()
                 writer=vtkPNGWriter();writer.SetFileName(str(args.output/f'cad-mesh-{dimension}-framebuffer.png'));writer.SetInputData(capture.GetOutput());writer.Write()
@@ -119,7 +177,8 @@ def main():
                     ImageGrab.grab().save(args.output/f'cad-mesh-{dimension}-desktop.png')
                 report['workflows'][str(dimension)]={'points':len(mesh.points),'faces':mesh.report['face_count'],'triangles':len(mesh.triangles),'tetrahedra':len(mesh.tetrahedra),
                     'vtk_render_window':render.GetClassName(),'framebuffer_range':list(capture.GetOutput().GetScalarRange()),'available_screen':[available.width(),available.height()],
-                    'dialog_size':[dialog.width(),dialog.height()],'one_undo':True,'archive_reopen':True,'native_export_reopen':True}
+                    'dialog_size':[dialog.width(),dialog.height()],'one_undo':True,'archive_reopen':True,'native_export_reopen':True,
+                    'screen_access':{'initial':initial_access,'generated':result_access,'adopted':adopted_access},'adopted_with_visible_button':True}
                 dialog.close();host.close();app.processEvents();QCoreApplication.sendPostedEvents(None,QEvent.Type.DeferredDelete);dialog=host=None
             if hashlib.sha256(source.read_bytes()).hexdigest()!=SHA256:raise RuntimeError('Source STEP was modified')
             report.update(passed=True,persisted_runtime_used=True,source_unchanged=True)

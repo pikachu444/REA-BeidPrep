@@ -200,6 +200,13 @@ def test_spec_applies_native_origin_guard_before_recording_or_building(native_ru
     dependencies, tools, _, _ = native_runtime
     source = tmp_path / "source"
     source.mkdir()
+    # The portable installer now derives its resources from the committed lock.
+    # Keep this origin-guard fixture a valid source tree, not an empty directory.
+    import shutil
+    relative = Path('scripts/reconstruction/netgen-edge-parameters')
+    (source / relative).mkdir(parents=True)
+    for name in ('source-lock.json', 'build_assets.py'):
+        shutil.copyfile(Path(__file__).parents[1] / relative / name, source / relative / name)
     native = (tmp_path / "desktop-cache" if ambient else dependencies / "Lib") / "runtime.dll"
     native.parent.mkdir(parents=True, exist_ok=True)
     native.write_bytes(b"native fixture")

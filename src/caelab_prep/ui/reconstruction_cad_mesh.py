@@ -3,6 +3,7 @@ from __future__ import annotations
 from copy import deepcopy
 import json
 from pathlib import Path
+import sys
 import threading
 import weakref
 from uuid import uuid4
@@ -10,10 +11,11 @@ import numpy as np
 from PySide6.QtCore import QObject, QRunnable, QSignalBlocker, QThreadPool, QTimer, Qt, Signal
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (QCheckBox,QComboBox,QDialog,QDoubleSpinBox,QFileDialog,QFormLayout,
-    QHBoxLayout,QLabel,QLineEdit,QPushButton,QSpinBox,QSplitter,QTableWidget,
+    QHBoxLayout,QLabel,QLineEdit,QPushButton,QScrollArea,QSpinBox,QSplitter,QTableWidget,
     QTableWidgetItem,QVBoxLayout,QWidget)
 from ..reconstruction.cad_meshing import CadMeshingError, mesh_cad
 from ..reconstruction.cad_mesh_archive import CadMeshArchive
+from ..reconstruction.cad_optimizer_recovery import CadOptimizerRecovery
 from ..reconstruction.adoption import adopt_generated_parts, PROPERTY_FAMILIES_BY_DIMENSION
 from .viewport import MeshViewport
 
@@ -36,18 +38,23 @@ class _MeshTask(QRunnable):
 
 
 class _ArchiveTask(QRunnable):
-    def __init__(self, path, cancel, stamp, archive=None):
+    def __init__(self, path, cancel, stamp, archive=None, *, operation=None, source=None, options=None):
         super().__init__()
         self.path=path;self.cancel=cancel;self.stamp=stamp;self.archive=archive
-        self.operation='save' if archive is not None else 'load'
+        self.operation=operation or ('save' if archive is not None else 'load')
+        self.source=source;self.options=deepcopy(options)
         self.signals=_Signals();self.completed=threading.Event();self.quality_summary=None
 
     def run(self):
         try:
             if self.operation=='save':
                 result=self.archive.save(self.path,cancel=self.cancel)
+            elif self.operation=='pause':
+                result=CadOptimizerRecovery.prepare(self.source,self.options,self.path,cancel=self.cancel)
             else:
-                result=CadMeshArchive.load(self.path,cancel=self.cancel)
+                result=(CadOptimizerRecovery.resume(self.path,cancel=self.cancel)
+                        if self.operation=='resume' else CadMeshArchive.load(self.path,cancel=self.cancel))
+            if isinstance(result,CadMeshArchive):
                 from ..reconstruction.cad_mesh_quality import inspect_cad_surface_quality
                 self.quality_summary=inspect_cad_surface_quality(result.mesh,cancel=self.cancel)
             self.signals.finished.emit(result,None)
@@ -75,7 +82,12 @@ class CadMeshingDialog(NativeDialog):
         outer=QVBoxLayout(self);split=QSplitter();outer.addWidget(split,1)
         self.viewport=MeshViewport(self) if enable_preview else None
         if self.viewport:split.addWidget(self.viewport)
-        panel=QWidget();layout=QVBoxLayout(panel);split.addWidget(panel);form=QFormLayout();layout.addLayout(form)
+        panel=QWidget();layout=QVBoxLayout(panel)
+        self.controls_scroll=QScrollArea();self.controls_scroll.setObjectName('cad.mesh.controls_scroll')
+        self.controls_scroll.setAccessibleName('CAD mesh controls and results')
+        self.controls_scroll.setWidgetResizable(True);self.controls_scroll.setWidget(panel)
+        split.addWidget(self.controls_scroll)
+        form=QFormLayout();form.setRowWrapPolicy(QFormLayout.WrapLongRows);layout.addLayout(form)
         self.source=QLineEdit(str(source or ''));row=QHBoxLayout();row.addWidget(self.source);browse=QPushButton('Browse…');row.addWidget(browse);form.addRow('CAD file',row);browse.clicked.connect(self.browse)
         self.dimension=QComboBox();self.dimension.addItem('Surface mesh',2);self.dimension.addItem('Solid tetrahedra',3);form.addRow('Analysis mesh',self.dimension)
         self.surface_mode=QComboBox()
@@ -114,6 +126,15 @@ class CadMeshingDialog(NativeDialog):
         self.generate.clicked.connect(self.start);self.cancel.clicked.connect(self.cancel_event.set)
         self.open_button=QPushButton('Open saved mesh…');self.open_button.setObjectName('cad.mesh.open_saved')
         layout.addWidget(self.open_button);self.open_button.clicked.connect(lambda:self.open_saved_mesh())
+        self.pause_optimizer=QPushButton('Generate Tet mesh and pause before optimization…')
+        self.pause_optimizer.setObjectName('cad.mesh.pause_optimizer')
+        self.resume_optimizer=QPushButton('Resume Tet optimization…')
+        self.resume_optimizer.setObjectName('cad.mesh.resume_optimizer')
+        self.pause_optimizer.setToolTip('Save a single-threaded Linux Tet mesh and its original sizing field before the additional quality pass.')
+        self.resume_optimizer.setToolTip('Open a trusted Tet optimizer folder you created with the same Linux runtime and CPU.')
+        layout.addWidget(self.pause_optimizer);layout.addWidget(self.resume_optimizer)
+        self.pause_optimizer.clicked.connect(lambda:self.choose_optimizer_checkpoint('pause'))
+        self.resume_optimizer.clicked.connect(lambda:self.choose_optimizer_checkpoint('resume'))
         self.tet_hex_button=QPushButton('Tet4 → Hex8 subdivision…');self.tet_hex_button.setObjectName('cad.mesh.tet_to_hex')
         self.tet_hex_button.setToolTip('Explicitly subdivide the complete linear Tet4 candidate. Four Hex8 per Tet; no CAD fitting or quality improvement.')
         layout.addWidget(self.tet_hex_button);self.tet_hex_button.clicked.connect(self.open_tet_hex_conversion)
@@ -131,12 +152,12 @@ class CadMeshingDialog(NativeDialog):
         self.quality_warning=QLabel();self.quality_warning.setObjectName('cad.mesh.quality_summary')
         self.quality_warning.setWordWrap(True);self.quality_warning.setTextFormat(Qt.PlainText)
         self.quality_warning.setTextInteractionFlags(Qt.TextSelectableByMouse)
-        outer.addWidget(self.quality_warning);self.quality_warning.hide()
-        self.status=QLabel('Choose CAD geometry and element size. Surface and solid identities are retained.');self.status.setWordWrap(True);outer.addWidget(self.status)
+        layout.addWidget(self.quality_warning);self.quality_warning.hide()
+        self.status=QLabel('Choose CAD geometry and element size. Surface and solid identities are retained.');self.status.setWordWrap(True);layout.addWidget(self.status)
         self.status.setTextFormat(Qt.PlainText);self.status.setTextInteractionFlags(Qt.TextSelectableByMouse)
         self.failure_select=QPushButton('Locate failed CAD faces');self.failure_select.setObjectName('cad.mesh.select_failed_faces')
         self.failure_select.setToolTip('Select in the same exact CAD body and show its CAD bounds. Bounds are not a face mesh or a repair.')
-        self.failure_select.hide();outer.addWidget(self.failure_select);self.failure_select.clicked.connect(self._select_failed_faces)
+        self.failure_select.hide();layout.addWidget(self.failure_select);self.failure_select.clicked.connect(self._select_failed_faces)
         self.grouping.currentIndexChanged.connect(self._populate)
         self.operation.currentIndexChanged.connect(self._operation_changed)
         for control in (self.source,self.dimension,self.surface_mode,self.structured,self.faces,self.seeds,self.size,self.grading,self.curvature,self.segments,self.threads,self.local_sizes,self.unit):
@@ -154,6 +175,13 @@ class CadMeshingDialog(NativeDialog):
         self.seeds.setToolTip('Node count includes both endpoints. Bias is the adjacent segment-length ratio, in CAD edge direction.')
         self.surface_mode.setToolTip('Quad-Dom combines triangles into quads. Quad-Only also advances a quad front; unconverted triangles remain visible in the result.')
         self._dimension_controls()
+        if self.viewport:split.setSizes([580,560])
+
+    def showEvent(self,event):
+        super().showEvent(event)
+        self.fit_to_available_screen()
+        # Native window-frame margins can become available only after show.
+        QTimer.singleShot(0,self.fit_to_available_screen)
 
     def _dimension_controls(self,*_):
         dimension=self.dimension.currentData();surface=dimension==2
@@ -201,6 +229,10 @@ class CadMeshingDialog(NativeDialog):
     def _buttons(self):
         self.generate.setEnabled(self.task is None);self.cancel.setEnabled(self.task is not None)
         self.open_button.setEnabled(self.task is None)
+        self.pause_optimizer.setVisible(sys.platform=='linux' and self.dimension.currentData()==3)
+        self.pause_optimizer.setEnabled(self.task is None and self.threads.value()==1)
+        self.resume_optimizer.setVisible(sys.platform=='linux')
+        self.resume_optimizer.setEnabled(self.task is None)
         self.adopt_button.setEnabled(self.mesh is not None and self.task is None and self._stamp()==self.stamp and
             self._pending_replacement is None and
             not (self._saved_candidate and self._replacement_parts and self._saved_replacement_signature is None) and
@@ -248,14 +280,34 @@ class CadMeshingDialog(NativeDialog):
         if not path:return
         self._start_archive_task(path)
 
-    def _start_archive_task(self,path,archive=None):
+    def choose_optimizer_checkpoint(self,operation):
+        if self.task is not None:return
+        if operation=='pause':
+            try:
+                options=self._options()
+                if not Path(self.source.text()).is_file():
+                    raise ValueError('Choose the CAD source before preparing a Tet checkpoint.')
+            except ValueError as exc:
+                self.status.setText(str(exc));return
+            selected=QFileDialog.getExistingDirectory(self,'Select folder for the Tet optimizer checkpoint')
+        else:
+            options=None
+            selected=QFileDialog.getOpenFileName(self,'Resume your saved Tet optimizer checkpoint','',
+                                                  'Tet optimizer (tet-optimizer.json)')[0]
+        if selected:self._start_archive_task(selected,operation=operation,options=options)
+
+    def _start_archive_task(self,path,archive=None,*,operation=None,options=None):
         self._clear_failed_face_bounds()
         self._failure_details=None;self.failure_select.hide()
         self.cancel_event.clear();self._generation_invalidated=False;self.generation_id+=1
-        self.task=_ArchiveTask(path,self.cancel_event,self._stamp(),archive)
+        self.task=_ArchiveTask(path,self.cancel_event,self._stamp(),archive,operation=operation,
+                               source=self.source.text(),options=options)
         task=self.task;self._connect_task_completion(task)
         QThreadPool.globalInstance().start(task)
-        self.status.setText('Saving a complete CAD mesh package…' if archive else 'Reading and checking the saved CAD mesh…')
+        messages={'save':'Saving a complete CAD mesh package…','load':'Reading and checking the saved CAD mesh…',
+                  'pause':'Generating Tet mesh and saving its pending optimizer call…',
+                  'resume':'Restoring the saved Tet mesh and running its pending quality pass…'}
+        self.status.setText(messages[task.operation])
         self._buttons();self._set_generation_state('running')
 
     def _restore_archive_controls(self,archive):
@@ -504,6 +556,9 @@ class CadMeshingDialog(NativeDialog):
         if isinstance(task,_ArchiveTask) and task.operation=='save':
             self.status.setText(f'Saved CAD mesh package: {result}');self._buttons()
             self._set_generation_state('candidate' if self.mesh is not None else 'idle');return
+        if isinstance(task,_ArchiveTask) and task.operation=='pause' and isinstance(result,Path):
+            self.status.setText(f'Tet optimization paused. Resume using {result}');self._buttons()
+            self._set_generation_state('candidate' if self.mesh is not None else 'paused');return
         loading=isinstance(task,_ArchiveTask)
         if self._stamp()!=(task.stamp if loading else self.stamp):
             self.status.setText('The model changed while preparing the mesh. Open or generate it again before adoption.');self._buttons();self._set_generation_state('stale');return

@@ -683,5 +683,839 @@
       "outside_count": 0,
       "scope_note": "Original static raw scope text corrected by scope-note.json; numerical rows unchanged."
     }
+  },
+  "midsurface-left-boundary-region-01": {
+    "raw_directory": "midsurface-left-boundary-region-01",
+    "execution": {
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 4.741313018006622,
+      "peak_tree_rss_bytes": 151588864
+    },
+    "observed": {
+      "status": "inside_guard_rejected_before_fitting",
+      "initial_points": 16,
+      "new_completed_points": 22,
+      "stored_points": 38,
+      "rejected_source_st": [
+        0.004,
+        0.03125
+      ],
+      "native_fits": 0,
+      "source_domain": [
+        0,
+        0.03125,
+        0,
+        0.125
+      ]
+    }
+  },
+  "midsurface-left-boundary-entry-01": {
+    "raw_directory": "midsurface-left-boundary-entry-01",
+    "execution": {
+      "status": "completed",
+      "returncode": 0,
+      "seconds": 1.1490059069983545,
+      "peak_tree_rss_bytes": 142897152
+    },
+    "observed": {
+      "source_st": [
+        0.004,
+        0.03125
+      ],
+      "anchor_uv": [
+        0.0066720879039129585,
+        0.7582097263642175
+      ],
+      "anchor": [
+        -180.26000788545727,
+        42.37794968117927,
+        164.40329760618627
+      ],
+      "inward_normal": [
+        -0.9259043384283542,
+        -0.051313322591994365,
+        -0.37425672873593313
+      ],
+      "anchor_solid_state": "on",
+      "anchor_face_state": "inside",
+      "ray_tolerance": 1e-07,
+      "hits": [
+        {
+          "parameter": 0.0,
+          "face_index": 82,
+          "uv": [
+            0.006672087903913033,
+            0.7582097263642175
+          ],
+          "position": [
+            -180.26000788545727,
+            42.37794968117927,
+            164.40329760618627
+          ],
+          "state": "on"
+        },
+        {
+          "parameter": 1.245236238371445,
+          "face_index": 56,
+          "uv": [
+            0.03622044536756599,
+            0.0716262721884485
+          ],
+          "position": [
+            -181.4129775209336,
+            42.314052472376474,
+            163.93725956510994
+          ],
+          "state": "on"
+        }
+      ],
+      "intervals": [
+        {
+          "bounds": [
+            0.0,
+            1.245236238371445
+          ],
+          "probes": [
+            {
+              "parameter": 0.1245236238371445,
+              "state": "inside"
+            },
+            {
+              "parameter": 0.31130905959286126,
+              "state": "inside"
+            },
+            {
+              "parameter": 0.6226181191857225,
+              "state": "outside"
+            },
+            {
+              "parameter": 0.9339271787785838,
+              "state": "inside"
+            },
+            {
+              "parameter": 1.1207126145343005,
+              "state": "inside"
+            }
+          ]
+        },
+        {
+          "bounds": [
+            1.245236238371445,
+            207.5886022542602
+          ],
+          "probes": [
+            {
+              "parameter": 21.87957283996032,
+              "state": "outside"
+            },
+            {
+              "parameter": 52.83107774234364,
+              "state": "outside"
+            },
+            {
+              "parameter": 104.41691924631583,
+              "state": "outside"
+            },
+            {
+              "parameter": 156.00276075028802,
+              "state": "outside"
+            },
+            {
+              "parameter": 186.95426565267132,
+              "state": "outside"
+            }
+          ]
+        }
+      ],
+      "fallback_count": 0,
+      "original_brep_identical": true,
+      "new_points": 0,
+      "native_fits": 0,
+      "scope": "One original normal and finite native interval classifications only; no inside-gate relaxation or solved midpoint"
+    }
+  },
+  "midsurface-left-boundary-entry-crosscheck-01": {
+    "raw_directory": "midsurface-left-boundary-entry-crosscheck-01",
+    "execution": {
+      "status": "completed",
+      "returncode": 0,
+      "seconds": 1.2045650169966393,
+      "peak_tree_rss_bytes": 152100864
+    },
+    "observed": {
+      "source_st": [
+        0.004,
+        0.03125
+      ],
+      "anchor_uv": [
+        0.0066720879039129585,
+        0.7582097263642175
+      ],
+      "anchor": [
+        -180.26000788545727,
+        42.37794968117927,
+        164.40329760618627
+      ],
+      "inward_normal": [
+        -0.9259043384283542,
+        -0.051313322591994365,
+        -0.37425672873593313
+      ],
+      "anchor_solid_state": "on",
+      "anchor_face_state": "inside",
+      "ray_tolerance": 1e-07,
+      "hits": [
+        {
+          "parameter": 0.0,
+          "face_index": 82,
+          "uv": [
+            0.006672087903913033,
+            0.7582097263642175
+          ],
+          "position": [
+            -180.26000788545727,
+            42.37794968117927,
+            164.40329760618627
+          ],
+          "state": "on"
+        },
+        {
+          "parameter": 1.245236238371445,
+          "face_index": 56,
+          "uv": [
+            0.03622044536756599,
+            0.0716262721884485
+          ],
+          "position": [
+            -181.4129775209336,
+            42.314052472376474,
+            163.93725956510994
+          ],
+          "state": "on"
+        }
+      ],
+      "intervals": [
+        {
+          "bounds": [
+            0.0,
+            1.245236238371445
+          ],
+          "probes": [
+            {
+              "parameter": 0.1245236238371445,
+              "state": "inside"
+            },
+            {
+              "parameter": 0.31130905959286126,
+              "state": "inside"
+            },
+            {
+              "parameter": 0.6226181191857225,
+              "state": "outside"
+            },
+            {
+              "parameter": 0.9339271787785838,
+              "state": "inside"
+            },
+            {
+              "parameter": 1.1207126145343005,
+              "state": "inside"
+            }
+          ]
+        },
+        {
+          "bounds": [
+            1.245236238371445,
+            207.5886022542602
+          ],
+          "probes": [
+            {
+              "parameter": 21.87957283996032,
+              "state": "outside"
+            },
+            {
+              "parameter": 52.83107774234364,
+              "state": "outside"
+            },
+            {
+              "parameter": 104.41691924631583,
+              "state": "outside"
+            },
+            {
+              "parameter": 156.00276075028802,
+              "state": "outside"
+            },
+            {
+              "parameter": 186.95426565267132,
+              "state": "outside"
+            }
+          ]
+        }
+      ],
+      "fallback_count": 0,
+      "original_brep_identical": true,
+      "new_points": 0,
+      "native_fits": 0,
+      "scope": "One original normal and finite native interval classifications only; no inside-gate relaxation or solved midpoint",
+      "cross_check": {
+        "position": [
+          -180.83649270319543,
+          42.34600107677787,
+          164.1702785856481
+        ],
+        "fresh_classifier": "outside",
+        "reused_classifier": "outside",
+        "rays": [
+          {
+            "origin": [
+              -180.26000788545727,
+              42.37794968117927,
+              164.40329760618627
+            ],
+            "direction": [
+              -0.9259043384283542,
+              -0.051313322591994365,
+              -0.37425672873593313
+            ],
+            "native_hits": [
+              {
+                "parameter": 1.245236238371445,
+                "face_index": 56
+              }
+            ],
+            "independent_support_hits": [
+              {
+                "parameter": 1.2452362383714624,
+                "face_index": 56,
+                "uv": [
+                  0.036220445367565475,
+                  0.07162627218845065
+                ]
+              }
+            ],
+            "support_failures": []
+          },
+          {
+            "origin": [
+              -180.83649270319543,
+              42.34600107677787,
+              164.1702785856481
+            ],
+            "direction": [
+              0.9234800879549591,
+              0.29011982600557557,
+              0.2510279142031726
+            ],
+            "native_hits": [
+              {
+                "parameter": 0.6450876811463772,
+                "face_index": 82
+              },
+              {
+                "parameter": 0.6457626710000353,
+                "face_index": 90
+              }
+            ],
+            "independent_support_hits": [
+              {
+                "parameter": 0.6450876811463957,
+                "face_index": 82,
+                "uv": [
+                  0.0027461008841131495,
+                  0.7602320478228097
+                ]
+              }
+            ],
+            "support_failures": []
+          },
+          {
+            "origin": [
+              -180.83649270319543,
+              42.34600107677787,
+              164.1702785856481
+            ],
+            "direction": [
+              0.14784408969635715,
+              0.9137267246813683,
+              0.37847800166576984
+            ],
+            "native_hits": [
+              {
+                "parameter": 1.7170153614909633,
+                "face_index": 82
+              }
+            ],
+            "independent_support_hits": [
+              {
+                "parameter": 1.7170153614910493,
+                "face_index": 82,
+                "uv": [
+                  0.03218408068774823,
+                  0.7714974048614215
+                ]
+              }
+            ],
+            "support_failures": []
+          },
+          {
+            "origin": [
+              -180.83649270319543,
+              42.34600107677787,
+              164.1702785856481
+            ],
+            "direction": [
+              0.22915897125807072,
+              0.4866093963401244,
+              0.8430287428584168
+            ],
+            "native_hits": [
+              {
+                "parameter": 1.1231453473828816,
+                "face_index": 82
+              }
+            ],
+            "independent_support_hits": [
+              {
+                "parameter": 1.1231453473829194,
+                "face_index": 82,
+                "uv": [
+                  0.04649119578552068,
+                  0.759134682525813
+                ]
+              }
+            ],
+            "support_failures": []
+          }
+        ]
+      }
+    }
+  },
+  "midsurface-left-boundary-entry-classifier-01": {
+    "raw_directory": "midsurface-left-boundary-entry-classifier-01",
+    "execution": {
+      "status": "completed",
+      "returncode": 0,
+      "seconds": 1.1699585989990737,
+      "peak_tree_rss_bytes": 152416256
+    },
+    "observed": {
+      "source_st": [
+        0.004,
+        0.03125
+      ],
+      "anchor_uv": [
+        0.0066720879039129585,
+        0.7582097263642175
+      ],
+      "anchor": [
+        -180.26000788545727,
+        42.37794968117927,
+        164.40329760618627
+      ],
+      "inward_normal": [
+        -0.9259043384283542,
+        -0.051313322591994365,
+        -0.37425672873593313
+      ],
+      "anchor_solid_state": "on",
+      "anchor_face_state": "inside",
+      "ray_tolerance": 1e-07,
+      "hits": [
+        {
+          "parameter": 0.0,
+          "face_index": 82,
+          "uv": [
+            0.006672087903913033,
+            0.7582097263642175
+          ],
+          "position": [
+            -180.26000788545727,
+            42.37794968117927,
+            164.40329760618627
+          ],
+          "state": "on"
+        },
+        {
+          "parameter": 1.245236238371445,
+          "face_index": 56,
+          "uv": [
+            0.03622044536756599,
+            0.0716262721884485
+          ],
+          "position": [
+            -181.4129775209336,
+            42.314052472376474,
+            163.93725956510994
+          ],
+          "state": "on"
+        }
+      ],
+      "intervals": [
+        {
+          "bounds": [
+            0.0,
+            1.245236238371445
+          ],
+          "probes": [
+            {
+              "parameter": 0.1245236238371445,
+              "state": "inside"
+            },
+            {
+              "parameter": 0.31130905959286126,
+              "state": "inside"
+            },
+            {
+              "parameter": 0.6226181191857225,
+              "state": "outside"
+            },
+            {
+              "parameter": 0.9339271787785838,
+              "state": "inside"
+            },
+            {
+              "parameter": 1.1207126145343005,
+              "state": "inside"
+            }
+          ]
+        },
+        {
+          "bounds": [
+            1.245236238371445,
+            207.5886022542602
+          ],
+          "probes": [
+            {
+              "parameter": 21.87957283996032,
+              "state": "outside"
+            },
+            {
+              "parameter": 52.83107774234364,
+              "state": "outside"
+            },
+            {
+              "parameter": 104.41691924631583,
+              "state": "outside"
+            },
+            {
+              "parameter": 156.00276075028802,
+              "state": "outside"
+            },
+            {
+              "parameter": 186.95426565267132,
+              "state": "outside"
+            }
+          ]
+        }
+      ],
+      "fallback_count": 0,
+      "original_brep_identical": true,
+      "new_points": 0,
+      "native_fits": 0,
+      "scope": "One original normal and finite native interval classifications only; no inside-gate relaxation or solved midpoint",
+      "cross_check": {
+        "position": [
+          -180.83649270319543,
+          42.34600107677787,
+          164.1702785856481
+        ],
+        "fresh_classifier": "outside",
+        "fresh_rejected": false,
+        "fresh_face_index": 53,
+        "reused_classifier": "outside",
+        "reused_rejected": false,
+        "rays": [
+          {
+            "origin": [
+              -180.26000788545727,
+              42.37794968117927,
+              164.40329760618627
+            ],
+            "direction": [
+              -0.9259043384283542,
+              -0.051313322591994365,
+              -0.37425672873593313
+            ],
+            "native_hits": [
+              {
+                "parameter": 1.245236238371445,
+                "face_index": 56,
+                "uv": [
+                  0.03622044536756599,
+                  0.0716262721884485
+                ],
+                "uv_state": "inside",
+                "outward_dot_direction": 0.9423728997889133,
+                "surface_ray_residual": 0.0
+              }
+            ],
+            "independent_support_hits": [
+              {
+                "parameter": 1.2452362383714624,
+                "face_index": 56,
+                "uv": [
+                  0.036220445367565475,
+                  0.07162627218845065
+                ],
+                "uv_state": "inside",
+                "outward_dot_direction": 0.9423728997889133,
+                "surface_ray_residual": 4.081757258616412e-14
+              }
+            ],
+            "support_failures": []
+          },
+          {
+            "origin": [
+              -180.83649270319543,
+              42.34600107677787,
+              164.1702785856481
+            ],
+            "direction": [
+              0.9234800879549591,
+              0.29011982600557557,
+              0.2510279142031726
+            ],
+            "native_hits": [
+              {
+                "parameter": 0.6450876811463772,
+                "face_index": 82,
+                "uv": [
+                  0.0027461008841130528,
+                  0.7602320478228096
+                ],
+                "uv_state": "inside",
+                "outward_dot_direction": 0.966392681456363,
+                "surface_ray_residual": 2.842170943040401e-14
+              },
+              {
+                "parameter": 0.6457626710000353,
+                "face_index": 90,
+                "uv": [
+                  0.04218730043611004,
+                  0.029140462609796133
+                ],
+                "uv_state": "outside",
+                "outward_dot_direction": 0.9506422787140495,
+                "surface_ray_residual": 0.0
+              }
+            ],
+            "independent_support_hits": [
+              {
+                "parameter": 0.6450876811463957,
+                "face_index": 82,
+                "uv": [
+                  0.0027461008841131495,
+                  0.7602320478228097
+                ],
+                "uv_state": "inside",
+                "outward_dot_direction": 0.9663926814563634,
+                "surface_ray_residual": 7.105427357601002e-15
+              }
+            ],
+            "support_failures": []
+          },
+          {
+            "origin": [
+              -180.83649270319543,
+              42.34600107677787,
+              164.1702785856481
+            ],
+            "direction": [
+              0.14784408969635715,
+              0.9137267246813683,
+              0.37847800166576984
+            ],
+            "native_hits": [
+              {
+                "parameter": 1.7170153614909633,
+                "face_index": 82,
+                "uv": [
+                  0.032184080687748126,
+                  0.7714974048614207
+                ],
+                "uv_state": "inside",
+                "outward_dot_direction": 0.39880374554199627,
+                "surface_ray_residual": 0.0
+              }
+            ],
+            "independent_support_hits": [
+              {
+                "parameter": 1.7170153614910493,
+                "face_index": 82,
+                "uv": [
+                  0.03218408068774823,
+                  0.7714974048614215
+                ],
+                "uv_state": "inside",
+                "outward_dot_direction": 0.3988037455420001,
+                "surface_ray_residual": 2.842170943040401e-14
+              }
+            ],
+            "support_failures": []
+          },
+          {
+            "origin": [
+              -180.83649270319543,
+              42.34600107677787,
+              164.1702785856481
+            ],
+            "direction": [
+              0.22915897125807072,
+              0.4866093963401244,
+              0.8430287428584168
+            ],
+            "native_hits": [
+              {
+                "parameter": 1.1231453473828816,
+                "face_index": 82,
+                "uv": [
+                  0.046491195785519,
+                  0.759134682525813
+                ],
+                "uv_state": "inside",
+                "outward_dot_direction": 0.5558289309310915,
+                "surface_ray_residual": 0.0
+              }
+            ],
+            "independent_support_hits": [
+              {
+                "parameter": 1.1231453473829194,
+                "face_index": 82,
+                "uv": [
+                  0.04649119578552068,
+                  0.759134682525813
+                ],
+                "uv_state": "inside",
+                "outward_dot_direction": 0.5558289309310915,
+                "surface_ray_residual": 0.0
+              }
+            ],
+            "support_failures": []
+          }
+        ]
+      }
+    }
+  },
+  "midsurface-left-boundary-region-selected-01": {
+    "raw_directory": "midsurface-left-boundary-region-selected-01",
+    "execution": {
+      "status": "completed",
+      "returncode": 0,
+      "seconds": 42.223521829000674,
+      "peak_tree_rss_bytes": 174407680
+    },
+    "observed": {
+      "status": "support_unaccepted",
+      "new_points": 70,
+      "initial_points": 0,
+      "reused_points": 0,
+      "source_domain": [
+        0.0,
+        0.03125,
+        0.0,
+        0.125
+      ],
+      "grid": [
+        14,
+        5
+      ],
+      "support_audit": {
+        "interior": {
+          "samples": 441,
+          "maximum_balance_error": 0.002085659081961899,
+          "above_tolerance": 344,
+          "outside_count": 0
+        },
+        "boundary": {
+          "samples": 404,
+          "maximum_balance_error": 0.0019642337904116625,
+          "above_tolerance": 189,
+          "outside_count": 0
+        },
+        "local_cells": {
+          "samples": 208,
+          "maximum_balance_error": 0.0016124076711316881,
+          "above_tolerance": 134,
+          "outside_count": 0
+        }
+      },
+      "distance_method": "native_plus_parametric_boundaries",
+      "scope": "Local first left boundary region only; not the whole original face or duct",
+      "solid_classification_method": "native_out_with_oriented_support_rays",
+      "classification_rechecks": 18,
+      "classification_promotions": 13,
+      "original_brep_identical": true,
+      "seconds": 41.79344719099754
+    }
+  },
+  "midsurface-left-boundary-region-selected-02": {
+    "raw_directory": "midsurface-left-boundary-region-selected-02",
+    "execution": {
+      "status": "completed",
+      "returncode": 0,
+      "seconds": 55.15503903399804,
+      "peak_tree_rss_bytes": 175538176
+    },
+    "observed": {
+      "status": "support_unaccepted",
+      "new_points": 83,
+      "initial_points": 70,
+      "reused_points": 70,
+      "source_domain": [
+        0.0,
+        0.03125,
+        0.0,
+        0.125
+      ],
+      "grid": [
+        17,
+        9
+      ],
+      "support_audit": {
+        "interior": {
+          "samples": 441,
+          "maximum_balance_error": 0.00044264507807734166,
+          "above_tolerance": 40,
+          "outside_count": 0
+        },
+        "boundary": {
+          "samples": 404,
+          "maximum_balance_error": 0.0011805575606064211,
+          "above_tolerance": 26,
+          "outside_count": 0
+        },
+        "local_cells": {
+          "samples": 512,
+          "maximum_balance_error": 0.001181469140504987,
+          "above_tolerance": 41,
+          "outside_count": 0
+        }
+      },
+      "distance_method": "native_plus_parametric_boundaries",
+      "scope": "Local first left boundary region only; not the whole original face or duct",
+      "solid_classification_method": "native_out_with_oriented_support_rays",
+      "classification_rechecks": 16,
+      "classification_promotions": 14,
+      "original_brep_identical": true,
+      "seconds": 54.70198602999881
+    },
+    "refinement": {
+      "added_s": [
+        0.000375,
+        0.011208333333333334,
+        0.026041666666666664
+      ],
+      "added_t": [
+        0.005208333333333333,
+        0.020833333333333332,
+        0.046875,
+        0.09375
+      ],
+      "observed_failed_positions": 667,
+      "representative_count": 52,
+      "axis_probes": 191,
+      "final_full_audit_retained": true
+    }
   }
 }

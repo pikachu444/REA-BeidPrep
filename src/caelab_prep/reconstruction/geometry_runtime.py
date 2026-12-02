@@ -141,7 +141,7 @@ print('BEIDPREP_RUNTIME='+json.dumps({'kind':'cad','version':VERSION,'usable':Tr
 '''
 
 _NETGEN_PROBE = '''
-import json, math
+import json, math, sys
 import netgen
 from netgen.occ import Box,Pnt,OCCGeometry
 from netgen.meshing import SetMessageImportance
@@ -154,9 +154,21 @@ if required:
     assert len(a)==len(b)==3 and all(abs(float(x)-y)<1e-10 for x,y in zip(a,[.25,.5,.75]))
     assert all(abs(float(x)-y)<1e-10 for x,y in zip(b,[.25,.5,.75]))
     edge.partition=a
-mesh=OCCGeometry(shape).GenerateMesh(maxh=.7)
+mesh=OCCGeometry(shape).GenerateMesh(maxh=.7,nthreads=1)
 assert len(list(mesh.Elements3D()))>0
-print('BEIDPREP_RUNTIME='+json.dumps({'kind':'netgen','version':getattr(netgen,'__version__','unknown'),'usable':required,'edge_parameters':required,'detail':'CAD volume meshing and exact edge parameter bindings passed.' if required else 'Basic meshing works, but required exact edge bindings are absent. Build the pinned patched runtime.'}))
+import netgen.meshing as meshing
+checkpoint=False
+checkpoint_detail='This runtime lacks exact optimizer checkpoint v1; regular CAD meshing is independent.'
+if callable(getattr(meshing,'VolumeOptimizerStateVersion',None)) and meshing.VolumeOptimizerStateVersion()==1:
+    try:
+        restored=meshing.Mesh.ImportVolumeOptimizerState(mesh.ExportVolumeOptimizerState())
+        assert restored.VolumeOptimizerStateInfo()==mesh.VolumeOptimizerStateInfo()
+        checkpoint=sys.platform=='linux'
+        checkpoint_detail=('Native state round-trip passed; exact-runtime binding is verified when saving/loading.'
+                           if checkpoint else 'Native state API is present; this platform remains unvalidated for exact resume.')
+    except Exception as exc:
+        checkpoint_detail='Native optimizer checkpoint check failed: '+str(exc)
+print('BEIDPREP_RUNTIME='+json.dumps({'kind':'netgen','version':getattr(netgen,'__version__','unknown'),'usable':required,'edge_parameters':required,'exact_volume_optimizer_checkpoint':checkpoint,'optimizer_checkpoint_detail':checkpoint_detail,'detail':'CAD volume meshing and exact edge parameter bindings passed.' if required else 'Basic meshing works, but required exact edge bindings are absent. Build the pinned patched runtime.'}))
 '''
 
 

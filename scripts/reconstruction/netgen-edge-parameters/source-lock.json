@@ -68,6 +68,12 @@
       "sha256": "0a1f9c36e01c1715f42fb6a28c5044cc4b63addc40a2d5635c8dc533872649b4",
       "license": "LGPL-2.1",
       "purpose": "Preserve failed CAD face and per-face OCCT wire status; no geometry repair or tolerance change."
+    },
+    {
+      "path": "0011-volume-optimizer-checkpoint.patch",
+      "sha256": "b73fbce2bf1836977119d8ddb9b7814f0047a913774612fc10c6b41c19620fdc",
+      "license": "LGPL-2.1",
+      "purpose": "Versioned serial linear Tet4 optimizer call-boundary state including all original LocalH layers/aliases/nulls, size caps and locked points; legacy Mesh archive unchanged."
     }
   ]
 }

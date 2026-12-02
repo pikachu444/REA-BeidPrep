@@ -592,5 +592,321 @@
       "A007 counts match but only52 of54 deleted element IDs are common; A008-A010 are59 versus54",
       "Default properties were not changed; this single conditional result is not physical or general response equivalence"
     ]
+  },
+  "axis_only_precision_experiment_20261201": {
+    "scope": "One controlled axis-only experiment; same inferred failure reference, material, groups and loading; not a new product default or physical calibration",
+    "executed_code": "61c6a6bfcf8f53f2951509f26250524f0697421d",
+    "original_array_reconstruction": {
+      "original-mapping-solid_a2.npy": {
+        "sha256": "2d1e3ddcf548c148d2e2ad34873cbb26ea9e896a248e5418ffe54d13a99cd45c",
+        "bytes": 437888
+      },
+      "original-mapping-solid_ids.npy": {
+        "sha256": "804a5999b2cf98e79f8f36adacad47213620f84533862da1ced4c8547d222364",
+        "bytes": 48768
+      }
+    },
+    "input_precision_limitation": "Recorded final mapped binary64 array contains binary32-rounded values; original internal rounding stage remains unobserved",
+    "axis_comparison": {
+      "binary32_input_eigh32": {
+        "maximum_line_projector_difference": 3.8834591875591684e-08,
+        "mean_element_maximum_difference": 3.1894646787818484e-09,
+        "worst_element": 106000
+      },
+      "binary64_input_eigh64": {
+        "maximum_line_projector_difference": 1.6214885547038982e-06,
+        "mean_element_maximum_difference": 1.3959899524876947e-08,
+        "worst_element": 102036
+      },
+      "executed_native_axes": {
+        "maximum_line_projector_difference": 1.6214885547038982e-06,
+        "mean_element_maximum_difference": 1.3959899513947903e-08,
+        "worst_element": 102036
+      },
+      "reconstructed_input_eigh64": {
+        "maximum_line_projector_difference": 6.398370722138225e-11,
+        "mean_element_maximum_difference": 1.0998041226415284e-11,
+        "worst_element": 105239
+      }
+    },
+    "original_group_contract": {
+      "exact": {
+        "bindings": true,
+        "controls": true,
+        "members": true,
+        "properties": true
+      },
+      "experiment_brick_blocks": 6081,
+      "global_brick_traversal_order_exact": false,
+      "reference_brick_blocks": 69
+    },
+    "preparation": {
+      "elements": 6080,
+      "changed_axis_data_rows": 12160,
+      "non_axis_starter_bytes_exact": true,
+      "engine_bytes_exact": true,
+      "starter_line_count_exact": true,
+      "axis_comparison": {
+        "maximum_line_projector_difference": 6.398370722138225e-11,
+        "mean_element_maximum_difference": 1.0998028741862932e-11,
+        "worst_element": 105239
+      }
+    },
+    "native_inputs": {
+      "test_bar_0000.rad": {
+        "sha256": "20330515f70fcb3a60930b3a1aac301085bfb0798d60c83a2c5bc85770839e07",
+        "bytes": 2410030
+      },
+      "test_bar_0001.rad": {
+        "sha256": "9af70221a8c3c2205a97131e01002be262314c73387176d2241941847d7f6768",
+        "bytes": 183
+      }
+    },
+    "runtime": {
+      "elapsed_s": 80.1491755360039,
+      "peak_tree_rss_bytes": 285274112,
+      "exit_code": 0,
+      "limit_reason": null,
+      "solver_timeout_s": 180,
+      "whole_timeout_s": 210,
+      "rss_limit_bytes": 2684354560,
+      "threads": 1,
+      "processes": 1,
+      "source_stable": true
+    },
+    "force_comparison": {
+      "RMSE_MPa": 0.3907659064674478,
+      "RMSE_N": 15.630636258697912,
+      "interpolation": "linear on reference sample times; no extrapolation or time shift",
+      "max_absolute_difference_MPa": 1.2166624301670013,
+      "max_absolute_difference_N": 48.66649720668005,
+      "normalized_RMSE_percent_of_reference_peak": 0.510019203591756,
+      "peak_force_difference_percent": -0.00039010514688575526,
+      "samples": 150,
+      "time_window_s": [
+        0.0,
+        0.0029800955671817064
+      ]
+    },
+    "statistics": {
+      "failure_basis": "not supplied; no failure inferred from a force threshold",
+      "failure_strain": null,
+      "failure_time_s": null,
+      "measure": "engineering",
+      "modulus_MPa": 11086.265981102079,
+      "modulus_crossing_times_s": [
+        0.00048294227527989234,
+        0.001099015454660263
+      ],
+      "modulus_interval": [
+        0.0005,
+        0.0025
+      ],
+      "peak_force_N": 3064.70328424983,
+      "peak_stress_MPa": 76.61758210624575,
+      "peak_time_s": 0.0019401749595999718,
+      "samples": 150,
+      "source": "radioss_th:rbody:1:1:FY; radioss_th:node:2:104395:DY; radioss_th:node:2:104345:DY; impulse channels differentiated before force conversion",
+      "strain_at_peak": 0.008273342549800873,
+      "time_window_s": [
+        0.0,
+        0.002980098593980074
+      ]
+    },
+    "observed_onset": {
+      "basis": "saved animation frames; no exact event time inferred",
+      "first_eroded_count": 54,
+      "first_eroded_time_s": 0.0020001151133328676,
+      "last_intact_time_s": 0.0016667634481564164
+    },
+    "deletion_against_public_reference": {
+      "10": {
+        "intersection": 52,
+        "observed_count": 59,
+        "observed_time_s": 0.0030001532286405563,
+        "reference_count": 54,
+        "reference_time_s": 0.003000149969011545,
+        "same_eroded_ids": false,
+        "union": 61
+      },
+      "6": {
+        "intersection": 0,
+        "observed_count": 0,
+        "observed_time_s": 0.0016667634481564164,
+        "reference_count": 0,
+        "reference_time_s": 0.0016667614690959454,
+        "same_eroded_ids": true,
+        "union": 0
+      },
+      "7": {
+        "intersection": 52,
+        "observed_count": 54,
+        "observed_time_s": 0.0020001151133328676,
+        "reference_count": 54,
+        "reference_time_s": 0.002000112785026431,
+        "same_eroded_ids": false,
+        "union": 56
+      },
+      "8": {
+        "intersection": 52,
+        "observed_count": 59,
+        "observed_time_s": 0.0023334601428359747,
+        "reference_count": 54,
+        "reference_time_s": 0.002333457348868251,
+        "same_eroded_ids": false,
+        "union": 61
+      },
+      "9": {
+        "intersection": 52,
+        "observed_count": 59,
+        "observed_time_s": 0.002666805638000369,
+        "reference_count": 54,
+        "reference_time_s": 0.0026668028440326452,
+        "same_eroded_ids": false,
+        "union": 61
+      }
+    },
+    "change_from_previous_experiment": {
+      "axis_minus_baseline": {
+        "RMSE_N": 0.019968872782648747,
+        "maximum_absolute_difference_N": 0.11091949868591655,
+        "normalized_RMSE_percentage_point_change": -0.0001613399268508564,
+        "time_at_maximum_change_s": 0.002660118043422699
+      },
+      "frames": {
+        "test_barA001": {
+          "axis_only_ids": [],
+          "baseline_only_ids": [],
+          "deleted_count": 0,
+          "deleted_ids_exact": true,
+          "time_exact": true
+        },
+        "test_barA002": {
+          "axis_only_ids": [],
+          "baseline_only_ids": [],
+          "deleted_count": 0,
+          "deleted_ids_exact": true,
+          "time_exact": true
+        },
+        "test_barA003": {
+          "axis_only_ids": [],
+          "baseline_only_ids": [],
+          "deleted_count": 0,
+          "deleted_ids_exact": true,
+          "time_exact": true
+        },
+        "test_barA004": {
+          "axis_only_ids": [],
+          "baseline_only_ids": [],
+          "deleted_count": 0,
+          "deleted_ids_exact": true,
+          "time_exact": true
+        },
+        "test_barA005": {
+          "axis_only_ids": [],
+          "baseline_only_ids": [],
+          "deleted_count": 0,
+          "deleted_ids_exact": true,
+          "time_exact": true
+        },
+        "test_barA006": {
+          "axis_only_ids": [],
+          "baseline_only_ids": [],
+          "deleted_count": 0,
+          "deleted_ids_exact": true,
+          "time_exact": true
+        },
+        "test_barA007": {
+          "axis_only_ids": [],
+          "baseline_only_ids": [],
+          "deleted_count": 54,
+          "deleted_ids_exact": true,
+          "time_exact": true
+        },
+        "test_barA008": {
+          "axis_only_ids": [
+            105093
+          ],
+          "baseline_only_ids": [
+            105245
+          ],
+          "deleted_count": 59,
+          "deleted_ids_exact": false,
+          "time_exact": true
+        },
+        "test_barA009": {
+          "axis_only_ids": [
+            105093
+          ],
+          "baseline_only_ids": [
+            105245
+          ],
+          "deleted_count": 59,
+          "deleted_ids_exact": false,
+          "time_exact": false
+        },
+        "test_barA010": {
+          "axis_only_ids": [
+            105093
+          ],
+          "baseline_only_ids": [
+            105245
+          ],
+          "deleted_count": 59,
+          "deleted_ids_exact": false,
+          "time_exact": false
+        },
+        "test_barA011": {
+          "axis_only_ids": [
+            105093
+          ],
+          "baseline_only_ids": [
+            105245
+          ],
+          "deleted_count": 59,
+          "deleted_ids_exact": false,
+          "time_exact": false
+        }
+      },
+      "engine_deletion_events": {
+        "axis_first_printed_time_s": 0.0019529,
+        "axis_only_ids": [
+          105093
+        ],
+        "baseline_first_printed_time_s": 0.0019529,
+        "baseline_only_ids": [
+          105245
+        ],
+        "common_element_count": 58,
+        "common_element_maximum_printed_time_difference_s": 1.5100000000000096e-05,
+        "common_elements_with_different_printed_times": [
+          {
+            "axis_time_s": 0.0022891,
+            "baseline_time_s": 0.002274,
+            "element_id": 103572
+          }
+        ],
+        "count": 59,
+        "element_order_exact": false,
+        "maximum_printed_time_difference_s": null
+      }
+    },
+    "independent_review": {
+      "scope": "Raw TH direct derivative and all 11 animation frames; actual native input bytes checked",
+      "elapsed_s": 1.647,
+      "path": "fibre-axis-result-independent-review-20261201",
+      "RMSE_N": 15.6306362587,
+      "normalized_RMSE_percent_of_reference_peak": 0.5100192035917563
+    },
+    "new_solver_runs": 1,
+    "raw": "evaluation-output/fibre-axis-experiment",
+    "input_diagnosis": "evaluation-output/fibre-input-differences",
+    "product_default_changed": false,
+    "physical_validation": false,
+    "remaining_response_difference_closed": false,
+    "next_read_only_work": [
+      "Decompose residual LAW93 fields with the same material and fixed group membership under the two recorded tensor precisions",
+      "Distinguish repeated BRICK text-block ordering from actual native solver output order; do not assume causality"
+    ]
   }
 }

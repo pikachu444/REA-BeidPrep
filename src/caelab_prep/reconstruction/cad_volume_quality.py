@@ -7,6 +7,8 @@ solver admission rule.
 """
 from __future__ import annotations
 
+import hashlib
+import os
 import time
 import numpy as np
 
@@ -98,7 +100,7 @@ def _assess_candidate(before, candidate, before_metrics, candidate_metrics=None)
     return measured
 
 
-def improve_volume_mesh(mesh, topology, reference, uv_rows, parameters):
+def improve_volume_mesh(mesh, topology, reference, uv_rows, parameters, *, pending=None):
     """Try one native ``ms``/3 pass, publishing only a preserved, improved mesh.
 
     Mutate the original generated native mesh to retain its original local size
@@ -113,16 +115,38 @@ def improve_volume_mesh(mesh, topology, reference, uv_rows, parameters):
     started = time.monotonic()
     previous = _metrics(reference)
     report = dict(policy='native_interior_ms3_v1', threshold=_THRESHOLD, strategy='ms',
-                  steps=3, original_local_size_field=True, before=previous, accepted=False)
+                  steps=3, original_local_size_field=True, before=previous, accepted=False,
+                  native_call_completed=False)
     if not any(body['below_threshold'] for body in previous.values()):
+        if pending is not None:
+            raise ValueError('The restored Tet mesh has no pending quality improvement.')
         report.update(status='not_needed', seconds=time.monotonic() - started)
         return reference, uv_rows, report
+    if pending is not None:
+        # An unsupported, interrupted or corrupt restore must reach the GUI as
+        # a failed job. A successfully optimized candidate still uses the
+        # regular per-body quality, boundary and volume assessment below.
+        pending.run_pending()
+    candidate = None
     try:
-        mesh.OptimizeVolumeMesh(MeshingParameters(**parameters, optimize3d='ms', optsteps3d=3))
+        if pending is None:
+            mesh.OptimizeVolumeMesh(MeshingParameters(**parameters, optimize3d='ms', optsteps3d=3))
+        report['native_call_completed'] = True
         candidate, _ = read_netgen_mesh(mesh, topology)
         report['candidate'] = _metrics(candidate)
+        # Retain a compact record of what the native call actually returned,
+        # including when the quality decision selects the original arrays.
+        if os.environ.get('BEIDPREP_TET_OPTIMIZER_AUDIT') == '1':
+            report['candidate_array_sha256'] = {
+                name: hashlib.sha256(np.ascontiguousarray(values).ravel()).hexdigest()
+                for name, values in candidate.items()
+            }
         _assess_candidate(reference, candidate, previous, report['candidate'])
     except Exception as exc:
+        if pending is not None and (candidate is None or not isinstance(exc, ValueError)):
+            # A failed native result read or unexpected worker error cannot be
+            # presented as a successful recovery of the original candidate.
+            raise
         report.update(status='retained_original', reason=str(exc), seconds=time.monotonic() - started)
         return reference, uv_rows, report
     # Retain original surface ordering, winding, UVs, edge seeds and CAD owners.

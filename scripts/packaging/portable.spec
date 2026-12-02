@@ -37,9 +37,11 @@ worker_sources=[(str(path),str(Path('worker_source')/path.relative_to(source/'sr
 support_resources=[(str(source/'src/caelab_prep/reconstruction/support'/name),
                     'caelab_prep/reconstruction/support')
                    for name in ('manual.html','notice.md','known_issues.json','capability_reference.json')]
-geometry_build_resources=[(str(source/'scripts/reconstruction/netgen-edge-parameters'/name), 'geometry-build')
-                          for name in ('build.py', 'fetch_sources.py', 'requirements.txt',
-                                       'source-lock.json', '0009-public-occt-edge-parameters.patch', 'LICENSE.LGPL-2.1')]
+geometry_build_source = source / 'scripts/reconstruction/netgen-edge-parameters'
+geometry_lock = json.loads((geometry_build_source / 'source-lock.json').read_text(encoding='utf8'))
+geometry_asset_names = runpy.run_path(str(geometry_build_source / 'build_assets.py'))['resource_names'](geometry_lock)
+geometry_build_resources = [(str(geometry_build_source / name), 'geometry-build')
+                            for name in geometry_asset_names]
 
 a = Analysis(
     [str(entry)],

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run or reread one prepared experimental reference-spectrum ablation.
+"""Run or reread one prepared reference-spectrum or axis-only ablation.
 
 This is a diagnostic experiment, not a new calibrated default or a physical
 validation. The pinned original serial solver pair and all prepared inputs are
@@ -64,6 +64,38 @@ def verify_run_inputs(run, prepared):
             raise ValueError(f"Completed run input differs from the prepared experiment: {name}")
         verified[name] = actual
     return verified
+
+
+def checked_preparation(prepared):
+    """Retain the distinct invariant of each explicitly prepared experiment."""
+    if prepared["state"] != "prepared":
+        raise ValueError("Input preparation is incomplete")
+    context = prepared
+    if prepared.get("experiment_kind") == "axis_only_reconstructed_original_mapping":
+        from prepare_fibre_axis_experiment import without_axis_values
+
+        parent = prepared["parent_prepared"]
+        if (parent["state"] != "prepared" or not parent["non_failure_starter_bytes_exact"]
+                or not prepared["non_axis_starter_bytes_exact"] or not prepared["engine_bytes_exact"]):
+            raise ValueError("Axis-only preparation is incomplete")
+        context = {**prepared, "inputs": {**parent["inputs"], **prepared["inputs"]}}
+        for name in ("test_bar_0000.rad", "test_bar_0001.rad"):
+            previous = prepared["inputs"]["baseline_" + name]
+            if previous["sha256"] != parent["experiment_inputs"][name]["sha256"]:
+                raise ValueError("Axis-only baseline differs from the completed failure experiment")
+            old = Path(previous["path"]).read_bytes()
+            new = Path(prepared["experiment_inputs"][name]["path"]).read_bytes()
+            if name.endswith("_0000.rad"):
+                if without_axis_values(old) != without_axis_values(new):
+                    raise ValueError("Axis-only experiment changed a non-axis Starter byte")
+            elif old != new:
+                raise ValueError("Axis-only experiment changed an Engine byte")
+    elif not prepared.get("non_failure_starter_bytes_exact"):
+        raise ValueError("Failure-reference preparation is incomplete")
+    checked = {**context["inputs"], **context["experiment_inputs"]}
+    if not all(receipt(value["path"])["sha256"] == value["sha256"] for value in checked.values()):
+        raise ValueError("An input changed after experiment preparation")
+    return context, checked
 
 
 def analyze(run, prepared, output, reference_frames):
@@ -145,11 +177,7 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     prepared = json.loads(args.prepared.read_text(encoding="utf-8"))
-    if prepared["state"] != "prepared" or not prepared["non_failure_starter_bytes_exact"]:
-        raise ValueError("Input preparation is incomplete")
-    checked = {**prepared["inputs"], **prepared["experiment_inputs"]}
-    if not all(receipt(value["path"])["sha256"] == value["sha256"] for value in checked.values()):
-        raise ValueError("An input changed after experiment preparation")
+    prepared, checked = checked_preparation(prepared)
     expected = measurement_contract(
         Path(prepared["experiment_inputs"]["test_bar_0000.rad"]["path"]).read_bytes(),
         Path(prepared["inputs"]["reference"]["path"]),
@@ -194,6 +222,7 @@ def main():
         raise RuntimeError(f"Solver did not complete: {run['state']}: {run.get('error')}")
     result = analyze(run, prepared, args.output, args.reference_frames)
     result.update({"state": "completed", "elapsed_s": time.monotonic() - start,
+        "experiment_kind": prepared.get("experiment_kind", "inferred_failure_reference"),
         "prepared_receipt": receipt(args.prepared), "runtime_receipt": receipt(args.runtime_receipt),
         "new_solver_runs": 0 if args.existing_run else 1,
         "source_unchanged": all(receipt(value["path"])["sha256"] == value["sha256"] for value in checked.values())})

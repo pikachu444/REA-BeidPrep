@@ -34,7 +34,8 @@ class MedialTransitionSampler:
 
     def __init__(self, solid, source_face, opposite_face, support_groups, *,
                  input_sha256=None, checkpoint_directory=None,
-                 seed_directories=(), point_tolerance=1e-7, check=None, distance_method='native'):
+                 seed_directories=(), point_tolerance=1e-7, check=None, distance_method='native',
+                 solid_classification_method='native'):
         from OCC.Core.BRepClass3d import BRepClass3d_SolidClassifier
         from .normal_medial import NormalMedialSolver
         from .trimmed_grid import OriginalTrimGrid
@@ -58,10 +59,19 @@ class MedialTransitionSampler:
                 raise ValueError('Unknown finite-face distance metric')
             self.projector_type = FaceBoundaryProjector
             solver_type = BoundaryNormalMedialSolver
+        if solid_classification_method != 'native':
+            from .support_classification import CLASSIFICATION_METHOD
+            from .boundary_distance import DISTANCE_METHOD
+            from .support_normal import SupportRayNormalMedialSolver
+            if solid_classification_method != CLASSIFICATION_METHOD or distance_method != DISTANCE_METHOD:
+                raise ValueError('The selected solid recheck requires the explicit original-boundary distance metric')
+            solver_type = SupportRayNormalMedialSolver
         self.solver = solver_type(solid, source_face, self.groups, point_tolerance, self.check)
         self.projectors = tuple(self.projector_type(group) for group in self.groups)
         self.classifier = BRepClass3d_SolidClassifier()
         self.classifier.Load(solid)
+        if solid_classification_method != 'native':
+            self.classifier = self.solver.classifier
         a_domain, b_domain = (breptools.UVBounds(face) for face in (source_face, opposite_face))
         support_bounds = (
             _support_bounds(BRep_Tool.Surface(source_face), a_domain, .25),
@@ -71,6 +81,7 @@ class MedialTransitionSampler:
             solid, source_face, opposite_face, point_tolerance, support_bounds,
             input_sha256=input_sha256, support_groups=self.groups,
             group_point_method='normal_first_exit', group_distance_method=distance_method,
+            solid_classification_method=solid_classification_method,
         )
         self.storage = None
         self.cache = {}

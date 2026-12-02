@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-02",
+  "source": "Framework Desktop PSU duct",
+  "face": 82,
+  "whole_source_faces": 115,
+  "tolerance_mm": 0.0001,
+  "scope": "Single full CAD face; residual is the absolute difference of distances to the two wall groups.",
+  "source_unchanged": true,
+  "fits": [
+    {
+      "case": "original-complete",
+      "fit_algorithm": "existing parametric-boundary query",
+      "previous_point_cache": true,
+      "patches": 1402,
+      "complete_round": 3,
+      "stop": "specified_rounds",
+      "fit_seconds": 1113.950279962,
+      "peak_rss_mib": 245.62890625,
+      "maximum_compound_fit_error_mm": 0.0005707202309513937,
+      "fit_accepted": false,
+      "saved_brep": {
+        "topology": {
+          "faces": 1402,
+          "expected_faces": 1402,
+          "components": 1,
+          "free_edges": 94,
+          "expected_free_edges": 94,
+          "shared_edges": 2056,
+          "expected_shared_edges": 2056,
+          "nonmanifold_edges": 0,
+          "same_direction_interfaces": 0,
+          "mismatched_adjacencies": 0
+        },
+        "brep_valid": true,
+        "distance_representation": "original_surface_pcurves",
+        "samples": 8412,
+        "maximum_residual": 0.0007154057369669342,
+        "failures": 202,
+        "positive_normals": 8412,
+        "negative_normals": 0,
+        "degenerate_normals": 0,
+        "maximum_saved_brep_distance": 2.6203521364587025e-13,
+        "seconds": 262.00469366000016,
+        "passed": false
+      }
+    },
+    {
+      "case": "row-seeded",
+      "fit_algorithm": "existing parametric-boundary query",
+      "previous_point_cache": true,
+      "patches": 649,
+      "complete_round": 1,
+      "stop": "medial_point_failure",
+      "fit_seconds": 872.0494141010004,
+      "peak_rss_mib": 227.60546875,
+      "maximum_compound_fit_error_mm": 0.0025484086488648527,
+      "fit_accepted": false,
+      "saved_brep": {
+        "topology": {
+          "faces": 649,
+          "expected_faces": 649,
+          "components": 1,
+          "free_edges": 65,
+          "expected_free_edges": 65,
+          "shared_edges": 941,
+          "expected_shared_edges": 941,
+          "nonmanifold_edges": 0,
+          "same_direction_interfaces": 0,
+          "mismatched_adjacencies": 0
+        },
+        "brep_valid": true,
+        "distance_representation": "original_surface_pcurves",
+        "samples": 3894,
+        "maximum_residual": 0.0022539862173819314,
+        "failures": 843,
+        "positive_normals": 3894,
+        "negative_normals": 0,
+        "degenerate_normals": 0,
+        "maximum_saved_brep_distance": 2.4325065010975337e-13,
+        "seconds": 111.81249440200008,
+        "passed": false
+      }
+    },
+    {
+      "case": "span-corrected",
+      "fit_algorithm": "8990534; handles empty native extrema",
+      "previous_point_cache": false,
+      "patches": 312,
+      "complete_round": 0,
+      "stop": "fit_time_budget",
+      "fit_seconds": 1221.725749137,
+      "peak_rss_mib": 226.296875,
+      "maximum_compound_fit_error_mm": 0.022009994230551385,
+      "fit_accepted": false,
+      "saved_brep": {
+        "topology": {
+          "faces": 312,
+          "expected_faces": 312,
+          "components": 1,
+          "free_edges": 50,
+          "expected_free_edges": 50,
+          "shared_edges": 443,
+          "expected_shared_edges": 443,
+          "nonmanifold_edges": 0,
+          "same_direction_interfaces": 0,
+          "mismatched_adjacencies": 0
+        },
+        "brep_valid": true,
+        "distance_representation": "original_surface_pcurves",
+        "samples": 1872,
+        "maximum_residual": 0.012029537910493548,
+        "failures": 652,
+        "positive_normals": 1872,
+        "negative_normals": 0,
+        "degenerate_normals": 0,
+        "maximum_saved_brep_distance": 2.330753469956438e-13,
+        "seconds": 106.06760231000044,
+        "passed": false
+      }
+    }
+  ],
+  "same_saved_candidate_final_distance_recheck": {
+    "scope": "Same saved BREP, same six independent samples per face, corrected boundary query",
+    "faces": 1402,
+    "samples": 8412,
+    "maximum_mm": 0.0005658059962557749,
+    "median_mm": 5.1691095366290796e-06,
+    "p95_mm": 5.1945150762588975e-05,
+    "above": {
+      "0.0001": 202,
+      "0.001": 0,
+      "0.01": 0
+    },
+    "seconds": 265.6293334760003
+  },
+  "thickness_at_fitted_vertices": {
+    "n": 749,
+    "minimum_mm": 0.8640151780984862,
+    "median_mm": 1.2210958870623605,
+    "maximum_mm": 2.2782899731641653
+  },
+  "matched_patch_comparison": {
+    "original": {
+      "patches": 12,
+      "probes": 72,
+      "maximum_residual_mm": 0.0008000769965713639,
+      "above_0.0001_mm": 15,
+      "patches_with_exceedances": 5
+    },
+    "span_search": {
+      "patches": 12,
+      "probes": 72,
+      "maximum_residual_mm": 0.00020168320726465794,
+      "above_0.0001_mm": 15,
+      "patches_with_exceedances": 5
+    }
+  },
+  "independent_check_on_original_edge": {
+    "scope": "PSU source face 82 normal rays, original pcurve local edge 3 on face 60",
+    "samples": 468,
+    "independent_samples_per_edge": 513,
+    "chart_s": [
+      0.004,
+      0.012
+    ],
+    "chart_t": [
+      0.95,
+      0.953
+    ],
+    "depths_mm": [
+      0.605,
+      0.60765,
+      0.60833723,
+      0.61
+    ],
+    "threshold_mm": 1e-07,
+    "before": {
+      "above": 257,
+      "maximum_absolute_error_mm": 0.0015822092841104585
+    },
+    "empty_extrema_recovery": {
+      "above": 5,
+      "maximum_absolute_error_mm": 7.451552962456365e-05
+    },
+    "sample_guard": {
+      "above": 0,
+      "maximum_absolute_error_mm": 1.8096635301390052e-14
+    }
+  },
+  "research_algorithm": "5b379be9738eba41210cf2c4253014bf405f232f",
+  "full_face_experiment_version": "8990534494cecc141286b3e2e773576cac8e3c1a",
+  "passed_strict_design_target": false
+}

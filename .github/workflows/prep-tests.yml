@@ -8,6 +8,62 @@ permissions:
   contents: read
 
 jobs:
+  native-optimizer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y zlib1g-dev libglu1-mesa libgl1 libegl1 libxkbcommon0 libfontconfig1
+      - run: python -m pip install -e ".[dev,widgets]"
+      - name: Build the locked native optimizer runtime
+        run: |
+          mkdir -p optimizer-evidence
+          optimizer_runtime_root="$RUNNER_TEMP/netgen-checkpoint"
+          echo "BEIDPREP_NETGEN_CHECKPOINT_ROOT=$optimizer_runtime_root" >> "$GITHUB_ENV"
+          python scripts/reconstruction/netgen-edge-parameters/build.py --output "$optimizer_runtime_root" > optimizer-evidence/build.log 2>&1
+      - name: Verify fresh-process state and packaging without optional skips
+        run: >-
+          python -m pytest -q -ra
+          tests/reconstruction/test_native_volume_checkpoint.py
+          tests/reconstruction/test_netgen_runtime_patches.py
+          tests/test_portable_packaging.py
+          --junitxml=optimizer-evidence/tests.xml
+      - name: Exercise all original-state fixtures and native refusal boundaries
+        run: |
+          python - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          from caelab_prep.reconstruction.geometry_runtime import netgen_runtime
+          root = Path(os.environ['BEIDPREP_NETGEN_CHECKPOINT_ROOT'])
+          python, env, _ = netgen_runtime(python=str(root / '.venv/bin/python'), prefix=str(root / 'patched-install'), configured=False)
+          env['PYTHONPATH'] = str(Path('src').resolve()) + os.pathsep + env.get('PYTHONPATH', '')
+          out = Path('optimizer-evidence').resolve()
+          for case in ('layers', 'single', 'cad'):
+              subprocess.run([python, 'scripts/reconstruction/probe_native_volume_checkpoint.py', '--case', case, '--output', str(out / case)], env=env, check=True, timeout=90)
+          subprocess.run([python, 'scripts/reconstruction/check_native_volume_checkpoint.py', '--layers', str(out / 'layers'), '--cad', str(out / 'cad'), '--output', str(out / 'refusals')], env=env, check=True, timeout=90)
+          PY
+      - name: Cancel and resume the real CAD optimizer through the Qt dialog
+        env:
+          QT_QPA_PLATFORM: offscreen
+          BEIDPREP_TET_RECOVERY_EVIDENCE: optimizer-evidence
+        run: |
+          python scripts/reconstruction/build_native.py --if-needed
+          python -m pytest -q -ra tests/reconstruction/test_cad_optimizer_recovery.py --junitxml=optimizer-evidence/tet-gui-resume.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-optimizer-state
+          path: optimizer-evidence/
+          if-no-files-found: warn
+          retention-days: 3
+
   cad-midsurface:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -40,7 +96,7 @@ jobs:
         run: |
           "$MEDIAL_CAD_PYTHON" -m pip install 'pytest>=8,<9'
           "$MEDIAL_CAD_PYTHON" -c 'import OCC.Core.BRepPrimAPI, numpy, scipy'
-          "$MEDIAL_CAD_PYTHON" -m pytest -q -ra tests/reconstruction/cad/test_freeform.py tests/reconstruction/cad/test_fit_checkpoint.py tests/reconstruction/cad/test_thickness.py tests/reconstruction/cad/test_midsurface.py tests/reconstruction/cad/test_curved_junctions.py tests/reconstruction/cad/test_face_groups.py tests/reconstruction/cad/test_normal_medial.py tests/reconstruction/cad/test_transition_patches.py tests/reconstruction/cad/test_boundary_distance.py
+          "$MEDIAL_CAD_PYTHON" -m pytest -q -ra tests/reconstruction/cad/test_freeform.py tests/reconstruction/cad/test_fit_checkpoint.py tests/reconstruction/cad/test_thickness.py tests/reconstruction/cad/test_midsurface.py tests/reconstruction/cad/test_curved_junctions.py tests/reconstruction/cad/test_face_groups.py tests/reconstruction/cad/test_normal_medial.py tests/reconstruction/cad/test_transition_patches.py tests/reconstruction/cad/test_boundary_distance.py tests/reconstruction/cad/test_support_classification.py tests/reconstruction/cad/test_support_normal.py
 
   document:
     strategy:
@@ -229,6 +285,7 @@ jobs:
           tests/reconstruction/fibre/test_failure_reference.py
           tests/reconstruction/fibre/test_failure_reference_ui.py
           tests/reconstruction/fibre/test_failure_reference_experiment_inputs.py
+          tests/reconstruction/fibre/test_axis_experiment_inputs.py
           tests/reconstruction/fibre/test_storage_export.py
           tests/reconstruction/fibre/test_fibre_ui.py
       - name: CAD mesh jobs, quality warnings, cancellation and comparison reporting
@@ -246,6 +303,7 @@ jobs:
           tests/reconstruction/test_cad_mesh_archive.py
           tests/reconstruction/test_cad_mesh_archive_ui.py
           tests/reconstruction/test_cad_adoption_preview_lifetime.py
+          tests/reconstruction/test_cad_dialog_geometry.py
           tests/reconstruction/test_cad_refactor_review.py
           tests/reconstruction/test_mesh_generation.py
           tests/reconstruction/native/test_meshing_ui.py
