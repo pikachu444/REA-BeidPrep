@@ -235,14 +235,8 @@ def generate_hybrid_hex_core(source, output_dir, *, length_unit, core_size,
 
 
 
-def _generate(source, output_dir, *, assembly, length_unit, core_size,
-              boundary_size, safety_margin, min_scaled_jacobian, min_tet_sicn,
-              relative_volume_tolerance, allow_tet_fallback, adaptive_core, cancel_event, timeout,
-              interface_policy="conformal", thin_wall_retry=False):
-    source = Path(source).expanduser().resolve()
-    if source.suffix.lower() not in (".step", ".stp", ".brep", ".brp") or not source.is_file():
-        raise PrepError("invalid_hybrid_source", "Choose a readable STEP or BREP solid.")
-    unit = cad_coordinate_length_unit(source, length_unit)
+def _hybrid_parameters(core_size, boundary_size, safety_margin, min_scaled_jacobian,
+                       min_tet_sicn, relative_volume_tolerance, timeout, allow_tet_fallback):
     if boundary_size is None:
         boundary_size = core_size
     numbers = {"core_size": core_size, "boundary_size": boundary_size, "safety_margin": safety_margin,
@@ -259,12 +253,25 @@ def _generate(source, output_dir, *, assembly, length_unit, core_size,
         raise PrepError("invalid_hybrid_request", "Core size, boundary size and timeout must be positive.")
     if max(min_scaled_jacobian, min_tet_sicn, relative_volume_tolerance) > 1:
         raise PrepError("invalid_hybrid_request", "Quality floors and relative volume tolerance must be at most one.")
+    if type(allow_tet_fallback) is not bool:
+        raise PrepError("invalid_hybrid_request", "Tet fallback requires an explicit boolean setting.")
+    return numbers
+
+
+def _generate(source, output_dir, *, assembly, length_unit, core_size,
+              boundary_size, safety_margin, min_scaled_jacobian, min_tet_sicn,
+              relative_volume_tolerance, allow_tet_fallback, adaptive_core, cancel_event, timeout,
+              interface_policy="conformal", thin_wall_retry=False):
+    source = Path(source).expanduser().resolve()
+    if source.suffix.lower() not in (".step", ".stp", ".brep", ".brp") or not source.is_file():
+        raise PrepError("invalid_hybrid_source", "Choose a readable STEP or BREP solid.")
+    unit = cad_coordinate_length_unit(source, length_unit)
+    numbers = _hybrid_parameters(core_size, boundary_size, safety_margin, min_scaled_jacobian,
+                                 min_tet_sicn, relative_volume_tolerance, timeout, allow_tet_fallback)
     if type(thin_wall_retry) is not bool or (thin_wall_retry and (assembly or not adaptive_core or safety_margin > 0)):
         raise PrepError("invalid_hybrid_request", "The thin-wall retry requires a single adaptive solid with automatic clearance.")
     if type(adaptive_core) is not bool:
         raise PrepError("invalid_hybrid_request", "Adaptive core requires a boolean setting.")
-    if type(allow_tet_fallback) is not bool:
-        raise PrepError("invalid_hybrid_request", "Tet fallback requires an explicit boolean setting.")
     if interface_policy not in {"conformal", "independent"}:
         raise PrepError("invalid_hybrid_request", "Choose conformal or independent assembly interfaces.")
     request = {**numbers, "length_unit": unit, "allow_tet_fallback": allow_tet_fallback, "adaptive_core": adaptive_core, "assembly": assembly}

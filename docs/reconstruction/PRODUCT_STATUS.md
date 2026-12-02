@@ -2,6 +2,8 @@
 
 REA-BeidPrep은 **개발 중인 Qt 데스크톱 CAE 프로그램**입니다. CAD에서 메시를 만들고 모델을 편집·저장하며 해석과 결과 확인으로 이어지는 기능을 제공합니다. 복잡한 중립면, 섬유 재료 응답, 대형 모델과 Windows 배포에는 아직 보완할 부분이 있습니다.
 
+외부 프로그램에서 사용할 수 있는 Python 전략 API, 교체 가능한 알고리즘과 저장 패키지의 품질 검증은 [메시 설계와 실행 예제](../meshing-design.md)에 있습니다. 마지막으로 통합한 코드와 다음 우선순위는 [전체 인계](../../HANDOFF.md)에서 확인합니다.
+
 **적응형 Hex.** 새 단일 솔리드는 Cartesian과 HXT 후보의 실제 Hex 체적을 비교한다. 기존 Tet를 순수 Hex로 변환할 때는 경계를 고정하고 내부 저품질 셀을 최적화할 수 있다. [63개 공개 CAD 평가·실무 사용 범위](../adaptive-hex-meshing.md) · [63개 모델별 실물 요소 단면과 수치](../mesher-evidence/2026-12-02/hexme-gallery/README.md) · [메셔 후속 개발 순서](../hex-meshing-next-session.md)
 
 **산업형 혼합 Hex 후속.** 원 CAD에서 생성한 기본 자동 후보는 HexMe의 같은 63종에서 51 → 54종, 별도 실무 CAD는 0/10종이다. 추가된 M8·S6·S26은 저장 패키지를 다시 열고 원 CAD 곡선·면을 비교했다. M8과 S6에서 곡면 정밀도가 낮아지는 비용도 측정했다. [63종 결과·추가 단면·소요 시간](../mesher-evidence/2026-12-02/cavity-repair/README.md)

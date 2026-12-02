@@ -8,7 +8,13 @@
 
 세 후보의 실제 재열기 최대 잔차는 기존 분할 0.0007154 mm(1,402패치), 경계 분할선 추가 0.0022540 mm(649패치), 빈 극점을 보정하고 처음부터 적합한 경우 0.0120295 mm(312패치)였습니다. 국소 비교는 동일한 12패치·72개 독립 점에서 0.00080008 → 0.00020168 mm였습니다. 실제 경계 468점의 거리 차이도 1e-7 mm 초과 257 → 5 → 0건으로 줄었습니다. 가장 마지막 보정은 기존 완성 형상의 재측정과 국소 시험에 사용했으며 새 형상을 처음부터 다시 생성하지 않았습니다.
 
-[전체 결과와 시간·품질 수치](https://github.com/pikachu444/REA-BeidPrep/blob/codex/mesh-closure-20261202/docs/mesh-closure-20261202.md) · [기하학 실측](https://github.com/pikachu444/REA-BeidPrep/blob/codex/duct-closure-20261202/docs/research/adaptive-medial-checkpoints/duct-dec02-full-results.json) · [원본 CAD·세 후보 BREP·독립 검증 원자료](https://chatgpt.com/library?file_id=libfile_fde3_f-4aa38c0884948191a65260a5e7eb1d54_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal)
+[전체 결과와 시간·품질 수치](mesh-closure-20261202.md) · [기하학 실측](research/adaptive-medial-checkpoints/duct-dec02-full-results.json) · [원본 CAD·세 후보 BREP·독립 검증 원자료](https://chatgpt.com/library?file_id=libfile_fde3_f-4aa38c0884948191a65260a5e7eb1d54_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal)
+
+## main에서 복원한 결과 · 12월 3일
+
+원본 STEP과 이전 계산점을 Python 3.10.22 / PythonOCC 7.7.2 / NumPy 1.26.4 / SciPy 1.11.4에서 재개했습니다. 1,402패치와 749정점, 원형 유지, 최대 보간 오차 0.00057072023 mm가 이전 실행과 같았습니다. 경계에 세 줄을 추가한 649패치 BREP도 다시 열었습니다. 3,894점 중 843점이 0.0001 mm를 초과했고 최대 0.0022539862 mm였습니다. 다음 분할을 재개하면 이전과 같은 좌표 (0.008293842744197862, 0.95183)에서 법선 근이 허용오차를 만족하지 못합니다. [재개 코드](../scripts/reconstruction/compare_adaptive_midmesh.py) · [저장 BREP 독립 측정](../scripts/reconstruction/verify_medial_patches.py) · [이전 결과 대조표](research/adaptive-medial-checkpoints/duct-dec02-full-results.json)
+
+제품의 면 그룹 계산점 캐시(schema 3·4·5)는 구간 탐색 보정 이전의 **이미 성공한 점**을 재사용합니다. 원본 CAD·지지면·허용오차·거리 알고리즘·런타임 등 나머지 필드가 같고, 기록된 이전 구현에서 해당 후속 구현으로 넘어갈 때만 허용합니다. 연구용 분할 상태의 지문과 거절 규칙은 별도로 유지합니다.
 
 ## 이전 작업 기록
 

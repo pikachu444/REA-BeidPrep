@@ -20,7 +20,7 @@ python scripts/reconstruction/audit_hybrid_cad_features.py /path/to/saved-cartes
 
 ## 이전 세션 브랜치의 복원 지점
 
-12월 3일에 PR #8 병합 커밋과 원격 작업 브랜치 11개의 이력을 대조했다. 아래 9개 브랜치의 끝 커밋은 모두 `main`에 포함돼 있다. 각 링크에서 해당 세션이 마지막으로 저장한 상태를 열 수 있다. [확인한 제품 커밋](https://github.com/pikachu444/REA-BeidPrep/commit/733c80cbdda0842d3ae3309c49f7312eb6146aea)
+12월 3일 통합의 첫 기준은 [PR #9의 main](https://github.com/pikachu444/REA-BeidPrep/commit/79f93792c6157d77b5e56d960c0ca2954cbb9e29)입니다. 아래 링크는 작업 브랜치 정리 후에도 당시 코드를 엽니다. 현재 개발은 최신 `main`에서 이어갑니다.
 
 | 세션 브랜치 | 보존된 끝 커밋 |
 |---|---|
@@ -34,7 +34,7 @@ python scripts/reconstruction/audit_hybrid_cad_features.py /path/to/saved-cartes
 | codex/meshing-resume-and-windows-20261201 | [9260a87a](https://github.com/pikachu444/REA-BeidPrep/commit/9260a87ab47dbe7fd39ef2826411d34d6e69e781) |
 | codex/recover-original-instructions-20261201 | [f8400c66](https://github.com/pikachu444/REA-BeidPrep/commit/f8400c66ce9ab8820805cdafa9de549c45b84d09) |
 
-덕트·중립면 연구의 13개 커밋은 `codex/duct-closure-20261202`에 저장돼 있다. `codex/adaptive-medial-mesh-20261201`의 8개도 이 13개에 포함된다. PR #8 시점의 `main`과 덕트 브랜치를 시험 병합했을 때 중립면 적합·체크포인트·진단 코드와 테스트 등 9개 파일에서 충돌했다. 덕트 통합 작업은 두 버전의 동작을 대조하는 단계부터 이어간다. [덕트 연구 브랜치의 코드](https://github.com/pikachu444/REA-BeidPrep/tree/78a8563e2d7d5e3cebb7cf82827bb509197b00d4) · [중립면 재시작 지점](https://github.com/pikachu444/REA-BeidPrep/commit/cfdbf8e693302caed0d562e34b17faa52193053c)
+덕트·중립면의 13개 커밋(이 중 적응형 중립면 8개 포함)과 제품 버전의 9개 충돌 파일은 [통합 PR #10](https://github.com/pikachu444/REA-BeidPrep/pull/10)에서 조정했습니다. 원 CAD 면·접선 검증을 유지하고 새 거리 영점 알고리즘 및 기존 계산점의 복원을 결합했습니다. [덕트 원본 커밋](https://github.com/pikachu444/REA-BeidPrep/commit/78a8563e2d7d5e3cebb7cf82827bb509197b00d4) · [연구 결과·재개 방법](adaptive-medial-research.md) · [새 Hex 전략 등록](meshing-design.md)
 
 ## PR #6의 기준 기록
 

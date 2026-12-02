@@ -100,3 +100,23 @@ def test_legacy_report_reconnects_selected_original_cad_before_adoption(generate
     assert dialog.adopt(); pump_until(dialog)
     assert dialog.result is not None, dialog.error.text()
     assert str(source) in session._source_paths
+
+
+def test_open_relocated_candidate_with_external_strategy_label(mixed_candidate, tmp_path):
+    candidate = mixed_candidate
+    folder = tmp_path / 'host-package'
+    shutil.copytree(candidate.report_path.parent, folder)
+    path = folder / candidate.report_path.name
+    raw = json.loads(path.read_text())
+    raw['core_audit']['method_selection'] = {'selected': 'Host optimizer'}
+    path.write_text(json.dumps(raw))
+    session, _, _ = _session(candidate.native)
+    dialog = MeshCandidateDialog(session, enable_viewport=False)
+    dialog.show()
+    try:
+        dialog.open_candidate(path)
+        pump_until(dialog)
+        assert dialog.candidate is not None, dialog.error.text()
+        assert 'Host optimizer' in dialog.summary.text()
+    finally:
+        dialog.reject()

@@ -234,7 +234,7 @@ def test_pre_bracketing_points_resume_only_with_the_same_geometry_and_settings(t
     legacy = dict(current, point_algorithm_sha256=old_digest)
     assert not point_fingerprints_match(current, legacy)
     assert not point_fingerprints_match(dict(legacy, point_algorithm_sha256='unknown'), current)
-    for key in ('runtime', 'input_sha256', 'point_tolerance'):
+    for key in ('pythonocc', 'input_file_sha256', 'point_tolerance'):
         assert not point_fingerprints_match(dict(legacy, **{key: 'changed'}), current)
     manifest.write_text(json.dumps(dict(record, fingerprint=legacy)))
     resumed = sampler(*geometry, checkpoint_directory=tmp_path, **options)
