@@ -28,9 +28,10 @@ def _unpack_skin(data):
 def _unpack(data):
     skin = _unpack_skin(data["skin"])
     prepared = data["prepared"]
-    prepared["nodes"] = {int(i): tuple(xyz) for i, xyz in prepared["nodes"].items()}
-    prepared["cells"] = {int(i): [tuple(row) for row in rows] for i, rows in prepared["cells"].items()}
-    prepared["cavity"] = [tuple(row) for row in prepared["cavity"]]
+    for candidate in [prepared] + ([prepared["alternate"]] if "alternate" in prepared else []):
+        candidate["nodes"] = {int(i): tuple(xyz) for i, xyz in candidate["nodes"].items()}
+        candidate["cells"] = {int(i): [tuple(row) for row in rows] for i, rows in candidate["cells"].items()}
+        candidate["cavity"] = [tuple(row) for row in candidate["cavity"]]
     return skin, prepared
 
 

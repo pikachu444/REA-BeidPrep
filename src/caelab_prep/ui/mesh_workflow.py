@@ -1107,6 +1107,10 @@ class MeshCandidateDialog(QDialog):
         form.addRow("코어 안전 여유 거리" if self._ko() else "Safety margin", self.safety_margin)
         self._safety_margin_label = form.labelForField(self.safety_margin)
 
+        self.adaptive_core = QCheckBox("형상에 맞춰 코어 방향과 간격 조정" if self._ko() else
+                                       "Adapt core orientation and pitch to the CAD")
+        self.adaptive_core.setChecked(True)
+        form.addRow(self.adaptive_core)
         self.allow_tet_fallback = QCheckBox(
             "코어 배치 불가 시 순수 Tet4 대체 허용" if self._ko() else "Allow pure Tet4 fallback when core cannot fit"
         )
@@ -1337,6 +1341,7 @@ class MeshCandidateDialog(QDialog):
         for field in (self.dimension, self.policy, self.hybrid_topology, self.source_unit):
             field.currentIndexChanged.connect(self._cad_inputs_changed)
         self.hybrid_topology.currentIndexChanged.connect(self._source_controls)
+        self.adaptive_core.toggled.connect(self._cad_inputs_changed)
         self.allow_tet_fallback.toggled.connect(self._cad_inputs_changed)
         for field in (self.material, self.section, self.length):
             field.currentIndexChanged.connect(self._invalidate_replacement)
@@ -1450,6 +1455,7 @@ class MeshCandidateDialog(QDialog):
         self.core_size.setPlaceholderText("양수 육면체 코어 간격" if ko else "Positive core hex pitch")
         self.boundary_size.setPlaceholderText("양수 경계 표면 요소 크기" if ko else "Positive boundary size")
         self.safety_margin.setPlaceholderText("0 이상 여유 거리" if ko else "Non-negative clearance")
+        self.adaptive_core.setText("형상에 맞춰 코어 방향과 간격 조정" if ko else "Adapt core orientation and pitch to the CAD")
         self.allow_tet_fallback.setText(
             "코어 배치 불가 시 순수 Tet4 대체 허용" if ko else "Allow pure Tet4 fallback when core cannot fit"
         )
@@ -1810,6 +1816,7 @@ class MeshCandidateDialog(QDialog):
         ):
             widget.setVisible(hybrid)
             lbl.setVisible(hybrid)
+        self.adaptive_core.setVisible(hybrid)
         self.allow_tet_fallback.setVisible(hybrid)
         self.hybrid_topology_note.setText(self._independent_assembly_notice())
         self.hybrid_topology_note.setVisible(hybrid and self.hybrid_topology.currentData() == "independent")
@@ -2150,6 +2157,7 @@ class MeshCandidateDialog(QDialog):
             self.core_size,
             self.boundary_size,
             self.safety_margin,
+            self.adaptive_core,
             self.allow_tet_fallback,
             self.material,
             self.section,
@@ -2292,6 +2300,7 @@ class MeshCandidateDialog(QDialog):
                 unit = self.source_unit.currentData()
                 topo = self.hybrid_topology.currentData()
                 fallback = bool(self.allow_tet_fallback.isChecked())
+                adaptive = self.adaptive_core.isChecked()
             except Exception as exc:
                 self._show_error(exc)
                 return False
@@ -2307,6 +2316,7 @@ class MeshCandidateDialog(QDialog):
                     boundary_size=bound_sz,
                     safety_margin=margin,
                     allow_tet_fallback=fallback,
+                    adaptive_core=adaptive,
                     cancel_event=self._cancel,
                 )
                 if topo == "assembly":

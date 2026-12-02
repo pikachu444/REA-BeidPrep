@@ -184,7 +184,7 @@ def _phase(phase, source, run, request_file, interpreter, environment, deadline,
 
 def generate_hybrid_from_netgen_boundary(package, output_dir, *, core_size, length_unit=None,
         tet_size=None, safety_margin=0., min_scaled_jacobian=.025, min_tet_sicn=.08,
-        relative_volume_tolerance=.03, allow_tet_fallback=False,
+        relative_volume_tolerance=.03, allow_tet_fallback=False, adaptive_core=False,
         interface_policy="conformal", cancel_event=None, timeout=180.):
     """Reuse all triangular CAD faces from a portable ``CadMeshArchive``.
 
@@ -211,6 +211,8 @@ def generate_hybrid_from_netgen_boundary(package, output_dir, *, core_size, leng
         raise PrepError("invalid_hybrid_request", "Core size, tolerances and timeout must be finite nonnegative numbers.")
     if min(core_size, tet_size, timeout) <= 0 or max(min_scaled_jacobian, min_tet_sicn, relative_volume_tolerance) > 1:
         raise PrepError("invalid_hybrid_request", "Positive core size/timeout and quality/tolerance values at most one are required.")
+    if type(adaptive_core) is not bool:
+        raise PrepError("invalid_hybrid_request", "Adaptive core requires a boolean setting.")
     if type(allow_tet_fallback) is not bool or interface_policy not in {"conformal", "independent"}:
         raise PrepError("invalid_hybrid_request", "Tet fallback must be explicit; choose conformal or independent interfaces.")
     from .fixed_boundary_quality import require_fixed_boundary_quality
@@ -223,9 +225,9 @@ def generate_hybrid_from_netgen_boundary(package, output_dir, *, core_size, leng
     code_root = Path(__file__).resolve().parents[1]
     code_hashes = {name: digest(code_root / name) for name in (
         "adapters/netgen_hybrid_geometry.py", "adapters/netgen_hybrid_worker.py", "adapters/netgen_hybrid_checkpoint.py",
-        "adapters/hybrid_hex_core_geometry.py", "adapters/hybrid_hex_core_worker.py",
+        "adapters/hybrid_hex_core_geometry.py", "adapters/hybrid_core_frames.py", "adapters/hybrid_hex_core_worker.py",
         "reconstruction/cad_mesh_pipeline.py", "reconstruction/cad_meshing.py", "reconstruction/cad_mesh_archive.py")}
-    request = {**numbers, "length_unit": unit, "assembly": True, "allow_tet_fallback": allow_tet_fallback,
+    request = {**numbers, "length_unit": unit, "assembly": True, "allow_tet_fallback": allow_tet_fallback, "adaptive_core": adaptive_core,
                "interface_policy": interface_policy, "boundary_backend": "saved_netgen_cad_boundary",
                **input_metadata, "boundary_generation_options": archive.options}
     signature = _preparation_signature(request, code_hashes)
