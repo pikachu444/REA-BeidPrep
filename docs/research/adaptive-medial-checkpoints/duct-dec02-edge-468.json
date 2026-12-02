@@ -1,0 +1,32 @@
+{
+  "scope": "PSU source face 82 normal rays, original pcurve local edge 3 on face 60",
+  "samples": 468,
+  "independent_samples_per_edge": 513,
+  "chart_s": [
+    0.004,
+    0.012
+  ],
+  "chart_t": [
+    0.95,
+    0.953
+  ],
+  "depths_mm": [
+    0.605,
+    0.60765,
+    0.60833723,
+    0.61
+  ],
+  "threshold_mm": 1e-07,
+  "before": {
+    "above": 257,
+    "maximum_absolute_error_mm": 0.0015822092841104585
+  },
+  "empty_extrema_recovery": {
+    "above": 5,
+    "maximum_absolute_error_mm": 7.451552962456365e-05
+  },
+  "sample_guard": {
+    "above": 0,
+    "maximum_absolute_error_mm": 1.8096635301390052e-14
+  }
+}

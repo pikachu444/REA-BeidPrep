@@ -39,3 +39,19 @@ def test_empty_extrema_recovers_an_interior_foot_and_reuses_the_curve():
     projector.Perform(gp_Pnt(-1., -1., 0.))
     assert projector.samples is samples
     np.testing.assert_allclose(projector.NearestPoint().Coord(), (0., 0., 0.), rtol=0, atol=1e-14)
+
+
+def test_nonempty_extrema_can_omit_the_closest_point():
+    class IncompleteExtrema(EmptyExtrema):
+        def NbPoints(self):
+            return 1
+
+        def NearestPoint(self):
+            return self.curve.Value(0.)
+
+    projector = SpanBoundaryProjector(IncompleteExtrema())
+    projector.Perform(gp_Pnt(.5, .25, .1))
+    np.testing.assert_allclose(projector.NearestPoint().Coord(), (.5, .25, 0.), atol=1e-12)
+    projector.Perform(gp_Pnt(-1., -1., 0.))
+    assert projector.recovered is None
+    np.testing.assert_allclose(projector.NearestPoint().Coord(), (0., 0., 0.), atol=1e-14)

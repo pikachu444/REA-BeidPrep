@@ -5,7 +5,7 @@ from .parametric_face_distance import ParametricFaceDistance
 
 
 class SpanBoundaryProjector:
-    """Supplement an empty native extrema list on a nonlinear pcurve."""
+    """Recover an omitted minimum when a sampled curve point disproves the native result."""
 
     def __init__(self, native):
         self.native = native
@@ -37,6 +37,8 @@ class SpanBoundaryProjector:
                 positions.append(point.Coord())
                 derivatives.append(tangent.Coord())
             self.samples.append((ts, np.asarray(positions), np.asarray(derivatives)))
+        self.sample_positions = np.vstack([np.asarray([p.Coord() for p in self.knot_points]),
+                                           *(positions for _, positions, _ in self.samples)])
 
     def Perform(self, point):
         from OCC.Core.gp import gp_Pnt, gp_Vec
@@ -44,12 +46,18 @@ class SpanBoundaryProjector:
 
         self.recovered = None
         self.native.Perform(point)
-        if self.native.NbPoints():
-            return
         if self.samples is None:
             self._sample_spans()
         target = np.asarray(point.Coord())
         found = list(self.knot_points)
+        if self.native.NbPoints():
+            native_point = self.native.NearestPoint()
+            delta = self.sample_positions - target
+            distances = np.einsum('ij,ij->i', delta, delta)
+            best_sample = int(np.argmin(distances))
+            if distances[best_sample] >= point.SquareDistance(native_point):
+                return
+            found.extend((native_point, gp_Pnt(*self.sample_positions[best_sample])))
         position, tangent = gp_Pnt(), gp_Vec()
 
         def stationary(t):
