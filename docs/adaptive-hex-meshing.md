@@ -2,6 +2,8 @@
 
 새 CAD의 혼합 메시에서는 형상을 읽어 Cartesian 내부 격자의 방향·위치·피치를 정하고, Gmsh 방향장·사면체 재조합 방식도 같은 품질 조건에서 평가한다. 검사를 통과한 후보 중 전체 메시 체적에서 실제 Hex8이 차지하는 비율이 큰 것을 고른다. 기존의 CAD 경계 삼각망이나 부품 사이 공유면을 유지해야 하는 경우에는 해당 경계를 고정하는 전용 코어 생성기를 사용한다. 순수 Hex가 필요하면 Tet4를 Hex8로 분할하고 CAD 표면과 부품 접합면을 고정한 채 내부 저품질 요소를 개선한다.
 
+**산업 CAD 추가 검증.** CAD의 혼합 Hex 생성이 같은 원 입력·같은 120초에서 51/63에서 54/63으로 늘었다. M8·S6은 박판 재시도의 Hex 비율이 낮고 표면 편차가 커질 수 있다. S26은 경계가 고정된 내부 Tet를 개선해 Hex 체적률 22.92%를 얻었다. [형상별 수치와 외부 10종](mesher-evidence/2026-12-02/cavity-repair/README.md)
+
 ## 63종 모델별 실제 단면
 
 **[63종 전체 갤러리](mesher-evidence/2026-12-02/hexme-gallery/README.md)**에서 형상 하나를 누르면 외형, 같은 위치에서 자른 공식 Tet·적응 순수 Hex·CAD 혼합 Hex, 모델별 기준 실행과 그림에 사용한 재실행 수치가 열린다. [합성 17종 개관](mesher-evidence/2026-12-02/hexme-gallery/overview-simple.webp) · [난형 15종 개관](mesher-evidence/2026-12-02/hexme-gallery/overview-nasty.webp) · [산업 31종 개관](mesher-evidence/2026-12-02/hexme-gallery/overview-industrial.webp)

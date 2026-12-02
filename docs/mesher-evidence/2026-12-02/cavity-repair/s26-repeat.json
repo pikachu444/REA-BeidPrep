@@ -1,0 +1,119 @@
+[
+  {
+    "status": "mixed",
+    "method": "cartesian",
+    "seconds": 43.15949822599987,
+    "source_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389",
+    "mesh_sha256": "d9505679ba57b106e057a280bc878c5bf8c8234a7f203046aca694ff6eaa8a21",
+    "elements": {
+      "tet4": 18892,
+      "hex8": 298,
+      "pyramid5": 696
+    },
+    "hex_fraction": 0.2292092655982449,
+    "min_sj": 0.03154701690687933,
+    "min_tet_sicn": 0.08399999994454754,
+    "cad_volume_error": 0.0007355032235536463,
+    "sdk_reopened": true,
+    "reader_count": 19886,
+    "repair": {
+      "applied": true,
+      "before_tets": 17328,
+      "before_minimum_scaled_jacobian": 0.017257111755601545,
+      "before_minimum_sicn": 0.06443398847896593,
+      "interior_star_repair": {
+        "below_before": 2,
+        "stars_tried": 2,
+        "nodes_relocated": 2
+      },
+      "method": "Netgen",
+      "discrete_entities": true,
+      "iterations": 1,
+      "seconds": 2.0147168849998707,
+      "after_tets": 18892
+    },
+    "face_audit": {
+      "external_triangle_faces": 6786,
+      "hex_pyramid_faces": 696,
+      "pyramid_tet_faces": 2784
+    }
+  },
+  {
+    "status": "mixed",
+    "method": "cartesian",
+    "seconds": 60.89539419899984,
+    "source_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389",
+    "mesh_sha256": "d9505679ba57b106e057a280bc878c5bf8c8234a7f203046aca694ff6eaa8a21",
+    "elements": {
+      "tet4": 18892,
+      "hex8": 298,
+      "pyramid5": 696
+    },
+    "hex_fraction": 0.2292092655982449,
+    "min_sj": 0.03154701690687933,
+    "min_tet_sicn": 0.08399999994454754,
+    "cad_volume_error": 0.0007355032235536463,
+    "sdk_reopened": true,
+    "reader_count": 19886,
+    "repair": {
+      "applied": true,
+      "before_tets": 17328,
+      "before_minimum_scaled_jacobian": 0.017257111755601545,
+      "before_minimum_sicn": 0.06443398847896593,
+      "interior_star_repair": {
+        "below_before": 2,
+        "stars_tried": 2,
+        "nodes_relocated": 2
+      },
+      "method": "Netgen",
+      "discrete_entities": true,
+      "iterations": 1,
+      "seconds": 2.1147707360000823,
+      "after_tets": 18892
+    },
+    "face_audit": {
+      "external_triangle_faces": 6786,
+      "hex_pyramid_faces": 696,
+      "pyramid_tet_faces": 2784
+    }
+  },
+  {
+    "status": "mixed",
+    "method": "cartesian",
+    "seconds": 48.575960390999626,
+    "source_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389",
+    "mesh_sha256": "d9505679ba57b106e057a280bc878c5bf8c8234a7f203046aca694ff6eaa8a21",
+    "elements": {
+      "tet4": 18892,
+      "hex8": 298,
+      "pyramid5": 696
+    },
+    "hex_fraction": 0.2292092655982449,
+    "min_sj": 0.03154701690687933,
+    "min_tet_sicn": 0.08399999994454754,
+    "cad_volume_error": 0.0007355032235536463,
+    "sdk_reopened": true,
+    "reader_count": 19886,
+    "repair": {
+      "applied": true,
+      "before_tets": 17328,
+      "before_minimum_scaled_jacobian": 0.017257111755601545,
+      "before_minimum_sicn": 0.06443398847896593,
+      "interior_star_repair": {
+        "below_before": 2,
+        "stars_tried": 2,
+        "nodes_relocated": 2
+      },
+      "method": "Netgen",
+      "discrete_entities": true,
+      "iterations": 1,
+      "seconds": 2.038192009999875,
+      "after_tets": 18892
+    },
+    "face_audit": {
+      "external_triangle_faces": 6786,
+      "hex_pyramid_faces": 696,
+      "pyramid_tet_faces": 2784
+    }
+  }
+]

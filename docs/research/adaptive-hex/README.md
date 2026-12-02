@@ -1,5 +1,7 @@
 # 범용 헥사·헥사 혼합 메시의 기술 근거
 
+[후속 혼합 메시의 논문별 적용 범위와 자체 설계](cavity-repair.md)에서 HexMe의 공식 평가, 기존 Hex 조합법, Tet 내부점 이동 및 격자 재시도 규칙을 비교할 수 있습니다.
+
 [서지·공식 구현 목록](sources.json)에 논문별 저자, DOI, 출판사·저자 자료 URL과 외부 코드의 고정 버전·라이선스를 담았다. HexMe 발행 원문과 보충 표를 원본 바이트로 보관했다. 발행 원문 XML에는 본문·표·그림 설명·참고문헌이 들어 있고 그림은 [저자 PDF](https://www.algohex.eu/publications/hex-me-if-you-can/hexmeifyoucan.pdf)에서 볼 수 있다.
 
 **원문 출처와 이용 조건**

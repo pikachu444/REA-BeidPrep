@@ -4,7 +4,7 @@ CAD에서 메시를 만들고, 재료·하중·접촉을 지정해 OpenRadioss/O
 
 **개발 중인 프로그램입니다.** CAD 메시 생성·편집·저장과 해석 실행을 사용할 수 있지만, 복잡한 부품의 자동 중립면과 섬유 재료 응답에는 해결할 문제가 남아 있습니다. 상용 BeidPrep과 동일한 제품으로 보시면 안 됩니다.
 
-**적응형 Hex 메시**는 원 CAD에 맞는 Cartesian 코어와 방향장 기반 사면체 재조합을 비교합니다. HexMe 63종 중 51종에서 혼합 메시를 생성했습니다. 공식 Tet 55종에서는 순수 Hex 변환의 모든 셀이 품질 하한을 충족한 모델이 21개에서 40개로 늘었습니다. [63종 전체 단면 갤러리](docs/mesher-evidence/2026-12-02/hexme-gallery/README.md) · [모델군별 결과·엔진 블록·사용법](docs/adaptive-hex-meshing.md) · [논문·공식 코드·재현 자료](docs/research/adaptive-hex/README.md)
+**적응형 Hex 메시**는 원 CAD에 맞는 Cartesian 코어와 방향장 기반 사면체 재조합을 비교합니다. 같은 조건에서 HexMe 63종의 혼합 메시 생성이 51종에서 54종으로 늘었습니다. 추가된 산업 M8·S6·S26의 Hex 체적률은 2.75%·4.20%·22.92%였고 별도 실무 CAD 10종은 같은 자동 설정에서 모두 탈락했습니다. [수정 전후 63종·새 단면·곡면 정밀도](docs/mesher-evidence/2026-12-02/cavity-repair/README.md) 공식 Tet 55종에서는 순수 Hex 변환의 모든 셀이 품질 하한을 충족한 모델이 21개에서 40개로 늘었습니다. [63종 전체 단면 갤러리](docs/mesher-evidence/2026-12-02/hexme-gallery/README.md) · [모델군별 결과·엔진 블록·사용법](docs/adaptive-hex-meshing.md) · [논문·공식 코드·재현 자료](docs/research/adaptive-hex/README.md)
 
 ![엔진·전자제품·로봇청소기의 공개 CAD 비교 입력](docs/images/complex-meshing/overview.png)
 

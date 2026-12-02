@@ -102,7 +102,7 @@ def lattice(bounds, pitch, clearance, phase=0.):
     return origins, counts
 
 
-def core_trials(nodes, faces, volume, pitch, margin, tolerance):
+def core_trials(nodes, faces, volume, pitch, margin, tolerance, *, intermediate=False):
     frames, area = _frames(nodes, faces)
     def widths(frame):
         return np.subtract(frame.bounds[3:], frame.bounds[:3])
@@ -119,6 +119,12 @@ def core_trials(nodes, faces, volume, pitch, margin, tolerance):
     # Perturbing the pitch moves interior layers away from sliver-producing
     # intersections. If the requested pitch cannot fit, size from thickness.
     wall_pitch = min(smaller, (2*volume/area - 2*(margin+tolerance)) / sqrt(3))
+    if intermediate:
+        # Bisect the interval in log length. The coarser endpoint sizes the
+        # envelope and the finer endpoint estimates double wall volume / area.
+        if wall_pitch > 100 * tolerance and smaller > 100 * tolerance:
+            yield best, float(sqrt(smaller * wall_pitch)), 0., "intermediate-wall-pitch"
+        return
     specs = [(best, pitch, 0., "requested"), (best, smaller, 0., "span-limited")]
     if wall_pitch < .9*smaller:
         specs.append((best, wall_pitch, 0., "volume-to-surface"))

@@ -1,0 +1,96 @@
+{
+  "exported_dim_entity_counts": [
+    0,
+    0,
+    52,
+    1
+  ],
+  "source_solid_entities": [
+    100,
+    148,
+    52,
+    1
+  ],
+  "CAD_vertices_to_exported_surface_nodes": {
+    "count": 100,
+    "median_mm": 0.0,
+    "p99_mm": 0.0,
+    "maximum_mm": 0.0
+  },
+  "distinct_matched_vertex_nodes": 100,
+  "curve_comparison_against_fresh_CAD_1D": {
+    "nonempty_curves": 148,
+    "degenerate_or_empty_curve_ids": [],
+    "segments": 2550,
+    "exact_mesh_edges": 2550,
+    "correct_adjacent_faces": 2550,
+    "endpoint_to_saved_node": {
+      "count": 5100,
+      "median_mm": 3.552713678800501e-15,
+      "p99_mm": 8.702335715267317e-15,
+      "maximum_mm": 1.2306961192854808e-14
+    },
+    "midpoint_to_analytic_curve": {
+      "count": 2550,
+      "median_mm": 0.0005908487339565066,
+      "p99_mm": 0.4518164931956657,
+      "maximum_mm": 0.5161263243583389
+    },
+    "missing_first8": []
+  },
+  "exported_surface_error": {
+    "surface_nodes": {
+      "count": 18996,
+      "median_mm": 3.552713678800501e-15,
+      "p99_mm": 8.678345661588303e-05,
+      "maximum_mm": 0.00081138302250759,
+      "worst_face": 22
+    },
+    "centroids": {
+      "count": 32796,
+      "median_mm": 0.002655521817160492,
+      "p99_mm": 0.09077023393153849,
+      "maximum_mm": 0.4544100673436709,
+      "worst_face": 46
+    },
+    "edge_midpoints": {
+      "count": 51744,
+      "median_mm": 0.001364374360711303,
+      "p99_mm": 0.08555138626189612,
+      "maximum_mm": 0.5161306971979951,
+      "worst_face": 26
+    }
+  },
+  "hex_core_geometry": {
+    "inside_centers": 14,
+    "all_cells": 14,
+    "minimum_distance_to_trimmed_face_mm": 4.497265018771735,
+    "maximum_corner_radius_mm": 4.255434755579609,
+    "minimum_clearance_beyond_actual_cube_radius_mm": 0.24183026319213408
+  },
+  "prior_24_curvature_sample_surface": {
+    "surface_nodes": {
+      "count": 59160,
+      "median_mm": 0.0,
+      "p99_mm": 4.2145964066069364e-05,
+      "maximum_mm": 0.0008113830224884132,
+      "worst_face": 22
+    },
+    "centroids": {
+      "count": 108504,
+      "median_mm": 0.000917456184809901,
+      "p99_mm": 0.02781902564834899,
+      "maximum_mm": 0.16375322446102922,
+      "worst_face": 2
+    },
+    "edge_midpoints": {
+      "count": 167616,
+      "median_mm": 0.00036067967078294165,
+      "p99_mm": 0.030214566815552926,
+      "maximum_mm": 0.19388080250850728,
+      "worst_face": 2
+    }
+  },
+  "mesh_sha256": "0959c3607576185b7cd783ff8082366212afc897f1e70db4323f2447ebd82c38",
+  "cad_sha256": "eecb20fa79b3e906fdb6fbe57cdb990f0b622ac75f4c911833f588ae95b4fb8c"
+}

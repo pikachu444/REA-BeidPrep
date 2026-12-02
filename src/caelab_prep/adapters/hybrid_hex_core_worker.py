@@ -84,7 +84,7 @@ def _cad_skin(gmsh, source, request):
     from .hybrid_cad_ownership import certify_boundary_aliases
     aliases = certify_boundary_aliases(gmsh, volumes, request.get("adaptive_core", False))
     gmsh.option.setNumber("Mesh.MeshSizeMax", request["boundary_size"])
-    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 24)
+    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 12 if request.get("thin_wall_retry") else 24)
     gmsh.option.setNumber("Mesh.Algorithm", 6)
     generate_checked(gmsh, 2)
     return read_solid_skin(gmsh, volumes[0][1], request), aliases
@@ -180,6 +180,10 @@ def _improve_tet_annulus(gmsh, request):
     finally:
         gmsh.logger.stop()
     require(not errors, f"Tet annulus optimization reported errors: {' | '.join(errors[:4])}")
+    if request.get("adaptive_core"):
+        from .tet_cavity_repair import repair_tet_stars
+        record["interior_star_repair"] = repair_tet_stars(
+            gmsh.model.mesh, request["min_scaled_jacobian"], request["min_tet_sicn"])
     record.update(applied=True, method="Netgen", discrete_entities=True, iterations=1,
                   seconds=time.perf_counter()-started, after_tets=len(gmsh.model.mesh.getElementsByType(4)[0]))
     return record
@@ -349,6 +353,28 @@ def verify_sdk_export(gmsh, mesh_path, result, *, assembly=False):
                 f"Gmsh MSH reopen changed solid {solid} family {family} element IDs or connectivity.")
 
 
+def _sample_cad_surface_error(model, nodes, skin_by_face):
+    """Distances from straight facet midpoints and centroids to each CAD support."""
+    import numpy as np
+
+    maximum = -1.
+    count = 0
+    worst_face = None
+    for face, triangles in skin_by_face.items():
+        for start in range(0, len(triangles), 1024):
+            p = np.array([[nodes[n] for n in tri] for tri in triangles[start:start + 1024]])
+            samples = np.concatenate((p.mean(axis=1), ((p + np.roll(p, -1, axis=1)) * .5).reshape(-1, 3)))
+            projected, _ = model.getClosestPoint(2, face, samples.ravel())
+            closest = np.asarray(projected).reshape(-1, 3)
+            if closest.shape != samples.shape or not np.isfinite(closest).all():
+                raise ValueError(f"Incomplete CAD support projections on face {face}")
+            distance = float(np.linalg.norm(closest - samples, axis=1).max())
+            if distance > maximum:
+                maximum, worst_face = distance, face
+            count += len(samples)
+    return {"sample_count": count, "maximum_distance": maximum, "worst_cad_face": worst_face}
+
+
 def run(source, destination, request):
     import gmsh
     gmsh.initialize(readConfigFiles=False, interruptible=False)
@@ -361,7 +387,20 @@ def run(source, destination, request):
         gmsh.option.setNumber("Mesh.MshFileVersion", 4.1)
         gmsh.option.setNumber("Mesh.Binary", 0)
         solid_skin, aliases = _cad_skin(gmsh, source, request)
+        cad_model = gmsh.model.getCurrent()
         result = mesh_solid(gmsh, solid_skin, request)
+        if request.get("thin_wall_retry"):
+            mesh_model = gmsh.model.getCurrent()
+            gmsh.model.setCurrent(cad_model)
+            try:
+                error = _sample_cad_surface_error(gmsh.model, solid_skin[2], solid_skin[3])
+            except Exception as exc:
+                # The SDK can fail to project onto a support. Surface deviation
+                # is then unknown; the independent mesh/volume gates still apply.
+                error = {"measurement_error": str(exc)}
+            finally:
+                gmsh.model.setCurrent(mesh_model)
+            result["core_audit"]["cad_surface_sampling"] = {"curvature_nodes_per_turn": 12, **error}
         result["source_boundary_aliases"] = aliases
         mesh_path = destination / "mesh.msh"
         gmsh.write(str(mesh_path))
@@ -385,7 +424,8 @@ def _certified_cores(model, solid_skin, request, attempts):
         return
     if request.get("adaptive_core"):
         from .hybrid_core_frames import core_trials
-        specs = core_trials(nodes, skin_by_face, skin_volume, target, request["safety_margin"], tol)
+        specs = core_trials(nodes, skin_by_face, skin_volume, target, request["safety_margin"], tol,
+                            intermediate=request.get("thin_wall_retry", False))
     else:
         specs = [(None, target, None, "fixed-world")]
     for frame, pitch, phase, strategy in specs:
@@ -395,7 +435,8 @@ def _certified_cores(model, solid_skin, request, attempts):
         attempts.append(attempt)
         try:
             origin, cubes, faces, metrics = select_core(model, solid, skin_by_face, skin, nodes,
-                pitch, request["safety_margin"], tol, frame, phase)
+                pitch, request["safety_margin"], tol, frame, phase,
+                screen_columns=request.get("thin_wall_retry", False))
             anchor = add(origin, scale(add(cubes[0], (.5, .5, .5)), pitch))
             if frame is not None:
                 anchor = frame.world(anchor)

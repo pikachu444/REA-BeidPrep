@@ -1,0 +1,24 @@
+[
+  {
+    "seed": 0,
+    "elements": 33000,
+    "maximum_quality_batch": 16384,
+    "quality_worst_32_match": true,
+    "states": {
+      "below_before": 33000,
+      "stars_tried": 32,
+      "nodes_relocated": 0
+    }
+  },
+  {
+    "seed": 24,
+    "elements": 33000,
+    "maximum_quality_batch": 16384,
+    "quality_worst_32_match": true,
+    "states": {
+      "below_before": 33000,
+      "stars_tried": 32,
+      "nodes_relocated": 0
+    }
+  }
+]

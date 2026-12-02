@@ -1,0 +1,70 @@
+{
+  "model": "i08o_m8",
+  "source": "MSH FE coordinates versus Gmsh OpenCASCADE closest distance to trimmed faces",
+  "measurements": {
+    "saved12_centroids": {
+      "OCCT_trimmed_distance_mm": 0.4544100673436708,
+      "closest_parametric_support_mm": 0.4544100673436709,
+      "CAD_face": 46,
+      "CAD_surface": "BSpline surface",
+      "FE_xyz_mm": [
+        17.16592345104216,
+        -66.69216318992531,
+        9.040596159146176
+      ],
+      "CAD_xyz_mm": [
+        17.175326800922253,
+        -67.14549335391189,
+        9.010732322583973
+      ]
+    },
+    "saved12_edge_midpoints": {
+      "OCCT_trimmed_distance_mm": 0.5161263243583389,
+      "closest_parametric_support_mm": 0.5161306971979951,
+      "CAD_face": 26,
+      "CAD_surface": "BSpline surface",
+      "FE_xyz_mm": [
+        -66.98757677989704,
+        16.96940101416837,
+        8.470246949247702
+      ],
+      "CAD_xyz_mm": [
+        -67.45693245245076,
+        17.183704869567414,
+        8.457382544931846
+      ]
+    },
+    "previous24_centroids": {
+      "OCCT_trimmed_distance_mm": 0.16375322446102927,
+      "closest_parametric_support_mm": 0.16375322446102922,
+      "CAD_face": 2,
+      "CAD_surface": "BSpline surface",
+      "FE_xyz_mm": [
+        4.519258032995809,
+        69.68992172440248,
+        23.355389202798904
+      ],
+      "CAD_xyz_mm": [
+        4.5298710088207805,
+        69.85333065942311,
+        23.35544595619014
+      ]
+    },
+    "previous24_edge_midpoints": {
+      "OCCT_trimmed_distance_mm": 0.19388080250850726,
+      "closest_parametric_support_mm": 0.19388080250850728,
+      "CAD_face": 2,
+      "CAD_surface": "BSpline surface",
+      "FE_xyz_mm": [
+        2.9660941540555976,
+        69.74306850383817,
+        24.147655830970955
+      ],
+      "CAD_xyz_mm": [
+        2.9743321872495643,
+        69.93677420945997,
+        24.14765584835422
+      ]
+    }
+  }
+}

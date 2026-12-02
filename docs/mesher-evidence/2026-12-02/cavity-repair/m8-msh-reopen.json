@@ -1,0 +1,80 @@
+[
+  {
+    "repeat": 1,
+    "mesh_sha256": "0959c3607576185b7cd783ff8082366212afc897f1e70db4323f2447ebd82c38",
+    "reader_elements": 71248,
+    "nodes": 20941,
+    "CAD_faces": 52,
+    "boundary_triangles": 32796,
+    "CAD_face_node_associations": 18996,
+    "worst_node_projection_mm": 0.00081138302250759,
+    "internal_faces": {
+      "(4, 4)": 125886,
+      "(4, 7)": 184,
+      "(5, 7)": 46,
+      "(5, 5)": 19
+    },
+    "cell_counts": {
+      "4": 71188,
+      "5": 14,
+      "7": 46
+    },
+    "tet_min_corner_SJ": 0.044074079305018596,
+    "tet_min_SICN": 0.19317411945780727,
+    "mesh_volume_mm3": 60307.61697322276,
+    "hex_fraction": 0.02754201950962664,
+    "CAD_volume_relative_error": 0.0003223228691889745
+  },
+  {
+    "repeat": 2,
+    "mesh_sha256": "0959c3607576185b7cd783ff8082366212afc897f1e70db4323f2447ebd82c38",
+    "reader_elements": 71248,
+    "nodes": 20941,
+    "CAD_faces": 52,
+    "boundary_triangles": 32796,
+    "CAD_face_node_associations": 18996,
+    "worst_node_projection_mm": 0.00081138302250759,
+    "internal_faces": {
+      "(4, 4)": 125886,
+      "(4, 7)": 184,
+      "(5, 7)": 46,
+      "(5, 5)": 19
+    },
+    "cell_counts": {
+      "4": 71188,
+      "5": 14,
+      "7": 46
+    },
+    "tet_min_corner_SJ": 0.044074079305018596,
+    "tet_min_SICN": 0.19317411945780727,
+    "mesh_volume_mm3": 60307.61697322276,
+    "hex_fraction": 0.02754201950962664,
+    "CAD_volume_relative_error": 0.0003223228691889745
+  },
+  {
+    "repeat": 3,
+    "mesh_sha256": "0959c3607576185b7cd783ff8082366212afc897f1e70db4323f2447ebd82c38",
+    "reader_elements": 71248,
+    "nodes": 20941,
+    "CAD_faces": 52,
+    "boundary_triangles": 32796,
+    "CAD_face_node_associations": 18996,
+    "worst_node_projection_mm": 0.00081138302250759,
+    "internal_faces": {
+      "(4, 4)": 125886,
+      "(4, 7)": 184,
+      "(5, 7)": 46,
+      "(5, 5)": 19
+    },
+    "cell_counts": {
+      "4": 71188,
+      "5": 14,
+      "7": 46
+    },
+    "tet_min_corner_SJ": 0.044074079305018596,
+    "tet_min_SICN": 0.19317411945780727,
+    "mesh_volume_mm3": 60307.61697322276,
+    "hex_fraction": 0.02754201950962664,
+    "CAD_volume_relative_error": 0.0003223228691889745
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "actual_qt_opened": true,
+  "Korean_readout": "선택 방법 Cartesian (thin wall) · Hex 체적률 2.8% · CAD 곡면 최대 표본 편차 0.5161 mm",
+  "report": {
+    "curvature_nodes_per_turn": 12,
+    "sample_count": 131184,
+    "maximum_distance": 0.5161306971979951,
+    "worst_cad_face": 26
+  },
+  "English_readout": "Selected method Cartesian (thin wall) · Hex volume 2.8% · Max sampled CAD surface deviation 0.5161 mm"
+}

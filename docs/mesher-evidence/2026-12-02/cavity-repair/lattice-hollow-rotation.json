@@ -1,0 +1,92 @@
+[
+  {
+    "xyz_degrees": [
+      0,
+      0,
+      0
+    ],
+    "dimensions": [
+      34,
+      28,
+      28
+    ],
+    "cube_pitch": 0.42,
+    "clearance": 0.3727306695894642,
+    "all_cells": 26656,
+    "retained_prefilter": 3501,
+    "analytically_admissible": 2050,
+    "missed_admissible": 0
+  },
+  {
+    "xyz_degrees": [
+      22,
+      33,
+      14
+    ],
+    "dimensions": [
+      34,
+      28,
+      28
+    ],
+    "cube_pitch": 0.42,
+    "clearance": 0.3727306695894642,
+    "all_cells": 26656,
+    "retained_prefilter": 3332,
+    "analytically_admissible": 2077,
+    "missed_admissible": 0
+  },
+  {
+    "xyz_degrees": [
+      73,
+      19,
+      88
+    ],
+    "dimensions": [
+      34,
+      28,
+      28
+    ],
+    "cube_pitch": 0.42,
+    "clearance": 0.3727306695894642,
+    "all_cells": 26656,
+    "retained_prefilter": 3347,
+    "analytically_admissible": 2072,
+    "missed_admissible": 0
+  },
+  {
+    "xyz_degrees": [
+      12,
+      82,
+      21
+    ],
+    "dimensions": [
+      34,
+      28,
+      28
+    ],
+    "cube_pitch": 0.42,
+    "clearance": 0.3727306695894642,
+    "all_cells": 26656,
+    "retained_prefilter": 3365,
+    "analytically_admissible": 2080,
+    "missed_admissible": 0
+  },
+  {
+    "xyz_degrees": [
+      0,
+      90,
+      0
+    ],
+    "dimensions": [
+      34,
+      28,
+      28
+    ],
+    "cube_pitch": 0.42,
+    "clearance": 0.3727306695894642,
+    "all_cells": 26656,
+    "retained_prefilter": 3865,
+    "analytically_admissible": 2065,
+    "missed_admissible": 0
+  }
+]

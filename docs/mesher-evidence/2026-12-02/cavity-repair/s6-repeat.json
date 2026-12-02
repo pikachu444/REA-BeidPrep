@@ -1,0 +1,97 @@
+[
+  {
+    "status": "mixed",
+    "method": "thin_wall",
+    "seconds": 83.35163578799984,
+    "source_sha256": "49d0d503faa4c984f916bfc8e56dd9246273c06862cbf8e8fc5c8948f3be8142",
+    "mesh_sha256": "0be95d24ca38f08de0d2bf886d240159b7013dceeff2f92b9437e19975417934",
+    "elements": {
+      "tet4": 18907,
+      "hex8": 22,
+      "pyramid5": 72
+    },
+    "hex_fraction": 0.041976684537890115,
+    "min_sj": 0.03678506333268263,
+    "min_tet_sicn": 0.30316993211867116,
+    "cad_volume_error": 0.0036019469524888326,
+    "sdk_reopened": true,
+    "reader_count": 19001,
+    "repair": {
+      "applied": false,
+      "before_tets": 18907,
+      "before_minimum_scaled_jacobian": 0.03678506333268263,
+      "before_minimum_sicn": 0.30316993211867116
+    },
+    "face_audit": {
+      "external_triangle_faces": 8792,
+      "hex_pyramid_faces": 72,
+      "pyramid_tet_faces": 288
+    },
+    "cad_surface_sampling": {
+      "curvature_nodes_per_turn": 12,
+      "sample_count": 35168,
+      "maximum_distance": 0.6897919671672076,
+      "worst_cad_face": 31
+    }
+  },
+  {
+    "status": "mixed",
+    "method": "thin_wall",
+    "seconds": 99.59243911400017,
+    "source_sha256": "49d0d503faa4c984f916bfc8e56dd9246273c06862cbf8e8fc5c8948f3be8142",
+    "mesh_sha256": "0be95d24ca38f08de0d2bf886d240159b7013dceeff2f92b9437e19975417934",
+    "elements": {
+      "tet4": 18907,
+      "hex8": 22,
+      "pyramid5": 72
+    },
+    "hex_fraction": 0.041976684537890115,
+    "min_sj": 0.03678506333268263,
+    "min_tet_sicn": 0.30316993211867116,
+    "cad_volume_error": 0.0036019469524888326,
+    "sdk_reopened": true,
+    "reader_count": 19001,
+    "repair": {
+      "applied": false,
+      "before_tets": 18907,
+      "before_minimum_scaled_jacobian": 0.03678506333268263,
+      "before_minimum_sicn": 0.30316993211867116
+    },
+    "face_audit": {
+      "external_triangle_faces": 8792,
+      "hex_pyramid_faces": 72,
+      "pyramid_tet_faces": 288
+    },
+    "cad_surface_sampling": {
+      "curvature_nodes_per_turn": 12,
+      "sample_count": 35168,
+      "maximum_distance": 0.6897919671672076,
+      "worst_cad_face": 31
+    }
+  },
+  {
+    "status": "mixed",
+    "method": "hxt",
+    "seconds": 86.38239130300008,
+    "source_sha256": "49d0d503faa4c984f916bfc8e56dd9246273c06862cbf8e8fc5c8948f3be8142",
+    "mesh_sha256": "86ca210724db2512e29f0ad752d593eba496188b98e0f6c18980a2a1c9a186ae",
+    "elements": {
+      "tet4": 10701,
+      "hex8": 3631,
+      "pyramid5": 11423
+    },
+    "hex_fraction": 0.2997892987728268,
+    "min_sj": 0.02562809005067246,
+    "min_tet_sicn": 0.0802320161567436,
+    "cad_volume_error": 0.004915516568600786,
+    "sdk_reopened": true,
+    "reader_count": 25755,
+    "repair": {},
+    "face_audit": {
+      "exterior_faces": 4291,
+      "paired_triangles": 42672,
+      "paired_quads": 16035
+    },
+    "cad_surface_sampling": null
+  }
+]
