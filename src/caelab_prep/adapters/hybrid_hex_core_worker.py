@@ -180,6 +180,10 @@ def _improve_tet_annulus(gmsh, request):
     finally:
         gmsh.logger.stop()
     require(not errors, f"Tet annulus optimization reported errors: {' | '.join(errors[:4])}")
+    if request.get("adaptive_core"):
+        from .tet_cavity_repair import repair_tet_stars
+        record["interior_star_repair"] = repair_tet_stars(
+            gmsh.model.mesh, request["min_scaled_jacobian"], request["min_tet_sicn"])
     record.update(applied=True, method="Netgen", discrete_entities=True, iterations=1,
                   seconds=time.perf_counter()-started, after_tets=len(gmsh.model.mesh.getElementsByType(4)[0]))
     return record

@@ -78,3 +78,31 @@ def test_optimizer_error_is_rejected_without_leaving_active_annulus(gmsh, monkey
     with pytest.raises(PrepError, match="optimization failed: injected"):
         core._tet_fill(gmsh, NODES, [SKIN], 1, dict(min_scaled_jacobian=.99, min_tet_sicn=.99))
     assert gmsh.model.getCurrent() != "annulus-1"
+
+
+def test_star_repair_keeps_shell_and_connectivity_and_rechecks_all_incident_tets(gmsh):
+    from caelab_prep.adapters.tet_cavity_repair import repair_tet_stars, tet_quality
+
+    gmsh.model.add("star")
+    surface = gmsh.model.addDiscreteEntity(2, 1)
+    core._add_nodes(gmsh.model, 2, surface, list(NODES), NODES)
+    gmsh.model.mesh.addElementsByType(surface, 2, [], list(chain.from_iterable(SKIN)))
+    volume = gmsh.model.addDiscreteEntity(3, 1, [surface])
+    gmsh.model.mesh.addNodes(3, volume, [5], (.012, .017, .01))
+    tets = [(c, b, a, 5) for a, b, c in SKIN]
+    gmsh.model.mesh.addElementsByType(volume, 4, [], list(chain.from_iterable(tets)))
+    mesh = gmsh.model.mesh
+    elements, conn = mesh.getElementsByType(4)
+    before = core._coordinates(gmsh.model)
+    q = tet_quality(np.asarray([[before[n] for n in row] for row in tets]))
+    np.testing.assert_allclose(q[:, 1], mesh.getElementQualities(elements, "minSICN"), atol=1e-14)
+    assert np.any(q[:, 1] < .08)
+    stats = repair_tet_stars(mesh, .025, .08)
+    assert stats["nodes_relocated"] == 1
+    after = core._coordinates(gmsh.model)
+    assert {tag: after[tag] for tag in NODES} == NODES
+    np.testing.assert_equal(conn, mesh.getElementsByType(4)[1])
+    assert min(mesh.getElementQualities(elements, "minSICN")) >= .08
+    assert inspect_mesh_quality(gmsh)["by_type"]["tet4"]["min_scaled_jacobian"] >= .025
+    assert repair_tet_stars(mesh, .025, .08)["stars_tried"] == 0
+    assert after == core._coordinates(gmsh.model)
