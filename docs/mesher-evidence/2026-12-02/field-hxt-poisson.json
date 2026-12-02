@@ -1,0 +1,137 @@
+{
+  "equation": "Scalar isotropic -laplacian(u)=f in the exported mesh with nodal Dirichlet values on every exterior face",
+  "coordinates": "p=(x - bounding_box_center)/max_bounding_box_side_length",
+  "exact_fields": [
+    "u=0.43*p_x-0.31*p_y+0.28*p_z",
+    "u=p_x^2+0.7*p_y^2+0.5*p_z^2"
+  ],
+  "forcing": [
+    "0",
+    "-4.4/length^2"
+  ],
+  "gmsh": "4.15.2",
+  "scipy": "1.17.0",
+  "method": "Scalar P1 isoparametric Tet4/Hex8/Pyramid5 basis; Gauss7 assembly, Gauss9 and Gauss11 independent L2 integration, SuperLU sparse direct solve",
+  "rows": [
+    {
+      "sample": "s11o_cube_cyl",
+      "split": "development",
+      "mesh_sha256": "3889d860960822f26b22a2e96a2587a9cefec6f4cce8f53bbc498dbc657e7bd1",
+      "degrees_of_freedom": 1236,
+      "boundary_dofs": 254,
+      "free_dofs": 982,
+      "linear_relative_l2": 3.702017535913759e-14,
+      "quadratic_relative_l2": 0.041353199153148196,
+      "quadratic_relative_l2_order9": 0.04135319915312376,
+      "error_quadrature_absolute_change": 2.4438784329561258e-14,
+      "scaled_interior_equation_residuals": [
+        3.3355134538579595e-16,
+        2.565936148564904e-16
+      ],
+      "integrated_volume": 4124.504594326997,
+      "relative_quadrature_volume_change": 1.5526553426396375e-11,
+      "relative_volume_difference_from_product": 1.7224222048639604e-11,
+      "seconds": 0.7322525809995568
+    },
+    {
+      "sample": "n10o_qtorus_cyl",
+      "split": "development",
+      "mesh_sha256": "a0894b01aa600450a95404cb3f9716e5d065cc212c6be85f014d90fcf761e5b2",
+      "degrees_of_freedom": 844,
+      "boundary_dofs": 248,
+      "free_dofs": 596,
+      "linear_relative_l2": 8.698719990968122e-15,
+      "quadratic_relative_l2": 0.03277597217938548,
+      "quadratic_relative_l2_order9": 0.03277597217933143,
+      "error_quadrature_absolute_change": 5.40470446175334e-14,
+      "scaled_interior_equation_residuals": [
+        2.0799776976161527e-16,
+        2.086080110025281e-16
+      ],
+      "integrated_volume": 10.32520090786701,
+      "relative_quadrature_volume_change": 1.8530869238553726e-11,
+      "relative_volume_difference_from_product": 2.055733361316925e-11,
+      "seconds": 0.5428669680004532
+    },
+    {
+      "sample": "i11o_s1",
+      "split": "development",
+      "mesh_sha256": "18847c3d62b621cd4a5048f8185c3f5b4b1b5d54cc0c3da37072e6ff312bd067",
+      "degrees_of_freedom": 1360,
+      "boundary_dofs": 448,
+      "free_dofs": 912,
+      "linear_relative_l2": 5.371712811648513e-15,
+      "quadratic_relative_l2": 0.024206377530246067,
+      "quadratic_relative_l2_order9": 0.02420637753019719,
+      "error_quadrature_absolute_change": 4.8877568659122517e-14,
+      "scaled_interior_equation_residuals": [
+        1.1563972586774312e-16,
+        1.1626207656139526e-16
+      ],
+      "integrated_volume": 288005.6105377471,
+      "relative_quadrature_volume_change": 1.4697148065011656e-11,
+      "relative_volume_difference_from_product": 1.6304069205830274e-11,
+      "seconds": 0.719794135000484
+    },
+    {
+      "sample": "s09o_bridge",
+      "split": "held-out",
+      "mesh_sha256": "b2a545b7a0fa2606fee0ab1eafdace816077dfc8e35b50620779cfa4fc8abfae",
+      "degrees_of_freedom": 1026,
+      "boundary_dofs": 233,
+      "free_dofs": 793,
+      "linear_relative_l2": 2.3376931645276972e-14,
+      "quadratic_relative_l2": 0.028241616986792926,
+      "quadratic_relative_l2_order9": 0.028241616986780724,
+      "error_quadrature_absolute_change": 1.2202044930020861e-14,
+      "scaled_interior_equation_residuals": [
+        2.791633796468557e-16,
+        1.9390811534906977e-16
+      ],
+      "integrated_volume": 201.93566981218376,
+      "relative_quadrature_volume_change": 1.5080549677884398e-11,
+      "relative_volume_difference_from_product": 1.6729506668866634e-11,
+      "seconds": 0.5340871240005072
+    },
+    {
+      "sample": "n11o_limit_cycle",
+      "split": "held-out",
+      "mesh_sha256": "4af80520b47fc90775db9b9ccc019741a641ddf2dbb2502af597f1f3a8324458",
+      "degrees_of_freedom": 1260,
+      "boundary_dofs": 404,
+      "free_dofs": 856,
+      "linear_relative_l2": 6.102031737914363e-15,
+      "quadratic_relative_l2": 0.023409959807652165,
+      "quadratic_relative_l2_order9": 0.02340995980764526,
+      "error_quadrature_absolute_change": 6.904199434387692e-15,
+      "scaled_interior_equation_residuals": [
+        1.6143934351900135e-16,
+        1.2831360593118766e-16
+      ],
+      "integrated_volume": 1776.465941092441,
+      "relative_quadrature_volume_change": 1.6656896953501705e-11,
+      "relative_volume_difference_from_product": 1.847832997725618e-11,
+      "seconds": 0.6991595950003102
+    },
+    {
+      "sample": "i01o_m1",
+      "split": "held-out",
+      "mesh_sha256": "4a827096250e273d2fc44b5b83712fed6e210425da3f1af430cca42243739c31",
+      "degrees_of_freedom": 1256,
+      "boundary_dofs": 708,
+      "free_dofs": 548,
+      "linear_relative_l2": 4.4535339872923735e-15,
+      "quadratic_relative_l2": 0.026472911630290242,
+      "quadratic_relative_l2_order9": 0.026472911630265085,
+      "error_quadrature_absolute_change": 2.5156959848615656e-14,
+      "scaled_interior_equation_residuals": [
+        1.1798333050276961e-16,
+        1.0901031277128293e-16
+      ],
+      "integrated_volume": 265864.3090825479,
+      "relative_quadrature_volume_change": 2.2214272112359074e-11,
+      "relative_volume_difference_from_product": 2.4643842522209525e-11,
+      "seconds": 0.6370754960007616
+    }
+  ]
+}

@@ -1,0 +1,2143 @@
+{
+  "workflow_revision": "8f00f02579037cc893042f2ee2c910b20e3fb1b0",
+  "settings": {
+    "core_size": "bounding-box diagonal/12",
+    "boundary_size": "diagonal/20",
+    "min_scaled_jacobian": 0.025,
+    "min_tet_sicn": 0.08,
+    "volume_tolerance": 0.03,
+    "timeout_seconds": 120.0,
+    "workers": 4,
+    "allow_tet_fallback": false
+  },
+  "cases": [
+    {
+      "model": "i01o_m1",
+      "original": "i01o_m1.step",
+      "sha256": "ee9f5271e93387baa4a9916d318a8a4b643ce3bcae92ef299c27e9a28eb3c763",
+      "core_size": 14.529663171900749,
+      "boundary_size": 8.717797903140449,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.3595107333799999,
+          "minimum_scaled_jacobian": 0.04747115942391514,
+          "elements": 33437,
+          "seconds": 41.7396
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.1755899406115961,
+          "minimum_scaled_jacobian": 0.025197771621408585,
+          "elements": 8882,
+          "seconds": 6.2844
+        }
+      ],
+      "elements": {
+        "tet4": 32653,
+        "hex8": 280,
+        "pyramid5": 504
+      },
+      "hex_fraction": 0.3595107333799999,
+      "scaled_jacobian_min": 0.04747115942391514,
+      "cad_volume_error": 0.0018665932654129413,
+      "seconds": 48.14
+    },
+    {
+      "model": "i02o_m2",
+      "original": "i02o_m2.step",
+      "sha256": "36ff0fe720642e7e8f1335414115ccdaefd066376857e5b356c87cff2f6bf61c",
+      "core_size": 2.460617941878057,
+      "boundary_size": 1.4763707651268343,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.026516733028277693,
+          "minimum_scaled_jacobian": 0.05043508883011284,
+          "elements": 11413,
+          "seconds": 2.9377
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.2028998721029468,
+          "minimum_scaled_jacobian": 0.025069853355045996,
+          "elements": 4314,
+          "seconds": 3.6454
+        }
+      ],
+      "elements": {
+        "tet4": 2071,
+        "hex8": 467,
+        "pyramid5": 1776
+      },
+      "hex_fraction": 0.2028998721029468,
+      "scaled_jacobian_min": 0.025069853355045996,
+      "cad_volume_error": 0.009990748489091983,
+      "seconds": 6.667
+    },
+    {
+      "model": "i03o_m3",
+      "original": "i03o_m3.step",
+      "sha256": "c42862fa6bc1e94a9bb70e43a7dc9901aa5281d7b58de6ee4699494088286008",
+      "core_size": 17.750782553510682,
+      "boundary_size": 10.65046953210641,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.08199577464634375,
+          "minimum_scaled_jacobian": 0.03137528629667667,
+          "elements": 44030,
+          "seconds": 53.855
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (2005, 271, 245, 69, 2007, 272, 1193, 1740) | Standard transition cannot meet cell quality at native hex (2552, 2681, 2672, 2554, 297, 1446, 1405, 67) | Standard transition cannot meet cell quality at native hex (364, 1800, 334, 335, 3561, 5459, 1928, 1945) | tet4 quality below requested floor: SJ 0.0156014, SICN 0.0240757",
+          "seconds": 28.5475
+        }
+      ],
+      "elements": {
+        "tet4": 43560,
+        "hex8": 164,
+        "pyramid5": 306
+      },
+      "hex_fraction": 0.08199577464634375,
+      "scaled_jacobian_min": 0.03137528629667667,
+      "cad_volume_error": 0.00048724282645085104,
+      "seconds": 82.509
+    },
+    {
+      "model": "i04o_m4",
+      "original": "i04o_m4.step",
+      "sha256": "4db1184484bfa5a3aa8b426b59354ae68f04efe8133d141ca456ba0a94a0c23a",
+      "core_size": 2.522004865361352,
+      "boundary_size": 1.5132029192168113,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5129
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.25306132977878054,
+          "minimum_scaled_jacobian": 0.025160121192368004,
+          "elements": 12449,
+          "seconds": 14.6354
+        }
+      ],
+      "elements": {
+        "tet4": 5497,
+        "hex8": 1459,
+        "pyramid5": 5493
+      },
+      "hex_fraction": 0.25306132977878054,
+      "scaled_jacobian_min": 0.025160121192368004,
+      "cad_volume_error": 0.011241490298922407,
+      "seconds": 73.255
+    },
+    {
+      "model": "i05o_m5",
+      "original": "i05o_m5.step",
+      "sha256": "895f67c0669096b287077ac1bb56dad0e117cd96f78334d3129d783fd78b96cb",
+      "core_size": 2.9288436571547405,
+      "boundary_size": 1.7573061942928443,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5194
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.24393291912622597,
+          "minimum_scaled_jacobian": 0.02529141376373334,
+          "elements": 29470,
+          "seconds": 41.1888
+        }
+      ],
+      "elements": {
+        "tet4": 13103,
+        "hex8": 3429,
+        "pyramid5": 12938
+      },
+      "hex_fraction": 0.24393291912622597,
+      "scaled_jacobian_min": 0.02529141376373334,
+      "cad_volume_error": 0.009500626109366195,
+      "seconds": 99.778
+    },
+    {
+      "model": "i06o_m6",
+      "original": "i06o_m6.step",
+      "sha256": "e482dfe024a18cec468816256264afc8d5db786ae8897b680b716d7baee825a6",
+      "core_size": 14.593567864972764,
+      "boundary_size": 8.756140718983659,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.06466782656455908,
+          "minimum_scaled_jacobian": 0.07174675362566793,
+          "elements": 17436,
+          "seconds": 37.2123
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.31244236061315517,
+          "minimum_scaled_jacobian": 0.02551888665704688,
+          "elements": 6440,
+          "seconds": 6.3831
+        }
+      ],
+      "elements": {
+        "tet4": 2933,
+        "hex8": 905,
+        "pyramid5": 2602
+      },
+      "hex_fraction": 0.31244236061315517,
+      "scaled_jacobian_min": 0.02551888665704688,
+      "cad_volume_error": 0.007799433894931429,
+      "seconds": 43.709
+    },
+    {
+      "model": "i07o_m7",
+      "original": "i07o_m7.step",
+      "sha256": "3abf099030d5d243c7546b859e904a0a68b7aab3a65baea36e8241847c3cc06b",
+      "core_size": 10.680014592781525,
+      "boundary_size": 6.408008755668915,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid worker did not produce a readable report. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (374, 381, 73, 2288, 5320, 765, 5026, 7) | Invalid quad4 geometry in 2 cells | Standard transition cannot meet cell quality at native hex (1546, 7791, 7924, 3132, 1320, 7871, 427, 3130) | Standard transition cannot meet cell quality at native hex (12004, 8249, 807, 766, 12005, 8246, 808, 5831)",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid worker did not produce a readable report.",
+          "seconds": 16.3738
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (374, 381, 73, 2288, 5320, 765, 5026, 7) | Invalid quad4 geometry in 2 cells | Standard transition cannot meet cell quality at native hex (1546, 7791, 7924, 3132, 1320, 7871, 427, 3130) | Standard transition cannot meet cell quality at native hex (12004, 8249, 807, 766, 12005, 8246, 808, 5831)",
+          "seconds": 30.0771
+        }
+      ],
+      "seconds": 46.806
+    },
+    {
+      "model": "i08o_m8",
+      "original": "i08o_m8.step",
+      "sha256": "eecb20fa79b3e906fdb6fbe57cdb990f0b622ac75f4c911833f588ae95b4fb8c",
+      "core_size": 17.604956368854303,
+      "boundary_size": 10.562973821312582,
+      "status": "rejected",
+      "reason": "cartesian: No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 179172 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 179172 voxels, beyond the 100000 limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (345, 82, 99, 406, 81, 333, 89, 348) | Standard transition cannot meet cell quality at native hex (396, 86, 397, 398, 1334, 2506, 87, 227) | Standard transition cannot meet cell quality at native hex (249, 1358, 1260, 1277, 376, 66, 3224, 67) | Standard transition cannot meet cell quality at native hex (2159, 2158, 19, 1447, 211, 18, 212, 1446)",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 179172 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 179172 voxels, beyond the 100000 limit.",
+          "seconds": 29.0075
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (345, 82, 99, 406, 81, 333, 89, 348) | Standard transition cannot meet cell quality at native hex (396, 86, 397, 398, 1334, 2506, 87, 227) | Standard transition cannot meet cell quality at native hex (249, 1358, 1260, 1277, 376, 66, 3224, 67) | Standard transition cannot meet cell quality at native hex (2159, 2158, 19, 1447, 211, 18, 212, 1446)",
+          "seconds": 8.7786
+        }
+      ],
+      "seconds": 38.052
+    },
+    {
+      "model": "i09o_m9",
+      "original": "i09o_m9.step",
+      "sha256": "da2122cd2ca7f078cfb5a538a5c90bd36b0385d42afd468bd24eb9d2f095f38c",
+      "core_size": 18.685515031648055,
+      "boundary_size": 11.211309018988832,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5145
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.4157209117019329,
+          "minimum_scaled_jacobian": 0.025069598122298434,
+          "elements": 6519,
+          "seconds": 8.8208
+        }
+      ],
+      "elements": {
+        "tet4": 2860,
+        "hex8": 1192,
+        "pyramid5": 2467
+      },
+      "hex_fraction": 0.4157209117019329,
+      "scaled_jacobian_min": 0.025069598122298434,
+      "cad_volume_error": 0.00984480753980499,
+      "seconds": 67.392
+    },
+    {
+      "model": "i10o_simp",
+      "original": "i10o_simp.step",
+      "sha256": "4a68724ea8f795bd8d768203a47e359388f6dc0a69034ed5e7a04402446d89ac",
+      "core_size": 17.820409387578838,
+      "boundary_size": 10.692245632547303,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.0336379380909183,
+          "minimum_scaled_jacobian": 0.045769256994915755,
+          "elements": 4423,
+          "seconds": 1.814
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.2164364761891269,
+          "minimum_scaled_jacobian": 0.026654208684704694,
+          "elements": 5039,
+          "seconds": 5.4426
+        }
+      ],
+      "elements": {
+        "tet4": 2271,
+        "hex8": 599,
+        "pyramid5": 2169
+      },
+      "hex_fraction": 0.2164364761891269,
+      "scaled_jacobian_min": 0.026654208684704694,
+      "cad_volume_error": 0.009848134491707627,
+      "seconds": 7.275
+    },
+    {
+      "model": "i11o_s1",
+      "original": "i11o_s1.step",
+      "sha256": "050e679fdf2c5ada14fa958b331aa197449b970b5aad308a740666f31b9cc84b",
+      "core_size": 15.225504033166155,
+      "boundary_size": 9.135302419899693,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.1675511734279864,
+          "minimum_scaled_jacobian": 0.029575167712467196,
+          "elements": 9644,
+          "seconds": 4.5023
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.3039255794700459,
+          "minimum_scaled_jacobian": 0.027209338208347728,
+          "elements": 6836,
+          "seconds": 5.8484
+        }
+      ],
+      "elements": {
+        "tet4": 2831,
+        "hex8": 994,
+        "pyramid5": 3011
+      },
+      "hex_fraction": 0.3039255794700459,
+      "scaled_jacobian_min": 0.027209338208347728,
+      "cad_volume_error": 0.0037432071839635928,
+      "seconds": 10.377
+    },
+    {
+      "model": "i12o_s5",
+      "original": "i12o_s5.step",
+      "sha256": "826da53e3af7eb79badd4490060e71b03adc8d59438a47bcd60e7ae5b5b7139e",
+      "core_size": 12.498738715794133,
+      "boundary_size": 7.4992432294764795,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3, 2, 93, 104, 105, 815, 143, 477) | Standard transition cannot meet cell quality at native hex (3281, 386, 431, 387, 489, 3377, 3396, 3324) | Invalid hex8 geometry in 1 cells | Standard transition cannot meet cell quality at native hex (8620, 1169, 1230, 1575, 1635, 1517, 1584, 1578)",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.507
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3, 2, 93, 104, 105, 815, 143, 477) | Standard transition cannot meet cell quality at native hex (3281, 386, 431, 387, 489, 3377, 3396, 3324) | Invalid hex8 geometry in 1 cells | Standard transition cannot meet cell quality at native hex (8620, 1169, 1230, 1575, 1635, 1517, 1584, 1578)",
+          "seconds": 20.6937
+        }
+      ],
+      "seconds": 79.28
+    },
+    {
+      "model": "i13o_s6",
+      "original": "i13o_s6.step",
+      "sha256": "49d0d503faa4c984f916bfc8e56dd9246273c06862cbf8e8fc5c8948f3be8142",
+      "core_size": 14.4529889534618,
+      "boundary_size": 8.67179337207708,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (57, 3232, 3256, 278, 189, 192, 722, 190) | Invalid quad4 geometry in 3 cells | Standard transition cannot meet cell quality at native hex (1441, 6816, 3288, 1435, 1419, 6789, 6815, 1434) | Standard transition cannot meet cell quality at native hex (8935, 8328, 8482, 505, 9270, 8403, 546, 3754)",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5086
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (57, 3232, 3256, 278, 189, 192, 722, 190) | Invalid quad4 geometry in 3 cells | Standard transition cannot meet cell quality at native hex (1441, 6816, 3288, 1435, 1419, 6789, 6815, 1434) | Standard transition cannot meet cell quality at native hex (8935, 8328, 8482, 505, 9270, 8403, 546, 3754)",
+          "seconds": 24.0802
+        }
+      ],
+      "seconds": 82.739
+    },
+    {
+      "model": "i14o_s7",
+      "original": "i14o_s7.step",
+      "sha256": "07b96675108d31b0cc86adfaa7d5931c5a8e4f270219e0d609f0b239276d0b38",
+      "core_size": 13.674032595784121,
+      "boundary_size": 8.204419557470473,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.024588896091002174,
+          "minimum_scaled_jacobian": 0.07708497762872436,
+          "elements": 9691,
+          "seconds": 2.4079
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.32452937552549393,
+          "minimum_scaled_jacobian": 0.026662948289689403,
+          "elements": 11964,
+          "seconds": 9.0262
+        }
+      ],
+      "elements": {
+        "tet4": 4812,
+        "hex8": 1761,
+        "pyramid5": 5391
+      },
+      "hex_fraction": 0.32452937552549393,
+      "scaled_jacobian_min": 0.026662948289689403,
+      "cad_volume_error": 0.0035848421020276966,
+      "seconds": 11.454
+    },
+    {
+      "model": "i15o_s8",
+      "original": "i15o_s8.step",
+      "sha256": "1d70a06d7fde50504cceaf207a758af6c2eb2488261d3f1cd740c2062d249274",
+      "core_size": 12.646983089796995,
+      "boundary_size": 7.5881898538781964,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.028268620357867674,
+          "minimum_scaled_jacobian": 0.06173425591870256,
+          "elements": 26566,
+          "seconds": 9.8215
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.2737088524653707,
+          "minimum_scaled_jacobian": 0.025005356524921307,
+          "elements": 16141,
+          "seconds": 12.812
+        }
+      ],
+      "elements": {
+        "tet4": 6970,
+        "hex8": 2084,
+        "pyramid5": 7087
+      },
+      "hex_fraction": 0.2737088524653707,
+      "scaled_jacobian_min": 0.025005356524921307,
+      "cad_volume_error": 0.0014909147998771743,
+      "seconds": 22.697
+    },
+    {
+      "model": "i16o_s9",
+      "original": "i16o_s9.step",
+      "sha256": "dc6a767962030199feaa1b006b7ab1fea89628674dc064ca6c784c9fa98271b5",
+      "core_size": 41.96095218003173,
+      "boundary_size": 25.17657130801904,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (290, 1589, 1591, 1590, 1712, 276, 45, 46) | Standard transition cannot meet cell quality at native hex (121, 115, 836, 818, 116, 2448, 822, 830) | tet4 quality below requested floor: SJ 4.17364e-09, SICN 4.08122e-08 | tet4 quality below requested floor: SJ 3.01634e-09, SICN 3.86351e-08",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5159
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (290, 1589, 1591, 1590, 1712, 276, 45, 46) | Standard transition cannot meet cell quality at native hex (121, 115, 836, 818, 116, 2448, 822, 830) | tet4 quality below requested floor: SJ 4.17364e-09, SICN 4.08122e-08 | tet4 quality below requested floor: SJ 3.01634e-09, SICN 3.86351e-08",
+          "seconds": 20.7864
+        }
+      ],
+      "seconds": 79.38
+    },
+    {
+      "model": "i17o_s20",
+      "original": "i17o_s20.step",
+      "sha256": "61a211379f845053b2d9c02faf0fbbb63b59db4c3498cb374b17b227f2afa7d2",
+      "core_size": 0.39087424114470276,
+      "boundary_size": 0.23452454468682166,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.04179261418840158,
+          "minimum_scaled_jacobian": 0.04070935403773217,
+          "elements": 41563,
+          "seconds": 13.8916
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.2385793098642669,
+          "minimum_scaled_jacobian": 0.025465913386309234,
+          "elements": 9625,
+          "seconds": 7.726
+        }
+      ],
+      "elements": {
+        "tet4": 4548,
+        "hex8": 1046,
+        "pyramid5": 4031
+      },
+      "hex_fraction": 0.2385793098642669,
+      "scaled_jacobian_min": 0.025465913386309234,
+      "cad_volume_error": 0.0032801171536422924,
+      "seconds": 21.67
+    },
+    {
+      "model": "i18o_s22",
+      "original": "i18o_s22.step",
+      "sha256": "9746cf12420ae6c6c97f42423e161531c6c2bf7c59ee006bb0f3df86998aff64",
+      "core_size": 12.715093857848194,
+      "boundary_size": 7.629056314708916,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.025082410671388444,
+          "minimum_scaled_jacobian": 0.050230994407559584,
+          "elements": 21994,
+          "seconds": 8.9606
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.23978818447580755,
+          "minimum_scaled_jacobian": 0.026415996814477496,
+          "elements": 7530,
+          "seconds": 5.4861
+        }
+      ],
+      "elements": {
+        "tet4": 3401,
+        "hex8": 871,
+        "pyramid5": 3258
+      },
+      "hex_fraction": 0.23978818447580755,
+      "scaled_jacobian_min": 0.026415996814477496,
+      "cad_volume_error": 0.003234250776706471,
+      "seconds": 14.503
+    },
+    {
+      "model": "i19o_s24",
+      "original": "i19o_s24.step",
+      "sha256": "dd3f69dfee0604340738f4e489f67e6e23332040bf95b98ecf48660785bf9585",
+      "core_size": 17.047772255840947,
+      "boundary_size": 10.228663353504569,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.19969216018841426,
+          "minimum_scaled_jacobian": 0.03568600012222632,
+          "elements": 10777,
+          "seconds": 8.7169
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: tet4 quality below requested floor: SJ 0.00770942, SICN 0.0477477 | Invalid quad4 geometry in 1 cells | tet4 quality below requested floor: SJ 0.0060662, SICN 0.011544 | tet4 quality below requested floor: SJ 0.00111227, SICN 0.0238382",
+          "seconds": 32.7188
+        }
+      ],
+      "elements": {
+        "tet4": 10026,
+        "hex8": 259,
+        "pyramid5": 492
+      },
+      "hex_fraction": 0.19969216018841426,
+      "scaled_jacobian_min": 0.03568600012222632,
+      "cad_volume_error": 0.002684666066457231,
+      "seconds": 41.475
+    },
+    {
+      "model": "i20o_s25",
+      "original": "i20o_s25.step",
+      "sha256": "d71f88fb54e4fe4a109e60e91c712e1218b08b10ffd9d52b41797ff2e01c180b",
+      "core_size": 18.65054386090341,
+      "boundary_size": 11.190326316542047,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.06850116790106534,
+          "minimum_scaled_jacobian": 0.0290394240471845,
+          "elements": 17907,
+          "seconds": 11.849
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: tet4 quality below requested floor: SJ 0.00312544, SICN 0.0463316 | Standard transition cannot meet cell quality at native hex (3426, 3431, 3491, 3478, 1452, 1519, 1469, 1473) | tet4 quality below requested floor: SJ 0.00208635, SICN 0.0201808 | tet4 quality below requested floor: SJ 0.00464989, SICN 0.0166374",
+          "seconds": 44.4552
+        }
+      ],
+      "elements": {
+        "tet4": 17613,
+        "hex8": 72,
+        "pyramid5": 222
+      },
+      "hex_fraction": 0.06850116790106534,
+      "scaled_jacobian_min": 0.0290394240471845,
+      "cad_volume_error": 0.0027724030483979867,
+      "seconds": 56.346
+    },
+    {
+      "model": "i21o_s26",
+      "original": "i21o_s26.step",
+      "sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389",
+      "core_size": 22.284773115204178,
+      "boundary_size": 13.370863869122507,
+      "status": "rejected",
+      "reason": "cartesian: No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Gmsh constrained fill rejected. algorithm 10: tet4 worst min_sicn=0.0768893 is below the quality floor 0.08. | algorithm 1: tet4 worst min_sicn=0.0754407 is below the quality floor 0.08. | No connected hexahedral core with the requested CAD clearance survives trimming. | Gmsh constrained fill rejected. algorithm 10: tet4 worst min_sicn=0.0761432 is below the quality floor 0.08. | algorithm 1: tet4 worst min_sicn=0.0754407 is below the quality floor 0.08. | hxt: Field/HXT candidates exhausted: tet4 quality below requested floor: SJ 0.00648843, SICN 0.0154509 | Standard transition cannot meet cell quality at native hex (68, 365, 333, 58, 370, 2192, 40, 391) | tet4 quality below requested floor: SJ 0.0036251, SICN 0.0536749 | tet4 quality below requested floor: SJ 0.0138348, SICN 0.0319517",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Gmsh constrained fill rejected. algorithm 10: tet4 worst min_sicn=0.0768893 is below the quality floor 0.08. | algorithm 1: tet4 worst min_sicn=0.0754407 is below the quality floor 0.08. | No connected hexahedral core with the requested CAD clearance survives trimming. | Gmsh constrained fill rejected. algorithm 10: tet4 worst min_sicn=0.0761432 is below the quality floor 0.08. | algorithm 1: tet4 worst min_sicn=0.0754407 is below the quality floor 0.08.",
+          "seconds": 38.9492
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: tet4 quality below requested floor: SJ 0.00648843, SICN 0.0154509 | Standard transition cannot meet cell quality at native hex (68, 365, 333, 58, 370, 2192, 40, 391) | tet4 quality below requested floor: SJ 0.0036251, SICN 0.0536749 | tet4 quality below requested floor: SJ 0.0138348, SICN 0.0319517",
+          "seconds": 37.5078
+        }
+      ],
+      "seconds": 76.501
+    },
+    {
+      "model": "i22o_s27",
+      "original": "i22o_s27.step",
+      "sha256": "b4a60c43cabd3c72bf61d54a23f36e6e539ad985015d2a7c377885b5d170f8c5",
+      "core_size": 9.3681493758847,
+      "boundary_size": 5.62088962553082,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.21577215737824051,
+          "minimum_scaled_jacobian": 0.048588021108809304,
+          "elements": 17498,
+          "seconds": 14.0248
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.2107342472670833,
+          "minimum_scaled_jacobian": 0.025113900350312978,
+          "elements": 7991,
+          "seconds": 6.7758
+        }
+      ],
+      "elements": {
+        "tet4": 16410,
+        "hex8": 288,
+        "pyramid5": 800
+      },
+      "hex_fraction": 0.21577215737824051,
+      "scaled_jacobian_min": 0.048588021108809304,
+      "cad_volume_error": 0.002369279455657791,
+      "seconds": 20.868
+    },
+    {
+      "model": "i23o_s31",
+      "original": "i23o_s31.step",
+      "sha256": "a44b6a5dde0d2464953617e1d9e52717a075bc96da7471c754f26cf828ca42a3",
+      "core_size": 5.831534586930449,
+      "boundary_size": 3.498920752158269,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.007330716004396927,
+          "minimum_scaled_jacobian": 0.05856201668459009,
+          "elements": 32269,
+          "seconds": 15.2011
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.20494525324876708,
+          "minimum_scaled_jacobian": 0.02533779141148266,
+          "elements": 7290,
+          "seconds": 7.0632
+        }
+      ],
+      "elements": {
+        "tet4": 3568,
+        "hex8": 750,
+        "pyramid5": 2972
+      },
+      "hex_fraction": 0.20494525324876708,
+      "scaled_jacobian_min": 0.02533779141148266,
+      "cad_volume_error": 0.011758489358646651,
+      "seconds": 22.389
+    },
+    {
+      "model": "i24o_s34",
+      "original": "i24o_s34.step",
+      "sha256": "678425c3cc34dd0897bee49e06ded11c4c1b961a3a947bfe2ea37ac9767f7597",
+      "core_size": 8.680277802134112,
+      "boundary_size": 5.208166681280468,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.13982575179555323,
+          "minimum_scaled_jacobian": 0.02551500678308872,
+          "elements": 93178,
+          "seconds": 41.1451
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.3345512817042757,
+          "minimum_scaled_jacobian": 0.025132862963912074,
+          "elements": 56597,
+          "seconds": 53.1695
+        }
+      ],
+      "elements": {
+        "tet4": 22214,
+        "hex8": 8248,
+        "pyramid5": 26135
+      },
+      "hex_fraction": 0.3345512817042757,
+      "scaled_jacobian_min": 0.025132862963912074,
+      "cad_volume_error": 0.00261780341584128,
+      "seconds": 94.416
+    },
+    {
+      "model": "i25o_s40",
+      "original": "i25o_s40.step",
+      "sha256": "b79eb5be1fde71b6a8d086fe14800a1ec62e3a3c4618910c81c64d23718abf3b",
+      "core_size": 14.577258605825458,
+      "boundary_size": 8.746355163495275,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.07207644512955834,
+          "minimum_scaled_jacobian": 0.037370246315607605,
+          "elements": 8041,
+          "seconds": 4.4169
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.35220587257867986,
+          "minimum_scaled_jacobian": 0.025189839626603067,
+          "elements": 35807,
+          "seconds": 31.7781
+        }
+      ],
+      "elements": {
+        "tet4": 13936,
+        "hex8": 5558,
+        "pyramid5": 16313
+      },
+      "hex_fraction": 0.35220587257867986,
+      "scaled_jacobian_min": 0.025189839626603067,
+      "cad_volume_error": 8.978559189909419e-06,
+      "seconds": 36.252
+    },
+    {
+      "model": "i26o_gc_turbo_vol1",
+      "original": "i26o_gc_turbo_vol1.brep",
+      "sha256": "45efd575f37949f6b878bcee61ccb894ceca75575ae1029a39658eb172edfb32",
+      "core_size": 25.071744624074086,
+      "boundary_size": 15.043046774444452,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (9628, 1175, 1011, 9629, 5288, 1174, 266, 1010) | Standard transition cannot meet cell quality at native hex (1723, 9498, 9419, 9497, 11038, 338, 1467, 10983) | Standard transition cannot meet cell quality at native hex (12683, 12898, 670, 2731, 1247, 12509, 276, 669) | Standard transition cannot meet cell quality at native hex (730, 13724, 13644, 17045, 58, 172, 13586, 1772)",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5272
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (9628, 1175, 1011, 9629, 5288, 1174, 266, 1010) | Standard transition cannot meet cell quality at native hex (1723, 9498, 9419, 9497, 11038, 338, 1467, 10983) | Standard transition cannot meet cell quality at native hex (12683, 12898, 670, 2731, 1247, 12509, 276, 669) | Standard transition cannot meet cell quality at native hex (730, 13724, 13644, 17045, 58, 172, 13586, 1772)",
+          "seconds": 18.0153
+        }
+      ],
+      "seconds": 76.657
+    },
+    {
+      "model": "i27o_gc_turbo_vol2",
+      "original": "i27o_gc_turbo_vol2.brep",
+      "sha256": "62e8516037c2b59946d76cbaf3baf5fa675caf34ae5868f51d45cffbb63b8be1",
+      "core_size": 21.64134047519845,
+      "boundary_size": 12.984804285119072,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (212, 2868, 2876, 211, 191, 193, 194, 190) | Standard transition cannot meet cell quality at native hex (430, 2915, 368, 2670, 431, 2914, 3032, 2662) | Standard transition cannot meet cell quality at native hex (5403, 5309, 153, 154, 612, 52, 220, 907) | Standard transition cannot meet cell quality at native hex (7628, 3765, 3274, 69, 3505, 3797, 3796, 506)",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5133
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (212, 2868, 2876, 211, 191, 193, 194, 190) | Standard transition cannot meet cell quality at native hex (430, 2915, 368, 2670, 431, 2914, 3032, 2662) | Standard transition cannot meet cell quality at native hex (5403, 5309, 153, 154, 612, 52, 220, 907) | Standard transition cannot meet cell quality at native hex (7628, 3765, 3274, 69, 3505, 3797, 3796, 506)",
+          "seconds": 20.868
+        }
+      ],
+      "seconds": 79.432
+    },
+    {
+      "model": "i28o_gc_tire_1218",
+      "original": "i28o_gc_tire_1218.step",
+      "sha256": "9ba4ff39f3d087f7f6195f46a3e2ea9417c11e738d9dd9619d33844d66b6c427",
+      "core_size": 235.6435110092009,
+      "boundary_size": 141.38610660552052,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Hybrid meshing exceeded its worker time limit.",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5862
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.4787
+        }
+      ],
+      "seconds": 127.011
+    },
+    {
+      "model": "i29o_bracket",
+      "original": "i29o_bracket.step",
+      "sha256": "f5a555d9882c1f4dd5d61a97c6aeaa668f09734b4758257ac727f19eb342274e",
+      "core_size": 12.545083833270036,
+      "boundary_size": 7.527050299962022,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3475, 2887, 3384, 990, 1011, 5593, 301, 342) | Standard transition cannot meet cell quality at native hex (271, 930, 726, 274, 512, 1395, 2547, 819) | Standard transition cannot meet cell quality at native hex (785, 772, 771, 786, 779, 624, 623, 780) | Standard transition cannot meet cell quality at native hex (1280, 342, 1312, 4945, 4837, 301, 8173, 4052)",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5526
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3475, 2887, 3384, 990, 1011, 5593, 301, 342) | Standard transition cannot meet cell quality at native hex (271, 930, 726, 274, 512, 1395, 2547, 819) | Standard transition cannot meet cell quality at native hex (785, 772, 771, 786, 779, 624, 623, 780) | Standard transition cannot meet cell quality at native hex (1280, 342, 1312, 4945, 4837, 301, 8173, 4052)",
+          "seconds": 16.8437
+        }
+      ],
+      "seconds": 76.234
+    },
+    {
+      "model": "i30o_9858_screw",
+      "original": "i30o_9858_screw.step",
+      "sha256": "51696bdb0827d41158ac68ec9ee9c2b0522484078d6d244f7266ff978c28a147",
+      "core_size": 2.5284575199345976,
+      "boundary_size": 1.5170745119607585,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (2351, 291, 116, 540, 534, 112, 11, 468) | Standard transition cannot meet cell quality at native hex (655, 680, 598, 658, 638, 625, 613, 593) | Standard transition cannot meet cell quality at native hex (4413, 4302, 699, 701, 432, 433, 132, 133) | Standard transition cannot meet cell quality at native hex (1604, 1444, 4678, 4543, 339, 3181, 735, 736)",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5235
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (2351, 291, 116, 540, 534, 112, 11, 468) | Standard transition cannot meet cell quality at native hex (655, 680, 598, 658, 638, 625, 613, 593) | Standard transition cannot meet cell quality at native hex (4413, 4302, 699, 701, 432, 433, 132, 133) | Standard transition cannot meet cell quality at native hex (1604, 1444, 4678, 4543, 339, 3181, 735, 736)",
+          "seconds": 13.8428
+        }
+      ],
+      "seconds": 72.565
+    },
+    {
+      "model": "i31o_dlr_f6",
+      "original": "i31o_dlr_f6.brep",
+      "sha256": "a2ecfefc6b94baf3054cb8dca766e3f6270e103fe92da3c4ddf4a5af8effc371",
+      "core_size": 146.7237862805563,
+      "boundary_size": 88.03427176833378,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Gmsh field fill failed: PLC Error:  A segment and a facet intersect at point | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5178
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Gmsh field fill failed: PLC Error:  A segment and a facet intersect at point | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+          "seconds": 2.3855
+        }
+      ],
+      "seconds": 61.028
+    },
+    {
+      "model": "n01o_cross_cyls_sr",
+      "original": "n01o_cross_cyls_sr.geo",
+      "sha256": "c7a1eb5915f57505c1a529ba546c0820724422077ad49a15ed99cec0d8aa9828",
+      "core_size": 0.12247452231162438,
+      "boundary_size": 0.07348471338697463,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.23045484722921736,
+          "minimum_scaled_jacobian": 0.0507174090331027,
+          "elements": 4182,
+          "seconds": 1.3516
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.21713288171456063,
+          "minimum_scaled_jacobian": 0.025200050061885443,
+          "elements": 16684,
+          "seconds": 14.1464
+        }
+      ],
+      "elements": {
+        "tet4": 4074,
+        "hex8": 26,
+        "pyramid5": 82
+      },
+      "hex_fraction": 0.23045484722921736,
+      "scaled_jacobian_min": 0.0507174090331027,
+      "cad_volume_error": 0.006691828080706452,
+      "seconds": 15.522
+    },
+    {
+      "model": "n02o_skijump_anti_box_cyl",
+      "original": "n02o_skijump_anti_box_cyl.geo",
+      "sha256": "cbb468a8b35f0c2918ee45b953af80aae9372d0bbf4ddb20a2084e7d82b10dfd",
+      "core_size": 0.15728826044877647,
+      "boundary_size": 0.09437295626926588,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.41381361330280353,
+          "minimum_scaled_jacobian": 0.06112045187602955,
+          "elements": 3754,
+          "seconds": 1.3307
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.3928791658976506,
+          "minimum_scaled_jacobian": 0.025310369921494158,
+          "elements": 14202,
+          "seconds": 8.3524
+        }
+      ],
+      "elements": {
+        "tet4": 3546,
+        "hex8": 76,
+        "pyramid5": 132
+      },
+      "hex_fraction": 0.41381361330280353,
+      "scaled_jacobian_min": 0.06112045187602955,
+      "cad_volume_error": 0.00046467098411784313,
+      "seconds": 9.719
+    },
+    {
+      "model": "n03o_skijump_box_cyl",
+      "original": "n03o_skijump_box_cyl.geo",
+      "sha256": "179b37b756bbcaf98abae78a83063ce5d802bc65d45fbc20b95302ce377b910b",
+      "core_size": 0.15728824609967507,
+      "boundary_size": 0.09437294765980504,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.5052348829407753,
+          "minimum_scaled_jacobian": 0.07743029827463963,
+          "elements": 4530,
+          "seconds": 1.2968
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.39104268121426317,
+          "minimum_scaled_jacobian": 0.026062091067175976,
+          "elements": 21378,
+          "seconds": 11.0039
+        }
+      ],
+      "elements": {
+        "tet4": 4213,
+        "hex8": 139,
+        "pyramid5": 178
+      },
+      "hex_fraction": 0.5052348829407753,
+      "scaled_jacobian_min": 0.07743029827463963,
+      "cad_volume_error": 0.0007386413304542039,
+      "seconds": 12.335
+    },
+    {
+      "model": "n04o_transition_prism",
+      "original": "n04o_transition_prism.geo",
+      "sha256": "6471b51da9c577bb8ac6576dfc66c8465f428a2eec79a1bab3eb3c914021ba87",
+      "core_size": 1.022890846541277,
+      "boundary_size": 0.6137345079247661,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.07146651839323503,
+          "minimum_scaled_jacobian": 0.13602983639702165,
+          "elements": 961,
+          "seconds": 1.3893
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.3997611211558005,
+          "minimum_scaled_jacobian": 0.02820663364560136,
+          "elements": 1013,
+          "seconds": 1.48
+        }
+      ],
+      "elements": {
+        "tet4": 403,
+        "hex8": 195,
+        "pyramid5": 415
+      },
+      "hex_fraction": 0.3997611211558005,
+      "scaled_jacobian_min": 0.02820663364560136,
+      "cad_volume_error": 0.0020608216917936684,
+      "seconds": 3.777
+    },
+    {
+      "model": "n05o_box_min_pcyls",
+      "original": "n05o_box_min_pcyls.geo",
+      "sha256": "812d91f26567c55cff4ae3896f637786ae1c7607ec6cb7526a810c317b46ce93",
+      "core_size": 0.1687886042263147,
+      "boundary_size": 0.10127316253578882,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.06933380538406224,
+          "minimum_scaled_jacobian": 0.03299552943334939,
+          "elements": 59863,
+          "seconds": 9.6121
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.25858265922941587,
+          "minimum_scaled_jacobian": 0.026309052573745564,
+          "elements": 16885,
+          "seconds": 10.0048
+        }
+      ],
+      "elements": {
+        "tet4": 6926,
+        "hex8": 2045,
+        "pyramid5": 7914
+      },
+      "hex_fraction": 0.25858265922941587,
+      "scaled_jacobian_min": 0.026309052573745564,
+      "cad_volume_error": 0.0023517369986458814,
+      "seconds": 19.65
+    },
+    {
+      "model": "n06o_anti_pentapyr",
+      "original": "n06o_anti_pentapyr.geo",
+      "sha256": "6c639157693e40f93a9e89947d88c2daaf5f52a635ff39e2c1e6b6f8d8fc6b20",
+      "core_size": 0.41036910384297903,
+      "boundary_size": 0.2462214623057874,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.4966377166341908,
+          "minimum_scaled_jacobian": 0.07237480119045557,
+          "elements": 5270,
+          "seconds": 1.4665
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.37573764553704037,
+          "minimum_scaled_jacobian": 0.02547931011477958,
+          "elements": 24570,
+          "seconds": 13.2843
+        }
+      ],
+      "elements": {
+        "tet4": 4894,
+        "hex8": 156,
+        "pyramid5": 220
+      },
+      "hex_fraction": 0.4966377166341908,
+      "scaled_jacobian_min": 0.07237480119045557,
+      "cad_volume_error": 8.903988657493755e-14,
+      "seconds": 14.781
+    },
+    {
+      "model": "n07o_anti_pyramid",
+      "original": "n07o_anti_pyramid.geo",
+      "sha256": "00c4595eb513a1d1175ad20266b7dda74e8ef5086ccd7e81cbb9d6dbe6be4050",
+      "core_size": 0.4123773217232806,
+      "boundary_size": 0.24742639303396835,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.42182827627518155,
+          "minimum_scaled_jacobian": 0.06750990054749362,
+          "elements": 5400,
+          "seconds": 1.6487
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.36384407120384943,
+          "minimum_scaled_jacobian": 0.026197330263341145,
+          "elements": 23464,
+          "seconds": 12.7966
+        }
+      ],
+      "elements": {
+        "tet4": 5084,
+        "hex8": 124,
+        "pyramid5": 192
+      },
+      "hex_fraction": 0.42182827627518155,
+      "scaled_jacobian_min": 0.06750990054749362,
+      "cad_volume_error": 1.0413891970983968e-13,
+      "seconds": 15.719
+    },
+    {
+      "model": "n08o_pentapyr",
+      "original": "n08o_pentapyr.geo",
+      "sha256": "8033e9fd2317592643d8c1423b6b47193b40a022746f22e3a4939d80fcd5575d",
+      "core_size": 0.2519449146024257,
+      "boundary_size": 0.15116694876145542,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.24214357875069936,
+          "minimum_scaled_jacobian": 0.10948047045301187,
+          "elements": 1690,
+          "seconds": 0.7716
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.2919526062867204,
+          "minimum_scaled_jacobian": 0.027372445077565852,
+          "elements": 5392,
+          "seconds": 3.8198
+        }
+      ],
+      "elements": {
+        "tet4": 2162,
+        "hex8": 721,
+        "pyramid5": 2509
+      },
+      "hex_fraction": 0.2919526062867204,
+      "scaled_jacobian_min": 0.027372445077565852,
+      "cad_volume_error": 1.056932319443149e-13,
+      "seconds": 4.602
+    },
+    {
+      "model": "n09o_pyramid",
+      "original": "n09o_pyramid.geo",
+      "sha256": "7b83e71b7ecb11e06097860a7e7a2a183f349d450658aae269a8f112e92274b2",
+      "core_size": 0.28987548443234495,
+      "boundary_size": 0.17392529065940698,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.2583513434378709,
+          "minimum_scaled_jacobian": 0.12614221087485372,
+          "elements": 1789,
+          "seconds": 0.9392
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.35498532307377767,
+          "minimum_scaled_jacobian": 0.03339912946532461,
+          "elements": 5541,
+          "seconds": 3.5236
+        }
+      ],
+      "elements": {
+        "tet4": 2138,
+        "hex8": 912,
+        "pyramid5": 2491
+      },
+      "hex_fraction": 0.35498532307377767,
+      "scaled_jacobian_min": 0.03339912946532461,
+      "cad_volume_error": 9.747758156208874e-14,
+      "seconds": 5.783
+    },
+    {
+      "model": "n10o_qtorus_cyl",
+      "original": "n10o_qtorus_cyl.step",
+      "sha256": "c17ad4e502bde700924c7121eefb654edcf2f298e669f9b2bfd8ab96bb0216f2",
+      "core_size": 0.47655840316577547,
+      "boundary_size": 0.2859350418994653,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.1662498601907661,
+          "minimum_scaled_jacobian": 0.04455212382284474,
+          "elements": 5613,
+          "seconds": 1.6239
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.2341796145653577,
+          "minimum_scaled_jacobian": 0.025775033922867716,
+          "elements": 7268,
+          "seconds": 4.9306
+        }
+      ],
+      "elements": {
+        "tet4": 3059,
+        "hex8": 843,
+        "pyramid5": 3366
+      },
+      "hex_fraction": 0.2341796145653577,
+      "scaled_jacobian_min": 0.025775033922867716,
+      "cad_volume_error": 0.0052804671204641496,
+      "seconds": 6.587
+    },
+    {
+      "model": "n11o_limit_cycle",
+      "original": "n11o_limit_cycle.stp",
+      "sha256": "aeed7d144821bfef246995adc75732eeb79aa63e8368b76d994b4e5172943f0d",
+      "core_size": 2.6731696972991332,
+      "boundary_size": 1.6039018183794798,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.016493372816688855,
+          "minimum_scaled_jacobian": 0.12331835445804201,
+          "elements": 2866,
+          "seconds": 1.0664
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.3764304844839286,
+          "minimum_scaled_jacobian": 0.029939516889207596,
+          "elements": 7375,
+          "seconds": 4.4935
+        }
+      ],
+      "elements": {
+        "tet4": 2917,
+        "hex8": 1260,
+        "pyramid5": 3198
+      },
+      "hex_fraction": 0.3764304844839286,
+      "scaled_jacobian_min": 0.029939516889207596,
+      "cad_volume_error": 5.168097930763338e-05,
+      "seconds": 5.578
+    },
+    {
+      "model": "n12o_limit_cycle_genus0",
+      "original": "n12o_limit_cycle_genus0.stp",
+      "sha256": "8c8e1edb2c6c55d86657b9101647ebceca29439c41975de17faac97f9d88bbf9",
+      "core_size": 2.6731691829279267,
+      "boundary_size": 1.603901509756756,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.43296319054856763,
+          "minimum_scaled_jacobian": 0.0972507138960743,
+          "elements": 3140,
+          "seconds": 1.0133
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.4359827201189301,
+          "minimum_scaled_jacobian": 0.029200823446559568,
+          "elements": 13163,
+          "seconds": 7.0838
+        }
+      ],
+      "elements": {
+        "tet4": 4582,
+        "hex8": 2546,
+        "pyramid5": 6035
+      },
+      "hex_fraction": 0.4359827201189301,
+      "scaled_jacobian_min": 0.029200823446559568,
+      "cad_volume_error": 0.0037810953510425405,
+      "seconds": 8.11
+    },
+    {
+      "model": "n13o_acute_line",
+      "original": "n13o_acute_line.geo",
+      "sha256": "7d8c72840249c5f71ce348414a3432715e40f2376024f89588515d0f1582c175",
+      "core_size": 0.11873624362035579,
+      "boundary_size": 0.07124174617221347,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.13105637371370032,
+          "minimum_scaled_jacobian": 0.08682408883346517,
+          "elements": 2623,
+          "seconds": 1.0255
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.4135612460504745,
+          "minimum_scaled_jacobian": 0.02925841915854696,
+          "elements": 4962,
+          "seconds": 3.3935
+        }
+      ],
+      "elements": {
+        "tet4": 1867,
+        "hex8": 946,
+        "pyramid5": 2149
+      },
+      "hex_fraction": 0.4135612460504745,
+      "scaled_jacobian_min": 0.02925841915854696,
+      "cad_volume_error": 0.0005723435833161483,
+      "seconds": 4.43
+    },
+    {
+      "model": "n14o_octahedron",
+      "original": "n14o_octahedron.geo",
+      "sha256": "9b9794e74df5e4d35bfc9e56223d0257051b254aceadbc346176d803979a59f8",
+      "core_size": 0.28867516346232636,
+      "boundary_size": 0.1732050980773958,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.21650641589798952,
+          "minimum_scaled_jacobian": 0.16666666666666644,
+          "elements": 1237,
+          "seconds": 0.6334
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.40133919254976497,
+          "minimum_scaled_jacobian": 0.0332604878312023,
+          "elements": 4238,
+          "seconds": 2.7983
+        }
+      ],
+      "elements": {
+        "tet4": 1517,
+        "hex8": 824,
+        "pyramid5": 1897
+      },
+      "hex_fraction": 0.40133919254976497,
+      "scaled_jacobian_min": 0.0332604878312023,
+      "cad_volume_error": 8.43769498715119e-14,
+      "seconds": 3.449
+    },
+    {
+      "model": "n15o_icosahedron",
+      "original": "n15o_icosahedron.geo",
+      "sha256": "b437fb32ddaaf997b689a77a68f83057f6dcaa43410dcd1369e374be64f04aff",
+      "core_size": 0.4670862083488713,
+      "boundary_size": 0.28025172500932277,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.43205479612756703,
+          "minimum_scaled_jacobian": 0.04296179878904107,
+          "elements": 3082,
+          "seconds": 1.3657
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.30189429417914276,
+          "minimum_scaled_jacobian": 0.025007223962647762,
+          "elements": 15540,
+          "seconds": 8.5168
+        }
+      ],
+      "elements": {
+        "tet4": 2878,
+        "hex8": 74,
+        "pyramid5": 130
+      },
+      "hex_fraction": 0.43205479612756703,
+      "scaled_jacobian_min": 0.04296179878904107,
+      "cad_volume_error": 1.0036416142611415e-13,
+      "seconds": 9.909
+    },
+    {
+      "model": "s01o_cube",
+      "original": "s01o_cube.geo",
+      "sha256": "e17e585866ec93fcb0f2ed2ca6412ad962ef0dd84d76c594406d4bde74425f28",
+      "core_size": 0.2165050259224638,
+      "boundary_size": 0.12990301555347827,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.27401081949776673,
+          "minimum_scaled_jacobian": 0.13917348870903024,
+          "elements": 1827,
+          "seconds": 0.7203
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.3588238331669078,
+          "minimum_scaled_jacobian": 0.026454137157125746,
+          "elements": 7930,
+          "seconds": 4.632
+        }
+      ],
+      "elements": {
+        "tet4": 2921,
+        "hex8": 1344,
+        "pyramid5": 3665
+      },
+      "hex_fraction": 0.3588238331669078,
+      "scaled_jacobian_min": 0.026454137157125746,
+      "cad_volume_error": 9.547918011776346e-14,
+      "seconds": 5.361
+    },
+    {
+      "model": "s02o_prism",
+      "original": "s02o_prism.geo",
+      "sha256": "e83703ebd21a5f2d029162aff10afb9029800412660ce5971078f92dffd0dd35",
+      "core_size": 0.1178511578885111,
+      "boundary_size": 0.07071069473310666,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.2948461966801206,
+          "minimum_scaled_jacobian": 0.1482128140892221,
+          "elements": 2721,
+          "seconds": 0.9809
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.3292941663857163,
+          "minimum_scaled_jacobian": 0.025187265839895334,
+          "elements": 10179,
+          "seconds": 5.8096
+        }
+      ],
+      "elements": {
+        "tet4": 3884,
+        "hex8": 1620,
+        "pyramid5": 4675
+      },
+      "hex_fraction": 0.3292941663857163,
+      "scaled_jacobian_min": 0.025187265839895334,
+      "cad_volume_error": 1.0080825063596421e-13,
+      "seconds": 6.799
+    },
+    {
+      "model": "s03o_pentagon",
+      "original": "s03o_pentagon.geo",
+      "sha256": "6cd0226440f4490e36a1d7ea4b74c770d2d1a9003e03cf855b9af1611bf7cb06",
+      "core_size": 0.23408477748366963,
+      "boundary_size": 0.14045086649020178,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.4207923017016834,
+          "minimum_scaled_jacobian": 0.13324001964936094,
+          "elements": 3483,
+          "seconds": 1.2303
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.4220593581888239,
+          "minimum_scaled_jacobian": 0.027556642892633335,
+          "elements": 14314,
+          "seconds": 8.1739
+        }
+      ],
+      "elements": {
+        "tet4": 5019,
+        "hex8": 2796,
+        "pyramid5": 6499
+      },
+      "hex_fraction": 0.4220593581888239,
+      "scaled_jacobian_min": 0.027556642892633335,
+      "cad_volume_error": 8.304468224196171e-14,
+      "seconds": 9.418
+    },
+    {
+      "model": "s04o_tetrahedron",
+      "original": "s04o_tetrahedron.geo",
+      "sha256": "1eca4438d40b68c1776053b69a14472de292809e597cf9f6a455a8c04ced6f3d",
+      "core_size": 0.26351520836355863,
+      "boundary_size": 0.15810912501813518,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.07764596567414625,
+          "minimum_scaled_jacobian": 0.13535042594843544,
+          "elements": 1233,
+          "seconds": 0.7929
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.3003893419161834,
+          "minimum_scaled_jacobian": 0.03329018300406031,
+          "elements": 3816,
+          "seconds": 2.5111
+        }
+      ],
+      "elements": {
+        "tet4": 1508,
+        "hex8": 528,
+        "pyramid5": 1780
+      },
+      "hex_fraction": 0.3003893419161834,
+      "scaled_jacobian_min": 0.03329018300406031,
+      "cad_volume_error": 1.0591527654923993e-13,
+      "seconds": 3.313
+    },
+    {
+      "model": "s05o_cube_sphere",
+      "original": "s05o_cube_sphere.geo",
+      "sha256": "5744dcc16704030d319096fd97a121e54a8b548c75f04b8ff31f9aaf7202cbeb",
+      "core_size": 0.3287444834771643,
+      "boundary_size": 0.19724669008629858,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.5252187404767461,
+          "minimum_scaled_jacobian": 0.08423346807801257,
+          "elements": 4162,
+          "seconds": 1.2186
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.37934288592941023,
+          "minimum_scaled_jacobian": 0.026655883294519178,
+          "elements": 19536,
+          "seconds": 11.1757
+        }
+      ],
+      "elements": {
+        "tet4": 3865,
+        "hex8": 131,
+        "pyramid5": 166
+      },
+      "hex_fraction": 0.5252187404767461,
+      "scaled_jacobian_min": 0.08423346807801257,
+      "cad_volume_error": 0.002486387245619781,
+      "seconds": 12.414
+    },
+    {
+      "model": "s06o_dodecahedron",
+      "original": "s06o_dodecahedron.geo",
+      "sha256": "7a16464323271936afbd80fd539a8d53f46a0a936de30c8ec164a5eaf797b039",
+      "core_size": 0.4670862083488713,
+      "boundary_size": 0.28025172500932277,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.3661523637134234,
+          "minimum_scaled_jacobian": 0.06783694995214598,
+          "elements": 2835,
+          "seconds": 1.2653
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.3129367923172748,
+          "minimum_scaled_jacobian": 0.025702903303143593,
+          "elements": 11383,
+          "seconds": 7.5999
+        }
+      ],
+      "elements": {
+        "tet4": 2679,
+        "hex8": 52,
+        "pyramid5": 104
+      },
+      "hex_fraction": 0.3661523637134234,
+      "scaled_jacobian_min": 0.06783694995214598,
+      "cad_volume_error": 1.13464793116691e-13,
+      "seconds": 8.889
+    },
+    {
+      "model": "s07o_notch",
+      "original": "s07o_notch.geo",
+      "sha256": "9163fa5aee2668eba16451f8a5f52ff0960481d7d05546dd3d339bad27301cb5",
+      "core_size": 0.14433761059867664,
+      "boundary_size": 0.08660256635920598,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.5970390826575415,
+          "minimum_scaled_jacobian": 0.12180496727469263,
+          "elements": 4927,
+          "seconds": 1.5736
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.3986432033598616,
+          "minimum_scaled_jacobian": 0.02696643737028899,
+          "elements": 22456,
+          "seconds": 13.5573
+        }
+      ],
+      "elements": {
+        "tet4": 4528,
+        "hex8": 183,
+        "pyramid5": 216
+      },
+      "hex_fraction": 0.5970390826575415,
+      "scaled_jacobian_min": 0.12180496727469263,
+      "cad_volume_error": 0.0002539823595733015,
+      "seconds": 15.178
+    },
+    {
+      "model": "s08o_cross_cyls_dr",
+      "original": "s08o_cross_cyls_dr.geo",
+      "sha256": "7a61c3fddb2511de60115bb382d0364308a613ededa4cecea8134d23872fcb34",
+      "core_size": 0.12247451435571198,
+      "boundary_size": 0.07348470861342718,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.17843742024747575,
+          "minimum_scaled_jacobian": 0.04193222218189027,
+          "elements": 9635,
+          "seconds": 2.4507
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.20522127727533052,
+          "minimum_scaled_jacobian": 0.025095184899478828,
+          "elements": 5730,
+          "seconds": 4.6492
+        }
+      ],
+      "elements": {
+        "tet4": 2509,
+        "hex8": 579,
+        "pyramid5": 2642
+      },
+      "hex_fraction": 0.20522127727533052,
+      "scaled_jacobian_min": 0.025095184899478828,
+      "cad_volume_error": 0.021655626668233285,
+      "seconds": 7.149
+    },
+    {
+      "model": "s09o_bridge",
+      "original": "s09o_bridge.step",
+      "sha256": "826c78291847afe454a1ab63db7165ada6a24189949cba087f502224f4503043",
+      "core_size": 1.020620753376219,
+      "boundary_size": 0.6123724520257314,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.4438048068824555,
+          "minimum_scaled_jacobian": 0.11871960718822122,
+          "elements": 4148,
+          "seconds": 1.7039
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.3120959518617373,
+          "minimum_scaled_jacobian": 0.02535674179469577,
+          "elements": 15463,
+          "seconds": 9.7356
+        }
+      ],
+      "elements": {
+        "tet4": 3894,
+        "hex8": 84,
+        "pyramid5": 170
+      },
+      "hex_fraction": 0.4438048068824555,
+      "scaled_jacobian_min": 0.11871960718822122,
+      "cad_volume_error": 0.0015514490022459082,
+      "seconds": 11.526
+    },
+    {
+      "model": "s10o_cyl_cutsphere",
+      "original": "s10o_cyl_cutsphere.stp",
+      "sha256": "5c367fe3dde1e7ff9187a4c6ded82d8e07910518828eca217b5463600eef65f7",
+      "core_size": 1.443376654469679,
+      "boundary_size": 0.8660259926818075,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.3541843371756641,
+          "minimum_scaled_jacobian": 0.09997004971816997,
+          "elements": 3567,
+          "seconds": 1.3289
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.42051189582382525,
+          "minimum_scaled_jacobian": 0.026316527905062646,
+          "elements": 28203,
+          "seconds": 21.9808
+        }
+      ],
+      "elements": {
+        "tet4": 10080,
+        "hex8": 5059,
+        "pyramid5": 13064
+      },
+      "hex_fraction": 0.42051189582382525,
+      "scaled_jacobian_min": 0.026316527905062646,
+      "cad_volume_error": 0.004615495151282567,
+      "seconds": 23.326
+    },
+    {
+      "model": "s11o_cube_cyl",
+      "original": "s11o_cube_cyl.stp",
+      "sha256": "f7a5bf00e82cfe72e5509f4ebbd0983e6340a4d30cf63f563c7d61cb1d93a3ec",
+      "core_size": 2.732266708807225,
+      "boundary_size": 1.639360025284335,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.39283256602506605,
+          "minimum_scaled_jacobian": 0.11627098778480555,
+          "elements": 3932,
+          "seconds": 1.1436
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.36799995611976233,
+          "minimum_scaled_jacobian": 0.02552296582502986,
+          "elements": 15944,
+          "seconds": 9.0175
+        }
+      ],
+      "elements": {
+        "tet4": 3724,
+        "hex8": 80,
+        "pyramid5": 128
+      },
+      "hex_fraction": 0.39283256602506605,
+      "scaled_jacobian_min": 0.11627098778480555,
+      "cad_volume_error": 0.0015717085102937567,
+      "seconds": 10.183
+    },
+    {
+      "model": "s12o_cube_rounded_1",
+      "original": "s12o_cube_rounded_1.stp",
+      "sha256": "d715bff6a2b728ce480f2d9c9e664e2589d3eb8185333bfd52a38358b009d6f9",
+      "core_size": 1.4433757018415776,
+      "boundary_size": 0.8660254211049466,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.6662698592865063,
+          "minimum_scaled_jacobian": 0.02793499817716784,
+          "elements": 24494,
+          "seconds": 10.2162
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.4737649591015584,
+          "minimum_scaled_jacobian": 0.0253158325389988,
+          "elements": 45277,
+          "seconds": 25.9061
+        }
+      ],
+      "elements": {
+        "tet4": 24062,
+        "hex8": 216,
+        "pyramid5": 216
+      },
+      "hex_fraction": 0.6662698592865063,
+      "scaled_jacobian_min": 0.02793499817716784,
+      "cad_volume_error": 0.0007463500091535735,
+      "seconds": 36.152
+    },
+    {
+      "model": "s13o_cube_rounded_2",
+      "original": "s13o_cube_rounded_2.stp",
+      "sha256": "5bb37e8fdb307420b37697f1d3dff140c62a195c57ac4e46ac8effdcdefb9cee",
+      "core_size": 1.4433757018415776,
+      "boundary_size": 0.8660254211049466,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.5314860682066446,
+          "minimum_scaled_jacobian": 0.06481233673059911,
+          "elements": 8574,
+          "seconds": 2.3041
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.4666647375499182,
+          "minimum_scaled_jacobian": 0.0300580355942192,
+          "elements": 20988,
+          "seconds": 11.2202
+        }
+      ],
+      "elements": {
+        "tet4": 8222,
+        "hex8": 160,
+        "pyramid5": 192
+      },
+      "hex_fraction": 0.5314860682066446,
+      "scaled_jacobian_min": 0.06481233673059911,
+      "cad_volume_error": 0.0027098180812656913,
+      "seconds": 13.559
+    },
+    {
+      "model": "s14o_cube_corner_sub_sphere",
+      "original": "s14o_cube_corner_sub_sphere.stp",
+      "sha256": "4033aaac3594a307ba45ba25ee9a61821cc3eb8b8d1ec7313d09795dd4155da8",
+      "core_size": 1.443375701841578,
+      "boundary_size": 0.8660254211049467,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.6375113403324288,
+          "minimum_scaled_jacobian": 0.09834151278166582,
+          "elements": 4859,
+          "seconds": 1.2967
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.47274449643107813,
+          "minimum_scaled_jacobian": 0.02540885841882541,
+          "elements": 44969,
+          "seconds": 25.7882
+        }
+      ],
+      "elements": {
+        "tet4": 4438,
+        "hex8": 205,
+        "pyramid5": 216
+      },
+      "hex_fraction": 0.6375113403324288,
+      "scaled_jacobian_min": 0.09834151278166582,
+      "cad_volume_error": 0.00047650941105525924,
+      "seconds": 27.109
+    },
+    {
+      "model": "s15o_cylinder",
+      "original": "s15o_cylinder.stp",
+      "sha256": "8749e3becc3bac964332723f214b5d63d65adda987c77be8eece6dae39ab475e",
+      "core_size": 3.435922983712453,
+      "boundary_size": 2.061553790227472,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.39365375363149135,
+          "minimum_scaled_jacobian": 0.12374688303721249,
+          "elements": 3652,
+          "seconds": 1.3056
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.5038471491260549,
+          "minimum_scaled_jacobian": 0.03092669579853595,
+          "elements": 14466,
+          "seconds": 8.385
+        }
+      ],
+      "elements": {
+        "tet4": 4928,
+        "hex8": 3055,
+        "pyramid5": 6483
+      },
+      "hex_fraction": 0.5038471491260549,
+      "scaled_jacobian_min": 0.03092669579853595,
+      "cad_volume_error": 0.005450157448396942,
+      "seconds": 9.704
+    },
+    {
+      "model": "s16o_torus",
+      "original": "s16o_torus.stp",
+      "sha256": "11b66b2754825c44d15036e2b702a49b1412ec58787e221690043e64f3a85aef",
+      "core_size": 6.432266979609705,
+      "boundary_size": 3.859360187765823,
+      "status": "mixed",
+      "selected": "hxt",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.01838024380577753,
+          "minimum_scaled_jacobian": 0.053482328318278816,
+          "elements": 18199,
+          "seconds": 3.8291
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.2576514699542143,
+          "minimum_scaled_jacobian": 0.025075350631958898,
+          "elements": 19657,
+          "seconds": 19.2185
+        }
+      ],
+      "elements": {
+        "tet4": 7985,
+        "hex8": 2355,
+        "pyramid5": 9317
+      },
+      "hex_fraction": 0.2576514699542143,
+      "scaled_jacobian_min": 0.025075350631958898,
+      "cad_volume_error": 0.020576950540483918,
+      "seconds": 23.058
+    },
+    {
+      "model": "s17o_sphere",
+      "original": "s17o_sphere.stp",
+      "sha256": "91e226398b4542f4cc2ffd082280aa8546051fb5876ce064385a2b84892da549",
+      "core_size": 1.443375701841578,
+      "boundary_size": 0.8660254211049467,
+      "status": "mixed",
+      "selected": "cartesian",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "mixed",
+          "hex_volume_fraction": 0.32479520114400107,
+          "minimum_scaled_jacobian": 0.08611799751705417,
+          "elements": 2713,
+          "seconds": 0.8056
+        },
+        {
+          "method": "hxt",
+          "status": "mixed",
+          "hex_volume_fraction": 0.22971698093670437,
+          "minimum_scaled_jacobian": 0.0266962559653596,
+          "elements": 13125,
+          "seconds": 7.9475
+        }
+      ],
+      "elements": {
+        "tet4": 2561,
+        "hex8": 56,
+        "pyramid5": 96
+      },
+      "hex_fraction": 0.32479520114400107,
+      "scaled_jacobian_min": 0.08611799751705417,
+      "cad_volume_error": 0.009811288796406581,
+      "seconds": 8.765
+    }
+  ],
+  "product_file_sha256": {
+    "application/adaptive_hybrid_selection.py": "276c1c0af048f4bccf38e7dd9642c83a406b5f70af7c156e06adb2f33387c164",
+    "application/field_hex.py": "cbf90637069836d849efb3bb699883e53e5f6920a1c14bbd07b8a98a70067a04",
+    "application/hybrid_hex_core.py": "3c72abc97019bafaa7bb000b9d158d3f93494aa55942328fc565361718330934",
+    "adapters/field_hex_worker.py": "9955fb3055018fbfa83c2eeecf3079e4dcc24be72841f51fa2725bb9b4c7313d",
+    "adapters/field_hex_transition.py": "e61b842b2cc4fa647809f43af22e91ab3e9d7f1dd3a9efa21ed4ac58aaa570a5",
+    "adapters/hybrid_core_frames.py": "1d1b5af2dfccf662e90936c909543a1f89ab349a6999c108c74187d5a973945c",
+    "adapters/hybrid_cad_ownership.py": "b8085272a3116afb99c23644ac298e2885def4121086b414a37580e482c81a8b",
+    "adapters/hybrid_hex_core_geometry.py": "4f2060a9f94d1b5eae823ffb5110d4a0e9887de391fbd268b50f8a9d4c9b4a7a",
+    "adapters/hybrid_hex_core_worker.py": "ff471e6a2535d84e854d239f78320849375580de8ecba031870b5972bc927ce3",
+    "application/generated_mesh_adoption.py": "90d34c38b18b26b0a0c12a061c3465696515b78c55ccc05582d6ba73ad106bbd",
+    "adapters/gmsh_quality.py": "80847248892e5c20bcf23d362d2ddbe5a4a00a45ffdfa9844d2778cf3bda68d0"
+  },
+  "gmsh": "4.15.2",
+  "platform": "Linux x86_64",
+  "successful_definition": "Both nonzero standard Hex8 and transition cells; complete CAD exterior, all cell families, and a reopened MSH 4.1 package at the declared floors. No all-Tet fallback."
+}

@@ -1,0 +1,261 @@
+{
+  "i01o_m1": {
+    "accepted": true,
+    "cad_sha256": "ee9f5271e93387baa4a9916d318a8a4b643ce3bcae92ef299c27e9a28eb3c763",
+    "size": 8.717797903140449,
+    "seconds": 8.47002842099937,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 1
+  },
+  "i02o_m2": {
+    "accepted": true,
+    "cad_sha256": "36ff0fe720642e7e8f1335414115ccdaefd066376857e5b356c87cff2f6bf61c",
+    "size": 1.4763707651268343,
+    "seconds": 3.8802760269991268,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 1
+  },
+  "i03o_m3": {
+    "accepted": true,
+    "cad_sha256": "c42862fa6bc1e94a9bb70e43a7dc9901aa5281d7b58de6ee4699494088286008",
+    "size": 10.65046953210641,
+    "seconds": 29.35311498899864,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 4
+  },
+  "i04o_m4": {
+    "accepted": true,
+    "cad_sha256": "4db1184484bfa5a3aa8b426b59354ae68f04efe8133d141ca456ba0a94a0c23a",
+    "size": 1.5132029192168113,
+    "seconds": 24.678662421998524,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 3
+  },
+  "i05o_m5": {
+    "accepted": true,
+    "cad_sha256": "895f67c0669096b287077ac1bb56dad0e117cd96f78334d3129d783fd78b96cb",
+    "size": 1.7573061942928443,
+    "seconds": 9.446367795000697,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 1
+  },
+  "i06o_m6": {
+    "accepted": true,
+    "cad_sha256": "e482dfe024a18cec468816256264afc8d5db786ae8897b680b716d7baee825a6",
+    "size": 8.756140718983659,
+    "seconds": 6.249814437000168,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 1
+  },
+  "i07o_m7": {
+    "accepted": false,
+    "cad_sha256": "3abf099030d5d243c7546b859e904a0a68b7aab3a65baea36e8241847c3cc06b",
+    "size": 6.408008755668915,
+    "seconds": 28.442155181999624,
+    "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (1117, 594, 595, 1127, 203, 756, 757, 5353) | Standard transition cannot meet cell quality at native hex (98, 4235, 4250, 6736, 4251, 4240, 4242, 4237) | Standard transition cannot meet cell quality at native hex (1546, 7791, 7924, 3132, 1320, 7871, 427, 3130) | Standard transition cannot meet cell quality at native hex (11769, 13089, 6572, 129, 13347, 11921, 934, 134)"
+  },
+  "i08o_m8": {
+    "accepted": false,
+    "cad_sha256": "eecb20fa79b3e906fdb6fbe57cdb990f0b622ac75f4c911833f588ae95b4fb8c",
+    "size": 10.562973821312582,
+    "seconds": 12.940055311999458,
+    "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (280, 2040, 286, 66, 846, 838, 910, 297) | Standard transition cannot meet cell quality at native hex (583, 2206, 107, 103, 662, 2287, 106, 102) | Standard transition cannot meet cell quality at native hex (249, 1358, 1260, 1277, 376, 66, 3224, 67) | Standard transition cannot meet cell quality at native hex (6206, 242, 1492, 1743, 241, 25, 1445, 24)"
+  },
+  "i09o_m9": {
+    "accepted": true,
+    "cad_sha256": "da2122cd2ca7f078cfb5a538a5c90bd36b0385d42afd468bd24eb9d2f095f38c",
+    "size": 11.211309018988832,
+    "seconds": 9.041879886999595,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 2
+  },
+  "i10o_simp": {
+    "accepted": true,
+    "cad_sha256": "4a68724ea8f795bd8d768203a47e359388f6dc0a69034ed5e7a04402446d89ac",
+    "size": 10.692245632547303,
+    "seconds": 5.979663467000137,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 2
+  },
+  "i11o_s1": {
+    "accepted": true,
+    "cad_sha256": "050e679fdf2c5ada14fa958b331aa197449b970b5aad308a740666f31b9cc84b",
+    "size": 9.135302419899693,
+    "seconds": 5.240885080998851,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 1
+  },
+  "i11o_s1-existing": {
+    "accepted": true,
+    "cad_sha256": "050e679fdf2c5ada14fa958b331aa197449b970b5aad308a740666f31b9cc84b",
+    "size": 17.187500025,
+    "seconds": 3.1293195390007895,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 2,
+    "original_attempts": 2
+  },
+  "i12o_s5": {
+    "accepted": false,
+    "cad_sha256": "826da53e3af7eb79badd4490060e71b03adc8d59438a47bcd60e7ae5b5b7139e",
+    "size": 7.4992432294764795,
+    "seconds": 21.586825129001227,
+    "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3, 2, 93, 104, 105, 815, 143, 477) | Standard transition cannot meet cell quality at native hex (3379, 341, 395, 3397, 481, 3240, 342, 3325) | Invalid hex8 geometry in 1 cells | Standard transition cannot meet cell quality at native hex (1635, 1517, 1169, 8608, 1578, 1584, 1230, 1575)"
+  },
+  "i14o_s7": {
+    "accepted": true,
+    "cad_sha256": "07b96675108d31b0cc86adfaa7d5931c5a8e4f270219e0d609f0b239276d0b38",
+    "size": 8.204419557470473,
+    "seconds": 8.262267312000404,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 1
+  },
+  "i15o_s8": {
+    "accepted": true,
+    "cad_sha256": "1d70a06d7fde50504cceaf207a758af6c2eb2488261d3f1cd740c2062d249274",
+    "size": 7.5881898538781964,
+    "seconds": 51.300660525999774,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 4
+  },
+  "i16o_s9": {
+    "accepted": false,
+    "cad_sha256": "dc6a767962030199feaa1b006b7ab1fea89628674dc064ca6c784c9fa98271b5",
+    "size": 25.17657130801904,
+    "seconds": 21.562589213999672,
+    "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (290, 1589, 1591, 1590, 1712, 276, 45, 46) | tet4 quality below requested floor: SJ 3.67746e-09, SICN 3.34793e-08 | tet4 quality below requested floor: SJ 4.17364e-09, SICN 4.08122e-08 | tet4 quality below requested floor: SJ 3.01634e-09, SICN 3.86351e-08"
+  },
+  "i17o_s20": {
+    "accepted": true,
+    "cad_sha256": "61a211379f845053b2d9c02faf0fbbb63b59db4c3498cb374b17b227f2afa7d2",
+    "size": 0.23452454468682166,
+    "seconds": 7.000368033000996,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 1
+  },
+  "i18o_s22": {
+    "accepted": true,
+    "cad_sha256": "9746cf12420ae6c6c97f42423e161531c6c2bf7c59ee006bb0f3df86998aff64",
+    "size": 7.629056314708916,
+    "seconds": 5.106477459001326,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 1
+  },
+  "i19o_s24": {
+    "accepted": false,
+    "cad_sha256": "dd3f69dfee0604340738f4e489f67e6e23332040bf95b98ecf48660785bf9585",
+    "size": 10.228663353504569,
+    "seconds": 23.19731488599973,
+    "reason": "Field/HXT candidates exhausted: tet4 quality below requested floor: SJ 0.00770942, SICN 0.0477477 | tet4 quality below requested floor: SJ 0.00185038, SICN 0.0436983 | tet4 quality below requested floor: SJ 0.0060662, SICN 0.011544 | Standard transition cannot meet cell quality at native hex (6178, 3338, 3388, 6104, 2938, 3366, 3429, 6532)"
+  },
+  "i20o_s25": {
+    "accepted": false,
+    "cad_sha256": "d71f88fb54e4fe4a109e60e91c712e1218b08b10ffd9d52b41797ff2e01c180b",
+    "size": 11.190326316542047,
+    "seconds": 23.740161149000414,
+    "reason": "Field/HXT candidates exhausted: tet4 quality below requested floor: SJ 0.00312544, SICN 0.0463316 | tet4 quality below requested floor: SJ 0.00416846, SICN 0.0327129 | Standard transition cannot meet cell quality at native hex (432, 3343, 4415, 4416, 3341, 2288, 2265, 2275) | Standard transition cannot meet cell quality at native hex (7338, 7872, 7828, 7473, 7267, 7471, 8067, 7280)"
+  },
+  "i21o_s26": {
+    "accepted": false,
+    "cad_sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389",
+    "size": 13.370863869122507,
+    "seconds": 23.180901704999997,
+    "reason": "Field/HXT candidates exhausted: tet4 quality below requested floor: SJ 0.00648843, SICN 0.0154509 | Standard transition cannot meet cell quality at native hex (68, 370, 2192, 365, 58, 391, 40, 333) | tet4 quality below requested floor: SJ 0.0036251, SICN 0.0536749 | Standard transition cannot meet cell quality at native hex (6626, 519, 58, 5061, 401, 40, 616, 5065)"
+  },
+  "i22o_s27": {
+    "accepted": true,
+    "cad_sha256": "b4a60c43cabd3c72bf61d54a23f36e6e539ad985015d2a7c377885b5d170f8c5",
+    "size": 5.62088962553082,
+    "seconds": 7.025546816999849,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 1
+  },
+  "i23o_s31": {
+    "accepted": true,
+    "cad_sha256": "a44b6a5dde0d2464953617e1d9e52717a075bc96da7471c754f26cf828ca42a3",
+    "size": 3.498920752158269,
+    "seconds": 6.047521966998829,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 1
+  },
+  "i24o_s34": {
+    "accepted": true,
+    "cad_sha256": "678425c3cc34dd0897bee49e06ded11c4c1b961a3a947bfe2ea37ac9767f7597",
+    "size": 5.208166681280468,
+    "seconds": 12.937562674998844,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 1
+  },
+  "i25o_s40": {
+    "accepted": true,
+    "cad_sha256": "b79eb5be1fde71b6a8d086fe14800a1ec62e3a3c4618910c81c64d23718abf3b",
+    "size": 8.746355163495275,
+    "seconds": 31.797569348000252,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 4
+  },
+  "i26o_gc_turbo_vol1": {
+    "accepted": false,
+    "cad_sha256": "45efd575f37949f6b878bcee61ccb894ceca75575ae1029a39658eb172edfb32",
+    "size": 15.043046774444452,
+    "seconds": 17.86148336899896,
+    "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (9639, 9641, 52, 597, 1035, 277, 598, 53) | Standard transition cannot meet cell quality at native hex (11113, 11247, 9452, 9546, 1415, 319, 9514, 9513) | Standard transition cannot meet cell quality at native hex (10785, 2738, 661, 842, 10933, 51, 662, 843) | Standard transition cannot meet cell quality at native hex (968, 3967, 4048, 967, 9148, 1626, 1605, 1648)"
+  },
+  "i27o_gc_turbo_vol2": {
+    "accepted": false,
+    "cad_sha256": "62e8516037c2b59946d76cbaf3baf5fa675caf34ae5868f51d45cffbb63b8be1",
+    "size": 12.984804285119072,
+    "seconds": 21.00719941599891,
+    "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3260, 3416, 3398, 3226, 121, 280, 174, 6) | Standard transition cannot meet cell quality at native hex (430, 2670, 2662, 431, 2915, 368, 3032, 2914) | Standard transition cannot meet cell quality at native hex (1623, 5453, 5260, 365, 309, 2594, 425, 46) | Standard transition cannot meet cell quality at native hex (7709, 450, 449, 7770, 7673, 139, 138, 7675)"
+  },
+  "i29o_bracket": {
+    "accepted": false,
+    "cad_sha256": "f5a555d9882c1f4dd5d61a97c6aeaa668f09734b4758257ac727f19eb342274e",
+    "size": 7.527050299962022,
+    "seconds": 13.718640142000368,
+    "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3475, 2887, 3384, 990, 1011, 5593, 301, 342) | Standard transition cannot meet cell quality at native hex (123, 380, 1265, 435, 419, 6519, 6550, 6510) | Standard transition cannot meet cell quality at native hex (1721, 9767, 9766, 1720, 493, 6625, 415, 1507) | Standard transition cannot meet cell quality at native hex (1658, 987, 11960, 988, 1229, 4684, 4690, 1228)"
+  },
+  "i30o_9858_screw": {
+    "accepted": false,
+    "cad_sha256": "51696bdb0827d41158ac68ec9ee9c2b0522484078d6d244f7266ff978c28a147",
+    "size": 1.5170745119607585,
+    "seconds": 17.713284833000216,
+    "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (2358, 291, 116, 540, 534, 112, 11, 468) | Standard transition cannot meet cell quality at native hex (3459, 3454, 580, 637, 574, 360, 11, 666) | Standard transition cannot meet cell quality at native hex (782, 731, 727, 751, 694, 793, 122, 695) | tet4 quality below requested floor: SJ 0.00584651, SICN 0.0227817"
+  },
+  "n11o_limit_cycle-existing": {
+    "accepted": true,
+    "cad_sha256": "aeed7d144821bfef246995adc75732eeb79aa63e8368b76d994b4e5172943f0d",
+    "size": 2.8750000250000007,
+    "seconds": 2.8577673689997027,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 2,
+    "original_attempts": 2
+  },
+  "n12o_limit_cycle_genus0": {
+    "accepted": true,
+    "cad_sha256": "8c8e1edb2c6c55d86657b9101647ebceca29439c41975de17faac97f9d88bbf9",
+    "size": 1.603901509756756,
+    "seconds": 9.129133604999879,
+    "optimized_stars": 0,
+    "sdk_reopened": true,
+    "attempts": 1
+  }
+}

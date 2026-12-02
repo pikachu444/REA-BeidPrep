@@ -1,0 +1,360 @@
+{
+  "initial_independent_replicates": [
+    {
+      "name": "limit-cycle-1",
+      "actual": "mixed",
+      "expected": "mixed",
+      "seconds": 6.839,
+      "controls_satisfied": true,
+      "details": {
+        "selected": "hxt",
+        "rule": "maximum_hex_volume_fraction_then_minimum_scaled_jacobian",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "mixed",
+            "hex_volume_fraction": 0.016493372816688855,
+            "minimum_scaled_jacobian": 0.12331835445804201,
+            "elements": 2866,
+            "seconds": 0.974
+          },
+          {
+            "method": "hxt",
+            "status": "mixed",
+            "hex_volume_fraction": 0.3743307327899318,
+            "minimum_scaled_jacobian": 0.025311874987719196,
+            "elements": 7366,
+            "seconds": 4.5455
+          }
+        ],
+        "fixed_cartesian_margin": 0.0
+      }
+    },
+    {
+      "name": "limit-cycle-2",
+      "actual": "mixed",
+      "expected": "mixed",
+      "seconds": 24.597,
+      "controls_satisfied": true,
+      "details": {
+        "selected": "hxt",
+        "rule": "maximum_hex_volume_fraction_then_minimum_scaled_jacobian",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "mixed",
+            "hex_volume_fraction": 0.016493372816688855,
+            "minimum_scaled_jacobian": 0.12331835445804201,
+            "elements": 2866,
+            "seconds": 0.8971
+          },
+          {
+            "method": "hxt",
+            "status": "mixed",
+            "hex_volume_fraction": 0.4538297407273375,
+            "minimum_scaled_jacobian": 0.0294413829469794,
+            "elements": 25677,
+            "seconds": 19.548
+          }
+        ],
+        "fixed_cartesian_margin": 0.0
+      }
+    },
+    {
+      "name": "limit-cycle-3",
+      "actual": "mixed",
+      "expected": "mixed",
+      "seconds": 6.99,
+      "controls_satisfied": true,
+      "details": {
+        "selected": "hxt",
+        "rule": "maximum_hex_volume_fraction_then_minimum_scaled_jacobian",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "mixed",
+            "hex_volume_fraction": 0.016493372816688855,
+            "minimum_scaled_jacobian": 0.12331835445804201,
+            "elements": 2866,
+            "seconds": 0.9882
+          },
+          {
+            "method": "hxt",
+            "status": "mixed",
+            "hex_volume_fraction": 0.3339989531910712,
+            "minimum_scaled_jacobian": 0.02626717168231829,
+            "elements": 7546,
+            "seconds": 4.4672
+          }
+        ],
+        "fixed_cartesian_margin": 0.0
+      }
+    }
+  ],
+  "final_product_controls_and_replicates": [
+    {
+      "name": "orphan",
+      "actual": "invalid_cad_ownership",
+      "expected": "invalid_cad_ownership",
+      "seconds": 0.182,
+      "controls_satisfied": true,
+      "details": {
+        "reason": "The CAD input contains unowned faces, curves or points. Entity 0:9 has 0 verified equivalents in the solid boundary.",
+        "details": {}
+      }
+    },
+    {
+      "name": "multi-solid",
+      "actual": "single_solid_required",
+      "expected": "single_solid_required",
+      "seconds": 0.183,
+      "controls_satisfied": true,
+      "details": {
+        "reason": "Hex core requires one closed OCC solid.",
+        "details": {}
+      }
+    },
+    {
+      "name": "timeout",
+      "actual": "mesh_timeout",
+      "expected": [
+        "mesh_timeout",
+        "hybrid_methods_exhausted"
+      ],
+      "seconds": 0.017,
+      "controls_satisfied": true,
+      "details": {
+        "reason": "Hybrid method comparison exceeded its time limit.",
+        "details": {
+          "attempts": [
+            {
+              "method": "cartesian",
+              "status": "rejected",
+              "reason": "Hybrid meshing exceeded its worker time limit.",
+              "seconds": 0.0088
+            },
+            {
+              "method": "hxt",
+              "status": "rejected",
+              "reason": "Hybrid meshing exceeded its worker time limit.",
+              "seconds": 0.0078
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "cancel",
+      "actual": "cancelled",
+      "expected": "cancelled",
+      "seconds": 0.001,
+      "controls_satisfied": true,
+      "details": {
+        "reason": "Hybrid meshing was cancelled.",
+        "details": {}
+      }
+    },
+    {
+      "name": "strict-floors",
+      "actual": "hybrid_methods_exhausted",
+      "expected": "hybrid_methods_exhausted",
+      "seconds": 7.373,
+      "controls_satisfied": true,
+      "details": {
+        "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Hybrid meshing exceeded its worker time limit.",
+        "details": {
+          "attempts": [
+            {
+              "method": "cartesian",
+              "status": "rejected",
+              "reason": "Hybrid meshing exceeded its worker time limit.",
+              "seconds": 3.688
+            },
+            {
+              "method": "hxt",
+              "status": "rejected",
+              "reason": "Hybrid meshing exceeded its worker time limit.",
+              "seconds": 3.6841
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "margin-no-tet",
+      "actual": "hybrid_methods_exhausted",
+      "expected": "hybrid_methods_exhausted",
+      "seconds": 0.337,
+      "controls_satisfied": true,
+      "details": {
+        "reason": "cartesian: The core pitch exceeds at least one CAD extent. | No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "details": {
+          "attempts": [
+            {
+              "method": "cartesian",
+              "status": "rejected",
+              "reason": "The core pitch exceeds at least one CAD extent. | No connected hexahedral core with the requested CAD clearance survives trimming.",
+              "seconds": 0.3361
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "margin-allow-tet",
+      "actual": "all_tet",
+      "expected": "all_tet",
+      "seconds": 1.208,
+      "controls_satisfied": true,
+      "details": {
+        "selected": "cartesian",
+        "rule": "maximum_hex_volume_fraction_then_minimum_scaled_jacobian",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "all_tet",
+            "hex_volume_fraction": 0.0,
+            "minimum_scaled_jacobian": 0.13976686016945533,
+            "elements": 3348,
+            "seconds": 0.8971
+          }
+        ],
+        "fixed_cartesian_margin": 10.0,
+        "requested": {
+          "core_size": 0.15,
+          "boundary_size": 0.12,
+          "safety_margin": 10.0,
+          "allow_tet_fallback": true,
+          "timeout": 120.0,
+          "length_unit": "mm",
+          "min_scaled_jacobian": 0.025,
+          "min_tet_sicn": 0.08,
+          "relative_volume_tolerance": 0.03
+        }
+      }
+    },
+    {
+      "name": "limit-cycle-1",
+      "actual": "mixed",
+      "expected": "mixed",
+      "seconds": 6.042,
+      "controls_satisfied": true,
+      "details": {
+        "selected": "hxt",
+        "rule": "maximum_hex_volume_fraction_then_minimum_scaled_jacobian",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "mixed",
+            "hex_volume_fraction": 0.016493372816688855,
+            "minimum_scaled_jacobian": 0.12331835445804201,
+            "elements": 2866,
+            "seconds": 1.1404
+          },
+          {
+            "method": "hxt",
+            "status": "mixed",
+            "hex_volume_fraction": 0.3478572330840092,
+            "minimum_scaled_jacobian": 0.026222158652030737,
+            "elements": 7416,
+            "seconds": 4.2878
+          }
+        ],
+        "fixed_cartesian_margin": 0.0,
+        "requested": {
+          "core_size": 2.6731696972991332,
+          "boundary_size": 1.6039018183794798,
+          "safety_margin": 0.0,
+          "allow_tet_fallback": false,
+          "timeout": 120.0,
+          "length_unit": "mm",
+          "min_scaled_jacobian": 0.025,
+          "min_tet_sicn": 0.08,
+          "relative_volume_tolerance": 0.03
+        }
+      }
+    },
+    {
+      "name": "limit-cycle-2",
+      "actual": "mixed",
+      "expected": "mixed",
+      "seconds": 6.17,
+      "controls_satisfied": true,
+      "details": {
+        "selected": "hxt",
+        "rule": "maximum_hex_volume_fraction_then_minimum_scaled_jacobian",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "mixed",
+            "hex_volume_fraction": 0.016493372816688855,
+            "minimum_scaled_jacobian": 0.12331835445804201,
+            "elements": 2866,
+            "seconds": 0.9624
+          },
+          {
+            "method": "hxt",
+            "status": "mixed",
+            "hex_volume_fraction": 0.3733207810417925,
+            "minimum_scaled_jacobian": 0.02840010636839114,
+            "elements": 7599,
+            "seconds": 4.45
+          }
+        ],
+        "fixed_cartesian_margin": 0.0,
+        "requested": {
+          "core_size": 2.6731696972991332,
+          "boundary_size": 1.6039018183794798,
+          "safety_margin": 0.0,
+          "allow_tet_fallback": false,
+          "timeout": 120.0,
+          "length_unit": "mm",
+          "min_scaled_jacobian": 0.025,
+          "min_tet_sicn": 0.08,
+          "relative_volume_tolerance": 0.03
+        }
+      }
+    },
+    {
+      "name": "limit-cycle-3",
+      "actual": "mixed",
+      "expected": "mixed",
+      "seconds": 6.146,
+      "controls_satisfied": true,
+      "details": {
+        "selected": "hxt",
+        "rule": "maximum_hex_volume_fraction_then_minimum_scaled_jacobian",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "mixed",
+            "hex_volume_fraction": 0.016493372816688855,
+            "minimum_scaled_jacobian": 0.12331835445804201,
+            "elements": 2866,
+            "seconds": 1.1959
+          },
+          {
+            "method": "hxt",
+            "status": "mixed",
+            "hex_volume_fraction": 0.37338273586896403,
+            "minimum_scaled_jacobian": 0.025246179025330162,
+            "elements": 7375,
+            "seconds": 4.3271
+          }
+        ],
+        "fixed_cartesian_margin": 0.0,
+        "requested": {
+          "core_size": 2.6731696972991332,
+          "boundary_size": 1.6039018183794798,
+          "safety_margin": 0.0,
+          "allow_tet_fallback": false,
+          "timeout": 120.0,
+          "length_unit": "mm",
+          "min_scaled_jacobian": 0.025,
+          "min_tet_sicn": 0.08,
+          "relative_volume_tolerance": 0.03
+        }
+      }
+    }
+  ]
+}

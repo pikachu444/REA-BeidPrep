@@ -15,7 +15,7 @@ gui = ["PySide6>=6.6,<6.12; python_version < '3.12'", "PySide6>=6.6,<6.13; pytho
 reconstruction = ["numpy>=1.26", "scipy>=1.12", "meshioplusplus>=20.0.0", "filelock>=3.13", "matplotlib>=3.8", "python-pptx>=1.0.2", "openpyxl>=3.1", "xlrd>=2.0.1", "h5py>=3.12"]
 native-build = ["ziglang==0.15.2"]
 nastran = ["pyNastran @ git+https://github.com/SteveDoyle2/pyNastran.git@bcc47891a4eb2b426b1db1808cc970762d91ee33"]
-cad = ["gmsh==4.15.2", "numpy>=1.26"]
+cad = ["gmsh==4.15.2", "numpy>=1.26", "scipy>=1.12"]
 mcp = ["mcp>=2.3,<3"]
 dev = ["pytest>=8", "jsonschema>=4.18,<5", "psutil>=7"]
 

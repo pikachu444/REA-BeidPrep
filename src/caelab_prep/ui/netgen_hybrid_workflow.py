@@ -132,6 +132,7 @@ class NetgenBoundaryHybridDialog(MeshCandidateDialog):
         try:
             settings = dict(core_size=self.core_size.numeric_value(), tet_size=self.boundary_size.numeric_value(),
                 safety_margin=self.safety_margin.numeric_value(), allow_tet_fallback=self.allow_tet_fallback.isChecked(),
+                adaptive_core=self.adaptive_core.isChecked(),
                 interface_policy="independent" if self.hybrid_topology.currentData() == "independent" else "conformal",
                 length_unit=self.archive.mesh.report["coordinate_unit"], timeout=self.worker_timeout)
             source, output = self.archive_path, self.output.text().strip()
@@ -231,6 +232,8 @@ class NetgenBoundaryHybridDialog(MeshCandidateDialog):
         for edit, key in ((self.core_size, "core_size"), (self.boundary_size, "tet_size"), (self.safety_margin, "safety_margin")):
             with QSignalBlocker(edit):
                 edit.setText(str(request.get(key, request["core_size"] if key == "tet_size" else 0.)))
+        with QSignalBlocker(self.adaptive_core):
+            self.adaptive_core.setChecked(request.get("adaptive_core", False))
         with QSignalBlocker(self.allow_tet_fallback):
             self.allow_tet_fallback.setChecked(request["allow_tet_fallback"])
         with QSignalBlocker(self.source):

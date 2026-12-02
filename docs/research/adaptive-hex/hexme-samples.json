@@ -1,0 +1,257 @@
+{
+  "dataset": "Hex me if you can",
+  "dataset_url": "https://www.algohex.eu/publications/hex-me-if-you-can/",
+  "catalog": "https://hexme.algohex.eu/catalog/",
+  "upstream_repository": "https://github.com/cgg-bern/hex-me-if-you-can",
+  "upstream_commit": "8f00f02579037cc893042f2ee2c910b20e3fb1b0",
+  "official_tet_settings": "Uniform from the authors, with annotations for vertices, edges, faces and solids; each original filename and checksum is retained.",
+  "selection": "Six named before comparing either algorithm. One development and one held-out CAD from each official category cover analytic intersections, an arch, perforations, an extruded limit cycle and two independent automotive parts. All six have native STEP and explicit Public Domain or Apache 2.0 metadata. This is a small engineering subset, not a random sample of the 63 originals.",
+  "samples": [
+    {
+      "id": "s11o_cube_cyl",
+      "split": "development",
+      "category": "simple",
+      "geometry": "cube with a smaller cylinder on one of its faces",
+      "cad_license_as_declared": "Public Domain",
+      "cad_source": "common",
+      "author_mesh_counts": {
+        "points": 8663,
+        "vertices": 10,
+        "lines": 338,
+        "triangles": 7602,
+        "tetrahedra": 41518
+      },
+      "assets": {
+        "cad": {
+          "name": "s11o_cube_cyl.stp",
+          "bytes": 9483,
+          "sha256": "f7a5bf00e82cfe72e5509f4ebbd0983e6340a4d30cf63f563c7d61cb1d93a3ec",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s11o_cube_cyl.stp"
+        },
+        "cad_metadata": {
+          "name": "s11o_cube_cyl.yaml",
+          "bytes": 161,
+          "sha256": "c5590f2e18d97639ed45fcd07b063d4e1cfe0750fcf2a6d1d0eef2c5656f9c67",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s11o_cube_cyl.yaml"
+        },
+        "uniform_settings": {
+          "name": "s11u_cube_cyl.yaml",
+          "bytes": 194,
+          "sha256": "56f20e66b38d8287a9c8b861013f952172a7d1f26d9235dddd8c5d3e151c202f",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s11u_cube_cyl.yaml"
+        },
+        "official_uniform_tets": {
+          "name": "s11u_cube_cyl.vtk",
+          "bytes": 1678361,
+          "sha256": "5e393cb1c6884efab6d4b7b44a73bb12d94a53aef56f109e06bce703afe0e2a4",
+          "url": "https://hexme.algohex.eu/catalog/meshes/s11u_cube_cyl.vtk"
+        }
+      }
+    },
+    {
+      "id": "n10o_qtorus_cyl",
+      "split": "development",
+      "category": "nasty",
+      "geometry": "quarter of a torus that is perforated by a cylinder from one end",
+      "cad_license_as_declared": "Apache 2.0",
+      "cad_source": "MAMBO",
+      "author_mesh_counts": {
+        "points": 9814,
+        "vertices": 6,
+        "lines": 263,
+        "triangles": 9678,
+        "tetrahedra": 45282
+      },
+      "assets": {
+        "cad": {
+          "name": "n10o_qtorus_cyl.step",
+          "bytes": 160441,
+          "sha256": "c17ad4e502bde700924c7121eefb654edcf2f298e669f9b2bfd8ab96bb0216f2",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n10o_qtorus_cyl.step"
+        },
+        "cad_metadata": {
+          "name": "n10o_qtorus_cyl.yaml",
+          "bytes": 178,
+          "sha256": "0a9391b2f6f7d28f08a0fe59265ae40e4be284ec9e6355be3e6704163383b433",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n10o_qtorus_cyl.yaml"
+        },
+        "uniform_settings": {
+          "name": "n10u_qtorus_cyl.yaml",
+          "bytes": 194,
+          "sha256": "87d892e078b057adfc853f9d64e7a25fe0285ce075655770eb9bd80ac2ee166a",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n10u_qtorus_cyl.yaml"
+        },
+        "official_uniform_tets": {
+          "name": "n10u_qtorus_cyl.vtk",
+          "bytes": 1953747,
+          "sha256": "ee9c75ed430432841d27af1e4f255312cae54fbd643f0b67f34f64c2fc429364",
+          "url": "https://hexme.algohex.eu/catalog/meshes/n10u_qtorus_cyl.vtk"
+        }
+      }
+    },
+    {
+      "id": "i11o_s1",
+      "split": "development",
+      "category": "industrial",
+      "geometry": "automotive mechanical part",
+      "cad_license_as_declared": "Apache 2.0",
+      "cad_source": "MAMBO S1",
+      "author_mesh_counts": {
+        "points": 33764,
+        "vertices": 27,
+        "lines": 1079,
+        "triangles": 33880,
+        "tetrahedra": 155266
+      },
+      "assets": {
+        "cad": {
+          "name": "i11o_s1.step",
+          "bytes": 54393,
+          "sha256": "050e679fdf2c5ada14fa958b331aa197449b970b5aad308a740666f31b9cc84b",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i11o_s1.step"
+        },
+        "cad_metadata": {
+          "name": "i11o_s1.yaml",
+          "bytes": 127,
+          "sha256": "9b8055f941cb9adc2fff8261a65f92e36c52f7b3324b1ef8e0d095b902a24d8e",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i11o_s1.yaml"
+        },
+        "uniform_settings": {
+          "name": "i11u_s1.yaml",
+          "bytes": 182,
+          "sha256": "c8568627736b5d9d4af497fa9159f0a13525740ba90129d9894cb110717d0c83",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i11u_s1.yaml"
+        },
+        "official_uniform_tets": {
+          "name": "i11u_s1.vtk",
+          "bytes": 7212104,
+          "sha256": "da4d01370a83a3ab4c0db4851cf56ffae0d07a20ec800910519504edf7572f9f",
+          "url": "https://hexme.algohex.eu/catalog/meshes/i11u_s1.vtk"
+        }
+      }
+    },
+    {
+      "id": "s09o_bridge",
+      "split": "held-out",
+      "category": "simple",
+      "geometry": "A box minus half of a cylinder, making a small Roman bridge",
+      "cad_license_as_declared": "Apache 2.0",
+      "cad_source": "MAMBO",
+      "author_mesh_counts": {
+        "points": 11398,
+        "vertices": 14,
+        "lines": 404,
+        "triangles": 10194,
+        "tetrahedra": 54402
+      },
+      "assets": {
+        "cad": {
+          "name": "s09o_bridge.step",
+          "bytes": 179944,
+          "sha256": "826c78291847afe454a1ab63db7165ada6a24189949cba087f502224f4503043",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s09o_bridge.step"
+        },
+        "cad_metadata": {
+          "name": "s09o_bridge.yaml",
+          "bytes": 165,
+          "sha256": "5a5464601f27be4d1f54d022595cae428188fe7133b9b76d1c5698570cbd6c7d",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s09o_bridge.yaml"
+        },
+        "uniform_settings": {
+          "name": "s09u_bridge.yaml",
+          "bytes": 192,
+          "sha256": "9e985d36c86e1dacf2800f87f52d2fbb292ab3877686c80470ed2f08dbf462c5",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s09u_bridge.yaml"
+        },
+        "official_uniform_tets": {
+          "name": "s09u_bridge.vtk",
+          "bytes": 2244504,
+          "sha256": "6ef3e4a84689eccebda713a1fd49b8921e452c2414db604aec38f7d01e486b64",
+          "url": "https://hexme.algohex.eu/catalog/meshes/s09u_bridge.vtk"
+        }
+      }
+    },
+    {
+      "id": "n11o_limit_cycle",
+      "split": "held-out",
+      "category": "nasty",
+      "geometry": "extrusion of the 2D limit cycle (with a circular hole)",
+      "cad_license_as_declared": "Public Domain",
+      "cad_source": "common",
+      "author_mesh_counts": {
+        "points": 5031,
+        "vertices": 8,
+        "lines": 356,
+        "triangles": 6750,
+        "tetrahedra": 20104
+      },
+      "assets": {
+        "cad": {
+          "name": "n11o_limit_cycle.stp",
+          "bytes": 8666,
+          "sha256": "aeed7d144821bfef246995adc75732eeb79aa63e8368b76d994b4e5172943f0d",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n11o_limit_cycle.stp"
+        },
+        "cad_metadata": {
+          "name": "n11o_limit_cycle.yaml",
+          "bytes": 173,
+          "sha256": "5be19b1815b24cd6af6e488fa199155efabba64f7495e19538eeb7d650cf65f5",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n11o_limit_cycle.yaml"
+        },
+        "uniform_settings": {
+          "name": "n11u_limit_cycle.yaml",
+          "bytes": 197,
+          "sha256": "865a4410fc0a993a1b313f4545835930bbe80edfa9c5374eff6828e3cf507086",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n11u_limit_cycle.yaml"
+        },
+        "official_uniform_tets": {
+          "name": "n11u_limit_cycle.vtk",
+          "bytes": 933436,
+          "sha256": "c2daceec14835f3d827c212d7cd07321e6878e03b3ec2b95ddaf582f222d4b11",
+          "url": "https://hexme.algohex.eu/catalog/meshes/n11u_limit_cycle.vtk"
+        }
+      }
+    },
+    {
+      "id": "i01o_m1",
+      "split": "held-out",
+      "category": "industrial",
+      "geometry": "automotive mechanical part",
+      "cad_license_as_declared": "Apache 2.0",
+      "cad_source": "MAMBO M1",
+      "author_mesh_counts": {
+        "points": 16816,
+        "vertices": 76,
+        "lines": 1264,
+        "triangles": 18580,
+        "tetrahedra": 74675
+      },
+      "assets": {
+        "cad": {
+          "name": "i01o_m1.step",
+          "bytes": 176092,
+          "sha256": "ee9f5271e93387baa4a9916d318a8a4b643ce3bcae92ef299c27e9a28eb3c763",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i01o_m1.step"
+        },
+        "cad_metadata": {
+          "name": "i01o_m1.yaml",
+          "bytes": 127,
+          "sha256": "4630b8e4938ace648b43e7b26191ab95074020ac64c5a80b9fc481e8d1769755",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i01o_m1.yaml"
+        },
+        "uniform_settings": {
+          "name": "i01u_m1.yaml",
+          "bytes": 186,
+          "sha256": "60148850b4517909d6b4e4e07bad3d48cc71cc57d96ebeba15db7014778d3d15",
+          "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i01u_m1.yaml"
+        },
+        "official_uniform_tets": {
+          "name": "i01u_m1.vtk",
+          "bytes": 3415473,
+          "sha256": "d0cb7aa611bc02e3269450aaec9b48ca73ccb64fdffde6cd09c495cf77d5248f",
+          "url": "https://hexme.algohex.eu/catalog/meshes/i01u_m1.vtk"
+        }
+      }
+    }
+  ]
+}

@@ -127,11 +127,12 @@ print(json.dumps({'inside':inside,'face_clearance':distances,'solid_count':len(g
     assert json.loads(result.stdout.strip().splitlines()[-1])["inside"] == [True, False, False, True]
 
 
-def test_original_solid_classifier_builds_real_hex_pyramid_tet_cores(original_shapes):
+@pytest.mark.parametrize("adaptive", [False, True])
+def test_original_solid_classifier_builds_real_hex_pyramid_tet_cores(original_shapes, adaptive):
     mesh = mesh_cad(original_shapes / "thick.brep", size=1.5, dimension=2, threads=1, timeout=30)
     package = CadMeshArchive(mesh).save(original_shapes)
     candidate = generate_hybrid_from_netgen_boundary(package, original_shapes / "mixed", core_size=1.,
-        interface_policy="independent", timeout=40.)
+        interface_policy="independent", adaptive_core=adaptive, timeout=40.)
     assert {cell.element_type for cell in candidate.native.elements} == {4, 5, 7}
     assert candidate.report["boundary_reuse"]["tet_size"] == 1.
     assert json.loads((candidate.report_path.parent / "request.json").read_text())["tet_size"] == 1.

@@ -122,7 +122,7 @@ def _quality(points, cells, cancel):
     return Hex8SubdivisionQuality(*map(_readonly, (corner_min, gauss_min, scaled_min, volume)))
 
 
-def _check_child_volumes(source_points, tets, points, children, volumes, source_volumes, cancel=None):
+def _check_child_volumes(source_points, tets, points, children, volumes, source_volumes, cancel=None, *, fractions=None):
     """Bound the volume error caused by storing barycentres in global float64.
 
     Each convex barycentre uses at most seven rounded arithmetic operations.
@@ -155,7 +155,8 @@ def _check_child_volumes(source_points, tets, points, children, volumes, source_
             norms.append(np.linalg.norm(xyz[:, pairs[:, 1]]-xyz[:, pairs[:, 0]], axis=2).max(axis=1)/2)
         a, b, c = norms
         bound = 8*(epsilon*(a*b+a*c+b*c)+epsilon**2*(a+b+c)+epsilon**3)
-        expected = np.repeat(source_volumes[start:stop]/4, 4)
+        expected = (np.repeat(source_volumes[start:stop]/4, 4) if fractions is None else
+                    (source_volumes[start:stop, None]*fractions[start:stop]).ravel())
         difference = np.abs(volumes[4*start:4*stop]-expected)
         if np.any(difference > 1e-9*expected):
             raise ValueError('Coordinate precision changes a child FE volume by more than 1e-9; '

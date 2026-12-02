@@ -1,0 +1,85 @@
+{
+  "comparison": "The same 6 original STEP inputs, public service, h and thresholds in two clean native processes. Original mesh hashes are also used by the independent topology and Poisson evaluations.",
+  "settings_source": "field-hxt-hexme.json",
+  "native_source": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/657c8e915f60405e6cad0c8ec7faf812bfff1a60/contrib/domhex/simple3D.cpp#L337",
+  "rows": [
+    {
+      "sample": "s11o_cube_cyl",
+      "split": "development",
+      "first_mesh_sha256": "3889d860960822f26b22a2e96a2587a9cefec6f4cce8f53bbc498dbc657e7bd1",
+      "repeat_mesh_sha256": "48f306d57bdefab73d862313383979df83dcd8844aee6485e924c5820e4019f8",
+      "first_hex_volume_fraction": 0.2736236382420747,
+      "repeat_hex_volume_fraction": 0.30464888481558894,
+      "repeat_cad_relative_volume_error": 0.008505156091023048,
+      "repeat_native_field_inserted_points": 69,
+      "repeat_native_recombined_hex": 91,
+      "repeat_effective_size": 3.1250012625,
+      "repeat_sdk_and_application_reopen": true
+    },
+    {
+      "sample": "n10o_qtorus_cyl",
+      "split": "development",
+      "first_mesh_sha256": "a0894b01aa600450a95404cb3f9716e5d065cc212c6be85f014d90fcf761e5b2",
+      "repeat_mesh_sha256": "57f17ee96b0a67836425c0c464e8cb8a97837348ed293d9e6249322817ef2d8a",
+      "first_hex_volume_fraction": 0.16233952352212624,
+      "repeat_hex_volume_fraction": 0.2001864229338342,
+      "repeat_cad_relative_volume_error": 0.013491405920584775,
+      "repeat_native_field_inserted_points": 26,
+      "repeat_native_recombined_hex": 53,
+      "repeat_effective_size": 0.4735466126279713,
+      "repeat_sdk_and_application_reopen": true
+    },
+    {
+      "sample": "i11o_s1",
+      "split": "development",
+      "first_mesh_sha256": "18847c3d62b621cd4a5048f8185c3f5b4b1b5d54cc0c3da37072e6ff312bd067",
+      "repeat_mesh_sha256": "18847c3d62b621cd4a5048f8185c3f5b4b1b5d54cc0c3da37072e6ff312bd067",
+      "first_hex_volume_fraction": 0.3267294357606609,
+      "repeat_hex_volume_fraction": 0.3267294357606609,
+      "repeat_cad_relative_volume_error": 0.0050060322799716445,
+      "repeat_native_field_inserted_points": 0,
+      "repeat_native_recombined_hex": 95,
+      "repeat_effective_size": 13.75000002,
+      "repeat_sdk_and_application_reopen": true
+    },
+    {
+      "sample": "s09o_bridge",
+      "split": "held-out",
+      "first_mesh_sha256": "b2a545b7a0fa2606fee0ab1eafdace816077dfc8e35b50620779cfa4fc8abfae",
+      "repeat_mesh_sha256": "6212491a4c97afe9158ee9911a446d08ea91b55da111c39035442fd0353e905b",
+      "first_hex_volume_fraction": 0.3017962228293054,
+      "repeat_hex_volume_fraction": 0.27080309004107705,
+      "repeat_cad_relative_volume_error": 0.00522585977807643,
+      "repeat_native_field_inserted_points": 43,
+      "repeat_native_recombined_hex": 71,
+      "repeat_effective_size": 1.2500000249999998,
+      "repeat_sdk_and_application_reopen": true
+    },
+    {
+      "sample": "n11o_limit_cycle",
+      "split": "held-out",
+      "first_mesh_sha256": "4af80520b47fc90775db9b9ccc019741a641ddf2dbb2502af597f1f3a8324458",
+      "repeat_mesh_sha256": "eb1a46817025789a0476ef19ad9e5fd2c6d8bac4ef504565e6c9423d08fbd052",
+      "first_hex_volume_fraction": 0.24025344604025628,
+      "repeat_hex_volume_fraction": 0.24287683988179068,
+      "repeat_cad_relative_volume_error": 0.001337030239983584,
+      "repeat_native_field_inserted_points": 10,
+      "repeat_native_recombined_hex": 79,
+      "repeat_effective_size": 2.3000000200000006,
+      "repeat_sdk_and_application_reopen": true
+    },
+    {
+      "sample": "i01o_m1",
+      "split": "held-out",
+      "first_mesh_sha256": "4a827096250e273d2fc44b5b83712fed6e210425da3f1af430cca42243739c31",
+      "repeat_mesh_sha256": "4a827096250e273d2fc44b5b83712fed6e210425da3f1af430cca42243739c31",
+      "first_hex_volume_fraction": 0.0633962241385966,
+      "repeat_hex_volume_fraction": 0.0633962241385966,
+      "repeat_cad_relative_volume_error": 0.016709353556784403,
+      "repeat_native_field_inserted_points": 0,
+      "repeat_native_recombined_hex": 88,
+      "repeat_effective_size": 15.000000025,
+      "repeat_sdk_and_application_reopen": true
+    }
+  ]
+}

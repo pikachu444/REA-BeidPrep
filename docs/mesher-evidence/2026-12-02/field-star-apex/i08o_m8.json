@@ -1,0 +1,70 @@
+{
+  "accepted": false,
+  "attempts": [
+    {
+      "size": 10.562973821312582,
+      "local_rescues": 0,
+      "original_tet": {
+        "count": 1311,
+        "min_sj": 0.0011667527854412542,
+        "min_sicn": 0.014290801075056354,
+        "nonpositive": 0
+      },
+      "original_cad_quad": {
+        "count": 423,
+        "min_sj": -0.003799061284100784,
+        "min_sicn": -0.04063701571305374,
+        "nonpositive": 1
+      }
+    },
+    {
+      "size": 8.450379057050066,
+      "local_rescues": 4,
+      "original_tet": {
+        "count": 1335,
+        "min_sj": 0.0017152258133858356,
+        "min_sicn": 0.015607527031414563,
+        "nonpositive": 0
+      },
+      "original_cad_quad": {
+        "count": 661,
+        "min_sj": 0.003940546414232995,
+        "min_sicn": 0.014597081242208598,
+        "nonpositive": 0
+      }
+    },
+    {
+      "size": 6.760303245640053,
+      "local_rescues": 1,
+      "original_tet": {
+        "count": 1960,
+        "min_sj": 0.0023375241145145373,
+        "min_sicn": 0.03028283774571098,
+        "nonpositive": 0
+      },
+      "original_cad_quad": {
+        "count": 901,
+        "min_sj": -0.03343134906625418,
+        "min_sicn": -0.9030508055174409,
+        "nonpositive": 4
+      }
+    },
+    {
+      "size": 5.281486910656291,
+      "local_rescues": 1,
+      "original_tet": {
+        "count": 3146,
+        "min_sj": 0.003858920292574484,
+        "min_sicn": 0.027735531844785468,
+        "nonpositive": 0
+      },
+      "original_cad_quad": {
+        "count": 1388,
+        "min_sj": -0.008288258938053638,
+        "min_sicn": -0.9123945910680071,
+        "nonpositive": 6
+      }
+    }
+  ],
+  "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (280, 2040, 286, 66, 846, 838, 910, 297) | Standard transition cannot meet cell quality at native hex (583, 2206, 107, 103, 662, 2287, 106, 102) | Standard transition cannot meet cell quality at native hex (249, 1358, 1260, 1277, 376, 66, 3224, 67) | Standard transition cannot meet cell quality at native hex (363, 564, 85, 2192, 4547, 4478, 565, 4481)"
+}

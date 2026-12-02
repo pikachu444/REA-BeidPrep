@@ -1,0 +1,496 @@
+{
+  "engine": "Gmsh RTree/Filler and HXTCombine with local conforming transition",
+  "gmsh": "4.15.2",
+  "initial_size": "longest CAD bounding-box side / 8",
+  "limits": {
+    "min_scaled_jacobian": 0.025,
+    "min_tet_sicn": 0.08,
+    "relative_volume_tolerance": 0.03
+  },
+  "rows": [
+    {
+      "sample": "s11o_cube_cyl",
+      "split": "development",
+      "category": "simple",
+      "cad_sha256": "f7a5bf00e82cfe72e5509f4ebbd0983e6340a4d30cf63f563c7d61cb1d93a3ec",
+      "requested_size": 3.1250012625,
+      "status": "accepted",
+      "quality": {
+        "tet4": {
+          "count": 1048,
+          "minimum_scaled_jacobian": 0.03361987778580505,
+          "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+          "minimum_sicn": 0.08272072733057165,
+          "minimum_determinant": 0.8170670146502514,
+          "volume": 2266.774839975999,
+          "max_edge_aspect_ratio": 7.727049067705353,
+          "max_face_skewness": 0.9471110885719459,
+          "min_dihedral_degrees": 4.144073931360225
+        },
+        "hex8": {
+          "count": 354,
+          "minimum_scaled_jacobian": 0.058950737035923545,
+          "minimum_sdk_scaled_jacobian": 0.06858208934633822,
+          "minimum_sicn": 0.06545017006553712,
+          "minimum_determinant": 0.01919200010981094,
+          "volume": 1128.561953065344,
+          "max_edge_aspect_ratio": 7.127098191861663,
+          "max_face_skewness": 0.7782326677744449,
+          "min_dihedral_degrees": 9.33937788689758
+        },
+        "pyramid5": {
+          "count": 1185,
+          "minimum_scaled_jacobian": 0.030147260693597015,
+          "minimum_sdk_scaled_jacobian": 0.29458858642349833,
+          "minimum_sicn": 0.1349105587142537,
+          "minimum_determinant": 0.015267412038621031,
+          "volume": 729.1678013566952,
+          "max_edge_aspect_ratio": 14.34699876106704,
+          "max_face_skewness": 0.9281794229869397,
+          "min_dihedral_degrees": 7.610215855073307
+        }
+      },
+      "hex_volume_fraction": 0.2736236382420747,
+      "cad_volume": 4160.398163397448,
+      "mesh_volume": 4124.5045943980385,
+      "relative_volume_error": 0.008627436026483176,
+      "face_audit": {
+        "exterior_faces": 383,
+        "paired_triangles": 4335,
+        "paired_quads": 1594
+      },
+      "core_audit": {
+        "native_hexes": 89,
+        "native_tets": 550,
+        "trihedron_interfaces": 249,
+        "native_hexes_repartitioned": 88,
+        "transition_scales": {
+          "0.5": 66,
+          "0.27": 18,
+          "0.0": 4
+        },
+        "hex_volume_fraction": 0.2736236382420747,
+        "effective_size": 3.1250012625,
+        "engine": "gmsh_rtree_hxt_combine",
+        "attempts": [
+          {
+            "size": 3.1250012625,
+            "accepted": true,
+            "seconds": 1.585783137999897
+          }
+        ]
+      },
+      "classified_cad_blocks": 41,
+      "source_aliases": 0,
+      "sdk_reopen_verified": true,
+      "app_reopen_verified": true,
+      "mesh_sha256": "3889d860960822f26b22a2e96a2587a9cefec6f4cce8f53bbc498dbc657e7bd1",
+      "service_and_reopen_seconds": 2.375846860999445
+    },
+    {
+      "sample": "n10o_qtorus_cyl",
+      "split": "development",
+      "category": "nasty",
+      "cad_sha256": "c17ad4e502bde700924c7121eefb654edcf2f298e669f9b2bfd8ab96bb0216f2",
+      "requested_size": 0.4735466126279713,
+      "status": "accepted",
+      "quality": {
+        "tet4": {
+          "count": 879,
+          "minimum_scaled_jacobian": 0.028394285647596038,
+          "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+          "minimum_sicn": 0.0806096512623778,
+          "minimum_determinant": 0.002209503424137477,
+          "volume": 6.772651719385468,
+          "max_edge_aspect_ratio": 5.6298873884672,
+          "max_face_skewness": 0.9595099368564718,
+          "min_dihedral_degrees": 3.183565118229751
+        },
+        "hex8": {
+          "count": 168,
+          "minimum_scaled_jacobian": 0.11483233287760006,
+          "minimum_sdk_scaled_jacobian": 0.08827558394076251,
+          "minimum_sicn": 0.1377581041966161,
+          "minimum_determinant": 4.273795271322189e-05,
+          "volume": 1.6761881956878137,
+          "max_edge_aspect_ratio": 9.29815245679252,
+          "max_face_skewness": 0.781702523362705,
+          "min_dihedral_degrees": 14.19592285589357
+        },
+        "pyramid5": {
+          "count": 879,
+          "minimum_scaled_jacobian": 0.02754757691335028,
+          "minimum_sdk_scaled_jacobian": 0.2879498171653675,
+          "minimum_sicn": 0.11107580819734199,
+          "minimum_determinant": 4.730088734427542e-05,
+          "volume": 1.8763609930059872,
+          "max_edge_aspect_ratio": 20.18471935059104,
+          "max_face_skewness": 0.920860669034887,
+          "min_dihedral_degrees": 4.79322815963917
+        }
+      },
+      "hex_volume_fraction": 0.16233952352212624,
+      "cad_volume": 10.471584833722465,
+      "mesh_volume": 10.32520090807927,
+      "relative_volume_error": 0.013979156733924782,
+      "face_audit": {
+        "exterior_faces": 419,
+        "paired_triangles": 3345,
+        "paired_quads": 905
+      },
+      "core_audit": {
+        "native_hexes": 51,
+        "native_tets": 513,
+        "trihedron_interfaces": 183,
+        "native_hexes_repartitioned": 51,
+        "transition_scales": {
+          "0.5": 31,
+          "0.27": 18,
+          "0.0": 2
+        },
+        "hex_volume_fraction": 0.16233952352212624,
+        "effective_size": 0.4735466126279713,
+        "engine": "gmsh_rtree_hxt_combine",
+        "attempts": [
+          {
+            "size": 0.4735466126279713,
+            "accepted": true,
+            "seconds": 2.0015354429997387
+          }
+        ]
+      },
+      "classified_cad_blocks": 23,
+      "source_aliases": 119,
+      "sdk_reopen_verified": true,
+      "app_reopen_verified": true,
+      "mesh_sha256": "a0894b01aa600450a95404cb3f9716e5d065cc212c6be85f014d90fcf761e5b2",
+      "service_and_reopen_seconds": 2.6088835850005125
+    },
+    {
+      "sample": "i11o_s1",
+      "split": "development",
+      "category": "industrial",
+      "cad_sha256": "050e679fdf2c5ada14fa958b331aa197449b970b5aad308a740666f31b9cc84b",
+      "requested_size": 17.187500025,
+      "status": "accepted",
+      "quality": {
+        "tet4": {
+          "count": 1121,
+          "minimum_scaled_jacobian": 0.030029118265934587,
+          "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+          "minimum_sicn": 0.08351911731924769,
+          "minimum_determinant": 57.446180863881686,
+          "volume": 149834.43014076882,
+          "max_edge_aspect_ratio": 9.511305269501529,
+          "max_face_skewness": 0.9500719599202062,
+          "min_dihedral_degrees": 3.4128793164605042
+        },
+        "hex8": {
+          "count": 373,
+          "minimum_scaled_jacobian": 0.14143913990696377,
+          "minimum_sdk_scaled_jacobian": 0.04721813472067446,
+          "minimum_sicn": 0.09786020798176526,
+          "minimum_determinant": 1.0564736993698167,
+          "volume": 94099.91062843696,
+          "max_edge_aspect_ratio": 7.516308622868938,
+          "max_face_skewness": 0.767124051648968,
+          "min_dihedral_degrees": 23.288478083997177
+        },
+        "pyramid5": {
+          "count": 1154,
+          "minimum_scaled_jacobian": 0.034178998490695375,
+          "minimum_sdk_scaled_jacobian": 0.2223314989906353,
+          "minimum_sicn": 0.12485000329513468,
+          "minimum_determinant": 0.8743402260931212,
+          "volume": 44071.26977323699,
+          "max_edge_aspect_ratio": 16.042606746959773,
+          "max_face_skewness": 0.9302528613630296,
+          "min_dihedral_degrees": 6.897729730064185
+        }
+      },
+      "hex_volume_fraction": 0.3267294357606609,
+      "cad_volume": 286571.02673211717,
+      "mesh_volume": 288005.61054244277,
+      "relative_volume_error": 0.0050060322799716445,
+      "face_audit": {
+        "exterior_faces": 718,
+        "paired_triangles": 4284,
+        "paired_quads": 1603
+      },
+      "core_audit": {
+        "native_hexes": 95,
+        "native_tets": 645,
+        "trihedron_interfaces": 238,
+        "native_hexes_repartitioned": 89,
+        "transition_scales": {
+          "0.27": 20,
+          "0.5": 65,
+          "0.0": 4
+        },
+        "hex_volume_fraction": 0.3267294357606609,
+        "effective_size": 13.75000002,
+        "engine": "gmsh_rtree_hxt_combine",
+        "attempts": [
+          {
+            "size": 17.187500025,
+            "reason": "Standard transition cannot meet cell quality at native hex (86, 92, 93, 530, 118, 773, 778, 119)",
+            "seconds": 1.2578506480003853
+          },
+          {
+            "size": 13.75000002,
+            "accepted": true,
+            "seconds": 1.280667345999973
+          }
+        ]
+      },
+      "classified_cad_blocks": 94,
+      "source_aliases": 0,
+      "sdk_reopen_verified": true,
+      "app_reopen_verified": true,
+      "mesh_sha256": "18847c3d62b621cd4a5048f8185c3f5b4b1b5d54cc0c3da37072e6ff312bd067",
+      "service_and_reopen_seconds": 3.2211190840007475
+    },
+    {
+      "sample": "s09o_bridge",
+      "split": "held-out",
+      "category": "simple",
+      "cad_sha256": "826c78291847afe454a1ab63db7165ada6a24189949cba087f502224f4503043",
+      "requested_size": 1.2500000249999998,
+      "status": "accepted",
+      "quality": {
+        "tet4": {
+          "count": 814,
+          "minimum_scaled_jacobian": 0.025818664736509067,
+          "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+          "minimum_sicn": 0.08044078142025528,
+          "minimum_determinant": 0.039306769658153384,
+          "volume": 107.79657340275705,
+          "max_edge_aspect_ratio": 6.037179386995961,
+          "max_face_skewness": 0.9419832826809407,
+          "min_dihedral_degrees": 3.797176030830144
+        },
+        "hex8": {
+          "count": 305,
+          "minimum_scaled_jacobian": 0.13701895567344283,
+          "minimum_sdk_scaled_jacobian": 0.06348454354548083,
+          "minimum_sicn": 0.13322468389115505,
+          "minimum_determinant": 0.00094617857402914,
+          "volume": 60.94342240484241,
+          "max_edge_aspect_ratio": 7.977912731939586,
+          "max_face_skewness": 0.8009607472150827,
+          "min_dihedral_degrees": 21.898353063489708
+        },
+        "pyramid5": {
+          "count": 933,
+          "minimum_scaled_jacobian": 0.02929264831219043,
+          "minimum_sdk_scaled_jacobian": 0.31588250550096963,
+          "minimum_sicn": 0.11996274831899598,
+          "minimum_determinant": 0.0011385004156002306,
+          "volume": 33.195674007962594,
+          "max_edge_aspect_ratio": 16.553207411611638,
+          "max_face_skewness": 0.9310138334165885,
+          "min_dihedral_degrees": 4.979664522316199
+        }
+      },
+      "hex_volume_fraction": 0.3017962228293054,
+      "cad_volume": 200.91261478766032,
+      "mesh_volume": 201.93566981556205,
+      "relative_volume_error": 0.005092039785470791,
+      "face_audit": {
+        "exterior_faces": 355,
+        "paired_triangles": 3370,
+        "paired_quads": 1328
+      },
+      "core_audit": {
+        "native_hexes": 72,
+        "native_tets": 436,
+        "trihedron_interfaces": 189,
+        "native_hexes_repartitioned": 71,
+        "transition_scales": {
+          "0.27": 18,
+          "0.5": 52,
+          "0.0": 1
+        },
+        "hex_volume_fraction": 0.3017962228293054,
+        "effective_size": 1.2500000249999998,
+        "engine": "gmsh_rtree_hxt_combine",
+        "attempts": [
+          {
+            "size": 1.2500000249999998,
+            "accepted": true,
+            "seconds": 2.0875341270002536
+          }
+        ]
+      },
+      "classified_cad_blocks": 53,
+      "source_aliases": 340,
+      "sdk_reopen_verified": true,
+      "app_reopen_verified": true,
+      "mesh_sha256": "b2a545b7a0fa2606fee0ab1eafdace816077dfc8e35b50620779cfa4fc8abfae",
+      "service_and_reopen_seconds": 2.7271526089989493
+    },
+    {
+      "sample": "n11o_limit_cycle",
+      "split": "held-out",
+      "category": "nasty",
+      "cad_sha256": "aeed7d144821bfef246995adc75732eeb79aa63e8368b76d994b4e5172943f0d",
+      "requested_size": 2.8750000250000007,
+      "status": "accepted",
+      "quality": {
+        "tet4": {
+          "count": 1127,
+          "minimum_scaled_jacobian": 0.029514851113476393,
+          "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+          "minimum_sicn": 0.08612399293967231,
+          "minimum_determinant": 0.2948490583291652,
+          "volume": 1047.4261771851664,
+          "max_edge_aspect_ratio": 6.7983080364123145,
+          "max_face_skewness": 0.9409199053104553,
+          "min_dihedral_degrees": 3.8575728782336967
+        },
+        "hex8": {
+          "count": 299,
+          "minimum_scaled_jacobian": 0.12454830581460984,
+          "minimum_sdk_scaled_jacobian": 0.0826346151656887,
+          "minimum_sicn": 0.12521736313764786,
+          "minimum_determinant": 0.0063942535365605685,
+          "volume": 426.8020641284925,
+          "max_edge_aspect_ratio": 7.411795241595452,
+          "max_face_skewness": 0.862004850777821,
+          "min_dihedral_degrees": 16.004280879835704
+        },
+        "pyramid5": {
+          "count": 1180,
+          "minimum_scaled_jacobian": 0.030354316336779433,
+          "minimum_sdk_scaled_jacobian": 0.32541918982488716,
+          "minimum_sicn": 0.12728023815760997,
+          "minimum_determinant": 0.007909897026967412,
+          "volume": 302.2376998116083,
+          "max_edge_aspect_ratio": 17.955157791331647,
+          "max_face_skewness": 0.9231364552600035,
+          "min_dihedral_degrees": 6.058896543840007
+        }
+      },
+      "hex_volume_fraction": 0.24025344604025628,
+      "cad_volume": 1778.7338701953645,
+      "mesh_volume": 1776.4659411252671,
+      "relative_volume_error": 0.0012750243912813433,
+      "face_audit": {
+        "exterior_faces": 662,
+        "paired_triangles": 4356,
+        "paired_quads": 1414
+      },
+      "core_audit": {
+        "native_hexes": 80,
+        "native_tets": 643,
+        "trihedron_interfaces": 242,
+        "native_hexes_repartitioned": 79,
+        "transition_scales": {
+          "0.5": 58,
+          "0.27": 18,
+          "0.0": 3
+        },
+        "hex_volume_fraction": 0.24025344604025628,
+        "effective_size": 2.3000000200000006,
+        "engine": "gmsh_rtree_hxt_combine",
+        "attempts": [
+          {
+            "size": 2.8750000250000007,
+            "reason": "Standard transition cannot meet cell quality at native hex (501, 7, 78, 42, 143, 79, 397, 162)",
+            "seconds": 1.15530939600103
+          },
+          {
+            "size": 2.3000000200000006,
+            "accepted": true,
+            "seconds": 1.5243003889991087
+          }
+        ]
+      },
+      "classified_cad_blocks": 31,
+      "source_aliases": 0,
+      "sdk_reopen_verified": true,
+      "app_reopen_verified": true,
+      "mesh_sha256": "4af80520b47fc90775db9b9ccc019741a641ddf2dbb2502af597f1f3a8324458",
+      "service_and_reopen_seconds": 3.393959184999403
+    },
+    {
+      "sample": "i01o_m1",
+      "split": "held-out",
+      "category": "industrial",
+      "cad_sha256": "ee9f5271e93387baa4a9916d318a8a4b643ce3bcae92ef299c27e9a28eb3c763",
+      "requested_size": 15.000000025,
+      "status": "accepted",
+      "quality": {
+        "tet4": {
+          "count": 2177,
+          "minimum_scaled_jacobian": 0.025868665570529584,
+          "minimum_sdk_scaled_jacobian": 0.9999999999999999,
+          "minimum_sicn": 0.09396648892185895,
+          "minimum_determinant": 24.550184895127305,
+          "volume": 209053.26751459972,
+          "max_edge_aspect_ratio": 5.360603138156524,
+          "max_face_skewness": 0.9350915281933144,
+          "min_dihedral_degrees": 4.220354599761237
+        },
+        "hex8": {
+          "count": 128,
+          "minimum_scaled_jacobian": 0.19392997276596785,
+          "minimum_sdk_scaled_jacobian": 0.03917050426798849,
+          "minimum_sicn": 0.17409748490055374,
+          "minimum_determinant": 0.29819389567218446,
+          "volume": 16854.793329465694,
+          "max_edge_aspect_ratio": 10.714371575182476,
+          "max_face_skewness": 0.7446069083907648,
+          "min_dihedral_degrees": 14.069106177049548
+        },
+        "pyramid5": {
+          "count": 920,
+          "minimum_scaled_jacobian": 0.025519685997068588,
+          "minimum_sdk_scaled_jacobian": 0.28105656322622335,
+          "minimum_sicn": 0.09983647890049273,
+          "minimum_determinant": 0.5341381552155267,
+          "volume": 39956.248245034374,
+          "max_edge_aspect_ratio": 19.145506276077047,
+          "max_face_skewness": 0.9494730968894589,
+          "min_dihedral_degrees": 4.769973826334535
+        }
+      },
+      "hex_volume_fraction": 0.0633962241385966,
+      "cad_volume": 261494.89837879315,
+      "mesh_volume": 265864.3090890998,
+      "relative_volume_error": 0.016709353556784403,
+      "face_audit": {
+        "exterior_faces": 1318,
+        "paired_triangles": 5600,
+        "paired_quads": 779
+      },
+      "core_audit": {
+        "native_hexes": 88,
+        "native_tets": 1473,
+        "trihedron_interfaces": 352,
+        "native_hexes_repartitioned": 88,
+        "transition_scales": {
+          "0.0": 46,
+          "0.27": 21,
+          "0.5": 21
+        },
+        "hex_volume_fraction": 0.0633962241385966,
+        "effective_size": 15.000000025,
+        "engine": "gmsh_rtree_hxt_combine",
+        "attempts": [
+          {
+            "size": 15.000000025,
+            "accepted": true,
+            "seconds": 3.421700826000233
+          }
+        ]
+      },
+      "classified_cad_blocks": 259,
+      "source_aliases": 0,
+      "sdk_reopen_verified": true,
+      "app_reopen_verified": true,
+      "mesh_sha256": "4a827096250e273d2fc44b5b83712fed6e210425da3f1af430cca42243739c31",
+      "service_and_reopen_seconds": 4.343793457001084
+    }
+  ]
+}

@@ -1,0 +1,586 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article id="cgf14608" xml:lang="en" article-type="research-article" dtd-version="1.4"><processing-meta base-tagset="archiving" mathml-version="3.0" table-model="xhtml" tagset-family="jats"><restricted-by>pmc</restricted-by></processing-meta><front><journal-meta><journal-id journal-id-type="nlm-ta">Comput Graph Forum</journal-id><journal-id journal-id-type="iso-abbrev">Comput Graph Forum</journal-id><journal-id journal-id-type="pmc-domain-id">379</journal-id><journal-id journal-id-type="pmc-domain">blackwellopen</journal-id><journal-id journal-id-type="nlm-id">101511479</journal-id><journal-id journal-id-type="publisher-id">CGF</journal-id><journal-title-group><journal-title>Computer Graphics Forum</journal-title></journal-title-group><issn pub-type="ppub">0167-7055</issn><issn pub-type="epub">1467-8659</issn><custom-meta-group><custom-meta><meta-name>pmc-is-collection-domain</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-collection-title</meta-name><meta-value>Wiley Open Access Collection</meta-value></custom-meta></custom-meta-group></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC9828569</article-id><article-id pub-id-type="pmcid-ver">PMC9828569.1</article-id><article-id pub-id-type="pmcaid">9828569</article-id><article-id pub-id-type="pmcaiid">9828569</article-id><article-id pub-id-type="pmid">36636106</article-id><article-id pub-id-type="doi">10.1111/cgf.14608</article-id><article-id pub-id-type="publisher-id">CGF14608</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="overline"><subject>Tools and Data</subject></subj-group><subj-group subj-group-type="heading"><subject>Tools and Data</subject></subj-group></article-categories><title-group><article-title>Hex Me If You Can</article-title></title-group><contrib-group><contrib id="cgf14608-cr-0001" contrib-type="author"><name name-style="western"><surname>Beaufort</surname><given-names initials="PA">P.‐A.</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0000-0002-9940-2776</contrib-id><xref rid="cgf14608-aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cgf14608-cr-0002" contrib-type="author"><name name-style="western"><surname>Reberol</surname><given-names initials="M">M.</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0000-0001-7065-9191</contrib-id><xref rid="cgf14608-aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref></contrib><contrib id="cgf14608-cr-0003" contrib-type="author"><name name-style="western"><surname>Kalmykov</surname><given-names initials="D">D.</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0000-0002-3678-9627</contrib-id><xref rid="cgf14608-aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cgf14608-cr-0004" contrib-type="author"><name name-style="western"><surname>Liu</surname><given-names initials="H">H.</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0000-0001-5973-6491</contrib-id><xref rid="cgf14608-aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cgf14608-cr-0005" contrib-type="author"><name name-style="western"><surname>Ledoux</surname><given-names initials="F">F.</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0000-0003-3469-3186</contrib-id><xref rid="cgf14608-aff-0003" ref-type="aff">
+<sup>3</sup>
+</xref><xref rid="cgf14608-aff-0004" ref-type="aff">
+<sup>4</sup>
+</xref></contrib><contrib id="cgf14608-cr-0006" contrib-type="author"><name name-style="western"><surname>Bommes</surname><given-names initials="D">D.</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0000-0002-3190-1341</contrib-id><xref rid="cgf14608-aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib></contrib-group><aff id="cgf14608-aff-0001">
+<label>
+<sup>1</sup>
+</label>
+<institution>University of Bern</institution>
+</aff><aff id="cgf14608-aff-0002">
+<label>
+<sup>2</sup>
+</label>
+<institution>Université catholique de Louvain</institution>
+</aff><aff id="cgf14608-aff-0003">
+<label>
+<sup>3</sup>
+</label>
+<institution>CEA</institution>
+</aff><aff id="cgf14608-aff-0004">
+<label>
+<sup>4</sup>
+</label>
+<institution>Université Paris‐Saclay</institution>
+</aff><pub-date pub-type="epub"><day>06</day><month>10</month><year>2022</year></pub-date><pub-date pub-type="ppub"><month>8</month><year>2022</year></pub-date><volume>41</volume><issue seq="120">5</issue><issue-id pub-id-type="pmc-issue-id">425802</issue-id><issue-id pub-id-type="doi">10.1111/cgf.v41.5</issue-id><fpage>125</fpage><lpage>134</lpage><pub-history><event event-type="pmc-release"><date><day>09</day><month>01</month><year>2023</year></date></event><event event-type="pmc-live"><date><day>10</day><month>01</month><year>2023</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2026-02-09 16:25:15.140"><day>09</day><month>02</month><year>2026</year></date></event></pub-history><permissions><copyright-statement content-type="article-copyright">© 2022 The Author(s). Computer Graphics Forum published by Eurographics ‐ The European Association for Computer Graphics and John Wiley &amp; Sons Ltd.</copyright-statement><license><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbylicense">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>This is an open access article under the terms of the <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by/4.0/">http://creativecommons.org/licenses/by/4.0/</ext-link> License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="CGF-41-125.pdf"/><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pdf" xlink:href="file:CGF-41-125.pdf"/><abstract><title>Abstract</title><p>HexMe consists of 189 tetrahedral meshes with tagged features and a workflow to generate them. The primary purpose of HexMe meshes is to enable consistent and practically meaningful evaluation of hexahedral meshing algorithms and related techniques, specifically regarding the correct meshing of specified feature points, curves, and surfaces. The tetrahedral meshes have been generated with Gmsh, starting from 63 computer‐aided design (CAD) models from various databases. To highlight and label the diverse and challenging aspects of hexahedral mesh generation, the CAD models are classified into three categories: simple, nasty, and industrial. For each CAD model, we provide three kinds of tetrahedral meshes (uniform, curvature‐adapted, and box‐embedded). The mesh generation pipeline is defined with the help of Snakemake, a modern workflow management system, which allows us to specify a fully automated, extensible, and sustainable workflow. It is possible to download the whole dataset or select individual meshes by browsing the online catalog. The HexMe dataset is built with evolution in mind and prepared for future developments. A public GitHub repository hosts the HexMe workflow, where external contributions and future releases are possible and encouraged. We demonstrate the value of HexMe by exploring the robustness limitations of state‐of‐the‐art frame‐field‐based hexahedral meshing algorithm. Only for 19 of 189 tagged tetrahedral inputs all feature entities are meshed correctly, while the average success rates are 70.9% / 48.5% / 34.6% for feature points/curves/surfaces.</p></abstract><kwd-group kwd-group-type="author-generated"><kwd id="cgf14608-kwd-0001">CCS Concepts</kwd><kwd id="cgf14608-kwd-0002">• <bold>
+<italic toggle="yes">General and reference</italic>
+</bold> → <bold>
+<italic toggle="yes">Evaluation</italic>
+</bold>
+</kwd><kwd id="cgf14608-kwd-0003">• <bold>
+<italic toggle="yes">Computing methodologies</italic>
+</bold> → <bold>
+<italic toggle="yes">Mesh geometry models</italic>
+</bold>
+</kwd><kwd id="cgf14608-kwd-0004">• <bold>
+<italic toggle="yes">Information systems</italic>
+</bold> → <bold>
+<italic toggle="yes">Test collections</italic>
+</bold>
+</kwd></kwd-group><funding-group><award-group id="funding-0001"><funding-source><institution-wrap><institution>European Research Council (ERC)
+</institution><institution-id institution-id-type="doi">10.13039/501100000781</institution-id></institution-wrap></funding-source></award-group><award-group id="funding-0002"><funding-source><institution-wrap><institution>European Union's Horizon 2020
+</institution><institution-id institution-id-type="doi">10.13039/501100000780</institution-id></institution-wrap></funding-source></award-group><award-group id="funding-0003"><funding-source>AlgoHex</funding-source><award-id>853343</award-id></award-group></funding-group><counts><fig-count count="8"/><table-count count="5"/><ref-count count="28"/><page-count count="10"/><word-count count="6547"/></counts><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY</meta-value></custom-meta><custom-meta><meta-name>source-schema-version-number</meta-name><meta-value>2.0</meta-value></custom-meta><custom-meta><meta-name>cover-date</meta-name><meta-value>August 2022</meta-value></custom-meta><custom-meta><meta-name>details-of-publishers-convertor</meta-name><meta-value>Converter:WILEY_ML3GV2_TO_JATSPMC version:6.2.3 mode:remove_FC converted:09.01.2023</meta-value></custom-meta></custom-meta-group></article-meta></front><body><sec id="cgf14608-sec-0001"><title>1. Introduction</title><p>In the last decades, the meshing community has been actively working on developing algorithms and tools, in order to implement a robust and automatic hexahedral mesher, c.f. Figure <xref rid="cgf14608-fig-0002" ref-type="fig">2</xref>. Although numerous attemps have been conducted, there is still no satisfactory solution up to this day. In fact, there is still no <italic toggle="yes">automatic</italic> method <italic toggle="yes">robustly</italic> generating <italic toggle="yes">high‐quality</italic> hexahedral meshes for general shapes. Industrial methods manage to provide high‐quality meshes, but they typically involve tedious and lengthy user interventions. Automatic methods such as advancing front [<xref rid="cgf14608-bib-0002" ref-type="bibr">BRM∗14</xref>] and polycube‐based [<xref rid="cgf14608-bib-0004" ref-type="bibr">CAS∗19</xref>] approaches are neither guaranteed to be robust, nor assured to build high‐quality hexahedra. Solely, octree‐based procedures [<xref rid="cgf14608-bib-0009" ref-type="bibr">GSP19</xref>] can automatically and robustly supply a full hexahedral mesh, but with a quality far from ideal close to features (points/curves/surfaces). Three‐dimensional octahedral frame‐based methods are a promising candidate to automatically generate high‐quality meshes. However, they are lacking robustness due to non‐meshable frame‐field topology [<xref rid="cgf14608-bib-0017" ref-type="bibr">LZC∗18</xref>], and other robustness issues in the generation of volumetric integer‐grid maps [<xref rid="cgf14608-bib-0020" ref-type="bibr">PCS∗22</xref>].</p><p>
+<boxed-text position="anchor" content-type="graphic" id="cgf14608-fig-0001" orientation="portrait"><fig id="d99e281_fig39" position="anchor" orientation="portrait"><caption><p>Three example models of HexMe (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://hexme.algohex.eu" ext-link-type="uri">https://hexme.algohex.eu</ext-link>): The tetrahedral meshes faithfully represent feature points, curves (depicted in blue), and surfaces of the underlying CAD primitives.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-1" orientation="portrait" xlink:href="CGF-41-125-g008.jpg"/></fig></boxed-text>
+</p><fig position="float" fig-type="Figure" id="cgf14608-fig-0002" orientation="portrait"><label>Figure 2</label><caption><p>Yearly number of publications related to hexahedral meshing. Source: app.dimension.ai (criteria: hexahedral mesh, in title and abstract)</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-3" orientation="portrait" xlink:href="CGF-41-125-g011.jpg"/></fig><p>Recently, [<xref rid="cgf14608-bib-0003" ref-type="bibr">BTP∗19</xref>] has introduced HexaLab to the meshing community. HexaLab is a visualization tool enabling the evaluation of hexahedral meshes by filtering elements and showing various quality metrics (corner scaled Jacobian, edge ratio, etc.). In addition, HexaLab collects the <italic toggle="yes">ouput</italic> hexahedral meshes of various state‐of‐the‐art methods. However, there is no common dataset of <italic toggle="yes">input</italic> models, complicating the comparison of different methods.</p><p>Most of the algorithms tackling the hex meshing challenge use tetrahedral meshes as input or during some intermediate steps. However, there is no suitable tetrahedral dataset for objective analysis and meaningful comparison of hexahedral mesh generators. Our goal is to provide such a dataset to reveal common robustness issues and guide future research toward practical relevance.</p><p>The result of our endeavour is the HexMe dataset, a collection of tetrahedral meshes with tagged feature entities. The feature entities are special points, curves and/or surfaces, which need to be accurately captured by a hexahedral mesh, c.f. Fig.3. Please note that such feature points/curves/surfaces are common in all mesh generation scenarios, where they impose corresponding constraints on the local structure of the desired mesh. All meshes have been generated from computer‐aided design (CAD) models, following a workflow defined with Snakemake [<xref rid="cgf14608-bib-0018" ref-type="bibr">MJL∗21</xref>], using the Gmsh [<xref rid="cgf14608-bib-0008" ref-type="bibr">GR09</xref>] API with custom parameters defined in yaml metadata files. CAD models are classified into three categories (simple, nasty, industrial), in order to grade their difficulty and consistency. For each model, three meshes are provided: two resolutions (curvature‐adapted, uniform) to analyze the mesh dependency of algorithms, and an embedding of the object into a box resulting in interior feature structures. The meshes including the feature tags are exported as .vtk datafiles (version 2, ASCII mode), a mesh format which is broadly used and easily accessible.</p><fig position="float" fig-type="Figure" id="cgf14608-fig-0003" orientation="portrait"><label>Figure 3</label><caption><p>HexMe uses three categories of CAD models: <underline underline-style="single">s</underline>imple, <underline underline-style="single">n</underline>asty and <underline underline-style="single">i</underline>ndustrial.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-5" orientation="portrait" xlink:href="CGF-41-125-g004.jpg"/></fig><p>HexMe and HexaLab share the goal of guiding future research on hexahedral meshing algorithms – HexMe through a suitable dataset of <italic toggle="yes">input</italic> models, HexaLab through the analysis and comparison of <italic toggle="yes">output</italic> hexahedral meshes.</p><p>The HexMe dataset has been designed to meet the following goals:
+<list list-type="simple" id="cgf14608-list-0001"><list-item><p>(<italic toggle="yes">𝒢</italic>0) <bold>Unambiguous &amp; Ready‐to‐use</bold> – The dataset offers volumetric tetrahedral meshes, ready to be used by any method relying on a tet mesh. Different methods can be compared without any bias introduced by ambiguous conversion procedures as for instance from surface or CAD representations.</p></list-item><list-item><p>(<italic toggle="yes">𝒢</italic>
+<sup>1</sup>) <bold>Challenging</bold> – The dataset specifically includes <italic toggle="yes">nasty</italic> geometric configurations that are often avoided, as well as real‐world <italic toggle="yes">industrial</italic> models containing an assembly of such difficulties.</p></list-item><list-item><p>(<italic toggle="yes">𝒢</italic>2) <bold>Discriminative</bold> – The dataset allows to diagnose and grade the limitations of hexahedral algorithms. There are <italic toggle="yes">simple</italic> models enabling a sanity check, whereas each <italic toggle="yes">nasty</italic> model is designed to reveal robustness w.r.t. a specific type of difficulty. The tessellation dependence of a method is evaluated by including two different tetrahedral meshes for each model.</p></list-item><list-item><p>(<italic toggle="yes">𝒢</italic>3) <bold>Realistic</bold> – The dataset mimics the workflow of a numerical practitioner, where all feature entities have to be preserved through all stages of the mesh generation pipeline. Explicitly defining such constraints is essential for comparison of methods since often it is possible to significantly improve the mesh quality or simplify the meshing task by violating some feature constraints. Consequently, output statistics are only comparable and meaningful if identical constraints have been enforced in the mesh generation.</p></list-item><list-item><p>(<italic toggle="yes">𝒢</italic>4) <bold>General</bold> – So far, most hex meshing methods have been evaluated only on individual objects with a single boundary. This is only a special case of the more challenging general volumetric meshing problem with arbitrary interior structures that arise for instance when simulating multi‐material scenarios like fluid‐structure interaction. Consequently, we include general test cases with interior feature constraints by embedding CAD models in a bounding <italic toggle="yes">box.</italic>
+</p></list-item><list-item><p>(<italic toggle="yes">𝒢</italic>5) <bold>Sustainable</bold> – We intentionally limit the number of models to restrict the evaluation to challenging and meaningful geometries. This is important since hex meshing algorithm often include costly mixed‐integer optimization and evaluating with thousands or millions of complex inputs is computationally infeasible. Moreover, the workflow has been designed in a sustainable manner, such that changes of the workflow require solely the regeneration of the affected models (Snake‐make cache).</p></list-item><list-item><p>(<italic toggle="yes">𝒢</italic>6) <bold>Mutable</bold> – Simultaneously to the algorithms, the set of challenging and meaningful geometries will change over time. HexMe is designed in a way that new models and even meshing definitions can be added conveniently (Snakemake workflow available on a public GitHub). We envision that the entire mesh generation community will actively contribute to future versions of HexMe.</p></list-item></list>
+</p><p>In the following, we first describe in Section 2 datasets related to HexMe and discuss their differences. Afterwards, Section 3 introduces the pipeline to produce the tetrahedral meshes from CAD models, and Section 4 summarizes the content of HexMe. Finally, in Section 5, a state‐of‐the‐art frame‐field‐based hexahedral meshing pipeline is applied to the dataset to verify that HexMe is suitable to benchmark robustness of hex meshing algorithms.</p></sec><sec id="cgf14608-sec-0002"><title>2. Related Datatsets</title><p>There is a shift among the scientific community. Open science that is readily reproducible and shared is becoming popular. Among other things, this is mainly possible thanks to the free access to datasets supporting this open research. Consequently, an increased number of datasets has been published recently, where in the area of computer graphics ShapeNet [<xref rid="cgf14608-bib-0005" ref-type="bibr">CFG∗15</xref>], ModelNet [<xref rid="cgf14608-bib-0027" ref-type="bibr">WSK∗15</xref>], and Fusion360 [<xref rid="cgf14608-bib-0026" ref-type="bibr">WPL∗21</xref>] are popular resources. In the following, we present the five datasets in more detail that are most related to HexMe and discuss their similarities and differences.</p><p>
+<bold>Tetwild</bold> Even though Tetwild [<xref rid="cgf14608-bib-0010" ref-type="bibr">HZG∗18</xref>] is a tetrahedral meshing technique, it is also a tetrahedral dataset, since the authors provide the output of their algorithm applied to Thingi10k [<xref rid="cgf14608-bib-0028" ref-type="bibr">ZJ16</xref>], a triangular dataset. This tetrahedral dataset is the tetrahedrization of ten thousand models from Thingi10k. The tetrahedral meshes are msh2 binary files, with a scalar per tetrahedron exposing the minimal dihedral angle. The 10k meshes are stored on Google Drive, within an archive tar.gz (∼9.5GB).</p><p>
+<bold>ABC</bold> The ABC [<xref rid="cgf14608-bib-0013" ref-type="bibr">KMJ∗19</xref>] dataset is a collection of one million computer‐aided design models for geometric deep learning. All CAD files are from Onshape, and the original information related to those models is recorded within a metadata file <italic toggle="yes">meta.</italic>yml. Some processing tasks are done in order to filter the duplicate and broken models. The filtered models <italic toggle="yes">para.</italic>zip are afterwards converted into .step and .stl files using Parasolid. Gmsh [<xref rid="cgf14608-bib-0008" ref-type="bibr">GR09</xref>] is then used to provide either uniform or curvature‐adapted triangular meshes, which are exported as .obj meshes from the .step files. Differential quantities are stored in those .obj files, while the vertices and triangles of the mesh are respectively matched to the feature curves and patches, through another metadata file <italic toggle="yes">feat.</italic>yml. Further files may be provided, depending on the success of the processing. The dataset is downloadable by chunks containing 7z archives of above files.</p><p>
+<bold>Thingi10k</bold> Historically, Thingi10k [<xref rid="cgf14608-bib-0028" ref-type="bibr">ZJ16</xref>] is the first dataset providing ten thousand diverse, complex and quality .stl triangulations of 3D (printing) models. All models come from Thingiverse, and have been selected only if they were tagged <italic toggle="yes">featured</italic> by the Thingiverse staff. An online query interface is provided, which returns all the contextual and original information related to a .stl triangulation. It is also possible to download the whole dataset as an archive tar.gz from Google Drive (∼9GB).</p><p>
+<bold>SimJEB</bold> The recent SimJEB [<xref rid="cgf14608-bib-0025" ref-type="bibr">WBM21</xref>] dataset provides 381 tetrahedral meshes from CAD models, by following a <italic toggle="yes">semi‐automated</italic> pipeline. The CAD models come from a challenge organized by GrabCAD. Those former 700 models have been filtered (mostly based on the filename), manually repaired, and then meshed using the commercial software HyperMesh. A structural simulation was performed using the commercial software OptiStruct. The 381 .vtk tetrahedral meshes surviving this pipeline are hosted through the Harvard Dataverse (∼1.6GB), along with the corresponding clean CAD .stp file, triangular surface .obj meshes, finite element .fem models, and simulation .csv results. The final models are identified by an integer, specified by <italic toggle="yes">readme</italic> files. A web page allows to browse the designs, and to explore the data.</p><p>[<xref rid="cgf14608-bib-0009" ref-type="bibr">GSP19</xref>] Recent grid‐based hexahedral meshing papers [<xref rid="cgf14608-bib-0007" ref-type="bibr">GLYL20</xref>, <xref rid="cgf14608-bib-0021" ref-type="bibr">PLC∗21</xref>, <xref rid="cgf14608-bib-0016" ref-type="bibr">LPC21</xref>] have benchmarked their method on a common dataset gathered by [<xref rid="cgf14608-bib-0009" ref-type="bibr">GSP19</xref>]. This dataset consists of 202 .obj triangular meshes from [<xref rid="cgf14608-bib-0006" ref-type="bibr">FBL16</xref>] and Drexel CAD repository (2018), 109 of them are equipped with feature curves. The feature curves have been extracted using a dihedral angle of 140 degrees in combination with manual adjustment. A .fgraph file specifies the set of feature edges but without grouping them semantically into feature curves. The 202 triangular meshes with the 109 feature annotations are available as a supplementary .zip file (∼1.4GB).</p><p>The available datasets differ by (i) their selection of models, (ii) whether triangular or tetrahedral meshes are supplied, (iii) potential specification of feature entities (0D/1D/2D/3D), and (iv) their infrastucture to access models and to potentially contribute new models. Table <xref rid="cgf14608-tbl-0001" ref-type="table">1</xref> summarizes the comparison between HexMe and the related datasets. Please note that for datasets solely providing triangular surface meshes, we interpret these as a 2D feature specification, even if no explicit tags are available.</p><table-wrap position="float" id="cgf14608-tbl-0001" content-type="Table" orientation="portrait"><label>Table 1</label><caption><p>Summary of datasets related to HexMe.</p></caption><table frame="void" rules="groups"><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/><thead><tr style="border-bottom:solid 1px #000000"><th align="center" rowspan="1" colspan="1">Dataset</th><th align="center" rowspan="1" colspan="1">Database</th><th align="center" rowspan="1" colspan="1">Mesher</th><th align="center" rowspan="1" colspan="1">Mesh Tri / Tet</th><th align="center" rowspan="1" colspan="1">Format</th><th align="center" rowspan="1" colspan="1">Features 0D|1D|2D|3D</th><th align="center" rowspan="1" colspan="1">Interface</th></tr></thead><tbody><tr><td align="center" rowspan="1" colspan="1">Thingi10k</td><td align="center" rowspan="1" colspan="1">Thingiverse</td><td align="center" rowspan="1" colspan="1">‐</td><td align="center" rowspan="1" colspan="1">Tri</td><td align="center" rowspan="1" colspan="1">.stl</td><td align="center" rowspan="1" colspan="1">×|×|✓|×</td><td align="center" rowspan="1" colspan="1">query engine</td></tr><tr><td align="center" rowspan="1" colspan="1">TetWild</td><td align="center" rowspan="1" colspan="1">Thingi10k</td><td align="center" rowspan="1" colspan="1">TetWild</td><td align="center" rowspan="1" colspan="1">Tet</td><td align="center" rowspan="1" colspan="1">.msh2</td><td align="center" rowspan="1" colspan="1">×|×|×|×</td><td align="center" rowspan="1" colspan="1">Google drive</td></tr><tr><td align="center" rowspan="1" colspan="1">ABC</td><td align="center" rowspan="1" colspan="1">Onshape</td><td align="center" rowspan="1" colspan="1">Gmsh</td><td align="center" rowspan="1" colspan="1">Tri</td><td align="center" rowspan="1" colspan="1">.obj</td><td align="center" rowspan="1" colspan="1">×|✓|✓|×</td><td align="center" rowspan="1" colspan="1">chunks</td></tr><tr><td align="center" rowspan="1" colspan="1">SimJEB</td><td align="center" rowspan="1" colspan="1">GrabCAD</td><td align="center" rowspan="1" colspan="1">HyperMesh<sup>©</sup>
+</td><td align="center" rowspan="1" colspan="1">Te t</td><td align="center" rowspan="1" colspan="1">.vtk</td><td align="center" rowspan="1" colspan="1">×|×|×|×</td><td align="center" rowspan="1" colspan="1">webpage</td></tr><tr><td align="center" rowspan="1" colspan="1">[GSP19]</td><td align="center" rowspan="1" colspan="1">[FBL16] Drexel cad repository</td><td align="center" rowspan="1" colspan="1">‐</td><td align="center" rowspan="1" colspan="1">Tri</td><td align="center" rowspan="1" colspan="1">.obj</td><td align="center" rowspan="1" colspan="1">✓|✓|✓|×</td><td align="center" rowspan="1" colspan="1">.zip</td></tr><tr><td align="center" rowspan="1" colspan="1">
+<bold>HexMe</bold>
+</td><td align="center" rowspan="1" colspan="1">ABC GrabCAD MAMBO (crafted)</td><td align="center" rowspan="1" colspan="1">Gmsh</td><td align="center" rowspan="1" colspan="1">Tet</td><td align="center" rowspan="1" colspan="1">.vtk</td><td align="center" rowspan="1" colspan="1">‖|✓|✓|✓|✓</td><td align="center" rowspan="1" colspan="1">web catalog</td></tr></tbody></table><permissions><copyright-holder>John Wiley &amp; Sons, Ltd.</copyright-holder></permissions></table-wrap><p>SimJEB is <italic toggle="yes">by‐design</italic> the closest dataset to HexMe: small number of tetrahedral meshes from CAD models, semi‐automated meshing pipeline, web catalog and .vtk mesh format. However, all SimJEB geometries describe a jet engine bracket, while HexMe supplies more diverse and challenging types of geometries. ABC is the only related dataset providing meshes with feature tags corresponding to the CAD geometry. However, the ABC dataset consists only of triangular surface meshes and does not define any volumetric discretization. The dataset of [<xref rid="cgf14608-bib-0009" ref-type="bibr">GSP19</xref>] supplies 109 triangular surface meshes with annotated feature points and curves. But neither tetrahedral meshes, nor tags relating feature entities to the corresponding CAD primitives, or a sustainable and extensible workflow are available. The Thingi10k and Tetwild meshes have not been generated from CAD files and thus do not specify feature entities.</p></sec><sec id="cgf14608-sec-0003"><title>3. From CAD to Tets</title><p>All the tetrahedral meshes provided by HexMe have been produced from three categories of CAD models, Figure <xref rid="cgf14608-fig-0003" ref-type="fig">3</xref>:
+<list list-type="bullet" id="cgf14608-list-0002"><list-item><p>simple models: basic shapes that are assumed to be easily hexmeshable, i.e. the target hexahedral topology is fair, e.g., a cube (s01o_cube.geo), or a cut hemisphere on a cylinder (s10o_cyl_cutsphere.stp).</p></list-item><list-item><p>nasty models: academic shapes that are challenging to hex‐mesh, e.g., a pyramid [<xref rid="cgf14608-bib-0023" ref-type="bibr">VPR19</xref>] (n09o_pyramid.geo), or a ski jump (n02o_skijump_anti_box_cyl.geo).</p></list-item><list-item><p>industrial models: lifelike shapes, which hexahedrization is highly valuable for numerical simulation, e.g., a truck tire (i28o_gc_tire_1218.step from GrabCAD), or an aircraft for CFD (i31o_dlr_f6.brep [<xref rid="cgf14608-bib-0024" ref-type="bibr">VTM∗08</xref>,<xref rid="cgf14608-bib-0001" ref-type="bibr">BERF08</xref>]).</p></list-item></list>
+</p><p>The 63 CAD models have been selected to cover known configurations that are challenging for current hexahedral meshing algorithms. In the future, the dataset will evolve together with the algorithms with the goal of providing a minimal set of test cases, which is maximally meaningful.</p><p>In contrast to the comparable datasets (Section 2), the CAD models come from several databases: ABC dataset (originally from Onshape), GrabCAD and MAMBO. Some of the CAD models were created specifically for HexMe, using Gmsh and Siemens NX software. Those latter models are released to the <italic toggle="yes">public domain</italic>, while the other ones are regulated by licenses, which are respectively: Onshape Terms 1(g)(i), GrabCAD Terms (c.f. related FAQ) and Apache 2.0. The above information is reported within a metadata file (with the following nomenclature (s|n|i) (\d{2})o_{extra}.<underline underline-style="single">yaml</underline>) per CAD model with a short description of the shape, e.g. i28o_gc_tire_1218.<underline underline-style="single">yaml</underline>:</p><p>
+<table-wrap position="anchor" id="jats-table-wrap-1" orientation="portrait"><table frame="void" rules="groups"><col align="left" span="1"/><tbody><tr><td align="left" rowspan="1" colspan="1">
+<inline-graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:title="Image" xlink:href="CGF-41-125-g007.jpg"/>
+</td></tr></tbody></table><permissions><copyright-holder>John Wiley &amp; Sons, Ltd.</copyright-holder></permissions></table-wrap>
+</p><p>For each CAD model, three tetrahedral meshes are provided, c.f. Figure <xref rid="cgf14608-fig-0004" ref-type="fig">4</xref>:
+<list list-type="bullet" id="cgf14608-list-0003"><list-item><p>
+<bold>c</bold>urvature‐adapted: the mesh element size is adapted to the curvature, and upper bounded such that the CAD geometry is sufficiently preserved (e.g. i05c_m5.vtk).</p></list-item><list-item><p>
+<bold>u</bold>niform: the mesh element size is constant, even in the neighborhood of the tiniest geometrical features (e.g. i05u_m5.vtk).</p></list-item><list-item><p>
+<bold>b</bold>ox‐embedded: the initial model is embedded in a box that is twice as large as the original bounding box, and the corresponding mesh is generated such that the smallest gap between the box limits and the initial model is meshed by one layer of tetrahedra (e.g. i05b_m5.vtk).</p></list-item></list>
+</p><fig position="float" fig-type="Figure" id="cgf14608-fig-0004" orientation="portrait"><label>Figure 4</label><caption><p>There are three tetrahedral meshes per CAD model, e.g. i05o_m5.step from MAMBO.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-7" orientation="portrait" xlink:href="CGF-41-125-g010.jpg"/></fig><p>The pipeline handling the mesh generation is orchestrated by Snakemake [<xref rid="cgf14608-bib-0018" ref-type="bibr">MJL∗21</xref>], a popular (currently ∼ 7 citations per week) scalable workflow management system. In a few words, Snakemake is a modern version of GNU Make, whose syntax is close to Python. The workflow Snakemesh consists of two rules. The first rule meshes defines which meshes should be produced. The second rule cad2vtk generates a mesh from a CAD model and a metadata file (s|n|i)(\d{2})(<underline underline-style="single">c</underline>|<underline underline-style="single">u</underline>|<underline underline-style="single">b</underline>)_{extra}.yaml containing the custom mesh options (for <bold>c</bold>urvature‐adapted, <bold>u</bold>niform, or <bold>b</bold>oxembedded). To do so, this second rule runs a python script using Gmsh API, with a maximum of 8 threads. For each mesh, a log file (s|n|i)(\d{2})(c|b|u)_{extra}.<underline underline-style="single">txt</underline> is written with the corresponding console output, in order to record the history of the meshing task.</p><p>Snakemake scans the workflow in a backward fashion, meaning that the input files are determined from the output ones. In other words, the purpose of the first rule is to state all meshes that should be produced. Afterwards, the second rule provides those meshes by identifying the corresponding input files accordingly, which are the CAD model and the metadata file. This backward identification is the key of the workflow definition, since the rules are mostly written with wildcards. The use of Snakemake easily yields a sustainable dataset, since a rule is applied only if an output is either missing or older than the corresponding input.</p><p>Gmsh [<xref rid="cgf14608-bib-0008" ref-type="bibr">GR09</xref>] does not only mesh the volume, but also the feature entities as defined by the CAD model. In addition to the tetrahedral elements, there are triangle, edge and vertex elements (lower dimensional elements are conforming to the higher ones) to respectively discretize feature surfaces, feature curves and feature points. Those features are identified by the CAD with a <italic toggle="yes">tag</italic> (i.e. a positive integer), which corresponds to a physical group within Gmsh. Doing so, the corresponding mesh elements are created accordingly with the inherited CAD tag. Meshes are exported as vtk Datafile Version 2.0, in ASCII mode. The used Gmsh git‐version is written within the file header. A mesh is defined as an UNSTRUC‐TURED_GRID, with the four following sections:
+<list list-type="order" id="cgf14608-list-0004"><list-item><p>POINTS: coordinates of every node</p></list-item><list-item><p>CELLS: number of nodes and nodal definition of every element (vertices, edges, triangles and tetrahedra); the second number on the cell section is the total number of integer values</p></list-item><list-item><p>CELL_TYPES: integer corresponding to the element type {1:vertex, 3:edge, 5:triangle, 10:tetrahedron}</p></list-item><list-item><p>CELL_DATA: integer corresponding to the element tag that belongs to the CAD feature.</p></list-item></list>
+</p><p>
+<table-wrap position="anchor" id="jats-table-wrap-2" orientation="portrait"><table frame="void" rules="groups"><col align="left" span="1"/><tbody><tr><td align="left" rowspan="1" colspan="1">
+<inline-graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:title="Image" xlink:href="CGF-41-125-g012.jpg"/>
+</td></tr></tbody></table><permissions><copyright-holder>John Wiley &amp; Sons, Ltd.</copyright-holder></permissions></table-wrap>
+</p><p>Overall, there are 189 meshes, whose filenames follow the nomenclature (s|n|i)(\d{2})(c|u|b)_{extra}.vtk, which summarizes the corresponding model (s|n|i)(\d{2}) and mesh (c|u|b) types.</p></sec><sec id="cgf14608-sec-0004"><title>4. HexMe Anatomy</title><p>The HexMe tetrahedral dataset is downloadable in a single file: hexme.zip (∼1.5GB). Alternatively, it is possible to download meshes <italic toggle="yes">one‐by‐one</italic> from the catalog (the catalog is mostly generated by Snakemake, using the report feature) The catalog is split into three categories (i, n, s), that correspond to the model categories (respectively: industrial, <bold>n</bold>asty, simple). Within each category, there are three subcategories (b, c, u), that correspond to the mesh types (respectively: <bold>b</bold>ox‐embedded, <bold>c</bold>urvature‐adapted, <bold>u</bold>niform).</p><p>An entry of the catalog is described by two pictures (a cut view and a quality histogram), a .pdf file, a .vtk mesh, the corresponding log file (s|n|i)(\d{2})(c|u|b)_{extra}.<underline underline-style="single">txt</underline> and the metadata file (s|n|i)(\d{2})o_{extra}.<underline underline-style="single">yaml</underline> related to the CAD model. A summary of the mesh is also available in a .pdf sheet, Figure <xref rid="cgf14608-fig-0005" ref-type="fig">5</xref>. The summary provides topological information about the CAD model (number of points, curves and surfaces) and the mesh (number of vertices, edges, triangles, tetrahedra and nodes). Moreover, two histograms related to the inverse condition number (ICN) [<xref rid="cgf14608-bib-0011" ref-type="bibr">JGTR16</xref>, §2.1] of triangles and tetrahedra are plotted. Finally, four screenshots (<italic toggle="yes">xy</italic>‐, <italic toggle="yes">yz</italic>‐, <italic toggle="yes">zx</italic>‐ and 3D‐views) of the cut mesh are displayed.</p><fig position="float" fig-type="Figure" id="cgf14608-fig-0005" orientation="portrait"><label>Figure 5</label><caption><p>Sheet summarizing i08c_m8.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-9" orientation="portrait" xlink:href="CGF-41-125-g006.jpg"/></fig><p>On top of HexMe catalog, there is a GitHub page hosting all the necessary input files to run the workflow. The tetrahedral meshes are not hosted on this git repository (the git history would be too heavy otherwise). The main purpose of this git repository is to expose the workflow that has been used for the mesh generation. Through this repository, it is possible to report an issue if a mesh does not meet user expectations. The meshing community is invited to actively contribute to the HexMe dataset, by creating pull‐requests for proposing new models and/or filtering of existing ones. There will be releases with appropriate git‐tag, whenever the dataset has been significantly updated.</p><p>
+<bold>How to contribute.</bold> The workflow supports CAD models with extensions .geo, .step, .stp, or .brep. For each CAD model, four metadata files need to be defined. The first one specifies general information about the model</p><p>
+<table-wrap position="anchor" id="jats-table-wrap-3" orientation="portrait"><table frame="void" rules="groups"><col align="left" span="1"/><tbody><tr><td align="left" rowspan="1" colspan="1">
+<inline-graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:title="Image" xlink:href="CGF-41-125-g005.jpg"/>
+</td></tr></tbody></table><permissions><copyright-holder>John Wiley &amp; Sons, Ltd.</copyright-holder></permissions></table-wrap>
+</p><p>The other three files define the desired meshing parameters for each mesh type (c|u|b), respectively:</p><p>
+<table-wrap position="anchor" id="jats-table-wrap-4" orientation="portrait"><table frame="void" rules="groups"><col align="left" span="1"/><tbody><tr><td align="left" rowspan="1" colspan="1">
+<inline-graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:title="Image" xlink:href="CGF-41-125-g001.jpg"/>
+</td></tr></tbody></table><permissions><copyright-holder>John Wiley &amp; Sons, Ltd.</copyright-holder></permissions></table-wrap>
+</p><p>The items of the section gmsh.option.setNumber correspond to the options that Gmsh provides. The items Mesh.CharacteristicLength∗ constrain the mesh element size range. In the case of a uniform mesh, those values are chosen identically. For further details about Gmsh options, we refer the reader to the corresponding documentation. The info entry links the mesh metadata to the metadata of the CAD model. Finally, observe that the box‐embedded metadata has a section related to gmsh.model.mesh.setSize. The value of ipts is the mesh element size used for the interior of the CAD model (we recommend to use the element size of the uniform meshing case by default). For such box‐embedded meshes, the outer part of the model is meshed with one layer of tetrahedra in the smallest gap between the model boundary and the limits of the box.</p></sec><sec id="cgf14608-sec-0005"><title>5. Example Evaluation</title><p>To demonstrate the value of HexMe, we challenge a <italic toggle="yes">state‐of‐the‐art</italic> pipeline of frame‐field based hexahedral meshing with our dataset and evaluate its robustness. Robustness issues regularly stem from hard constraints induced by feature points, curves and surfaces. Consequently, our primary concern here is to quantify how faithful the tagged input features are reproduced in the generated hexahedral meshes. Note that this is a novel way to assess robustness, which is more fine‐grained than simply counting <italic toggle="yes">passed or failed</italic> per model. It is also more meaningful in our setting than other straightforward choices (percentage of hexahedral elements, or distortion of the integer‐grid map for instance) where excellent numbers could be reported despite some feature constraints are violated.</p><p>For the same reason, typical quality metrics (such as the scaled Jacobian) have been omitted since they are meaningless for state‐of‐the‐art algorithms, where most of the generated hexahedral meshes are incomplete. Obtaining a high quality hexahedral mesh of a subregion is often significantly easier if features are not preserved. However, there is no doubt that quality metrics will be important in the future of HexMe as soon as the robustness of available algorithms reaches a sufficient level.</p><p>The frame‐field based hex‐meshing pipeline consists of the following steps:
+<list list-type="order" id="cgf14608-list-0005"><list-item><p>Determination of the target edge length <italic toggle="yes">h</italic>
+</p></list-item><list-item><p>Specification of frame‐field alignment constraints.</p></list-item><list-item><p>Feature‐aligned smooth frame‐field generation. [<xref rid="cgf14608-bib-0022" ref-type="bibr">RSL16</xref>]</p></list-item><list-item><p>Integer‐Grid map generation guided by the frame‐field. [<xref rid="cgf14608-bib-0019" ref-type="bibr">NRP11</xref>]</p></list-item><list-item><p>Hexahedral mesh extraction from the IG map. [<xref rid="cgf14608-bib-0014" ref-type="bibr">LBK16</xref>]</p></list-item><list-item><p>Verification of feature points, curves, and surfaces.</p></list-item></list>
+</p><p>While upon success the above algorithm delivers promising hexmesh quality, it can neither guarantee a valid integer‐grid map, nor a valid hexahedral mesh. Failures are caused by (i) non‐meshable frame‐field topologies, (ii) non‐robust integer‐quantization, or (iii) the inability to guarantee local injectivity for volumetric maps, see [<xref rid="cgf14608-bib-0020" ref-type="bibr">PCS∗22</xref>] for more details. Since all of the above defects are frequently triggered by feature constraints, HexMe is well‐suited to quantify the lack of robustness of the candidate pipeline. Please note that we did not include singularity repair strategies based on collapses [<xref rid="cgf14608-bib-0015" ref-type="bibr">LLX∗12</xref>] or splits [<xref rid="cgf14608-bib-0012" ref-type="bibr">JHW∗14</xref>], since their repair capabilites are comparable to what HexEx [<xref rid="cgf14608-bib-0014" ref-type="bibr">LBK16</xref>] is able to handle throughout the extraction step. The above hex‐meshing pipeline is released as an open‐source C++ library to enable reproduction and ease comparison for future research.</p><p>Before presenting and discussing the results of our evaluation, we describe in more detail the choice of the target edge length (Step 1), frame‐field alignment constraints (Step 2), and the verification of feature entities (Step 6). The verification of represented features requires special attention since the integer‐grid map might contain degeneracies that are repaired by HexEx but prevent a trivial transfer of feature tags from the tetrahedral to the hexahedral mesh.</p><p>
+<bold>Target Edge Length.</bold> We determine the target edge length <italic toggle="yes">h</italic> of the hexahedral mesh such that <italic toggle="yes">n</italic> hexahedra are generated. Considering that the volume of the unit cube is one, we obtain <inline-graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:title="Image" xlink:href="CGF-41-125-e001.jpg"/>, with <italic toggle="yes">V</italic> being the volume of the input tetrahedral mesh. For all our experiments we choose <italic toggle="yes">n</italic> = 50<italic toggle="yes">k.</italic>
+</p><p>
+<bold>Frame‐Field Alignment Constraints.</bold> Frame‐fields can be seen as a continuous relaxation of an integer‐grid map, cf. [<xref rid="cgf14608-bib-0020" ref-type="bibr">PCS∗22</xref>]. A frame exhibits the same symmetries as a cube and therefore represents the local rotation of a cube. Consequently, we require that the frames align tangentially to all feature curves and feature surfaces. In a HexMe tet mesh, a feature curve is represented by a 1‐manifold chain of edges. For each of the interior vertices along such a chain, we estimate a tangent vector by averaging the two incident edges and then use it as an alignment constraint for the frame‐field. Similarly, a feature surface is represented by a 2‐manifold subset of triangles and we compute (area‐weighted) vertex normals that are also used as alignment constraints.</p><p>
+<bold>Verification of Feature Points.</bold> For each feature point of the input tet mesh, we search the closest vertex in the hex mesh. If the distance is below τ = <italic toggle="yes">h</italic>, the feature point is counted as correctly reproduced, otherwise as invalid, as illustrated in Fig. <xref rid="cgf14608-fig-0006" ref-type="fig">6</xref> (a). Please note that we do not require higher‐accuracy geometric re‐produciton of features but merely want to assess whether the connectivity of the hex mesh is able to represent the feature.</p><fig position="float" fig-type="Figure" id="cgf14608-fig-0006" orientation="portrait"><label>Figure 6</label><caption><p>Feature matching process: feature points (a), feature curves (b), feature patches (c), and the final result (d).</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-11" orientation="portrait" xlink:href="CGF-41-125-g002.jpg"/></fig><p>
+<bold>Verification of Feature Curves.</bold> In HexMe, a feature curve always contains a feature point. Consequently, we can verify feature curves by a greedy path search from a source feature vertex to a target feature vertex in the hexahedral mesh. At the source vertex we begin with the edge most parallel to the feature curve tangent at the corresponding point in the tetrahedral mesh. Then we extend the path through subsequent vertices by always following the next edge, which is most parallel to the previous one, as illustrated in Fig. <xref rid="cgf14608-fig-0006" ref-type="fig">6</xref> (b). This simple geometric heuristic is motivated by the fact that feature curves represent smooth 1‐manifolds, and turned out to be reliable in our experiments. A feature curve is successfully verified if the path reaches the target vertex, while all intermediate points have a distance below τ. In all other cases, we classify the feature curve as not being reproduced correctly. Please note that whenever the source or target feature point are not verified in the previous stage, the feature curve verification will automatically fail.</p><p>
+<bold>Verification of Feature Surfaces.</bold> For verification of feature surfaces we use a geometrically guided strategy similar to the one for feature curves. Starting from a seed quadrilateral, we grow the surface in a breadth‐first manner to neighboring elements based on normal similarity, as illustrated in Fig. <xref rid="cgf14608-fig-0006" ref-type="fig">6</xref> (c). We ensure 2‐manifoldness by disallowing growth that would result in more than 2 incident quadrilaterals at one edges. The growth procedure terminates when newly added elements reach a distance above τ to the input feature surface, or when it encounters edges belonging to feature curves. The resulting surface is correctly reproduced if its boundary feature curves coincide with those specified in the input tetrahedral mesh. Again, a feature surface can only be correctly reproduced, if all its incident feature curves are already correctly reproduced.</p><p>
+<bold>Results and Discussion.</bold> We run the hexahedral mesh generation pipeline on all HexMe models and count the percentages of correctly reproduced feature points, curves, and surfaces. A table of full statistics can be found in the supplement. Only for 19 out of 189 models all feature entities are reproduced correctly, while the average success rates are 70.9% / 48.5% / 34.6% for feature points/curves/surfaces.</p><p>Figure <xref rid="cgf14608-fig-0007" ref-type="fig">7</xref> (a) shows the cumulative percentage of simple/nasty/industrial models where <italic toggle="yes">at least</italic> a certain percentage of feature points/curves/surfaces in the tetrahedral mesh (of any type, boxembedded/curvature‐adapted/uniform) are present in the corresponding hexahedral mesh. As expected, the hexahedral pipeline is performing the best on the category of simple models. Around 50% of the hexahedral meshes preserve at least 100% / 86% / 63% of the feature points/curves/surfaces of the input tetrahedral meshes. For the meshes of the nasty models, those figures drop to 100% / 34% / 1%, while for the meshes of the industrial models they are only 78% / 32% / 8%.</p><fig position="float" fig-type="Figure" id="cgf14608-fig-0007" orientation="portrait"><label>Figure 7</label><caption><p>Cumulative histograms of the percentage of (a) models and (b) meshes, in respect to the percentage of tetrahedral features that are recovered in the hexahedral meshes. Observe that in the case of the box‐embedded mesh type, the features of the embedding box (8 points, 12 curves and 6 surfaces) are discarded.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-13" orientation="portrait" xlink:href="CGF-41-125-g003.jpg"/></fig><p>Figure <xref rid="cgf14608-fig-0007" ref-type="fig">7</xref> (b) provides similar information, but for the curvature‐adapted, uniform and box‐embedded meshes of all models. In the case of the box‐embedded meshes, the feature verification does not count the features corresponding to the box (8 points, 12 curves, 6 surfaces), since those features are trivially recovered. The hexahedral pipeline performs better for uniform meshes than for curvature‐adapted. While integer‐grid map based approaches do not necessarily require a dense tetrahedral mesh in their domain, they explicitly require mesh vertices and edges to represent singularities. Locally inadequately coarse meshes can therefore lead to collapses in the singularity structure that induce global nonmeshability and consequently worsen feature reproduction. The inner features of the box‐embedded meshes are clearly more challenging to preserve compared to the uniform and curvature‐adapted meshes.</p><p>Figure <xref rid="cgf14608-fig-0008" ref-type="fig">8</xref> visualizes five representative examples of HexMe tet meshes and their corresponding generated hex meshes. Feature points, curves and surfaces are color‐coded in the tet meshes. The corresponding feature entities in the hexahedral mesh are only color‐coded if reproduced correctly. Here we solely provide general statistics and some qualitative examples. A complete enumeration and categorization of defects are out of the scope of this evaluation but will be an important task for future work.</p><fig position="float" fig-type="Figure" id="cgf14608-fig-0008" orientation="portrait"><label>Figure 8</label><caption><p>Example input tet meshes (left) and output hex meshes (right). The numbers indicate ratios of correctly reproduced feature points, curves and surfaces, as additionally depicted visually.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-15" orientation="portrait" xlink:href="CGF-41-125-g009.jpg"/></fig></sec><sec id="cgf14608-sec-0006"><title>6. Conclusion</title><p>The contributions of HexMe are twofold. On the one hand, it is a tetrahedral dataset with tagged feature entities and on the other hand, it is a transparent workflow. The main objective of HexMe is to provide tetrahedral meshes for the meaningful assessment of hexahedral meshers and associated auxiliary tools such as 3D frame‐fields. In the future, the choice of meshes will evolve together with the progress of hexahedral meshing techniques. Therefore, we publish the full workflow to ensure that the HexMe dataset can be updated easily and does not become outdated in the future.</p><p>The selected 63 CAD models come from several databases. Their origin and license are recorded within a metadata file. There are three categories of CAD models, and three types of meshes per CAD model. The 189 meshes are produced thanks to a workflow that is defined with Snakemake. The CAD features are reproduced by Gmsh as lower dimensional elements (vertices, edges, triangles), with corresponding tags. The meshes are expressed as .vtk Datafile Version 2.0 in ASCII mode.</p><p>There are two ways to access the HexMe tetrahedral meshes – either by downloading all of them in a 1.5GB .zip file, or by picking individual ones from the catalog. In addition to the meshes and log files, the catalog yields the metadata related to the CAD model, a summary about the mesh, and information related to the workflow. The files that are involved in the workflow, are available on a GitHub repository. From this git repository, it is possible to raise issues and/or pull requests to improve the dataset or the workflow.</p><p>The commit corresponding to the version used for this paper has been tagged HexMe‐1.0. The dataset has been uploaded to Zenodo, and can be referenced with the following doi 10.5281/zenodo.6642020. Whenever a new release occurs, those version tags will be updated accordingly. Those taggings are crucial in order to keep track of the assessment of hexahedral methods.</p></sec><sec id="cgf14608-sec-0007"><title>Acknowledgements</title><p>This project has received funding from the European Research Council (ERC) under the European Union's Horizon 2020 research and innovation programme (AlgoHex, grant agreement No 853343). Open access funding provided by Universitat Bern.</p></sec><sec sec-type="supplementary-material"><title>Supporting information</title><supplementary-material position="float" content-type="local-data" orientation="portrait"><caption><p>Supplement Material</p></caption><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="CGF-41-125-s001.zip" position="float" orientation="portrait"/></supplementary-material></sec></body><back><ref-list id="cgf14608-bibl-0001" content-type="cited-references"><title>References</title><ref id="cgf14608-bib-0001"><label>[BERF08]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0001">
+<string-name name-style="western">
+<surname>Brodersen</surname>
+<given-names>O.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Eisfeld</surname>
+<given-names>B.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Raddatz</surname>
+<given-names>J.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Frohnapfel</surname>
+<given-names>P.</given-names>
+</string-name>: <article-title>Dlr results from the third aiaa computational fluid dynamics drag prediction workshop</article-title>. <source>Journal of Aircraft</source>
+<volume>45</volume>, <issue>3</issue> (<year>2008</year>), <fpage>823</fpage>–<lpage>836</lpage>. 4</mixed-citation></ref><ref id="cgf14608-bib-0002"><label>[BRM∗14]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0002">
+<string-name name-style="western">
+<surname>Baudouin</surname>
+<given-names>T. C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Remacle</surname>
+<given-names>J.‐F.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Marchandise</surname>
+<given-names>E.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Henrotte</surname>
+<given-names>F.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Geuzaine</surname>
+<given-names>C.</given-names>
+</string-name>: <article-title>A frontal approach to hex‐dominant mesh generation</article-title>. <source>Advanced Modeling and Simulation in Engineering Sciences</source>
+<volume>1</volume>, <issue>1</issue> (<year>2014</year>), <fpage>1</fpage>–<lpage>30</lpage>. 1</mixed-citation></ref><ref id="cgf14608-bib-0003"><label>[BTP∗19]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0003">
+<string-name name-style="western">
+<surname>Bracci</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tarini</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pietroni</surname>
+<given-names>N.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Livesu</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cignoni</surname>
+<given-names>P.</given-names>
+</string-name>: <article-title>Hexalab.net: An online viewer for hexahedral meshes</article-title>. <source>Computer‐Aided Design</source>
+<volume>110</volume> (<year>2019</year>), <fpage>24</fpage>–<lpage>36</lpage>. 2</mixed-citation></ref><ref id="cgf14608-bib-0004"><label>[CAS∗19]  </label><mixed-citation publication-type="miscellaneous" id="cgf14608-cit-0004">
+<string-name name-style="western">
+<surname>Cherchi</surname>
+<given-names>G.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Alliez</surname>
+<given-names>P.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Scateni</surname>
+<given-names>R.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lyon</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bommes</surname>
+<given-names>D.</given-names>
+</string-name>: Selective padding for polycube‐based hexahedral meshing. In <article-title>Computer graphics forum</article-title> (<year>2019</year>), Vol. 38, Wiley Online Library, pp. <fpage>580</fpage>–<lpage>591</lpage>. 1</mixed-citation></ref><ref id="cgf14608-bib-0005"><label>[CFG∗15]  </label><mixed-citation publication-type="miscellaneous" id="cgf14608-cit-0005">
+<string-name name-style="western">
+<surname>Chang</surname>
+<given-names>A. X.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Funkhouser</surname>
+<given-names>T.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Guibas</surname>
+<given-names>L.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hanrahan</surname>
+<given-names>P.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Huang</surname>
+<given-names>Q.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Li</surname>
+<given-names>Z.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Savarese</surname>
+<given-names>S.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Savva</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Song</surname>
+<given-names>S.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Su</surname>
+<given-names>H.</given-names>
+</string-name>, et al.: Shapenet: An information‐rich 3d model repository. <article-title>arXiv preprint arXiv:1512.03012</article-title> (<year>2015</year>). 3</mixed-citation></ref><ref id="cgf14608-bib-0006"><label>[FBL16]  </label><mixed-citation publication-type="miscellaneous" id="cgf14608-cit-0006">
+<string-name name-style="western">
+<surname>Fu</surname>
+<given-names>X.‐M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bai</surname>
+<given-names>C.‐Y.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Liu</surname>
+<given-names>Y.</given-names>
+</string-name>: Efficient volumetric polycubemap construction. In <article-title>Computer Graphics Forum</article-title> (<year>2016</year>), Vol. 35, Wiley Online Library, pp. <fpage>97</fpage>–<lpage>106</lpage>. 3</mixed-citation></ref><ref id="cgf14608-bib-0007"><label>[GLYL20]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0007">
+<string-name name-style="western">
+<surname>Guo</surname>
+<given-names>H.‐X.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Liu</surname>
+<given-names>X.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Yan</surname>
+<given-names>D.‐M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Liu</surname>
+<given-names>Y.</given-names>
+</string-name>: <article-title>Cut‐enhanced polycube‐maps for feature‐aware all‐hex meshing</article-title>. <source>ACM Transactions on Graphics (TOG)</source>
+<volume>39</volume>, <issue>4</issue> (<year>2020</year>), <fpage>106</fpage>–<lpage>1</lpage>. 3</mixed-citation></ref><ref id="cgf14608-bib-0008"><label>[GR09]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0008">
+<string-name name-style="western">
+<surname>Geuzaine</surname>
+<given-names>C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Remacle</surname>
+<given-names>J.‐F.</given-names>
+</string-name>: <article-title>Gmsh: A 3‐d finite element mesh generator with built‐in pre‐and post‐processing facilities</article-title>. <source>International journal for numerical methods in engineering</source>
+<volume>79</volume>, <issue>11</issue> (<year>2009</year>), <fpage>1309</fpage>–<lpage>1331</lpage>. 2, 3, 5</mixed-citation></ref><ref id="cgf14608-bib-0009"><label>[GSP19]  </label><mixed-citation publication-type="miscellaneous" id="cgf14608-cit-0009">
+<string-name name-style="western">
+<surname>Gao</surname>
+<given-names>X.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shen</surname>
+<given-names>H.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Panozzo</surname>
+<given-names>D.</given-names>
+</string-name>: Feature preserving octree‐based hexahedral meshing. In <article-title>Computer Graphics Forum</article-title> (<year>2019</year>), Vol. 38, Wiley Online Library, pp. <fpage>135</fpage>–<lpage>149</lpage>. 1, 3, 4</mixed-citation></ref><ref id="cgf14608-bib-0010"><label>[HZG∗18]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0010">
+<string-name name-style="western">
+<surname>Hu</surname>
+<given-names>Y.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zhou</surname>
+<given-names>Q.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gao</surname>
+<given-names>X.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jacobson</surname>
+<given-names>A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zorin</surname>
+<given-names>D.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Panozzo</surname>
+<given-names>D.</given-names>
+</string-name>: <article-title>Tetrahedral meshing in the wild</article-title>. <source>ACM Trans. Graph.</source>
+<volume>37</volume>, <issue>4</issue> (July <year>2018</year>), 60:<fpage>1</fpage>–<lpage>60</lpage>:14. 3</mixed-citation></ref><ref id="cgf14608-bib-0011"><label>[JGTR16]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0011">
+<string-name name-style="western">
+<surname>Johnen</surname>
+<given-names>A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Geuzaine</surname>
+<given-names>C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Toulorge</surname>
+<given-names>T.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Remacle</surname>
+<given-names>J.‐F.</given-names>
+</string-name>: <article-title>Efficient computation of the minimum of shape quality measures on curvilinear finite elements</article-title>. <source>Procedia Engineering</source>
+<volume>163</volume> (<year>2016</year>), <fpage>328</fpage>–<lpage>339</lpage>. 25th International Meshing Roundtable. 6</mixed-citation></ref><ref id="cgf14608-bib-0012"><label>[JHW∗14]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0012">
+<string-name name-style="western">
+<surname>Jiang</surname>
+<given-names>T.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Huang</surname>
+<given-names>J.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wang</surname>
+<given-names>Y.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tong</surname>
+<given-names>Y.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bao</surname>
+<given-names>H.</given-names>
+</string-name>: <article-title>Frame field singularity correction for automatic hexahedralization</article-title>. <source>IEEE Transactions on Visualization and Computer Graphics</source>
+<volume>20</volume>, <issue>8</issue> (<year>2014</year>), <fpage>1189</fpage>–<lpage>1199</lpage>. 7<pub-id pub-id-type="pmid">26357370</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1109/TVCG.2013.250</pub-id></mixed-citation></ref><ref id="cgf14608-bib-0013"><label>[KMJ∗19]  </label><mixed-citation publication-type="miscellaneous" id="cgf14608-cit-0013">
+<string-name name-style="western">
+<surname>Koch</surname>
+<given-names>S.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Matveev</surname>
+<given-names>A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jiang</surname>
+<given-names>Z.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Williams</surname>
+<given-names>F.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Artemov</surname>
+<given-names>A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Burnaev</surname>
+<given-names>E.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Alexa</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zorin</surname>
+<given-names>D.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Panozzo</surname>
+<given-names>D.</given-names>
+</string-name>: Abc: A big cad model dataset for geometric deep learning. In <article-title>The IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</article-title> (<year>2019</year>). 3</mixed-citation></ref><ref id="cgf14608-bib-0014"><label>[LBK16]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0014">
+<string-name name-style="western">
+<surname>Lyon</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bommes</surname>
+<given-names>D.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kobbelt</surname>
+<given-names>L.</given-names>
+</string-name>: <article-title>Hexex: Robust hexahedral mesh extraction</article-title>. <source>ACM Transactions on Graphics (TOG)</source>
+<volume>35</volume>, <issue>4</issue> (<year>2016</year>), <fpage>1</fpage>–<lpage>11</lpage>. 7</mixed-citation></ref><ref id="cgf14608-bib-0015"><label>[LLX∗12]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0015">
+<string-name name-style="western">
+<surname>Li</surname>
+<given-names>Y.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Liu</surname>
+<given-names>Y.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Xu</surname>
+<given-names>W.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wang</surname>
+<given-names>W.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Guo</surname>
+<given-names>B.</given-names>
+</string-name>: <article-title>All‐hex meshing using singularity‐restricted field</article-title>. <source>ACM Transactions on Graphics (TOG)</source>
+<volume>31</volume>, <issue>6</issue> (<year>2012</year>), <fpage>1</fpage>–<lpage>11</lpage>. 7</mixed-citation></ref><ref id="cgf14608-bib-0016"><label>[LPC21]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0016">
+<string-name name-style="western">
+<surname>Livesu</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pitzalis</surname>
+<given-names>L.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cherchi</surname>
+<given-names>G.</given-names>
+</string-name>: <article-title>Optimal dual schemes for adaptive grid based hexmeshing</article-title>. <source>ACM Transactions on Graphics (TOG)</source>
+<volume>41</volume>, <issue>2</issue> (<year>2021</year>), <fpage>1</fpage>–<lpage>14</lpage>. 3</mixed-citation></ref><ref id="cgf14608-bib-0017"><label>[LZC∗18]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0017">
+<string-name name-style="western">
+<surname>Liu</surname>
+<given-names>H.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zhang</surname>
+<given-names>P.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chien</surname>
+<given-names>E.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Solomon</surname>
+<given-names>J.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bommes</surname>
+<given-names>D.</given-names>
+</string-name>: <article-title>Singularity‐constrained octahedral fields for hexahedral meshing</article-title>. <source>ACM Trans. Graph.</source>
+<volume>37</volume>, <issue>4</issue> (<year>2018</year>), <fpage>93</fpage>–<lpage>1</lpage>. 2</mixed-citation></ref><ref id="cgf14608-bib-0018"><label>[MJL∗21]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0018">
+<string-name name-style="western">
+<surname>Mölder</surname>
+<given-names>F.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jablonski</surname>
+<given-names>K. P.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Letcher</surname>
+<given-names>B.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hall</surname>
+<given-names>M. B.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tomkins‐Tinch</surname>
+<given-names>C. H.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sochat</surname>
+<given-names>V.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Forster</surname>
+<given-names>J.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lee</surname>
+<given-names>S.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Twardziok</surname>
+<given-names>S. O.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kanitz</surname>
+<given-names>A.</given-names>
+</string-name>, et al.: <article-title>Sustainable data analysis with snakemake</article-title>. <source>F1000Research</source>
+<volume>10</volume> (<year>2021</year>). 2, 5<pub-id pub-id-type="doi" assigning-authority="pmc">10.12688/f1000research.29032.1</pub-id><pub-id pub-id-type="pmcid">PMC8114187</pub-id><pub-id pub-id-type="pmid">34035898</pub-id></mixed-citation></ref><ref id="cgf14608-bib-0019"><label>[NRP11]  </label><mixed-citation publication-type="miscellaneous" id="cgf14608-cit-0019">
+<string-name name-style="western">
+<surname>Nieser</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Reitebuch</surname>
+<given-names>U.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Polthier</surname>
+<given-names>K.</given-names>
+</string-name>: Cubecover–parameterization of 3d volumes. In <article-title>Computer graphics forum</article-title> (<year>2011</year>), Vol. 30, Wiley Online Library, pp. <fpage>1397</fpage>–<lpage>1406</lpage>. 7</mixed-citation></ref><ref id="cgf14608-bib-0020"><label>[PCS∗22]  </label><mixed-citation publication-type="miscellaneous" id="cgf14608-cit-0020">
+<string-name name-style="western">
+<surname>Pietroni</surname>
+<given-names>N.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Campen</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sheffer</surname>
+<given-names>A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cherchi</surname>
+<given-names>G.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bommes</surname>
+<given-names>D.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gao</surname>
+<given-names>X.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Scateni</surname>
+<given-names>R.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ledoux</surname>
+<given-names>F.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Remacle</surname>
+<given-names>J.‐F.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Livesu</surname>
+<given-names>M.</given-names>
+</string-name>: Hex‐mesh generation and processing: a survey. <article-title>arXiv preprint arXiv:2202.12670</article-title> (<year>2022</year>). 2, 7</mixed-citation></ref><ref id="cgf14608-bib-0021"><label>[PLC∗21]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0021">
+<string-name name-style="western">
+<surname>Pitzalis</surname>
+<given-names>L.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Livesu</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cherchi</surname>
+<given-names>G.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gobbetti</surname>
+<given-names>E.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Scateni</surname>
+<given-names>R.</given-names>
+</string-name>: <article-title>Generalized adaptive refinement for grid‐based hexahedral meshing</article-title>. <source>ACM Transactions on Graphics (TOG)</source>
+<volume>40</volume>, <issue>6</issue> (<year>2021</year>), <fpage>1</fpage>–<lpage>13</lpage>. 3</mixed-citation></ref><ref id="cgf14608-bib-0022"><label>[RSL16]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0022">
+<string-name name-style="western">
+<surname>Ray</surname>
+<given-names>N.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sokolov</surname>
+<given-names>D.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lévy</surname>
+<given-names>B.</given-names>
+</string-name>: <article-title>Practical 3d frame field generation</article-title>. <source>ACM Transactions on Graphics (TOG)</source>
+<volume>35</volume>, <issue>6</issue> (<year>2016</year>), <fpage>1</fpage>–<lpage>9</lpage>. 7</mixed-citation></ref><ref id="cgf14608-bib-0023"><label>[VPR19]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0023">
+<string-name name-style="western">
+<surname>Verhetsel</surname>
+<given-names>K.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pellerin</surname>
+<given-names>J.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Remacle</surname>
+<given-names>J.‐F.</given-names>
+</string-name>: <article-title>A 44‐element mesh of schneiders' pyramid: Bounding the difficulty of hex‐meshing problems</article-title>. <source>Computer‐Aided Design</source>
+<volume>116</volume> (<year>2019</year>), 102735. 4</mixed-citation></ref><ref id="cgf14608-bib-0024"><label>[VTM∗08]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0024">
+<string-name name-style="western">
+<surname>Vassberg</surname>
+<given-names>J. C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tinoco</surname>
+<given-names>E. N.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mani</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Brodersen</surname>
+<given-names>O. P.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Eisfeld</surname>
+<given-names>B.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wahls</surname>
+<given-names>R. A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Morrison</surname>
+<given-names>J. H.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zickuhr</surname>
+<given-names>T.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Laflin</surname>
+<given-names>K. R.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mavriplis</surname>
+<given-names>D. J.</given-names>
+</string-name>: <article-title>Abridged summary of the third aiaa computational fluid dynamics drag prediction workshop</article-title>. <source>Journal of Aircraft</source>
+<volume>45</volume>, <issue>3</issue> (<year>2008</year>), <fpage>781</fpage>–<lpage>798</lpage>. 4</mixed-citation></ref><ref id="cgf14608-bib-0025"><label>[WBM21]  </label><mixed-citation publication-type="miscellaneous" id="cgf14608-cit-0025">
+<string-name name-style="western">
+<surname>Whalen</surname>
+<given-names>E.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Beyene</surname>
+<given-names>A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mueller</surname>
+<given-names>C.</given-names>
+</string-name>: SimJEB: Simulated Jet Engine Bracket Dataset. <article-title>Computer Graphics Forum</article-title> (<year>2021</year>). 3</mixed-citation></ref><ref id="cgf14608-bib-0026"><label>[WPL∗21]  </label><mixed-citation publication-type="journal" id="cgf14608-cit-0026">
+<string-name name-style="western">
+<surname>Willis</surname>
+<given-names>K. D.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pu</surname>
+<given-names>Y.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Luo</surname>
+<given-names>J.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chu</surname>
+<given-names>H.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Du</surname>
+<given-names>T.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lambourne</surname>
+<given-names>J. G.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Solar‐Lezama</surname>
+<given-names>A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Matusik</surname>
+<given-names>W.</given-names>
+</string-name>: <article-title>Fusion 360 gallery: A dataset and environment for programmatic cad construction from human design sequences</article-title>. <source>ACM Transactions on Graphics (TOG)</source>
+<volume>40</volume>, <issue>4</issue> (<year>2021</year>), <fpage>1</fpage>–<lpage>24</lpage>. 3</mixed-citation></ref><ref id="cgf14608-bib-0027"><label>[WSK∗15]  </label><mixed-citation publication-type="miscellaneous" id="cgf14608-cit-0027">
+<string-name name-style="western">
+<surname>Wu</surname>
+<given-names>Z.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Song</surname>
+<given-names>S.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Khosla</surname>
+<given-names>A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Yu</surname>
+<given-names>F.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zhang</surname>
+<given-names>L.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tang</surname>
+<given-names>X.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Xiao</surname>
+<given-names>J.</given-names>
+</string-name>: 3d shapenets: A deep representation for volumetric shapes. In <article-title>Proceedings of the IEEE conference on computer vision and pattern recognition</article-title> (<year>2015</year>), pp. <fpage>1912</fpage>–<lpage>1920</lpage>. 3</mixed-citation></ref><ref id="cgf14608-bib-0028"><label>[ZJ16]  </label><mixed-citation publication-type="miscellaneous" id="cgf14608-cit-0028">
+<string-name name-style="western">
+<surname>Zhou</surname>
+<given-names>Q.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jacobson</surname>
+<given-names>A.</given-names>
+</string-name>: Thingi10k: A dataset of 10,000 3d‐printing models. <article-title>arXiv preprint arXiv:1605.04797</article-title> (<year>2016</year>). 3</mixed-citation></ref></ref-list></back></article>

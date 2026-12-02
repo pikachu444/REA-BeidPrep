@@ -257,22 +257,29 @@ def _add_back_core_cells(cubes, admissible):
             break
     return restored
 
-def select_core(model, solid, cad_faces, skin, nodes, pitch, safety_margin, kernel_tol):
-    bbox = model.getBoundingBox(3, solid)
-    origin = bbox[:3]
-    dimensions = tuple(math.floor((upper - lower) / pitch) for lower, upper in zip(origin, bbox[3:]))
-    require(all(n > 0 for n in dimensions), "The core pitch exceeds at least one CAD extent.")
-    voxels = math.prod(dimensions)
-    require(voxels <= MAX_GRID_VOXELS, f"Grid requires {voxels} voxels, beyond the {MAX_GRID_VOXELS} limit.")
+def select_core(model, solid, cad_faces, skin, nodes, pitch, safety_margin, kernel_tol, frame=None, phase=0.):
     # Every point in a cube and its h=s/4 transition pyramids lies in
     # the cube's circumradius ball; certify that ball against CAD and PLC.
     clearance = math.sqrt(3) * pitch / 2 + safety_margin + kernel_tol
     require(math.isfinite(clearance), "CAD clearance is outside the supported numeric range.")
+    if frame is None:
+        bbox = model.getBoundingBox(3, solid)
+        origin = bbox[:3]
+        dimensions = tuple(math.floor((hi - lo) / pitch) for lo, hi in zip(origin, bbox[3:]))
+    else:
+        from .hybrid_core_frames import lattice
+        origin, dimensions = lattice(frame.bounds, pitch, clearance, phase)
+    require(all(n > 0 for n in dimensions), "The core pitch exceeds at least one CAD extent.")
+    voxels = math.prod(dimensions)
+    require(voxels <= MAX_GRID_VOXELS, f"Grid requires {voxels} voxels, beyond the {MAX_GRID_VOXELS} limit.")
+    local_nodes = {i: frame.local(point) for i, point in nodes.items()} if frame is not None else nodes
     face_bounds = [(tag, model.getBoundingBox(2, tag)) for tag in cad_faces]
     candidates = set()
     clearance_first = getattr(model, "core_clearance_before_inside", False)
     for cube in product(*(range(n) for n in dimensions)):
         center = add(origin, scale(add(cube, (.5, .5, .5)), pitch))
+        if frame is not None:
+            center = frame.world(center)
         if not clearance_first and not model.isInside(3, solid, center):
             continue
         nearby = [tag for tag, box in face_bounds if all(
@@ -292,7 +299,7 @@ def select_core(model, solid, cad_faces, skin, nodes, pitch, safety_margin, kern
                     candidates.add(cube)
         finally:
             model.occ.remove([(0, point)])
-    admissible, skin_trimmed = _filter_skin_clearance(candidates, skin, nodes, origin, dimensions, pitch, clearance)
+    admissible, skin_trimmed = _filter_skin_clearance(candidates, skin, local_nodes, origin, dimensions, pitch, clearance)
     initial = _largest_core_component(admissible)
     require(initial, "No connected hexahedral core with the requested CAD clearance survives trimming.")
     cubes = initial.copy()
@@ -333,7 +340,7 @@ def select_core(model, solid, cad_faces, skin, nodes, pitch, safety_margin, kern
     return origin, sorted(cubes), faces, metrics
 
 
-def build_core(nodes, origin, pitch, cubes, faces):
+def build_core(nodes, origin, pitch, cubes, faces, frame=None):
     vertex_ids = {}
     cells = {5: [], 7: []}
     next_id = max(nodes) + 1
@@ -343,7 +350,8 @@ def build_core(nodes, origin, pitch, cubes, faces):
             vertex = add(cube, corner)
             if vertex not in vertex_ids:
                 vertex_ids[vertex] = next_id
-                nodes[next_id] = add(origin, scale(vertex, pitch))
+                point = add(origin, scale(vertex, pitch))
+                nodes[next_id] = frame.world(point) if frame is not None else point
                 next_id += 1
             hex_nodes.append(vertex_ids[vertex])
         cells[5].append(tuple(hex_nodes))
@@ -353,7 +361,8 @@ def build_core(nodes, origin, pitch, cubes, faces):
     for direction, face in faces:
         base = tuple(vertex_ids[corner] for corner in face)
         center = tuple(math.fsum(nodes[i][axis] for i in base) / 4 for axis in range(3))
-        nodes[next_id] = add(center, scale(direction, pitch / 4))
+        outward = frame.vector(direction) if frame is not None else direction
+        nodes[next_id] = add(center, scale(outward, pitch / 4))
         cells[7].append((*base, next_id))
         cavity.extend((v, u, next_id) for u, v in _face_edges(base))
         next_id += 1

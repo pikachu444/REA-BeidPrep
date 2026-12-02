@@ -317,6 +317,7 @@ def test_mesh_candidate_dialog_hybrid_hex_core_bracket_assembly_and_tet_fallback
             assert "Malgun Gothic" in set(QFontDatabase.families())
         assert dialog.source_kind.currentData() == "hybrid_hex_core"
         assert dialog.core_size.isVisible()
+        assert dialog.adaptive_core.isVisible() and dialog.adaptive_core.isChecked()
         assert dialog.boundary_size.isVisible()
         assert dialog.safety_margin.isVisible()
 
@@ -403,6 +404,7 @@ def test_mesh_candidate_dialog_hybrid_hex_core_bracket_assembly_and_tet_fallback
         assert dialog.radioss_gate_badge.property("solverAdmissible") is False
 
         # 3. Thin coreless solid with allow_tet_fallback=True -> pure Tet4 -> both solver badges VALID
+        dialog.adaptive_core.setChecked(False)  # Exercise the fixed-pitch fallback contract.
         dialog.core_size.accept_value("25.0")  # exceeds bracket extent -> triggers Tet4 fallback
         dialog.source.setText(str(bracket_step))
         dialog.output.setText(str(tmp_path / "bracket_fallback_out"))

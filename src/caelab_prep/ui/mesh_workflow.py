@@ -977,6 +977,8 @@ class MeshCandidateDialog(QDialog):
         self._closing = False
         self._adopting = False
         self._reviewing = self._presenting = False
+        self._generating_auto_topology = False
+        self._auto_topology_report = None
         self._running_job = False
         self._replacement_plan = None
         self._review_generation = 0
@@ -1107,6 +1109,10 @@ class MeshCandidateDialog(QDialog):
         form.addRow("코어 안전 여유 거리" if self._ko() else "Safety margin", self.safety_margin)
         self._safety_margin_label = form.labelForField(self.safety_margin)
 
+        self.adaptive_core = QCheckBox("형상에 맞춰 코어 방향·간격과 혼합 메시 방법 선택" if self._ko() else
+                                       "Adapt core orientation, spacing and hybrid meshing method")
+        self.adaptive_core.setChecked(True)
+        form.addRow(self.adaptive_core)
         self.allow_tet_fallback = QCheckBox(
             "코어 배치 불가 시 순수 Tet4 대체 허용" if self._ko() else "Allow pure Tet4 fallback when core cannot fit"
         )
@@ -1337,6 +1343,7 @@ class MeshCandidateDialog(QDialog):
         for field in (self.dimension, self.policy, self.hybrid_topology, self.source_unit):
             field.currentIndexChanged.connect(self._cad_inputs_changed)
         self.hybrid_topology.currentIndexChanged.connect(self._source_controls)
+        self.adaptive_core.toggled.connect(self._cad_inputs_changed)
         self.allow_tet_fallback.toggled.connect(self._cad_inputs_changed)
         for field in (self.material, self.section, self.length):
             field.currentIndexChanged.connect(self._invalidate_replacement)
@@ -1450,6 +1457,7 @@ class MeshCandidateDialog(QDialog):
         self.core_size.setPlaceholderText("양수 육면체 코어 간격" if ko else "Positive core hex pitch")
         self.boundary_size.setPlaceholderText("양수 경계 표면 요소 크기" if ko else "Positive boundary size")
         self.safety_margin.setPlaceholderText("0 이상 여유 거리" if ko else "Non-negative clearance")
+        self.adaptive_core.setText("형상에 맞춰 코어 방향·간격과 혼합 메시 방법 선택" if ko else "Adapt core orientation, spacing and hybrid meshing method")
         self.allow_tet_fallback.setText(
             "코어 배치 불가 시 순수 Tet4 대체 허용" if ko else "Allow pure Tet4 fallback when core cannot fit"
         )
@@ -1810,6 +1818,7 @@ class MeshCandidateDialog(QDialog):
         ):
             widget.setVisible(hybrid)
             lbl.setVisible(hybrid)
+        self.adaptive_core.setVisible(hybrid)
         self.allow_tet_fallback.setVisible(hybrid)
         self.hybrid_topology_note.setText(self._independent_assembly_notice())
         self.hybrid_topology_note.setVisible(hybrid and self.hybrid_topology.currentData() == "independent")
@@ -2150,6 +2159,7 @@ class MeshCandidateDialog(QDialog):
             self.core_size,
             self.boundary_size,
             self.safety_margin,
+            self.adaptive_core,
             self.allow_tet_fallback,
             self.material,
             self.section,
@@ -2292,6 +2302,7 @@ class MeshCandidateDialog(QDialog):
                 unit = self.source_unit.currentData()
                 topo = self.hybrid_topology.currentData()
                 fallback = bool(self.allow_tet_fallback.isChecked())
+                adaptive = self.adaptive_core.isChecked()
             except Exception as exc:
                 self._show_error(exc)
                 return False
@@ -2307,21 +2318,30 @@ class MeshCandidateDialog(QDialog):
                     boundary_size=bound_sz,
                     safety_margin=margin,
                     allow_tet_fallback=fallback,
+                    adaptive_core=adaptive,
                     cancel_event=self._cancel,
                 )
                 if topo == "assembly":
                     return generate_hybrid_assembly(source, output, **kwargs)
                 if topo == "independent":
                     return generate_hybrid_assembly(source, output, interface_policy="independent", **kwargs)
+                def single_solid():
+                    if adaptive:
+                        from ..application.adaptive_hybrid_selection import generate_adaptive_hybrid_hex
+                        settings = {key: value for key, value in kwargs.items() if key != "adaptive_core"}
+                        return generate_adaptive_hybrid_hex(source, output, **settings)
+                    return generate_hybrid_hex_core(source, output, **kwargs)
+
                 if topo == "single":
-                    return generate_hybrid_hex_core(source, output, **kwargs)
+                    return single_solid()
                 try:
-                    return generate_hybrid_hex_core(source, output, **kwargs)
+                    return single_solid()
                 except PrepError as exc:
-                    if "one closed occ solid" in str(exc).lower():
+                    if exc.code == "single_solid_required" or "one closed occ solid" in str(exc).lower():
                         return generate_hybrid_assembly(source, output, **kwargs)
                     raise
 
+            self._generating_auto_topology = topo == "auto"
             return self._start(run_hybrid)
 
         if self._revolved():
@@ -2398,6 +2418,7 @@ class MeshCandidateDialog(QDialog):
         if not isinstance(path, (str, Path)):
             path, _ = QFileDialog.getOpenFileName(self, "Saved candidate", "", "Candidate metadata (*.json)")
         if path:
+            self._generating_auto_topology = False
             if self._structured():
                 def read_recipe_candidate():
                     from ..application.structured_mesh import read_structured_mesh_candidate
@@ -2465,10 +2486,13 @@ class MeshCandidateDialog(QDialog):
             self._running(False)
             self.summary.setText("생성이 취소되었습니다. 모델은 변경되지 않았습니다." if self._ko() else "Generation cancelled. The model is unchanged.")
             return
+        self._auto_topology_report = getattr(candidate, "report_path", None) if self._generating_auto_topology else None
+        self._generating_auto_topology = False
         self.present_candidate(candidate)
         self._running(False)
 
     def _failed(self, exc):
+        self._generating_auto_topology = False
         stale = getattr(exc, "code", None) in ("document_conflict", "revision_conflict", "document_epoch_conflict")
         if stale:
             self.candidate = None
@@ -2599,6 +2623,8 @@ class MeshCandidateDialog(QDialog):
             if isinstance(candidate, HybridAssemblyCandidate):
                 policy = candidate.report.get("preparation", {}).get("interface_policy", "conformal")
                 topology = "independent" if policy == "independent" else "assembly"
+            if self._auto_topology_report == candidate.report_path:
+                topology = "auto"
             with QSignalBlocker(self.hybrid_topology):
                 self.hybrid_topology.setCurrentIndex(self.hybrid_topology.findData(topology))
         self._clear_divisions()
@@ -2644,6 +2670,14 @@ class MeshCandidateDialog(QDialog):
             if hybrid and self.hybrid_topology.currentData() == "independent":
                 self.summary.setText(self.summary.text() + "\n" + self._independent_assembly_notice())
 
+            if isinstance(candidate, HybridHexCoreCandidate):
+                selection = candidate.core_audit.get("method_selection")
+                if selection:
+                    method = {"cartesian": "Cartesian", "hxt": "HXT"}[selection["selected"]]
+                    fraction = candidate.quality.get("hex8", {}).get("volume", 0.) / candidate.mesh_volume
+                    note = (f"선택 방법 {method} · Hex 체적률 {fraction:.1%}" if ko
+                            else f"Selected method {method} · Hex volume {fraction:.1%}")
+                    self.summary.setText(self.summary.text() + "\n" + note)
             self.local_entity.clear()
             self.local_entity.addItem("선택된 항목 없음" if ko else "No part selected", None)
             parts_for_combo = candidate.parts if revolved else native.parts

@@ -79,16 +79,15 @@ def _cad_skin(gmsh, source, request):
     model.occ.importShapes(str(source), highestDimOnly=False)
     model.occ.synchronize()
     volumes = model.getEntities(3)
-    require(len(volumes) == 1, "Hex core requires one closed OCC solid.")
-    from .gmsh_worker import _entity_closure
-    owned = _entity_closure(gmsh, volumes[0])
-    require(all(entity in owned for dim in (0, 1, 2) for entity in model.getEntities(dim)),
-            "The CAD input contains unowned faces, curves or points.")
+    if len(volumes) != 1:
+        raise PrepError("single_solid_required", "Hex core requires one closed OCC solid.")
+    from .hybrid_cad_ownership import certify_boundary_aliases
+    aliases = certify_boundary_aliases(gmsh, volumes, request.get("adaptive_core", False))
     gmsh.option.setNumber("Mesh.MeshSizeMax", request["boundary_size"])
     gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 24)
     gmsh.option.setNumber("Mesh.Algorithm", 6)
     generate_checked(gmsh, 2)
-    return read_solid_skin(gmsh, volumes[0][1], request)
+    return read_solid_skin(gmsh, volumes[0][1], request), aliases
 
 
 def read_solid_skin(gmsh, solid, request):
@@ -289,11 +288,11 @@ def _final_model(gmsh, nodes, cells, skin_by_face, request, skin_volume):
     return quality, volume, ids_by_type
 
 
-def _candidate(gmsh, nodes, core_cells, shells, skin_by_face, request, skin_volume):
+def _candidate(gmsh, nodes, core_cells, shells, skin_by_face, request, skin_volume, algorithms=(10, 1)):
     errors = []
     skin = list(chain.from_iterable(skin_by_face.values()))
     # Both algorithms use the same approved fixed input and both face audits.
-    for algorithm in (10, 1):
+    for algorithm in algorithms:
         try:
             all_nodes, tets, improvement = _tet_fill(gmsh, nodes, shells, algorithm, request)
             for i, point in nodes.items():
@@ -361,8 +360,9 @@ def run(source, destination, request):
         gmsh.option.setNumber("Mesh.Renumber", 0)
         gmsh.option.setNumber("Mesh.MshFileVersion", 4.1)
         gmsh.option.setNumber("Mesh.Binary", 0)
-        solid_skin = _cad_skin(gmsh, source, request)
+        solid_skin, aliases = _cad_skin(gmsh, source, request)
         result = mesh_solid(gmsh, solid_skin, request)
+        result["source_boundary_aliases"] = aliases
         mesh_path = destination / "mesh.msh"
         gmsh.write(str(mesh_path))
         verify_sdk_export(gmsh, mesh_path, result)
@@ -372,69 +372,143 @@ def run(source, destination, request):
         gmsh.finalize()
 
 
-def prepare_solid(model, solid_skin, request):
-    """Certify a core against its original CAD and fixed PLC without a Tet fill.
-
-    The returned data contain no native CAD handles. A caller using another
-    OCC runtime can serialize them before starting the isolated Gmsh fill.
-    """
-    solid, mass, nodes, skin_by_face, shells, skin_volume = solid_skin
+def _certified_cores(model, solid_skin, request, attempts):
+    solid, _, nodes, skin_by_face, shells, skin_volume = solid_skin
     skin = list(chain.from_iterable(shells))
-    metrics = {}
-    try:
-        bounds = model.getBoundingBox(3, solid)
-        extent = max(b-a for a, b in zip(bounds[:3], bounds[3:]))
-        tol = max(1e-7, extent * 1e-10, 64*math.ulp(max(map(abs, bounds))))
-        pitch = request["core_size"]
-        require(pitch >= 100 * tol, "Core pitch is too small relative to OCC/model tolerance.")
-        origin, cubes, faces, metrics = select_core(
-            model, solid, skin_by_face, skin, nodes, pitch, request["safety_margin"], tol)
-        anchor = add(origin, scale(add(cubes[0], (.5, .5, .5)), pitch))
-        require(_inside_plc(anchor, skin, nodes), "Hex core is outside the faceted CAD material.")
-        hybrid_nodes = nodes.copy()
-        core_cells, cavity = build_core(hybrid_nodes, origin, pitch, cubes, faces)
-        require(len(shell_components(cavity, "Pyramid cavity")) == 1, "Pyramid cavity disconnected.")
-        inner_volume = -signed_shell_volume(cavity, hybrid_nodes)
-        expected = pitch**3 * (len(core_cells[5]) + len(core_cells[7])/12)
-        require(math.isclose(inner_volume, expected, rel_tol=1e-8), "Pyramid cavity volume differs from its cell union.")
-        require(inner_volume < skin_volume, "No positive volume remains for the tet annulus.")
-        return {"nodes": hybrid_nodes, "cells": core_cells, "cavity": cavity,
-                "metrics": metrics, "fallback_reason": None}
-    except PrepError as error:
-        if not request["allow_tet_fallback"]:
-            raise
-        return {"nodes": nodes, "cells": {}, "cavity": [], "metrics": metrics,
-                "fallback_reason": str(error)}
+    bounds = model.getBoundingBox(3, solid)
+    extent = max(b-a for a, b in zip(bounds[:3], bounds[3:]))
+    tol = max(1e-7, extent * 1e-10, 64*math.ulp(max(map(abs, bounds))))
+    target = request["core_size"]
+    if target < 100 * tol:
+        attempts.append({"pitch": target, "status": "core_rejected",
+                         "reason": "Core pitch is too small relative to OCC/model tolerance."})
+        return
+    if request.get("adaptive_core"):
+        from .hybrid_core_frames import core_trials
+        specs = core_trials(nodes, skin_by_face, skin_volume, target, request["safety_margin"], tol)
+    else:
+        specs = [(None, target, None, "fixed-world")]
+    for frame, pitch, phase, strategy in specs:
+        if phase is None:
+            frame = None  # Preserve the original CAD-aligned, lower-corner lattice.
+        attempt = {"frame": frame.name if frame else "world", "pitch": pitch, "phase": phase, "strategy": strategy}
+        attempts.append(attempt)
+        try:
+            origin, cubes, faces, metrics = select_core(model, solid, skin_by_face, skin, nodes,
+                pitch, request["safety_margin"], tol, frame, phase)
+            anchor = add(origin, scale(add(cubes[0], (.5, .5, .5)), pitch))
+            if frame is not None:
+                anchor = frame.world(anchor)
+            require(_inside_plc(anchor, skin, nodes), "Hex core is outside the faceted CAD material.")
+            hybrid_nodes = nodes.copy()
+            core_cells, cavity = build_core(hybrid_nodes, origin, pitch, cubes, faces, frame)
+            require(len(shell_components(cavity, "Pyramid cavity")) == 1, "Pyramid cavity disconnected.")
+            inner_volume = -signed_shell_volume(cavity, hybrid_nodes)
+            expected = pitch**3 * (len(core_cells[5]) + len(core_cells[7])/12)
+            require(math.isclose(inner_volume, expected, rel_tol=1e-8), "Pyramid cavity volume differs from its cell union.")
+            require(inner_volume < skin_volume, "No positive volume remains for the tet annulus.")
+        except PrepError as error:
+            attempt.update(status="core_rejected", reason=str(error))
+            continue
+        attempt.update(status="core_certified", core_voxels=len(cubes))
+        layers = [len({cube[axis] for cube in cubes}) for axis in range(3)]
+        metrics.update(frame=attempt["frame"], pitch=pitch, requested_pitch=target, phase=phase, strategy=strategy,
+                       core_layers=layers,
+                       axes=frame.axes if frame else ((1, 0, 0), (0, 1, 0), (0, 0, 1)),
+                       hex_volume_fraction=len(cubes)*pitch**3/skin_volume)
+        yield {"nodes": hybrid_nodes, "cells": core_cells, "cavity": cavity,
+               "metrics": metrics, "fallback_reason": None, "attempt_index": len(attempts) - 1}
 
 
-def fill_prepared_solid(gmsh, solid_skin, prepared, request):
-    """Fill previously certified fixed shells, retaining all existing audits."""
-    solid, mass, nodes, skin_by_face, shells, skin_volume = solid_skin
+def _rejection(attempts):
+    return " | ".join(row["reason"] for row in attempts if "reason" in row) or (
+        "No core pitch fits the source thickness, clearance and grid budget.")
+
+
+def prepare_solid(model, solid_skin, request):
+    """Certify exchangeable core(s) while the original Netgen CAD is loaded."""
+    nodes = solid_skin[2]
+    attempts = []
+    trials = _certified_cores(model, solid_skin, request, attempts)
+    primary = next(trials, None)
+    if primary is None:
+        reason = _rejection(attempts)
+        require(request["allow_tet_fallback"], reason)
+        primary = {"nodes": nodes, "cells": {}, "cavity": [], "metrics": {}, "fallback_reason": reason}
+    elif request.get("adaptive_core"):
+        # Netgen and Gmsh run in separate native processes. Certify one spare
+        # while OCC is available, storing only its generated interior nodes.
+        spare = next(trials, None)
+        if spare is not None:
+            spare["nodes"] = {i: p for i, p in spare["nodes"].items() if i not in nodes}
+            primary["alternate"] = spare
+    primary["attempts"] = attempts
+    return primary
+
+
+def _fill_cores(gmsh, solid_skin, candidates, attempts, request):
+    _, mass, nodes, skin_by_face, shells, skin_volume = solid_skin
     gmsh.option.setNumber("Mesh.Renumber", 0)
-    reason = prepared["fallback_reason"]
-    try:
-        outcome = _candidate(gmsh, prepared["nodes"], prepared["cells"],
-                             shells + ([prepared["cavity"]] if prepared["cavity"] else []),
-                             skin_by_face, request, skin_volume)
-    except PrepError as error:
-        # A failed pure-Tet fill cannot become a different, unverified fallback.
-        if not request["allow_tet_fallback"] or reason is not None:
-            raise
-        reason = str(error)
+    reason = None
+    external_triangles = sum(len(surface) for surface in shells)
+    for candidate in candidates:
+        # In a one- or two-layer core the fixed interior facets can greatly
+        # outnumber the outer PLC facets. Delaunay recovers these dense thin
+        # shells quickly; both backends still pass all fixed-boundary audits.
+        layers = candidate["metrics"].get("core_layers", ())
+        thin_annulus = (request.get("adaptive_core") and layers and min(layers) <= 2
+                        and len(candidate["cavity"]) > external_triangles)
+        algorithms = (1, 10) if thin_annulus else (10, 1)
+        try:
+            outcome = _candidate(gmsh, candidate["nodes"], candidate["cells"],
+                                 shells + [candidate["cavity"]], skin_by_face, request, skin_volume, algorithms)
+        except PrepError as error:
+            attempts[candidate["attempt_index"]].update(status="fill_rejected", reason=str(error))
+            continue
+        attempts[candidate["attempt_index"]].update(status="mixed_accepted", tet_algorithm=outcome[6])
+        metrics = candidate["metrics"]
+        break
+    else:
+        reason = _rejection(attempts)
+        require(request["allow_tet_fallback"], reason)
         outcome = _candidate(gmsh, nodes, {}, shells, skin_by_face, request, skin_volume)
+        metrics = {"core_voxels": 0, "hex_volume_fraction": 0.}
     final_nodes, cells, ids_by_type, paired, quality, volume, algorithm, improvement = outcome
     return {"nodes": sorted(final_nodes.items()), "cells": [[family, ids_by_type[family], data]
             for family, data in sorted(cells.items())], "skin_by_face": skin_by_face,
-            "quality": quality, "face_audit": paired, "core_audit": prepared["metrics"], "cad_volume": mass,
+            "quality": quality, "face_audit": paired, "core_audit": {**metrics, "attempts": attempts}, "cad_volume": mass,
             "faceted_volume": skin_volume, "mesh_volume": volume, "tet_algorithm": algorithm,
             "tet_optimization": improvement,
             "fallback_reason": reason, "backend_version": gmsh.__version__}
 
 
+def fill_prepared_solid(gmsh, solid_skin, prepared, request):
+    """Fill certified saved-boundary alternatives before an explicit pure-Tet fallback."""
+    # Older portable prepared checkpoints predate trial provenance.
+    attempts = prepared.get("attempts")
+    if attempts is None:
+        attempts = [{"frame": "world", "pitch": request["core_size"], "phase": None,
+                     "status": "core_certified"}]
+        if prepared["fallback_reason"]:
+            attempts[0].update(status="core_rejected", reason=prepared["fallback_reason"])
+    candidates = []
+    if prepared["fallback_reason"] is None:
+        candidates.append({**prepared, "attempt_index": prepared.get("attempt_index", 0)})
+        if "alternate" in prepared:
+            spare = prepared["alternate"]
+            candidates.append({**spare, "nodes": solid_skin[2] | spare["nodes"]})
+    return _fill_cores(gmsh, solid_skin, candidates, attempts, request)
+
+
 def mesh_solid(gmsh, solid_skin, request):
-    """Mesh one pretriangulated solid, leaving its discrete result model active."""
-    return fill_prepared_solid(gmsh, solid_skin,
-                               prepare_solid(gmsh.model, solid_skin, request), request)
+    """Certify and fill one trial at a time while the original CAD is available."""
+    attempts = []
+    original = gmsh.model.getCurrent()
+    def candidates():
+        for trial in _certified_cores(gmsh.model, solid_skin, request, attempts):
+            yield trial
+            gmsh.model.setCurrent(original)
+    return _fill_cores(gmsh, solid_skin, candidates(), attempts, request)
 
 
 def main():
@@ -456,7 +530,7 @@ def main():
             result = run(source, folder, request)
         result = {"ok": True, **result}
     except Exception as error:
-        result = {"ok": False, "error": str(error)}
+        result = {"ok": False, "error": str(error), "error_code": getattr(error, "code", "hybrid_hex_core")}
     (folder / "report.json").write_text(json.dumps(result, allow_nan=False), encoding="utf-8")
     return 0 if result["ok"] else 1
 

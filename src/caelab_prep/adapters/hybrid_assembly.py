@@ -108,8 +108,11 @@ def generate_assembly(request):
                          "source_face_tags": sorted(abs(face) for dim, face in
                              model.getBoundary([(3, tag)], oriented=False))}
                     for _, tag in model.getEntities(3)}
+        from .hybrid_cad_ownership import certify_boundary_aliases
+        source_aliases = certify_boundary_aliases(gmsh, model.getEntities(3), request.get("adaptive_core", False))
         preparation, closures = _prepare_interfaces(gmsh, policy, source.suffix.lower())
         preparation["interface_policy"] = policy
+        preparation["source_boundary_aliases"] = source_aliases
         preparation["independent_is_preflight_only"] = policy == "independent"
         for mapping in preparation["source_volume_map"]:
             mapping.update(original[mapping["source_backend_tag"]])
