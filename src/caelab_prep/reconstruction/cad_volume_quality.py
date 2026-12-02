@@ -127,6 +127,7 @@ def improve_volume_mesh(mesh, topology, reference, uv_rows, parameters, *, pendi
         # a failed job. A successfully optimized candidate still uses the
         # regular per-body quality, boundary and volume assessment below.
         pending.run_pending()
+    candidate = None
     try:
         if pending is None:
             mesh.OptimizeVolumeMesh(MeshingParameters(**parameters, optimize3d='ms', optsteps3d=3))
@@ -142,6 +143,10 @@ def improve_volume_mesh(mesh, topology, reference, uv_rows, parameters, *, pendi
             }
         _assess_candidate(reference, candidate, previous, report['candidate'])
     except Exception as exc:
+        if pending is not None and (candidate is None or not isinstance(exc, ValueError)):
+            # A failed native result read or unexpected worker error cannot be
+            # presented as a successful recovery of the original candidate.
+            raise
         report.update(status='retained_original', reason=str(exc), seconds=time.monotonic() - started)
         return reference, uv_rows, report
     # Retain original surface ordering, winding, UVs, edge seeds and CAD owners.

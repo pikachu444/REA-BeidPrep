@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "status": "passed",
+  "test": "tests/reconstruction/test_cad_optimizer_recovery.py",
+  "mesher_lock": "scripts/reconstruction/netgen-edge-parameters/source-lock.json",
+  "runtime": {
+    "platform": "linux",
+    "machine": "x86_64",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "loaded_runtime_libraries_sha256": {
+      "libngcore.so": "1ac60b21ab2262b894d7c305f3d445045ae066ee70fc045b3026ab6c5fe1318b",
+      "libnglib.so": "b5ed78750d61f5f698e1ad70bf7e3b3bc41cfdc6a4e255fe6c23c7d1937f9db0",
+      "libngpy.so": "370a4f694a86d5bb76aa85916a2ee34aad31f32436edefafdee2beea363bb3ab",
+      "pyngcore.cpython-312-x86_64-linux-gnu.so": "b693faa677c68f14a7ba26399a280b731fe630a0d964f7b7b7c2e9e05c75a1e5"
+    }
+  },
+  "recipe": {
+    "nthreads": 1,
+    "only3D_domain_nr": 0,
+    "opterrpow": 2.0,
+    "optimize3d": "ms",
+    "optsteps3d": 3,
+    "parallel_meshing": true
+  },
+  "user_workflow": [
+    "continuous CAD generation",
+    "generate and pause before the optimizer",
+    "move checkpoint and remove original CAD",
+    "cancel isolated worker after the real native call returns",
+    "retry in a new worker",
+    "compare native candidate and published arrays",
+    "adopt all regions",
+    "Undo",
+    "Redo",
+    "save and reopen project"
+  ],
+  "cases": [
+    {
+      "model": "rounded L bracket",
+      "size": 1.0,
+      "nodes": 5412,
+      "adopted_tets": 15694,
+      "quality_before": {
+        "0": {
+          "tetrahedra": 15698,
+          "below_threshold": 12,
+          "minimum_quality": 0.1259049526793213,
+          "deficit": 0.3491544710453013,
+          "volume": 4263.95879171544
+        }
+      },
+      "quality_candidate": {
+        "0": {
+          "tetrahedra": 15694,
+          "below_threshold": 11,
+          "minimum_quality": 0.1259049526793213,
+          "deficit": 0.324212213829547,
+          "volume": 4263.958791715442
+        }
+      },
+      "quality_decision": "improved",
+      "original_source_removed": true,
+      "interrupted_after_native_return": true,
+      "pending_unchanged": true,
+      "native_candidate_arrays_equal": [
+        "body_ids",
+        "boundary_edge_ids",
+        "boundary_edges",
+        "face_ids",
+        "points",
+        "quad_face_ids",
+        "quads",
+        "tetrahedra",
+        "triangles"
+      ],
+      "published_arrays_equal": [
+        "points",
+        "triangles",
+        "face_ids",
+        "quads",
+        "quad_face_ids",
+        "tetrahedra",
+        "body_ids",
+        "boundary_edges",
+        "boundary_edge_ids",
+        "triangle_thickness",
+        "quad_thickness"
+      ],
+      "reopened_tets": 15694,
+      "phase_times_seconds": {
+        "continuous_native_pass": 0.5270234039999195,
+        "resumed_native_pass": 1.1636828499999865,
+        "continuous_worker": 3.2423148349998883,
+        "resumed_worker": 2.127748268000232
+      },
+      "source_sha256": "48d59575dd900a7c6a4f175c8eb53c7fe899b0d2ffbe3d366c4fcd4cc7941bfe",
+      "checkpoint_bytes": 2709902,
+      "checkpoint_sha256": "b96436ab558733804f74c03a617cd2ac31229e615e8cd44d2001f96a5cd67dd3",
+      "checkpoint_phase": "before_call",
+      "native_state_info": {
+        "domains": 1,
+        "geometry_type": 12,
+        "global_h": 1.0,
+        "local_h_slots": [
+          0
+        ],
+        "locked_points": [],
+        "max_h_domain": [
+          1.0
+        ],
+        "minimal_h": 0.0,
+        "points": 5412,
+        "schema": 1,
+        "surface_elements": 10738,
+        "task_threads": 1,
+        "volume_elements": 15698
+      },
+      "options": {
+        "size": 1.0,
+        "dimension": 3,
+        "grading": 0.3,
+        "curvature_safety": 2.0,
+        "segments_per_edge": 1.0,
+        "threads": 1,
+        "face_sizes": {},
+        "brep_unit": "mm",
+        "face_ids": null,
+        "edge_seeds": {},
+        "surface_mode": "tri-only",
+        "structured": false,
+        "thickness_field": null
+      }
+    },
+    {
+      "model": "rounded L bracket",
+      "size": 2.0,
+      "nodes": 1371,
+      "adopted_tets": 3785,
+      "quality_before": {
+        "0": {
+          "tetrahedra": 3785,
+          "below_threshold": 1,
+          "minimum_quality": 0.18065456264969307,
+          "deficit": 0.019345437350306943,
+          "volume": 4263.512267176002
+        }
+      },
+      "quality_candidate": {
+        "0": {
+          "tetrahedra": 3784,
+          "below_threshold": 1,
+          "minimum_quality": 0.18065456264969307,
+          "deficit": 0.019345437350306943,
+          "volume": 4263.512267176002
+        }
+      },
+      "quality_decision": "retained_original",
+      "original_source_removed": true,
+      "interrupted_after_native_return": true,
+      "pending_unchanged": true,
+      "native_candidate_arrays_equal": [
+        "body_ids",
+        "boundary_edge_ids",
+        "boundary_edges",
+        "face_ids",
+        "points",
+        "quad_face_ids",
+        "quads",
+        "tetrahedra",
+        "triangles"
+      ],
+      "published_arrays_equal": [
+        "points",
+        "triangles",
+        "face_ids",
+        "quads",
+        "quad_face_ids",
+        "tetrahedra",
+        "body_ids",
+        "boundary_edges",
+        "boundary_edge_ids",
+        "triangle_thickness",
+        "quad_thickness"
+      ],
+      "reopened_tets": 3785,
+      "phase_times_seconds": {
+        "continuous_native_pass": 0.12865845499982242,
+        "resumed_native_pass": 0.29174162300023454,
+        "continuous_worker": 1.119192249000207,
+        "resumed_worker": 0.7917536840000139
+      },
+      "source_sha256": "48d59575dd900a7c6a4f175c8eb53c7fe899b0d2ffbe3d366c4fcd4cc7941bfe",
+      "checkpoint_bytes": 861401,
+      "checkpoint_sha256": "786bd294ec8b4e034f4896a7bf489e1c3fb7aa1e7d8f8788108dd3207c37bd95",
+      "checkpoint_phase": "before_call",
+      "native_state_info": {
+        "domains": 1,
+        "geometry_type": 12,
+        "global_h": 2.0,
+        "local_h_slots": [
+          0
+        ],
+        "locked_points": [],
+        "max_h_domain": [
+          2.0
+        ],
+        "minimal_h": 0.0,
+        "points": 1371,
+        "schema": 1,
+        "surface_elements": 2728,
+        "task_threads": 1,
+        "volume_elements": 3785
+      },
+      "options": {
+        "size": 2.0,
+        "dimension": 3,
+        "grading": 0.3,
+        "curvature_safety": 2.0,
+        "segments_per_edge": 1.0,
+        "threads": 1,
+        "face_sizes": {},
+        "brep_unit": "mm",
+        "face_ids": null,
+        "edge_seeds": {},
+        "surface_mode": "tri-only",
+        "structured": false,
+        "thickness_field": null
+      }
+    },
+    {
+      "model": "v6-engine-block.step",
+      "size": 12.5,
+      "nodes": 43124,
+      "adopted_tets": 165356,
+      "quality_before": {
+        "0": {
+          "tetrahedra": 165356,
+          "below_threshold": 204,
+          "minimum_quality": 0.029113764173420875,
+          "deficit": 5.533663374734008,
+          "volume": 14485325.590963047
+        }
+      },
+      "quality_candidate": {
+        "0": {
+          "tetrahedra": 164874,
+          "below_threshold": 175,
+          "minimum_quality": 0.029112466440126394,
+          "deficit": 5.070995063914514,
+          "volume": 14485325.590963049
+        }
+      },
+      "quality_decision": "retained_original",
+      "original_source_removed": true,
+      "interrupted_after_native_return": true,
+      "pending_unchanged": true,
+      "native_candidate_arrays_equal": [
+        "body_ids",
+        "boundary_edge_ids",
+        "boundary_edges",
+        "face_ids",
+        "points",
+        "quad_face_ids",
+        "quads",
+        "tetrahedra",
+        "triangles"
+      ],
+      "published_arrays_equal": [
+        "points",
+        "triangles",
+        "face_ids",
+        "quads",
+        "quad_face_ids",
+        "tetrahedra",
+        "body_ids",
+        "boundary_edges",
+        "boundary_edge_ids",
+        "triangle_thickness",
+        "quad_thickness"
+      ],
+      "reopened_tets": 165356,
+      "phase_times_seconds": {
+        "continuous_native_pass": 5.398300106000079,
+        "resumed_native_pass": 8.547643931000039,
+        "continuous_worker": 45.513698360000035,
+        "resumed_worker": 15.611089915999855
+      },
+      "source_sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+      "checkpoint_bytes": 26992694,
+      "checkpoint_sha256": "460551e69720f1ad104097b3a4c5f8e94e018c6fddfe7e571cdba68aa2873940",
+      "checkpoint_phase": "before_call",
+      "native_state_info": {
+        "domains": 1,
+        "geometry_type": 12,
+        "global_h": 12.5,
+        "local_h_slots": [
+          0
+        ],
+        "locked_points": [],
+        "max_h_domain": [
+          12.5
+        ],
+        "minimal_h": 0.0,
+        "points": 43124,
+        "schema": 1,
+        "surface_elements": 63428,
+        "task_threads": 1,
+        "volume_elements": 165356
+      },
+      "options": {
+        "size": 12.5,
+        "dimension": 3,
+        "grading": 0.3,
+        "curvature_safety": 2.0,
+        "segments_per_edge": 1.0,
+        "threads": 1,
+        "face_sizes": {},
+        "brep_unit": "mm",
+        "face_ids": null,
+        "edge_seeds": {},
+        "surface_mode": "tri-only",
+        "structured": false,
+        "thickness_field": null
+      }
+    }
+  ]
+}

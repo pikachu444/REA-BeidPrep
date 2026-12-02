@@ -89,6 +89,21 @@ def test_rejected_native_candidate_returns_original_arrays_and_uv(monkeypatch):
     assert len(calls) == 1 and calls[0]['optimize3d'] == 'ms' and calls[0]['optsteps3d'] == 3
 
 
+def test_unreadable_native_result_fails_the_recovery(monkeypatch):
+    from caelab_prep.reconstruction import cad_mesh_pipeline
+    monkeypatch.setitem(sys.modules, 'netgen.meshing', SimpleNamespace(MeshingParameters=dict))
+    calls = []
+    pending = SimpleNamespace(run_pending=lambda: calls.append('native'))
+
+    def unreadable(*args):
+        raise ValueError('Cannot read native result arrays.')
+
+    monkeypatch.setattr(cad_mesh_pipeline, 'read_netgen_mesh', unreadable)
+    with pytest.raises(ValueError, match='Cannot read native result arrays'):
+        improve_volume_mesh(None, None, star_mesh(), None, {}, pending=pending)
+    assert calls == ['native']
+
+
 def test_native_optimizer_retains_original_local_size_field_and_surface(tmp_path):
     from caelab_prep.reconstruction.geometry_runtime import load_configuration, netgen_runtime
     if not (os.environ.get('CAELAB_NETGEN_ROOT') or os.environ.get('CAELAB_NETGEN_PYTHON')
