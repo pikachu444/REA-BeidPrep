@@ -189,7 +189,8 @@ class CadMeshJob:
                 str(folder),
             ]
             elapsed = self._execute(command, environment, folder / "worker.log", cancel)
-            if optimizer_checkpoint and optimizer_checkpoint["action"] == "pause":
+            if (optimizer_checkpoint and optimizer_checkpoint["action"] == "pause"
+                    and Path(optimizer_checkpoint["file"]).is_file()):
                 self._check_cancelled(cancel)
                 self.request.check_source("The CAD source changed while preparing the optimizer checkpoint.")
                 return

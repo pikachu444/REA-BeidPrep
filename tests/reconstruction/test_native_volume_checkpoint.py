@@ -93,6 +93,19 @@ def test_completed_checkpoint_cannot_repeat_call(tmp_path, compatible):
         restored.run_pending()
 
 
+@pytest.mark.parametrize('expectation', [
+    {'expected_phase': 'after_call'},
+    {'expected_provenance': {'source_sha256': 'different CAD source'}},
+])
+def test_mismatched_cad_job_cannot_decode_native_state(tmp_path, compatible, expectation):
+    path = tmp_path / 'pending.ngopt'
+    checkpoint.save_volume_checkpoint(path, NativeMesh(), provenance={'source_sha256': 'original CAD'})
+    before = NativeMesh.decoded
+    with pytest.raises(checkpoint.OptimizerCheckpointError):
+        checkpoint.load_volume_checkpoint(path, **expectation)
+    assert NativeMesh.decoded == before
+
+
 def test_legacy_runtime_is_not_claimed_as_exact_checkpoint(monkeypatch):
     from types import SimpleNamespace
     import sys

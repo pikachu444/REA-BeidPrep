@@ -10,7 +10,18 @@ import numpy as np
 import pytest
 
 
-def test_ui_recovers_interrupted_tet_call_and_adopts_exact_arrays(tmp_path, monkeypatch, qt_widgets):
+_BRACKET = (Path(__file__).resolve().parents[2] /
+            "docs/mesher-evidence/2026-11-02/midsurface/results/rounded_L/source.brep")
+_CASES = [pytest.param(_BRACKET, 2., False, id="retained-bracket"),
+          pytest.param(_BRACKET, 1., True, id="improved-bracket")]
+if os.environ.get("BEIDPREP_TET_RECOVERY_SOURCE"):
+    _CASES.append(pytest.param(Path(os.environ["BEIDPREP_TET_RECOVERY_SOURCE"]),
+                               float(os.environ["BEIDPREP_TET_RECOVERY_SIZE"]), None, id="external-cad"))
+
+
+@pytest.mark.parametrize("cad_source,size,expected_acceptance", _CASES)
+def test_ui_recovers_interrupted_tet_call_and_adopts_exact_arrays(
+        tmp_path, monkeypatch, qt_widgets, cad_source, size, expected_acceptance):
     from PySide6.QtTest import QTest
     from PySide6.QtWidgets import QFileDialog
     from caelab_prep.application import PrepSession
@@ -26,16 +37,16 @@ def test_ui_recovers_interrupted_tet_call_and_adopts_exact_arrays(tmp_path, monk
     monkeypatch.setenv("CAELAB_NETGEN_ROOT", runtime)
     monkeypatch.setenv("OPENBLAS_NUM_THREADS", "1")
     monkeypatch.setenv("OMP_NUM_THREADS", "1")
-    root = Path(__file__).resolve().parents[2]
-    source = tmp_path / "rounded-bracket.brep"
-    shutil.copyfile(root / "docs/mesher-evidence/2026-11-02/midsurface/results/rounded_L/source.brep", source)
+    monkeypatch.setenv("BEIDPREP_TET_OPTIMIZER_AUDIT", "1")
+    source = tmp_path / ("original" + cad_source.suffix)
+    shutil.copyfile(cad_source, source)
     host = host_window(3)
     dialog = CadMeshingDialog(host, source=source, enable_preview=False)
     dialog.show()
     dialog.dimension.setCurrentIndex(dialog.dimension.findData(3))
-    dialog.size.setValue(2.)
+    dialog.size.setValue(size)
 
-    def until(predicate, seconds=90):
+    def until(predicate, seconds=240):
         end = time.monotonic() + seconds
         while not predicate() and time.monotonic() < end:
             QTest.qWait(20)
@@ -47,7 +58,9 @@ def test_ui_recovers_interrupted_tet_call_and_adopts_exact_arrays(tmp_path, monk
     original = dialog.mesh
     assert original is not None, dialog.status.text()
     baseline = original.report["volume_optimization"]
-    assert baseline["native_call_completed"] and baseline["before"]["0"]["below_threshold"] > 0
+    assert baseline["native_call_completed"] and any(b["below_threshold"] for b in baseline["before"].values())
+    if expected_acceptance is not None:
+        assert baseline["accepted"] == expected_acceptance, baseline
     assert set(baseline["candidate_array_sha256"]) >= {"points", "tetrahedra", "triangles", "body_ids"}
     doc_before = host.session.document.tokens()
 
@@ -110,8 +123,17 @@ def test_ui_recovers_interrupted_tet_call_and_adopts_exact_arrays(tmp_path, monk
         assert resumed_quality[key] == baseline[key], key
     for key in ARRAYS:
         np.testing.assert_array_equal(getattr(original, key), getattr(resumed, key))
-    assert dialog.source.text() == str(bundle / "source.brep")
+    assert dialog.source.text() == str(bundle / ("source" + cad_source.suffix))
     assert dialog.adopt_button.isEnabled()
+    directory = os.environ.get("BEIDPREP_TET_RECOVERY_EVIDENCE")
+    if directory:
+        destination = Path(directory)
+        destination.mkdir(parents=True, exist_ok=True)
+        name = "bracket" if cad_source == _BRACKET else cad_source.stem
+        stem = f"cad-tet-resume-{name}-{size:g}"
+        dialog.controls_scroll.ensureWidgetVisible(dialog.resume_optimizer)
+        qt_widgets.processEvents()
+        assert dialog.grab().save(str(destination / (stem + ".png")))
     dialog.adopt_button.click()
     count = len(resumed.tetrahedra)
     assert host.session.describe()["element_count"] == count
@@ -124,10 +146,8 @@ def test_ui_recovers_interrupted_tet_call_and_adopts_exact_arrays(tmp_path, monk
     reopened.open_project(project)
     assert reopened.describe()["element_count"] == count
 
-    if directory := os.environ.get("BEIDPREP_TET_RECOVERY_EVIDENCE"):
-        destination = Path(directory)
-        destination.mkdir(parents=True, exist_ok=True)
-        record = {"model": "rounded L bracket", "size": 2.,
+    if directory:
+        record = {"model": "rounded L bracket" if cad_source == _BRACKET else cad_source.name, "size": size,
                   "nodes": len(resumed.points), "adopted_tets": count,
                   "quality_before": baseline["before"], "quality_candidate": baseline["candidate"],
                   "quality_decision": baseline["status"], "original_source_removed": True,
@@ -138,5 +158,22 @@ def test_ui_recovers_interrupted_tet_call_and_adopts_exact_arrays(tmp_path, monk
                                           "resumed_native_pass": resumed_quality["seconds"],
                                           "continuous_worker": original.report["elapsed_seconds"],
                                           "resumed_worker": resumed.report["elapsed_seconds"]}}
-        (destination / "cad-tet-resume.json").write_text(json.dumps(record, indent=2), encoding="utf8")
+        (destination / (stem + ".json")).write_text(json.dumps(record, indent=2), encoding="utf8")
     dialog.close()
+
+
+def test_healthy_tet_needs_no_pause_and_is_ready_for_adoption(tmp_path, monkeypatch):
+    from caelab_prep.reconstruction.cad_mesh_archive import CadMeshArchive
+    from caelab_prep.reconstruction.cad_optimizer_recovery import CadOptimizerRecovery
+
+    runtime = os.environ.get("BEIDPREP_NETGEN_CHECKPOINT_ROOT")
+    if not runtime:
+        pytest.skip("Requires the locked Netgen optimizer build.")
+    monkeypatch.setenv("CAELAB_NETGEN_ROOT", runtime)
+    source = (Path(__file__).resolve().parents[2] /
+              "docs/research/beidprep-rea-20261130/netgen-lab/inputs/box.step")
+    result = CadOptimizerRecovery.prepare(source, {"size": 2., "dimension": 3}, tmp_path)
+    assert isinstance(result, CadMeshArchive)
+    assert len(result.mesh.tetrahedra) > 0
+    assert result.mesh.report["volume_optimization"]["status"] == "not_needed"
+    assert list(tmp_path.iterdir()) == []

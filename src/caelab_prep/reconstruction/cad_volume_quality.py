@@ -8,6 +8,7 @@ solver admission rule.
 from __future__ import annotations
 
 import hashlib
+import os
 import time
 import numpy as np
 
@@ -134,10 +135,11 @@ def improve_volume_mesh(mesh, topology, reference, uv_rows, parameters, *, pendi
         report['candidate'] = _metrics(candidate)
         # Retain a compact record of what the native call actually returned,
         # including when the quality decision selects the original arrays.
-        report['candidate_array_sha256'] = {
-            name: hashlib.sha256(np.ascontiguousarray(values).ravel()).hexdigest()
-            for name, values in candidate.items()
-        }
+        if os.environ.get('BEIDPREP_TET_OPTIMIZER_AUDIT') == '1':
+            report['candidate_array_sha256'] = {
+                name: hashlib.sha256(np.ascontiguousarray(values).ravel()).hexdigest()
+                for name, values in candidate.items()
+            }
         _assess_candidate(reference, candidate, previous, report['candidate'])
     except Exception as exc:
         report.update(status='retained_original', reason=str(exc), seconds=time.monotonic() - started)

@@ -5,10 +5,25 @@ LocalH와 다릅니다. 그 상태에서 얻은 최적화 개선을 원래 계�
 취급할 수 없습니다. 새 저장 경로는 native Mesh와 **실제 원래 크기장**을 함께
 보존합니다. 기존 CAD 메시 결과 패키지와 별도의 `.ngopt` 파일입니다.
 
-현재는 Linux의 직렬 선형 Tet4 `ms` 최적화 **호출 경계**를 구현한 경로입니다.
-GUI 자동 체크포인트, 실행 중인 C++ 스택/반복 내부 복원, Windows/MPI/고차 요소
-재개를 구현했다는 뜻은 아닙니다. 큰 브러시 모델을 새로 메싱하거나 최적화하지
-않았습니다. 기존 원시 결과와 런타임은 변경하지 않았습니다.
+Linux 앱의 CAD 메시 창에서 직렬 선형 Tet4의 추가 품질 최적화 `ms` **호출 직전**에
+일시정지할 수 있습니다. 같은 CPU·런타임으로 다시 열면 원래 크기장과 고정점을 복원해
+해당 호출을 처음부터 한 번 실행합니다.
+
+## 앱에서 멈추고 다시 열기
+
+1. **CAD analysis mesh** 창에서 원형 CAD, **Solid tetrahedra**, 메시 크기와 **Mesher threads = 1**을 선택합니다.
+2. **Generate Tet mesh and pause before optimization…**을 누르고 복구 폴더를 저장할 위치를 고릅니다. 추가 품질 개선이 필요한 경우 작업이 멈추고 원본 CAD·메시 설정·실제 native 상태를 담은 폴더가 만들어집니다. 품질 경고 요소가 없는 모델은 생성한 메시를 바로 채택할 수 있습니다.
+3. 창이나 앱을 닫은 후 **Resume Tet optimization…**에서 그 폴더의 `tet-optimizer.json`을 선택합니다. 본인이 만든 신뢰할 수 있는 복구 폴더를 사용합니다. 원래 CAD를 옮긴 경우에도 폴더 안의 사본과 기록한 설정으로 재개됩니다.
+4. 모든 바디에서 품질·체적·CAD 경계 보존을 검사한 뒤 후보가 표시됩니다. **Adopt all regions**로 모델에 반영하거나 **Save mesh and source…**로 최종 메시를 저장합니다. 재개 도중 취소하면 같은 복구 폴더에서 다시 시작할 수 있습니다.
+
+둥근 L 브래킷에서는 실제 Qt 화면에서 재개한 worker를 native 호출 직후 취소한 뒤 새 worker로 다시 열었습니다. 연속 실행과 재개한 실행에서 native 후보 9개 배열과 최종 후보 11개 배열이 모두 같았고, 모델 채택·Undo/Redo·프로젝트 저장·재열기를 확인했습니다.
+
+| 목표 크기 | 최적화 전 Tet | native 후보 Tet | 품질 0.2 미만 요소 | 실제 채택 |
+|---:|---:|---:|---:|---|
+| 1 mm | 15,698 | 15,694 | 12 → 11 | 개선된 15,694 Tet |
+| 2 mm | 3,785 | 3,784 | 1 → 1 | 원래 3,785 Tet |
+
+이 복구 지점은 CAD 가져오기와 초기 Tet 생성 이후에 만들어집니다. Windows·MPI·고차 요소와 진행 중인 C++ 반복 내부에서의 재개는 지원 범위 밖입니다.
 
 | 보존 상태 | 처리 |
 |---|---|
@@ -66,6 +81,12 @@ save_volume_checkpoint("complete.ngopt", state.mesh, state.recipe,
 고정 내부점이 있는 native mesh를 저장하고 새 프로세스에서 동일한 호출을
 실행해 배열 전체와 크기 질의를 비교합니다. 원 native 실행과 새 프로세스 결과를
 별도 NPZ로 보존합니다. 실행 결과는 아래 표에 기록했습니다.
+
+실제 Qt 중단·재개 회귀는 `tests/reconstruction/test_cad_optimizer_recovery.py`입니다.
+고정 Netgen 빌드 위치를 `BEIDPREP_NETGEN_CHECKPOINT_ROOT`에 지정합니다.
+옵션 `BEIDPREP_TET_RECOVERY_EVIDENCE`로 화면과 측정 JSON을 보관할 수 있습니다.
+임의의 원형 CAD는 `BEIDPREP_TET_RECOVERY_SOURCE`와 `BEIDPREP_TET_RECOVERY_SIZE`를 지정해
+동일한 검증을 실행합니다. 원시 후보 배열 대조용 `BEIDPREP_TET_OPTIMIZER_AUDIT`는 기본 꺼짐입니다.
 
 ## 상태 범위의 소스 근거
 

@@ -32,18 +32,21 @@ class CadOptimizerRecovery:
 
     @classmethod
     def prepare(cls, source, options, parent, *, cancel=None):
+        """Return a pause point, or the ready candidate when no quality call is due."""
         request, options = cls._request(source, options)
         parent = Path(parent).expanduser().resolve(strict=True)
         with tempfile.TemporaryDirectory(prefix=".cad-tet-optimizer-", dir=parent) as temporary:
             staged = Path(temporary) / "checkpoint"
             staged.mkdir()
+            state = staged / "pending.ngopt"
+            controls = {"action": "pause", "file": str(state), "original_source": str(request.source)}
+            mesh = CadMeshJob(request).run(cancel=cancel, optimizer_checkpoint=controls)
+            if mesh is not None:
+                return CadMeshArchive(mesh, options)
             snapshot = staged / ("source" + request.suffix)
             shutil.copyfile(request.source, snapshot)
             if source_digest(snapshot) != request.source_hash:
                 raise ValueError("The source changed while preparing the Tet optimizer checkpoint.")
-            state = staged / "pending.ngopt"
-            controls = {"action": "pause", "file": str(state), "original_source": str(request.source)}
-            CadMeshJob(request).run(cancel=cancel, optimizer_checkpoint=controls)
             record = {"format": "caelab-cad-tet-optimizer/1", "source": snapshot.name,
                       "source_sha256": request.source_hash, "source_original_path": str(request.source),
                       "options": options, "state_sha256": source_digest(state)}

@@ -240,9 +240,8 @@ def _worker(folder):
                       "original_source": checkpoint["original_source"],
                       "settings": {key: value for key, value in request.items() if key != "path"}}
         if checkpoint["action"] == "resume":
-            pending = load_volume_checkpoint(checkpoint["file"], expected_recipe=VolumeOptimizerRecipe())
-            if pending.phase != "before_call" or pending.provenance != provenance:
-                raise ValueError("The pending optimizer call does not match the original CAD and meshing settings.")
+            pending = load_volume_checkpoint(checkpoint["file"], expected_recipe=VolumeOptimizerRecipe(),
+                                             expected_phase="before_call", expected_provenance=provenance)
         else:
             # Check the chosen native runtime before starting an expensive CAD generation.
             runtime_binding()
@@ -277,10 +276,9 @@ def _worker(folder):
         from caelab_prep.reconstruction.cad_volume_quality import _metrics, improve_volume_mesh
 
         if checkpoint is not None and checkpoint["action"] == "pause":
-            if not any(body["below_threshold"] for body in _metrics(reference).values()):
-                raise ValueError("The generated Tet mesh needs no additional quality pass. Use Generate analysis mesh.")
-            save_volume_checkpoint(checkpoint["file"], generated, provenance=provenance)
-            return
+            if any(body["below_threshold"] for body in _metrics(reference).values()):
+                save_volume_checkpoint(checkpoint["file"], generated, provenance=provenance)
+                return
 
         reference, uv_rows, volume_optimization = improve_volume_mesh(
             generated, topology, reference, uv_rows, parameters, pending=pending)

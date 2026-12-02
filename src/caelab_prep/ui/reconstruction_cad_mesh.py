@@ -54,6 +54,7 @@ class _ArchiveTask(QRunnable):
             else:
                 result=(CadOptimizerRecovery.resume(self.path,cancel=self.cancel)
                         if self.operation=='resume' else CadMeshArchive.load(self.path,cancel=self.cancel))
+            if isinstance(result,CadMeshArchive):
                 from ..reconstruction.cad_mesh_quality import inspect_cad_surface_quality
                 self.quality_summary=inspect_cad_surface_quality(result.mesh,cancel=self.cancel)
             self.signals.finished.emit(result,None)
@@ -555,7 +556,7 @@ class CadMeshingDialog(NativeDialog):
         if isinstance(task,_ArchiveTask) and task.operation=='save':
             self.status.setText(f'Saved CAD mesh package: {result}');self._buttons()
             self._set_generation_state('candidate' if self.mesh is not None else 'idle');return
-        if isinstance(task,_ArchiveTask) and task.operation=='pause':
+        if isinstance(task,_ArchiveTask) and task.operation=='pause' and isinstance(result,Path):
             self.status.setText(f'Tet optimization paused. Resume using {result}');self._buttons()
             self._set_generation_state('candidate' if self.mesh is not None else 'paused');return
         loading=isinstance(task,_ArchiveTask)

@@ -158,7 +158,7 @@ class LoadedVolumeCheckpoint:
         return self.mesh
 
 
-def load_volume_checkpoint(path, *, expected_recipe=None):
+def load_volume_checkpoint(path, *, expected_recipe=None, expected_phase=None, expected_provenance=None):
     """Verify framing, SHA256, recipe and exact runtime BEFORE native decoding."""
     binding = runtime_binding()
     try:
@@ -180,6 +180,10 @@ def load_volume_checkpoint(path, *, expected_recipe=None):
                 raise OptimizerCheckpointError('Optimizer recipe differs from the pending call.')
             if not isinstance(manifest['call_id'], str) or not manifest['call_id'] or not isinstance(manifest['provenance'], dict):
                 raise OptimizerCheckpointError('Invalid optimizer call identity/provenance.')
+            if expected_phase is not None and manifest['phase'] != expected_phase:
+                raise OptimizerCheckpointError('Checkpoint phase does not match the requested optimizer call.')
+            if expected_provenance is not None and manifest['provenance'] != expected_provenance:
+                raise OptimizerCheckpointError('The optimizer state does not match the original CAD and meshing settings.')
             info = archive.getinfo('state.bin')
             if not 0 < info.file_size <= _MAX_STATE_BYTES or info.file_size != manifest['state']['bytes']:
                 raise OptimizerCheckpointError('Invalid optimizer state length.')
