@@ -4,7 +4,7 @@ from math import floor, sqrt
 
 import numpy as np
 
-from .hybrid_hex_core_geometry import MAX_GRID_VOXELS, add, dot, sub
+from .hybrid_hex_core_geometry import add, dot, sub
 
 
 @dataclass(frozen=True)
@@ -104,12 +104,14 @@ def lattice(bounds, pitch, clearance, phase=0.):
 
 def core_trials(nodes, faces, volume, pitch, margin, tolerance):
     frames, area = _frames(nodes, faces)
-    widths = lambda f: np.subtract(f.bounds[3:], f.bounds[:3])
+    def widths(frame):
+        return np.subtract(frame.bounds[3:], frame.bounds[:3])
     # A compact enclosing box favors the physical axes of slender parts. The
     # fourth-power surface-normal alignment also distinguishes cubic stock and
     # avoids arbitrary PCA axes for repeated eigenvalues.
     min_box = min(float(np.prod(widths(f))) for f in frames)
-    rank = lambda f: f.alignment * (min_box / float(np.prod(widths(f)))) ** (1/3)
+    def rank(frame):
+        return frame.alignment * (min_box / float(np.prod(widths(frame)))) ** (1/3)
     frames = sorted(frames, key=rank, reverse=True)
     best = frames[0]
     free_width = min(widths(best)) - 2 * (margin + tolerance)
@@ -117,18 +119,14 @@ def core_trials(nodes, faces, volume, pitch, margin, tolerance):
     # Perturbing the pitch moves interior layers away from sliver-producing
     # intersections. If the requested pitch cannot fit, size from thickness.
     wall_pitch = min(smaller, (2*volume/area - 2*(margin+tolerance)) / sqrt(3))
-    specs = [(best, pitch, 0.), (best, smaller, 0.)]
+    specs = [(best, pitch, 0., "requested"), (best, smaller, 0., "span-limited")]
     if wall_pitch < .9*smaller:
-        specs.append((best, wall_pitch, 0.))
+        specs.append((best, wall_pitch, 0., "volume-to-surface"))
     world = next(f for f in frames if f.name == 'world')
-    specs.extend([(world, pitch, None), (best, wall_pitch, .375)])
+    specs.extend([(world, pitch, None, "fixed-world"), (best, wall_pitch, .375, "offset-layers")])
     seen = set()
-    for frame, size, phase in specs:
+    for frame, size, phase, strategy in specs:
         if size < 100*tolerance or (frame, size, phase) in seen:
             continue
         seen.add((frame, size, phase))
-        if phase is not None:
-            _, counts = lattice(frame.bounds, size, sqrt(3)*size/2 + margin + tolerance, phase)
-            if min(counts) < 1 or np.prod(counts, dtype=object) > MAX_GRID_VOXELS:
-                continue
-        yield frame, float(size), phase
+        yield frame, float(size), phase, strategy

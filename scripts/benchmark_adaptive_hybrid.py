@@ -4,6 +4,7 @@ Run with the cad and dev extras, e.g. PYTHONPATH=src python
 scripts/benchmark_adaptive_hybrid.py --output /tmp/hybrid source1.step source2.step.
 """
 import argparse
+from collections import Counter
 import hashlib
 import json
 import math
@@ -57,7 +58,8 @@ def measure(source, output, adaptive, options):
                       minimum_tet_sicn=quality['tet4']['minimum_sicn'], core=candidate.core_audit,
                       external_triangles=candidate.face_audit['external_triangle_faces'],
                       cad_relative_volume_error=abs(candidate.cad_volume-candidate.mesh_volume)/candidate.cad_volume,
-                      sdk_reopened=report['sdk_reopen_verified'])
+                      source_alias_count=dict(Counter(a['dimension'] for a in report.get('source_boundary_aliases', []))),
+                      tet_algorithm=report['tet_algorithm'], sdk_reopened=report['sdk_reopen_verified'])
     except PrepError as error:
         result = {'status': 'rejected', 'reason': str(error)}
     finally:
@@ -69,15 +71,39 @@ def measure(source, output, adaptive, options):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('sources', nargs='+', type=Path)
+    parser.add_argument('sources', nargs='*', type=Path)
+    parser.add_argument('--rigid-controls', action='store_true', help='Use fixed physical sizes on each original and rotated solid')
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     os.environ.update(OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
-    for src in args.sources:
+    if not args.sources and not args.rigid_controls:
+        parser.error('Supply at least one CAD file or --rigid-controls.')
+    cases = [(p, None) for p in args.sources]
+    if args.rigid_controls:
+        source_dir = args.output / 'control-sources'
+        source_dir.mkdir(exist_ok=True)
+        gmsh.initialize(readConfigFiles=False, interruptible=False)
+        try:
+            gmsh.option.setNumber('General.Terminal', 0)
+            for name, sizes in [('bar', (15., 5., 4.)), ('plate', (10., 6., .6))]:
+                for rotated in (False, True):
+                    gmsh.clear()
+                    source = source_dir / (('oblique-' if rotated else 'axis-') + name + '.brep')
+                    gmsh.model.add(source.stem)
+                    tag = gmsh.model.occ.addBox(0, 0, 0, *sizes)
+                    if rotated:
+                        gmsh.model.occ.rotate([(3, tag)], 0, 0, 0, 1, 2, 3, .68)
+                    gmsh.model.occ.synchronize()
+                    gmsh.write(str(source))
+                    cases.append((source, (1.25, .8)))
+        finally:
+            gmsh.finalize()
+    for src, sizes in cases:
         source = src.resolve()
         d = diagonal(source)
-        options = dict(core_size=d/12, boundary_size=d/20, length_unit='mm', timeout=120.,
+        core, boundary = sizes or (d/12, d/20)
+        options = dict(core_size=core, boundary_size=boundary, length_unit='mm', timeout=120.,
                        min_scaled_jacobian=.025, min_tet_sicn=.08, relative_volume_tolerance=.03,
                        allow_tet_fallback=False)
         rows = []

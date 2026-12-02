@@ -46,6 +46,8 @@ def thin_box_archive(tmp_path):
 
 def test_reference_objective_volume_formula_and_positive_bernstein_envelope():
     frame = np.array([[.5, -.1, .9], [2., .35, .8], [.64, 1.55, .7], [.81, -.4, 2.23]])
+    for scale in (1e-60, 1e60):
+        np.testing.assert_allclose(child_scores(scale*frame[None]), child_scores(frame[None]), atol=2e-15)
     for choice in _split_candidates():
         weights = np.array(choice)
         local = _reference_nodes(weights)
@@ -97,3 +99,15 @@ def test_no_improvement_preserves_canonical_output(tmp_path):
     assert not len(result.arrays['relaxed_shared_node_ids'])
     for name in clean.arrays:
         np.testing.assert_array_equal(result.arrays[name], clean.arrays[name])
+
+
+def test_positive_corner_and_gauss_samples_can_hide_an_inverted_edge():
+    from caelab_prep.reconstruction.tet_hex_optimization import _gradients
+    # A trilinear map with a negative mid-edge determinant at (0,-1,1).
+    # All 16 samples used for grading are strictly positive.
+    points = np.array([[-.26,-1.75,-1.64], [1.06,.33,-.34], [.04,.22,-1.32], [-.33,1.44,-1.33],
+                       [-2.11,-1.63,.52], [-.54,-1.04,-.97], [2.13,1.45,.79], [-1.12,1.69,.11]])
+    samples = _quality(points, np.arange(8)[None], None)
+    assert min(samples.corner_minimum_determinant[0], samples.gauss_minimum_determinant[0]) > .02
+    assert np.linalg.det(points.T @ _gradients([(0,-1,1)])[0]) < -.39
+    assert jacobian_lower_bounds(points[None])[0] < 0

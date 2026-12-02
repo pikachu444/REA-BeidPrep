@@ -977,6 +977,8 @@ class MeshCandidateDialog(QDialog):
         self._closing = False
         self._adopting = False
         self._reviewing = self._presenting = False
+        self._generating_auto_topology = False
+        self._auto_topology_report = None
         self._running_job = False
         self._replacement_plan = None
         self._review_generation = 0
@@ -2335,10 +2337,11 @@ class MeshCandidateDialog(QDialog):
                 try:
                     return single_solid()
                 except PrepError as exc:
-                    if "one closed occ solid" in str(exc).lower():
+                    if exc.code == "single_solid_required" or "one closed occ solid" in str(exc).lower():
                         return generate_hybrid_assembly(source, output, **kwargs)
                     raise
 
+            self._generating_auto_topology = topo == "auto"
             return self._start(run_hybrid)
 
         if self._revolved():
@@ -2415,6 +2418,7 @@ class MeshCandidateDialog(QDialog):
         if not isinstance(path, (str, Path)):
             path, _ = QFileDialog.getOpenFileName(self, "Saved candidate", "", "Candidate metadata (*.json)")
         if path:
+            self._generating_auto_topology = False
             if self._structured():
                 def read_recipe_candidate():
                     from ..application.structured_mesh import read_structured_mesh_candidate
@@ -2482,10 +2486,13 @@ class MeshCandidateDialog(QDialog):
             self._running(False)
             self.summary.setText("생성이 취소되었습니다. 모델은 변경되지 않았습니다." if self._ko() else "Generation cancelled. The model is unchanged.")
             return
+        self._auto_topology_report = getattr(candidate, "report_path", None) if self._generating_auto_topology else None
+        self._generating_auto_topology = False
         self.present_candidate(candidate)
         self._running(False)
 
     def _failed(self, exc):
+        self._generating_auto_topology = False
         stale = getattr(exc, "code", None) in ("document_conflict", "revision_conflict", "document_epoch_conflict")
         if stale:
             self.candidate = None
@@ -2616,6 +2623,8 @@ class MeshCandidateDialog(QDialog):
             if isinstance(candidate, HybridAssemblyCandidate):
                 policy = candidate.report.get("preparation", {}).get("interface_policy", "conformal")
                 topology = "independent" if policy == "independent" else "assembly"
+            if self._auto_topology_report == candidate.report_path:
+                topology = "auto"
             with QSignalBlocker(self.hybrid_topology):
                 self.hybrid_topology.setCurrentIndex(self.hybrid_topology.findData(topology))
         self._clear_divisions()

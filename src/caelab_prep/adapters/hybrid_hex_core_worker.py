@@ -288,11 +288,11 @@ def _final_model(gmsh, nodes, cells, skin_by_face, request, skin_volume):
     return quality, volume, ids_by_type
 
 
-def _candidate(gmsh, nodes, core_cells, shells, skin_by_face, request, skin_volume):
+def _candidate(gmsh, nodes, core_cells, shells, skin_by_face, request, skin_volume, algorithms=(10, 1)):
     errors = []
     skin = list(chain.from_iterable(skin_by_face.values()))
     # Both algorithms use the same approved fixed input and both face audits.
-    for algorithm in (10, 1):
+    for algorithm in algorithms:
         try:
             all_nodes, tets, improvement = _tet_fill(gmsh, nodes, shells, algorithm, request)
             for i, point in nodes.items():
@@ -411,7 +411,9 @@ def _certified_cores(model, solid_skin, request, attempts):
             attempt.update(status="core_rejected", reason=str(error))
             continue
         attempt.update(status="core_certified", core_voxels=len(cubes))
+        layers = [len({cube[axis] for cube in cubes}) for axis in range(3)]
         metrics.update(frame=attempt["frame"], pitch=pitch, requested_pitch=target, phase=phase, strategy=strategy,
+                       core_layers=layers,
                        axes=frame.axes if frame else ((1, 0, 0), (0, 1, 0), (0, 0, 1)),
                        hex_volume_fraction=len(cubes)*pitch**3/skin_volume)
         yield {"nodes": hybrid_nodes, "cells": core_cells, "cavity": cavity,
@@ -448,14 +450,22 @@ def _fill_cores(gmsh, solid_skin, candidates, attempts, request):
     _, mass, nodes, skin_by_face, shells, skin_volume = solid_skin
     gmsh.option.setNumber("Mesh.Renumber", 0)
     reason = None
+    external_triangles = sum(len(surface) for surface in shells)
     for candidate in candidates:
+        # In a one- or two-layer core the fixed interior facets can greatly
+        # outnumber the outer PLC facets. Delaunay recovers these dense thin
+        # shells quickly; both backends still pass all fixed-boundary audits.
+        layers = candidate["metrics"].get("core_layers", ())
+        thin_annulus = (request.get("adaptive_core") and layers and min(layers) <= 2
+                        and len(candidate["cavity"]) > external_triangles)
+        algorithms = (1, 10) if thin_annulus else (10, 1)
         try:
             outcome = _candidate(gmsh, candidate["nodes"], candidate["cells"],
-                                 shells + [candidate["cavity"]], skin_by_face, request, skin_volume)
+                                 shells + [candidate["cavity"]], skin_by_face, request, skin_volume, algorithms)
         except PrepError as error:
             attempts[candidate["attempt_index"]].update(status="fill_rejected", reason=str(error))
             continue
-        attempts[candidate["attempt_index"]]["status"] = "mixed_accepted"
+        attempts[candidate["attempt_index"]].update(status="mixed_accepted", tet_algorithm=outcome[6])
         metrics = candidate["metrics"]
         break
     else:

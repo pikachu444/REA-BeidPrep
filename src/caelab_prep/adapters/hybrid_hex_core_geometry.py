@@ -266,14 +266,13 @@ def select_core(model, solid, cad_faces, skin, nodes, pitch, safety_margin, kern
         bbox = model.getBoundingBox(3, solid)
         origin = bbox[:3]
         dimensions = tuple(math.floor((hi - lo) / pitch) for lo, hi in zip(origin, bbox[3:]))
-        local_nodes = nodes
     else:
         from .hybrid_core_frames import lattice
         origin, dimensions = lattice(frame.bounds, pitch, clearance, phase)
-        local_nodes = {i: frame.local(point) for i, point in nodes.items()}
     require(all(n > 0 for n in dimensions), "The core pitch exceeds at least one CAD extent.")
     voxels = math.prod(dimensions)
     require(voxels <= MAX_GRID_VOXELS, f"Grid requires {voxels} voxels, beyond the {MAX_GRID_VOXELS} limit.")
+    local_nodes = {i: frame.local(point) for i, point in nodes.items()} if frame is not None else nodes
     face_bounds = [(tag, model.getBoundingBox(2, tag)) for tag in cad_faces]
     candidates = set()
     clearance_first = getattr(model, "core_clearance_before_inside", False)

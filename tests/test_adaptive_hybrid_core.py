@@ -119,6 +119,9 @@ def test_dialog_default_generates_real_mixed_candidate_in_worker(tmp_path):
     candidate = dialog.candidate
     assert candidate is not None, dialog.error.text()
     assert candidate.quality['hex8']['count'] > 0 and candidate.fallback_reason is None
+    assert dialog.hybrid_topology.currentData() == 'auto'
+    dialog.apply_ui_language('ko')
+    assert dialog.hybrid_topology.currentData() == 'auto'
     chosen = candidate.core_audit['method_selection']
     assert chosen['selected'] in {'cartesian', 'hxt'}
     assert any(a['method'] == 'cartesian' and a['status'] == 'mixed' for a in chosen['attempts'])

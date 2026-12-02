@@ -174,7 +174,7 @@ def _verify_arrays(source, arrays, cancel=None, *, adaptive_floor=None):
     nominal = xyz
     relaxed = arrays.get(_RELAXED)
     if adaptive_floor is not None:
-        if (relaxed is None or relaxed.ndim != 1 or relaxed.dtype.kind not in 'iu' or np.any(np.diff(relaxed) <= 0)
+        if (relaxed is None or relaxed.ndim != 1 or relaxed.dtype.kind not in 'iu' or np.any(relaxed[1:] <= relaxed[:-1])
                 or np.any(relaxed < n) or np.any(relaxed >= n+e+f) or np.isin(relaxed, arrays['cad_quads']).any()):
             raise ValueError('Only shared interior edge/face nodes can be relaxed.')
         if len(relaxed):
@@ -367,16 +367,24 @@ def _convert_arrays(source, exterior, floor, adaptive):
 
     if not adaptive:
         return subdivide(source.points)
-    controls, _ = improve_control_points(source.points, source.tetrahedra, source.triangles, floor)
     try:
+        controls, _ = improve_control_points(source.points, source.tetrahedra, source.triangles, floor)
         arrays = subdivide(controls, adjust_centers=True)
         baseline = _physical_baseline(source, arrays)
         after = arrays['quality_minimum_scaled_jacobian']
-        if _nonregressing(baseline, after, floor):
+        moved = (len(arrays[_RELAXED]) or np.any(arrays[_WEIGHTS] != .25) or not np.array_equal(controls, source.points))
+        gain = (after.min() > baseline.min() or np.count_nonzero(after < floor) < np.count_nonzero(baseline < floor)
+                or np.linalg.norm(np.maximum(floor-after, 0)) < np.linalg.norm(np.maximum(floor-baseline, 0)))
+        if _nonregressing(baseline, after, floor) and (not moved or gain):
             original = source.points[source.tetrahedra]
-            arrays['source_tetrahedron_volumes'] = np.linalg.det(np.swapaxes(original[:, 1:]-original[:, :1], 1, 2))/6
-            arrays[_BASELINE] = baseline
-            return arrays
+            volumes = np.linalg.det(np.swapaxes(original[:, 1:]-original[:, :1], 1, 2))/6
+            conserved = all(math.isclose(arrays['quality_volume'][arrays['part_ids'] == part].sum(),
+                                         volumes[source.body_ids == part].sum(), rel_tol=1e-9)
+                            for part in np.unique(source.body_ids))
+            if conserved:
+                arrays['source_tetrahedron_volumes'] = volumes
+                arrays[_BASELINE] = baseline
+                return arrays
     except (ValueError, FloatingPointError):
         # The float64 physical construction can fail at extreme origins even
         # when the normalized trial succeeded. Retry the canonical construction.

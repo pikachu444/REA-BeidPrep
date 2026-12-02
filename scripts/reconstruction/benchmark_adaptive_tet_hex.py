@@ -23,6 +23,31 @@ def digest(mesh_array):
     return hashlib.sha256(np.ascontiguousarray(mesh_array)).hexdigest()
 
 
+def cad_corner_limits(arrays, floor):
+    """Count weak Hex with a geometry-only bound from two fixed CAD edge directions."""
+    import numpy as np
+    q = arrays['quality_minimum_scaled_jacobian']
+    cells = arrays['hexahedra'][q < floor]
+    points = arrays['points']
+    fixed = np.zeros(len(points), bool)
+    fixed[arrays['cad_quads'].ravel()] = True
+    incident = ((1,3,4),(0,2,5),(1,3,6),(0,2,7),(0,5,7),(1,4,6),(2,5,7),(3,4,6))
+    ceiling = np.ones(len(cells))
+    for vertex, adjacent in enumerate(incident):
+        origin = cells[:, vertex]
+        neighbours = cells[:, adjacent]
+        edges = points[neighbours]-points[origin, None]
+        edges /= np.linalg.norm(edges, axis=2)[:, :, None]
+        for a, b in ((0,1), (1,2), (2,0)):
+            locked = fixed[origin] & fixed[neighbours[:, a]] & fixed[neighbours[:, b]]
+            upper = np.linalg.norm(np.cross(edges[:, a], edges[:, b]), axis=1)
+            ceiling[locked] = np.minimum(ceiling[locked], upper[locked])
+        locked = fixed[origin] & fixed[neighbours].all(axis=1)
+        ceiling[locked] = np.minimum(ceiling[locked], np.abs(np.linalg.det(edges[locked])))
+    return {'below_limit_with_fixed_cad_upper_bound': int(np.count_nonzero(ceiling < floor)),
+            'smallest_fixed_cad_upper_bound': float(ceiling.min()) if np.any(ceiling < 1.) else None}
+
+
 def measure(args):
     import numpy as np
     from caelab_prep.application.tet_hex_conversion import convert_tet4_archive, load_tet_hex_candidate
@@ -47,6 +72,7 @@ def measure(args):
                   cad_owners_sha256=digest(arrays['cad_quad_face_ids']), hex_owners_sha256=digest(arrays['part_ids']),
                   child_scores_sha256=digest(q), quantiles=dict(zip(('p1','p5','p50'), np.percentile(q, (1,5,50)).tolist())),
                   conversion_seconds=conversion_time,reopen_seconds=reopen_time,admissible=reopened.admissible)
+    result.update(cad_corner_limits(arrays, args.floor))
     if 'baseline_minimum_scaled_jacobian' in arrays:
         result['original_child_scores_sha256'] = digest(arrays['baseline_minimum_scaled_jacobian'])
     print(json.dumps(result, allow_nan=False))

@@ -11,6 +11,7 @@ import time
 
 import numpy as np
 
+from ..cae_core.errors import PrepError
 from .field_hex_transition import audit_solid, conform_cells
 from .hybrid_cad_ownership import certify_boundary_aliases
 from .gmsh_quality import inspect_mesh_quality
@@ -70,7 +71,7 @@ def _build(gmsh, source, destination, request, size):
     model.occ.synchronize()
     solids = model.getEntities(3)
     if len(solids) != 1:
-        raise ValueError("Field-aligned meshing requires a single closed CAD solid")
+        raise PrepError("single_solid_required", "Field-aligned meshing requires a single closed CAD solid")
     aliases = certify_boundary_aliases(gmsh, solids, True)
     solid = solids[0][1]
     cad_volume = model.occ.getMass(3, solid)
@@ -82,7 +83,17 @@ def _build(gmsh, source, destination, request, size):
                         "Mesh.SaveAll": 1, "Mesh.Renumber": 0, "Mesh.MshFileVersion": 4.1, "Mesh.Binary": 0,
                         "Mesh.MaxNumThreads1D": 1, "Mesh.MaxNumThreads2D": 1, "Mesh.MaxNumThreads3D": 1}.items():
         gmsh.option.setNumber(name, value)
-    model.mesh.generate(3)
+    try:
+        model.mesh.generate(3)
+    except Exception as error:  # The native Python SDK raises plain Exception for meshing errors.
+        raise ValueError(f"Gmsh field fill failed: {error}") from error
+    # Gmsh 4.15.2's Filler writes one SP record per inserted front point.
+    # Some thin/coarse domains admit none and rely on native tet recombination.
+    debug_view = Path("new_points.pos")
+    inserted = None
+    if debug_view.is_file():
+        with debug_view.open(encoding="ascii") as lines:
+            inserted = sum(line.startswith("SP(") for line in lines)
     cad_blocks = _inventory(model, (0, 1, 2))
     if {key[1] for key in cad_blocks if key[0] == 2} != {tag for _, tag in model.getBoundary(solids, oriented=False)}:
         raise ValueError("The field fill did not mesh every original CAD face")
@@ -156,7 +167,7 @@ def _build(gmsh, source, destination, request, size):
     if restored.keys() != nodes.keys() or any(any(abs(a-b) > 8*math.ulp(b) for a, b in zip(restored[i], p)) for i, p in nodes.items()):
         raise ValueError("Gmsh MSH reopen changed node numbers or coordinates")
     statistics.update(hex_volume_fraction=quality["hex8"]["volume"]/volume["mesh_volume"], effective_size=size,
-                      engine="gmsh_rtree_hxt_combine")
+                      native_field_inserted_points=inserted, engine="gmsh_rtree_hxt_combine")
     return {"source_boundary_aliases": aliases, "field_backend": "gmsh_rtree_hxt_combine", "backend_version": gmsh.__version__,
             "ok": True, "face_audit": face_audit, "core_audit": statistics, "quality": quality, "solid": solid,
             "cad_element_signature": cad_signature, "volume_element_signature": {
@@ -202,7 +213,7 @@ def main():
             finally:
                 os.chdir(previous)
     except Exception as error:
-        result = {"ok": False, "error": str(error)}
+        result = {"ok": False, "error": str(error), "error_code": getattr(error, "code", "field_hex")}
     (destination / "report.json").write_text(json.dumps(result, allow_nan=False), encoding="utf-8")
     return 0 if result["ok"] else 1
 

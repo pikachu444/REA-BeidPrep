@@ -134,14 +134,21 @@ def apply_wall_sizes(topology, size, layers, face_sizes, *, estimated_tet_budget
     six tetrahedra per cube, with paired face area counted once. Scaling caps
     across the whole job bounds predicted refinement cost, not final cell count.
     """
-    from netgen.occ import OCCGeometry
+    from netgen.occ import OCCGeometry, TopLoc_Location, Vec, gp_Trsf
     samples = []
     faces_info = []
     uniform_facets = []
     probe_count = 0
     for solid in topology.complete.solids:
         geometry = OCCGeometry(solid)
-        data = geometry._visualizationData(deflection=.01, angle=.35)
+        bounds = np.asarray([tuple(p) for p in solid.bounding_box])
+        offset = bounds[0] + .5 * (bounds[1] - bounds[0])
+        shift = gp_Trsf.Translation(Vec(*(-offset)))
+        # Located changes only the root placement. Both OCC face maps traverse
+        # the same subshape graph in the same order. Keeping all faceting local
+        # prevents float32 world coordinates from erasing thin distant walls.
+        placed = solid.Located(TopLoc_Location(shift * solid.location.Transformation()))
+        data = OCCGeometry(placed)._visualizationData(deflection=.01, angle=.35)
         boundary = _SolidBoundary(data["vertices"], data["normals"], data["indices"])
         if boundary.root is None:
             continue
@@ -154,14 +161,16 @@ def apply_wall_sizes(topology, size, layers, face_sizes, *, estimated_tet_budget
             distances = np.array([entry[1] for entry in records])
             area = float(face.mass) / count
             for position, thickness, _ in records:
-                samples.append((position, thickness, area))
+                samples.append((position + offset, thickness, area))
             same_wall = len({entry[2] for entry in records}) == 1
+            opposite_area = float(geometry.faces[records[0][2]].mass)
             uniform = (count >= 2 and len(records) == count and same_wall
+                       and opposite_area >= .95 * float(face.mass)
                        and distances.max() <= 1.15 * distances.min())
             median = float(np.median(distances))
             if uniform:
                 ids = np.flatnonzero(boundary.faces == local_id)
-                uniform_facets.append((face_id, median, boundary.vertices[ids], boundary.normals[ids]))
+                uniform_facets.append((face_id, median, boundary.vertices[ids], boundary.normals[ids], offset))
             faces_info.append((face_id, median, uniform))
     cost = sum(3 * area * thickness / (thickness / layers) ** 3 for _, thickness, area in samples)
     scale = max(1., (cost / estimated_tet_budget) ** (1/3))
@@ -183,7 +192,7 @@ def apply_wall_sizes(topology, size, layers, face_sizes, *, estimated_tet_budget
     # the physical area requires many finite elements. A graded LocalH applied
     # only at the two centroids leaves most of that wall at the bulk size.
     fill_points = 0
-    for face, distance, facets, normals in uniform_facets:
+    for face, distance, facets, normals, offset in uniform_facets:
         if face not in restrictions:
             continue
         cap = distance * scale / layers
@@ -197,7 +206,7 @@ def apply_wall_sizes(topology, size, layers, face_sizes, *, estimated_tet_budget
             key = tuple(np.floor(position / cap).astype(np.int64))
             if key not in bins:
                 bins.add(key)
-                topology.geometry.RestrictH(tuple(position), cap)
+                topology.geometry.RestrictH(tuple(position + offset), cap)
                 fill_points += 1
     return {"method": "first-interior-ray-of-same-solid", "requested_layers": layers,
             "probes": probe_count, "opposing_hits": len(samples), "point_limits": num_points + fill_points,

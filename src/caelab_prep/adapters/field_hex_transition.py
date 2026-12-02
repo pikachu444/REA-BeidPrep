@@ -139,7 +139,7 @@ def conform_cells(coordinates, cells, new_node, *, minimum_sj=.025, minimum_tet_
         mapping = {node: i for i, node in enumerate(hexa)}
         local_splits = {_key(mapping[n] for n in f): _key(mapping[n] for n in splits[_key(f)]) for f in boundary}
         consumed.update(_key(f) for f in boundary)
-        points = np.asarray([coordinates[i] for i in hexa])
+        points = np.asarray([coordinates[i] for i in hexa], dtype=float)
         for scale in (.5, .27, 0.):
             nodes, out = _partition(points, local_splits, scale)
             if _meets_corner_floors(nodes, out, minimum_sj, minimum_tet_sicn):

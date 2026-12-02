@@ -63,7 +63,7 @@ def main():
                        mesh_sha256=report["assets"]["msh"]["sha256"])
         row["service_and_reopen_seconds"] = time.monotonic() - started
         print(row["sample"], row["status"], round(row["service_and_reopen_seconds"], 2), flush=True)
-    result = {"engine": "Gmsh RTree/Filler3D and HXTCombine with local conforming transition",
+    result = {"engine": "Gmsh RTree/Filler and HXTCombine with local conforming transition",
               "gmsh": gmsh.__version__, "initial_size": "longest CAD bounding-box side / 8", "limits": settings, "rows": rows}
     args.result_json.parent.mkdir(parents=True, exist_ok=True)
     args.result_json.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf8")

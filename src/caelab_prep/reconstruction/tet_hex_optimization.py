@@ -1,8 +1,8 @@
-"""Improve poor THex children by moving interior parent vertices on their Tet stars.
+"""Optimize interior Tet stars and nonuniform THex subdivision centers.
 
-The degrees of freedom are original interior vertices. Shared edge, face and cell
-nodes keep the canonical THex barycentric construction. A positive parent thus
-retains the reference child's positive trilinear Jacobian throughout its interior.
+The first pass changes interior Tet controls while retaining the canonical
+edge/face construction. The second pass moves an independent interior splitting
+point only when its four children have positive Bernstein determinant bounds.
 """
 from __future__ import annotations
 
@@ -61,6 +61,11 @@ def child_scores(tetrahedron_points, weights=_CENTROID):
     xyz = np.asarray(tetrahedron_points)
     directions, indices, coefficients = _reference_derivatives(weights)
     frame = xyz[:, 1:] - xyz[:, :1]
+    # Extreme physical units can overflow the product of squared edge lengths.
+    # Uniformly scaling the affine map leaves every normalized score invariant.
+    size = np.max(np.abs(frame), axis=(1, 2))
+    extreme = (size > 1e45) | ((size > 0) & (size < 1e-45))
+    frame[extreme] /= size[extreme, None, None]
     derivative = directions @ frame
     length2 = np.einsum('nki,nki->nk', derivative, derivative)
     a, b, c = indices.transpose(2, 0, 1)

@@ -131,7 +131,7 @@ def test_cancel_generation_keeps_existing_model_and_reaps_worker(tmp_path):
     ("auto", "conformal"),
 ])
 def test_hybrid_topology_dispatch_is_explicit(topology, expected, monkeypatch, tmp_path):
-    from caelab_prep.application import hybrid_assembly, hybrid_hex_core
+    from caelab_prep.application import adaptive_hybrid_selection, hybrid_assembly
     from caelab_prep.cae_core import PrepError
 
     calls = []
@@ -143,7 +143,7 @@ def test_hybrid_topology_dispatch_is_explicit(topology, expected, monkeypatch, t
     def assembly(source, output, **options):
         calls.append(("assembly", options))
         return options.get("interface_policy", "conformal")
-    monkeypatch.setattr(hybrid_hex_core, "generate_hybrid_hex_core", single)
+    monkeypatch.setattr(adaptive_hybrid_selection, "generate_adaptive_hybrid_hex", single)
     monkeypatch.setattr(hybrid_assembly, "generate_hybrid_assembly", assembly)
     session, _, _ = setup_session(3)
     dialog = MeshCandidateDialog(session, enable_viewport=False, initial_source_kind="hybrid_hex_core")
@@ -166,7 +166,7 @@ def test_hybrid_topology_dispatch_is_explicit(topology, expected, monkeypatch, t
 
 
 def test_auto_hybrid_never_retries_failed_conformal_as_independent(monkeypatch, tmp_path):
-    from caelab_prep.application import hybrid_assembly, hybrid_hex_core
+    from caelab_prep.application import adaptive_hybrid_selection, hybrid_assembly
     from caelab_prep.cae_core import PrepError
 
     calls = []
@@ -175,7 +175,7 @@ def test_auto_hybrid_never_retries_failed_conformal_as_independent(monkeypatch, 
     def assembly(*args, **options):
         calls.append(options.get("interface_policy", "conformal"))
         raise PrepError("hybrid_hex_core", "Conformal fragmentation changes the source bodies.")
-    monkeypatch.setattr(hybrid_hex_core, "generate_hybrid_hex_core", single)
+    monkeypatch.setattr(adaptive_hybrid_selection, "generate_adaptive_hybrid_hex", single)
     monkeypatch.setattr(hybrid_assembly, "generate_hybrid_assembly", assembly)
     session, _, _ = setup_session(3)
     dialog = MeshCandidateDialog(session, enable_viewport=False, initial_source_kind="hybrid_hex_core")

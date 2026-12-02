@@ -18,7 +18,8 @@ def checked_run(folder, name, shape, *, unit='mm', scale=1., bottom=None, separa
     shape.WriteBrep(str(path))
     geometry = OCCGeometry(str(path))
     # Refer to the face/edge indices of the exact file handed to mesh_cad.
-    face = max(range(len(geometry.faces)), key=lambda i: geometry.faces[i].mass)
+    eligible = [i for i in range(len(geometry.faces)) if i != bottom]
+    face = max(eligible, key=lambda i: geometry.faces[i].mass)
     edge = max(range(len(geometry.edges)), key=lambda i: geometry.edges[i].mass)
     options = dict(size=1.6*scale, dimension=3, threads=1, brep_unit=unit, timeout=120,
                    face_sizes={face: .22*scale}, edge_seeds={edge: {'n_nodes': 15, 'bias': 1.}})
@@ -62,6 +63,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     origin = Pnt(0, 0, 0)
     plate = Box(origin, Pnt(6, 4, 1))
+    far_plate = Box(Pnt(1e7, 1e7, 1e7), Pnt(1e7 + 6, 1e7 + 4, 1e7 + 1))
     second = Box(Pnt(0, 0, 1.1), Pnt(6, 4, 2.1))
     step = Box(origin, Pnt(8, 4, 1)) + Box(Pnt(0, 0, 1), Pnt(4, 4, 3))
     # The uninterrupted lower face sees both the thin and the thick wall.
@@ -75,10 +77,16 @@ def main():
         ('quarter-turn-inch', plate.Rotate(Axis(origin, Dir(1, 0, 0)), 90), {'unit': 'in'}),
         ('physical-equivalent-mm', plate.Scale(origin, 25.4), {'scale': 25.4}),
         ('stepped-wall', step, {'bottom': bottom}),
+        ('origin-mm', plate, {}),
+        ('far-origin-10km-mm', far_plate, {}),
     ):
         rows.append(checked_run(args.output, name, shape, **options))
         (args.output / 'checked.json').write_text(json.dumps(rows, indent=2) + '\n')
         print(name, [r['tet4'] for r in rows[-1]['runs']], flush=True)
+    origin_run, far_run = [r['runs'][1] for r in rows[-2:]]
+    for key in ('point_limits', 'opposing_hits', 'minimum_sampled_thickness', 'face_limits'):
+        if origin_run['wall'][key] != far_run['wall'][key]:
+            raise ValueError(f'Changing the world origin changed the wall size field: {key}')
 
 
 if __name__ == '__main__':
