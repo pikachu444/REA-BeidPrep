@@ -10,3 +10,14 @@
 | CGAL *Side of Triangle Mesh*와 Gmsh 4.15.2 문서 | 닫힌 삼각 경계에서 광선 교차 횟수의 홀짝으로 격자 후보를 거른다. 모서리·꼭짓점 교차와 수치상 모호한 열은 보류하고 OCC 안팎·거리와 선형 외피 여유를 검사한다. | CGAL 라이브러리 자체는 호출하지 않는다. CAD 곡률 분할 수 24→12를 시도하는 것, 체적/표면적에서 구한 길이와 부품 폭에서 구한 길이의 기하평균을 사용하는 것, 두 후보가 모두 실패했을 때 남은 시간만 쓰는 것은 REA에서 정한 재시도 규칙이다. 실제 CAD 면별 메시·체적·품질·재열기를 최종 판정에 사용한다. [CGAL 공식 설명](https://doc.cgal.org/latest/Polygon_mesh_processing/#PMPInsideTest) · [Gmsh 매뉴얼](https://gmsh.info/doc/texinfo/gmsh.html) |
 
 실험에는 모든 CAD에 같은 길이 규칙과 품질 하한을 적용한다. 모델 이름이나 CAD 면 번호에 따른 분기는 없다. 형상군별 성공과 탈락, 낮은 Hex 체적률, 단면에서 실제 보이는 요소 수는 [전체 재측정](../../mesher-evidence/2026-12-02/cavity-repair/README.md)에서 확인할 수 있다.
+
+
+## 같은 형상에서 원 논문이 측정한 값
+
+저자 보충표의 uniform Tet 행에서 정수 격자 매핑과 Hex 추출을 거친 저자의 결과를 읽으면 아래와 같다. 분자는 저자가 추출한 Hex에 보존된 피처 수이고 분모는 입력 Tet의 태그 수다. REA 혼합 메시에서 삼각형 외피까지 포함해 원 CAD의 피처를 추적한 수치는 [별도 CAD 검산](../../mesher-evidence/2026-12-02/cavity-repair/README.md#cad-피처와-곡면-정밀도)에 있다. 두 측정은 출력에서 허용하는 셀 종류와 피처 판정 기준이 다르다. [저자 보충표 원자료](publications/hexme-2022-feature-counts.csv) · [논문 §5와 표의 변수 정의](https://www.algohex.eu/publications/hex-me-if-you-can/hexmeifyoucan.pdf)
+
+| 공식 uniform Tet | 저자 Hex의 점 | 저자 Hex의 곡선 | 저자 Hex의 면 패치 |
+|---|---:|---:|---:|
+| M8 | 71/100 | 48/148 | 7/52 |
+| S6 | 63/99 | 57/146 | 10/51 |
+| S26 | 58/71 | 69/107 | 16/38 |

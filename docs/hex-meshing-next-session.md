@@ -18,6 +18,23 @@ PYTHONPATH=src python scripts/reconstruction/experiments/local_surface_sizing.py
 python scripts/reconstruction/audit_hybrid_cad_features.py /path/to/saved-cartesian-package /path/to/audit.json --cad /path/to/i08o_m8.step --compare-curvature 24
 ~~~
 
+## 이전 세션 브랜치의 복원 지점
+
+갤러리 PR #7 병합 시점에 아래 여덟 브랜치의 끝 커밋이 모두 main 이력에 포함된 것을 확인했다. 브랜치 이름이 정리되더라도 원 커밋에서 개발 상태를 볼 수 있다.
+
+| 세션 브랜치 | 보존된 끝 커밋 |
+|---|---|
+| codex/adaptive-hex-methods-20261202 | [afe5c72e](https://github.com/pikachu444/REA-BeidPrep/commit/afe5c72ef513cbd771d86d67a50e6b64e021bf2b) |
+| codex/cad-candidate-recovery-20261201 | [a2681c06](https://github.com/pikachu444/REA-BeidPrep/commit/a2681c061d2418d7b5953de40a6f50d796e06347) |
+| codex/complex-mesh-recovery-20261201 | [48011a0a](https://github.com/pikachu444/REA-BeidPrep/commit/48011a0a2534ec9434e59b94c14cffb3fcb179c9) |
+| codex/complex-meshing-continuation-20261201 | [0235a7ba](https://github.com/pikachu444/REA-BeidPrep/commit/0235a7baa43b3df4e5731f661c854d3ae812441c) |
+| codex/hexme-gallery-handoff-20261202 | [6e2dd7c9](https://github.com/pikachu444/REA-BeidPrep/commit/6e2dd7c9fb161238b38f6a2eb253928dd693ecef) |
+| codex/mesh-closure-20261202 | [9260a87a](https://github.com/pikachu444/REA-BeidPrep/commit/9260a87ab47dbe7fd39ef2826411d34d6e69e781) |
+| codex/meshing-resume-and-windows-20261201 | [9260a87a](https://github.com/pikachu444/REA-BeidPrep/commit/9260a87ab47dbe7fd39ef2826411d34d6e69e781) |
+| codex/recover-original-instructions-20261201 | [f8400c66](https://github.com/pikachu444/REA-BeidPrep/commit/f8400c66ce9ab8820805cdafa9de549c45b84d09) |
+
+중립면·덕트 작업은 별도다. codex/duct-closure-20261202에는 main에 들어오지 않은 13개 커밋이 있으며, codex/adaptive-medial-mesh-20261201의 끝 커밋도 그 이력에 있다. 다음 중립면 작업에서 덕트 가지의 코드·검산 자료와 main을 함께 검토한다. [덕트 가지 끝](https://github.com/pikachu444/REA-BeidPrep/commit/78a8563e2d7d5e3cebb7cf82827bb509197b00d4) · [중립면 재시작 지점](https://github.com/pikachu444/REA-BeidPrep/commit/cfdbf8e693302caed0d562e34b17faa52193053c)
+
 ## PR #6의 기준 기록
 
 이하 51/63과 미채택 12종은 2026-12-02의 수정 전 수치다. M8·S6·S26의 현재 결과는 위의 후속 실험에서 확인할 수 있다. [기준 PR #6](https://github.com/pikachu444/REA-BeidPrep/pull/6) · [63종 기준 단면 갤러리](mesher-evidence/2026-12-02/hexme-gallery/README.md)
