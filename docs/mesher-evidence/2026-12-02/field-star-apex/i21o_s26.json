@@ -1,0 +1,70 @@
+{
+  "accepted": false,
+  "attempts": [
+    {
+      "size": 13.370863869122507,
+      "local_rescues": 0,
+      "original_tet": {
+        "count": 1810,
+        "min_sj": 0.006488432301000335,
+        "min_sicn": 0.015450891389733832,
+        "nonpositive": 0
+      },
+      "original_cad_quad": {
+        "count": 350,
+        "min_sj": 0.149726980567049,
+        "min_sicn": 0.35330691862236896,
+        "nonpositive": 0
+      }
+    },
+    {
+      "size": 10.696691095298007,
+      "local_rescues": 0,
+      "original_tet": {
+        "count": 2284,
+        "min_sj": 0.014070643021018903,
+        "min_sicn": 0.044290798691785246,
+        "nonpositive": 0
+      },
+      "original_cad_quad": {
+        "count": 567,
+        "min_sj": 0.0388307351432451,
+        "min_sicn": 0.06224704804990411,
+        "nonpositive": 0
+      }
+    },
+    {
+      "size": 8.557352876238404,
+      "local_rescues": 0,
+      "original_tet": {
+        "count": 3765,
+        "min_sj": 0.0036250959638872114,
+        "min_sicn": 0.053674902354843186,
+        "nonpositive": 0
+      },
+      "original_cad_quad": {
+        "count": 846,
+        "min_sj": 0.16163749258964677,
+        "min_sicn": 0.21604178007022543,
+        "nonpositive": 0
+      }
+    },
+    {
+      "size": 6.685431934561254,
+      "local_rescues": 0,
+      "original_tet": {
+        "count": 7404,
+        "min_sj": 0.01383477976829722,
+        "min_sicn": 0.031951665853355266,
+        "nonpositive": 0
+      },
+      "original_cad_quad": {
+        "count": 1382,
+        "min_sj": 0.06079228703915679,
+        "min_sicn": 0.05705312857900348,
+        "nonpositive": 0
+      }
+    }
+  ],
+  "reason": "Field/HXT candidates exhausted: tet4 quality below requested floor: SJ 0.00648843, SICN 0.0154509 | Standard transition cannot meet cell quality at native hex (58, 333, 40, 391, 68, 365, 2192, 370) | tet4 quality below requested floor: SJ 0.0036251, SICN 0.0536749 | tet4 quality below requested floor: SJ 0.0138348, SICN 0.0319517"
+}

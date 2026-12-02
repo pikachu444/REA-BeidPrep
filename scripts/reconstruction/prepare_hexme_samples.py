@@ -57,7 +57,7 @@ def prepare(sample, paths, cache):
     destination = cache / 'cad-archives' / sample['id']
     if destination.exists():
         existing = CadMeshArchive.load(destination)
-        if (existing.mesh.report['source_sha256'] != sample['assets']['cad']['sha256'] or
+        if (existing.mesh.report.get('hexme_original_cad_sha256', existing.mesh.report['source_sha256']) != sample['assets']['cad']['sha256'] or
                 existing.mesh.report['hexme_uniform_vtk_sha256'] != sample['assets']['official_uniform_tets']['sha256']):
             raise ValueError(f'Existing archive has different inputs: {destination}')
         return destination
@@ -89,11 +89,36 @@ def prepare(sample, paths, cache):
         gmsh.option.setNumber('General.Terminal', 0)
         gmsh.option.setNumber('General.NumThreads', 1)
         gmsh.option.setString('Geometry.OCCTargetUnit', 'MM')
-        gmsh.model.occ.importShapes(str(paths['cad']))
+        source = paths['cad']
+        if source.suffix.lower() == '.geo':
+            # Keep the original GEO entity numbers for the published VTK. BREP
+            # maintains the exact constructed OCC geometry for the product reader.
+            gmsh.open(str(source.resolve()))
+        else:
+            gmsh.model.occ.importShapes(str(source))
         gmsh.model.occ.synchronize()
+        if source.suffix.lower() == '.geo':
+            source = (cache/'from-geo'/(source.stem + '.brep')).resolve()
+            source.parent.mkdir(parents=True, exist_ok=True)
+            gmsh.write(str(source))
+        collapsed_edges = []
+        box = gmsh.model.getBoundingBox(-1, -1)
+        edge_roundoff = 64*np.finfo(float).eps*np.linalg.norm(np.subtract(box[3:], box[:3]))
+        edge_resolution = max(edge_roundoff, gmsh.option.getNumber('Geometry.Tolerance'))
         for dimension, tags in enumerate(cad_tags):
-            if tags != sorted(tag for _, tag in gmsh.model.getEntities(dimension)):
-                raise ValueError(f'STEP and VTK disagree on dimension {dimension} entity tags.')
+            original = sorted(tag for _, tag in gmsh.model.getEntities(dimension))
+            if tags == original:
+                continue
+            absent = sorted(set(original)-set(tags))
+            if dimension != 1 or set(tags)-set(original) or any(
+                    len(set(gmsh.model.getAdjacencies(1, tag)[1])) != 1 or
+                    gmsh.model.occ.getMass(1, tag) > edge_resolution for tag in absent):
+                raise ValueError(f'CAD and VTK disagree on dimension {dimension} entity tags.')
+            # A spherical pole can have a zero-length topological edge. Keep
+            # its original identity, without inventing a line element for it.
+            collapsed_edges = absent
+            cad_tags[1] = original
+            dense_ids[1] = np.searchsorted(original, physical[types == 3])
         face_tags, solid_tags = cad_tags[2:]
         owners = [[f'solid:{solid_tags.index(int(tag))}' for tag in gmsh.model.getAdjacencies(2, face)[0]]
                   for face in face_tags]
@@ -104,6 +129,8 @@ def prepare(sample, paths, cache):
             worst = 0.
             for index, tag in enumerate(cad_tags[dimension]):
                 coordinates = points[np.unique(cells[dimension][dense_ids[dimension] == index])]
+                if not len(coordinates):
+                    continue
                 if dimension == 0:
                     projected = gmsh.model.getValue(0, tag, [])
                 else:
@@ -116,7 +143,10 @@ def prepare(sample, paths, cache):
         gmsh.finalize()
     vertex_tags = {str(tag): cells[0][dense_ids[0] == i].ravel().tolist() for i, tag in enumerate(cad_tags[0])}
     report = {'dimension': 3, 'display_only': False, 'coordinate_unit': 'mm',
-              'source_path': str(paths['cad']), 'source_sha256': sample['assets']['cad']['sha256'],
+              'source_path': str(source), 'source_sha256': digest(source),
+              'hexme_original_cad_sha256': sample['assets']['cad']['sha256'],
+              'hexme_original_collapsed_edges_without_line_cells': collapsed_edges,
+              'hexme_unmeshed_edge_resolution': edge_resolution,
               'hexme_uniform_vtk_sha256': sample['assets']['official_uniform_tets']['sha256'],
               'hexme_id': sample['id'], 'hexme_upstream_gmsh_entity_tags_by_dimension': cad_tags,
               'hexme_upstream_vertex_nodes': vertex_tags,

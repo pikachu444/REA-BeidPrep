@@ -70,8 +70,8 @@
       },
       {
         "requested_layers": 3,
-        "nodes": 863,
-        "tet4": 3275,
+        "nodes": 849,
+        "tet4": 3238,
         "solid_count": 2,
         "covered_original_faces": [
           0,
@@ -130,18 +130,18 @@
         "explicit_edge_nodes": 15,
         "explicit_face": 4,
         "explicit_face_size": 0.22,
-        "minimum_tet_volume": 0.004180749314195408,
+        "minimum_tet_volume": 0.00418074931419546,
         "mesh_volume": 48.0,
         "wall": {
           "method": "first-interior-ray-of-same-solid",
           "requested_layers": 3,
           "probes": 24,
           "opposing_hits": 16,
-          "point_limits": 464,
+          "point_limits": 424,
           "budget_scale": 1.0,
           "estimated_tet_budget": 120000,
-          "minimum_sampled_thickness": 0.9999998807907104,
-          "minimum_applied_point_size": 0.3333332935969035,
+          "minimum_sampled_thickness": 1.0,
+          "minimum_applied_point_size": 0.3333333333333333,
           "face_limits": {
             "2": 1.3333333333333333,
             "3": 1.3333333333333333,
@@ -149,8 +149,8 @@
             "5": 0.3333333333333333,
             "8": 1.3333333333333333,
             "9": 1.3333333333333333,
-            "10": 0.3333332935969035,
-            "11": 0.3333332935969035
+            "10": 0.3333333333333333,
+            "11": 0.3333333333333333
           }
         }
       }
@@ -203,8 +203,8 @@
       },
       {
         "requested_layers": 3,
-        "nodes": 513,
-        "tet4": 2071,
+        "nodes": 510,
+        "tet4": 2037,
         "solid_count": 1,
         "covered_original_faces": [
           0,
@@ -239,14 +239,14 @@
         "explicit_edge_nodes": 15,
         "explicit_face": 4,
         "explicit_face_size": 0.22,
-        "minimum_tet_volume": 0.004661550271440589,
+        "minimum_tet_volume": 0.004419122106082462,
         "mesh_volume": 24.0,
         "wall": {
           "method": "first-interior-ray-of-same-solid",
           "requested_layers": 3,
           "probes": 12,
           "opposing_hits": 8,
-          "point_limits": 206,
+          "point_limits": 212,
           "budget_scale": 1.0,
           "estimated_tet_budget": 120000,
           "minimum_sampled_thickness": 1.0,
@@ -351,7 +351,7 @@
           "requested_layers": 3,
           "probes": 12,
           "opposing_hits": 8,
-          "point_limits": 208,
+          "point_limits": 212,
           "budget_scale": 1.0,
           "estimated_tet_budget": 120000,
           "minimum_sampled_thickness": 25.399999618530273,
@@ -472,18 +472,227 @@
           "requested_layers": 3,
           "probes": 20,
           "opposing_hits": 18,
-          "point_limits": 114,
+          "point_limits": 110,
           "budget_scale": 1.0,
           "estimated_tet_budget": 120000,
           "minimum_sampled_thickness": 1.0,
           "minimum_applied_point_size": 0.3333333333333333,
           "face_limits": {
-            "0": 1.3333333333333333,
             "1": 1.3333333333333333,
             "2": 1.3333333333333333,
             "5": 0.22,
             "6": 1.0,
             "7": 1.3333333333333333
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "origin-mm",
+    "runs": [
+      {
+        "requested_layers": 0,
+        "nodes": 60,
+        "tet4": 110,
+        "solid_count": 1,
+        "covered_original_faces": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "face_owners": [
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ]
+        ],
+        "coordinate_unit": "mm",
+        "explicit_edge": 8,
+        "explicit_edge_nodes": 15,
+        "explicit_face": 4,
+        "explicit_face_size": 0.22,
+        "minimum_tet_volume": 0.05273740865409282,
+        "mesh_volume": 24.0,
+        "wall": null
+      },
+      {
+        "requested_layers": 3,
+        "nodes": 516,
+        "tet4": 2082,
+        "solid_count": 1,
+        "covered_original_faces": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "face_owners": [
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ]
+        ],
+        "coordinate_unit": "mm",
+        "explicit_edge": 8,
+        "explicit_edge_nodes": 15,
+        "explicit_face": 4,
+        "explicit_face_size": 0.22,
+        "minimum_tet_volume": 0.004511718951167786,
+        "mesh_volume": 24.0,
+        "wall": {
+          "method": "first-interior-ray-of-same-solid",
+          "requested_layers": 3,
+          "probes": 12,
+          "opposing_hits": 8,
+          "point_limits": 212,
+          "budget_scale": 1.0,
+          "estimated_tet_budget": 120000,
+          "minimum_sampled_thickness": 1.0,
+          "minimum_applied_point_size": 0.3333333333333333,
+          "face_limits": {
+            "2": 1.3333333333333333,
+            "3": 1.3333333333333333,
+            "4": 0.22,
+            "5": 0.3333333333333333
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "far-origin-10km-mm",
+    "runs": [
+      {
+        "requested_layers": 0,
+        "nodes": 69,
+        "tet4": 140,
+        "solid_count": 1,
+        "covered_original_faces": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "face_owners": [
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ]
+        ],
+        "coordinate_unit": "mm",
+        "explicit_edge": 8,
+        "explicit_edge_nodes": 15,
+        "explicit_face": 4,
+        "explicit_face_size": 0.22,
+        "minimum_tet_volume": 0.050353597161105,
+        "mesh_volume": 24.0,
+        "wall": null
+      },
+      {
+        "requested_layers": 3,
+        "nodes": 254,
+        "tet4": 614,
+        "solid_count": 1,
+        "covered_original_faces": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "face_owners": [
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ],
+          [
+            "solid:0"
+          ]
+        ],
+        "coordinate_unit": "mm",
+        "explicit_edge": 8,
+        "explicit_edge_nodes": 15,
+        "explicit_face": 4,
+        "explicit_face_size": 0.22,
+        "minimum_tet_volume": 0.004789017124745837,
+        "mesh_volume": 24.0,
+        "wall": {
+          "method": "first-interior-ray-of-same-solid",
+          "requested_layers": 3,
+          "probes": 12,
+          "opposing_hits": 8,
+          "point_limits": 212,
+          "budget_scale": 1.0,
+          "estimated_tet_budget": 120000,
+          "minimum_sampled_thickness": 1.0,
+          "minimum_applied_point_size": 0.3333333333333333,
+          "face_limits": {
+            "2": 1.3333333333333333,
+            "3": 1.3333333333333333,
+            "4": 0.22,
+            "5": 0.3333333333333333
           }
         }
       }

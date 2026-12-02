@@ -1,0 +1,1139 @@
+{
+  "upstream_commit": "8f00f02579037cc893042f2ee2c910b20e3fb1b0",
+  "models": [
+    {
+      "id": "i01o_m1",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i01o_m1.yaml",
+      "cad": {
+        "name": "i01o_m1.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i01o_m1.step",
+        "sha256": "ee9f5271e93387baa4a9916d318a8a4b643ce3bcae92ef299c27e9a28eb3c763",
+        "bytes": 176092
+      },
+      "official_uniform_tets": {
+        "name": "i01u_m1.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i01u_m1.vtk",
+        "sha256": "d0cb7aa611bc02e3269450aaec9b48ca73ccb64fdffde6cd09c495cf77d5248f",
+        "bytes": 3415473
+      }
+    },
+    {
+      "id": "i02o_m2",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i02o_m2.yaml",
+      "cad": {
+        "name": "i02o_m2.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i02o_m2.step",
+        "sha256": "36ff0fe720642e7e8f1335414115ccdaefd066376857e5b356c87cff2f6bf61c",
+        "bytes": 101478
+      },
+      "official_uniform_tets": {
+        "name": "i02u_m2.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i02u_m2.vtk",
+        "sha256": "4f1a78228396b98b65d495247efe0ed09c91a278a41d9b364bd6ac55491e02de",
+        "bytes": 7392260
+      }
+    },
+    {
+      "id": "i03o_m3",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i03o_m3.yaml",
+      "cad": {
+        "name": "i03o_m3.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i03o_m3.step",
+        "sha256": "c42862fa6bc1e94a9bb70e43a7dc9901aa5281d7b58de6ee4699494088286008",
+        "bytes": 245700
+      },
+      "official_uniform_tets": {
+        "name": "i03u_m3.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i03u_m3.vtk",
+        "sha256": "63dbd814ba628df620390210ade0421b1f4b172178fccdd8dc296121bb86206c",
+        "bytes": 7007381
+      }
+    },
+    {
+      "id": "i04o_m4",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i04o_m4.yaml",
+      "cad": {
+        "name": "i04o_m4.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i04o_m4.step",
+        "sha256": "4db1184484bfa5a3aa8b426b59354ae68f04efe8133d141ca456ba0a94a0c23a",
+        "bytes": 213862
+      },
+      "official_uniform_tets": {
+        "name": "i04u_m4.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i04u_m4.vtk",
+        "sha256": "fa5b33c53a67db518c3409718286b8a261d34d0a2f7a02afb8c5d318b6bd95c1",
+        "bytes": 14286876
+      }
+    },
+    {
+      "id": "i05o_m5",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i05o_m5.yaml",
+      "cad": {
+        "name": "i05o_m5.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i05o_m5.step",
+        "sha256": "895f67c0669096b287077ac1bb56dad0e117cd96f78334d3129d783fd78b96cb",
+        "bytes": 276412
+      },
+      "official_uniform_tets": {
+        "name": "i05u_m5.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i05u_m5.vtk",
+        "sha256": "901acaa015ceffba9df29e9348cb6cab2473f39ca11685a6f6545af4a1dfa5ad",
+        "bytes": 16972622
+      }
+    },
+    {
+      "id": "i06o_m6",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i06o_m6.yaml",
+      "cad": {
+        "name": "i06o_m6.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i06o_m6.step",
+        "sha256": "e482dfe024a18cec468816256264afc8d5db786ae8897b680b716d7baee825a6",
+        "bytes": 141247
+      },
+      "official_uniform_tets": {
+        "name": "i06u_m6.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i06u_m6.vtk",
+        "sha256": "d4876e5540a6dfbdc3d70622bcf5f0cf07ca6a591f6f8ef3b610dc8a2d4692c9",
+        "bytes": 6070628
+      }
+    },
+    {
+      "id": "i07o_m7",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i07o_m7.yaml",
+      "cad": {
+        "name": "i07o_m7.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i07o_m7.step",
+        "sha256": "3abf099030d5d243c7546b859e904a0a68b7aab3a65baea36e8241847c3cc06b",
+        "bytes": 528797
+      },
+      "official_uniform_tets": {
+        "name": "i07u_m7.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i07u_m7.vtk",
+        "sha256": "27730eeb785625d03de25b694d3bcc9e4b52b196ff09d2c967cd14fdd2254964",
+        "bytes": 185937886
+      }
+    },
+    {
+      "id": "i08o_m8",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i08o_m8.yaml",
+      "cad": {
+        "name": "i08o_m8.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i08o_m8.step",
+        "sha256": "eecb20fa79b3e906fdb6fbe57cdb990f0b622ac75f4c911833f588ae95b4fb8c",
+        "bytes": 789609
+      },
+      "official_uniform_tets": {
+        "name": "i08u_m8.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i08u_m8.vtk",
+        "sha256": "a1f3ffbe1acc2aa5f867b5759e6299abdef3996b0e7f9f940a7b42700945eec0",
+        "bytes": 106485552
+      }
+    },
+    {
+      "id": "i09o_m9",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i09o_m9.yaml",
+      "cad": {
+        "name": "i09o_m9.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i09o_m9.step",
+        "sha256": "da2122cd2ca7f078cfb5a538a5c90bd36b0385d42afd468bd24eb9d2f095f38c",
+        "bytes": 224365
+      },
+      "official_uniform_tets": {
+        "name": "i09u_m9.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i09u_m9.vtk",
+        "sha256": "65e64d7747aa6aa131ca392006a738c76fab86cd92cd107336549f616d47377c",
+        "bytes": 2239910
+      }
+    },
+    {
+      "id": "i10o_simp",
+      "category": "industrial",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i10o_simp.yaml",
+      "cad": {
+        "name": "i10o_simp.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i10o_simp.step",
+        "sha256": "4a68724ea8f795bd8d768203a47e359388f6dc0a69034ed5e7a04402446d89ac",
+        "bytes": 15022
+      },
+      "official_uniform_tets": {
+        "name": "i10u_simp.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i10u_simp.vtk",
+        "sha256": "41bae3440b1b0edbec86642575000eb56350f30e70f29e5fc3e72d7211f99811",
+        "bytes": 2249857
+      }
+    },
+    {
+      "id": "i11o_s1",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i11o_s1.yaml",
+      "cad": {
+        "name": "i11o_s1.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i11o_s1.step",
+        "sha256": "050e679fdf2c5ada14fa958b331aa197449b970b5aad308a740666f31b9cc84b",
+        "bytes": 54393
+      },
+      "official_uniform_tets": {
+        "name": "i11u_s1.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i11u_s1.vtk",
+        "sha256": "da4d01370a83a3ab4c0db4851cf56ffae0d07a20ec800910519504edf7572f9f",
+        "bytes": 7212104
+      }
+    },
+    {
+      "id": "i12o_s5",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i12o_s5.yaml",
+      "cad": {
+        "name": "i12o_s5.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i12o_s5.step",
+        "sha256": "826da53e3af7eb79badd4490060e71b03adc8d59438a47bcd60e7ae5b5b7139e",
+        "bytes": 163128
+      },
+      "official_uniform_tets": {
+        "name": "i12u_s5.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i12u_s5.vtk",
+        "sha256": "109165560471ea9fc1d81282ec45b833e8fc0db815af82fdc0e3cd722b7e3e4b",
+        "bytes": 3097295
+      }
+    },
+    {
+      "id": "i13o_s6",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i13o_s6.yaml",
+      "cad": {
+        "name": "i13o_s6.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i13o_s6.step",
+        "sha256": "49d0d503faa4c984f916bfc8e56dd9246273c06862cbf8e8fc5c8948f3be8142",
+        "bytes": 212592
+      },
+      "official_uniform_tets": {
+        "name": "i13u_s6.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i13u_s6.vtk",
+        "sha256": "b6590214b5f5ccc4e7d04210f99b8cb0aa788ae172ced1c5c23235b01dc0ad6a",
+        "bytes": 6328823
+      }
+    },
+    {
+      "id": "i14o_s7",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i14o_s7.yaml",
+      "cad": {
+        "name": "i14o_s7.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i14o_s7.step",
+        "sha256": "07b96675108d31b0cc86adfaa7d5931c5a8e4f270219e0d609f0b239276d0b38",
+        "bytes": 32841
+      },
+      "official_uniform_tets": {
+        "name": "i14u_s7.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i14u_s7.vtk",
+        "sha256": "50a39f02f25e76acd0f2aa5abb6bc7adb737ad8d0db559feb1e63712fb1035de",
+        "bytes": 9754147
+      }
+    },
+    {
+      "id": "i15o_s8",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i15o_s8.yaml",
+      "cad": {
+        "name": "i15o_s8.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i15o_s8.step",
+        "sha256": "1d70a06d7fde50504cceaf207a758af6c2eb2488261d3f1cd740c2062d249274",
+        "bytes": 125386
+      },
+      "official_uniform_tets": {
+        "name": "i15u_s8.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i15u_s8.vtk",
+        "sha256": "4f5fc9380499100ad4e51787668cfd9e88fa6083058f43bf96034ab1cc9e8d25",
+        "bytes": 5237892
+      }
+    },
+    {
+      "id": "i16o_s9",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i16o_s9.yaml",
+      "cad": {
+        "name": "i16o_s9.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i16o_s9.step",
+        "sha256": "dc6a767962030199feaa1b006b7ab1fea89628674dc064ca6c784c9fa98271b5",
+        "bytes": 122993
+      },
+      "official_uniform_tets": {
+        "name": "i16u_s9.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i16u_s9.vtk",
+        "sha256": "b4d03eac6f024bd909fdabcd5d0c69abadaa0771d3c8726ea6878a2da7c033fb",
+        "bytes": 56158204
+      }
+    },
+    {
+      "id": "i17o_s20",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i17o_s20.yaml",
+      "cad": {
+        "name": "i17o_s20.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i17o_s20.step",
+        "sha256": "61a211379f845053b2d9c02faf0fbbb63b59db4c3498cb374b17b227f2afa7d2",
+        "bytes": 174688
+      },
+      "official_uniform_tets": {
+        "name": "i17u_s20.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i17u_s20.vtk",
+        "sha256": "37ca251d4d78516f8d04109d8c63820f426a1917e126391cd4330217b51a0f82",
+        "bytes": 8874499
+      }
+    },
+    {
+      "id": "i18o_s22",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i18o_s22.yaml",
+      "cad": {
+        "name": "i18o_s22.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i18o_s22.step",
+        "sha256": "9746cf12420ae6c6c97f42423e161531c6c2bf7c59ee006bb0f3df86998aff64",
+        "bytes": 101032
+      },
+      "official_uniform_tets": {
+        "name": "i18u_s22.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i18u_s22.vtk",
+        "sha256": "f1e76afd0a49f3cc4c64dedbd9659eb90510e00b9af3029e49cd0103b1491a71",
+        "bytes": 4075092
+      }
+    },
+    {
+      "id": "i19o_s24",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i19o_s24.yaml",
+      "cad": {
+        "name": "i19o_s24.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i19o_s24.step",
+        "sha256": "dd3f69dfee0604340738f4e489f67e6e23332040bf95b98ecf48660785bf9585",
+        "bytes": 85803
+      },
+      "official_uniform_tets": {
+        "name": "i19u_s24.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i19u_s24.vtk",
+        "sha256": "c5f67de0ee46bc5265fe82a9647e3247f757e58266521e653378302f4fa2afcd",
+        "bytes": 2072951
+      }
+    },
+    {
+      "id": "i20o_s25",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i20o_s25.yaml",
+      "cad": {
+        "name": "i20o_s25.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i20o_s25.step",
+        "sha256": "d71f88fb54e4fe4a109e60e91c712e1218b08b10ffd9d52b41797ff2e01c180b",
+        "bytes": 116306
+      },
+      "official_uniform_tets": {
+        "name": "i20u_s25.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i20u_s25.vtk",
+        "sha256": "891fc57f6bf32bf76b5ec806a6d69d73d369bd4934969ec527f40a45be8e9789",
+        "bytes": 10348751
+      }
+    },
+    {
+      "id": "i21o_s26",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i21o_s26.yaml",
+      "cad": {
+        "name": "i21o_s26.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i21o_s26.step",
+        "sha256": "599d8a053b9f14eb5d37df11ac5e378eeeff8fdb14416a84435f6262b5de4389",
+        "bytes": 166463
+      },
+      "official_uniform_tets": {
+        "name": "i21u_s26.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i21u_s26.vtk",
+        "sha256": "13e6dfa381931b3e61111c0fac81cbb71d9d5609ad59c9cfa39d934e181692ea",
+        "bytes": 14710988
+      }
+    },
+    {
+      "id": "i22o_s27",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i22o_s27.yaml",
+      "cad": {
+        "name": "i22o_s27.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i22o_s27.step",
+        "sha256": "b4a60c43cabd3c72bf61d54a23f36e6e539ad985015d2a7c377885b5d170f8c5",
+        "bytes": 177702
+      },
+      "official_uniform_tets": {
+        "name": "i22u_s27.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i22u_s27.vtk",
+        "sha256": "309ae276283c02c5c0ba51f34a3babd8267f091730afc5888c6004a92b8cfa41",
+        "bytes": 12751839
+      }
+    },
+    {
+      "id": "i23o_s31",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i23o_s31.yaml",
+      "cad": {
+        "name": "i23o_s31.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i23o_s31.step",
+        "sha256": "a44b6a5dde0d2464953617e1d9e52717a075bc96da7471c754f26cf828ca42a3",
+        "bytes": 280543
+      },
+      "official_uniform_tets": {
+        "name": "i23u_s31.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i23u_s31.vtk",
+        "sha256": "e7f0c2e33b75a980ce70c783fb0bdbff44b1a5ba2a3a78eaa5d2706d7eecb03b",
+        "bytes": 6683767
+      }
+    },
+    {
+      "id": "i24o_s34",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i24o_s34.yaml",
+      "cad": {
+        "name": "i24o_s34.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i24o_s34.step",
+        "sha256": "678425c3cc34dd0897bee49e06ded11c4c1b961a3a947bfe2ea37ac9767f7597",
+        "bytes": 215854
+      },
+      "official_uniform_tets": {
+        "name": "i24u_s34.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i24u_s34.vtk",
+        "sha256": "8f991dea1164faba83b6cc6c9cf7adb1b28587ddb3f418359502d08f1ddd309f",
+        "bytes": 23493835
+      }
+    },
+    {
+      "id": "i25o_s40",
+      "category": "industrial",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i25o_s40.yaml",
+      "cad": {
+        "name": "i25o_s40.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i25o_s40.step",
+        "sha256": "b79eb5be1fde71b6a8d086fe14800a1ec62e3a3c4618910c81c64d23718abf3b",
+        "bytes": 216438
+      },
+      "official_uniform_tets": {
+        "name": "i25u_s40.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i25u_s40.vtk",
+        "sha256": "53e138f00581aa6e2d8cce4281a2b480bdcb184374349a2c07d0a83af85534aa",
+        "bytes": 4428373
+      }
+    },
+    {
+      "id": "i26o_gc_turbo_vol1",
+      "category": "industrial",
+      "cad_license_as_declared": "GrabCAD Terms",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i26o_gc_turbo_vol1.yaml",
+      "cad": {
+        "name": "i26o_gc_turbo_vol1.brep",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i26o_gc_turbo_vol1.brep",
+        "sha256": "45efd575f37949f6b878bcee61ccb894ceca75575ae1029a39658eb172edfb32",
+        "bytes": 2135298
+      },
+      "official_uniform_tets": {
+        "name": "i26u_gc_turbo_vol1.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i26u_gc_turbo_vol1.vtk",
+        "sha256": "52b1ebc36775c21d3ae0074db9360aacfa3ee56f1b9b57ab9aa9b1514fbd418b",
+        "bytes": 217526587
+      }
+    },
+    {
+      "id": "i27o_gc_turbo_vol2",
+      "category": "industrial",
+      "cad_license_as_declared": "GrabCAD Terms",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i27o_gc_turbo_vol2.yaml",
+      "cad": {
+        "name": "i27o_gc_turbo_vol2.brep",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i27o_gc_turbo_vol2.brep",
+        "sha256": "62e8516037c2b59946d76cbaf3baf5fa675caf34ae5868f51d45cffbb63b8be1",
+        "bytes": 793467
+      },
+      "official_uniform_tets": {
+        "name": "i27u_gc_turbo_vol2.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i27u_gc_turbo_vol2.vtk",
+        "sha256": "6e35dcc0afb7c74de05777df31d874d8513fc32eb1737dd49771d35058df8651",
+        "bytes": 199893088
+      }
+    },
+    {
+      "id": "i28o_gc_tire_1218",
+      "category": "industrial",
+      "cad_license_as_declared": "GrabCAD Terms",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i28o_gc_tire_1218.yaml",
+      "cad": {
+        "name": "i28o_gc_tire_1218.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i28o_gc_tire_1218.step",
+        "sha256": "9ba4ff39f3d087f7f6195f46a3e2ea9417c11e738d9dd9619d33844d66b6c427",
+        "bytes": 15632864
+      },
+      "official_uniform_tets": {
+        "name": "i28u_gc_tire_1218.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i28u_gc_tire_1218.vtk",
+        "sha256": "c15cbe3abd278be001888cf9291567077c5b3d7b4fbfec6278bbfd4ceabc5f5a",
+        "bytes": 131694904
+      }
+    },
+    {
+      "id": "i29o_bracket",
+      "category": "industrial",
+      "cad_license_as_declared": "GrabCAD Terms",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i29o_bracket.yaml",
+      "cad": {
+        "name": "i29o_bracket.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i29o_bracket.step",
+        "sha256": "f5a555d9882c1f4dd5d61a97c6aeaa668f09734b4758257ac727f19eb342274e",
+        "bytes": 1436000
+      },
+      "official_uniform_tets": {
+        "name": "i29u_bracket.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i29u_bracket.vtk",
+        "sha256": "b6011118f89090c2e41f21af800b478046ec19e3837d0cf39ad2f8e3aa7740d5",
+        "bytes": 1791825
+      }
+    },
+    {
+      "id": "i30o_9858_screw",
+      "category": "industrial",
+      "cad_license_as_declared": "Onshape Terms of Use 1g.ii",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i30o_9858_screw.yaml",
+      "cad": {
+        "name": "i30o_9858_screw.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i30o_9858_screw.step",
+        "sha256": "51696bdb0827d41158ac68ec9ee9c2b0522484078d6d244f7266ff978c28a147",
+        "bytes": 203383
+      },
+      "official_uniform_tets": {
+        "name": "i30u_9858_screw.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i30u_9858_screw.vtk",
+        "sha256": "f398ad4b8422e02f6aa36b905061fc5952a8b8d2c73fa136aa9bd0be9760bd34",
+        "bytes": 91025679
+      }
+    },
+    {
+      "id": "i31o_dlr_f6",
+      "category": "industrial",
+      "cad_license_as_declared": "Unknown - AIAA-DPW/DLR",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/i31o_dlr_f6.yaml",
+      "cad": {
+        "name": "i31o_dlr_f6.brep",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/i31o_dlr_f6.brep",
+        "sha256": "a2ecfefc6b94baf3054cb8dca766e3f6270e103fe92da3c4ddf4a5af8effc371",
+        "bytes": 2570927
+      },
+      "official_uniform_tets": {
+        "name": "i31u_dlr_f6.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/i31u_dlr_f6.vtk",
+        "sha256": "d99b729414116cfe8f20fd6cda07e81e4067efd110cb73d56263c9b05b0a781f",
+        "bytes": 913244036
+      }
+    },
+    {
+      "id": "n01o_cross_cyls_sr",
+      "category": "nasty",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n01o_cross_cyls_sr.yaml",
+      "cad": {
+        "name": "n01o_cross_cyls_sr.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n01o_cross_cyls_sr.geo",
+        "sha256": "c7a1eb5915f57505c1a529ba546c0820724422077ad49a15ed99cec0d8aa9828",
+        "bytes": 260
+      },
+      "official_uniform_tets": {
+        "name": "n01u_cross_cyls_sr.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n01u_cross_cyls_sr.vtk",
+        "sha256": "15cbc0260d644af4440e9822c4f3ea7bfe382c24d15e27afb784b8f99d499f06",
+        "bytes": 1449945
+      }
+    },
+    {
+      "id": "n02o_skijump_anti_box_cyl",
+      "category": "nasty",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n02o_skijump_anti_box_cyl.yaml",
+      "cad": {
+        "name": "n02o_skijump_anti_box_cyl.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n02o_skijump_anti_box_cyl.geo",
+        "sha256": "cbb468a8b35f0c2918ee45b953af80aae9372d0bbf4ddb20a2084e7d82b10dfd",
+        "bytes": 399
+      },
+      "official_uniform_tets": {
+        "name": "n02u_skijump_anti_box_cyl.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n02u_skijump_anti_box_cyl.vtk",
+        "sha256": "e51acc86f8bfb47a6ac8a6f45192332baee1739cdf8fe0f89ce8885a9b93bfde",
+        "bytes": 2014945
+      }
+    },
+    {
+      "id": "n03o_skijump_box_cyl",
+      "category": "nasty",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n03o_skijump_box_cyl.yaml",
+      "cad": {
+        "name": "n03o_skijump_box_cyl.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n03o_skijump_box_cyl.geo",
+        "sha256": "179b37b756bbcaf98abae78a83063ce5d802bc65d45fbc20b95302ce377b910b",
+        "bytes": 292
+      },
+      "official_uniform_tets": {
+        "name": "n03u_skijump_box_cyl.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n03u_skijump_box_cyl.vtk",
+        "sha256": "e60526b4790bb691b63eb4103e7018310a3b1da6563ae94c2356285dd03a30cb",
+        "bytes": 426771
+      }
+    },
+    {
+      "id": "n04o_transition_prism",
+      "category": "nasty",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n04o_transition_prism.yaml",
+      "cad": {
+        "name": "n04o_transition_prism.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n04o_transition_prism.geo",
+        "sha256": "6471b51da9c577bb8ac6576dfc66c8465f428a2eec79a1bab3eb3c914021ba87",
+        "bytes": 908
+      },
+      "official_uniform_tets": {
+        "name": "n04u_transition_prism.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n04u_transition_prism.vtk",
+        "sha256": "0bb06ad1f3d77bf40d77a0f82d9b5bdb06e8b40c3744fa2bab01e6662465b80a",
+        "bytes": 375000
+      }
+    },
+    {
+      "id": "n05o_box_min_pcyls",
+      "category": "nasty",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n05o_box_min_pcyls.yaml",
+      "cad": {
+        "name": "n05o_box_min_pcyls.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n05o_box_min_pcyls.geo",
+        "sha256": "812d91f26567c55cff4ae3896f637786ae1c7607ec6cb7526a810c317b46ce93",
+        "bytes": 960
+      },
+      "official_uniform_tets": {
+        "name": "n05u_box_min_pcyls.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n05u_box_min_pcyls.vtk",
+        "sha256": "c3c2adfc96a2eb3106f79dd5735cc4a6b8fa698917f03fc61faf4ea6e5cfd0fe",
+        "bytes": 3025479
+      }
+    },
+    {
+      "id": "n06o_anti_pentapyr",
+      "category": "nasty",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n06o_anti_pentapyr.yaml",
+      "cad": {
+        "name": "n06o_anti_pentapyr.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n06o_anti_pentapyr.geo",
+        "sha256": "6c639157693e40f93a9e89947d88c2daaf5f52a635ff39e2c1e6b6f8d8fc6b20",
+        "bytes": 1105
+      },
+      "official_uniform_tets": {
+        "name": "n06u_anti_pentapyr.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n06u_anti_pentapyr.vtk",
+        "sha256": "fd26de9f2b7c9876d03d67dc67feef006ad07170f9cf9fa037f538d5a5157d66",
+        "bytes": 18734
+      }
+    },
+    {
+      "id": "n07o_anti_pyramid",
+      "category": "nasty",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n07o_anti_pyramid.yaml",
+      "cad": {
+        "name": "n07o_anti_pyramid.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n07o_anti_pyramid.geo",
+        "sha256": "00c4595eb513a1d1175ad20266b7dda74e8ef5086ccd7e81cbb9d6dbe6be4050",
+        "bytes": 647
+      },
+      "official_uniform_tets": {
+        "name": "n07u_anti_pyramid.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n07u_anti_pyramid.vtk",
+        "sha256": "360e03bfc0b6f9d35645b326360c339ca58a5c55a14c59fbe3c0a230ed51d8bd",
+        "bytes": 7105467
+      }
+    },
+    {
+      "id": "n08o_pentapyr",
+      "category": "nasty",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n08o_pentapyr.yaml",
+      "cad": {
+        "name": "n08o_pentapyr.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n08o_pentapyr.geo",
+        "sha256": "8033e9fd2317592643d8c1423b6b47193b40a022746f22e3a4939d80fcd5575d",
+        "bytes": 1006
+      },
+      "official_uniform_tets": {
+        "name": "n08u_pentapyr.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n08u_pentapyr.vtk",
+        "sha256": "fed8f40d47d83fcb001f2ea50d3fe203589f7e4179ee722e64a730596a4f2f1b",
+        "bytes": 479930
+      }
+    },
+    {
+      "id": "n09o_pyramid",
+      "category": "nasty",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n09o_pyramid.yaml",
+      "cad": {
+        "name": "n09o_pyramid.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n09o_pyramid.geo",
+        "sha256": "7b83e71b7ecb11e06097860a7e7a2a183f349d450658aae269a8f112e92274b2",
+        "bytes": 546
+      },
+      "official_uniform_tets": {
+        "name": "n09u_pyramid.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n09u_pyramid.vtk",
+        "sha256": "46bd20dd94e9cf0e50ef69852969150dfcb51dbcdf4b9a9394f175dc4735c7a3",
+        "bytes": 733513
+      }
+    },
+    {
+      "id": "n10o_qtorus_cyl",
+      "category": "nasty",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n10o_qtorus_cyl.yaml",
+      "cad": {
+        "name": "n10o_qtorus_cyl.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n10o_qtorus_cyl.step",
+        "sha256": "c17ad4e502bde700924c7121eefb654edcf2f298e669f9b2bfd8ab96bb0216f2",
+        "bytes": 160441
+      },
+      "official_uniform_tets": {
+        "name": "n10u_qtorus_cyl.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n10u_qtorus_cyl.vtk",
+        "sha256": "ee9c75ed430432841d27af1e4f255312cae54fbd643f0b67f34f64c2fc429364",
+        "bytes": 1953747
+      }
+    },
+    {
+      "id": "n11o_limit_cycle",
+      "category": "nasty",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n11o_limit_cycle.yaml",
+      "cad": {
+        "name": "n11o_limit_cycle.stp",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n11o_limit_cycle.stp",
+        "sha256": "aeed7d144821bfef246995adc75732eeb79aa63e8368b76d994b4e5172943f0d",
+        "bytes": 8666
+      },
+      "official_uniform_tets": {
+        "name": "n11u_limit_cycle.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n11u_limit_cycle.vtk",
+        "sha256": "c2daceec14835f3d827c212d7cd07321e6878e03b3ec2b95ddaf582f222d4b11",
+        "bytes": 933436
+      }
+    },
+    {
+      "id": "n12o_limit_cycle_genus0",
+      "category": "nasty",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n12o_limit_cycle_genus0.yaml",
+      "cad": {
+        "name": "n12o_limit_cycle_genus0.stp",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n12o_limit_cycle_genus0.stp",
+        "sha256": "8c8e1edb2c6c55d86657b9101647ebceca29439c41975de17faac97f9d88bbf9",
+        "bytes": 7514
+      },
+      "official_uniform_tets": {
+        "name": "n12u_limit_cycle_genus0.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n12u_limit_cycle_genus0.vtk",
+        "sha256": "ce0ac3f22a23d311d3ddaed8ddf2f8fe84249af14a3333cb7eb142de72b9730b",
+        "bytes": 1387542
+      }
+    },
+    {
+      "id": "n13o_acute_line",
+      "category": "nasty",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n13o_acute_line.yaml",
+      "cad": {
+        "name": "n13o_acute_line.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n13o_acute_line.geo",
+        "sha256": "7d8c72840249c5f71ce348414a3432715e40f2376024f89588515d0f1582c175",
+        "bytes": 149
+      },
+      "official_uniform_tets": {
+        "name": "n13u_acute_line.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n13u_acute_line.vtk",
+        "sha256": "cae4bbdf2c8f4dd631a2594254132060b5b390c97ef3582988ef9b6d53511106",
+        "bytes": 79924
+      }
+    },
+    {
+      "id": "n14o_octahedron",
+      "category": "nasty",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n14o_octahedron.yaml",
+      "cad": {
+        "name": "n14o_octahedron.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n14o_octahedron.geo",
+        "sha256": "9b9794e74df5e4d35bfc9e56223d0257051b254aceadbc346176d803979a59f8",
+        "bytes": 935
+      },
+      "official_uniform_tets": {
+        "name": "n14u_octahedron.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n14u_octahedron.vtk",
+        "sha256": "13150a85b1b126407c604fa5c43a13dd8fa13c919e71cf05af2e7696391558fe",
+        "bytes": 294454
+      }
+    },
+    {
+      "id": "n15o_icosahedron",
+      "category": "nasty",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/n15o_icosahedron.yaml",
+      "cad": {
+        "name": "n15o_icosahedron.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/n15o_icosahedron.geo",
+        "sha256": "b437fb32ddaaf997b689a77a68f83057f6dcaa43410dcd1369e374be64f04aff",
+        "bytes": 2440
+      },
+      "official_uniform_tets": {
+        "name": "n15u_icosahedron.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/n15u_icosahedron.vtk",
+        "sha256": "585e28c313b9e40d2f9c5853ed3ece48104c89c6ea63018d697056f90877c321",
+        "bytes": 216919
+      }
+    },
+    {
+      "id": "s01o_cube",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s01o_cube.yaml",
+      "cad": {
+        "name": "s01o_cube.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s01o_cube.geo",
+        "sha256": "e17e585866ec93fcb0f2ed2ca6412ad962ef0dd84d76c594406d4bde74425f28",
+        "bytes": 509
+      },
+      "official_uniform_tets": {
+        "name": "s01u_cube.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s01u_cube.vtk",
+        "sha256": "99031524b9b27072f9810bfe3c57af428be442073600b02b07335f70b3e2ddc7",
+        "bytes": 412686
+      }
+    },
+    {
+      "id": "s02o_prism",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s02o_prism.yaml",
+      "cad": {
+        "name": "s02o_prism.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s02o_prism.geo",
+        "sha256": "e83703ebd21a5f2d029162aff10afb9029800412660ce5971078f92dffd0dd35",
+        "bytes": 309
+      },
+      "official_uniform_tets": {
+        "name": "s02u_prism.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s02u_prism.vtk",
+        "sha256": "efe37d108b6192b33417f92f5e56934f39af6f8fedce93161fcc64448981ce56",
+        "bytes": 107426
+      }
+    },
+    {
+      "id": "s03o_pentagon",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s03o_pentagon.yaml",
+      "cad": {
+        "name": "s03o_pentagon.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s03o_pentagon.geo",
+        "sha256": "6cd0226440f4490e36a1d7ea4b74c770d2d1a9003e03cf855b9af1611bf7cb06",
+        "bytes": 1252
+      },
+      "official_uniform_tets": {
+        "name": "s03u_pentagon.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s03u_pentagon.vtk",
+        "sha256": "05b25f776be715e4c06f07cebbbcabecd12749fc256ab70dcc7db8fe097d778d",
+        "bytes": 870636
+      }
+    },
+    {
+      "id": "s04o_tetrahedron",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s04o_tetrahedron.yaml",
+      "cad": {
+        "name": "s04o_tetrahedron.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s04o_tetrahedron.geo",
+        "sha256": "1eca4438d40b68c1776053b69a14472de292809e597cf9f6a455a8c04ced6f3d",
+        "bytes": 598
+      },
+      "official_uniform_tets": {
+        "name": "s04u_tetrahedron.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s04u_tetrahedron.vtk",
+        "sha256": "820455bc32f28cc773e9a4c9a290537db26a8370c3c721ea842a729d5fdb253a",
+        "bytes": 404142
+      }
+    },
+    {
+      "id": "s05o_cube_sphere",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s05o_cube_sphere.yaml",
+      "cad": {
+        "name": "s05o_cube_sphere.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s05o_cube_sphere.geo",
+        "sha256": "5744dcc16704030d319096fd97a121e54a8b548c75f04b8ff31f9aaf7202cbeb",
+        "bytes": 248
+      },
+      "official_uniform_tets": {
+        "name": "s05u_cube_sphere.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s05u_cube_sphere.vtk",
+        "sha256": "4d2441267d11749325786548cce6268047bd5aa75f836cc2cfdad0dc5e5d1bb7",
+        "bytes": 3017771
+      }
+    },
+    {
+      "id": "s06o_dodecahedron",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s06o_dodecahedron.yaml",
+      "cad": {
+        "name": "s06o_dodecahedron.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s06o_dodecahedron.geo",
+        "sha256": "7a16464323271936afbd80fd539a8d53f46a0a936de30c8ec164a5eaf797b039",
+        "bytes": 2253
+      },
+      "official_uniform_tets": {
+        "name": "s06u_dodecahedron.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s06u_dodecahedron.vtk",
+        "sha256": "c057d8905349a2837815efbcab9a847861e1015af9966fd65f469e69c482526c",
+        "bytes": 47142
+      }
+    },
+    {
+      "id": "s07o_notch",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s07o_notch.yaml",
+      "cad": {
+        "name": "s07o_notch.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s07o_notch.geo",
+        "sha256": "9163fa5aee2668eba16451f8a5f52ff0960481d7d05546dd3d339bad27301cb5",
+        "bytes": 257
+      },
+      "official_uniform_tets": {
+        "name": "s07u_notch.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s07u_notch.vtk",
+        "sha256": "e1f309be667d9a52f1ce298e736fe4927ca026cb92342490b8e46adfdca717c5",
+        "bytes": 372644
+      }
+    },
+    {
+      "id": "s08o_cross_cyls_dr",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s08o_cross_cyls_dr.yaml",
+      "cad": {
+        "name": "s08o_cross_cyls_dr.geo",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s08o_cross_cyls_dr.geo",
+        "sha256": "7a61c3fddb2511de60115bb382d0364308a613ededa4cecea8134d23872fcb34",
+        "bytes": 260
+      },
+      "official_uniform_tets": {
+        "name": "s08u_cross_cyls_dr.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s08u_cross_cyls_dr.vtk",
+        "sha256": "76b36b81f7555bc75a2ab2d13a47179bfc160e15de14a60d12044af1bda48cdc",
+        "bytes": 481652
+      }
+    },
+    {
+      "id": "s09o_bridge",
+      "category": "simple",
+      "cad_license_as_declared": "Apache 2.0",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s09o_bridge.yaml",
+      "cad": {
+        "name": "s09o_bridge.step",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s09o_bridge.step",
+        "sha256": "826c78291847afe454a1ab63db7165ada6a24189949cba087f502224f4503043",
+        "bytes": 179944
+      },
+      "official_uniform_tets": {
+        "name": "s09u_bridge.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s09u_bridge.vtk",
+        "sha256": "6ef3e4a84689eccebda713a1fd49b8921e452c2414db604aec38f7d01e486b64",
+        "bytes": 2244504
+      }
+    },
+    {
+      "id": "s10o_cyl_cutsphere",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s10o_cyl_cutsphere.yaml",
+      "cad": {
+        "name": "s10o_cyl_cutsphere.stp",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s10o_cyl_cutsphere.stp",
+        "sha256": "5c367fe3dde1e7ff9187a4c6ded82d8e07910518828eca217b5463600eef65f7",
+        "bytes": 7513
+      },
+      "official_uniform_tets": {
+        "name": "s10u_cyl_cutsphere.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s10u_cyl_cutsphere.vtk",
+        "sha256": "22fe5aa57610e35ada7153288aae00ac4d661537033b0a82fd890e3fb021e02a",
+        "bytes": 278794
+      }
+    },
+    {
+      "id": "s11o_cube_cyl",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s11o_cube_cyl.yaml",
+      "cad": {
+        "name": "s11o_cube_cyl.stp",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s11o_cube_cyl.stp",
+        "sha256": "f7a5bf00e82cfe72e5509f4ebbd0983e6340a4d30cf63f563c7d61cb1d93a3ec",
+        "bytes": 9483
+      },
+      "official_uniform_tets": {
+        "name": "s11u_cube_cyl.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s11u_cube_cyl.vtk",
+        "sha256": "5e393cb1c6884efab6d4b7b44a73bb12d94a53aef56f109e06bce703afe0e2a4",
+        "bytes": 1678361
+      }
+    },
+    {
+      "id": "s12o_cube_rounded_1",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s12o_cube_rounded_1.yaml",
+      "cad": {
+        "name": "s12o_cube_rounded_1.stp",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s12o_cube_rounded_1.stp",
+        "sha256": "d715bff6a2b728ce480f2d9c9e664e2589d3eb8185333bfd52a38358b009d6f9",
+        "bytes": 25148
+      },
+      "official_uniform_tets": {
+        "name": "s12u_cube_rounded_1.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s12u_cube_rounded_1.vtk",
+        "sha256": "16e7bd4da5f198c1699de8ec61656e53867f8be5de8db68c46a2da0dfcc25a89",
+        "bytes": 409527
+      }
+    },
+    {
+      "id": "s13o_cube_rounded_2",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s13o_cube_rounded_2.yaml",
+      "cad": {
+        "name": "s13o_cube_rounded_2.stp",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s13o_cube_rounded_2.stp",
+        "sha256": "5bb37e8fdb307420b37697f1d3dff140c62a195c57ac4e46ac8effdcdefb9cee",
+        "bytes": 25156
+      },
+      "official_uniform_tets": {
+        "name": "s13u_cube_rounded_2.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s13u_cube_rounded_2.vtk",
+        "sha256": "ef5283a98640463e893878536fb85fb0ae8e75740166c22725467a0eef51d3bd",
+        "bytes": 407125
+      }
+    },
+    {
+      "id": "s14o_cube_corner_sub_sphere",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s14o_cube_corner_sub_sphere.yaml",
+      "cad": {
+        "name": "s14o_cube_corner_sub_sphere.stp",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s14o_cube_corner_sub_sphere.stp",
+        "sha256": "4033aaac3594a307ba45ba25ee9a61821cc3eb8b8d1ec7313d09795dd4155da8",
+        "bytes": 9375
+      },
+      "official_uniform_tets": {
+        "name": "s14u_cube_corner_sub_sphere.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s14u_cube_corner_sub_sphere.vtk",
+        "sha256": "970bf52956a50cff2c0e1618f79fc63b79552d13b958eff980438ac7d3ba1c96",
+        "bytes": 1312518
+      }
+    },
+    {
+      "id": "s15o_cylinder",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s15o_cylinder.yaml",
+      "cad": {
+        "name": "s15o_cylinder.stp",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s15o_cylinder.stp",
+        "sha256": "8749e3becc3bac964332723f214b5d63d65adda987c77be8eece6dae39ab475e",
+        "bytes": 4513
+      },
+      "official_uniform_tets": {
+        "name": "s15u_cylinder.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s15u_cylinder.vtk",
+        "sha256": "d643a423fbc09286b4215be009b61be3895fb89f946033e3a465ef18457d722b",
+        "bytes": 1606163
+      }
+    },
+    {
+      "id": "s16o_torus",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s16o_torus.yaml",
+      "cad": {
+        "name": "s16o_torus.stp",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s16o_torus.stp",
+        "sha256": "11b66b2754825c44d15036e2b702a49b1412ec58787e221690043e64f3a85aef",
+        "bytes": 3246
+      },
+      "official_uniform_tets": {
+        "name": "s16u_torus.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s16u_torus.vtk",
+        "sha256": "1e1b8098d53ff82c96a4fb161ff05adb9a387b395495ac4f848e60feef5c4188",
+        "bytes": 1938224
+      }
+    },
+    {
+      "id": "s17o_sphere",
+      "category": "simple",
+      "cad_license_as_declared": "Public Domain",
+      "source_metadata": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/meta/s17o_sphere.yaml",
+      "cad": {
+        "name": "s17o_sphere.stp",
+        "url": "https://raw.githubusercontent.com/cgg-bern/hex-me-if-you-can/8f00f02579037cc893042f2ee2c910b20e3fb1b0/original/s17o_sphere.stp",
+        "sha256": "91e226398b4542f4cc2ffd082280aa8546051fb5876ce064385a2b84892da549",
+        "bytes": 5638
+      },
+      "official_uniform_tets": {
+        "name": "s17u_sphere.vtk",
+        "url": "https://hexme.algohex.eu/catalog/meshes/s17u_sphere.vtk",
+        "sha256": "c70e96ededd810754dfd07d7247c793d737b37285452bdd5d2670edf857e217e",
+        "bytes": 750760
+      }
+    }
+  ]
+}
