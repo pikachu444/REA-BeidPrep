@@ -1,0 +1,63 @@
+{
+  "input": "rounded L bracket",
+  "size": 1.0,
+  "pytest_separate": true,
+  "qt_platform": "offscreen",
+  "vtk_version": "9.7.2",
+  "actual_mesh_menu": true,
+  "selected_real_qfiledialog": true,
+  "continuous_render": {
+    "class": "vtkEGLRenderWindow",
+    "size": [
+      371,
+      734
+    ],
+    "distinct_rgb": 401,
+    "cells": 15694,
+    "tetrahedra": 15694
+  },
+  "resumed_render": {
+    "class": "vtkEGLRenderWindow",
+    "size": [
+      371,
+      734
+    ],
+    "distinct_rgb": 401,
+    "cells": 15694,
+    "tetrahedra": 15694
+  },
+  "source_removed": true,
+  "package_moved": true,
+  "adopted_tets": 15694,
+  "original_quality": {
+    "0": {
+      "tetrahedra": 15698,
+      "below_threshold": 12,
+      "minimum_quality": 0.1259049526793213,
+      "deficit": 0.3491544710453013,
+      "volume": 4263.95879171544
+    }
+  },
+  "new_quality": {
+    "0": {
+      "tetrahedra": 15694,
+      "below_threshold": 11,
+      "minimum_quality": 0.1259049526793213,
+      "deficit": 0.324212213829547,
+      "volume": 4263.958791715442
+    }
+  },
+  "decision": "improved",
+  "native_candidate_arrays": 9,
+  "published_arrays_equal": 11,
+  "previous_project_reopened": true,
+  "reopened_exact_connectivity_hash": "1f29c0545708eed55ce9573c940ced075b12c08e423e0df7cfb3f00b1374d0ef",
+  "max_reopened_coordinate_difference": 0.0,
+  "undo_redo": true,
+  "elapsed_seconds": 22.93710834700005,
+  "fresh_process_project_only_reopen": {
+    "elements": 15694,
+    "connectivity": "1f29c0545708eed55ce9573c940ced075b12c08e423e0df7cfb3f00b1374d0ef",
+    "coordinates": "7a5e73c120fef2f3f394085bbc9991aad6daf41ac2fee28dfde4de08ca041771"
+  }
+}
