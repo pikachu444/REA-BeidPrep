@@ -18,6 +18,24 @@ class FitBudgetReached(TimeoutError):
     """Stop fitting while leaving time to check a fully evaluated candidate."""
 
 
+def compatible_mesh_input(path, current, module_sources):
+    # The two recorded releases used the complete CLI function, including
+    # its reporting code, in their digest. Their sampling and subdivision
+    # rules for the original projector have been retained.
+    if current['points'].get('span_boundaries') or hashlib.sha256(module_sources.encode()).hexdigest() != (
+            '614f8dd9a2f4b2fbf1929846ff6a927f308e6b4b45102ce0fcdfb1d3bd0a7d68'):
+        return current
+    with np.load(path, allow_pickle=False) as stored:
+        old = json.loads(str(stored['fingerprint']))
+    algorithm = old.get('algorithm')
+    options = dict(current['options'])
+    if algorithm == '85b7d184eb25c4fc48256acf09936d888a2fd3c78d120ecf4f6a87c7a7b9282b' and not options['seed_rows']:
+        del options['seed_rows']
+    elif algorithm != '19596f4fa69e0c13d75e1d94968001855411b1df8628394b28345392f439c3c8':
+        return current
+    return dict(current, algorithm=algorithm, options=options)
+
+
 def run(args):
     from caelab_prep.reconstruction.cad.io import read_shape, unique_solids, write_brep
     from caelab_prep.reconstruction.cad.midsurface import _faces
@@ -34,6 +52,8 @@ def run(args):
         raise ValueError('Seed rows must be finite and strictly inside the unit chart')
     if args.fit_seconds is not None and not 0 < args.fit_seconds < args.timeout:
         raise ValueError('The fit budget must be positive and shorter than the overall timeout')
+    if args.span_boundaries and not args.parametric_boundaries:
+        raise ValueError('The span search requires original surface pcurve boundaries')
     folder = Path(args.output)
     folder.mkdir(parents=True, exist_ok=False)
     def save(name, value):
@@ -66,8 +86,12 @@ def run(args):
     from caelab_prep.reconstruction.cad.cached_face_distance import CachedFaceDistance
     from caelab_prep.reconstruction.cad.parametric_face_distance import (
         ParametricFaceDistance, ParametricBoundaryProjector, SurfaceProjectionCandidates)
+    distance_type = ParametricFaceDistance
+    if args.span_boundaries:
+        from caelab_prep.reconstruction.cad.span_boundary_distance import SpanBoundaryFaceDistance
+        distance_type = SpanBoundaryFaceDistance
     if args.parametric_boundaries:
-        oracle.solver.projectors = tuple(ParametricFaceDistance(group) for group in groups)
+        oracle.solver.projectors = tuple(distance_type(group) for group in groups)
     fingerprint = dict(source_sha256=hashlib.sha256(Path(args.source).read_bytes()).hexdigest(),
                        face=args.face, groups=[args.group_a, args.group_b], cached=args.cached_distances,
                        parametric_boundaries=args.parametric_boundaries,
@@ -80,6 +104,9 @@ def run(args):
     point_modules = ('normal_medial', 'trimmed_grid', 'solid_classification',
                      'cached_face_distance', 'parametric_face_distance',
                      'midsurface', 'rays', 'face_groups', 'io')
+    if args.span_boundaries:
+        point_modules += ('span_boundary_distance',)
+        fingerprint['span_boundaries'] = True
     fingerprint.update(schema=2,
         dependencies={name: hashlib.sha256(inspect.getsource(import_module(
             'caelab_prep.reconstruction.cad.'+name)).encode()).hexdigest() for name in point_modules},
@@ -119,14 +146,16 @@ def run(args):
     from caelab_prep.reconstruction.cad.adaptive_mesh_checkpoint import AdaptiveMeshCheckpoint
     modules = ('adaptive_midmesh', 'adaptive_medial_patches', 'adaptive_mesh_checkpoint',
                'medial_transition_chart', 'medial_feature_seeds', 'interior_ball_classifier')
+    module_sources = ''.join(inspect.getsource(import_module(
+        'caelab_prep.reconstruction.cad.'+name)) for name in modules)
     mesh_fingerprint = dict(points=fingerprint,
         options={name: getattr(args, name) for name in ('tolerance', 'divisions', 'cubic_patches',
                    'transition_face', 'feature_seeds', 'cached_containment')},
-        algorithm=hashlib.sha256((inspect.getsource(run)+'\n'+''.join(inspect.getsource(
-            import_module('caelab_prep.reconstruction.cad.'+name)) for name in modules)).encode()).hexdigest())
+        algorithm=hashlib.sha256((inspect.getsource(run)+'\n'+module_sources).encode()).hexdigest())
     mesh_fingerprint['options']['seed_rows'] = seed_rows
     if args.resume_mesh:
-        auxiliary = AdaptiveMeshCheckpoint.restore(mesher, Path(args.resume_mesh)/'mesh-state.npz', mesh_fingerprint)
+        path = Path(args.resume_mesh)/'mesh-state.npz'
+        auxiliary = AdaptiveMeshCheckpoint.restore(mesher, path, compatible_mesh_input(path, mesh_fingerprint, module_sources))
         if transition is not None:
             transition.rows.update({float(t): float(s) for t, s in auxiliary['transition_rows']})
     def save_work():
@@ -224,7 +253,7 @@ def run(args):
     if args.cached_containment:
         report['containment_cache'] = dict(hits=oracle.classifier.hits, misses=oracle.classifier.misses)
     oracle.classifier = ConfirmedSolidClassifier(solid)
-    validation_distance = ParametricFaceDistance if args.parametric_boundaries else FaceGroupProjector
+    validation_distance = distance_type if args.parametric_boundaries else FaceGroupProjector
     oracle.solver.projectors = tuple(validation_distance(group) for group in groups)
     legacy_projectors = tuple(FaceGroupProjector(group) for group in groups) if args.parametric_boundaries else None
     orientations = []
@@ -344,6 +373,8 @@ if __name__ == '__main__':
     parser.add_argument('--cached-distances', action='store_true')
     parser.add_argument('--cached-containment', action='store_true')
     parser.add_argument('--parametric-boundaries', action='store_true')
+    parser.add_argument('--span-boundaries', action='store_true',
+                        help='Search curve continuity spans when a nonlinear pcurve returned no stationary point')
     parser.add_argument('--resume-points')
     parser.add_argument('--resume-mesh', help='Folder containing a compatible mesh-state.npz')
     parser.add_argument('--transition-face', type=int)

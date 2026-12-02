@@ -39,7 +39,11 @@ def verify(folder):
     oracle = NativeMedialOracle(source, faces[args['face']], groups)
     if args.get('parametric_boundaries'):
         from caelab_prep.reconstruction.cad.parametric_face_distance import ParametricFaceDistance
-        oracle.solver.projectors = tuple(ParametricFaceDistance(group) for group in groups)
+        distance_type = ParametricFaceDistance
+        if args.get('span_boundaries'):
+            from caelab_prep.reconstruction.cad.span_boundary_distance import SpanBoundaryFaceDistance
+            distance_type = SpanBoundaryFaceDistance
+        oracle.solver.projectors = tuple(distance_type(group) for group in groups)
     native = read_shape(folder/'medial-patches.brep')
     actual_faces = _faces(native)
     surfaces = [BRep_Tool.Surface(face) for face in actual_faces]
