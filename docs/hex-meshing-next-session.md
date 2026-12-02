@@ -20,7 +20,7 @@ python scripts/reconstruction/audit_hybrid_cad_features.py /path/to/saved-cartes
 
 ## 이전 세션 브랜치의 복원 지점
 
-갤러리 PR #7 병합 시점에 아래 여덟 브랜치의 끝 커밋이 모두 main 이력에 포함된 것을 확인했다. 브랜치 이름이 정리되더라도 원 커밋에서 개발 상태를 볼 수 있다.
+12월 3일에 PR #8 병합 커밋과 원격 작업 브랜치 11개의 이력을 대조했다. 아래 9개 브랜치의 끝 커밋은 모두 `main`에 포함돼 있다. 각 링크에서 해당 세션이 마지막으로 저장한 상태를 열 수 있다. [확인한 제품 커밋](https://github.com/pikachu444/REA-BeidPrep/commit/733c80cbdda0842d3ae3309c49f7312eb6146aea)
 
 | 세션 브랜치 | 보존된 끝 커밋 |
 |---|---|
@@ -29,11 +29,12 @@ python scripts/reconstruction/audit_hybrid_cad_features.py /path/to/saved-cartes
 | codex/complex-mesh-recovery-20261201 | [48011a0a](https://github.com/pikachu444/REA-BeidPrep/commit/48011a0a2534ec9434e59b94c14cffb3fcb179c9) |
 | codex/complex-meshing-continuation-20261201 | [0235a7ba](https://github.com/pikachu444/REA-BeidPrep/commit/0235a7baa43b3df4e5731f661c854d3ae812441c) |
 | codex/hexme-gallery-handoff-20261202 | [6e2dd7c9](https://github.com/pikachu444/REA-BeidPrep/commit/6e2dd7c9fb161238b38f6a2eb253928dd693ecef) |
+| codex/hybrid-cavity-repair | [1e5cc86c](https://github.com/pikachu444/REA-BeidPrep/commit/1e5cc86cdef63ed986a8f0d6a2c9ad13e937dcc8) |
 | codex/mesh-closure-20261202 | [9260a87a](https://github.com/pikachu444/REA-BeidPrep/commit/9260a87ab47dbe7fd39ef2826411d34d6e69e781) |
 | codex/meshing-resume-and-windows-20261201 | [9260a87a](https://github.com/pikachu444/REA-BeidPrep/commit/9260a87ab47dbe7fd39ef2826411d34d6e69e781) |
 | codex/recover-original-instructions-20261201 | [f8400c66](https://github.com/pikachu444/REA-BeidPrep/commit/f8400c66ce9ab8820805cdafa9de549c45b84d09) |
 
-중립면·덕트 작업은 별도다. codex/duct-closure-20261202에는 main에 들어오지 않은 13개 커밋이 있으며, codex/adaptive-medial-mesh-20261201의 끝 커밋도 그 이력에 있다. 다음 중립면 작업에서 덕트 가지의 코드·검산 자료와 main을 함께 검토한다. [덕트 가지 끝](https://github.com/pikachu444/REA-BeidPrep/commit/78a8563e2d7d5e3cebb7cf82827bb509197b00d4) · [중립면 재시작 지점](https://github.com/pikachu444/REA-BeidPrep/commit/cfdbf8e693302caed0d562e34b17faa52193053c)
+덕트·중립면 연구의 13개 커밋은 `codex/duct-closure-20261202`에 저장돼 있다. `codex/adaptive-medial-mesh-20261201`의 8개도 이 13개에 포함된다. PR #8 시점의 `main`과 덕트 브랜치를 시험 병합했을 때 중립면 적합·체크포인트·진단 코드와 테스트 등 9개 파일에서 충돌했다. 덕트 통합 작업은 두 버전의 동작을 대조하는 단계부터 이어간다. [덕트 연구 브랜치의 코드](https://github.com/pikachu444/REA-BeidPrep/tree/78a8563e2d7d5e3cebb7cf82827bb509197b00d4) · [중립면 재시작 지점](https://github.com/pikachu444/REA-BeidPrep/commit/cfdbf8e693302caed0d562e34b17faa52193053c)
 
 ## PR #6의 기준 기록
 
@@ -108,7 +109,6 @@ python scripts/reconstruction/benchmark_hexme_thex_catalog.py "$HEX_DATA" "$HEX_
 
 혼합 전체 측정은 **CAD 간 4개 프로세스**, 순수 변환은 소형 최대 3개·대형 1개를 사용했다. 기기 가용 메모리를 확인하고 동시 프로세스를 줄일 수 있다. 순수 스크립트는 해당 출력 폴더에 모델별 JSON이 있으면 건너뛴다. 메모리 확보 후 거절 사례를 다시 검산할 때는 새 출력 폴더와 `--models i08o_m8`처럼 명시적인 ID를 사용한다. 128 MiB 초과 입력은 충분한 자원을 갖춘 별도 단일 작업으로 분리한다. 검사 하한을 낮춰 성공 수를 늘리는 것은 이 기준선의 재현이 아니다. [혼합 실행 코드](../scripts/reconstruction/benchmark_hexme_portfolio.py) · [순수 실행 코드](../scripts/reconstruction/benchmark_hexme_thex_catalog.py)
 
-**새 세션 시작문**  
-“`docs/hex-meshing-next-session.md`의 PR #6 기준과 M8·S26 진단을 읽고, 먼저 원생 Tet 공동 재분할을 제품 경로에서 시험해. 기존 하한과 CAD 소유 검사를 유지하고 새 완성 메시·잃은 모델·비용을 비교해. 효과가 없으면 다음 방법까지 평가한 뒤 근거와 결과를 저장소에 남기고 마무리해.”
+**현재 개발을 재개할 때** 최신 `main`에서 PR #8의 54/63을 기준으로 위의 ‘다음 개발 순서’를 따른다. 첫 비교에는 보관한 M8·S6 메시를 사용한다. 곡면 편차를 줄인 후보가 생기면 같은 시간·품질 조건에서 63종과 외부 10종의 채택 여부, 추가·탈락 형상과 비용을 비교한다. [PR #8의 모델별 기준값](mesher-evidence/2026-12-02/cavity-repair/models.md) · [기존 메시 패키지](mesher-evidence/2026-12-02/cavity-repair/meshes/REA_M8_S6_S26_meshes.zip)
 
 Hex 작업 밖의 원래 REA 범위는 [회수한 사용자 요구](recovered-user-instructions.md), [제품 상태와 남은 기능](reconstruction/PRODUCT_STATUS.md), [덕트 중립면·Windows·솔버 마감 기록](mesh-closure-20261202.md), [전체 구현 요구](../RECONSTRUCTION.md)에서 이어간다.

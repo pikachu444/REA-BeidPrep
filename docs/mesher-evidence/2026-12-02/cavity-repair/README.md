@@ -23,6 +23,8 @@
 
 ![M8, S6, S26에서 실제 Hex를 지나는 전체 단면과 해당 영역 확대](sections.webp)
 
+**REA에서 다시 열기.** ZIP에는 모델별 원 STEP, `mesh.msh`, `request.json`, `report.json`이 함께 있다. 압축을 풀고 저장 메시 열기에서 원하는 폴더의 `report.json`을 선택한다. S6의 `hybrid-…` 폴더는 박판 Cartesian 결과이고 `field-hex-…` 폴더는 HXT 결과다. [네 가지 저장 메시 패키지 다운로드](meshes/REA_M8_S6_S26_meshes.zip)
+
 원본 MSH도 저장소에서 받을 수 있다. 압축을 풀고 Gmsh에서 열면 전체 3차원 요소와 CAD 면별 외피를 확인할 수 있다. 원 CAD는 Franck Ledoux의 MAMBO 프로젝트가 제공했다. [M8 메시](meshes/m8-cartesian.msh.gz) · [S6 박판 메시](meshes/s6-cartesian.msh.gz) · [S6 HXT 메시](meshes/s6-hxt.msh.gz) · [S26 메시](meshes/s26-cartesian.msh.gz) · [CAD 원저작자·Apache 2.0 전문·소스 주소](../hexme-gallery/attribution.json)
 
 회청색은 Tet4, 청록색은 Hex8, 황색은 Pyramid5다. 왼쪽은 전체 단면, 오른쪽은 점선 부위의 확대다. Hex가 놓인 위치를 확인하도록 실제 Hex 중심을 지나는 평면을 사용했다. 전체 단면에 걸린 Hex는 M8 7개, S6 22개, S26 36개다. 표에 실은 M8·S6 박판 Cartesian 메시에서는 부품 체적의 95% 이상을 Pyramid와 Tet가 차지한다. [절단면과 요소 수](sections.json)

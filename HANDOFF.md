@@ -1,8 +1,8 @@
 # 중단 후 이어서 작업하기
 
-**Hex 메시의 최신 결과는 [63종 전후 비교·외부 10종·새 단면](docs/mesher-evidence/2026-12-02/cavity-repair/README.md)에 있다.** M8·S6·S26이 추가 통과해 54/63종이다. [다음 세션 인계](docs/hex-meshing-next-session.md)에 남은 9종, 실무 CAD의 실패 원인과 재현 명령을 기록했다.
+**12월 3일 복구 기준은 PR #8을 병합한 `main`입니다.** HexMe 원 CAD 63종에서 혼합 메시를 생성한 형상이 51종에서 54종으로 늘었습니다. 추가 통과는 M8·S6·S26이고 기존 통과 형상은 모두 유지됐습니다. 별도 엔진·가전·전자제품 CAD 10종은 같은 자동 설정에서 모두 탈락했습니다. 12월 2일 23시 41분(한국시간)에 병합된 제품 커밋의 GitHub 검사 13개가 모두 통과했습니다. [제품 변경과 병합](https://github.com/pikachu444/REA-BeidPrep/pull/8) · [Linux·Windows 제품 검사](https://github.com/pikachu444/REA-BeidPrep/actions/runs/46905578278) · [Windows Netgen 검사](https://github.com/pikachu444/REA-BeidPrep/actions/runs/46905578467) · [63종 모델별 결과와 외부 10종](docs/mesher-evidence/2026-12-02/cavity-repair/README.md)
 
-갱신일 2026-12-02. 이 기록의 완료 표시는 아래에 명시한 작업 범위에만 적용됩니다. BeidPrep 전체 동등 구현 완료를 뜻하지 않습니다.
+**기존 결과 열기** — 아래 ZIP을 풀고 원하는 모델 폴더의 `report.json`을 REA에서 열면 됩니다. M8과 S26은 한 가지씩, S6은 Cartesian과 HXT 두 가지가 들어 있습니다. 네 패키지 모두 새 폴더에서 REA의 저장 메시 판독기로 읽었고, Gmsh 4.15.2에서 체적 요소 수를 대조했습니다. 다음 개발은 M8·S6의 곡면 오차와 남은 산업 형상의 실패 위치에서 이어갑니다. [원 STEP·메시·생성 설정·측정 보고서 ZIP](docs/mesher-evidence/2026-12-02/cavity-repair/meshes/REA_M8_S6_S26_meshes.zip) · [다음 작업과 재현 명령](docs/hex-meshing-next-session.md)
 
 ## 12월 2일 적응형 Hex 후속
 
