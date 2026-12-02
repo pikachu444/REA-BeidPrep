@@ -155,6 +155,30 @@ def slice_image(section, bounds, size, *, highlight=None, dense=False):
     return canvas.resize(size, Image.Resampling.LANCZOS)
 
 
+def intersects_window(poly, bounds):
+    # Clip a convex, projected cell to the four sides. Positive area excludes a
+    # cell that simply touches the corner of the selected display window.
+    for axis, edge, inside in ((0, bounds[0], 1), (0, bounds[2], -1),
+                               (1, bounds[1], 1), (1, bounds[3], -1)):
+        if len(poly) < 3:
+            return False
+        kept = []
+        a = poly[-1]
+        for b in poly:
+            da, db = inside*(a[axis]-edge), inside*(b[axis]-edge)
+            if (da < 0) != (db < 0):
+                kept.append(a + da/(da-db)*(b-a))
+            if db >= 0:
+                kept.append(b)
+            a = b
+        poly = np.asarray(kept)
+    if len(poly) < 3:
+        return False
+    q = poly - poly.mean(axis=0)
+    area = abs(np.dot(q[:,0], np.roll(q[:,1],-1)) - np.dot(q[:,1], np.roll(q[:,0],-1)))
+    return area > 16*np.finfo(float).eps*np.max(np.abs(q))**2
+
+
 def human_count(n):
     return f"{n:,}"
 
@@ -246,6 +270,22 @@ def render(entry, work, out, *, local_whole=False):
         tiles.append(ext)
     for key, section in sections.items():
         tiles.append(section_panel(*labels[key], section, full, zoom, detail))
+    if len(tiles) == 3:
+        facts = panel("Model measurements", "Values refer to the whole 3D mesh")
+        facts_draw = ImageDraw.Draw(facts)
+        if pure["status"] == "available":
+            pure_note = f'{pure["below_limit"]:,} of {pure["hex8"]:,} below SJ 0.1'
+        else:
+            pure_note = "No verified pure-Hex output"
+        if hybrid["status"] == "mixed":
+            mix_note = f'{100*hybrid["measurements"]["cad_volume_error"]:.3f}% CAD volume error'
+        else:
+            mix_note = "No mixed mesh met the CAD and quality checks"
+        for j, (label, val) in enumerate((("Pure Hex8",pure_note),("CAD hybrid replay",mix_note))):
+            y = 92+j*92
+            facts_draw.text((20,y), label, font=font(16,True), fill=MUTED)
+            facts_draw.text((20,y+24), val, font=font(19), fill=INK)
+        tiles.append(facts)
     # A single large panel is retained when only the measured Tet detail exists.
     cols = 1 if len(tiles)==1 else 2
     rows = (len(tiles)+cols-1)//cols
@@ -287,10 +327,41 @@ def render(entry, work, out, *, local_whole=False):
               "source_cad_sha256":hybrid["source_sha256"], "hybrid_replay_msh_sha256":hybrid.get("mesh_sha256"),
               "section_counts":{k:len(sections[k].family) if k in sections else None for k in ("reference","pure","hybrid")},
               "image":"images/"+final.name, "image_sha256":digest(final), "preview_sha256":digest(preview)}
+    shown = {}
+    below = None
+    for key, section in sections.items():
+        if detail:
+            displayed = [i for i in section.visible(zoom) if intersects_window(section.polys[i],zoom)]
+        else:
+            displayed = np.arange(len(section.family))
+        shown[key] = len(displayed)
+        if key == "pure":
+            below = int(np.sum(section.quality[displayed] < .1))
+    record["displayed_counts"] = shown
+    record["displayed_pure_below_limit"] = below
     dist = work / ("render-local" if local_whole else "render")
     dist.mkdir(parents=True, exist_ok=True)
     (dist/(name+".json")).write_text(json.dumps(record, indent=2)+"\n")
     return record
+
+
+def overviews(entries, out):
+    for category in ("simple","nasty","industrial"):
+        group = [e for e in entries if e["category"] == category]
+        cols = 4
+        tile = (250, 179)
+        rows = (len(group)+cols-1)//cols
+        mosaic = Image.new("RGB", (cols*tile[0],55+rows*tile[1]), BG)
+        draw = ImageDraw.Draw(mosaic)
+        draw.text((11,9), f"HexMe  /  {category.capitalize()}  /  {len(group)} models",
+                  font=font(25,True),fill=INK)
+        for i,e in enumerate(group):
+            x,y = (i%cols)*tile[0], 52+(i//cols)*tile[1]
+            with Image.open(out/"previews"/(e["id"]+".webp")) as thumb:
+                preview = thumb.resize((tile[0]-8,145),Image.Resampling.LANCZOS)
+                mosaic.paste(preview,(x+4,y))
+            draw.text((x+8,y+147),e["id"],font=font(14,True),fill=INK)
+        save_image(mosaic,out/("overview-"+category+".webp"))
 
 
 def main():
@@ -308,6 +379,7 @@ def main():
             row = render(e, opts.work, opts.output, local_whole=opts.local_whole)
             print(row["id"], row["view"], row["section_counts"], flush=True)
     if not opts.id:
+        overviews(entries, opts.output)
         dist = opts.work / ("render-local" if opts.local_whole else "render")
         rows = [read(dist/(e["id"]+".json")) for e in entries]
         (opts.output/"sections.json").write_text(json.dumps(rows,indent=2)+"\n", encoding="utf8")
