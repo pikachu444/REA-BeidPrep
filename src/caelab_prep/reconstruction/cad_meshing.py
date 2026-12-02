@@ -227,6 +227,25 @@ def _worker(folder):
     from caelab_prep.reconstruction.cad_feature_sizing import preserve_trimmed_features
 
     request = json.loads((folder / "request.json").read_text())
+    checkpoint = request.pop("optimizer_checkpoint", None)
+    pending = None
+    if checkpoint is not None:
+        from caelab_prep.reconstruction.native_volume_checkpoint import (
+            VolumeOptimizerRecipe, load_volume_checkpoint, runtime_binding, save_volume_checkpoint,
+        )
+
+        if request["dimension"] != 3 or request["threads"] != 1 or checkpoint["action"] not in {"pause", "resume"}:
+            raise ValueError("Exact CAD recovery supports the original single-threaded Tet optimization call.")
+        provenance = {"operation": "cad-interior-ms3-v1", "source_sha256": _digest(request["path"]),
+                      "original_source": checkpoint["original_source"],
+                      "settings": {key: value for key, value in request.items() if key != "path"}}
+        if checkpoint["action"] == "resume":
+            pending = load_volume_checkpoint(checkpoint["file"], expected_recipe=VolumeOptimizerRecipe())
+            if pending.phase != "before_call" or pending.provenance != provenance:
+                raise ValueError("The pending optimizer call does not match the original CAD and meshing settings.")
+        else:
+            # Check the chosen native runtime before starting an expensive CAD generation.
+            runtime_binding()
     topology = CadTopology(request)
     plan = CadSurfacePlan(request, topology)
     parameters = dict(
@@ -243,7 +262,7 @@ def _worker(folder):
         feature_sizing = preserve_trimmed_features(topology, request["size"])
         # Structured planning may itself call Netgen for boundary interval sizes.
         plan.apply()
-        generated = topology.geometry.GenerateMesh(**parameters)
+        generated = pending.mesh if pending is not None else topology.geometry.GenerateMesh(**parameters)
     except Exception as exc:
         failure = _triangulation_failure(exc, topology)
         if failure is not None:
@@ -255,10 +274,18 @@ def _worker(folder):
     reference, uv_rows = read_netgen_mesh(generated, topology)
     volume_optimization = None
     if request["dimension"] == 3:
-        from caelab_prep.reconstruction.cad_volume_quality import improve_volume_mesh
+        from caelab_prep.reconstruction.cad_volume_quality import _metrics, improve_volume_mesh
+
+        if checkpoint is not None and checkpoint["action"] == "pause":
+            if not any(body["below_threshold"] for body in _metrics(reference).values()):
+                raise ValueError("The generated Tet mesh needs no additional quality pass. Use Generate analysis mesh.")
+            save_volume_checkpoint(checkpoint["file"], generated, provenance=provenance)
+            return
 
         reference, uv_rows, volume_optimization = improve_volume_mesh(
-            generated, topology, reference, uv_rows, parameters)
+            generated, topology, reference, uv_rows, parameters, pending=pending)
+        if pending is not None:
+            volume_optimization["resumed_call_id"] = pending.call_id
     arrays, face_diagnostics = CadSurfaceConverter(topology, plan).convert(reference, uv_rows)
     thickness_report = None
     if request.get("thickness_field") is not None:

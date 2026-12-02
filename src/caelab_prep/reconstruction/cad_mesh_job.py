@@ -172,7 +172,7 @@ class CadMeshJob:
     def __init__(self, request):
         self.request = request
 
-    def run(self, *, cancel=None, output=None):
+    def run(self, *, cancel=None, output=None, optimizer_checkpoint=None):
         from .netgen_fill import _runtime
         from .worker_paths import source_root, worker_script
 
@@ -181,7 +181,7 @@ class CadMeshJob:
         environment["PYTHONPATH"] = os.pathsep.join([str(source_root()), environment.get("PYTHONPATH", "")])
         with tempfile.TemporaryDirectory(prefix="caelab-cad-mesh-") as temporary:
             folder = Path(temporary)
-            snapshot = self._snapshot(folder)
+            snapshot = self._snapshot(folder, optimizer_checkpoint=optimizer_checkpoint)
             command = [
                 python,
                 str(worker_script("caelab_prep.reconstruction.cad_meshing")),
@@ -189,6 +189,10 @@ class CadMeshJob:
                 str(folder),
             ]
             elapsed = self._execute(command, environment, folder / "worker.log", cancel)
+            if optimizer_checkpoint and optimizer_checkpoint["action"] == "pause":
+                self._check_cancelled(cancel)
+                self.request.check_source("The CAD source changed while preparing the optimizer checkpoint.")
+                return
             result, arrays = self._read_result(folder, prefix, elapsed)
             self._check_cancelled(cancel)
             self.request.check_source("The CAD source changed during meshing.")
@@ -197,14 +201,17 @@ class CadMeshJob:
                 self._publish(Path(output), folder, snapshot, arrays, result.report, cancel=cancel)
             return result
 
-    def _snapshot(self, folder):
+    def _snapshot(self, folder, *, optimizer_checkpoint=None):
         snapshot = folder / ("source" + self.request.suffix)
         shutil.copyfile(self.request.source, snapshot)
         message = "The CAD source changed while creating the input snapshot."
         if source_digest(snapshot) != self.request.source_hash:
             raise RuntimeError(message)
         self.request.check_source(message)
-        (folder / "request.json").write_text(json.dumps(self.request.worker_input(snapshot)), encoding="utf8")
+        payload = self.request.worker_input(snapshot)
+        if optimizer_checkpoint is not None:
+            payload["optimizer_checkpoint"] = optimizer_checkpoint
+        (folder / "request.json").write_text(json.dumps(payload), encoding="utf8")
         return snapshot
 
     def _execute(self, command, environment, log_path, cancel):

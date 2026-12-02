@@ -20,8 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: sudo apt-get update && sudo apt-get install -y zlib1g-dev libglu1-mesa libgl1
-      - run: python -m pip install -e ".[dev]"
+      - run: sudo apt-get update && sudo apt-get install -y zlib1g-dev libglu1-mesa libgl1 libegl1 libxkbcommon0 libfontconfig1
+      - run: python -m pip install -e ".[dev,widgets]"
       - name: Build the locked native optimizer runtime
         run: |
           mkdir -p optimizer-evidence
@@ -49,6 +49,13 @@ jobs:
               subprocess.run([python, 'scripts/reconstruction/probe_native_volume_checkpoint.py', '--case', case, '--output', str(out / case)], env=env, check=True, timeout=90)
           subprocess.run([python, 'scripts/reconstruction/check_native_volume_checkpoint.py', '--layers', str(out / 'layers'), '--cad', str(out / 'cad'), '--output', str(out / 'refusals')], env=env, check=True, timeout=90)
           PY
+      - name: Cancel and resume the real CAD optimizer through the Qt dialog
+        env:
+          QT_QPA_PLATFORM: offscreen
+          BEIDPREP_TET_RECOVERY_EVIDENCE: optimizer-evidence
+        run: |
+          python scripts/reconstruction/build_native.py --if-needed
+          python -m pytest -q -ra tests/reconstruction/test_cad_optimizer_recovery.py --junitxml=optimizer-evidence/tet-gui-resume.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
