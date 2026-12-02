@@ -1,5 +1,63 @@
 [
   {
+    "model": "000-framework_desktop_psu_duct_original",
+    "original": {
+      "model": "000-framework_desktop_psu_duct_original",
+      "original": "000-framework_desktop_psu_duct_original.step",
+      "sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+      "core_size": 8.649525093927508,
+      "boundary_size": 5.189715056356505,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (81, 353, 234, 1890, 124, 429, 428, 121) | Standard transition cannot meet cell quality at native hex (711, 693, 3388, 149, 4506, 678, 3386, 534) | Standard transition cannot meet cell quality at native hex (283, 1673, 87, 435, 380, 69, 59, 361) | Standard transition cannot meet cell quality at native hex (78, 626, 7, 1338, 77, 3238, 8, 1325)",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5114
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (81, 353, 234, 1890, 124, 429, 428, 121) | Standard transition cannot meet cell quality at native hex (711, 693, 3388, 149, 4506, 678, 3386, 534) | Standard transition cannot meet cell quality at native hex (283, 1673, 87, 435, 380, 69, 59, 361) | Standard transition cannot meet cell quality at native hex (78, 626, 7, 1338, 77, 3238, 8, 1325)",
+          "seconds": 10.0342
+        }
+      ],
+      "seconds": 68.786
+    },
+    "changed": {
+      "model": "000-framework_desktop_psu_duct_original",
+      "original": "000-framework_desktop_psu_duct_original.step",
+      "sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+      "core_size": 8.649525093927508,
+      "boundary_size": 5.189715056356505,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (81, 353, 234, 1890, 124, 429, 428, 121) | Standard transition cannot meet cell quality at native hex (711, 693, 3388, 149, 4506, 678, 3386, 534) | Standard transition cannot meet cell quality at native hex (283, 1673, 87, 435, 380, 69, 59, 361) | Standard transition cannot meet cell quality at native hex (78, 626, 7, 1338, 77, 3238, 8, 1325) | thin_wall: Hybrid meshing exceeded its worker time limit.",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5113
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (81, 353, 234, 1890, 124, 429, 428, 121) | Standard transition cannot meet cell quality at native hex (711, 693, 3388, 149, 4506, 678, 3386, 534) | Standard transition cannot meet cell quality at native hex (283, 1673, 87, 435, 380, 69, 59, 361) | Standard transition cannot meet cell quality at native hex (78, 626, 7, 1338, 77, 3238, 8, 1325)",
+          "seconds": 9.4674
+        },
+        {
+          "method": "thin_wall",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 49.0337
+        }
+      ],
+      "seconds": 117.311
+    }
+  },
+  {
+    "model": "001-framework_mainboard_bottom_cover_right",
     "original": {
       "model": "001-framework_mainboard_bottom_cover_right",
       "original": "001-framework_mainboard_bottom_cover_right.step",
@@ -56,6 +114,64 @@
     }
   },
   {
+    "model": "002-oomwoo_brush_housing",
+    "original": {
+      "model": "002-oomwoo_brush_housing",
+      "original": "002-oomwoo_brush_housing.step",
+      "sha256": "2e04737e08317097ab320457d52d8927a75d379918f1c1375fc7b4d29775e1fd",
+      "core_size": 24.326553911096656,
+      "boundary_size": 14.595932346657994,
+      "status": "rejected",
+      "reason": "cartesian: No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit. | hxt: Hybrid worker did not produce a readable report.",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit.",
+          "seconds": 44.095
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Hybrid worker did not produce a readable report.",
+          "seconds": 7.1463
+        }
+      ],
+      "seconds": 54.162
+    },
+    "changed": {
+      "model": "002-oomwoo_brush_housing",
+      "original": "002-oomwoo_brush_housing.step",
+      "sha256": "2e04737e08317097ab320457d52d8927a75d379918f1c1375fc7b4d29775e1fd",
+      "core_size": 24.326553911096656,
+      "boundary_size": 14.595932346657994,
+      "status": "rejected",
+      "reason": "cartesian: No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (4389, 4376, 4375, 4388, 4164, 4176, 4175, 4163) | Standard transition cannot meet cell quality at native hex (82, 83, 126, 127, 85, 84, 124, 125) | Standard transition cannot meet cell quality at native hex (306, 305, 304, 303, 799, 798, 797, 792) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 616 surface 616 | thin_wall: Hybrid meshing exceeded its worker time limit.",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit.",
+          "seconds": 42.7761
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (4389, 4376, 4375, 4388, 4164, 4176, 4175, 4163) | Standard transition cannot meet cell quality at native hex (82, 83, 126, 127, 85, 84, 124, 125) | Standard transition cannot meet cell quality at native hex (306, 305, 304, 303, 799, 798, 797, 792) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 616 surface 616",
+          "seconds": 53.8915
+        },
+        {
+          "method": "thin_wall",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 20.3634
+        }
+      ],
+      "seconds": 120.013
+    }
+  },
+  {
+    "model": "003-oomwoo_dust_bin",
     "original": {
       "model": "003-oomwoo_dust_bin",
       "original": "003-oomwoo_dust_bin.step",
@@ -112,6 +228,62 @@
     }
   },
   {
+    "model": "004-oomwoo_suction_mount",
+    "original": {
+      "model": "004-oomwoo_suction_mount",
+      "original": "004-oomwoo_suction_mount.step",
+      "sha256": "f51f540e45af5f6b43ae3406458e35f41655bbe968589af633021daf23b59d48",
+      "core_size": 18.616266770539355,
+      "boundary_size": 11.169760062323613,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Hybrid meshing exceeded its worker time limit.",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5572
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.4558
+        }
+      ],
+      "seconds": 118.905
+    },
+    "changed": {
+      "model": "004-oomwoo_suction_mount",
+      "original": "004-oomwoo_suction_mount.step",
+      "sha256": "f51f540e45af5f6b43ae3406458e35f41655bbe968589af633021daf23b59d48",
+      "core_size": 18.616266770539355,
+      "boundary_size": 11.169760062323613,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Hybrid meshing exceeded its worker time limit. | thin_wall: time_budget_exhausted",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5604
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.4544
+        },
+        {
+          "method": "thin_wall",
+          "status": "time_budget_exhausted"
+        }
+      ],
+      "seconds": 119.265
+    }
+  },
+  {
+    "model": "005-radial_16_crankcase",
     "original": {
       "model": "005-radial_16_crankcase",
       "original": "005-radial_16_crankcase.brep",
@@ -168,6 +340,64 @@
     }
   },
   {
+    "model": "006-radial_33_came_housing",
+    "original": {
+      "model": "006-radial_33_came_housing",
+      "original": "006-radial_33_came_housing.brep",
+      "sha256": "7bbf8e021be65a2cb58e9cf5698c25867bf28a9aea7fa842a4db752d38a8e382",
+      "core_size": 41.84018312811811,
+      "boundary_size": 25.10410987687087,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (851, 3793, 785, 787, 27, 7947, 2685, 28) | Standard transition cannot meet cell quality at native hex (10511, 8551, 2903, 825, 4147, 27, 28, 827) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 19 surface 191 | The field fill did not mesh every original CAD face",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5159
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (851, 3793, 785, 787, 27, 7947, 2685, 28) | Standard transition cannot meet cell quality at native hex (10511, 8551, 2903, 825, 4147, 27, 28, 827) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 19 surface 191 | The field fill did not mesh every original CAD face",
+          "seconds": 8.0866
+        }
+      ],
+      "seconds": 66.655
+    },
+    "changed": {
+      "model": "006-radial_33_came_housing",
+      "original": "006-radial_33_came_housing.brep",
+      "sha256": "7bbf8e021be65a2cb58e9cf5698c25867bf28a9aea7fa842a4db752d38a8e382",
+      "core_size": 41.84018312811811,
+      "boundary_size": 25.10410987687087,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (851, 3793, 785, 787, 27, 7947, 2685, 28) | Standard transition cannot meet cell quality at native hex (10511, 8551, 2903, 825, 4147, 27, 28, 827) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 19 surface 191 | The field fill did not mesh every original CAD face | thin_wall: Hybrid meshing exceeded its worker time limit.",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5167
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (851, 3793, 785, 787, 27, 7947, 2685, 28) | Standard transition cannot meet cell quality at native hex (10511, 8551, 2903, 825, 4147, 27, 28, 827) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 19 surface 191 | The field fill did not mesh every original CAD face",
+          "seconds": 7.9807
+        },
+        {
+          "method": "thin_wall",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 50.5163
+        }
+      ],
+      "seconds": 117.098
+    }
+  },
+  {
+    "model": "007-v6_cylinder_head",
     "original": {
       "model": "007-v6_cylinder_head",
       "original": "007-v6_cylinder_head.step",
@@ -221,6 +451,120 @@
         }
       ],
       "seconds": 117.339
+    }
+  },
+  {
+    "model": "008-v6_engine_block",
+    "original": {
+      "model": "008-v6_engine_block",
+      "original": "008-v6_engine_block.step",
+      "sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+      "core_size": 63.76959200733617,
+      "boundary_size": 38.2617552044017,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Gmsh field fill failed: PLC Error:  A segment and a facet intersect at point | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5456
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Gmsh field fill failed: PLC Error:  A segment and a facet intersect at point | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+          "seconds": 3.052
+        }
+      ],
+      "seconds": 62.113
+    },
+    "changed": {
+      "model": "008-v6_engine_block",
+      "original": "008-v6_engine_block.step",
+      "sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+      "core_size": 63.76959200733617,
+      "boundary_size": 38.2617552044017,
+      "status": "rejected",
+      "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Gmsh field fill failed: PLC Error:  A segment and a facet intersect at point | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | thin_wall: No connected hexahedral core with the requested CAD clearance survives trimming.",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "Hybrid meshing exceeded its worker time limit.",
+          "seconds": 58.5156
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Gmsh field fill failed: PLC Error:  A segment and a facet intersect at point | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+          "seconds": 2.9863
+        },
+        {
+          "method": "thin_wall",
+          "status": "rejected",
+          "reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+          "seconds": 8.6167
+        }
+      ],
+      "seconds": 70.537
+    }
+  },
+  {
+    "model": "009-v6_exhaust_manifold",
+    "original": {
+      "model": "009-v6_exhaust_manifold",
+      "original": "009-v6_exhaust_manifold.step",
+      "sha256": "7acbe06026fcd43b7b80933034b66dca52dcfab56a8964863230896e27dec0e5",
+      "core_size": 49.33320933060194,
+      "boundary_size": 29.599925598361164,
+      "status": "rejected",
+      "reason": "cartesian: No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit. | hxt: Field/HXT candidates exhausted: Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 1 surface 1 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit.",
+          "seconds": 21.0508
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 1 surface 1 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+          "seconds": 13.9176
+        }
+      ],
+      "seconds": 38.752
+    },
+    "changed": {
+      "model": "009-v6_exhaust_manifold",
+      "original": "009-v6_exhaust_manifold.step",
+      "sha256": "7acbe06026fcd43b7b80933034b66dca52dcfab56a8964863230896e27dec0e5",
+      "core_size": 49.33320933060194,
+      "boundary_size": 29.599925598361164,
+      "status": "rejected",
+      "reason": "cartesian: No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit. | hxt: Field/HXT candidates exhausted: Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 1 surface 1 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | thin_wall: No connected hexahedral core with the requested CAD clearance survives trimming.",
+      "attempts": [
+        {
+          "method": "cartesian",
+          "status": "rejected",
+          "reason": "No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit.",
+          "seconds": 20.9714
+        },
+        {
+          "method": "hxt",
+          "status": "rejected",
+          "reason": "Field/HXT candidates exhausted: Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 1 surface 1 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+          "seconds": 14.2028
+        },
+        {
+          "method": "thin_wall",
+          "status": "rejected",
+          "reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+          "seconds": 12.2867
+        }
+      ],
+      "seconds": 50.201
     }
   }
 ]

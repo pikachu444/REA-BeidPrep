@@ -18,7 +18,7 @@ COLORS = {4: ("Tet4", "#d7e1ea", "#71869a"), 5: ("Hex8", "#45b7a4", "#115e56"),
           7: ("Pyramid5", "#edb95e", "#95671c")}
 
 
-def draw(axes, path, label, scratch):
+def draw(axes, path, label, scratch, *, shared=None):
     report = json.loads(path.read_text(encoding="utf8"))
     mesh = path.parent / report["assets"]["msh"]["name"]
     if sha256(mesh.read_bytes()).hexdigest() != report["assets"]["msh"]["sha256"]:
@@ -40,12 +40,14 @@ def draw(axes, path, label, scratch):
     centre = centers[np.argmin(np.linalg.norm(centers - centers.mean(axis=0), axis=1))]
     _, _, directions = np.linalg.svd(xyz - xyz.mean(axis=0), full_matrices=False)
     frame = dict(origin=centre.tolist(), axes=directions.tolist())
+    half = 2.7 * np.median(np.linalg.norm(hexa[:, 1] - hexa[:, 0], axis=1))
+    if shared is not None:
+        frame, half = shared["plane"], shared["zoom_half_width"]
     cut = scratch / "cut.npz"
     save_section(xyz, blocks, frame, cut)
     with np.load(cut) as data:
         polygons = np.split(data["vertices"], data["offsets"][1:-1])
         family = data["family"]
-    half = 2.7 * np.median(np.linalg.norm(hexa[:, 1] - hexa[:, 0], axis=1))
     for ax in axes:
         for typ, (name, fill, edge) in COLORS.items():
             cells = [polygons[i] for i in np.flatnonzero(family == typ)]
@@ -69,10 +71,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--model", nargs=2, metavar=("LABEL", "REPORT"), action="append", required=True)
+    parser.add_argument("--shared-plane", action="store_true",
+                        help="Use the first mesh's plane and zoom window for variants of the same CAD")
     args = parser.parse_args()
     fig, axs = plt.subplots(len(args.model), 2, figsize=(10, 3.55*len(args.model)), squeeze=False)
     with TemporaryDirectory() as temp:
-        rows = [draw(axes, Path(path), label, Path(temp)) for axes, (label, path) in zip(axs, args.model)]
+        rows = []
+        for axes, (label, path) in zip(axs, args.model):
+            shared = rows[0] if args.shared_plane and rows else None
+            rows.append(draw(axes, Path(path), label, Path(temp), shared=shared))
     fig.legend([Patch(facecolor=v[1], edgecolor=v[2]) for v in COLORS.values()],
                [v[0] for v in COLORS.values()], loc="lower center", ncol=3, frameon=False)
     fig.tight_layout(rect=(0,.055,1,1))

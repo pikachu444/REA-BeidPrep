@@ -1,0 +1,224 @@
+[
+  {
+    "variant": "rea",
+    "repeat": 1,
+    "model": "s16o_torus",
+    "original": "s16o_torus.stp",
+    "sha256": "11b66b2754825c44d15036e2b702a49b1412ec58787e221690043e64f3a85aef",
+    "core_size": 6.432266979609705,
+    "boundary_size": 3.859360187765823,
+    "status": "mixed",
+    "selected": "hxt",
+    "attempts": [
+      {
+        "method": "cartesian",
+        "status": "mixed",
+        "hex_volume_fraction": 0.01838024380577753,
+        "minimum_scaled_jacobian": 0.053482328318278816,
+        "elements": 18199,
+        "seconds": 4.1351
+      },
+      {
+        "method": "hxt",
+        "status": "mixed",
+        "hex_volume_fraction": 0.27281069284090975,
+        "minimum_scaled_jacobian": 0.026535089619066643,
+        "elements": 19815,
+        "seconds": 18.4993
+      }
+    ],
+    "elements": {
+      "tet4": 7904,
+      "hex8": 2485,
+      "pyramid5": 9426
+    },
+    "hex_fraction": 0.27281069284090975,
+    "scaled_jacobian_min": 0.026535089619066643,
+    "cad_volume_error": 0.020354565383106094,
+    "seconds": 22.645
+  },
+  {
+    "variant": "feature",
+    "repeat": 1,
+    "model": "s16o_torus",
+    "original": "s16o_torus.stp",
+    "sha256": "11b66b2754825c44d15036e2b702a49b1412ec58787e221690043e64f3a85aef",
+    "core_size": 6.432266979609705,
+    "boundary_size": 3.859360187765823,
+    "status": "mixed",
+    "selected": "hxt",
+    "attempts": [
+      {
+        "method": "cartesian",
+        "status": "mixed",
+        "hex_volume_fraction": 0.01838024380577753,
+        "minimum_scaled_jacobian": 0.053482328318278816,
+        "elements": 18199,
+        "seconds": 3.6447
+      },
+      {
+        "method": "hxt",
+        "status": "mixed",
+        "hex_volume_fraction": 0.27817259039100106,
+        "minimum_scaled_jacobian": 0.025635670715452252,
+        "elements": 20083,
+        "seconds": 17.6926
+      }
+    ],
+    "elements": {
+      "tet4": 7927,
+      "hex8": 2588,
+      "pyramid5": 9568
+    },
+    "hex_fraction": 0.27817259039100106,
+    "scaled_jacobian_min": 0.025635670715452252,
+    "cad_volume_error": 0.020528291017841926,
+    "seconds": 21.35
+  },
+  {
+    "variant": "rea",
+    "repeat": 2,
+    "model": "s16o_torus",
+    "original": "s16o_torus.stp",
+    "sha256": "11b66b2754825c44d15036e2b702a49b1412ec58787e221690043e64f3a85aef",
+    "core_size": 6.432266979609705,
+    "boundary_size": 3.859360187765823,
+    "status": "mixed",
+    "selected": "cartesian",
+    "attempts": [
+      {
+        "method": "cartesian",
+        "status": "mixed",
+        "hex_volume_fraction": 0.01838024380577753,
+        "minimum_scaled_jacobian": 0.053482328318278816,
+        "elements": 18199,
+        "seconds": 2.7604
+      },
+      {
+        "method": "hxt",
+        "status": "rejected",
+        "reason": "Field/HXT candidates exhausted: CAD volume error 0.0778062 exceeds tolerance | CAD volume error 0.0533123 exceeds tolerance | CAD volume error 0.0327874 exceeds tolerance | Standard transition cannot meet cell quality at native hex (3420, 694, 838, 3147, 1079, 1324, 1323, 264)",
+        "seconds": 9.9641
+      }
+    ],
+    "elements": {
+      "tet4": 18187,
+      "hex8": 2,
+      "pyramid5": 10
+    },
+    "hex_fraction": 0.01838024380577753,
+    "scaled_jacobian_min": 0.053482328318278816,
+    "cad_volume_error": 0.008412596322662003,
+    "seconds": 12.733
+  },
+  {
+    "variant": "feature",
+    "repeat": 2,
+    "model": "s16o_torus",
+    "original": "s16o_torus.stp",
+    "sha256": "11b66b2754825c44d15036e2b702a49b1412ec58787e221690043e64f3a85aef",
+    "core_size": 6.432266979609705,
+    "boundary_size": 3.859360187765823,
+    "status": "mixed",
+    "selected": "hxt",
+    "attempts": [
+      {
+        "method": "cartesian",
+        "status": "mixed",
+        "hex_volume_fraction": 0.01838024380577753,
+        "minimum_scaled_jacobian": 0.053482328318278816,
+        "elements": 18199,
+        "seconds": 2.8885
+      },
+      {
+        "method": "hxt",
+        "status": "mixed",
+        "hex_volume_fraction": 0.2835983414306759,
+        "minimum_scaled_jacobian": 0.025796752987290172,
+        "elements": 20293,
+        "seconds": 18.6643
+      }
+    ],
+    "elements": {
+      "tet4": 7967,
+      "hex8": 2643,
+      "pyramid5": 9683
+    },
+    "hex_fraction": 0.2835983414306759,
+    "scaled_jacobian_min": 0.025796752987290172,
+    "cad_volume_error": 0.020277375335766457,
+    "seconds": 21.562
+  },
+  {
+    "variant": "rea",
+    "repeat": 3,
+    "model": "s16o_torus",
+    "original": "s16o_torus.stp",
+    "sha256": "11b66b2754825c44d15036e2b702a49b1412ec58787e221690043e64f3a85aef",
+    "core_size": 6.432266979609705,
+    "boundary_size": 3.859360187765823,
+    "status": "mixed",
+    "selected": "cartesian",
+    "attempts": [
+      {
+        "method": "cartesian",
+        "status": "mixed",
+        "hex_volume_fraction": 0.01838024380577753,
+        "minimum_scaled_jacobian": 0.053482328318278816,
+        "elements": 18199,
+        "seconds": 2.935
+      },
+      {
+        "method": "hxt",
+        "status": "rejected",
+        "reason": "Field/HXT candidates exhausted: CAD volume error 0.0791098 exceeds tolerance | Standard transition cannot meet cell quality at native hex (257, 1179, 1198, 509, 280, 487, 395, 331) | CAD volume error 0.0329963 exceeds tolerance | Standard transition cannot meet cell quality at native hex (3125, 2993, 1164, 916, 3386, 2936, 675, 677)",
+        "seconds": 15.1072
+      }
+    ],
+    "elements": {
+      "tet4": 18187,
+      "hex8": 2,
+      "pyramid5": 10
+    },
+    "hex_fraction": 0.01838024380577753,
+    "scaled_jacobian_min": 0.053482328318278816,
+    "cad_volume_error": 0.008412596322662003,
+    "seconds": 18.051
+  },
+  {
+    "variant": "feature",
+    "repeat": 3,
+    "model": "s16o_torus",
+    "original": "s16o_torus.stp",
+    "sha256": "11b66b2754825c44d15036e2b702a49b1412ec58787e221690043e64f3a85aef",
+    "core_size": 6.432266979609705,
+    "boundary_size": 3.859360187765823,
+    "status": "mixed",
+    "selected": "cartesian",
+    "attempts": [
+      {
+        "method": "cartesian",
+        "status": "mixed",
+        "hex_volume_fraction": 0.01838024380577753,
+        "minimum_scaled_jacobian": 0.053482328318278816,
+        "elements": 18199,
+        "seconds": 3.2814
+      },
+      {
+        "method": "hxt",
+        "status": "rejected",
+        "reason": "Field/HXT candidates exhausted: CAD volume error 0.078026 exceeds tolerance | Standard transition cannot meet cell quality at native hex (562, 358, 1144, 1108, 475, 167, 30, 31) | Standard transition cannot meet cell quality at native hex (819, 673, 1908, 1684, 33, 170, 1678, 766) | Standard transition cannot meet cell quality at native hex (2930, 3188, 358, 427, 1285, 937, 1367, 467)",
+        "seconds": 12.0832
+      }
+    ],
+    "elements": {
+      "tet4": 18187,
+      "hex8": 2,
+      "pyramid5": 10
+    },
+    "hex_fraction": 0.01838024380577753,
+    "scaled_jacobian_min": 0.053482328318278816,
+    "cad_volume_error": 0.008412596322662003,
+    "seconds": 15.377
+  }
+]

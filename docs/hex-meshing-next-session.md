@@ -1,6 +1,26 @@
 # Hex 메시 다음 세션 인계
 
-**다음 개발의 첫 대상은 산업 CAD MAMBO M8과 S26의 원생 Tet4다.** 기존 검사 조건을 유지하면서, 전이 요소를 만들기 전부터 나쁜 사면체와 원 CAD 표면 요소를 국소적으로 재생성해 완성 혼합 메시를 얻는 것이 목표다. 기준 구현은 2026-12-02에 기본 브랜치에 병합한 `bb3fc2b2add7094e4320541551ff3ca51f75ab6b`이다. 아래의 새 알고리즘과 종료 조건은 후속 개발 제안이다. [병합 PR #6](https://github.com/pikachu444/REA-BeidPrep/pull/6) · [형상별 결과와 실제 단면 갤러리](mesher-evidence/2026-12-02/hexme-gallery/README.md) · [기존 제품 사용법](adaptive-hex-meshing.md)
+**현재 재개 지점은 산업형 9종과 별도 실무 CAD 10종이다.** 원 CAD의 혼합 메시는 기본형 17/17, 난형 15/15, 산업형 22/31까지 통과했다. M8·S6·S26은 이번에 실제 메시와 원 CAD 곡선·면 대응까지 확인했다. [현재 63종 표](mesher-evidence/2026-12-02/cavity-repair/models.md) · [단면·실무 10종·재측정](mesher-evidence/2026-12-02/cavity-repair/README.md) · [출처와 구현](research/adaptive-hex/cavity-repair.md) · [코드·검증 PR #8](https://github.com/pikachu444/REA-BeidPrep/pull/8)
+
+## 다음 개발 순서
+
+1. **얇은 곡면의 국부 정밀도.** M8과 S6은 길게 휜 CAD 면에서 곡률 분할을 줄일 때 표면 오차가 늘었다. 재시도의 전역 곡률 완화를 국부 CAD 곡률·현 오차 제어로 바꾸고, 24분할 표면의 최대 치수 편차(M8 0.1939 mm, S6 0.2444 mm)와 같은 지점들을 비교한다. Hex 체적률·CAD 모서리/인접 면·완성 시간도 함께 기록한다.
+2. **기존 형상의 실패 위치에서 경계를 재생성한다.** M7·S5·S9 및 외부 캠 하우징·브러시 하우징의 최초 누락·중복 경계 면을 원 CAD 태그로 분리한다. 원 곡선을 고정한 국부 표면 재메시 뒤 다중 Tet 공동의 연결 변경을 시험한다. 이번 2→3 전환 단독과 국부 크기장 시험의 미달 사유를 출발점으로 쓴다. 터보·타이어·브래킷·스크류·DLR F6도 같은 공통 판정 집합에 남긴다.
+3. **무익한 재시도의 시간.** 외부 10종 중 일곱 모델은 박판 재시도에서 worker 제한에 도달했다. 앞선 시도가 남긴 격자 여유·연결 성분·불량 면 정보를 이용해 완료 가능성이 있는 작업에 시간을 배분한다. CPU/시간 한도·품질 하한·순수 Tet 대체 정책을 기록하고 모든 63+10 형상의 전후 수치를 남긴다.
+4. **순수 Hex와 해석.** 공식 uniform Tet 중 남은 8종은 아래 기준 기록의 메모리·정밀도 원인을 다룬다. 공식 curvature 및 box 입력을 포함한 전체 189개 태그의 점·곡선·면 검증과 실제 하중의 해석 응답은 별도 후속 과제다.
+
+재현은 아래 고정 버전의 HexMe 워크플로와 Gmsh 4.15.2에서 수행한다. 저장소 최상위에서 다음 명령을 실행한다. CAD 경로와 출력 경로는 사용자의 checkout에 맞게 지정한다. 추적된 구버전 제품은 7b0a80d, 새 제품 코드는 746e6c3이다. HXT 결과는 실행에 따라 달라질 수 있어 새 실행의 후보별 수치도 보존한다.
+
+~~~bash
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/reconstruction/benchmark_hexme_portfolio.py /path/to/hex-me-if-you-can /path/to/results --jobs 4 --timeout 120
+PYTHONPATH=src python scripts/reconstruction/experiments/native_tet_cavities.py /path/to/i08o_m8.step 10.562973821312582 /path/to/m8-native.json
+PYTHONPATH=src python scripts/reconstruction/experiments/local_surface_sizing.py /path/to/i08o_m8.step 10.562973821312582 /path/to/m8-local.json
+python scripts/reconstruction/audit_hybrid_cad_features.py /path/to/saved-cartesian-package /path/to/audit.json --cad /path/to/i08o_m8.step --compare-curvature 24
+~~~
+
+## PR #6의 기준 기록
+
+이하 51/63과 미채택 12종은 2026-12-02의 수정 전 수치다. M8·S6·S26의 현재 결과는 위의 후속 실험에서 확인할 수 있다. [기준 PR #6](https://github.com/pikachu444/REA-BeidPrep/pull/6) · [63종 기준 단면 갤러리](mesher-evidence/2026-12-02/hexme-gallery/README.md)
 
 ## 병합된 결과
 
@@ -29,7 +49,7 @@
 | i29 bracket, i30 screw | 두 모델 모두 시간 초과 | 두 모델 모두 전이 품질 |
 | i31 DLR F6 | 시간 초과 | 경계 선분·면 교차 또는 원 CAD 면 누락 |
 
-## 첫 실험과 종료 조건
+## PR #6에서 제안했던 첫 실험과 종료 조건
 
 1. **M8과 S26의 수정 전 원생 요소를 확보한다.** 네 자동 크기마다 최악 Tet의 좌표·SICN, 원 CAD 면 ID와 Quad 품질, 주변 요소 연결, 셀 종류·체적과 파일 해시를 기록한다. 기존 M8 진단에서 최소 Tet SICN은 0.0143~0.0303이고 네 크기 중 세 크기의 CAD Quad에서 비양수 품질이 나왔다. S26은 0.01545~0.05367이며 네 크기 모두 원생 Tet에서 이미 하한 0.08을 밑돈다. [M8 실측](mesher-evidence/2026-12-02/field-star-apex/i08o_m8.json) · [S26 실측](mesher-evidence/2026-12-02/field-star-apex/i21o_s26.json)
 2. **첫 방법은 원래 경계와 무관한 내부 불량 Tet의 국소 재분할이다.** 나쁜 셀과 이웃으로 공동(cavity)을 만들고 공동 껍질의 삼각면, 방향, 부품 소유를 고정한다. Marot·Remacle의 Growing SPR처럼 공동을 넓히며 내부 연결을 바꾸는 방법과 현재 연결에서의 내부점 이동을 비교한다. 새 사면체 품질을 확인한 뒤 HXT 재조합과 표준 전이를 다시 실행한다. 경계에 닿지 않는 수정이 S26에 유효한지 먼저 본다. [Growing SPR 저자 원문](https://arxiv.org/abs/2008.08508) · [제품 필드 worker](../src/caelab_prep/adapters/field_hex_worker.py) · [전이와 공유면 검사](../src/caelab_prep/adapters/field_hex_transition.py)

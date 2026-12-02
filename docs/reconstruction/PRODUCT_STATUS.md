@@ -4,6 +4,8 @@ REA-BeidPrep은 **개발 중인 Qt 데스크톱 CAE 프로그램**입니다. CAD
 
 **적응형 Hex.** 새 단일 솔리드는 Cartesian과 HXT 후보의 실제 Hex 체적을 비교한다. 기존 Tet를 순수 Hex로 변환할 때는 경계를 고정하고 내부 저품질 셀을 최적화할 수 있다. [63개 공개 CAD 평가·실무 사용 범위](../adaptive-hex-meshing.md) · [63개 모델별 실물 요소 단면과 수치](../mesher-evidence/2026-12-02/hexme-gallery/README.md) · [메셔 후속 개발 순서](../hex-meshing-next-session.md)
 
+**산업형 혼합 Hex 후속.** 원 CAD에서 생성한 기본 자동 후보는 HexMe의 같은 63종에서 51 → 54종, 별도 실무 CAD는 0/10종이다. 추가된 M8·S6·S26은 저장 패키지를 다시 열고 원 CAD 곡선·면을 비교했다. M8과 S6에서 곡면 정밀도가 낮아지는 비용도 측정했다. [63종 결과·추가 단면·소요 시간](../mesher-evidence/2026-12-02/cavity-repair/README.md)
+
 **12월 2일 판정.** Linux 직렬 Tet 최적화는 Qt의 저장·중단·새 worker 재개·프로젝트 재열기까지 검증했습니다. 엔진 헤드 혼합 Hex와 덕트 82번 면의 정밀도 및 실무 판단, 검증 환경별 한계는 [수치와 실제 화면](../mesh-closure-20261202.md)에 있습니다.
 
 ## 사용자 작업별 상태

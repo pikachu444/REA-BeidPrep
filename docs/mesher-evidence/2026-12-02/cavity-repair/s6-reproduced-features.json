@@ -1,0 +1,206 @@
+{
+  "CAD_sha256": "49d0d503faa4c984f916bfc8e56dd9246273c06862cbf8e8fc5c8948f3be8142",
+  "mesh_sha256": "0be95d24ca38f08de0d2bf886d240159b7013dceeff2f92b9437e19975417934",
+  "Gmsh": "4.15.2",
+  "length_unit": "mm",
+  "exported_dim_entity_counts": [
+    0,
+    0,
+    51,
+    1
+  ],
+  "original_solid_entities": [
+    99,
+    146,
+    51,
+    1
+  ],
+  "curve_sampling_nodes_per_turn": 12,
+  "vertices": {
+    "count": 99,
+    "median": 0.0,
+    "p99": 0.0,
+    "maximum": 0.0,
+    "distinct_node_matches": 99,
+    "within_tolerance": 99
+  },
+  "curves": {
+    "nonempty_curves": 146,
+    "empty_curves": [],
+    "segments": 944,
+    "matching_mesh_edges": 944,
+    "matching_adjacent_faces": 944,
+    "endpoint_matching_tolerance": 1e-06,
+    "endpoint_distance": {
+      "count": 1888,
+      "median": 0.0,
+      "p99": 4.2780337774645346e-14,
+      "maximum": 5.695433295429594e-14
+    },
+    "chord_midpoint_error": {
+      "count": 944,
+      "median": 0.0,
+      "p99": 0.5451867793749081,
+      "maximum": 0.5451867793749124
+    },
+    "first_missing_segments": []
+  },
+  "saved_surface": {
+    "support": {
+      "surface_nodes": {
+        "count": 5379,
+        "median": 0.0,
+        "p99": 1.4299814665719168e-09,
+        "maximum": 8.006752486545061e-09,
+        "worst_face": 17
+      },
+      "centroids": {
+        "count": 8792,
+        "median": 0.028725835702117702,
+        "p99": 0.33772280999107607,
+        "maximum": 0.5528436118862807,
+        "worst_face": 31
+      },
+      "edge_midpoints": {
+        "count": 14132,
+        "median": 2.8543931987303304e-12,
+        "p99": 0.3853632175242988,
+        "maximum": 0.6897919671672076,
+        "worst_face": 31
+      }
+    },
+    "trimmed_peak_sample": {
+      "surface_nodes": {
+        "distance": 4.405937942785697e-13,
+        "support_distance": 4.405937942785697e-13,
+        "cad_face": 2,
+        "cad_type": "Surface of Revolution",
+        "mesh_coordinate": [
+          -40.00178117752102,
+          -3.98143691419621,
+          20.99999968274065
+        ],
+        "cad_coordinate": [
+          -40.00178117752058,
+          -3.98143691419621,
+          20.999999682740658
+        ]
+      },
+      "centroids": {
+        "distance": 0.5528436118862807,
+        "support_distance": 0.5528436118862807,
+        "cad_face": 31,
+        "cad_type": "Surface of Revolution",
+        "mesh_coordinate": [
+          -16.15587556462423,
+          70.92279146431764,
+          -29.809040474283986
+        ],
+        "cad_coordinate": [
+          -16.155875564624225,
+          71.1705536375817,
+          -30.30325699029993
+        ]
+      },
+      "edge_midpoints": {
+        "distance": 0.6897919671672076,
+        "support_distance": 0.6897919671672076,
+        "cad_face": 31,
+        "cad_type": "Surface of Revolution",
+        "mesh_coordinate": [
+          -14.23230391385934,
+          69.76007933145728,
+          -30.185343002688946
+        ],
+        "cad_coordinate": [
+          -14.23230391385934,
+          70.01959614824804,
+          -30.824454870651977
+        ]
+      }
+    }
+  },
+  "hex_core": {
+    "inside_centers": 22,
+    "cells": 22,
+    "minimum_distance_to_trimmed_CAD": 6.439991694432061,
+    "maximum_cube_radius": 6.432253658077205,
+    "minimum_clearance_beyond_cube_radius": 0.007738036354864697
+  },
+  "reference_surface": {
+    "curvature_nodes_per_turn": 24,
+    "support": {
+      "surface_nodes": {
+        "count": 14304,
+        "median": 0.0,
+        "p99": 8.979981203083298e-10,
+        "maximum": 8.006752486545061e-09,
+        "worst_face": 17
+      },
+      "centroids": {
+        "count": 25194,
+        "median": 0.0165038210272343,
+        "p99": 0.09950273578193566,
+        "maximum": 0.16877610436218843,
+        "worst_face": 11
+      },
+      "edge_midpoints": {
+        "count": 39459,
+        "median": 1.6729348333744816e-05,
+        "p99": 0.10693923282921611,
+        "maximum": 0.24438318679151708,
+        "worst_face": 11
+      }
+    },
+    "trimmed_peak_sample": {
+      "surface_nodes": {
+        "distance": 2.244988195343467e-09,
+        "support_distance": 2.244988195343467e-09,
+        "cad_face": 16,
+        "cad_type": "Surface of Revolution",
+        "mesh_coordinate": [
+          -74.04429044012569,
+          110.0,
+          7.5
+        ],
+        "cad_coordinate": [
+          -74.04429044012569,
+          109.99999999775501,
+          7.5
+        ]
+      },
+      "centroids": {
+        "distance": 0.16877610436218843,
+        "support_distance": 0.16877610436218843,
+        "cad_face": 11,
+        "cad_type": "Surface of Revolution",
+        "mesh_coordinate": [
+          -73.02990345623765,
+          127.55159160767035,
+          16.681460139490497
+        ],
+        "cad_coordinate": [
+          -73.02990345623765,
+          127.71798786656937,
+          16.653217292111307
+        ]
+      },
+      "edge_midpoints": {
+        "distance": 0.24438318679151708,
+        "support_distance": 0.24438318679151708,
+        "cad_face": 11,
+        "cad_type": "Surface of Revolution",
+        "mesh_coordinate": [
+          -71.78923677415926,
+          127.41700730806184,
+          16.35799191804864
+        ],
+        "cad_coordinate": [
+          -71.78923677415926,
+          127.65720178889049,
+          16.3129391338302
+        ]
+      }
+    }
+  }
+}

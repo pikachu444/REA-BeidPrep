@@ -1,5 +1,6 @@
 """Build the browsable HexMe index from the published measurements and sections."""
 import argparse
+import csv
 import hashlib
 import json
 from collections import Counter
@@ -48,7 +49,7 @@ def load_records():
         yield key, section, baseline[key], result, missing.get(key), credits[key]
 
 
-def model_page(key, section, base, pure, missing, credit):
+def model_page(key, section, base, pure, missing, credit, recovered):
     counts = section["section_counts"]
     group = GROUPS[credit["category"]]
     view = "전체 단면과 국부 확대" if section["view"] == "whole" else "동일 위치의 내부 확대"
@@ -78,6 +79,9 @@ def model_page(key, section, base, pure, missing, credit):
                  f"전체 최소 SJ는 {pure['minimum_scaled_jacobian']:.5f}이며, 하한 0.1 미만은 {pure['below_limit']:,}개였습니다."]
     else:
         page += ["", f"적응 순수 Hex8의 전체 독립 검산 결과는 미확보입니다. {missing}"]
+    if key in recovered:
+        page += ["", "후속 메셔에서는 이 형상의 완성 혼합 메시를 생성했습니다. "
+                 "[새 실제 단면과 CAD 검산](../../cavity-repair/README.md#새로-통과한-산업-형상)에서 확인할 수 있습니다."]
     page += ["", f"CAD 제공자는 {credit['cad_credit']}입니다. 데이터셋이 기재한 CAD 이용 조건은 {credit['license_as_declared']}입니다. "
              f"[원 CAD 출처](<{credit['cad_source_url']}>) · [공식 모델 시트](<{credit['official_catalog_url']}>) · "
              "[모델별 출처와 이용 조건](../attribution.json)", ""]
@@ -85,6 +89,9 @@ def model_page(key, section, base, pure, missing, credit):
 
 
 def build():
+    with (EVIDENCE / "cavity-repair/models.csv").open(encoding="utf-8", newline="") as stream:
+        recovered = {r["model"] for r in csv.DictReader(stream)
+                     if r["control_status"] != "mixed" and r["changed_status"] == "mixed"}
     rows = list(load_records())
     totals = Counter(k for _, s, *_ in rows for k, n in s["section_counts"].items() if n is not None)
     whole = sum(s["view"] == "whole" for _, s, *_ in rows)
@@ -96,6 +103,8 @@ def build():
              "모델 이름을 누르면 큰 그림, 같은 절단면의 요소 수, 전체 모델의 생성 시간과 품질을 볼 수 있습니다. "
              f"기준 실행에서 혼합 메시가 생성된 형상은 {sum(b['status']=='mixed' for _, _, b, *_ in rows)}종입니다. "
              f"순수 Hex 변환을 검산한 {totals['pure']}종 중 모든 요소의 SJ가 0.1 이상인 형상은 {good}종입니다.", "",
+             "후속 실행에서 새로 생성한 산업형 혼합 단면은 [M8·S6·S26 실제 메시](../cavity-repair/README.md#새로-통과한-산업-형상), "
+             "각 모델의 최신 수치는 [63종 수정 전후 비교](../cavity-repair/models.md)에 있습니다.", "",
              "[산업 CAD](#산업-cad) · [난형 CAD](#난형-cad) · [합성 CAD](#합성-cad) · [알고리즘과 검증 조건](../../../adaptive-hex-meshing.md) · "
              "[후속 개발과 재현 명령](../../../hex-meshing-next-session.md)", ""]
     for category, label in GROUPS.items():
@@ -108,7 +117,7 @@ def build():
             quality = f"{pure['below_limit']:,} / {pure['hex8']:,}" if pure else "미검산"
             path = f"models/{key}.md"
             index.append(f"| [{key}]({path}) | {mixed} | {quality} |")
-            pages[path] = model_page(key, section, base, pure, missing, credit)
+            pages[path] = model_page(key, section, base, pure, missing, credit, recovered)
         index.append("")
     index += ["혼합 메시의 기본 조건은 모델당 120초, 최소 SJ 0.025, Tet4 최소 SICN 0.08, CAD 대비 체적 오차 3% 이내입니다. "
               "Hex 체적률은 전체 요소가 차지하는 체적 중 Hex8의 비율입니다. 그림에 집계한 단면 요소 수와 전체 모델 요소 수는 집계 범위가 다릅니다.", "",
