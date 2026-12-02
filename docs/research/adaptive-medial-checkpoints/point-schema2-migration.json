@@ -1,0 +1,25 @@
+{
+  "from": "/workspace/scratch/6b904b1c966e/midmesh-duct-cubic-09",
+  "to": "/workspace/scratch/6b904b1c966e/parametric-cache-schema2",
+  "change": "Point identity schema expanded; no point computation change",
+  "verified_old_code": "e090175fcf61f89a77dfb8362c917053c9f82d97",
+  "same_class_algorithm": "7ab9f357c8d08415c47ef2530591982d7a66cb7c34e0ee2b1adaa5fc4317857b",
+  "byte_identical_point_dependencies": {
+    "normal_medial": "c957685d154477daf9db91a77e3aa4a27347b57388443e5cc9f51837590d9dc8",
+    "trimmed_grid": "0fb696d0754f589241f039abfcec324a78936c930542ea1abafe3515f9bbe616",
+    "solid_classification": "27f2b30255aad3456c85a4ebddf5b5b70ba588c96e2da3915dbb10513aab6204",
+    "cached_face_distance": "b60bd1fc777d44aaaa4d4fd4b969b0a32bee04bfd08c64f76c7918430540b4c0",
+    "parametric_face_distance": "318a2d59d1c24cb3103f76333e0ae7d69d9e55cf12b1f4d03b4bc073fbf68266",
+    "midsurface": "cfb565df7e7250ea9ff299e14569f584c4639acf422e04e8e30f2eca397243bd",
+    "rays": "da12fb59f9f75a201ec36c9c2bd908740f59a0ec734d09cd6ae517ff3666b97d",
+    "face_groups": "2b26849dc51c9689a1c306ddeaec26eae47fa3e5228eb732f3a16a78b8a2047c",
+    "io": "e28e8c706d49aeb967d19ef34d9bdca71ccd2a17688b810739cbaf4d38781fbd"
+  },
+  "same_runtime_executable": "/workspace/scratch/e9195aa3637a/midsurface-runtime/pythonocc-7.7.2-5c037452/python/bin/python",
+  "runtime": {
+    "python": "3.10.22",
+    "pythonocc": "7.7.2",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4"
+  }
+}

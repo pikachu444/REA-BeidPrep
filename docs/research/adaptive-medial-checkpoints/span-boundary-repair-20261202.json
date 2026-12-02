@@ -1,0 +1,55 @@
+{
+  "input": "Framework Desktop PSU duct, face 82",
+  "source_chart": [
+    0.008265913600420395,
+    0.9518330774004389
+  ],
+  "point_tolerance_mm": 1e-07,
+  "original_observation": "The bracketed medial distance root does not satisfy its tolerance",
+  "corrected": {
+    "uv": [
+      0.008265913600420395,
+      0.9518330774004389
+    ],
+    "point": [
+      -194.57164205031364,
+      56.41274454829728,
+      164.27361935894717
+    ],
+    "thickness": 1.2152996113787187,
+    "depth": 0.6076498000336132,
+    "distances": [
+      0.6076498000336078,
+      0.607649811345111
+    ],
+    "residual": 1.1311503178568216e-08
+  },
+  "independent_same_pcurve": {
+    "source_chart": [
+      0.008265913600420395,
+      0.9518330774004389
+    ],
+    "depth": 0.6076498000336132,
+    "point": [
+      -194.57164205031364,
+      56.41274454829728,
+      164.27361935894717
+    ],
+    "direct_group_distances": [
+      0.6076498000336078,
+      0.607649811345111
+    ],
+    "signed_residual": -1.1311503178568216e-08,
+    "coordinate_difference_from_independent_pcurve": 1.7188008877541488e-10,
+    "low": {
+      "corrected_face60_distance": 0.6069786320470535,
+      "independent_reference": 0.6069786320470564,
+      "difference": -2.886579864025407e-15
+    },
+    "high": {
+      "corrected_face60_distance": 0.6069786320470467,
+      "independent_reference": 0.6069786320470488,
+      "difference": -2.1094237467877974e-15
+    }
+  }
+}

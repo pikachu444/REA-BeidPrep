@@ -293,12 +293,13 @@ def worker(request):
             surface=BRep_Tool.Surface(anchor);u0,u1,v0,v1=fingerprint['parameter_bounds'][2]
             if fingerprint.get('source_parameterization')=='original_trim_coons':
                 from caelab_prep.reconstruction.cad.trimmed_grid import OriginalTrimGrid
-                from caelab_prep.reconstruction.cad.fit_checkpoint import point_fingerprint
+                from caelab_prep.reconstruction.cad.fit_checkpoint import point_fingerprint, point_fingerprints_match
                 groups=tuple(tuple(faces[i] for i in side) for side in fingerprint['support_group_indices'])
                 current=point_fingerprint(shape,anchor,faces[fingerprint['pair_indices'][1]],fingerprint['point_tolerance'],
                     fingerprint['parameter_bounds'],input_sha256=fingerprint['input_file_sha256'],support_groups=groups,
                     group_point_method=fingerprint['group_point_method'])
-                if current!=fingerprint:raise ValueError('The saved source parameterization requires its original algorithm snapshot')
+                if not point_fingerprints_match(fingerprint, current):
+                    raise ValueError('The saved source parameterization requires compatible original geometry and algorithm')
                 parameterization=OriginalTrimGrid(anchor)
             else:parameterization=lambda x,y:(float(u0+x*(u1-u0)),float(v0+y*(v1-v0)))
             source_uv=np.array([[parameterization(float(x),float(y)) for y in v] for x in u])

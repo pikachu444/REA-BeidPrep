@@ -10,22 +10,38 @@ def first_distance_root(start,direction,length,projectors,tolerance,check=None):
 
     Each Euclidean distance is 1-Lipschitz, so their signed difference is
     2-Lipschitz along a unit-speed line. A step of half its negative magnitude
-    cannot skip the first zero. This is a numerical point search, not a bound
-    on a subsequently fitted surface. Native distances retain their precision.
+    cannot skip the first zero for exact distances. Imported CAD tolerances
+    can slightly violate that bound. A detected crossing is bisected only
+    within the last step; interval size alone never accepts a root. This is
+    a numerical point search, not a bound on a subsequently fitted surface.
     """
     position=0.
+    previous=None
+    upper=None
     for _ in range(256):
         if check:check()
         point=start+position*direction
         distances=[float(np.linalg.norm(point-project(point))) for project in projectors]
         error=distances[0]-distances[1]
+        if not all(math.isfinite(value) for value in distances):
+            raise ValueError('The medial distance query returned a non-finite distance')
         if abs(error)<=tolerance:
             if min(distances)<=tolerance:raise ValueError('The medial root is a degenerate group contact')
             return point,sum(distances)
-        if error>0:raise ValueError('The medial search crossed its first distance root')
+        if upper is not None or error>0:
+            if previous is None:
+                raise ValueError('The medial search starts beyond its first distance root')
+            if error>0:upper=position
+            else:previous=position
+            middle=(previous+upper)/2
+            if middle<=previous or middle>=upper:
+                raise ValueError('The bracketed medial distance root does not satisfy its tolerance')
+            position=middle
+            continue
         step=-error/2
         if not math.isfinite(step) or position+step>length:
             raise ValueError('No medial root was reached inside the first solid interval')
+        previous=position
         position+=step
     raise ValueError('The first medial distance root did not converge')
 
