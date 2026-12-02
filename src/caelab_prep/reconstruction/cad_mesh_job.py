@@ -48,6 +48,7 @@ class CadMeshRequest:
         grading=0.3,
         segments_per_edge=1,
         curvature_safety=2,
+        wall_layers=0,
         face_sizes=None,
         threads=1,
         timeout=None,
@@ -103,6 +104,8 @@ class CadMeshRequest:
             or min(size, grading, segments_per_edge, curvature_safety) <= 0
         ):
             raise ValueError("Mesh size, grading, edge segments and curvature safety must be positive.")
+        if type(wall_layers) is not int or wall_layers < 0 or (wall_layers and dimension != 3):
+            raise ValueError("Wall layers must be a nonnegative integer for a solid mesh.")
         if type(threads) is not int or threads < 1:
             raise ValueError("Thread count must be a positive integer.")
         if timeout is not None and (not np.isfinite(timeout) or timeout <= 0):
@@ -150,6 +153,8 @@ class CadMeshRequest:
             "locked_boundary": locked_boundary,
             "coordinate_unit": brep_unit if suffix == ".brep" else "mm",
         }
+        if wall_layers:
+            request["wall_layers"] = wall_layers
         return cls(source, suffix, before, deepcopy(request), timeout)
 
     def worker_input(self, snapshot):

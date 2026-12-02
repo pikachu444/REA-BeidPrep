@@ -121,6 +121,7 @@ def mesh_cad(
     grading=0.3,
     segments_per_edge=1,
     curvature_safety=2,
+    wall_layers=0,
     face_sizes=None,
     threads=1,
     timeout=None,
@@ -144,6 +145,7 @@ def mesh_cad(
         grading=grading,
         segments_per_edge=segments_per_edge,
         curvature_safety=curvature_safety,
+        wall_layers=wall_layers,
         face_sizes=face_sizes,
         threads=threads,
         timeout=timeout,
@@ -261,6 +263,11 @@ def _worker(folder):
         feature_sizing = preserve_trimmed_features(topology, request["size"])
         # Structured planning may itself call Netgen for boundary interval sizes.
         plan.apply()
+        wall_sizing = None
+        if request.get("wall_layers", 0):
+            from caelab_prep.reconstruction.cad_wall_sizing import apply_wall_sizes
+
+            wall_sizing = apply_wall_sizes(topology, request["size"], request["wall_layers"], request["face_sizes"])
         generated = pending.mesh if pending is not None else topology.geometry.GenerateMesh(**parameters)
     except Exception as exc:
         failure = _triangulation_failure(exc, topology)
@@ -328,6 +335,7 @@ def _worker(folder):
         "surface_mode": request.get("surface_mode", "tri-only"),
         "face_diagnostics": face_diagnostics,
         "feature_boundary_sizing": feature_sizing,
+        "wall_sizing": wall_sizing,
         "volume_optimization": volume_optimization,
         "thickness_mapping": thickness_report,
         "remaining_triangle_count": len(arrays["triangles"]),

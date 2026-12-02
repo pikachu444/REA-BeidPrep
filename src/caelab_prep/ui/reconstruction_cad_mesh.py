@@ -104,6 +104,9 @@ class CadMeshingDialog(NativeDialog):
             self.recipes.addItem(f"{recipe.get('name','CAD mesh')} · parts {recipe.get('part_ids',[])}",recipe)
         form.addRow('Restore mesh controls',self.recipes);self.recipes.currentIndexChanged.connect(self._restore_recipe)
         self.size=QDoubleSpinBox();self.size.setDecimals(8);self.size.setRange(1e-8,1e12);self.size.setValue(2);form.addRow('Maximum element size',self.size)
+        self.wall_layers=QSpinBox();self.wall_layers.setRange(0,32);self.wall_layers.setValue(0)
+        self.wall_layers.setSpecialValueText('Off');form.addRow('Elements through wall',self.wall_layers)
+        self.wall_layers.setToolTip('Use the distance to the opposite boundary of each solid to size thin walls. The layer count is a target for an isotropic mesh.')
         self.grading=QDoubleSpinBox();self.grading.setDecimals(4);self.grading.setRange(.0001,1);self.grading.setValue(.3);form.addRow('Mesh grading',self.grading)
         self.curvature=QDoubleSpinBox();self.curvature.setRange(.01,1e6);self.curvature.setValue(2);form.addRow('Curvature safety',self.curvature)
         self.segments=QDoubleSpinBox();self.segments.setRange(.01,1e6);self.segments.setValue(1);form.addRow('Segments per edge',self.segments)
@@ -160,7 +163,7 @@ class CadMeshingDialog(NativeDialog):
         self.failure_select.hide();layout.addWidget(self.failure_select);self.failure_select.clicked.connect(self._select_failed_faces)
         self.grouping.currentIndexChanged.connect(self._populate)
         self.operation.currentIndexChanged.connect(self._operation_changed)
-        for control in (self.source,self.dimension,self.surface_mode,self.structured,self.faces,self.seeds,self.size,self.grading,self.curvature,self.segments,self.threads,self.local_sizes,self.unit):
+        for control in (self.source,self.dimension,self.surface_mode,self.structured,self.faces,self.seeds,self.size,self.grading,self.wall_layers,self.curvature,self.segments,self.threads,self.local_sizes,self.unit):
             signal=control.textChanged if isinstance(control,QLineEdit) else control.currentIndexChanged if isinstance(control,QComboBox) else control.toggled if isinstance(control,QCheckBox) else control.valueChanged
             signal.connect(self._invalidate)
         self._buttons()
@@ -193,6 +196,7 @@ class CadMeshingDialog(NativeDialog):
             operation=self._operations_by_dimension.get(dimension,'append')
             index=self.operation.findData(operation)
             self.operation.setCurrentIndex(index if index>=0 else self.operation.findData('append'))
+        self.wall_layers.setEnabled(not surface)
         self.surface_mode.setEnabled(surface)
         self.structured.setEnabled(surface and self.surface_mode.currentData()!='tri-only')
         self.faces.setEnabled(surface)
@@ -314,12 +318,13 @@ class CadMeshingDialog(NativeDialog):
         # A recovered file is independent of the currently selected CAD body or
         # a pending replacement review. Do not accidentally fill that old body.
         controls=(self.source,self.dimension,self.surface_mode,self.structured,self.faces,self.seeds,
-            self.size,self.grading,self.curvature,self.segments,self.threads,self.local_sizes,self.unit,
+            self.size,self.grading,self.wall_layers,self.curvature,self.segments,self.threads,self.local_sizes,self.unit,
             self.operation,self.grouping)
         blockers=[QSignalBlocker(control) for control in controls]
         try:
             options=archive.options or {};mesh=archive.mesh
             self.source.setText(mesh.report['source_path'])
+            self.wall_layers.setValue(options.get('wall_layers',0))
             self.dimension.setCurrentIndex(self.dimension.findData(mesh.dimension))
             for control,key in ((self.size,'size'),(self.grading,'grading'),(self.curvature,'curvature_safety'),
                     (self.segments,'segments_per_edge'),(self.threads,'threads')):
@@ -355,7 +360,8 @@ class CadMeshingDialog(NativeDialog):
             seeds[edge]={'n_nodes':count,'bias':bias}
         dimension=self.dimension.currentData()
         faces=([int(value.strip()) for value in self.faces.text().split(',') if value.strip()] or None) if dimension==2 else None
-        return dict(size=self.size.value(),dimension=dimension,grading=self.grading.value(),
+        wall_settings = {'wall_layers': self.wall_layers.value()} if dimension == 3 and self.wall_layers.value() else {}
+        return dict(**wall_settings,size=self.size.value(),dimension=dimension,grading=self.grading.value(),
                     curvature_safety=self.curvature.value(),segments_per_edge=self.segments.value(),
                     threads=self.threads.value(),face_sizes=sizes,brep_unit=self.unit.currentText(),
                     face_ids=faces,edge_seeds=seeds,surface_mode=self.surface_mode.currentData() if dimension==2 else 'tri-only',
@@ -378,6 +384,7 @@ class CadMeshingDialog(NativeDialog):
                 if self.operation.findData('fill')<0:self.operation.addItem('Fill / remesh assigned CAD parts','fill')
                 if self.grouping.findData('assigned')<0:self.grouping.addItem('Use assigned CAD thickness parts','assigned')
         for control,key in ((self.size,'size'),(self.grading,'grading'),(self.curvature,'curvature_safety'),(self.segments,'segments_per_edge'),(self.threads,'threads')):control.setValue(options[key])
+        self.wall_layers.setValue(options.get('wall_layers',0))
         self.dimension.setCurrentIndex(self.dimension.findData(options['dimension']))
         self.surface_mode.setCurrentIndex(self.surface_mode.findData(options.get('surface_mode','tri-only')))
         self.structured.setChecked(options.get('structured',True))
@@ -692,7 +699,7 @@ class CadMeshingDialog(NativeDialog):
         # until the new candidate has populated and displayed successfully.
         controls=[]
         for control in (self.source,self.dimension,self.surface_mode,self.structured,self.faces,self.seeds,
-                self.size,self.grading,self.curvature,self.segments,self.threads,self.local_sizes,self.unit,
+                self.size,self.grading,self.wall_layers,self.curvature,self.segments,self.threads,self.local_sizes,self.unit,
                 self.operation,self.grouping):
             getter,setter=('text','setText') if isinstance(control,QLineEdit) else ('currentIndex','setCurrentIndex') if isinstance(control,QComboBox) else ('isChecked','setChecked') if isinstance(control,QCheckBox) else ('value','setValue')
             controls.append((control,setter,getattr(control,getter)()))

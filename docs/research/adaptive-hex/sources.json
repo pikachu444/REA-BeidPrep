@@ -1,0 +1,158 @@
+{
+  "papers": [
+    {
+      "id": "hexme",
+      "title": "Hex Me If You Can",
+      "authors": ["Pierre-Alexandre Beaufort", "Maxence Reberol", "Denis Kalmykov", "Heng Liu", "Franck Ledoux", "David Bommes"],
+      "year": 2022,
+      "doi": "10.1111/cgf.14608",
+      "publisher": "https://doi.org/10.1111/cgf.14608",
+      "authors_page": "https://www.algohex.eu/publications/hex-me-if-you-can/",
+      "authors_pdf": "https://www.algohex.eu/publications/hex-me-if-you-can/hexmeifyoucan.pdf",
+      "publisher_supplement": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Fcgf.14608&file=cgf14608-sup-0001-S1.zip",
+      "data": "https://hexme.algohex.eu/catalog/",
+      "publisher_registered_vor_license": "https://creativecommons.org/licenses/by/4.0/",
+      "license_record": "https://api.crossref.org/works/10.1111/cgf.14608",
+      "archived_files": [
+        {
+          "local": "publications/hexme-2022.xml",
+          "format": "JATS XML, publisher article text, tables and figure captions. Image files are linked from PMC.",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9828569.1/PMC9828569.1.xml",
+          "bytes": 85332,
+          "sha256": "f24c2b309dca9620b50a49c2cbc51a74975c0e83b56dd361465d9162ec9fa8a6"
+        },
+        {
+          "local": "publications/hexme-2022-feature-counts.csv",
+          "format": "CSV bytes served with .zip suffix, 189 rows, renamed without content changes",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9828569.1/CGF-41-125-s001.zip",
+          "bytes": 12354,
+          "sha256": "36fb74382e6528f7ba22e8a557530a63e70a6e9589534de2735fc7d6eee4bb52"
+        }
+      ]
+    },
+    {
+      "id": "smooth-frames",
+      "title": "Frame field smoothness-based approach for hex-dominant meshing",
+      "authors": ["Paul-Emile Bernard", "Jean-François Remacle", "Nicolas Kowalski", "Christophe Geuzaine"],
+      "year": 2016,
+      "doi": "10.1016/j.cad.2015.10.003",
+      "publisher": "https://doi.org/10.1016/j.cad.2015.10.003",
+      "institution": "https://orbi.uliege.be/handle/2268/208909",
+      "authors_pdf": "https://orbi.uliege.be/bitstream/2268/208909/1/paper_cad.pdf"
+    },
+    {
+      "id": "tet-combination",
+      "title": "Identifying combinations of tetrahedra into hexahedra: A vertex based strategy",
+      "authors": ["Jeanne Pellerin", "Amaury Johnen", "Kilian Verhetsel", "Jean-François Remacle"],
+      "year": 2018,
+      "doi": "10.1016/j.cad.2018.05.004",
+      "publisher": "https://doi.org/10.1016/j.cad.2018.05.004",
+      "authors_page": "https://www.hextreme.eu/first-paper/",
+      "authors_pdf": "https://arxiv.org/pdf/1705.02451"
+    },
+    {
+      "id": "locally-meshable",
+      "title": "Locally Meshable Frame Fields",
+      "authors": ["Heng Liu", "David Bommes"],
+      "year": 2023,
+      "doi": "10.1145/3592457",
+      "publisher": "https://doi.org/10.1145/3592457",
+      "authors_page": "https://www.algohex.eu/publications/locally-meshable-frame-fields/",
+      "authors_pdf": "https://www.algohex.eu/publications/locally-meshable-frame-fields/locally-meshable-frame-fields-sg-2023-lowres.pdf",
+      "experiment_data": "https://doi.org/10.5281/zenodo.8211557"
+    },
+    {
+      "id": "shape-optimization",
+      "title": "A method for hexahedral mesh shape optimization",
+      "authors": ["Patrick M. Knupp"],
+      "year": 2003,
+      "doi": "10.1002/nme.768",
+      "publisher": "https://doi.org/10.1002/nme.768"
+    },
+    {
+      "id": "edge-angle",
+      "title": "Hexahedral mesh quality improvement via edge-angle optimization",
+      "authors": ["Kaoji Xu", "Xifeng Gao", "Guoning Chen"],
+      "year": 2018,
+      "doi": "10.1016/j.cag.2017.07.002",
+      "publisher": "https://doi.org/10.1016/j.cag.2017.07.002",
+      "authors_pdf": "https://gaoxifeng.github.io/papers/2017/AngleBased_HexOpt.pdf"
+    },
+    {
+      "id": "jacobian-certificate",
+      "title": "Robust and efficient validation of the linear hexahedral element",
+      "authors": ["Amaury Johnen", "Jean-Christophe Weill", "Jean-François Remacle"],
+      "year": 2017,
+      "doi": "10.1016/j.proeng.2017.09.809",
+      "publisher": "https://doi.org/10.1016/j.proeng.2017.09.809",
+      "authors_pdf": "https://arxiv.org/pdf/1706.01613"
+    },
+    {
+      "id": "feature-size",
+      "title": "Automatic feature-preserving size field for three-dimensional mesh generation",
+      "authors": ["Arthur Bawin", "François Henrotte", "Jean-François Remacle"],
+      "year": 2021,
+      "doi": "10.1002/nme.6747",
+      "publisher": "https://doi.org/10.1002/nme.6747",
+      "publisher_pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/nme.6747",
+      "institution": "https://orbi.uliege.be/handle/2268/296080",
+      "authors_preprint": "https://arxiv.org/abs/2009.03984"
+    },
+    {
+      "id": "hex-survey",
+      "title": "Hex-Mesh Generation and Processing: A Survey",
+      "authors": ["Nico Pietroni", "Marcel Campen", "Alla Sheffer", "Gianmarco Cherchi", "David Bommes", "Xifeng Gao", "Riccardo Scateni", "Franck Ledoux", "Jean-François Remacle", "Marco Livesu"],
+      "year": 2022,
+      "doi": "10.1145/3554920",
+      "publisher": "https://doi.org/10.1145/3554920",
+      "authors_page": "https://cgg.unibe.ch/publications/hex-survey/",
+      "authors_preprint": "https://arxiv.org/abs/2202.12670"
+    },
+    {
+      "id": "gmsh",
+      "title": "Gmsh: A 3-D finite element mesh generator with built-in pre- and post-processing facilities",
+      "authors": ["Christophe Geuzaine", "Jean-François Remacle"],
+      "year": 2009,
+      "doi": "10.1002/nme.2579",
+      "publisher": "https://doi.org/10.1002/nme.2579",
+      "manual": "https://gmsh.info/doc/texinfo/gmsh.html#Gmsh-mesh-size-fields"
+    }
+  ],
+  "reference_implementations": [
+    {
+      "name": "HexMe dataset generation",
+      "commit": "8f00f02579037cc893042f2ee2c910b20e3fb1b0",
+      "code": "https://github.com/cgg-bern/hex-me-if-you-can/tree/8f00f02579037cc893042f2ee2c910b20e3fb1b0",
+      "license": "MIT for workflow and generated mesh dataset. Original CAD rights are in each o metadata file.",
+      "local": "hexme-workflow/",
+      "upstream_build": "https://github.com/cgg-bern/hex-me-if-you-can/blob/8f00f02579037cc893042f2ee2c910b20e3fb1b0/Dockerfile"
+    },
+    {
+      "name": "AlgoHex",
+      "commit": "27cd6e7e8557987f4ae79be6e2de1f92e5da9033",
+      "code": "https://github.com/cgg-bern/AlgoHex/tree/27cd6e7e8557987f4ae79be6e2de1f92e5da9033",
+      "license": "AGPL-3.0",
+      "license_url": "https://github.com/cgg-bern/AlgoHex/blob/27cd6e7e8557987f4ae79be6e2de1f92e5da9033/LICENSE"
+    },
+    {
+      "name": "Gmsh HXT tetrahedron combinations",
+      "code": "https://gitlab.onelab.info/gmsh/gmsh/-/tree/657c8e915f60405e6cad0c8ec7faf812bfff1a60/contrib/hxt/Combine",
+      "commit": "657c8e915f60405e6cad0c8ec7faf812bfff1a60",
+      "license": "GPL-2.0-or-later with Gmsh combination exception",
+      "license_url": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/657c8e915f60405e6cad0c8ec7faf812bfff1a60/contrib/hxt/LICENSE.txt"
+    },
+    {
+      "name": "Coreform Cubit THex",
+      "manual": "https://coreform.com/cubit_help/latest/mesh_generation/meshing_schemes/conversion/thex.htm",
+      "scope": "Documentation of the shared midpoint four-hex subdivision. Linked manual only."
+    },
+    {
+      "name": "Netgen",
+      "commit": "96e5682f6ea43ba77ba3bb2ae4bb4bd1791f506e",
+      "code": "https://github.com/NGSolve/netgen/tree/96e5682f6ea43ba77ba3bb2ae4bb4bd1791f506e",
+      "license": "LGPL-2.1, see the pinned REA copy",
+      "rea_source_lock": "../../../scripts/reconstruction/netgen-edge-parameters/source-lock.json",
+      "rea_license": "../../../scripts/reconstruction/netgen-edge-parameters/LICENSE.LGPL-2.1"
+    }
+  ]
+}
