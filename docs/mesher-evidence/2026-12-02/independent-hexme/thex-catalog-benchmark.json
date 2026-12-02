@@ -4821,5 +4821,29 @@
     "not_submitted_input_resource_limit": 4,
     "product_memory_guard": 3,
     "product_volume_precision_guard": 1
+  },
+  "verification_scope": "Paired conversion of the exact official linear Tet FE domain: closure, oriented volume integral, connectivity and official FE boundary ownership IDs. Same-numbered CAD entities reconstructed by a newer OCC/Gmsh may represent a different entity. CAD projection residuals are measured separately.",
+  "cad_projection_diagnostics": {
+    "primary_run_mesher": "HexMe Gmsh 4.9.3-git-ac3fcda9f",
+    "comparison_mesher": "Gmsh 4.15.2 OCC",
+    "s08o_cross_cyls_dr": {
+      "max_same_tag_point_curve_face_residual": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verified_same_position_vertex_tags_official_to_current": {
+        "3": 4,
+        "4": 3,
+        "5": 6,
+        "6": 5
+      },
+      "scope": "The official and recreated CAD have four permuted numeric vertex IDs at the same physical vertex locations. Face and curve IDs also have mismatches. No reconstructed CAD relabeling was used in the published FE-only comparison."
+    },
+    "n04o_transition_prism": {
+      "max_same_tag_face_node_residual": 0.030656100701379738,
+      "scope": "The original FE coordinates were kept. This comparison did not resolve the CAD-surface discrepancy."
+    },
+    "max_industrial_same_tag_face_node_residual_measured": 0.0009029039329272294
   }
 }
