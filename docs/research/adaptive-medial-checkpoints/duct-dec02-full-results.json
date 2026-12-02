@@ -42,6 +42,16 @@
         "maximum_saved_brep_distance": 2.6203521364587025e-13,
         "seconds": 262.00469366000016,
         "passed": false
+      },
+      "uniform_uv_grid_with_original_3d_edges": {
+        "count": 961,
+        "maximum_error": 0.0013684731685585927,
+        "failures": 23
+      },
+      "same_uniform_uv_grid_with_original_surface_pcurves": {
+        "count": 961,
+        "maximum_error": 0.00011549553250256306,
+        "failures": 2
       }
     },
     {
@@ -79,6 +89,16 @@
         "maximum_saved_brep_distance": 2.4325065010975337e-13,
         "seconds": 111.81249440200008,
         "passed": false
+      },
+      "uniform_uv_grid_with_original_3d_edges": {
+        "count": 961,
+        "maximum_error": 0.0016265656457266076,
+        "failures": 317
+      },
+      "same_uniform_uv_grid_with_original_surface_pcurves": {
+        "count": 961,
+        "maximum_error": 0.0016265656457198352,
+        "failures": 306
       }
     },
     {
@@ -116,6 +136,16 @@
         "maximum_saved_brep_distance": 2.330753469956438e-13,
         "seconds": 106.06760231000044,
         "passed": false
+      },
+      "uniform_uv_grid_with_original_3d_edges": {
+        "count": 961,
+        "maximum_error": 0.017369740566760772,
+        "failures": 786
+      },
+      "same_uniform_uv_grid_with_original_surface_pcurves": {
+        "count": 961,
+        "maximum_error": 0.017369740566762326,
+        "failures": 782
       }
     }
   ],
