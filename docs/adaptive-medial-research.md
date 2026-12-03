@@ -14,6 +14,25 @@
 
 원본 STEP과 이전 계산점을 Python 3.10.22 / PythonOCC 7.7.2 / NumPy 1.26.4 / SciPy 1.11.4에서 재개했습니다. 1,402패치와 749정점, 원형 유지, 최대 보간 오차 0.00057072023 mm가 이전 실행과 같았습니다. 경계에 세 줄을 추가한 649패치 BREP도 다시 열었습니다. 3,894점 중 843점이 0.0001 mm를 초과했고 최대 0.0022539862 mm였습니다. 다음 분할을 재개하면 이전과 같은 좌표 (0.008293842744197862, 0.95183)에서 법선 근이 허용오차를 만족하지 못합니다. [재개 코드](../scripts/reconstruction/compare_adaptive_midmesh.py) · [저장 BREP 독립 측정](../scripts/reconstruction/verify_medial_patches.py) · [이전 결과 대조표](research/adaptive-medial-checkpoints/duct-dec02-full-results.json)
 
+[덕트 재개 패키지](research/adaptive-medial-checkpoints/duct-face82-restart.zip)에 Framework의 원본 STEP, 기준 BREP, 세 후보의 실제 BREP·점·분할 상태·요청·결과와 최종 재측정을 넣었습니다. 좌표와 원시 체크포인트는 당시 파일과 동일합니다. 원본 CAD는 Framework Computer Inc.의 CC BY 4.0 자료이며 파생 결과와 출처를 압축 안에 명시했습니다. [고정한 CAD 원본](https://github.com/FrameworkComputer/Framework-Desktop/blob/75ee2c4395f34d5d98c56f81f4930fe44aed41d0/Case/framework_desktop_psu_duct.stp) · [제작사 라이선스](https://github.com/FrameworkComputer/Framework-Desktop/blob/75ee2c4395f34d5d98c56f81f4930fe44aed41d0/README.md#license)
+
+아래 명령은 저장소 루트에서 실행합니다. `CAD_PYTHON`에는 위 버전의 PythonOCC 인터프리터 절대 경로를 지정합니다. 마지막 명령은 배포한 1,402패치 BREP를 독립 검사합니다. 세 후보 모두 같은 디렉터리에서 열 수 있습니다.
+
+```sh
+repo="$PWD"
+run_dir="$(mktemp -d)"
+unzip -q docs/research/adaptive-medial-checkpoints/duct-face82-restart.zip -d "$run_dir"
+cd "$run_dir/duct-evidence"
+export PYTHONPATH="$repo/src" OPENBLAS_NUM_THREADS=1
+"$CAD_PYTHON" "$repo/scripts/reconstruction/compare_adaptive_midmesh.py" \
+  --source previous/input/source.step --output resumed --face 82 --group-a 80,81,82 \
+  --group-b 60,61,62,63,64,65,66,67,68,69,70,71,72,73 --cubic-patches --cached-distances \
+  --cached-containment --parametric-boundaries --transition-face 68 --feature-seeds \
+  --divisions 4 --rounds 3 --audit-grid 31 --timeout 700 \
+  --resume-points original-complete --resume-mesh original-complete
+"$CAD_PYTHON" "$repo/scripts/reconstruction/verify_medial_patches.py" original-complete
+```
+
 제품의 면 그룹 계산점 캐시(schema 3·4·5)는 구간 탐색 보정 이전의 **이미 성공한 점**을 재사용합니다. 원본 CAD·지지면·허용오차·거리 알고리즘·런타임 등 나머지 필드가 같고, 기록된 이전 구현에서 해당 후속 구현으로 넘어갈 때만 허용합니다. 연구용 분할 상태의 지문과 거절 규칙은 별도로 유지합니다.
 
 ## 이전 작업 기록

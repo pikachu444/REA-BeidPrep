@@ -13,7 +13,7 @@
 
 **통합과 재현.** [PR #9](https://github.com/pikachu444/REA-BeidPrep/pull/9)의 실제 CAD·MSH 패키지와 [PR #10](https://github.com/pikachu444/REA-BeidPrep/pull/10)의 덕트·중립면 13개 연구 커밋이 같은 이력에 있습니다. 원래 CAD 지지면과 접선 보존, 거리 영점의 구간 탐색을 함께 사용합니다. 세 종류의 이전 계산점 캐시를 당시 코드로 생성해 재계산 없이 읽었습니다. 별도 Python 프로그램이 S6 두 패키지를 열었을 때 품질 하한 0.025에서 Hex8 3,631개, 0.03에서 22개 후보를 선택했습니다. [재실행 가능한 검증](tests/test_hybrid_mesh_portfolio.py) · [단일 솔리드 CAD·MSH·옵션 원본](docs/mesher-evidence/2026-12-02/cavity-repair/meshes/REA_M8_S6_S26_meshes.zip)
 
-새 checkout에서 `git switch main`과 `git pull --ff-only` 후 `git status --short --branch`로 시작점을 확인합니다. Hex 검증은 `python -m pip install -e '.[cad,dev]'`와 `python -m pytest -q tests/test_hybrid_mesh_portfolio.py`로 실행합니다. Linux에서는 Gmsh의 시스템 OpenGL/GLU 라이브러리가 필요합니다. 중립면은 [고정 PythonOCC 설치와 검사 명령](.github/workflows/prep-tests.yml), 원형·계산점은 [덕트 연구 기록](docs/adaptive-medial-research.md)에 있습니다. 아래는 당시 환경·시각과 작업 경위를 보존한 기록입니다.
+새 checkout에서 `git switch main`과 `git pull --ff-only` 후 `git status --short --branch`로 시작점을 확인합니다. Hex 검증은 `python -m pip install -e '.[cad,dev]'`와 `python -m pytest -q tests/test_hybrid_mesh_portfolio.py`로 실행합니다. Linux에서는 Gmsh의 시스템 OpenGL/GLU 라이브러리가 필요합니다. 중립면은 [고정 PythonOCC 설치와 검사 명령](.github/workflows/prep-tests.yml), 원형·계산점·세 후보의 BREP는 [저장소 내 덕트 재개 패키지](docs/research/adaptive-medial-checkpoints/duct-face82-restart.zip), 압축을 푼 뒤 실행할 명령은 [덕트 연구 기록](docs/adaptive-medial-research.md)에 있습니다. 아래는 당시 환경·시각과 작업 경위를 보존한 기록입니다.
 
 ## 덕트 연구의 12월 2일 기록
 
