@@ -6,6 +6,8 @@ CAD에서 메시를 만들고, 재료·하중·접촉을 지정해 OpenRadioss/O
 
 **적응형 Hex 메시**는 원 CAD에 맞는 Cartesian 코어와 방향장 기반 사면체 재조합을 비교합니다. 같은 조건에서 HexMe 63종의 혼합 메시 생성이 51종에서 54종으로 늘었습니다. 추가된 산업 M8·S6·S26의 Hex 체적률은 2.75%·4.20%·22.92%였고 별도 실무 CAD 10종은 같은 자동 설정에서 모두 탈락했습니다. [수정 전후 63종·새 단면·곡면 정밀도](docs/mesher-evidence/2026-12-02/cavity-repair/README.md) 공식 Tet 55종에서는 순수 Hex 변환의 모든 셀이 품질 하한을 충족한 모델이 21개에서 40개로 늘었습니다. [63종 전체 단면 갤러리](docs/mesher-evidence/2026-12-02/hexme-gallery/README.md) · [모델군별 결과·엔진 블록·사용법](docs/adaptive-hex-meshing.md) · [논문·공식 코드·재현 자료](docs/research/adaptive-hex/README.md)
 
+**피라미드 없는 혼합 메시**는 Netgen으로 만든 Tet4를 면이 일치하는 Hex8·Wedge6·Tet4로 나눕니다. 실무 CAD에서 새로 생성한 메시, 초기 Tet 메시의 영향, 기존 자동 경로의 120·360·720초 비교를 함께 기록했습니다. [실무 CAD 결과와 실제 단면](docs/mesher-evidence/2026-12-03/pyramid-free/README.md) · [API와 실행 방법](docs/pyramid-free-meshing.md)
+
 ![엔진·전자제품·로봇청소기의 공개 CAD 비교 입력](docs/images/complex-meshing/overview.png)
 
 엔진 블록·헤드·배기 매니폴드·하우징, 컴퓨터 케이스·덕트, 로봇청소기 부품에 Tri/Quad/Tet/Hex 경로를 적용했습니다. [복잡 CAD 10종의 실제 이미지·품질·시간](docs/complex-meshing-comparison.md)과 [전체 조립체 2종의 별도 결과](docs/assembly-meshing-comparison.md)를 확인하십시오. 위 그림은 원본 CAD이며 생성 메시와 구분합니다. 실패·시간 초과도 결과에 남깁니다.

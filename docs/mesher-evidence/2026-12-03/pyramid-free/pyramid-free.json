@@ -1,0 +1,1223 @@
+{
+  "software_revision": "97638ed3d8efe723cdece3b66085d82fe195f890",
+  "units": "mm",
+  "seed_cap_note": "Netgen time cap covers seed worker only. Gmsh screen used an external 240s cap for the complete process.",
+  "input_manifest": "docs/complex-meshing-inputs.json",
+  "thresholds": {
+    "min_corner_scaled_jacobian": 0.025,
+    "min_tet_SICN": 0.08,
+    "min_all_families_SDK_SJ_and_SICN_and_minDetJac": "strictly positive",
+    "max_relative_CAD_volume_error": 0.03
+  },
+  "cases": [
+    {
+      "model": "000-framework_desktop_psu_duct_original",
+      "cad_sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+      "netgen_size_mm": 2,
+      "fresh_netgen_240s_seed_cap": {
+        "input": "000-framework_desktop_psu_duct_original.step",
+        "sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Netgen OCC",
+        "netgen_size_mm": 2.0,
+        "accepted": false,
+        "error": "Netgen seed exceeded its configured 240 s limit",
+        "seconds": 240.371
+      },
+      "raw_gmsh_240s_process_cap": {
+        "input": "000-framework_desktop_psu_duct_original.step",
+        "sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Gmsh Delaunay",
+        "seed_tets": 16437,
+        "vertex_order": "source",
+        "accepted": false,
+        "failed": [
+          "tet4 quality",
+          "Tet4 SICN",
+          "hex8 quality",
+          "wedge6 quality"
+        ],
+        "quality": {
+          "tet4": {
+            "count": 49311,
+            "corner_sj": 7.656831314194403e-05,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.0002301058358047584,
+            "minDetJac": 8.6151898323235e-06,
+            "volume": 922.1237420187274
+          },
+          "hex8": {
+            "count": 16437,
+            "corner_sj": 0.00035229150062307535,
+            "minSJ": 0.9999999996949095,
+            "minSICN": 0.00023653188101861709,
+            "minDetJac": 1.0768987290389916e-06,
+            "volume": 1844.247484037453
+          },
+          "wedge6": {
+            "count": 98622,
+            "corner_sj": 7.656831314194891e-05,
+            "minSJ": 0.9999999997956531,
+            "minSICN": 0.00021815858722991344,
+            "minDetJac": 4.307594915528052e-06,
+            "volume": 5532.742452112338
+          }
+        },
+        "topology": {
+          "exterior_3": 30546,
+          "interior_3": 181971,
+          "wedge6_tet4": 95488,
+          "exterior_4": 30546,
+          "interior_4": 181971,
+          "hex8_wedge6": 83191
+        },
+        "cad_faces": 115,
+        "cad_volume": 8381.324212169491,
+        "relative_volume_error": 0.00980877626492549,
+        "hex_volume_fraction": 0.22222222222222276,
+        "seconds": 5.86
+      },
+      "archived_tet4": null,
+      "fresh_netgen_600s_seed_cap": {
+        "input": "000-framework_desktop_psu_duct_original.step",
+        "sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Netgen OCC",
+        "netgen_size_mm": 2.0,
+        "seed_seconds": 600.058,
+        "accepted": false,
+        "error": "Netgen seed exceeded 600 s",
+        "seconds": 600.427
+      }
+    },
+    {
+      "model": "001-framework_mainboard_bottom_cover_right",
+      "cad_sha256": "aa0f773ba0454f82c2b3abc267ed63aa260edfce2e5f333dd982c8fc9af3949e",
+      "netgen_size_mm": 3,
+      "fresh_netgen_240s_seed_cap": {
+        "input": "001-framework_mainboard_bottom_cover_right.step",
+        "sha256": "aa0f773ba0454f82c2b3abc267ed63aa260edfce2e5f333dd982c8fc9af3949e",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Netgen OCC",
+        "netgen_size_mm": 3.0,
+        "seed_seconds": 25.077,
+        "netgen": "6.2.2608",
+        "reference_cad": {
+          "input": "001-framework_mainboard_bottom_cover_right.step",
+          "sha256": "aa0f773ba0454f82c2b3abc267ed63aa260edfce2e5f333dd982c8fc9af3949e",
+          "volume": 70734.91489584798,
+          "faces": 481
+        },
+        "checkpoint_cad_volume": 70734.91507889435,
+        "seed_tets": 174360,
+        "vertex_order": "source",
+        "accepted": true,
+        "failed": [],
+        "quality": {
+          "tet4": {
+            "count": 523080,
+            "corner_sj": 0.04943913405068945,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.12160288393344941,
+            "minDetJac": 3.4087561697967264e-06,
+            "volume": 7884.785760739808
+          },
+          "hex8": {
+            "count": 174360,
+            "corner_sj": 0.0544130238914626,
+            "minSJ": 0.9999999999940388,
+            "minSICN": 0.08270263065364171,
+            "minDetJac": 4.260945212227294e-07,
+            "volume": 15769.5715214796
+          },
+          "wedge6": {
+            "count": 1046160,
+            "corner_sj": 0.049439134050689434,
+            "minSJ": 0.9999999999968794,
+            "minSICN": 0.07999642453969678,
+            "minDetJac": 1.7043780848940423e-06,
+            "volume": 47308.71456443865
+          }
+        },
+        "topology": {
+          "exterior_3": 175722,
+          "interior_3": 2004459,
+          "wedge6_tet4": 1075680,
+          "exterior_4": 175722,
+          "interior_4": 2004459,
+          "hex8_wedge6": 928592
+        },
+        "cad_faces": 481,
+        "meshed_cad_curves": 1279,
+        "cad_volume": 70734.91489584798,
+        "relative_volume_error": 0.0032255209629645787,
+        "hex_volume_fraction": 0.22222222222222265,
+        "relative_checkpoint_volume_error": 0.0032255183668381537,
+        "seconds": 76.871
+      },
+      "raw_gmsh_240s_process_cap": {
+        "input": "001-framework_mainboard_bottom_cover_right.step",
+        "sha256": "aa0f773ba0454f82c2b3abc267ed63aa260edfce2e5f333dd982c8fc9af3949e",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Gmsh Delaunay",
+        "seed_tets": 33883,
+        "vertex_order": "source",
+        "accepted": false,
+        "failed": [
+          "tet4 quality",
+          "Tet4 SICN",
+          "hex8 quality",
+          "wedge6 quality"
+        ],
+        "quality": {
+          "tet4": {
+            "count": 101649,
+            "corner_sj": 0.003982489004166499,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.025716043471250755,
+            "minDetJac": 7.666917216922466e-05,
+            "volume": 7872.7915887608215
+          },
+          "hex8": {
+            "count": 33883,
+            "corner_sj": 0.020374699123707467,
+            "minSJ": 0.999999999998098,
+            "minSICN": 0.02865390750112907,
+            "minDetJac": 9.583646521152535e-06,
+            "volume": 15745.583177521628
+          },
+          "wedge6": {
+            "count": 203298,
+            "corner_sj": 0.008142873057929144,
+            "minSJ": 0.9999999999989615,
+            "minSICN": 0.02610245692265316,
+            "minDetJac": 3.833458608460176e-05,
+            "volume": 47236.74953256473
+          }
+        },
+        "topology": {
+          "exterior_3": 52596,
+          "interior_3": 380298,
+          "wedge6_tet4": 198248,
+          "exterior_4": 52596,
+          "interior_4": 380298,
+          "hex8_wedge6": 172022
+        },
+        "cad_faces": 481,
+        "cad_volume": 70734.91489584798,
+        "relative_volume_error": 0.0016994351824159981,
+        "hex_volume_fraction": 0.22222222222222268,
+        "seconds": 14.393
+      },
+      "archived_tet4": {
+        "input": "framework_mainboard_case--tet.npz",
+        "sha256": "5efc305084b2d3c6123d8976be475947882a4b6fd576318486ba461c807753e8",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "REA Tet4 checkpoint",
+        "reference_cad": {
+          "input": "001-framework_mainboard_bottom_cover_right.step",
+          "sha256": "aa0f773ba0454f82c2b3abc267ed63aa260edfce2e5f333dd982c8fc9af3949e",
+          "volume": 70734.91489584798,
+          "faces": 481
+        },
+        "checkpoint_cad_volume": 70734.91507889435,
+        "seed_tets": 174448,
+        "vertex_order": "source",
+        "accepted": true,
+        "failed": [],
+        "quality": {
+          "tet4": {
+            "count": 523344,
+            "corner_sj": 0.04481440132298308,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.10921980764015411,
+            "minDetJac": 4.567160217006633e-06,
+            "volume": 7884.784423467019
+          },
+          "hex8": {
+            "count": 174448,
+            "corner_sj": 0.0544130238914626,
+            "minSJ": 0.9999999999936832,
+            "minSICN": 0.08188286874768233,
+            "minDetJac": 5.70895027123425e-07,
+            "volume": 15769.56884693402
+          },
+          "wedge6": {
+            "count": 1046688,
+            "corner_sj": 0.048212316020551066,
+            "minSJ": 0.9999999999966024,
+            "minSICN": 0.07878223094555396,
+            "minDetJac": 2.2835801085003185e-06,
+            "volume": 47308.70654080191
+          }
+        },
+        "topology": {
+          "exterior_3": 175902,
+          "interior_3": 2005425,
+          "wedge6_tet4": 1076386,
+          "exterior_4": 175902,
+          "interior_4": 2005425,
+          "hex8_wedge6": 929125
+        },
+        "cad_faces": 481,
+        "cad_volume": 70734.91489584798,
+        "relative_volume_error": 0.0032253508142463527,
+        "hex_volume_fraction": 0.22222222222222265,
+        "relative_checkpoint_volume_error": 0.003225348218120372,
+        "seconds": 40.043
+      }
+    },
+    {
+      "model": "002-oomwoo_brush_housing",
+      "cad_sha256": "2e04737e08317097ab320457d52d8927a75d379918f1c1375fc7b4d29775e1fd",
+      "netgen_size_mm": 4,
+      "fresh_netgen_240s_seed_cap": {
+        "input": "002-oomwoo_brush_housing.step",
+        "sha256": "2e04737e08317097ab320457d52d8927a75d379918f1c1375fc7b4d29775e1fd",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Netgen OCC",
+        "netgen_size_mm": 4.0,
+        "seed_seconds": 33.584,
+        "accepted": false,
+        "error": "Netgen seed failed (exit 1): netgen.libngpy._meshing.NgException: Meshing failed!",
+        "seconds": 35.773
+      },
+      "raw_gmsh_240s_process_cap": {
+        "input": "002-oomwoo_brush_housing.step",
+        "sha256": "2e04737e08317097ab320457d52d8927a75d379918f1c1375fc7b4d29775e1fd",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Gmsh Delaunay",
+        "seed_tets": 43690,
+        "vertex_order": "source",
+        "accepted": false,
+        "failed": [
+          "tet4 quality",
+          "Tet4 SICN",
+          "hex8 quality",
+          "wedge6 quality"
+        ],
+        "quality": {
+          "tet4": {
+            "count": 131070,
+            "corner_sj": 3.518801994575882e-09,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 2.515347599311271e-07,
+            "minDetJac": 1.3483291278620912e-08,
+            "volume": 15439.566928800143
+          },
+          "hex8": {
+            "count": 43690,
+            "corner_sj": 6.305300747355691e-07,
+            "minSJ": 0.9999998927480928,
+            "minSICN": 2.487379210057169e-07,
+            "minDetJac": 1.6854114056263306e-09,
+            "volume": 30879.133857600256
+          },
+          "wedge6": {
+            "count": 262140,
+            "corner_sj": 3.192683881853009e-08,
+            "minSJ": 0.9999998968731663,
+            "minSICN": 2.2079722436890734e-07,
+            "minDetJac": 6.7416456390120624e-09,
+            "volume": 92637.40157280047
+          }
+        },
+        "topology": {
+          "exterior_3": 60060,
+          "interior_3": 494250,
+          "wedge6_tet4": 259382,
+          "exterior_4": 60060,
+          "interior_4": 494250,
+          "hex8_wedge6": 223898
+        },
+        "cad_faces": 1873,
+        "cad_volume": 138726.05115572168,
+        "relative_volume_error": 0.0016583129236553695,
+        "hex_volume_fraction": 0.22222222222222265,
+        "seconds": 52.962
+      },
+      "archived_tet4": null,
+      "stock_netgen_seed_diagnostics_same_CAD_and_options": [
+        "SURFACE MESHING ERROR OCCURRED IN 7 FACES:",
+        "Meshing of domain 1 failed with error: Stop meshing since boundary mesh is overlapping"
+      ]
+    },
+    {
+      "model": "003-oomwoo_dust_bin",
+      "cad_sha256": "560af6f6f59093afd661523c69440d6d23d5fa0b682a6cbd727bbd0a5d3273b5",
+      "netgen_size_mm": 3,
+      "fresh_netgen_240s_seed_cap": {
+        "input": "003-oomwoo_dust_bin.step",
+        "sha256": "560af6f6f59093afd661523c69440d6d23d5fa0b682a6cbd727bbd0a5d3273b5",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Netgen OCC",
+        "netgen_size_mm": 3.0,
+        "accepted": false,
+        "error": "Netgen seed exceeded its configured 240 s limit",
+        "seconds": 240.971
+      },
+      "raw_gmsh_240s_process_cap": {
+        "input": "003-oomwoo_dust_bin.step",
+        "sha256": "560af6f6f59093afd661523c69440d6d23d5fa0b682a6cbd727bbd0a5d3273b5",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Gmsh Delaunay",
+        "seed_tets": 264485,
+        "vertex_order": "z",
+        "accepted": false,
+        "failed": [
+          "tet4 quality",
+          "Tet4 SICN",
+          "hex8 quality",
+          "wedge6 quality"
+        ],
+        "quality": {
+          "tet4": {
+            "count": 793455,
+            "corner_sj": 1.4659214694271878e-05,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.0008095308931831902,
+            "minDetJac": 4.335346813131305e-10,
+            "volume": 9180.031837288092
+          },
+          "hex8": {
+            "count": 264485,
+            "corner_sj": 0.0001777083980933937,
+            "minSJ": 0.9999999999081353,
+            "minSICN": 0.0008607816481220552,
+            "minDetJac": 5.419183516298343e-11,
+            "volume": 18360.063674576166
+          },
+          "wedge6": {
+            "count": 1586910,
+            "corner_sj": 0.00010474827290819159,
+            "minSJ": 0.9999999999311431,
+            "minSICN": 0.0008169410743966728,
+            "minDetJac": 2.1676734065456183e-10,
+            "volume": 55080.191023728315
+          }
+        },
+        "topology": {
+          "exterior_3": 445506,
+          "interior_3": 2951067,
+          "wedge6_tet4": 1636330,
+          "exterior_4": 445506,
+          "interior_4": 2951067,
+          "hex8_wedge6": 1463831
+        },
+        "cad_faces": 890,
+        "cad_volume": 82566.33474559404,
+        "relative_volume_error": 0.0006534356910086192,
+        "hex_volume_fraction": 0.22222222222222268,
+        "seconds": 179.837
+      },
+      "archived_tet4": null,
+      "fresh_netgen_600s_seed_cap": {
+        "input": "003-oomwoo_dust_bin.step",
+        "sha256": "560af6f6f59093afd661523c69440d6d23d5fa0b682a6cbd727bbd0a5d3273b5",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Netgen OCC",
+        "netgen_size_mm": 3.0,
+        "seed_seconds": 600.11,
+        "accepted": false,
+        "error": "Netgen seed exceeded 600 s",
+        "seconds": 601.126
+      }
+    },
+    {
+      "model": "004-oomwoo_suction_mount",
+      "cad_sha256": "f51f540e45af5f6b43ae3406458e35f41655bbe968589af633021daf23b59d48",
+      "netgen_size_mm": 3,
+      "fresh_netgen_240s_seed_cap": {
+        "input": "004-oomwoo_suction_mount.step",
+        "sha256": "f51f540e45af5f6b43ae3406458e35f41655bbe968589af633021daf23b59d48",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Netgen OCC",
+        "netgen_size_mm": 3.0,
+        "seed_seconds": 3.841,
+        "accepted": false,
+        "error": "Netgen seed failed (exit 1): netgen.libngpy._meshing.NgException: OCC-Triangulation could not be built for face 207",
+        "seconds": 5.95
+      },
+      "raw_gmsh_240s_process_cap": {
+        "input": "004-oomwoo_suction_mount.step",
+        "sha256": "f51f540e45af5f6b43ae3406458e35f41655bbe968589af633021daf23b59d48",
+        "accepted": false,
+        "interrupted": "timeout",
+        "wall_seconds": 240.023
+      },
+      "archived_tet4": null,
+      "stock_netgen_seed_diagnostics_same_CAD_and_options": [
+        "netgen.libngpy._meshing.NgException: OCC-Triangulation could not be built for face 207"
+      ]
+    },
+    {
+      "model": "005-radial_16_crankcase",
+      "cad_sha256": "bc05d677af46b84982109f6f940d5dca00d4d6addce7a76139bf4ba673540d1d",
+      "netgen_size_mm": 8,
+      "fresh_netgen_240s_seed_cap": {
+        "input": "005-radial_16_crankcase.brep",
+        "sha256": "bc05d677af46b84982109f6f940d5dca00d4d6addce7a76139bf4ba673540d1d",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Netgen OCC",
+        "netgen_size_mm": 8.0,
+        "seed_seconds": 19.565,
+        "accepted": false,
+        "error": "Netgen seed failed (exit 1): netgen.libngpy._meshing.NgException: Meshing failed!",
+        "seconds": 19.626
+      },
+      "raw_gmsh_240s_process_cap": {
+        "input": "005-radial_16_crankcase.brep",
+        "sha256": "bc05d677af46b84982109f6f940d5dca00d4d6addce7a76139bf4ba673540d1d",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Gmsh Delaunay",
+        "accepted": false,
+        "error": "Invalid boundary mesh (overlapping facets) on surface 64 surface 106",
+        "seconds": 2.076
+      },
+      "archived_tet4": null,
+      "stock_netgen_seed_diagnostics_same_CAD_and_options": [
+        "SURFACE MESHING ERROR OCCURRED IN 7 FACES:",
+        "Meshing of domain 1 failed with error: Illegal position in Geomsearch"
+      ]
+    },
+    {
+      "model": "006-radial_33_came_housing",
+      "cad_sha256": "7bbf8e021be65a2cb58e9cf5698c25867bf28a9aea7fa842a4db752d38a8e382",
+      "netgen_size_mm": 8,
+      "fresh_netgen_240s_seed_cap": {
+        "input": "006-radial_33_came_housing.brep",
+        "sha256": "7bbf8e021be65a2cb58e9cf5698c25867bf28a9aea7fa842a4db752d38a8e382",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Netgen OCC",
+        "netgen_size_mm": 8.0,
+        "seed_seconds": 31.208,
+        "netgen": "6.2.2608",
+        "reference_cad": {
+          "input": "006-radial_33_came_housing.brep",
+          "sha256": "7bbf8e021be65a2cb58e9cf5698c25867bf28a9aea7fa842a4db752d38a8e382",
+          "volume": 1573209.126615531,
+          "faces": 223
+        },
+        "checkpoint_cad_volume": 1573153.2401182891,
+        "seed_tets": 242848,
+        "vertex_order": "source",
+        "accepted": true,
+        "failed": [],
+        "quality": {
+          "tet4": {
+            "count": 728544,
+            "corner_sj": 0.04500040974326938,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.17198177161607994,
+            "minDetJac": 0.0047082092503525465,
+            "volume": 175054.40203023702
+          },
+          "hex8": {
+            "count": 242848,
+            "corner_sj": 0.0695534813582403,
+            "minSJ": 0.9999999999989865,
+            "minSICN": 0.10491568226062789,
+            "minDetJac": 0.0005885261562939651,
+            "volume": 350108.80406047375
+          },
+          "wedge6": {
+            "count": 1457088,
+            "corner_sj": 0.045000409743270624,
+            "minSJ": 0.9999999999991052,
+            "minSICN": 0.12216384284605149,
+            "minDetJac": 0.0023541046251759437,
+            "volume": 1050326.412181418
+          }
+        },
+        "topology": {
+          "exterior_3": 186720,
+          "interior_3": 2820816,
+          "wedge6_tet4": 1504210,
+          "exterior_4": 186720,
+          "interior_4": 2820816,
+          "hex8_wedge6": 1296277
+        },
+        "cad_faces": 223,
+        "meshed_cad_curves": 586,
+        "cad_volume": 1573209.126615531,
+        "relative_volume_error": 0.0014495794729487699,
+        "hex_volume_fraction": 0.22222222222222265,
+        "relative_checkpoint_volume_error": 0.0014851561146478343,
+        "seconds": 93.067
+      },
+      "raw_gmsh_240s_process_cap": {
+        "input": "006-radial_33_came_housing.brep",
+        "sha256": "7bbf8e021be65a2cb58e9cf5698c25867bf28a9aea7fa842a4db752d38a8e382",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Gmsh Delaunay",
+        "seed_tets": 63877,
+        "vertex_order": "z",
+        "accepted": false,
+        "failed": [
+          "tet4 quality",
+          "Tet4 SICN",
+          "hex8 quality",
+          "wedge6 quality"
+        ],
+        "quality": {
+          "tet4": {
+            "count": 191631,
+            "corner_sj": 0.0026277811258109563,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.008548189771194386,
+            "minDetJac": 0.019652467432723107,
+            "volume": 175347.69703108497
+          },
+          "hex8": {
+            "count": 63877,
+            "corner_sj": 0.0103017822796754,
+            "minSJ": 0.9999999999993585,
+            "minSICN": 0.008649054215763261,
+            "minDetJac": 0.0024565584290903823,
+            "volume": 350695.3940621696
+          },
+          "wedge6": {
+            "count": 383262,
+            "corner_sj": 0.003141697534190492,
+            "minSJ": 0.9999999999995871,
+            "minSICN": 0.008190129545516586,
+            "minDetJac": 0.00982623371636094,
+            "volume": 1052086.1821865053
+          }
+        },
+        "topology": {
+          "exterior_3": 86460,
+          "interior_3": 723294,
+          "wedge6_tet4": 407800,
+          "exterior_4": 86460,
+          "interior_4": 723294,
+          "hex8_wedge6": 360389
+        },
+        "cad_faces": 223,
+        "cad_volume": 1573209.126615531,
+        "relative_volume_error": 0.0031274587599257053,
+        "hex_volume_fraction": 0.2222222222222227,
+        "seconds": 31.079
+      },
+      "archived_tet4": {
+        "input": "radial_33_came_housing--tet.npz",
+        "sha256": "e7ce9b34f26d13ed59acbfd2a99a1c5b2e45075e15a612ba6ae235e60c74effd",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "REA Tet4 checkpoint",
+        "reference_cad": {
+          "input": "006-radial_33_came_housing.brep",
+          "sha256": "7bbf8e021be65a2cb58e9cf5698c25867bf28a9aea7fa842a4db752d38a8e382",
+          "volume": 1573209.126615531,
+          "faces": 223
+        },
+        "checkpoint_cad_volume": 1573153.2401182891,
+        "seed_tets": 243144,
+        "vertex_order": "source",
+        "accepted": true,
+        "failed": [],
+        "quality": {
+          "tet4": {
+            "count": 729432,
+            "corner_sj": 0.0416058033361921,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.15499487584584876,
+            "minDetJac": 0.005169667331862296,
+            "volume": 175055.31651631652
+          },
+          "hex8": {
+            "count": 243144,
+            "corner_sj": 0.0717791210495844,
+            "minSJ": 0.9999999999992144,
+            "minSICN": 0.10491568226062789,
+            "minDetJac": 0.0006462084164827841,
+            "volume": 350110.6330326327
+          },
+          "wedge6": {
+            "count": 1458864,
+            "corner_sj": 0.04498481150309189,
+            "minSJ": 0.9999999999991049,
+            "minSICN": 0.11344276694916841,
+            "minDetJac": 0.002584833665930885,
+            "volume": 1050331.8990978948
+          }
+        },
+        "topology": {
+          "exterior_3": 186330,
+          "interior_3": 2824563,
+          "wedge6_tet4": 1506484,
+          "exterior_4": 186330,
+          "interior_4": 2824563,
+          "hex8_wedge6": 1298294
+        },
+        "cad_faces": 223,
+        "cad_volume": 1573209.126615531,
+        "relative_volume_error": 0.0014548110563259442,
+        "hex_volume_fraction": 0.22222222222222265,
+        "relative_checkpoint_volume_error": 0.0014903878838774531,
+        "seconds": 58.751
+      }
+    },
+    {
+      "model": "007-v6_cylinder_head",
+      "cad_sha256": "96c508e1d9b1f9c37ff5d4adb02b345eed66128f96ff9bdf680f0a7343f53e09",
+      "netgen_size_mm": 8,
+      "fresh_netgen_240s_seed_cap": {
+        "input": "007-v6_cylinder_head.step",
+        "sha256": "96c508e1d9b1f9c37ff5d4adb02b345eed66128f96ff9bdf680f0a7343f53e09",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Netgen OCC",
+        "netgen_size_mm": 8.0,
+        "seed_seconds": 26.317,
+        "netgen": "6.2.2608",
+        "reference_cad": {
+          "input": "007-v6_cylinder_head.step",
+          "sha256": "96c508e1d9b1f9c37ff5d4adb02b345eed66128f96ff9bdf680f0a7343f53e09",
+          "volume": 4258207.503905686,
+          "faces": 172
+        },
+        "checkpoint_cad_volume": 4260300.359094978,
+        "seed_tets": 178102,
+        "vertex_order": "source",
+        "accepted": true,
+        "failed": [],
+        "quality": {
+          "tet4": {
+            "count": 534306,
+            "corner_sj": 0.04451845300895724,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.11283607639289565,
+            "minDetJac": 0.01329894474890099,
+            "volume": 474314.4634586935
+          },
+          "hex8": {
+            "count": 178102,
+            "corner_sj": 0.06293442013303847,
+            "minSJ": 0.99999999999943,
+            "minSICN": 0.0664126592331107,
+            "minDetJac": 0.001662368093612415,
+            "volume": 948628.9269173861
+          },
+          "wedge6": {
+            "count": 1068612,
+            "corner_sj": 0.04451845300895735,
+            "minSJ": 0.9999999999996614,
+            "minSICN": 0.07719799402776494,
+            "minDetJac": 0.006649472374449615,
+            "volume": 2845886.780752149
+          }
+        },
+        "topology": {
+          "exterior_3": 119628,
+          "interior_3": 2077410,
+          "wedge6_tet4": 1102404,
+          "exterior_4": 119628,
+          "interior_4": 2077410,
+          "hex8_wedge6": 953019
+        },
+        "cad_faces": 172,
+        "meshed_cad_curves": 451,
+        "cad_volume": 4258207.503905686,
+        "relative_volume_error": 0.0024946335313156265,
+        "hex_volume_fraction": 0.2222222222222227,
+        "relative_checkpoint_volume_error": 0.0020021621280856827,
+        "seconds": 66.124
+      },
+      "raw_gmsh_240s_process_cap": {
+        "input": "007-v6_cylinder_head.step",
+        "sha256": "96c508e1d9b1f9c37ff5d4adb02b345eed66128f96ff9bdf680f0a7343f53e09",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Gmsh Delaunay",
+        "seed_tets": 71683,
+        "vertex_order": "y",
+        "accepted": false,
+        "failed": [
+          "tet4 quality",
+          "Tet4 SICN",
+          "wedge6 quality"
+        ],
+        "quality": {
+          "tet4": {
+            "count": 215049,
+            "corner_sj": 0.015872775219019912,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.03407736113071738,
+            "minDetJac": 0.0630713616083773,
+            "volume": 474385.91494876123
+          },
+          "hex8": {
+            "count": 71683,
+            "corner_sj": 0.027933092176056884,
+            "minSJ": 0.9999999999996775,
+            "minSICN": 0.028868613012241324,
+            "minDetJac": 0.007883920201046838,
+            "volume": 948771.8298975218
+          },
+          "wedge6": {
+            "count": 430098,
+            "corner_sj": 0.016741995160357157,
+            "minSJ": 0.999999999999817,
+            "minSICN": 0.025671760268752654,
+            "minDetJac": 0.0315356808041888,
+            "volume": 2846315.4896925557
+          }
+        },
+        "topology": {
+          "exterior_3": 74874,
+          "interior_3": 822759,
+          "wedge6_tet4": 459136,
+          "exterior_4": 74874,
+          "interior_4": 822759,
+          "hex8_wedge6": 411598
+        },
+        "cad_faces": 172,
+        "cad_volume": 4258207.503905686,
+        "relative_volume_error": 0.002645650927724841,
+        "hex_volume_fraction": 0.22222222222222274,
+        "seconds": 23.504
+      },
+      "archived_tet4": {
+        "input": "v6_cylinder_head--tet.npz",
+        "sha256": "f450229d247f3559ec0b4b0ee5422fe9d16b445aa528dfe2f90c61df02bc1077",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "REA Tet4 checkpoint",
+        "reference_cad": {
+          "input": "007-v6_cylinder_head.step",
+          "sha256": "96c508e1d9b1f9c37ff5d4adb02b345eed66128f96ff9bdf680f0a7343f53e09",
+          "volume": 4258207.503905686,
+          "faces": 172
+        },
+        "checkpoint_cad_volume": 4260300.359094978,
+        "seed_tets": 173233,
+        "vertex_order": "y",
+        "accepted": true,
+        "failed": [],
+        "quality": {
+          "tet4": {
+            "count": 519699,
+            "corner_sj": 0.04075690679602901,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.08385406070311434,
+            "minDetJac": 0.018782885893806837,
+            "volume": 474317.5049285259
+          },
+          "hex8": {
+            "count": 173233,
+            "corner_sj": 0.06544314170481598,
+            "minSJ": 0.9999999999994897,
+            "minSICN": 0.07016858206905897,
+            "minDetJac": 0.0023478607367256087,
+            "volume": 948635.0098570508
+          },
+          "wedge6": {
+            "count": 1039398,
+            "corner_sj": 0.035482208107879575,
+            "minSJ": 0.9999999999997703,
+            "minSICN": 0.07389393046370432,
+            "minDetJac": 0.009391442946902528,
+            "volume": 2845905.029571143
+          }
+        },
+        "topology": {
+          "exterior_3": 119340,
+          "interior_3": 2019126,
+          "wedge6_tet4": 1117126,
+          "exterior_4": 119340,
+          "interior_4": 2019126,
+          "hex8_wedge6": 1010004
+        },
+        "cad_faces": 172,
+        "cad_volume": 4258207.503905686,
+        "relative_volume_error": 0.0025010618766854176,
+        "hex_volume_fraction": 0.2222222222222227,
+        "relative_checkpoint_volume_error": 0.0020085873155570866,
+        "seconds": 36.079
+      }
+    },
+    {
+      "model": "008-v6_engine_block",
+      "cad_sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+      "netgen_size_mm": 12.5,
+      "fresh_netgen_240s_seed_cap": {
+        "input": "008-v6_engine_block.step",
+        "sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Netgen OCC",
+        "netgen_size_mm": 12.5,
+        "seed_seconds": 30.502,
+        "netgen": "6.2.2608",
+        "reference_cad": {
+          "input": "008-v6_engine_block.step",
+          "sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+          "volume": 14466414.083098283,
+          "faces": 380
+        },
+        "checkpoint_cad_volume": 14466411.598061569,
+        "seed_tets": 155435,
+        "vertex_order": "x",
+        "accepted": false,
+        "failed": [
+          "tet4 quality",
+          "Tet4 SICN",
+          "wedge6 quality"
+        ],
+        "quality": {
+          "tet4": {
+            "count": 466305,
+            "corner_sj": 0.015367955870894304,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.05350092823759786,
+            "minDetJac": 0.014827361684648321,
+            "volume": 1609214.376391457
+          },
+          "hex8": {
+            "count": 155435,
+            "corner_sj": 0.06665441045173934,
+            "minSJ": 0.9999999999986188,
+            "minSICN": 0.057380096230260844,
+            "minDetJac": 0.0018534202105802045,
+            "volume": 3218428.752782911
+          },
+          "wedge6": {
+            "count": 932610,
+            "corner_sj": 0.016641630869872057,
+            "minSJ": 0.9999999999981439,
+            "minSICN": 0.05278294168161296,
+            "minDetJac": 0.007413680842321264,
+            "volume": 9655286.2583487
+          }
+        },
+        "topology": {
+          "exterior_3": 183030,
+          "interior_3": 1773705,
+          "wedge6_tet4": 985558,
+          "exterior_4": 183030,
+          "interior_4": 1773705,
+          "hex8_wedge6": 890058
+        },
+        "cad_faces": 380,
+        "meshed_cad_curves": 942,
+        "cad_volume": 14466414.083098283,
+        "relative_volume_error": 0.0011416308374636586,
+        "hex_volume_fraction": 0.2222222222222227,
+        "relative_checkpoint_volume_error": 0.0011418028133329816,
+        "seconds": 72.441
+      },
+      "raw_gmsh_240s_process_cap": {
+        "input": "008-v6_engine_block.step",
+        "sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Gmsh Delaunay",
+        "seed_tets": 74536,
+        "vertex_order": "z",
+        "accepted": false,
+        "failed": [
+          "tet4 quality",
+          "Tet4 SICN"
+        ],
+        "quality": {
+          "tet4": {
+            "count": 223608,
+            "corner_sj": 0.010498840101659548,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.055982018879692994,
+            "minDetJac": 0.05807536740343705,
+            "volume": 1640815.759110136
+          },
+          "hex8": {
+            "count": 74536,
+            "corner_sj": 0.03661195007736823,
+            "minSJ": 0.9999999999996851,
+            "minSICN": 0.06811514273124544,
+            "minDetJac": 0.0072594209254289565,
+            "volume": 3281631.518220269
+          },
+          "wedge6": {
+            "count": 447216,
+            "corner_sj": 0.02898102643533533,
+            "minSJ": 0.99999999999968,
+            "minSICN": 0.05801597284466109,
+            "minDetJac": 0.0290376837017147,
+            "volume": 9844894.554660775
+          }
+        },
+        "topology": {
+          "exterior_3": 99816,
+          "interior_3": 844524,
+          "wedge6_tet4": 471594,
+          "exterior_4": 99816,
+          "interior_4": 844524,
+          "hex8_wedge6": 425472
+        },
+        "cad_faces": 380,
+        "cad_volume": 14466414.083098283,
+        "relative_volume_error": 0.020801820490157663,
+        "hex_volume_fraction": 0.22222222222222268,
+        "seconds": 31.267
+      },
+      "archived_tet4": {
+        "input": "v6_engine_block--tet.npz",
+        "sha256": "339485109f44cf46d0c36950ddf67e127e55bb8adc9eb7790379f443a34db505",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "REA Tet4 checkpoint",
+        "reference_cad": {
+          "input": "008-v6_engine_block.step",
+          "sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+          "volume": 14466414.083098283,
+          "faces": 380
+        },
+        "checkpoint_cad_volume": 14466411.598061569,
+        "seed_tets": 155518,
+        "vertex_order": "source",
+        "accepted": false,
+        "failed": [
+          "tet4 quality",
+          "Tet4 SICN",
+          "wedge6 quality"
+        ],
+        "quality": {
+          "tet4": {
+            "count": 466554,
+            "corner_sj": 0.01575338673538164,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.049924444319901486,
+            "minDetJac": 0.01574973416554638,
+            "volume": 1609202.8899078518
+          },
+          "hex8": {
+            "count": 155518,
+            "corner_sj": 0.028009084504729026,
+            "minSJ": 0.9999999999982562,
+            "minSICN": 0.035513407559314265,
+            "minDetJac": 0.001968716770689451,
+            "volume": 3218405.779815701
+          },
+          "wedge6": {
+            "count": 933108,
+            "corner_sj": 0.015753386735367948,
+            "minSJ": 0.9999999999984861,
+            "minSICN": 0.03232533496090874,
+            "minDetJac": 0.00787486708275778,
+            "volume": 9655217.33944707
+          }
+        },
+        "topology": {
+          "exterior_3": 182904,
+          "interior_3": 1774764,
+          "wedge6_tet4": 953666,
+          "exterior_4": 182904,
+          "interior_4": 1774764,
+          "hex8_wedge6": 823553
+        },
+        "cad_faces": 380,
+        "cad_volume": 14466414.083098283,
+        "relative_volume_error": 0.0011344847436320915,
+        "hex_volume_fraction": 0.2222222222222227,
+        "relative_checkpoint_volume_error": 0.00113465671827373,
+        "seconds": 43.082
+      }
+    },
+    {
+      "model": "009-v6_exhaust_manifold",
+      "cad_sha256": "7acbe06026fcd43b7b80933034b66dca52dcfab56a8964863230896e27dec0e5",
+      "netgen_size_mm": 6,
+      "fresh_netgen_240s_seed_cap": {
+        "input": "009-v6_exhaust_manifold.step",
+        "sha256": "7acbe06026fcd43b7b80933034b66dca52dcfab56a8964863230896e27dec0e5",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Netgen OCC",
+        "netgen_size_mm": 6.0,
+        "seed_seconds": 33.661,
+        "netgen": "6.2.2608",
+        "reference_cad": {
+          "input": "009-v6_exhaust_manifold.step",
+          "sha256": "7acbe06026fcd43b7b80933034b66dca52dcfab56a8964863230896e27dec0e5",
+          "volume": 515717.29504922975,
+          "faces": 90
+        },
+        "checkpoint_cad_volume": 511503.54294818983,
+        "seed_tets": 89203,
+        "vertex_order": "source",
+        "accepted": true,
+        "failed": [],
+        "quality": {
+          "tet4": {
+            "count": 267609,
+            "corner_sj": 0.03380570735964935,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.15207738115214714,
+            "minDetJac": 8.8258148915752e-09,
+            "volume": 57007.688929061966
+          },
+          "hex8": {
+            "count": 89203,
+            "corner_sj": 0.045751768670926285,
+            "minSJ": 0.9999999999706428,
+            "minSICN": 0.07266657440207286,
+            "minDetJac": 1.1032268614359673e-09,
+            "volume": 114015.37785812383
+          },
+          "wedge6": {
+            "count": 535218,
+            "corner_sj": 0.033805707359636,
+            "minSJ": 0.9999999999830379,
+            "minSICN": 0.09552505070994423,
+            "minDetJac": 4.412907445735198e-09,
+            "volume": 342046.13357437035
+          }
+        },
+        "topology": {
+          "exterior_3": 97542,
+          "interior_3": 1021665,
+          "wedge6_tet4": 546052,
+          "exterior_4": 97542,
+          "interior_4": 1021665,
+          "hex8_wedge6": 474474
+        },
+        "cad_faces": 90,
+        "meshed_cad_curves": 308,
+        "cad_volume": 515717.29504922975,
+        "relative_volume_error": 0.005134779680834312,
+        "hex_volume_fraction": 0.22222222222222268,
+        "relative_checkpoint_volume_error": 0.0030608926075901266,
+        "seconds": 55.463
+      },
+      "raw_gmsh_240s_process_cap": {
+        "input": "009-v6_exhaust_manifold.step",
+        "sha256": "7acbe06026fcd43b7b80933034b66dca52dcfab56a8964863230896e27dec0e5",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "Gmsh Delaunay",
+        "seed_tets": 25650,
+        "vertex_order": "x",
+        "accepted": false,
+        "failed": [
+          "tet4 quality",
+          "Tet4 SICN",
+          "wedge6 quality"
+        ],
+        "quality": {
+          "tet4": {
+            "count": 76950,
+            "corner_sj": 0.011540994905272065,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.05472086772583504,
+            "minDetJac": 0.00013147679824149043,
+            "volume": 57003.481855595295
+          },
+          "hex8": {
+            "count": 25650,
+            "corner_sj": 0.027629963335116678,
+            "minSJ": 0.9999999999989628,
+            "minSICN": 0.07015002196613546,
+            "minDetJac": 1.643459978018326e-05,
+            "volume": 114006.96371119044
+          },
+          "wedge6": {
+            "count": 153900,
+            "corner_sj": 0.019664671874557824,
+            "minSJ": 0.9999999999992142,
+            "minSICN": 0.06116131335968886,
+            "minDetJac": 6.573839912073708e-05,
+            "volume": 342020.8911335702
+          }
+        },
+        "topology": {
+          "exterior_3": 45894,
+          "interior_3": 284853,
+          "wedge6_tet4": 162014,
+          "exterior_4": 45894,
+          "interior_4": 284853,
+          "hex8_wedge6": 147219
+        },
+        "cad_faces": 90,
+        "cad_volume": 515717.29504922975,
+        "relative_volume_error": 0.005208199094074106,
+        "hex_volume_fraction": 0.22222222222222265,
+        "seconds": 12.82
+      },
+      "archived_tet4": {
+        "input": "v6_exhaust_manifold--tet.npz",
+        "sha256": "92b1c1c4bb85e6d0d1c0f8794842e54219fd5430f17e35b7830a7f2e10256c6e",
+        "gmsh": "4.15.2",
+        "method": "ordered-simplex-thirding",
+        "seed": "REA Tet4 checkpoint",
+        "reference_cad": {
+          "input": "009-v6_exhaust_manifold.step",
+          "sha256": "7acbe06026fcd43b7b80933034b66dca52dcfab56a8964863230896e27dec0e5",
+          "volume": 515717.29504922975,
+          "faces": 90
+        },
+        "checkpoint_cad_volume": 511503.54294818983,
+        "seed_tets": 88849,
+        "vertex_order": "source",
+        "accepted": true,
+        "failed": [],
+        "quality": {
+          "tet4": {
+            "count": 266547,
+            "corner_sj": 0.03380570735964935,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.15207738115214714,
+            "minDetJac": 9.186233833273802e-09,
+            "volume": 57007.68892906197
+          },
+          "hex8": {
+            "count": 88849,
+            "corner_sj": 0.045751768670926285,
+            "minSJ": 0.9999999999731675,
+            "minSICN": 0.07266657440207286,
+            "minDetJac": 1.148279229153423e-09,
+            "volume": 114015.37785812383
+          },
+          "wedge6": {
+            "count": 533094,
+            "corner_sj": 0.033805707359636,
+            "minSJ": 0.9999999999834059,
+            "minSICN": 0.09552505070994423,
+            "minDetJac": 4.593116916615659e-09,
+            "volume": 342046.13357437035
+          }
+        },
+        "topology": {
+          "exterior_3": 97542,
+          "interior_3": 1017417,
+          "wedge6_tet4": 544956,
+          "exterior_4": 97542,
+          "interior_4": 1017417,
+          "hex8_wedge6": 473115
+        },
+        "cad_faces": 90,
+        "cad_volume": 515717.29504922975,
+        "relative_volume_error": 0.005134779680834312,
+        "hex_volume_fraction": 0.22222222222222268,
+        "relative_checkpoint_volume_error": 0.0030608926075901266,
+        "seconds": 21.732
+      }
+    }
+  ]
+}

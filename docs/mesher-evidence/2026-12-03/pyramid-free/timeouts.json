@@ -1,0 +1,686 @@
+{
+  "portfolio_revision": "36c5e19c36c5bd7dfe8432be6fe3e19b0d847642",
+  "gmsh": "4.15.2",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "original_manifest": "docs/mesher-evidence/2026-12-02/cavity-repair/external-cad.json",
+  "settings": {
+    "core_size": "bounding-box diagonal / 12",
+    "boundary_size": "bounding-box diagonal / 20",
+    "minimum_scaled_jacobian": 0.025,
+    "minimum_tet_sicn": 0.08,
+    "maximum_relative_volume_error": 0.03,
+    "allow_tet_fallback": false,
+    "threads_per_worker": 1,
+    "simultaneous_cases": {
+      "120": 4,
+      "360": 4,
+      "720": 2
+    },
+    "budget": "shared wall seconds per model; portfolio apportions seconds per candidate"
+  },
+  "results": {
+    "120": [
+      {
+        "model": "000-framework_desktop_psu_duct_original",
+        "original": "000-framework_desktop_psu_duct_original.step",
+        "sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+        "core_size": 8.649525093927508,
+        "boundary_size": 5.189715056356505,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (81, 353, 234, 1890, 124, 429, 428, 121) | Standard transition cannot meet cell quality at native hex (711, 693, 3388, 149, 4506, 678, 3386, 534) | Standard transition cannot meet cell quality at native hex (283, 1673, 87, 435, 380, 69, 59, 361) | Standard transition cannot meet cell quality at native hex (78, 626, 7, 1338, 77, 3238, 8, 1325) | thin_wall: Hybrid meshing exceeded its worker time limit.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 58.5111
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (81, 353, 234, 1890, 124, 429, 428, 121) | Standard transition cannot meet cell quality at native hex (711, 693, 3388, 149, 4506, 678, 3386, 534) | Standard transition cannot meet cell quality at native hex (283, 1673, 87, 435, 380, 69, 59, 361) | Standard transition cannot meet cell quality at native hex (78, 626, 7, 1338, 77, 3238, 8, 1325)",
+            "seconds": 6.2642
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 52.2353
+          }
+        ],
+        "seconds": 117.3
+      },
+      {
+        "model": "001-framework_mainboard_bottom_cover_right",
+        "original": "001-framework_mainboard_bottom_cover_right.step",
+        "sha256": "aa0f773ba0454f82c2b3abc267ed63aa260edfce2e5f333dd982c8fc9af3949e",
+        "core_size": 16.5015392494102,
+        "boundary_size": 9.90092354964612,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (377, 367, 372, 1258, 4808, 364, 375, 378) | Standard transition cannot meet cell quality at native hex (941, 70, 2875, 2540, 942, 2927, 2753, 944) | Standard transition cannot meet cell quality at native hex (2875, 982, 70, 3298, 985, 983, 3323, 3093) | Standard transition cannot meet cell quality at native hex (12850, 12655, 12656, 12657, 12914, 2198, 626, 633) | thin_wall: Hybrid meshing exceeded its worker time limit.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 58.5132
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (377, 367, 372, 1258, 4808, 364, 375, 378) | Standard transition cannot meet cell quality at native hex (941, 70, 2875, 2540, 942, 2927, 2753, 944) | Standard transition cannot meet cell quality at native hex (2875, 982, 70, 3298, 985, 983, 3323, 3093) | Standard transition cannot meet cell quality at native hex (12850, 12655, 12656, 12657, 12914, 2198, 626, 633)",
+            "seconds": 10.6168
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 47.8801
+          }
+        ],
+        "seconds": 117.456
+      },
+      {
+        "model": "002-oomwoo_brush_housing",
+        "original": "002-oomwoo_brush_housing.step",
+        "sha256": "2e04737e08317097ab320457d52d8927a75d379918f1c1375fc7b4d29775e1fd",
+        "core_size": 24.326553911096656,
+        "boundary_size": 14.595932346657994,
+        "status": "rejected",
+        "reason": "cartesian: No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit. | hxt: Hybrid worker did not produce a readable report. | thin_wall: Hybrid meshing exceeded its worker time limit.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit.",
+            "seconds": 37.619
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Hybrid worker did not produce a readable report.",
+            "seconds": 5.8122
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 73.5953
+          }
+        ],
+        "seconds": 119.165
+      },
+      {
+        "model": "003-oomwoo_dust_bin",
+        "original": "003-oomwoo_dust_bin.step",
+        "sha256": "560af6f6f59093afd661523c69440d6d23d5fa0b682a6cbd727bbd0a5d3273b5",
+        "core_size": 19.6143123160536,
+        "boundary_size": 11.76858738963216,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (1145, 67, 1119, 1150, 1888, 970, 2772, 2796) | Standard transition cannot meet cell quality at native hex (20, 11, 3063, 3024, 44, 62, 1129, 1107) | Standard transition cannot meet cell quality at native hex (283, 1605, 6387, 6246, 3148, 2694, 1504, 220) | Standard transition cannot meet cell quality at native hex (33, 6261, 180, 34, 25, 24, 988, 987) | thin_wall: Hybrid meshing exceeded its worker time limit.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 58.5318
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (1145, 67, 1119, 1150, 1888, 970, 2772, 2796) | Standard transition cannot meet cell quality at native hex (20, 11, 3063, 3024, 44, 62, 1129, 1107) | Standard transition cannot meet cell quality at native hex (283, 1605, 6387, 6246, 3148, 2694, 1504, 220) | Standard transition cannot meet cell quality at native hex (33, 6261, 180, 34, 25, 24, 988, 987)",
+            "seconds": 16.7851
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 41.7014
+          }
+        ],
+        "seconds": 117.765
+      },
+      {
+        "model": "004-oomwoo_suction_mount",
+        "original": "004-oomwoo_suction_mount.step",
+        "sha256": "f51f540e45af5f6b43ae3406458e35f41655bbe968589af633021daf23b59d48",
+        "core_size": 18.616266770539355,
+        "boundary_size": 11.169760062323613,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Hybrid meshing exceeded its worker time limit. | thin_wall: time_budget_exhausted",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 58.5801
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 58.4299
+          },
+          {
+            "method": "thin_wall",
+            "status": "time_budget_exhausted"
+          }
+        ],
+        "seconds": 119.13
+      },
+      {
+        "model": "005-radial_16_crankcase",
+        "original": "005-radial_16_crankcase.brep",
+        "sha256": "bc05d677af46b84982109f6f940d5dca00d4d6addce7a76139bf4ba673540d1d",
+        "core_size": 42.96784124541898,
+        "boundary_size": 25.780704747251388,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid worker did not produce a readable report. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3699, 19, 248, 762, 1083, 21, 247, 5029) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 64 surface 106 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | thin_wall: Hybrid meshing exceeded its worker time limit.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid worker did not produce a readable report.",
+            "seconds": 7.7685
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3699, 19, 248, 762, 1083, 21, 247, 5029) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 64 surface 106 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+            "seconds": 2.5686
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 106.6847
+          }
+        ],
+        "seconds": 117.052
+      },
+      {
+        "model": "006-radial_33_came_housing",
+        "original": "006-radial_33_came_housing.brep",
+        "sha256": "7bbf8e021be65a2cb58e9cf5698c25867bf28a9aea7fa842a4db752d38a8e382",
+        "core_size": 41.84018312811811,
+        "boundary_size": 25.10410987687087,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (851, 3793, 785, 787, 27, 7947, 2685, 28) | Standard transition cannot meet cell quality at native hex (10511, 8551, 2903, 825, 4147, 27, 28, 827) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 19 surface 191 | The field fill did not mesh every original CAD face | thin_wall: Hybrid meshing exceeded its worker time limit.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 58.5162
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (851, 3793, 785, 787, 27, 7947, 2685, 28) | Standard transition cannot meet cell quality at native hex (10511, 8551, 2903, 825, 4147, 27, 28, 827) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 19 surface 191 | The field fill did not mesh every original CAD face",
+            "seconds": 5.0389
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 53.4546
+          }
+        ],
+        "seconds": 117.065
+      },
+      {
+        "model": "007-v6_cylinder_head",
+        "original": "007-v6_cylinder_head.step",
+        "sha256": "96c508e1d9b1f9c37ff5d4adb02b345eed66128f96ff9bdf680f0a7343f53e09",
+        "core_size": 45.29651560007486,
+        "boundary_size": 27.177909360044918,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid worker did not produce a readable report. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (4920, 4921, 426, 4904, 829, 109, 105, 828) | Standard transition cannot meet cell quality at native hex (953, 952, 85, 89, 4208, 4231, 4209, 4210) | Standard transition cannot meet cell quality at native hex (1090, 4575, 4567, 1089, 99, 4569, 4568, 95) | Standard transition cannot meet cell quality at native hex (9395, 294, 1270, 9393, 1820, 428, 76, 426) | thin_wall: Hybrid meshing exceeded its worker time limit.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid worker did not produce a readable report.",
+            "seconds": 4.2466
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (4920, 4921, 426, 4904, 829, 109, 105, 828) | Standard transition cannot meet cell quality at native hex (953, 952, 85, 89, 4208, 4231, 4209, 4210) | Standard transition cannot meet cell quality at native hex (1090, 4575, 4567, 1089, 99, 4569, 4568, 95) | Standard transition cannot meet cell quality at native hex (9395, 294, 1270, 9393, 1820, 428, 76, 426)",
+            "seconds": 16.3916
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 96.3798
+          }
+        ],
+        "seconds": 117.388
+      },
+      {
+        "model": "008-v6_engine_block",
+        "original": "008-v6_engine_block.step",
+        "sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+        "core_size": 63.76959200733617,
+        "boundary_size": 38.2617552044017,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Gmsh field fill failed: PLC Error:  A segment and a facet intersect at point | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | thin_wall: No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 58.5076
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Gmsh field fill failed: PLC Error:  A segment and a facet intersect at point | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+            "seconds": 2.1902
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+            "seconds": 8.0047
+          }
+        ],
+        "seconds": 69.109
+      },
+      {
+        "model": "009-v6_exhaust_manifold",
+        "original": "009-v6_exhaust_manifold.step",
+        "sha256": "7acbe06026fcd43b7b80933034b66dca52dcfab56a8964863230896e27dec0e5",
+        "core_size": 49.33320933060194,
+        "boundary_size": 29.599925598361164,
+        "status": "rejected",
+        "reason": "cartesian: No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit. | hxt: Field/HXT candidates exhausted: Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 1 surface 1 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | thin_wall: No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit.",
+            "seconds": 18.6544
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 1 surface 1 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+            "seconds": 10.7386
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+            "seconds": 10.6348
+          }
+        ],
+        "seconds": 43.241
+      }
+    ],
+    "360": [
+      {
+        "model": "000-framework_desktop_psu_duct_original",
+        "original": "000-framework_desktop_psu_duct_original.step",
+        "sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+        "core_size": 8.649525093927508,
+        "boundary_size": 5.189715056356505,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (81, 353, 234, 1890, 124, 429, 428, 121) | Standard transition cannot meet cell quality at native hex (711, 693, 3388, 149, 4506, 678, 3386, 534) | Standard transition cannot meet cell quality at native hex (283, 1673, 87, 435, 380, 69, 59, 361) | Standard transition cannot meet cell quality at native hex (78, 626, 7, 1338, 77, 3238, 8, 1325) | thin_wall: Hybrid meshing exceeded its worker time limit.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 178.5176
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (81, 353, 234, 1890, 124, 429, 428, 121) | Standard transition cannot meet cell quality at native hex (711, 693, 3388, 149, 4506, 678, 3386, 534) | Standard transition cannot meet cell quality at native hex (283, 1673, 87, 435, 380, 69, 59, 361) | Standard transition cannot meet cell quality at native hex (78, 626, 7, 1338, 77, 3238, 8, 1325)",
+            "seconds": 7.8322
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 170.6578
+          }
+        ],
+        "seconds": 357.269
+      },
+      {
+        "model": "001-framework_mainboard_bottom_cover_right",
+        "original": "001-framework_mainboard_bottom_cover_right.step",
+        "sha256": "aa0f773ba0454f82c2b3abc267ed63aa260edfce2e5f333dd982c8fc9af3949e",
+        "core_size": 16.5015392494102,
+        "boundary_size": 9.90092354964612,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (377, 367, 372, 1258, 4808, 364, 375, 378) | Standard transition cannot meet cell quality at native hex (941, 70, 2875, 2540, 942, 2927, 2753, 944) | Standard transition cannot meet cell quality at native hex (2875, 982, 70, 3298, 985, 983, 3323, 3093) | Standard transition cannot meet cell quality at native hex (12850, 12655, 12656, 12657, 12914, 2198, 626, 633) | thin_wall: Hybrid meshing exceeded its worker time limit.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 178.5139
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (377, 367, 372, 1258, 4808, 364, 375, 378) | Standard transition cannot meet cell quality at native hex (941, 70, 2875, 2540, 942, 2927, 2753, 944) | Standard transition cannot meet cell quality at native hex (2875, 982, 70, 3298, 985, 983, 3323, 3093) | Standard transition cannot meet cell quality at native hex (12850, 12655, 12656, 12657, 12914, 2198, 626, 633)",
+            "seconds": 12.5032
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 165.9915
+          }
+        ],
+        "seconds": 357.479
+      },
+      {
+        "model": "002-oomwoo_brush_housing",
+        "original": "002-oomwoo_brush_housing.step",
+        "sha256": "2e04737e08317097ab320457d52d8927a75d379918f1c1375fc7b4d29775e1fd",
+        "core_size": 24.326553911096656,
+        "boundary_size": 14.595932346657994,
+        "status": "rejected",
+        "reason": "cartesian: No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit. | hxt: Hybrid worker did not produce a readable report. | thin_wall: Gmsh constrained fill rejected. algorithm 10: tet4 worst min_scaled_jacobian=2.93284e-07 is below the quality floor 0.025. | algorithm 1: Duplicate connectivity in element family 4, nodes (2785, 2784, 13416, 2772).",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 164640 voxels, beyond the 100000 limit.",
+            "seconds": 37.2572
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Hybrid worker did not produce a readable report.",
+            "seconds": 5.8783
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Gmsh constrained fill rejected. algorithm 10: tet4 worst min_scaled_jacobian=2.93284e-07 is below the quality floor 0.025. | algorithm 1: Duplicate connectivity in element family 4, nodes (2785, 2784, 13416, 2772).",
+            "seconds": 120.3839
+          }
+        ],
+        "seconds": 165.345
+      },
+      {
+        "model": "003-oomwoo_dust_bin",
+        "original": "003-oomwoo_dust_bin.step",
+        "sha256": "560af6f6f59093afd661523c69440d6d23d5fa0b682a6cbd727bbd0a5d3273b5",
+        "core_size": 19.6143123160536,
+        "boundary_size": 11.76858738963216,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (1145, 67, 1119, 1150, 1888, 970, 2772, 2796) | Standard transition cannot meet cell quality at native hex (20, 11, 3063, 3024, 44, 62, 1129, 1107) | Standard transition cannot meet cell quality at native hex (283, 1605, 6387, 6246, 3148, 2694, 1504, 220) | Standard transition cannot meet cell quality at native hex (33, 6261, 180, 34, 25, 24, 988, 987) | thin_wall: Hybrid meshing exceeded its worker time limit.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 178.5442
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (1145, 67, 1119, 1150, 1888, 970, 2772, 2796) | Standard transition cannot meet cell quality at native hex (20, 11, 3063, 3024, 44, 62, 1129, 1107) | Standard transition cannot meet cell quality at native hex (283, 1605, 6387, 6246, 3148, 2694, 1504, 220) | Standard transition cannot meet cell quality at native hex (33, 6261, 180, 34, 25, 24, 988, 987)",
+            "seconds": 19.463
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 159.0308
+          }
+        ],
+        "seconds": 357.639
+      },
+      {
+        "model": "004-oomwoo_suction_mount",
+        "original": "004-oomwoo_suction_mount.step",
+        "sha256": "f51f540e45af5f6b43ae3406458e35f41655bbe968589af633021daf23b59d48",
+        "core_size": 18.616266770539355,
+        "boundary_size": 11.169760062323613,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Hybrid meshing exceeded its worker time limit. | thin_wall: time_budget_exhausted",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 178.5496
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 178.4666
+          },
+          {
+            "method": "thin_wall",
+            "status": "time_budget_exhausted"
+          }
+        ],
+        "seconds": 358.919
+      },
+      {
+        "model": "005-radial_16_crankcase",
+        "original": "005-radial_16_crankcase.brep",
+        "sha256": "bc05d677af46b84982109f6f940d5dca00d4d6addce7a76139bf4ba673540d1d",
+        "core_size": 42.96784124541898,
+        "boundary_size": 25.780704747251388,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid worker did not produce a readable report. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3699, 19, 248, 762, 1083, 21, 247, 5029) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 64 surface 106 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | thin_wall: Gmsh 2D meshing failed: Impossible to mesh periodic surface 21",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid worker did not produce a readable report.",
+            "seconds": 5.698
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3699, 19, 248, 762, 1083, 21, 247, 5029) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 64 surface 106 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+            "seconds": 3.033
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Gmsh 2D meshing failed: Impossible to mesh periodic surface 21",
+            "seconds": 170.2514
+          }
+        ],
+        "seconds": 179.019
+      },
+      {
+        "model": "006-radial_33_came_housing",
+        "original": "006-radial_33_came_housing.brep",
+        "sha256": "7bbf8e021be65a2cb58e9cf5698c25867bf28a9aea7fa842a4db752d38a8e382",
+        "core_size": 41.84018312811811,
+        "boundary_size": 25.10410987687087,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (851, 3793, 785, 787, 27, 7947, 2685, 28) | Standard transition cannot meet cell quality at native hex (10511, 8551, 2903, 825, 4147, 27, 28, 827) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 19 surface 191 | The field fill did not mesh every original CAD face | thin_wall: Hybrid meshing exceeded its worker time limit.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 178.5115
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (851, 3793, 785, 787, 27, 7947, 2685, 28) | Standard transition cannot meet cell quality at native hex (10511, 8551, 2903, 825, 4147, 27, 28, 827) | Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 19 surface 191 | The field fill did not mesh every original CAD face",
+            "seconds": 6.1204
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 172.417
+          }
+        ],
+        "seconds": 357.119
+      },
+      {
+        "model": "007-v6_cylinder_head",
+        "original": "007-v6_cylinder_head.step",
+        "sha256": "96c508e1d9b1f9c37ff5d4adb02b345eed66128f96ff9bdf680f0a7343f53e09",
+        "core_size": 45.29651560007486,
+        "boundary_size": 27.177909360044918,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid worker did not produce a readable report. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3325, 3326, 518, 3309, 833, 99, 95, 832) | Standard transition cannot meet cell quality at native hex (945, 944, 105, 109, 5982, 6005, 5983, 5984) | Standard transition cannot meet cell quality at native hex (8246, 13, 14, 8245, 8248, 8497, 1162, 8247) | Degenerate mesh edge or face normal in quality inventory | thin_wall: Gmsh 2D meshing failed: Impossible to mesh periodic surface 2",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid worker did not produce a readable report.",
+            "seconds": 3.3683
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (3325, 3326, 518, 3309, 833, 99, 95, 832) | Standard transition cannot meet cell quality at native hex (945, 944, 105, 109, 5982, 6005, 5983, 5984) | Standard transition cannot meet cell quality at native hex (8246, 13, 14, 8245, 8248, 8497, 1162, 8247) | Degenerate mesh edge or face normal in quality inventory",
+            "seconds": 13.1624
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Gmsh 2D meshing failed: Impossible to mesh periodic surface 2",
+            "seconds": 266.7023
+          }
+        ],
+        "seconds": 283.525
+      },
+      {
+        "model": "008-v6_engine_block",
+        "original": "008-v6_engine_block.step",
+        "sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+        "core_size": 63.76959200733617,
+        "boundary_size": 38.2617552044017,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Gmsh field fill failed: PLC Error:  A segment and a facet intersect at point | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | thin_wall: No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 178.5124
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Gmsh field fill failed: PLC Error:  A segment and a facet intersect at point | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+            "seconds": 4.1676
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+            "seconds": 8.6557
+          }
+        ],
+        "seconds": 191.841
+      },
+      {
+        "model": "009-v6_exhaust_manifold",
+        "original": "009-v6_exhaust_manifold.step",
+        "sha256": "7acbe06026fcd43b7b80933034b66dca52dcfab56a8964863230896e27dec0e5",
+        "core_size": 49.33320933060194,
+        "boundary_size": 29.599925598361164,
+        "status": "rejected",
+        "reason": "cartesian: No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit. | hxt: Field/HXT candidates exhausted: Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 1 surface 1 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | thin_wall: No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "No connected hexahedral core with the requested CAD clearance survives trimming. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit. | No connected hexahedral core with the requested CAD clearance survives trimming. | Grid requires 343672 voxels, beyond the 100000 limit.",
+            "seconds": 23.2559
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Gmsh field fill failed: Invalid boundary mesh (overlapping facets) on surface 1 surface 1 | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face | The field fill did not mesh every original CAD face",
+            "seconds": 11.033
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+            "seconds": 12.3578
+          }
+        ],
+        "seconds": 49.295
+      }
+    ],
+    "720": [
+      {
+        "model": "000-framework_desktop_psu_duct_original",
+        "original": "000-framework_desktop_psu_duct_original.step",
+        "sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+        "core_size": 8.649525093927508,
+        "boundary_size": 5.189715056356505,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid meshing exceeded its worker time limit. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (81, 353, 234, 1890, 124, 429, 428, 121) | Standard transition cannot meet cell quality at native hex (711, 693, 3388, 149, 4506, 678, 3386, 534) | Standard transition cannot meet cell quality at native hex (283, 1673, 87, 435, 380, 69, 59, 361) | Standard transition cannot meet cell quality at native hex (78, 626, 7, 1338, 77, 3238, 8, 1325) | thin_wall: No connected hexahedral core with the requested CAD clearance survives trimming.",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid meshing exceeded its worker time limit.",
+            "seconds": 358.5195
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (81, 353, 234, 1890, 124, 429, 428, 121) | Standard transition cannot meet cell quality at native hex (711, 693, 3388, 149, 4506, 678, 3386, 534) | Standard transition cannot meet cell quality at native hex (283, 1673, 87, 435, 380, 69, 59, 361) | Standard transition cannot meet cell quality at native hex (78, 626, 7, 1338, 77, 3238, 8, 1325)",
+            "seconds": 6.2165
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "No connected hexahedral core with the requested CAD clearance survives trimming.",
+            "seconds": 300.1406
+          }
+        ],
+        "seconds": 665.099
+      },
+      {
+        "model": "007-v6_cylinder_head",
+        "original": "007-v6_cylinder_head.step",
+        "sha256": "96c508e1d9b1f9c37ff5d4adb02b345eed66128f96ff9bdf680f0a7343f53e09",
+        "core_size": 45.29651560007486,
+        "boundary_size": 27.177909360044918,
+        "status": "rejected",
+        "reason": "cartesian: Hybrid worker did not produce a readable report. | hxt: Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (6025, 6055, 2214, 343, 486, 389, 390, 563) | Standard transition cannot meet cell quality at native hex (95, 99, 949, 948, 3927, 3928, 3949, 3926) | Standard transition cannot meet cell quality at native hex (355, 356, 4594, 4579, 1342, 1347, 4595, 4620) | Standard transition cannot meet cell quality at native hex (10969, 10999, 118, 526, 1213, 1214, 482, 8339) | thin_wall: Gmsh 2D meshing failed: Impossible to mesh periodic surface 2",
+        "attempts": [
+          {
+            "method": "cartesian",
+            "status": "rejected",
+            "reason": "Hybrid worker did not produce a readable report.",
+            "seconds": 2.994
+          },
+          {
+            "method": "hxt",
+            "status": "rejected",
+            "reason": "Field/HXT candidates exhausted: Standard transition cannot meet cell quality at native hex (6025, 6055, 2214, 343, 486, 389, 390, 563) | Standard transition cannot meet cell quality at native hex (95, 99, 949, 948, 3927, 3928, 3949, 3926) | Standard transition cannot meet cell quality at native hex (355, 356, 4594, 4579, 1342, 1347, 4595, 4620) | Standard transition cannot meet cell quality at native hex (10969, 10999, 118, 526, 1213, 1214, 482, 8339)",
+            "seconds": 13.7216
+          },
+          {
+            "method": "thin_wall",
+            "status": "rejected",
+            "reason": "Gmsh 2D meshing failed: Impossible to mesh periodic surface 2",
+            "seconds": 272.4437
+          }
+        ],
+        "seconds": 289.456
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "solver": "CalculiX 2.23",
+  "nodes": 64,
+  "free_interior_nodes": 8,
+  "integration_points": 138,
+  "reference_axial_stress_MPa": 210.0,
+  "computed_axial_stress_range_MPa": [
+    210.0,
+    210.0
+  ],
+  "max_other_stress_MPa": 2.344791e-12,
+  "free_displacement_max_error_mm": 3.333333338084027e-11,
+  "all_families_reported": true,
+  "elements": {
+    "hex8": 6,
+    "wedge6": 36,
+    "tet4": 18,
+    "pyramid5": 0
+  },
+  "units": "mm, MPa",
+  "Young_modulus_MPa": 210000,
+  "Poisson_ratio": 0.3,
+  "applied_strain": [
+    0.001,
+    -0.0003,
+    -0.0003,
+    0,
+    0,
+    0
+  ]
+}
