@@ -6,12 +6,11 @@ The native curvature restriction and the user's exact edge partitions still appl
 from __future__ import annotations
 
 import math
+import sys
 import numpy as np
 
 
-def _chord_size(edge, tolerance):
-    first, last = map(float, edge.parameter_interval)
-
+def _chord_size(edge, tolerance, first, last):
     def point(value):
         result = np.asarray(tuple(edge.Value(value)), dtype=float)
         if result.shape != (3,) or not np.isfinite(result).all():
@@ -30,7 +29,7 @@ def _chord_size(edge, tolerance):
         if max(errors) > tolerance:
             if depth >= 20:
                 raise ValueError("A narrow CAD trimming curve exceeds the bounded sizing subdivision.")
-            middle = (a + b) / 2
+            middle = a + (b - a) / 2
             pending.extend(((middle, b, samples[1], q, depth + 1),
                             (a, middle, p, samples[1], depth + 1)))
         else:
@@ -91,8 +90,16 @@ def preserve_trimmed_features(topology, size):
                     restrict(first, distance)
                     restrict(second, distance)
     bounds = []
+    unsampled_edges = []
     for index, tolerance in sorted(tolerances.items()):
-        maximum = _chord_size(edges[index], tolerance)
+        first, last = map(float, edges[index].parameter_interval)
+        # OCC can return zero or sentinel bounds on a degenerate CAD edge.
+        # Netgen's Edge.Value accesses its 3D curve directly. Keep this edge
+        # in the native sizing/mesh and omit only the optional chord samples.
+        if not (-sys.float_info.max < first < last < sys.float_info.max and math.isfinite(last - first)):
+            unsampled_edges.append(index)
+            continue
+        maximum = _chord_size(edges[index], tolerance, first, last)
         if maximum is None or maximum >= size:
             continue
         previous = float(edges[index].maxh)
@@ -105,4 +112,4 @@ def preserve_trimmed_features(topology, size):
         topology.rebuild()
     return {"policy": "exact_trim_feature_chords_v1", "proximity_threshold": threshold,
             "distance_fraction": .125, "narrow_faces": narrow_faces, "close_edge_pairs": close_pairs,
-            "edge_size_bounds": bounds, "cad_modified": False}
+            "edge_size_bounds": bounds, "unsampled_curve_edge_ids": unsampled_edges, "cad_modified": False}

@@ -138,3 +138,77 @@ def test_netgen_step_reopens_pyramid_free_without_a_cached_seed(tmp_path):
     assert report["meshed_cad_curves"] == 12
     assert report["reference_cad"]["faces"] == 6 and report["relative_volume_error"] < 1e-10
     assert set(report["quality"]) == {"hex8", "wedge6", "tet4"} and (out / "mesh.msh").is_file()
+    assert report["seed_quality"]["min_abs_sicn"] == pytest.approx(report["quality"]["tet4"]["minSICN"])
+    assert [a["sizing"] for a in report["seed_attempts"]] == ["stock"]
+    assert (out / report["seed_attempts"][0]["log"]).is_file()
+
+
+def test_tet_sicn_is_inherited_for_reversed_and_positive_parent():
+    from caelab_prep.adapters.pyramid_free_mesh import inherited_tet_quality
+
+    gmsh = pytest.importorskip("gmsh")
+    xyz = np.array([[0, 0, 0], [3, 0, 0], [0.2, 2, 0], [0.4, 0.7, 0.02]])
+    gmsh.initialize(readConfigFiles=False, interruptible=False)
+    try:
+        def add_tets(name, points, tets):
+            gmsh.model.add(name)
+            gmsh.model.addDiscreteEntity(3, 1)
+            gmsh.model.mesh.addNodes(3, 1, np.arange(1, len(points) + 1), points.ravel())
+            gmsh.model.mesh.addElementsByType(1, 4, [], (tets + 1).ravel())
+            return inherited_tet_quality(gmsh.model)
+
+        for i, conn in enumerate(([[0, 1, 2, 3]], [[1, 0, 2, 3]])):
+            tets = np.array(conn)
+            parent = add_tets(f"parent{i}", xyz, tets)
+            child = PyramidFreeSubdivision.from_tetrahedra(xyz, tets)
+            result = add_tets(f"children{i}", child.points, child.tet4)
+            assert parent["below_sicn_floor"] == 1 and result["below_sicn_floor"] == 3
+            assert parent["worst_centroid_mm"] == pytest.approx(xyz.mean(axis=0))
+            assert result["min_abs_sicn"] == pytest.approx(parent["min_abs_sicn"])
+    finally:
+        gmsh.finalize()
+
+
+def test_netgen_step_timeout_retains_last_face_and_previous_surface_failure(tmp_path, monkeypatch):
+    import runpy
+    import subprocess
+    from pathlib import Path
+
+    pytest.importorskip("gmsh")
+    script = Path(__file__).resolve().parents[2] / "scripts/reconstruction/pyramid_free_hybrid.py"
+    run_seed = runpy.run_path(str(script))["fresh_netgen_seed"]
+    budgets = []
+
+    def worker(command, *, stdout, timeout, **kwargs):
+        budgets.append(timeout)
+        if "--feature-sizing" in command:
+            stdout.write(b"Face 9 / 10 (plane space projection)\n")
+            raise subprocess.TimeoutExpired(command, timeout)
+        stdout.write(b"Face 7 / 10 (parameter space projection)\nERROR: Problem in Surface mesh generation\n")
+        return subprocess.CompletedProcess(command, 1)
+
+    monkeypatch.setattr(subprocess, "run", worker)
+    report = {}
+    with pytest.raises(ValueError, match="exceeded"):
+        run_seed(tmp_path / "source.step", tmp_path, 2, None, 10, report)
+    first, second = report["seed_attempts"]
+    assert 0 < budgets[1] < budgets[0] <= 10
+    assert first["surface_error_faces"] == [7] and not first["timed_out"]
+    assert second["surface_error_faces"] == [] and second["timed_out"]
+    assert second["last_reported_face"]["number"] == 9
+    assert (tmp_path / second["log"]).read_text().startswith("Face 9")
+
+
+@pytest.mark.parametrize("interval", [(0., 0.), (-np.finfo(float).max, np.finfo(float).max)])
+def test_trim_sizing_retains_degenerate_edges_without_native_point_evaluation(interval):
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+    from caelab_prep.reconstruction.cad_feature_sizing import preserve_trimmed_features
+
+    edge = Mock(mass=1e-17, vertices=[], bounding_box=((0, 0, 0), (0, 0, 0)), parameter_interval=interval)
+    face = SimpleNamespace(edges=[edge], mass=1e-20)
+    topology = Mock(complete=SimpleNamespace(edges=[edge], faces=[face]), original_edges={edge: 0}, chosen=[0])
+    sizing = preserve_trimmed_features(topology, 3)
+    edge.Value.assert_not_called()
+    topology.rebuild.assert_not_called()
+    assert sizing["unsampled_curve_edge_ids"] == [0] and sizing["edge_size_bounds"] == []

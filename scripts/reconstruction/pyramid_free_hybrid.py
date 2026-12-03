@@ -18,7 +18,10 @@ from time import monotonic
 import gmsh
 import numpy as np
 
-from caelab_prep.adapters.pyramid_free_mesh import audit_reopened_model, refine_tetrahedral_model
+from caelab_prep.adapters.pyramid_free_mesh import (
+    MIN_TET_SICN, audit_reopened_model, inherited_tet_quality, refine_tetrahedral_model,
+)
+from caelab_prep.adapters.pyramid_free_netgen import summarize_netgen_log
 
 
 def cad_seed(source):
@@ -122,44 +125,52 @@ def original_cad_reference(path):
         gmsh.model.remove()
 
 
-def fresh_netgen_seed(source, output, size, python, timeout, report):
+def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="auto"):
     src = str(Path(__file__).resolve().parents[2] / "src")
     env = dict(os.environ)
     env["PYTHONPATH"] = os.pathsep.join(filter(None, (src, env.get("PYTHONPATH"))))
     with TemporaryDirectory(dir=output) as directory:
-        seed = Path(directory) / "tet.npz"
-        command = [
-            str(python or sys.executable),
-            "-m",
-            "caelab_prep.adapters.pyramid_free_netgen",
-            str(source),
-            str(seed),
-            str(size),
-        ]
+        policies = ("stock", "trim") if sizing == "auto" else (sizing,)
+        attempts = report["seed_attempts"] = []
         start = monotonic()
-        try:
-            result = subprocess.run(
-                command,
-                env=env,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                timeout=timeout,
-                check=False,
-            )
-        except subprocess.TimeoutExpired as error:
-            raise ValueError(f"Netgen seed exceeded {timeout:g} s") from error
-        finally:
+        for policy in policies:
+            seed = Path(directory) / f"{policy}.npz"
+            log = output / f"netgen-{policy}.log"
+            command = [str(python or sys.executable), "-u", "-X", "faulthandler", "-m",
+                       "caelab_prep.adapters.pyramid_free_netgen", str(source), str(seed), str(size)]
+            if policy == "trim":
+                command.append("--feature-sizing")
+            attempt_start = monotonic()
+            remaining = None if timeout is None else timeout - (attempt_start - start)
+            if remaining is not None and remaining <= 0:
+                raise ValueError(f"Netgen seed exceeded {timeout:g} s")
+            with log.open("wb") as stream:
+                try:
+                    result = subprocess.run(command, env=env, stdout=stream, stderr=subprocess.STDOUT,
+                                            timeout=remaining, check=False)
+                    code = result.returncode
+                except subprocess.TimeoutExpired:
+                    code = None
             report["seed_seconds"] = round(monotonic() - start, 3)
-        if result.returncode or not seed.is_file():
-            lines = result.stdout.decode("utf8", errors="replace").strip().splitlines()
-            reason = lines[-1][-600:] if lines else "No diagnostic returned"
-            raise ValueError(f"Netgen seed failed (exit {result.returncode}): {reason}")
-        with np.load(seed, allow_pickle=False) as data:
-            report["netgen"] = str(data["netgen_version"])
-        return checkpoint_seed(seed)
+            attempt = dict(sizing=policy, log=log.name, seconds=round(monotonic() - attempt_start, 3),
+                           exit_code=code, timed_out=code is None, **summarize_netgen_log(log))
+            attempts.append(attempt)
+            if code is None:
+                raise ValueError(f"Netgen seed exceeded {timeout:g} s (see {log.name})")
+            if code == 0 and seed.is_file():
+                with np.load(seed, allow_pickle=False) as data:
+                    report["netgen"] = str(data["netgen_version"])
+                return checkpoint_seed(seed)
+            if code == 0:
+                raise ValueError(f"Netgen worker returned without a Tet4 seed (see {log.name})")
+            if code <= 0 or not (attempt["surface_error_faces"] or
+                                 "boundary mesh is overlapping" in attempt["kernel_message"]):
+                break
+        raise ValueError(f"Netgen seed failed (exit {code}): {attempt['kernel_message']} (see {log.name})")
 
 
-def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python=None, seed_timeout=None):
+def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python=None,
+          seed_timeout=None, netgen_sizing="auto", audit_rejected_seed=False):
     if source.suffix.lower() not in {".step", ".stp", ".brep", ".npz"} or not source.is_file():
         raise ValueError("Expected a STEP, BREP or REA Tet4 NPZ input")
     if reference_cad is not None and source.suffix.lower() != ".npz":
@@ -167,8 +178,10 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
     if netgen_size is not None:
         if source.suffix.lower() == ".npz" or not math.isfinite(netgen_size) or netgen_size <= 0:
             raise ValueError("Use a positive Netgen target size in mm with a STEP/BREP input")
-    elif netgen_python is not None or seed_timeout is not None:
+    elif netgen_python is not None or seed_timeout is not None or netgen_sizing != "auto":
         raise ValueError("Netgen worker options require --netgen-size-mm")
+    if netgen_sizing not in {"auto", "stock", "trim"}:
+        raise ValueError("Netgen sizing must be auto, stock or trim")
     if seed_timeout is not None and (not math.isfinite(seed_timeout) or seed_timeout <= 0):
         raise ValueError("Seed timeout must be finite and positive")
     output.mkdir(parents=True, exist_ok=False)
@@ -193,13 +206,23 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
         reference = original_cad_reference(reference_cad) if reference_cad is not None else None
         gmsh.model.add("seed")
         if netgen_size is not None:
-            exact = fresh_netgen_seed(source, output, netgen_size, netgen_python, seed_timeout, report)
+            exact = fresh_netgen_seed(source, output, netgen_size, netgen_python, seed_timeout, report,
+                                      netgen_sizing)
         else:
             exact = checkpoint_seed(source) if source.suffix.lower() == ".npz" else cad_seed(source)
         if reference is not None:
             report.update(reference_cad=reference, checkpoint_cad_volume=exact)
             if reference["faces"] != len(gmsh.model.getEntities(2)):
                 raise ValueError("Face count does not match the supplied original CAD reference")
+        seed_quality = inherited_tet_quality(gmsh.model)
+        report.update(seed_tets=seed_quality["count"], seed_quality=seed_quality)
+        # Leave borderline cases to the saved-mesh audit to allow for roundoff.
+        if not audit_rejected_seed and seed_quality["min_abs_sicn"] < MIN_TET_SICN - 1e-10:
+            report.update(failed=["Tet4 SICN"], rejected_stage="seed_quality")
+            raise ValueError(
+                f"Parent Tet4 SICN {seed_quality['min_abs_sicn']:.8g} is below {MIN_TET_SICN:g}; "
+                "its similar Tet4 children inherit this quality"
+            )
         face_counts = {
             tag: len(gmsh.model.mesh.getElementsByType(2, tag)[0]) for _, tag in gmsh.model.getEntities(2)
         }
@@ -255,6 +278,10 @@ if __name__ == "__main__":
         help="Interpreter with NumPy and netgen-mesher; defaults to the current interpreter",
     )
     parser.add_argument("--seed-timeout", type=float, help="Seconds allowed for the Netgen seed worker")
+    parser.add_argument("--netgen-sizing", choices=("auto", "stock", "trim"), default="auto",
+                        help="Auto retries a reported surface failure with trim sizing within the same budget")
+    parser.add_argument("--audit-rejected-seed", action="store_true",
+                        help="Subdivide and audit even when parent Tet4 SICN already precludes acceptance")
     args = parser.parse_args()
     report = build(
         args.source.resolve(),
@@ -263,6 +290,8 @@ if __name__ == "__main__":
         netgen_size=args.netgen_size_mm,
         netgen_python=args.netgen_python,
         seed_timeout=args.seed_timeout,
+        netgen_sizing=args.netgen_sizing,
+        audit_rejected_seed=args.audit_rejected_seed,
     )
     print(json.dumps(report))
     raise SystemExit(0 if report["accepted"] else 1)

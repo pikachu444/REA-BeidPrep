@@ -24,7 +24,11 @@ netgen-env/bin/python -m pip install netgen-mesher==6.2.2608 numpy
 python scripts/reconstruction/pyramid_free_hybrid.py original.step output-netgen --netgen-python netgen-env/bin/python --netgen-size-mm 8 --seed-timeout 240
 ```
 
-Windows에서는 외부 인터프리터 경로로 `netgen-env/Scripts/python.exe`를 사용합니다. `--seed-timeout`은 Netgen 초기 Tet 생성에 허용할 초 단위 시간입니다.
+Windows에서는 외부 인터프리터 경로로 `netgen-env/Scripts/python.exe`를 사용합니다. `--seed-timeout`은 Netgen의 모든 초기 Tet 생성 시도가 나눠 쓰는 초 단위 시간입니다.
+
+기본값 `--netgen-sizing auto`는 기본 Netgen에서 경계 겹침이나 면 생성 오류로 종료하면 남은 시간에 기존 CAD 메셔의 곡선 분할 보정을 한 번 적용합니다. `stock`은 기본 설정만 재현하며, `trim`은 첫 시도부터 보정합니다. 시간 초과나 프로세스 충돌은 별도로 기록합니다. 시도별 원문은 출력 폴더의 `netgen-stock.log`와 `netgen-trim.log`에 남습니다. `report.json`의 `last_reported_face`는 마지막으로 출력한 면이며, 명시적인 면 오류는 `surface_error_faces`에서 확인합니다. 이 번호들은 Netgen 로그의 1부터 시작하는 면 번호입니다.
+
+원래 Tet4의 세 축소 복사본이 자식 요소에 남으므로, 원 Tet의 SICN이 품질 하한에 미달하면 이 분할로는 회복할 수 없습니다. `seed_quality`에는 최솟값, 기준 미달 부모 수, 최악 요소의 번호와 중심 좌표(mm)를 저장합니다. 명백한 미달이면 10배 요소를 할당하기 전에 종료합니다. 예전과 같이 탈락 모델까지 실제로 분할·저장·재열기 검사하려면 `--audit-rejected-seed`를 지정하십시오. 경계값 근처에서는 재열기 결과로 판정합니다.
 
 합격하면 `mesh.msh`(Gmsh 4.1 binary)와 `report.json`이 생깁니다. 품질 또는 위상 검사에 탈락하면 보고서만 남기고 종료 코드 1을 반환합니다. MSH에서 솔버의 재료·경계 조건과 요소 카드를 구성하는 단계는 별도입니다.
 

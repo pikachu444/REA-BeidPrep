@@ -11,6 +11,31 @@ from ..reconstruction.pyramid_free import PyramidFreeSubdivision
 from .gmsh_quality import FAMILIES, _corner_jacobians
 
 
+MIN_TET_SICN = 0.08
+
+
+def inherited_tet_quality(model):
+    """Each parent leaves three similar child Tets, even when reoriented."""
+    mesh = model.mesh
+    tags, _ = mesh.getElementsByType(4)
+    if not len(tags):
+        raise ValueError("No Tet4 seed elements")
+    quality = np.abs(mesh.getElementQualities(tags, "minSICN"))
+    if not np.isfinite(quality).all():
+        raise ValueError("Non-finite Tet4 seed SICN")
+    worst = int(np.argmin(quality))
+    tag = int(tags[worst])
+    _, nodes, _, _ = mesh.getElement(tag)
+    center = np.mean([mesh.getNode(n)[0] for n in nodes], axis=0)
+    return {
+        "count": len(tags),
+        "min_abs_sicn": float(quality[worst]),
+        "below_sicn_floor": int(np.count_nonzero(quality < MIN_TET_SICN)),
+        "worst_element_tag": tag,
+        "worst_centroid_mm": center.tolist(),
+    }
+
+
 def _indexed_mesh(model):
     mesh = model.mesh
     tags, xyz, _ = mesh.getNodes()
@@ -263,7 +288,7 @@ def audit_reopened_model(model, *, cad_volume, source_face_counts, expected_skin
     for name, q in quality.items():
         if q["corner_sj"] < 0.025 or q["minSJ"] <= 0 or q["minDetJac"] <= 0 or q["minSICN"] <= 0:
             problems.append(f"{name} quality")
-        if name == "tet4" and q["minSICN"] < 0.08:
+        if name == "tet4" and q["minSICN"] < MIN_TET_SICN:
             problems.append("Tet4 SICN")
     if relative_error > 0.03:
         problems.append("CAD volume")
