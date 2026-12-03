@@ -5,7 +5,7 @@
 | 작업 | 확인한 상태 | 다음 작업과 자료 |
 |---|---|---|
 | 원 CAD의 Hex 혼합 메시 | HexMe 54/63. 기본 17/17, 난형 15/15, 산업형 22/31. 별도 실무 CAD 0/10 | M8·S6 곡면 편차, 실패 CAD의 첫 불량 경계와 재시도 예산을 조사합니다. [63종 표·실제 단면](docs/mesher-evidence/2026-12-02/cavity-repair/README.md) · [남은 모델·재현 명령](docs/hex-meshing-next-session.md) |
-| 피라미드 없는 실무 혼합 메시 | V6 헤드·매니폴드, 메인보드 커버, 캠 하우징의 원 CAD에서 Hex8/Wedge6/Tet4 생성 및 검사. CalculiX 2.23 선형 패치 통과 | 새 경로 원 CAD 4/10, 보관 Tet4 4/5. 엔진 블록은 Tet 품질, 덕트와 먼지통은 600초에 걸린 초기 Tet 생성을 추적한다. [모델별 결과·단면·시간 비교](docs/mesher-evidence/2026-12-03/pyramid-free/README.md) · [원 CAD 실행 명령](docs/pyramid-free-meshing.md) |
+| 피라미드 없는 실무 혼합 메시 | 원 CAD 5/10. 크랭크케이스는 자동 곡선 분할 보정으로 신규 합격. 앞선 4종도 재실행·재열기 합격. 보관 Tet4 최초 비교 4/5, CalculiX 2.23 선형 패치 통과 | V6 블록은 155,435개 부모 중 5개의 SICN이 미달. 브러시는 경계 복구 후 부모 품질 미달. 덕트는 64·65번 면, 흡입 마운트는 207번 면부터 조사한다. [실무 CAD 결과·실제 단면](docs/mesher-evidence/2026-12-03/pyramid-free/README.md#seed-diagnosis) · [실행·진단 명령](docs/pyramid-free-meshing.md) |
 | 공식 Tet의 순수 Hex 변환 | 63종 중 55종 저장·독립 검산, 그중 40종은 모든 셀이 scaled Jacobian 0.1 이상 | 남은 8종의 메모리·정밀도와 공식 curvature/box 입력을 확인합니다. [형상별 결과](docs/mesher-evidence/2026-12-02/independent-hexme/thex-catalog-addendum.json) |
 | 덕트 중립면 | 115면 중 82번 한 면. 최종 거리 보정으로 1,402패치 BREP의 8,412점 중 202점이 목표 0.0001 mm 초과. 최대 0.0005658 mm | 샘플과 원본을 고정하고 벽 지지면 전환부를 처리합니다. 649패치 후보는 다음 분할에서 동일 좌표의 법선 근 찾기가 중단됩니다. [전체 수치·CAD·저장 결과](docs/adaptive-medial-research.md) |
 | Tet 최적화·해석·배포 | Linux 직렬 Tet 최적화 재개와 Qt 저장·재열기 검증. Windows 소형 모델 검증. 복잡 형상의 자동 중립면, 섬유 응답 일치, Windows 대형 모델·전체 설치 수명주기는 미완료 | [플랫폼별 실측과 미달 항목](docs/mesh-closure-20261202.md) · [검증 범위](docs/validation-coverage.md) |

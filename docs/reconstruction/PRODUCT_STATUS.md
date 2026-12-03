@@ -1,6 +1,6 @@
 # 현재 사용할 수 있는 기능과 남은 문제
 
-**12월 3일 피라미드 없는 혼합 메시.** 원 CAD에서 새로 Tet4를 생성하는 명령행 경로와 기존 Tet4 배열을 받는 공용 API가 있다. Hex8·Wedge6·Tet4의 면 접속, CAD 면 보존, CalculiX 2.23 선형 패치를 확인했다. [10종별 상태·기존 경로 시간 한도 비교](../mesher-evidence/2026-12-03/pyramid-free/README.md) · [지원 범위와 실행 방법](../pyramid-free-meshing.md)
+**12월 3일 피라미드 없는 혼합 메시.** 기본 표면 생성이 실패하면 기존 CAD 곡선 분할 보정을 재사용한다. 래디얼 크랭크케이스를 포함한 실무 원 CAD 5/10에서 메시를 재열어 검사했다. 원 CAD에서 새로 Tet4를 생성하는 명령행 경로와 기존 Tet4 배열을 받는 공용 API가 있다. Hex8·Wedge6·Tet4의 면 접속, CAD 면 보존, CalculiX 2.23 선형 패치를 확인했다. [10종별 상태·기존 경로 시간 한도 비교](../mesher-evidence/2026-12-03/pyramid-free/README.md) · [지원 범위와 실행 방법](../pyramid-free-meshing.md)
 
 REA-BeidPrep은 **개발 중인 Qt 데스크톱 CAE 프로그램**입니다. CAD에서 메시를 만들고 모델을 편집·저장하며 해석과 결과 확인으로 이어지는 기능을 제공합니다. 복잡한 중립면, 섬유 재료 응답, 대형 모델과 Windows 배포에는 아직 보완할 부분이 있습니다.
 
