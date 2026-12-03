@@ -1087,11 +1087,82 @@
           "projection": "parameter space projection"
         },
         "surface_error_faces": [],
-        "kernel_message": "...+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+......"
+        "kernel_message": "SwapImprove2"
       },
       "corrected_native_excerpt": [
         "Trim sizing applied to 950 CAD edges; unsampled curve IDs: [906, 947, 950, 955, 965, 971, 985, 1002, 1004, 1009, 1011, 1020, 1037, 1042, 1044, 1046, 1048, 1050, 1052, 1068, 1072, 1076, 1079, 1082, 1095, 1101, 1111, 1113, 1115, 1117, 1128, 1134, 1140, 1158, 1160, 1163, 1176, 1177, 1179, 1182, 1204, 1207, 1211, 1218, 1230, 1232, 1238, 1245, 1253, 1256, 1257, 1260, 1265, 1266, 1272, 1276, 1280, 1299, 1302, 1309, 1317, 1319, 1333, 1335, 1342, 1353, 1355, 1368, 1381, 1383, 1391, 1425, 1433, 1436, 1443, 1454, 1461, 1464, 1468, 1478, 1481, 1741, 1743, 1750, 1756, 1781, 1783, 1798, 1800, 1807, 1811, 1824, 1827, 1840, 1842, 1849, 1853, 1861, 1865, 1878, 1886, 1890, 1904, 1914, 1921, 1923, 1927, 1930, 1941, 1943, 1958, 1965, 1968, 1989, 1996, 2000, 2011, 2015, 2029, 2031, 2038, 2044, 2058, 2062, 2070, 2074, 2078]"
       ]
+    },
+    "trim_run": {
+      "model": "robot vacuum dust bin",
+      "method": "Netgen only, using the product trim sizing policy, nominal 3 mm; single native worker",
+      "start": "2026-12-03T23:11:30.728156+09:00",
+      "observation_end": "2026-12-04T00:11:30.730425+09:00",
+      "elapsed_s": 3600.0,
+      "timing": "Wall time between creation of the freshly opened native log and terminal observation, rounded to 0.1 s. This was a separate run from stock at 1800 s.",
+      "outcome": "stopped_at_benchmark_budget",
+      "process_session_exit_code": 130,
+      "native_stage_at_observation": "Volume Optimization, in repeated SplitImprove / SwapImprove / SwapImprove2 after the illegal-element repair phase",
+      "delaunay_points": 2111911,
+      "delaunay_provisional_elements": 13109478,
+      "after_remove_outer_points": 2018554,
+      "after_remove_outer_elements": 10546497,
+      "first_illegal_element_repair": {
+        "splitimprove_messages_before_end": 16,
+        "swapimprove2_messages_before_end": 16
+      },
+      "native_last_messages": [
+        "SwapImprove",
+        "SwapImprove2",
+        "Volume Optimization",
+        "SplitImprove",
+        "SwapImprove",
+        "SwapImprove2",
+        "SplitImprove",
+        "SwapImprove",
+        "SwapImprove2",
+        "SplitImprove",
+        "SwapImprove",
+        "SwapImprove2"
+      ],
+      "timeline": {
+        "origin": "2026-12-03T23:11:30+09:00, native log creation; inspection times are upper bounds on the time of each printed event",
+        "observations": [
+          {
+            "local_time": "23:31:25",
+            "state": "surface face 885/890"
+          },
+          {
+            "local_time": "23:32:24",
+            "state": "surface optimization after face 890"
+          },
+          {
+            "local_time": "23:50:47",
+            "state": "Delaunay block fill reports 2111911 points"
+          },
+          {
+            "local_time": "23:51:35",
+            "state": "Delaunay reports 13109478 provisional elements"
+          },
+          {
+            "local_time": "23:52:57",
+            "state": "after removal of outer cells, reports 2018554 points and 10546497 elements"
+          },
+          {
+            "local_time": "23:54:00",
+            "state": "subdomain check then Remove Illegal Elements / SplitImprove"
+          },
+          {
+            "local_time": "00:09:53",
+            "state": "Volume Optimization after the illegal-element repair (16 SplitImprove messages by this observation)"
+          }
+        ]
+      },
+      "tet_checkpoint_written": false,
+      "target_mixed_msh_reopened_and_accepted": false,
+      "units": "mm",
+      "benchmark_budget_s": 3600,
+      "decision": "Stopped by the operator at the nominal 60 min comparison budget; the eventual mesh quality is unknown."
     }
   },
   "block_perturbations": {
