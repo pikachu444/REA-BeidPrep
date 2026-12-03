@@ -1,0 +1,44 @@
+# 피라미드 없는 Hex8·Wedge6·Tet4 메시
+
+절점과 면을 공유하는 단일 솔리드용 1차 혼합 메시를 만듭니다. 곡면 근사는 입력 Tet4 메시의 선형 외피를 그대로 따릅니다. 기존 Cartesian/HXT 자동 선택과 독립적으로 실행할 수 있는 Python API와 명령행 경로입니다.
+
+## 실행
+
+프로젝트 루트에서 CAD 의존성을 설치한 뒤 실행합니다. 출력 폴더는 새 경로로 지정하십시오.
+
+```sh
+python -m pip install -e '.[cad]'
+python scripts/reconstruction/pyramid_free_hybrid.py original.step output-from-cad
+python scripts/reconstruction/pyramid_free_hybrid.py original--tet.npz output-from-tet --reference-cad original.step
+```
+
+첫 명령행 경로는 단일 STEP·BREP에서 Gmsh로 Tet4를 먼저 생성합니다. 두 번째 경로는 REA 복잡 형상 시험에서 저장한 Tet4 NPZ를 읽습니다. NPZ에는 전체 노드·요소, CAD 면별 삼각형, CAD 체적이 필요합니다. 원 CAD를 같이 주면 저장본과 원 CAD 양쪽에 대해 체적 오차를 검사합니다. 입력 NPZ의 CAD 면 번호 0부터를 MSH의 면 태그 1부터로 대응시킵니다. NPZ가 제공하는 경계선에는 개별 CAD 곡선 태그가 없어 이 경로의 보존 단위는 CAD 면입니다.
+
+합격하면 `mesh.msh`(Gmsh 4.1 binary)와 `report.json`이 생깁니다. 품질 또는 위상 검사에 탈락하면 보고서만 남기고 종료 코드 1을 반환합니다. MSH에서 솔버의 재료·경계 조건과 요소 카드를 구성하는 단계는 별도입니다.
+
+## 구성과 비용
+
+모든 사면체가 같은 전역 절점 순서를 사용합니다. 정렬된 기준 사면체의 세 좌표를 3등분하면 각 Tet4에서 Hex8 1개, 삼각기둥 Wedge6 6개, Tet4 3개가 생깁니다. 원래 삼각면은 양쪽에서 같은 삼각형 3개와 사각형 3개로 나뉩니다. 이산 절점 번호와 정수 가중치로 접속하므로 좌표 근접 병합이나 타이 제약이 필요하지 않습니다. 사면체의 1/3 축소 복사도 남아서 원래 Tet의 나쁜 형상은 그대로 품질 제한이 될 수 있습니다.
+
+- 체적 비율은 Hex8 2/9, Wedge6 2/3, Tet4 1/9입니다. 요소 수는 원래의 10배이며 Hex8 개수 비율은 10%입니다.
+- 모든 자식 모서리는 원래 Tet 모서리에 평행합니다. 가장 긴 세 모서리로 계산한 하한이 품질 기준에 미달할 수 있는 Tet만 검사합니다. 원 절점 순서, X·Y·Z 정렬 순으로 전체에 같은 순서를 적용해 처음 통과하는 순서를 사용합니다. 모두 미달이면 검사한 순서 중 최저 품질이 가장 높은 순서를 사용하며 최종 판정은 실제 MSH 재열기 결과로 합니다.
+- 허용 기준은 모든 체적 요소의 최소 코너 scaled Jacobian 0.025, 모든 Tet4의 최소 SICN 0.08, CAD 체적 상대오차 3%입니다. 모든 체적 요소의 Gmsh 최소 Jacobian determinant·SDK scaled Jacobian·SICN도 양수여야 합니다. 이는 이 프로젝트의 비교 기준입니다.
+- 저장 후 가족별 요소 수, CAD 면별 유향 Tri3/Quad4 접속, 모든 내부면의 소유자 두 개·반대 방향, 외부면의 소유자 한 개를 검사합니다. CAD 곡면으로 재투영하거나 원래 외피의 곡률 정확도를 높이지 않습니다.
+
+## 다른 프로그램에서 사용
+
+```python
+from caelab_prep.reconstruction.pyramid_free import PyramidFreeSubdivision
+
+mesh = PyramidFreeSubdivision.from_tetrahedra(points, tetrahedra)
+hex8, wedge6, tet4 = mesh.hex8, mesh.wedge6, mesh.tet4
+tri3, quad4 = mesh.refine_triangles(oriented_skin)
+```
+
+배열 API는 NumPy만 사용하며 연결 번호는 0부터 시작합니다. 전제는 면이 일치하는 완전한 선형 Tet4 입력입니다. 각 가족에서 자식은 부모 요소 순으로 연속 배치되어 호출자가 재료/파트 속성을 이어 붙일 수 있습니다. CAD 입출력, 품질을 고려한 전역 순서 선택, 재열기 검사는 Gmsh 어댑터와 명령행 경로에서 수행합니다.
+
+## 참고문헌
+
+Edelsbrunner와 Grayson의 *Edgewise Subdivision of a Simplex* (2000)는 순서가 있는 simplex를 인접 면과 일관되게 세분화하는 이론을 설명합니다. 여기서는 격자 셀과 simplex의 교집합을 Hex·Wedge·Tet로 유지하는 구성을 구현했습니다. 논문에서 실무 CAD의 성공률을 인용한 값은 없습니다. [논문 PDF](https://www.graysonfamily.org/dan/Papers/p24-edelsbrunner.pdf)
+
+Coreform Cubit의 HTet/Sculpt는 Hex/Tet 전이에서 피라미드를 쓰거나 hanging node가 생기는 조건을 설명합니다. Gmsh는 conformal mesh를 단일 면·모서리·절점에서 만나도록 정의합니다. [Coreform 전이 설명](https://coreform.com/cubit_help/latest/mesh_generation/meshing_schemes/parallel/sculpt_mesh_types.htm) · [Gmsh 문서](https://gmsh.info/doc/texinfo/gmsh.html#Mesh-module)

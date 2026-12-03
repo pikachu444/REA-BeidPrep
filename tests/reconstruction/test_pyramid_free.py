@@ -1,0 +1,92 @@
+"""Shared linear faces, family limits and serialized CAD ownership of mixed refinements."""
+
+import numpy as np
+import pytest
+
+from caelab_prep.reconstruction.pyramid_free import PyramidFreeSubdivision
+
+
+def test_two_tets_share_refined_face_and_volume_for_permuted_inputs():
+    from scipy.spatial import ConvexHull
+
+    from caelab_prep.adapters.gmsh_quality import FAMILIES
+    from caelab_prep.adapters.pyramid_free_mesh import face_incidence
+
+    xyz = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], [0.2, 0.1, -2.0]])
+    tets = np.array([[1, 3, 0, 2], [4, 2, 1, 0]])
+    skin = np.array([[0, 1, 3], [1, 2, 3], [2, 0, 3], [0, 4, 1], [1, 4, 2], [2, 4, 0]])
+    for permutation in [np.arange(5), np.array([2, 4, 3, 0, 1])]:
+        order = np.argsort(permutation)
+        result = PyramidFreeSubdivision.from_tetrahedra(xyz[order], permutation[tets])
+        tri, quad = result.refine_triangles(permutation[skin])
+        cells = {4: result.tet4, 5: result.hex8, 6: result.wedge6}
+        verified = face_incidence(cells, {2: tri, 3: quad})
+        assert verified["wedge6_tet4"] > 0 and verified["hex8_wedge6"] > 0
+        assert (len(tri), len(quad)) == (18, 18)
+        volume = {
+            typ: sum(ConvexHull(result.points[el]).volume for el in block) for typ, block in cells.items()
+        }
+        assert volume == pytest.approx({4: 0.5 / 9, 5: 1 / 9, 6: 1 / 3})
+        assert {FAMILIES[typ][0] for typ in cells} == {"tet4", "hex8", "wedge6"}
+
+
+def test_refinement_refuses_invalid_source():
+    points = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]])
+    for invalid in ([[0, 1, 1, 3]], [[0, 1, 2, 4]], [[0, 1, 3, 2], [1, 2, 3, 0]]):
+        with pytest.raises(ValueError):
+            PyramidFreeSubdivision.from_tetrahedra(points, invalid)
+    from caelab_prep.adapters.pyramid_free_mesh import _check_connected_seed
+
+    with pytest.raises(ValueError, match="face-connected"):
+        _check_connected_seed(np.array([[0, 1, 2, 3], [4, 5, 6, 7]]))
+
+
+def test_gmsh_saved_mesh_preserves_oriented_cad_groups(tmp_path):
+    gmsh = pytest.importorskip("gmsh")
+    from caelab_prep.adapters.pyramid_free_mesh import audit_reopened_model, refine_tetrahedral_model
+
+    gmsh.initialize(readConfigFiles=False, interruptible=False)
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        gmsh.model.occ.addBox(0, 0, 0, 2, 2, 2)
+        gmsh.model.occ.synchronize()
+        gmsh.option.setNumber("Mesh.MeshSizeMax", 1.0)
+        gmsh.model.mesh.generate(3)
+        counts = {
+            f: len(gmsh.model.mesh.getElementsByType(2, f)[0]) for _, f in gmsh.model.getEntities(2)
+        }
+        info, skin = refine_tetrahedral_model(gmsh.model)
+        assert info["seed_tets"] > 0
+        gmsh.write(str(tmp_path / "mixed.msh"))
+        gmsh.clear()
+        gmsh.open(str(tmp_path / "mixed.msh"))
+        report = audit_reopened_model(
+            gmsh.model, cad_volume=8, source_face_counts=counts, expected_skin=skin
+        )
+        assert report["accepted"] and report["hex_volume_fraction"] == pytest.approx(2 / 9)
+        left, right = list(counts)[:2]
+        skin[left], skin[right] = skin[right], skin[left]
+        with pytest.raises(ValueError, match="CAD face"):
+            audit_reopened_model(gmsh.model, cad_volume=8, source_face_counts=counts, expected_skin=skin)
+    finally:
+        gmsh.finalize()
+
+
+def test_quality_selects_a_shared_axis_order_for_a_skew_source():
+    from caelab_prep.adapters.gmsh_quality import FAMILIES, _corner_jacobians
+    from caelab_prep.adapters.pyramid_free_mesh import _vertex_order
+
+    points = np.array([[-2, 1, -3], [3, -1, 1], [3, -2, 2], [-3, 4, -4]], dtype=float)
+    seed = np.array([[0, 1, 2, 3]])
+    name, order = _vertex_order(points, seed, 0.025)
+    assert name == "x"
+
+    def worst(xyz, tets):
+        mesh = PyramidFreeSubdivision.from_tetrahedra(xyz, tets)
+        return min(
+            _corner_jacobians(mesh.points[block], FAMILIES[typ][1]).min()
+            for typ, block in ((4, mesh.tet4), (5, mesh.hex8), (6, mesh.wedge6))
+        )
+
+    assert worst(points, seed) == pytest.approx(0.01856153488)
+    assert worst(points[order], np.argsort(order)[seed]) == pytest.approx(0.03754255279)
