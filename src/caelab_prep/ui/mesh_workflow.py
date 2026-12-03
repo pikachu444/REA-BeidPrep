@@ -2673,7 +2673,8 @@ class MeshCandidateDialog(QDialog):
             if isinstance(candidate, HybridHexCoreCandidate):
                 selection = candidate.core_audit.get("method_selection")
                 if selection:
-                    method = {"cartesian": "Cartesian", "hxt": "HXT", "thin_wall": "Cartesian (thin wall)"}[selection["selected"]]
+                    known_methods = {"cartesian": "Cartesian", "hxt": "HXT", "thin_wall": "Cartesian (thin wall)"}
+                    method = known_methods.get(selection["selected"], selection["selected"])
                     fraction = candidate.quality.get("hex8", {}).get("volume", 0.) / candidate.mesh_volume
                     note = (f"선택 방법 {method} · Hex 체적률 {fraction:.1%}" if ko
                             else f"Selected method {method} · Hex volume {fraction:.1%}")

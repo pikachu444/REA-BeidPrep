@@ -211,3 +211,34 @@ def test_clamped_tensor_retains_boundary_tangents_between_sampling_nodes():
             assert point.Coord() == pytest.approx([a, b, a*a+.1*b**3], abs=1e-12)
     with pytest.raises(ValueError, match='tangents'):
         _tensor_surface(u, v, values, v_derivatives=(lower[:-1], upper[:-1]))
+
+
+@pytest.mark.parametrize(('distance', 'classifier', 'old_digest'), [
+    ('native', 'native', '9846342ae389a9c335bc04dd35b185213452debd5ca5f3472e478314462a0c47'),
+    ('native_plus_parametric_boundaries', 'native', 'f417d0370492a91eaaa100473ea89aaf905a661596c1a661a6d4855df7631133'),
+    ('native_plus_parametric_boundaries', 'native_out_with_oriented_support_rays',
+     '3cfb93b03eccf0095894202d8289884a13395b2654b5e045eaae453d0e69c5c8'),
+])
+def test_pre_bracketing_points_resume_only_with_the_same_geometry_and_settings(tmp_path, distance, classifier, old_digest):
+    import json
+    from caelab_prep.reconstruction.cad.fit_checkpoint import point_fingerprints_match
+
+    geometry = creased_roof()
+    options = dict(distance_method=distance, solid_classification_method=classifier)
+    original = sampler(*geometry, checkpoint_directory=tmp_path, **options)
+    expected = original.point(.5, .5).copy()
+    original.save()
+    manifest = tmp_path / 'checkpoint.json'
+    record = json.loads(manifest.read_text())
+    current = record['fingerprint']
+    legacy = dict(current, point_algorithm_sha256=old_digest)
+    assert not point_fingerprints_match(current, legacy)
+    assert not point_fingerprints_match(dict(legacy, point_algorithm_sha256='unknown'), current)
+    for key in ('pythonocc', 'input_file_sha256', 'point_tolerance'):
+        assert not point_fingerprints_match(dict(legacy, **{key: 'changed'}), current)
+    manifest.write_text(json.dumps(dict(record, fingerprint=legacy)))
+    resumed = sampler(*geometry, checkpoint_directory=tmp_path, **options)
+    seeded = sampler(*geometry, seed_directories=(tmp_path,), **options)
+    for sample in (resumed, seeded):
+        assert np.array_equal(expected, sample.point(.5, .5))
+        assert sample.solved_points == 0 and len(sample.reused) == 1

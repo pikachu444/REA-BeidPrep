@@ -24,7 +24,7 @@ def worker(args):
     from OCC.Core.gp import gp_Pnt
     from caelab_prep.reconstruction.cad.io import read_shape, write_brep
     from caelab_prep.reconstruction.cad.midsurface import _faces, _check_deadline
-    from caelab_prep.reconstruction.cad.fit_checkpoint import _brep_digest
+    from caelab_prep.reconstruction.cad.fit_checkpoint import _brep_digest, point_fingerprints_match
     from caelab_prep.reconstruction.cad.boundary_distance import DISTANCE_METHOD
     from caelab_prep.reconstruction.cad.transition_patches import MedialTransitionSampler
     from caelab_prep.reconstruction.cad.freeform import _tensor_surface, _trim_medial_surface, _boundary_samples
@@ -125,7 +125,8 @@ def worker(args):
     try:
         if args.refine_from:
             old_plan = json.loads((args.refine_from/'patch-plan.json').read_text())
-            if old_plan['source_domain'] != domain or old_plan['input_point_fingerprint'] != sample.signature:
+            if (old_plan['source_domain'] != domain or not
+                    point_fingerprints_match(old_plan['input_point_fingerprint'], sample.signature)):
                 raise ValueError('Refinement must preserve the original patch domain and point semantics')
             with np.load(args.refine_from/'nodes.npz') as saved:
                 s, t = saved['s_values'].copy(), saved['t_values'].copy()

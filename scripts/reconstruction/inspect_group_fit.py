@@ -19,7 +19,7 @@ def inspect_group_fit(request,solid,folder,support_groups=None):
     from caelab_prep.reconstruction.cad.io import read_shape,write_brep
     from caelab_prep.reconstruction.cad.midsurface import _faces,_check_deadline
     from caelab_prep.reconstruction.cad.face_groups import FaceGroupProjector
-    from caelab_prep.reconstruction.cad.fit_checkpoint import MedialPointCheckpoint,point_fingerprint
+    from caelab_prep.reconstruction.cad.fit_checkpoint import MedialPointCheckpoint,point_fingerprint,point_fingerprints_match
     from caelab_prep.reconstruction.cad.trimmed_grid import OriginalTrimGrid
     from caelab_prep.reconstruction.cad.normal_medial import NormalMedialSolver
     started=time.monotonic();deadline=started+request['timeout']-3
@@ -41,7 +41,8 @@ def inspect_group_fit(request,solid,folder,support_groups=None):
     a,b=[faces[index] for index in signature['pair_indices']]
     expected=point_fingerprint(solid,a,b,signature['point_tolerance'],signature['parameter_bounds'],
         input_sha256=request['source_sha256'],support_groups=groups,group_point_method=signature['group_point_method'])
-    if expected!=signature:raise ValueError('Saved points require their exact original geometry and point algorithm')
+    if not point_fingerprints_match(signature, expected):
+        raise ValueError('Saved points require matching original geometry and a compatible point algorithm')
     checkpoint=MedialPointCheckpoint(directory,expected);saved=checkpoint.load()
     if saved is None:raise ValueError('Saved points did not pass their checksum and format checks')
     u,v,cache=saved

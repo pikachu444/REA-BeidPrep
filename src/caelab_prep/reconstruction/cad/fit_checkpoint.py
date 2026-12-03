@@ -87,6 +87,35 @@ def point_fingerprint(solid,source_face,opposite_face,point_tolerance,bounds,*,i
     return result
 
 
+_BRACKETED_ROOT_UPGRADES = {
+    3: ("9846342ae389a9c335bc04dd35b185213452debd5ca5f3472e478314462a0c47",
+        "580106bfdc025cc98bf01da9823cc7c2455d309ed02eaeb7c98dabe2c7a52e17"),
+    4: ("f417d0370492a91eaaa100473ea89aaf905a661596c1a661a6d4855df7631133",
+        "60119baf9f77cd042028b60b0e3a32dd9255f63c943dd23cedae42885b83cbfa"),
+    5: ("3cfb93b03eccf0095894202d8289884a13395b2654b5e045eaae453d0e69c5c8",
+        "8a474a03e3f983bcb5c823963cb944a729f3e43d858177bb7019ad2cedb2b7d1"),
+}
+
+
+def point_fingerprints_match(saved, current):
+    """The bracketed solver returns every previously accepted normal root unchanged.
+
+    Its new branch starts only where the older solver raised on overshoot. Allow
+    that specific forward upgrade for solved points, with identical CAD, groups,
+    distance metric, tolerances and runtime. Mesh audit caches have their own keys.
+    """
+    if saved == current:
+        return True
+    if not isinstance(saved, dict) or not isinstance(current, dict):
+        return False
+    schema = current.get("schema")
+    if type(schema) is not int or current.get("group_point_method") != "normal_first_exit":
+        return False
+    hashes = (saved.get("point_algorithm_sha256"), current.get("point_algorithm_sha256"))
+    return (_BRACKETED_ROOT_UPGRADES.get(schema) == hashes
+            and dict(saved, point_algorithm_sha256=hashes[1]) == current)
+
+
 class MedialPointCheckpoint:
     def __init__(self,directory,fingerprint):
         self.directory=Path(directory);self.fingerprint=fingerprint
@@ -98,7 +127,7 @@ class MedialPointCheckpoint:
         try:
             record=json.loads(manifest.read_text())
             if not isinstance(record,dict):raise ValueError('Checkpoint manifest must be an object')
-            if record.get('fingerprint')!=self.fingerprint:
+            if not point_fingerprints_match(record.get('fingerprint'), self.fingerprint):
                 self.state='fingerprint_mismatch';return None
             name=record['payload']
             if Path(name).name!=name:raise ValueError('Checkpoint payload must be a local file')

@@ -13,6 +13,8 @@ from pathlib import Path
 import time
 import numpy as np
 
+from .fit_checkpoint import point_fingerprints_match
+
 
 @dataclass
 class TransitionRows:
@@ -126,7 +128,7 @@ class MedialTransitionSampler:
             base.pop('split_domain', None)
         elif usage not in (None, 'transition_points-v1'):
             raise ValueError('Unknown transition seed usage')
-        if base != self.signature:
+        if not point_fingerprints_match(base, self.signature):
             raise ValueError('Transition seed geometry or point algorithm did not match')
         reader = MedialPointCheckpoint(directory, signature)
         loaded = reader.load()
@@ -237,7 +239,8 @@ class MedialTransitionSampler:
     def _surfaces(self, transition, r_values, *, sides):
         from .freeform import _tensor_surface
         from .face_groups import FaceGroupProjector
-        if not isinstance(transition, TransitionRows) or transition.point_fingerprint != self.signature:
+        if not isinstance(transition, TransitionRows) or not point_fingerprints_match(
+                transition.point_fingerprint, self.signature):
             raise ValueError('Transition rows do not match the current original geometry and point algorithm')
         domain = tuple(map(float, transition.source_domain))
         if len(domain) != 4 or not np.isfinite(domain).all():

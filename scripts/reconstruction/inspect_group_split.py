@@ -22,7 +22,7 @@ def inspect_group_split(request,solid,folder,support_groups=None):
     from caelab_prep.reconstruction.cad.io import write_brep
     from caelab_prep.reconstruction.cad.midsurface import _faces,_check_deadline
     from caelab_prep.reconstruction.cad.face_groups import FaceGroupProjector
-    from caelab_prep.reconstruction.cad.fit_checkpoint import MedialPointCheckpoint,point_fingerprint
+    from caelab_prep.reconstruction.cad.fit_checkpoint import MedialPointCheckpoint,point_fingerprint,point_fingerprints_match
     from caelab_prep.reconstruction.cad.normal_medial import NormalMedialSolver
     from caelab_prep.reconstruction.cad.trimmed_grid import OriginalTrimGrid
     from caelab_prep.reconstruction.cad.freeform import _tensor_surface,_trim_medial_surface,_boundary_samples
@@ -44,7 +44,8 @@ def inspect_group_split(request,solid,folder,support_groups=None):
     a,b=[faces[index] for index in signature['pair_indices']]
     expected=point_fingerprint(solid,a,b,signature['point_tolerance'],signature['parameter_bounds'],
          input_sha256=request['source_sha256'],support_groups=groups,group_point_method=signature['group_point_method'])
-    if expected!=signature:raise ValueError('Split experiment requires unchanged original source geometry and point algorithm')
+    if not point_fingerprints_match(signature, expected):
+        raise ValueError('Split experiment requires matching original geometry and a compatible point algorithm')
     cached=MedialPointCheckpoint(seed,expected).load()
     if cached is None:raise ValueError('The seed point checkpoint did not validate')
     original_u,original_v,cache=cached;seed_count=len(cache);seed_keys=set(cache);reused=set()

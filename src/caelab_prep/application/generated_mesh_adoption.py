@@ -180,7 +180,11 @@ class GeneratedSolidAdmission:
                 report = json.loads(Path(assets['report'].path).read_text(encoding='utf8'))
                 paths = _saved_boundary_input_paths(request, report, assets, required=solver_adoption)
                 paths += _saved_boundary_snapshot_paths(request, report, assets, required=solver_adoption)
-                admission = replace(admission, original_input_paths=tuple(dict.fromkeys(paths)))
+                selected = report.get("selection_source_paths", [])
+                if not isinstance(selected, list) or not all(isinstance(p, str) and
+                        (PurePosixPath(p).is_absolute() or PureWindowsPath(p).is_absolute()) for p in selected):
+                    raise PrepError("invalid_native_mesh", "Invalid CAD source path in the saved method selection.")
+                admission = replace(admission, original_input_paths=tuple(dict.fromkeys((*paths, *selected))))
             except (KeyError, TypeError, ValueError, OSError) as error:
                 raise PrepError('invalid_native_mesh', 'Malformed saved boundary source assets.', {'reason': str(error)}) from error
         if native.source_kind != "revolved_hex_sweep":
@@ -296,7 +300,7 @@ class GeneratedSolidAdmission:
         return cls(native, float(request["min_scaled_jacobian"]), float(request["min_tet_sicn"]), volumes,
                    report.get("source_original_path"))
 
-    def validate_coordinates(self, coordinates):
+    def validate_coordinates(self, coordinates, *, reference_cad=None):
         """Check full SDK Jacobians and volumes after native field rounding."""
         if self.mesh.source_kind == 'tet4_to_hex8':
             from .tet_hex_conversion import validate_native_coordinates
@@ -309,7 +313,8 @@ class GeneratedSolidAdmission:
         env["PYTHONPATH"] = os.pathsep.join(filter(None, (str(Path(__file__).resolve().parents[2]), env.get("PYTHONPATH"))))
         try:
             process = subprocess.run([sys.executable, "-m", __name__, mesh_path],
-                input=json.dumps({"coordinates": coordinates, "volumes": self.volumes}),
+                input=json.dumps({"coordinates": coordinates, "volumes": self.volumes,
+                                  "reference_cad": str(reference_cad) if reference_cad is not None else None}),
                 capture_output=True, text=True, env=env, timeout=60)
         except (OSError, subprocess.TimeoutExpired) as exc:
             raise PrepError("native_precision", "Generated mesh geometry validation did not complete.") from exc
@@ -336,6 +341,7 @@ class GeneratedSolidAdmission:
             actual = report["quality"]["by_volume"][str(tag)]["mesh_volume"]
             if not math.isfinite(expected) or expected <= 0 or not math.isclose(actual, expected, rel_tol=1e-9):
                 raise PrepError("native_precision", "Native coordinates changed the generated solid volume.")
+        return report["quality"]
 
 
 def read_generated_solid_candidate(path, *, source_path=None):
@@ -344,6 +350,11 @@ def read_generated_solid_candidate(path, *, source_path=None):
     Unsupported native families may still be recovered for neutral preview;
     the separate admission boundary continues to refuse their solver adoption.
     """
+    candidate, _ = _reopen_with_quality(path, source_path=source_path)
+    return candidate
+
+
+def _reopen_with_quality(path, *, source_path=None, reference_cad=None):
     from .hybrid_hex_core import HybridHexCoreCandidate, _native_mesh
     from .hybrid_assembly import HybridAssemblyCandidate
     from .revolved_mesh import build_revolved_sweep_candidate
@@ -351,9 +362,11 @@ def read_generated_solid_candidate(path, *, source_path=None):
     path = Path(path).expanduser().resolve()
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            raise PrepError("invalid_candidate", "A saved report must be a JSON object.")
         if raw.get('format') == 'caelab-tet4-to-hex8' or raw.get('source_kind') == 'tet4_to_hex8':
             from .tet_hex_conversion import load_tet_hex_candidate
-            return load_tet_hex_candidate(path)
+            return load_tet_hex_candidate(path), None
         if raw.get("recipe", {}).get("advanced", {}).get("block_partition") == "revolved":
             candidate = build_revolved_sweep_candidate(raw, metadata_path=path)
         else:
@@ -368,14 +381,16 @@ def read_generated_solid_candidate(path, *, source_path=None):
                 original = Path(source_path).expanduser().resolve()
                 assets.append(AssetDigest("original_source", str(original), _sha(original)))
             request = json.loads(Path(assets[1].path).read_text(encoding="utf-8"))
+            if not isinstance(request, dict):
+                raise PrepError("invalid_candidate", "A saved request must be a JSON object.")
             native = _native_mesh(read_msh(assets[2].path), UUID(raw["mesh_uuid"]), request["length_unit"],
                                   tuple(assets), assembly=request["assembly"])
             candidate = (HybridAssemblyCandidate(native, raw, Path(assets[2].path), path) if request["assembly"] else
                          HybridHexCoreCandidate(native, Path(assets[2].path), path, raw["quality"], raw["face_audit"],
                              raw["core_audit"], raw["cad_volume"], raw["mesh_volume"], raw["backend_version"], raw["fallback_reason"]))
         admission = GeneratedSolidAdmission.read(candidate.native, solver_adoption=False)
-        admission.validate_coordinates({node.id: node.xyz for node in candidate.native.nodes})
-        return candidate
+        quality = admission.validate_coordinates({n.id: n.xyz for n in candidate.native.nodes}, reference_cad=reference_cad)
+        return candidate, quality
     except PrepError:
         raise
     except (KeyError, TypeError, ValueError, OSError) as exc:
@@ -391,7 +406,17 @@ def _inspect_written_coordinates(path, payload):
         gmsh.open(path)
         for tag, xyz in payload["coordinates"].items():
             gmsh.model.mesh.setNode(int(tag), xyz, [])
-        return inspect_mesh_quality(gmsh, cad_volumes={int(k): v for k, v in payload["volumes"].items()})
+        quality = inspect_mesh_quality(gmsh, cad_volumes={int(k): v for k, v in payload["volumes"].items()})
+        if payload.get("reference_cad"):
+            gmsh.model.add("original_reference")
+            gmsh.option.setString("Geometry.OCCTargetUnit", "MM")
+            gmsh.model.occ.importShapes(payload["reference_cad"], highestDimOnly=False)
+            gmsh.model.occ.synchronize()
+            solids = gmsh.model.getEntities(3)
+            if len(solids) != 1:
+                raise ValueError("A hybrid strategy requires one closed OCC solid")
+            quality["reference_volume"] = float(gmsh.model.occ.getMass(*solids[0]))
+        return quality
     finally:
         gmsh.finalize()
 

@@ -2,6 +2,55 @@
 
 메시 기능은 **설정 읽기 → 입력 고정 → 생성 → 품질 확인 → 모델 적용**으로 나눕니다. 창은 사용자의 입력과 화면을 담당하고, 메시 서비스는 GUI 없이 실행할 수 있습니다. 모델의 변경과 Undo는 기존 세션이 담당합니다.
 
+## 다른 Python 프로그램에서 단일 솔리드 Hex 생성하기
+
+Python 3.11 이상에서 이 저장소의 `python -m pip install '.[cad]'` 또는 빌드한 wheel의 `[cad]` 추가 의존성을 설치합니다. Linux에는 Gmsh를 위한 GL/GLU 런타임이 필요합니다. 아래 코드는 Qt 창이나 솔버 세션을 생성하지 않습니다.
+
+```python
+from caelab_prep.application.adaptive_hybrid_selection import HybridMeshPortfolio, HybridMeshingRequest
+
+request = HybridMeshingRequest(length_unit="mm", core_size=5.0, min_scaled_jacobian=0.03)
+mesh = HybridMeshPortfolio().generate("part.step", "results", request)
+print(mesh.mesh_path, mesh.quality["hex8"]["count"])
+```
+
+| 객체 | 책임 |
+|---|---|
+| `HybridMeshingRequest` | 길이 단위, 셀 크기, 품질 하한, 시간, Tet 대체 허용 여부를 고정합니다. |
+| `HybridMeshingStrategy` | `name`, `supports(request)`, `generate(...)`를 제공합니다. 각 전략이 자신의 실행 경로와 취소·시간 제한을 처리합니다. |
+| `HybridMeshPortfolio` | 지원되는 기본 후보들을 비교하고 모두 탈락하면 복구 전략을 시도합니다. 원본 CAD와 각 MSH를 다시 열어 좌표 단위·소유·요소 연결·Jacobian·Tet SICN·체적을 검사합니다. 승인한 후보 중 Hex 체적률, 최저 scaled Jacobian, 소요 시간 순으로 선택합니다. |
+| `CartesianHybridStrategy` / `HxtHybridStrategy` | 기본 생성기입니다. 고정 Cartesian 여유 거리를 지정하면 기본 HXT와 박판 재시도를 제외합니다. GUI의 기존 생성 함수도 같은 포트폴리오를 사용합니다. |
+
+아래 예제는 호스트가 보유한 메셔의 저장 패키지를 기본 Cartesian 후보와 함께 평가합니다. 실제 외부 메셔는 `generate`에서 해당 메셔를 호출하고 생성한 패키지의 `report.json`을 반환하면 됩니다. 제품 코드의 분기를 수정하거나 상속 클래스를 추가할 필요가 없습니다.
+
+```python
+from pathlib import Path
+from shutil import copytree
+from caelab_prep.application.adaptive_hybrid_selection import CartesianHybridStrategy, HybridMeshPortfolio
+
+class SavedMeshStrategy:
+    name = "host_saved_mesh"
+
+    def __init__(self, package):
+        self.package = Path(package)
+
+    def supports(self, request):
+        return request.safety_margin == 0
+
+    def generate(self, source, directory, request, *, timeout, cancel_event):
+        package = directory / "host-mesh"
+        copytree(self.package, package)
+        return package / "report.json"
+
+methods = (SavedMeshStrategy("my_saved_package"), CartesianHybridStrategy())
+mesh = HybridMeshPortfolio(primary=methods, recovery=()).generate("part.step", "results", request)
+print(mesh.core_audit["method_selection"])
+```
+
+저장 후보의 요청 크기(Cartesian 코어·표면 또는 HXT 표면 크기)는 호스트가 요청한 값과 일치해야 합니다. 예제의 보관 S6를 시험할 때는 코어 14.4529889534618 mm, 표면 8.67179337207708 mm를 사용합니다. 각 패키지에는 원본 STEP/BREP 사본, `request.json`, 원 CAD 소유 관계를 갖는 MSH 4.1, `report.json`이 필요합니다. 백엔드는 전달받은 폴더의 새 하위 디렉터리에 패키지를 완성합니다. [S6 예제 패키지](mesher-evidence/2026-12-02/cavity-repair/meshes/REA_M8_S6_S26_meshes.zip), [저장 패키지 판독 계약](../src/caelab_prep/application/generated_mesh_adoption.py), [호스트 전략 실행 테스트](../tests/test_hybrid_mesh_portfolio.py)를 함께 볼 수 있습니다. 같은 S6 입력에서 최저 scaled Jacobian 0.025는 HXT의 Hex 3,631개(체적 29.98%), 0.03은 Cartesian의 22개(4.20%)를 선택합니다.
+
+이 API의 범위는 단일 CAD 솔리드와 기존 검증기가 지원하는 표준 Hex8·Pyramid5·Tet4입니다. 새 요소군·조립체 접촉·별도 솔버 카드까지 지원하려면 해당 판독기와 어댑터를 구현해야 합니다. 다른 언어에서 MSH와 STEP은 파일로 교환할 수 있습니다. C++ 바인딩은 제공하지 않습니다. 중립면은 `AdaptiveMidmesh`와 `CubicMedialPatches`에 점과 오차 평가 함수를 주입하고, CAD 조회와 BREP 생성에 PythonOCC를 사용합니다. [중립면 구현과 결과](adaptive-medial-research.md)
+
 ## 이번에 바꾼 구조
 
 기존 문서·세션·Undo는 이미 객체로 분리되어 있었습니다. 문제가 된 부분은 CAD 메시 함수가 옵션 검증과 임시 파일·프로세스·결과 처리를 모두 수행하고, Native 메시 창 안에 생성 알고리즘 분기가 들어 있던 점입니다. 이 두 흐름을 다음 책임으로 나눴습니다.

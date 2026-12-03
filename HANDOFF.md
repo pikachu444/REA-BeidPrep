@@ -1,6 +1,70 @@
-# 중단 후 이어서 작업하기
+# REA-BeidPrep 개발 인계 · 2026년 12월 3일
 
-**12월 3일 복구 기준은 PR #8을 병합한 `main`입니다.** HexMe 원 CAD 63종에서 혼합 메시를 생성한 형상이 51종에서 54종으로 늘었습니다. 추가 통과는 M8·S6·S26이고 기존 통과 형상은 모두 유지됐습니다. 별도 엔진·가전·전자제품 CAD 10종은 같은 자동 설정에서 모두 탈락했습니다. 12월 2일 23시 41분(한국시간)에 병합된 제품 커밋의 GitHub 검사 13개가 모두 통과했습니다. [제품 변경과 병합](https://github.com/pikachu444/REA-BeidPrep/pull/8) · [Linux·Windows 제품 검사](https://github.com/pikachu444/REA-BeidPrep/actions/runs/46905578278) · [Windows Netgen 검사](https://github.com/pikachu444/REA-BeidPrep/actions/runs/46905578467) · [63종 모델별 결과와 외부 10종](docs/mesher-evidence/2026-12-02/cavity-repair/README.md)
+**새 세션은 `main`에서 시작합니다.** 목표는 상용 BeidPrep이 지원하는 CAD 전처리, 메시, 모델 편집, 해석 실행 및 결과 검토를 독립적인 Qt 데스크톱 제품에서 재현하는 것입니다. 첫 솔버는 OpenRadioss와 OpenCourant입니다. 전체 범위와 우선순위는 [회수한 사용자 지시](docs/recovered-user-instructions.md), [구현 목표](RECONSTRUCTION.md), [사용자 작업별 제품 상태](docs/reconstruction/PRODUCT_STATUS.md)에 있습니다.
+
+| 작업 | 확인한 상태 | 다음 작업과 자료 |
+|---|---|---|
+| 원 CAD의 Hex 혼합 메시 | HexMe 54/63. 기본 17/17, 난형 15/15, 산업형 22/31. 별도 실무 CAD 0/10 | M8·S6 곡면 편차, 실패 CAD의 첫 불량 경계와 재시도 예산을 조사합니다. [63종 표·실제 단면](docs/mesher-evidence/2026-12-02/cavity-repair/README.md) · [남은 모델·재현 명령](docs/hex-meshing-next-session.md) |
+| 공식 Tet의 순수 Hex 변환 | 63종 중 55종 저장·독립 검산, 그중 40종은 모든 셀이 scaled Jacobian 0.1 이상 | 남은 8종의 메모리·정밀도와 공식 curvature/box 입력을 확인합니다. [형상별 결과](docs/mesher-evidence/2026-12-02/independent-hexme/thex-catalog-addendum.json) |
+| 덕트 중립면 | 115면 중 82번 한 면. 최종 거리 보정으로 1,402패치 BREP의 8,412점 중 202점이 목표 0.0001 mm 초과. 최대 0.0005658 mm | 샘플과 원본을 고정하고 벽 지지면 전환부를 처리합니다. 649패치 후보는 다음 분할에서 동일 좌표의 법선 근 찾기가 중단됩니다. [전체 수치·CAD·저장 결과](docs/adaptive-medial-research.md) |
+| Tet 최적화·해석·배포 | Linux 직렬 Tet 최적화 재개와 Qt 저장·재열기 검증. Windows 소형 모델 검증. 복잡 형상의 자동 중립면, 섬유 응답 일치, Windows 대형 모델·전체 설치 수명주기는 미완료 | [플랫폼별 실측과 미달 항목](docs/mesh-closure-20261202.md) · [검증 범위](docs/validation-coverage.md) |
+
+**코드와 문헌.** 단일 솔리드 Hex 알고리즘은 `HybridMeshingStrategy` 객체를 `HybridMeshPortfolio`에 전달해서 추가합니다. 요청·선택·검증은 Qt와 분리되어 있고, 기본 Cartesian/HXT와 박판 재시도도 같은 계약을 사용합니다. 중립면의 `AdaptiveMidmesh`와 `CubicMedialPatches`는 점·오차 계산을 교체할 수 있습니다. 새 요소군이나 파일 형식에는 별도 판독·검증 구현이 필요합니다. [외부 Python 호스트 예제](docs/meshing-design.md) · [Hex Me If You Can 원문·공식 코드·DOI·라이선스](docs/research/adaptive-hex/README.md) · [문헌별로 실제 적용한 부분](docs/research/adaptive-hex/cavity-repair.md)
+
+**통합과 재현.** [PR #9](https://github.com/pikachu444/REA-BeidPrep/pull/9)의 실제 CAD·MSH 패키지와 [PR #10](https://github.com/pikachu444/REA-BeidPrep/pull/10)의 덕트·중립면 13개 연구 커밋이 같은 이력에 있습니다. 원래 CAD 지지면과 접선 보존, 거리 영점의 구간 탐색을 함께 사용합니다. 세 종류의 이전 계산점 캐시를 당시 코드로 생성해 재계산 없이 읽었습니다. 별도 Python 프로그램이 S6 두 패키지를 열었을 때 품질 하한 0.025에서 Hex8 3,631개, 0.03에서 22개 후보를 선택했습니다. [재실행 가능한 검증](tests/test_hybrid_mesh_portfolio.py) · [단일 솔리드 CAD·MSH·옵션 원본](docs/mesher-evidence/2026-12-02/cavity-repair/meshes/REA_M8_S6_S26_meshes.zip)
+
+새 checkout에서 `git switch main`과 `git pull --ff-only` 후 `git status --short --branch`로 시작점을 확인합니다. Hex 검증은 `python -m pip install -e '.[cad,dev]'`와 `python -m pytest -q tests/test_hybrid_mesh_portfolio.py`로 실행합니다. Linux에서는 Gmsh의 시스템 OpenGL/GLU 라이브러리가 필요합니다. 중립면은 [고정 PythonOCC 설치와 검사 명령](.github/workflows/prep-tests.yml), 원형·계산점은 [덕트 연구 기록](docs/adaptive-medial-research.md)에 있습니다. 아래는 당시 환경·시각과 작업 경위를 보존한 기록입니다.
+
+## 덕트 연구의 12월 2일 기록
+
+## 12월 2일 최종 판정
+
+이 연구를 마감했습니다. 82번 전체 면의 0.0001 mm 정밀 목표는 미달입니다. 가장 정밀한 후보는 1,402개 연결 패치였고, 저장 BREP 8,412점의 최대 양측 거리 차는 기존 검사 0.0007154 mm, 같은 표본·같은 형상에 최종 거리 보정 적용 시 **0.0005658 mm**였습니다. 0.001 mm 초과 0점, 0.0001 mm 초과 202점입니다. 면 꼭짓점에서의 대표 두께는 1.22 mm입니다.
+
+세 후보의 실제 재열기 최대 잔차는 기존 분할 0.0007154 mm(1,402패치), 경계 분할선 추가 0.0022540 mm(649패치), 빈 극점을 보정하고 처음부터 적합한 경우 0.0120295 mm(312패치)였습니다. 국소 비교는 동일한 12패치·72개 독립 점에서 0.00080008 → 0.00020168 mm였습니다. 실제 경계 468점의 거리 차이도 1e-7 mm 초과 257 → 5 → 0건으로 줄었습니다. 가장 마지막 보정은 기존 완성 형상의 재측정과 국소 시험에 사용했으며 새 형상을 처음부터 다시 생성하지 않았습니다.
+
+[전체 결과와 시간·품질 수치](docs/mesh-closure-20261202.md) · [기하학 실측](docs/research/adaptive-medial-checkpoints/duct-dec02-full-results.json) · [원본 CAD·세 후보 BREP·독립 검증 원자료](https://chatgpt.com/library?file_id=libfile_fde3_f-4aa38c0884948191a65260a5e7eb1d54_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal)
+
+## 이전 작업 기록
+
+## 12월 2일 재개
+
+14:22 KST에 원래 PSU 덕트 82번 면, 목표 0.0001 mm, 저장 BREP 재열기와 독립 검사를 확정했습니다. 계산 제한은 15:10, 종결은 15:25입니다. 이전 측정의 최악 12개 패치를 대조하니 차트 내부의 세로 좌표 0.9450~0.9528에 모였습니다. 그 주변 세 줄의 측정 분할을 추가한 경우와 기존 방식을 같은 원형에서 비교합니다. 완전히 검사한 마지막 분할까지 저장해 제한 시간 뒤에도 CAD 형상을 평가할 수 있습니다. 원래 거리 계산이 실패하는 좌표도 별도로 확인합니다.
+
+복구 파일의 원형·기준 BREP와 23,646점은 Python 3.10.22, PythonOCC 7.7.2, NumPy 1.26.4, SciPy 1.11.4에서 읽었습니다. 단일 면을 검증합니다. 대조 방법과 통합 결과는 [이번 작업의 판정 기준](docs/mesh-closure-20261202.md)에 모읍니다.
+
+당시 적응형 중립면 연구의 마지막 상태는 [보존 커밋](https://github.com/pikachu444/REA-BeidPrep/commit/cfdbf8e693302caed0d562e34b17faa52193053c)에서 열 수 있다.
+
+## 현재 결과와 다음 작업
+
+- 실제 원형의 중립점 탐색을 끊던 두 거리 오류를 수정했다. 원형 surface의 pcurve를 경계로 사용한 구간은 잔차 **2.92e-10 mm**, Grad+Tree 후보를 합친 구간은 **8.67e-8 mm**다. 후자의 최단거리는 독립 UV 격자·16개 시작점 최적화와 **1.77e-14 mm** 차이로 일치했다.
+- 거리 함수의 표현 변경은 **`--parametric-boundaries` 명시 옵션**이다. 기존 native 값은 별도로 기록한다. 원본을 변경하거나 기존 native 값과 동일하다고 보고하지 않는다.
+- 현재 전체 선택 면 계산은 `/workspace/scratch/6b904b1c966e/midmesh-duct-cubic-09`다. face82 전체 chart, 주요 면 전환 정렬, 좁은 경계 초기 분할, 원래 pcurve 연결점을 사용한다. 4차 분할은 1,622패치·최대 복합 오차 0.000355572 mm였고, 5차 분할은 1,979패치·0.00141112 mm로 새 경계 구간의 오차를 발견했다. 해당 구간을 추가 확인 중이며 최종 합격 BREP는 아직 없다. 끝나면 `verify_medial_patches.py`와 `render_medial_improvement.py`로 저장 곡면·법선·인접·독립 표본을 확인한다.
+- Native 검사 **5개**를 재실행해 통과했다. 복구·불량 캐시 거부를 포함한 관련 순수 수치 검사 **21개**도 통과했다. 이 수를 제품 기능 완료율로 사용하지 않는다.
+- 이전 native 거리 실행 `-06`은 1,869패치·218미달·최대0.00138354 mm에서 다른 거리 불연속으로 끝났다. 새 거리 모드 `-08`은 계산점을 보존하고 경계 집중 분할을 쓰는 `-09`로 이어갔다. 과거 344패치 BREP의 연결·방향은 정상이나 정확도는 미달이다.
+
+## 중단 후 복구
+
+현재 코드에는 `--resume-mesh 이전결과폴더`가 추가되었다. 점뿐 아니라 분할 단계, 패치 계수, 이미 측정한 오차, 전환선 좌표를 `mesh-state.npz`에 60초마다 원자적으로 저장한다. 재개할 때 `--resume-points`도 같은 이전 폴더로 지정한다. 입력·옵션·계산 코드·Python/PythonOCC/NumPy/SciPy 버전이 다르면 자동 재사용을 거부한다. 출력은 새 폴더를 지정하고 시간·분할 예산은 늘릴 수 있다.
+
+복구 검증: 곡면 수치 사례는 단계 종료·오차 측정 도중 중단 후 좌표/연결/두께/오차가 연속 실행과 완전히 같았다. 실제 CAD 시험편은 6개 배열과 저장 BREP 바이트가 모두 같았고 양쪽 최종 검사를 통과했다. NaN 오차가 합격으로 처리되지 않도록 불량 캐시 검사도 추가했다. 정점 추가·분할 단계 전환 도중 SIGINT를 주입한 두 경우도 수정 후 재개 결과가 동일했다. 파일 기록 중 중단 시 직전 정상 파일 보존도 독립 검토자가 확인했다. [원시 CAD 재개 결과](docs/research/adaptive-medial-checkpoints/native-mesh-state-restart.json).
+
+**당시 실행 중이던 `-09`는 이 기능을 읽기 전에 시작되어 점 저장만 한다.** 계산을 강제로 재시작하지 않았다. 기존 점 지문의 보조 함수·실행 환경 범위를 확장했으므로 이전 점은 새 코드에서 그대로 재사용하지 않는다. 이번에 점 계산 모듈이 전혀 바뀌지 않았음을 확인하고 `parametric-cache-schema2`로 옮긴 기록은 [지문 확장 기록](docs/research/adaptive-medial-checkpoints/point-schema2-migration.json)에 있다. 아직 보존 압축본 revision1은 이전 코드 `b65fd134`와 호환되며 새 복구 파일은 다음 압축본 갱신에 포함한다.
+
+
+[REA_adaptive_medial_checkpoint.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-0568565217008191bb7fdca8f6366e36_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal) **revision1 / 저장 버전1**을 확인했다. 원형, 비교 baseline, 새 거리 모드의 완료점과 지문, 실행 조건, 재개 명령, 수정 전후 그림을 포함한다. 이전 native 계산 자료는 `legacy-native` 아래에 유지했다. ZIP 전체 항목 읽기 검사를 통과했다.
+
+코드 기준은 원격 `b65fd134`이며 이후 보고서 변경은 점 계산을 바꾸지 않는다. 계산 중 점은 60초마다 원자적으로 갱신한다. 지문이 다른 점은 자동 재사용하지 않는다. 원의 축상점 예외 회복만 추가된 변경은 이전에 반환된 성공점 경로를 바꾸지 않는다는 근거와 지문 비교를 남겨 제한적으로 이어갔다.
+
+직접 Git HTTPS 연결 대신 연결된 GitHub API로 동일 tree를 게시했다. 로컬 commit ID와 원격 commit ID는 다르므로 새 세션은 원격 브랜치에서 시작한다. 기존 원격 이력을 강제 덮어쓰지 않는다. 자세한 변경·출처·원시 수치는 [연구 기록](docs/adaptive-medial-research.md), 그림은 [거리 오류 수정 비교](https://chatgpt.com/library?file_id=libfile_fde3_f-bd4a9e3fd7d48191a7257f4487a12b16_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal)에 있다.
+
+---
+
+아래는 이 독립 브랜치를 시작한 시점의 기반 작업 기록이다. 현재 시작점은 이 문서 맨 위의 표와 통합 기록에 있다.
+
+## 12월 3일 통합 전 복구 기록
+
+**PR #8 시점의 복구 기준입니다.** HexMe 원 CAD 63종에서 혼합 메시를 생성한 형상이 51종에서 54종으로 늘었습니다. 추가 통과는 M8·S6·S26이고 기존 통과 형상은 모두 유지됐습니다. 별도 엔진·가전·전자제품 CAD 10종은 같은 자동 설정에서 모두 탈락했습니다. 12월 2일 23시 41분(한국시간)에 병합된 제품 커밋의 GitHub 검사 13개가 모두 통과했습니다. [제품 변경과 병합](https://github.com/pikachu444/REA-BeidPrep/pull/8) · [Linux·Windows 제품 검사](https://github.com/pikachu444/REA-BeidPrep/actions/runs/46905578278) · [Windows Netgen 검사](https://github.com/pikachu444/REA-BeidPrep/actions/runs/46905578467) · [63종 모델별 결과와 외부 10종](docs/mesher-evidence/2026-12-02/cavity-repair/README.md)
 
 **기존 결과 열기** — 아래 ZIP을 풀고 원하는 모델 폴더의 `report.json`을 REA에서 열면 됩니다. M8과 S26은 한 가지씩, S6은 Cartesian과 HXT 두 가지가 들어 있습니다. 네 패키지 모두 새 폴더에서 REA의 저장 메시 판독기로 읽었고, Gmsh 4.15.2에서 체적 요소 수를 대조했습니다. 다음 개발은 M8·S6의 곡면 오차와 남은 산업 형상의 실패 위치에서 이어갑니다. [원 STEP·메시·생성 설정·측정 보고서 ZIP](docs/mesher-evidence/2026-12-02/cavity-repair/meshes/REA_M8_S6_S26_meshes.zip) · [다음 작업과 재현 명령](docs/hex-meshing-next-session.md)
 
@@ -14,9 +78,9 @@ Linux Tet 최적화 저장·재개와 프로젝트 복구는 통과했습니다.
 
 ## 12월 1일 당시 이어서 구현 중이던 변경
 
-검토한 복구·복잡 CAD 후속 구현은 [PR #4](https://github.com/pikachu444/REA-BeidPrep/pull/4)로 기본 브랜치에 반영했습니다. 현재 작업 브랜치는 `codex/meshing-resume-and-windows-20261201`입니다. 새 작업은 Windows의 작은 화면에서 CAD 조작에 도달하도록 수정하고, 중단된 native 최적화의 실제 worker·GUI 재개를 연결하며, 섬유 파단 차이와 중립면 왼쪽 영역을 좁혀 검증합니다. 전체 기능 구현은 계속 진행 중입니다.
+검토한 복구·복잡 CAD 후속 구현은 [PR #4](https://github.com/pikachu444/REA-BeidPrep/pull/4)로 기본 브랜치에 반영했습니다. 당시 작업 브랜치는 `codex/meshing-resume-and-windows-20261201`였습니다. 새 작업은 Windows의 작은 화면에서 CAD 조작에 도달하도록 수정하고, 중단된 native 최적화의 실제 worker·GUI 재개를 연결하며, 섬유 파단 차이와 중립면 왼쪽 영역을 좁혀 검증합니다. 전체 기능 구현은 계속 진행 중입니다.
 
-새 세션은 먼저 [원래 지시](docs/recovered-user-instructions.md)를 읽고 이 브랜치의 최신 원격 상태·dirty를 확인하십시오. 아래 상세 관측을 다시 실행하기 전에 [복구 파일](#복구-파일)과 [복원 명령](docs/mesh-recovery.md)에서 완료 자료를 회수합니다.
+새 세션은 먼저 [원래 지시](docs/recovered-user-instructions.md)를 읽고 최신 `main`과 로컬 변경 상태를 확인하십시오. 아래 상세 관측을 다시 실행하기 전에 [복구 파일](#복구-파일)과 [복원 명령](docs/mesh-recovery.md)에서 완료 자료를 회수합니다.
 
 최신 기본 브랜치 확인: 검토본 `0235a7b`의 일반 CI11개가 모두 통과했고 `820f5e1`로 병합했습니다. 실제 Windows 백업55검사가 통과했으며 설치된 한국어 글꼴 선택을 보강한 보고서 렌더의 한글 glyph 경고도0건입니다. 별도 Netgen 설치·실제 GUI·저장 경계75검사는 앞선 `87b8707`에서 통과했습니다. 이 Windows 결과는 새 작은 화면 수정이나 새 native 재개 기능의 통과를 뜻하지 않습니다. 원시 로그·최종 CI·병합 기록은 `continuation-ci-checkpoint14`에 보존합니다.
 
