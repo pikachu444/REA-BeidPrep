@@ -142,7 +142,13 @@ def refine_tetrahedral_model(model):
         for dim, tag in source
         if dim == 2
     }
-    return {"seed_tets": len(source[solid]), "vertex_order": name}, skin
+    curves = {tag: _line_digest(blocks[1, tag] + 1) for dim, tag in source if dim == 1}
+    return {"seed_tets": len(source[solid]), "vertex_order": name, "oriented_curves": curves}, skin
+
+
+def _line_digest(rows):
+    order = np.lexsort(rows.T[::-1])
+    return sha256(np.ascontiguousarray(rows[order], dtype="<u8").tobytes()).hexdigest()
 
 
 def _face_key(rows):
@@ -199,7 +205,7 @@ def face_incidence(cells, skin):
     return stats
 
 
-def audit_reopened_model(model, *, cad_volume, source_face_counts, expected_skin):
+def audit_reopened_model(model, *, cad_volume, source_face_counts, expected_skin, expected_curves=None):
     """Measure the actual serialized inventory, facet ownership, Jacobians and CAD volume."""
     if set(model.mesh.getElementTypes(3)) != {4, 5, 6}:
         raise ValueError("Expected exactly Hex8, Wedge6 and Tet4")
@@ -239,6 +245,15 @@ def audit_reopened_model(model, *, cad_volume, source_face_counts, expected_skin
             contents = nodes.reshape(-1, 3 if typ == 2 else 4)
             if len(ids) != 3 * n or _oriented_digest(contents) != expected_skin[tag][typ]:
                 raise ValueError(f"Changed oriented subdivision on CAD face {tag}")
+    curves = {}
+    for _, tag in model.getEntities(1):
+        types, _, data = model.mesh.getElements(1, tag)
+        if len(types):
+            if list(types) != [1]:
+                raise ValueError("Expected linear CAD curve elements")
+            curves[tag] = _line_digest(data[0].reshape(-1, 2))
+    if expected_curves is not None and curves != expected_curves:
+        raise ValueError("Changed oriented subdivision on CAD curves")
     topology = face_incidence(cells, skin)
     volume = sum(q["volume"] for q in quality.values())
     if not np.isfinite(cad_volume) or cad_volume <= 0 or not np.isfinite(volume) or volume <= 0:
@@ -258,6 +273,7 @@ def audit_reopened_model(model, *, cad_volume, source_face_counts, expected_skin
         "quality": quality,
         "topology": topology,
         "cad_faces": len(source_face_counts),
+        "meshed_cad_curves": len(curves),
         "cad_volume": cad_volume,
         "relative_volume_error": relative_error,
         "hex_volume_fraction": quality["hex8"]["volume"] / volume,

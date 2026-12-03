@@ -90,3 +90,51 @@ def test_quality_selects_a_shared_axis_order_for_a_skew_source():
 
     assert worst(points, seed) == pytest.approx(0.01856153488)
     assert worst(points[order], np.argsort(order)[seed]) == pytest.approx(0.03754255279)
+
+
+def test_netgen_step_reopens_pyramid_free_without_a_cached_seed(tmp_path):
+    import json
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    gmsh = pytest.importorskip("gmsh")
+    ngpython = os.environ.get("REA_TEST_NETGEN_PYTHON")
+    if not ngpython:
+        pytest.skip("Stock Netgen interpreter not selected")
+    gmsh.initialize(readConfigFiles=False, interruptible=False)
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        gmsh.model.occ.addBox(0, 0, 0, 2, 2, 2)
+        gmsh.model.occ.synchronize()
+        source = tmp_path / "cube.step"
+        gmsh.write(str(source))
+    finally:
+        gmsh.finalize()
+    script = Path(__file__).resolve().parents[2] / "scripts/reconstruction/pyramid_free_hybrid.py"
+    out = tmp_path / "mesh"
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(script),
+            str(source),
+            str(out),
+            "--netgen-size-mm",
+            "0.6",
+            "--netgen-python",
+            ngpython,
+            "--seed-timeout",
+            "60",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=90,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    report = json.loads((out / "report.json").read_text())
+    assert report["accepted"] and report["seed"] == "Netgen OCC"
+    assert report["meshed_cad_curves"] == 12
+    assert report["reference_cad"]["faces"] == 6 and report["relative_volume_error"] < 1e-10
+    assert set(report["quality"]) == {"hex8", "wedge6", "tet4"} and (out / "mesh.msh").is_file()

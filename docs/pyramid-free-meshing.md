@@ -12,7 +12,17 @@ python scripts/reconstruction/pyramid_free_hybrid.py original.step output-from-c
 python scripts/reconstruction/pyramid_free_hybrid.py original--tet.npz output-from-tet --reference-cad original.step
 ```
 
-첫 명령행 경로는 단일 STEP·BREP에서 Gmsh로 Tet4를 먼저 생성합니다. 두 번째 경로는 REA 복잡 형상 시험에서 저장한 Tet4 NPZ를 읽습니다. NPZ에는 전체 노드·요소, CAD 면별 삼각형, CAD 체적이 필요합니다. 원 CAD를 같이 주면 저장본과 원 CAD 양쪽에 대해 체적 오차를 검사합니다. 입력 NPZ의 CAD 면 번호 0부터를 MSH의 면 태그 1부터로 대응시킵니다. NPZ가 제공하는 경계선에는 개별 CAD 곡선 태그가 없어 이 경로의 보존 단위는 CAD 면입니다.
+첫 명령행 경로는 단일 STEP·BREP에서 Gmsh로 Tet4를 먼저 생성합니다. 두 번째 경로는 REA 복잡 형상 시험에서 저장한 Tet4 NPZ를 읽습니다. NPZ에는 전체 노드·요소, CAD 면별 삼각형, CAD 체적이 필요합니다. 원 CAD를 같이 주면 저장본과 원 CAD 양쪽에 대해 체적 오차를 검사합니다. 입력 NPZ의 CAD 면 번호 0부터를 MSH의 면 태그 1부터로 대응시킵니다. 기존 실무 5종 NPZ에는 경계선별 CAD 곡선 번호가 없어 CAD 면 그룹까지 보존합니다. 새 Netgen 경로에서는 경계선별 곡선 번호도 계승해 저장·재열기 후 방향을 포함한 선 요소 연결을 확인합니다.
+
+원 CAD에서 새 Netgen Tet4를 만든 뒤 한 번에 변환하려면 아래처럼 실행합니다. 외부 Python에는 공개 Netgen 패키지를 설치합니다. 예시의 8 mm는 V6 헤드 비교에 쓴 목표 크기입니다. 단일 솔리드의 원본 크기·형상은 mm 단위로 해석합니다. Netgen은 별도 프로세스에서 실행합니다. 이 경로도 원 CAD의 면 수·체적을 Gmsh로 다시 읽고, Netgen 경계면 그룹과 유향 접속을 보존합니다.
+
+```sh
+python -m venv netgen-env
+netgen-env/bin/python -m pip install netgen-mesher==6.2.2608 numpy
+python scripts/reconstruction/pyramid_free_hybrid.py original.step output-netgen --netgen-python netgen-env/bin/python --netgen-size-mm 8 --seed-timeout 240
+```
+
+Windows에서는 외부 인터프리터 경로로 `netgen-env/Scripts/python.exe`를 사용합니다. `--seed-timeout`은 Netgen 초기 Tet 생성에 허용할 초 단위 시간입니다.
 
 합격하면 `mesh.msh`(Gmsh 4.1 binary)와 `report.json`이 생깁니다. 품질 또는 위상 검사에 탈락하면 보고서만 남기고 종료 코드 1을 반환합니다. MSH에서 솔버의 재료·경계 조건과 요소 카드를 구성하는 단계는 별도입니다.
 
