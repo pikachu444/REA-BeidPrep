@@ -49,7 +49,7 @@ print(mesh.core_audit["method_selection"])
 
 저장 후보의 요청 크기(Cartesian 코어·표면 또는 HXT 표면 크기)는 호스트가 요청한 값과 일치해야 합니다. 예제의 보관 S6를 시험할 때는 코어 14.4529889534618 mm, 표면 8.67179337207708 mm를 사용합니다. 각 패키지에는 원본 STEP/BREP 사본, `request.json`, 원 CAD 소유 관계를 갖는 MSH 4.1, `report.json`이 필요합니다. 백엔드는 전달받은 폴더의 새 하위 디렉터리에 패키지를 완성합니다. [S6 예제 패키지](mesher-evidence/2026-12-02/cavity-repair/meshes/REA_M8_S6_S26_meshes.zip), [저장 패키지 판독 계약](../src/caelab_prep/application/generated_mesh_adoption.py), [호스트 전략 실행 테스트](../tests/test_hybrid_mesh_portfolio.py)를 함께 볼 수 있습니다. 같은 S6 입력에서 최저 scaled Jacobian 0.025는 HXT의 Hex 3,631개(체적 29.98%), 0.03은 Cartesian의 22개(4.20%)를 선택합니다.
 
-이 API의 범위는 단일 CAD 솔리드와 기존 검증기가 지원하는 표준 Hex8·Pyramid5·Tet4입니다. 새 요소군·조립체 접촉·별도 솔버 카드까지 지원하려면 해당 판독기와 어댑터를 구현해야 합니다. 다른 언어에서 MSH와 STEP은 파일로 교환할 수 있습니다. C++ 바인딩은 제공하지 않습니다. 중립면은 `AdaptiveMidmesh`와 `CubicMedialPatches`에 점과 오차 평가 함수를 주입하고, CAD 조회와 BREP 생성에 PythonOCC를 사용합니다. [중립면 구현과 결과](adaptive-medial-research.md)
+이 API의 범위는 단일 CAD 솔리드와 기존 검증기가 지원하는 표준 Hex8·Pyramid5·Tet4입니다. 기존 Netgen 고정 경계 패키지는 별도의 조립체·경계 재사용 진입점에서 엽니다. 새 요소군·조립체 접촉·별도 솔버 카드까지 지원하려면 해당 판독기와 어댑터를 구현해야 합니다. 다른 언어에서 MSH와 STEP은 파일로 교환할 수 있습니다. C++ 바인딩은 제공하지 않습니다. 중립면은 `AdaptiveMidmesh`와 `CubicMedialPatches`에 점과 오차 평가 함수를 주입하고, CAD 조회와 BREP 생성에 PythonOCC를 사용합니다. [중립면 구현과 결과](adaptive-medial-research.md)
 
 ## 이번에 바꾼 구조
 
