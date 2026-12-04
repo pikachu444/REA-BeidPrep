@@ -46,6 +46,23 @@ python scripts/reconstruction/pyramid_free_hybrid.py 008-v6_engine_block.step bl
 
 [실제 10종 보고값·실행 조건·원본 해시·후속 대조](seed-diagnosis.json) · [Netgen 시도별 원 로그](netgen-diagnostic-logs.zip) · [재현 명령과 원래 검사 전체 실행 방법](../../../pyramid-free-meshing.md) · [Netgen 6.2.2608 곡률 크기장과 삼각화 검사](https://github.com/NGSolve/netgen/blob/v6.2.2608/libsrc/occ/occgenmesh.cpp) · [같은 버전의 3D 곡선 접근 코드](https://github.com/NGSolve/netgen/blob/v6.2.2608/libsrc/occ/python_occ_shapes.cpp)
 
+<a id="external-mesh-evidence"></a>
+
+## 10종 CAD의 출처와 외부 메싱 사례
+
+2026년 12월 4일에 원작자 자료와 공개 사례를 대조했다. 시험에 쓴 10개 부품은 REA가 공개 설계 네 곳에서 선정했다. 원 STEP 경로와 조립체에서 고른 부품은 [입력 목록](../../../complex-meshing-inputs.json)에 있다.
+
+| 원본 설계 | REA에서 시험한 부품 | 원작자가 공개한 자료 |
+|---|---|---|
+| Framework Computer (2개) | Desktop PSU 덕트, Laptop 13 메인보드 출력용 케이스의 오른쪽 하부 덮개 | 덕트의 설계 목적과 제품 CAD, 출력용 케이스 CAD가 공개돼 있다. [제조사 덕트 설명](https://frame.work/blog/framework-desktop-deep-dive-power-supply) · [Desktop 설계](https://github.com/FrameworkComputer/Framework-Desktop) · [Mainboard 케이스](https://github.com/FrameworkComputer/Framework-Laptop-13/tree/main/Mainboard) |
+| MakersPet / OOMWOO (3개) | 브러시 하우징, 먼지통, 흡입 팬 마운트 | 오픈하드웨어 부품 라이브러리의 STEP이다. 이 세 파일에 대응하는 제3자 해석용 체적 메시와 품질표는 공개 자료에서 찾지 못했다. [원본 부품 디렉터리](https://github.com/makerspet/oomwoo-cad/tree/b249410b598bfa83a67eb3f8b328e2a9f3f7fbba/lib/dreame) |
+| Pranjali Chauhan (3개) | V6 블록, 실린더 헤드, 배기 매니폴드 | 저자가 학습용 SolidWorks 조립체와 STEP을 공개했다. 세 부품의 해석 메시 결과는 확인되지 않았다. [저자 설명](https://www.pranjalichauhan.work/en/projects/v6-engine-cad/) |
+| Sivakumar Thirumurugan (2개) | 래디얼 엔진 크랭크케이스, 캠 하우징 | 같은 조립체의 피스톤·실린더·커넥팅 로드·크랭크축에 ANSYS Workbench 2025 R2 사면체 해석 기록이 있다. 보고서 2쪽에 대상 목록이, 5·13·23·33쪽에 요소 형식이 있다. REA가 고른 두 하우징은 그 목록에 없다. [저자 원 보고서](https://github.com/SivakumarThirumurugan/Radial-Engine/blob/e7ef4673a68cfda8bdc55961d82e9dd1401c672a/Analysis%20-%20Document.pdf) |
+
+**동일 파일을 사용한 비교.** 피라미드 없는 혼합 메시에서 미통과한 다섯 모델 중 네 개는 REA에서 Gmsh Delaunay로 실제 초기 Tet4를 생성했다. PSU 덕트 16,437개, 브러시 하우징 43,690개, 먼지통 264,485개, V6 블록 74,536개다. 네 입력 모두 혼합 분할 후의 품질 검사에서 탈락했다. 흡입 마운트의 같은 시험은 240초에 종료했다. Gmsh와 Netgen의 크기 설정은 달랐다. 동일한 10개 부품에 대해 상용 메셔가 만든 Hex8·Wedge6·Tet4와 CAD 경계 보존, 피라미드 0개, 최저 품질, 작업자의 형상 정리·분할 시간을 함께 비교한 자료는 이번 조사에서 확인하지 못했다. [모델별 Gmsh·Netgen 원자료](pyramid-free.json) · [후속 진단](seed-diagnosis.json)
+
+**논문과의 관계.** *Hex Me If You Can*은 별도 CAD 63종에서 저자들이 Gmsh로 만든 초기 사면체 메시 189개와 특징선·면 정보를 배포한 벤치마크다. 피라미드 없는 1 Hex8·6 Wedge6·3 Tet4 분할은 REA 구현이며, 그 수학적 배경은 [분할법과 참고문헌](../../../pyramid-free-meshing.md)에 정리했다. 엔진 형상에서 외부 연구자가 실제 만든 Hex 사례로는 Sandia의 *Sheet-Based Hexahedral Mesh Generation*이 있다. ANSYS가 제공한 다른 엔진 형상에 SCIRun과 CUBIT으로 케이싱 224,496개와 내부 274,095개의 정합 Hex를 생성했다. 논문 3.1절과 그림 3~6에 스윕·시트 삽입 및 결과가 실려 있다. [HexMe 연구진과 공식 데이터](https://www.algohex.eu/publications/hex-me-if-you-can/) · [Sandia 연구 원문](https://www.osti.gov/servlets/purl/1145649#page=3)
+
 ## 최초 설정의 모델별 결과
 
 기존 세 열은 모델당 총 시간 제한 아래 실제 경과한 초다. 세 열의 모든 실행이 탈락했다. 원본 10개의 SHA-256은 이전 시험과 모두 일치한다. 새 Netgen 열은 원 CAD의 읽기부터 MSH 재열기·검사까지의 시간이며 Tet 생성기만 240초로 제한했다. 보관 Tet4 열은 이전에 저장한 다섯 개의 검사여서 분모가 다르다. 기존 시간 비교는 모델·예산 조합마다 한 번 실행했으며 동시에 실행한 다른 작업과 CPU 부하에 따라 초 단위 결과는 변동한다.
