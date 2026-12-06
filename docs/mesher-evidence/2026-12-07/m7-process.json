@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "scripts/reconstruction/pyramid_free_hybrid.py",
+    "i07o_m7.step",
+    "output",
+    "--netgen-size-mm",
+    "6.408008755668915",
+    "--seed-timeout",
+    "120"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 25.083,
+  "peak_process_tree_rss_mib": 399.95,
+  "process_limits": {
+    "threads_per_process": 1,
+    "address_space_gib_per_process": 4,
+    "outer_timeout_seconds": 180
+  },
+  "memory_sampling_seconds": 0.2
+}

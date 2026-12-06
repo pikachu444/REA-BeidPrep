@@ -1,0 +1,275 @@
+{
+  "source": "/workspace/scratch/a89b47e29747/hexme-pyramid-free-dec07/i07o_m7/seed-stock.npz",
+  "source_sha256": "88a364def16e0ce83118a58a0d47ae048c644e839fc48e5cee4708a21f6349be",
+  "before": {
+    "tetrahedra": 83156,
+    "minimum_sj": 0.03342118350505033,
+    "minimum_sicn": 0.056354949726954255,
+    "below_sj": 0,
+    "below_sicn": 3,
+    "volume": 111002.07446216542,
+    "positive_determinants": 83156,
+    "unique_tetrahedra": true,
+    "internal_faces": 159078,
+    "internal_opposite_orientation": true,
+    "exterior_faces": 14468,
+    "exact_oriented_skin_match": true
+  },
+  "after": {
+    "tetrahedra": 83153,
+    "minimum_sj": 0.04925690471960853,
+    "minimum_sicn": 0.11926186723631466,
+    "below_sj": 0,
+    "below_sicn": 0,
+    "volume": 111002.0744621654,
+    "positive_determinants": 83153,
+    "unique_tetrahedra": true,
+    "internal_faces": 159072,
+    "internal_opposite_orientation": true,
+    "exterior_faces": 14468,
+    "exact_oriented_skin_match": true
+  },
+  "repair": {
+    "method": "degree-three interior edge removal (3-to-2)",
+    "max_changes": 32,
+    "candidates_tested": 6,
+    "changes": [
+      {
+        "edge": [
+          262,
+          713
+        ],
+        "removed_rows_current": [
+          15269,
+          68023,
+          81405
+        ],
+        "old_tetrahedra": [
+          [
+            262,
+            713,
+            263,
+            7113
+          ],
+          [
+            262,
+            714,
+            263,
+            713
+          ],
+          [
+            262,
+            714,
+            713,
+            7113
+          ]
+        ],
+        "new_tetrahedra": [
+          [
+            263,
+            262,
+            714,
+            7113
+          ],
+          [
+            263,
+            713,
+            7113,
+            714
+          ]
+        ],
+        "old_quality": [
+          [
+            0.2114829711248624,
+            0.4737705728007907
+          ],
+          [
+            0.035635011549804696,
+            0.05697919040909084
+          ],
+          [
+            0.282827841594394,
+            0.6563534098735143
+          ]
+        ],
+        "new_quality": [
+          [
+            0.29190515249525245,
+            0.6267342884491004
+          ],
+          [
+            0.24013135688476225,
+            0.6770880474336164
+          ]
+        ],
+        "same_oriented_cavity_boundary": true,
+        "old_volume": 0.053870270265518445,
+        "new_volume": 0.05387027026551844
+      },
+      {
+        "edge": [
+          261,
+          714
+        ],
+        "removed_rows_current": [
+          34006,
+          81401,
+          81403
+        ],
+        "old_tetrahedra": [
+          [
+            261,
+            715,
+            714,
+            7113
+          ],
+          [
+            261,
+            714,
+            262,
+            7113
+          ],
+          [
+            261,
+            715,
+            262,
+            714
+          ]
+        ],
+        "new_tetrahedra": [
+          [
+            262,
+            261,
+            715,
+            7113
+          ],
+          [
+            262,
+            714,
+            7113,
+            715
+          ]
+        ],
+        "old_quality": [
+          [
+            0.3184875882927494,
+            0.727498165447581
+          ],
+          [
+            0.326558446495793,
+            0.6504975992090338
+          ],
+          [
+            0.03342118350505033,
+            0.05677456994561633
+          ]
+        ],
+        "new_quality": [
+          [
+            0.21613505122153706,
+            0.5331269635664525
+          ],
+          [
+            0.3441662774343364,
+            0.756282115566945
+          ]
+        ],
+        "same_oriented_cavity_boundary": true,
+        "old_volume": 0.051395237738152834,
+        "new_volume": 0.051395237738152834
+      },
+      {
+        "edge": [
+          191,
+          443
+        ],
+        "removed_rows_current": [
+          1586,
+          30371,
+          53029
+        ],
+        "old_tetrahedra": [
+          [
+            191,
+            442,
+            192,
+            443
+          ],
+          [
+            191,
+            443,
+            192,
+            2214
+          ],
+          [
+            191,
+            2214,
+            442,
+            443
+          ]
+        ],
+        "new_tetrahedra": [
+          [
+            192,
+            191,
+            442,
+            2214
+          ],
+          [
+            192,
+            443,
+            2214,
+            442
+          ]
+        ],
+        "old_quality": [
+          [
+            0.0347854107334098,
+            0.056354949726954255
+          ],
+          [
+            0.25026471175102877,
+            0.6877995566983335
+          ],
+          [
+            0.3151977472444587,
+            0.621627909404734
+          ]
+        ],
+        "new_quality": [
+          [
+            0.26090969062123226,
+            0.6849102540604537
+          ],
+          [
+            0.21296401889233793,
+            0.5103517469086072
+          ]
+        ],
+        "same_oriented_cavity_boundary": true,
+        "old_volume": 0.05234960726516636,
+        "new_volume": 0.052349607265166374
+      }
+    ],
+    "coordinates_changed": false,
+    "skin_changed": false
+  },
+  "output": "/workspace/scratch/a89b47e29747/m7-cavity-work/repaired-seed.npz",
+  "output_sha256": "34bdd7cfbe61d817ee73028914c7ee7ce5d4b065b9896cbfb46747dd71894aa6",
+  "unchanged_original_arrays": [
+    "points",
+    "triangles",
+    "face_ids",
+    "boundary_edges",
+    "boundary_edge_ids",
+    "quads",
+    "quad_face_ids",
+    "hexahedra",
+    "wedges",
+    "pyramids",
+    "netgen_version",
+    "cad_face_areas",
+    "cad_body_volumes"
+  ],
+  "seconds": 1.883859854000093
+}

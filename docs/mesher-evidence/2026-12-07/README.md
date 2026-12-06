@@ -1,6 +1,6 @@
-# 원 CAD 경계 품질 개선 · 2026년 12월 7일
+# 원 CAD 경계와 Tet 연결 품질 개선 · 2026년 12월 7일
 
-**V6 엔진 블록이 자동 경로에서 새로 통과했다.** 기존 실무 CAD 묶음의 피라미드 없는 경로는 이전 5종에 V6 블록을 더해 **누적 6/10종**이다. 이번 변경에서 기존 5종 전체를 새로 계산한 것은 아니다. 별도 HexMe 산업형 9종 비교는 동일 크기 규칙에서 S5·브래킷 2종, 명시적으로 더 작은 크기를 쓴 스크류 1종이 통과했다. 기존 Cartesian/HXT의 54/63 집계와 합치지 않는다.
+**V6 엔진 블록과 HexMe M7이 자동 경로에서 새로 통과했다.** 기존 실무 CAD 묶음의 피라미드 없는 경로는 이전 5종에 V6 블록을 더해 **누적 6/10종**이다. 이번 변경에서 기존 5종 전체를 새로 계산한 것은 아니다. 별도 HexMe 산업형 9종 비교는 동일 크기 규칙에서 M7·S5·브래킷 3종, 명시적으로 더 작은 크기를 쓴 스크류 1종이 통과했다. 기존 Cartesian/HXT의 54/63 집계와 합치지 않는다.
 
 ## V6: 불량 경계의 원인을 계산해서 재시도
 
@@ -36,6 +36,10 @@ SICN 정의는 [Marot·Remacle, 2020, Appendix A.4](https://arxiv.org/abs/2008.0
 
 ## HexMe 미통과 산업형 9종의 별도 경로
 
+![저장된 M7·S5·브래킷·스크류 혼합 메시의 실제 단면](hexme-pyramid-free-sections.png)
+
+각 패널은 실제 저장한 체적 요소를 평면으로 잘라 만든 교차 다각형이다. 모델마다 좌표와 축 범위가 다르며 스크류는 별도로 더 작은 목표 크기를 쓴 결과다. Hex8은 체적의 22.2222%, 요소 수의 10%이며 나머지는 Wedge6·Tet4다.
+
 원 CAD는 [공식 저장소의 고정 버전](https://github.com/cgg-bern/hex-me-if-you-can/tree/8f00f02579037cc893042f2ee2c910b20e3fb1b0)이며 9개 파일 모두 기존 카탈로그의 SHA-256과 일치했다. 크기 `CAD 대각선/20`, 초기 Tet 한도 120초, native 1 thread, 프로세스별 주소 공간 4GiB, 전체 외부 한도 300초를 동일하게 적용했다. 아래 시간은 CLI 전체이며 초기 Tet 이후의 분할·검사는 120초 초기 생성 한도에 포함되지 않는다. 이 첫 비교는 새 tangent 재시도를 넣기 전의 완료 seed 보존 코드로 실행했다. 실패 seed의 새 접선 진단도 따로 보존했다.
 
 | 원 CAD | 목표 크기 mm | 전체 초 | 최대 RSS MiB | 결과 |
@@ -52,11 +56,48 @@ SICN 정의는 [Marot·Remacle, 2020, Appendix A.4](https://arxiv.org/abs/2008.0
 
 크기와 각 시도의 정밀 원값은 [9종 결과](hexme9-pyramid-free.json), 후속 국부 진단은 [경계 진단](hexme-tangent-diagnoses.json)에 있다. 스크류만 크기를 0.75배인 **1.137806mm**로 명시해 재시험했다. **30,530개 혼합 요소**, Tet SICN 0.121990, 체적 오차 **2.18835%**로 저장·재열기 합격했다. 이 실행의 제품 보고 시간은 2.415초이며 별도 프로세스 트리 RSS를 측정하지 않았다. 자동 크기 재시도로 구현된 결과는 아니다. [스크류 세분화 결과](hexme-screw-finer.json)
 
+### M7 후속: 좌표·외피를 보존하는 내부 연결 변경
+
+첫 비교에서 남은 M7의 불량 Tet 세 개는 모든 꼭짓점이 경계에 있어 내부 절점 이동을 적용할 수 없었다. 그러나 각 불량 셀에는 세 Tet가 둘러싼 내부 모서리가 있었다. 그 세 Tet를 두 Tet로 바꾸는 3→2 교환을 적용했으며, 원래 점 좌표·유향 삼각형 외피·CAD 면과 곡선 소속은 모두 그대로 유지했다.
+
+| 항목 | 기존 seed | 내부 연결 변경 후 |
+|---|---:|---:|
+| Tet4 개수 | 83,156 | 83,153 |
+| SICN 0.08 미달 | 3 | **0** |
+| 최소 Tet SICN | 0.05635495 | **0.11926187** |
+| 최소 Tet 코너 scaled Jacobian | 0.03342118 | **0.04925690** |
+| 전체 점 / 외피 Tri / CAD 면 / CAD 곡선 | 16,782 / 14,468 / 112 / 280 | **모두 불변** |
+| 혼합 메시 저장·재열기 | 초기 품질에서 탈락 | **831,530셀 합격** |
+
+세 공동은 서로 겹치지 않고 각각 유향 외곽이 같으며, 새 Tet의 양의 체적과 품질을 검사했다. 별도 프로그램은 기록된 제안을 직접 재구성해 내부 면 방향·중복 요소·전체 체적·외피를 검산하고 실제 저장 NPZ가 그 재구성과 같은 셀 집합인지 확인했다. [원 연결 변경과 전체 Tet 결과](m7-cavity-study.json) · [독립 검산](m7-independent.json) · [원 배열 보존](m7-preserved-arrays.json)
+
+완성 혼합 메시는 Hex8 83,153개, Wedge6 498,918개, Tet4 249,459개다. 모든 요소의 최저 코너 scaled Jacobian은 0.0492569이며 원 CAD 대비 체적 오차는 0.788599%다. 이 저장 seed의 CLI 분할·재열기는 14.966초였다. 원 CAD 생성 시간을 포함하지 않은 후속 실행이다. [혼합 메시 재열기 결과](m7-cavity-hybrid.json)
+
+제품 자동 경로도 같은 원 CAD에서 검증했다. 초기 외피의 SICN 상한 장애가 없으면 일반 3→2 연결 수리를 선택하고, 장애가 있으면 V6의 원 CAD 접선 분할 재시도를 선택한다. M7은 **원 CAD→초기 Tet→연결 수리→혼합 분할·저장·재열기까지 25.083초, 최대 프로세스 트리 RSS 399.95MiB**였다. 초기 Tet 생성 8.09초와 연결 수리 worker 1.371초를 포함한다. [자동 실행 결과](m7-auto.json) · [시간·메모리·명령](m7-process.json)
+
+공개 배열 API를 독립 실행했을 때도 17개 edge를 검사해 같은 세 공동을 교환했고, 원 배열을 수정하지 않았다. 전용 회귀 22개는 연속 교환에서 공동이 겹치는 경우, 새 내부 면의 외부 소유자, 역방향 외피와 교환 예산을 포함한다. native 실행과 기존 경로를 포함한 이번 관련 검사 전체는 **64개 통과**했다. [공개 API 독립 재현](m7-public-api-review.json) · [최종 코드 독립 검토](tet-topology-review.json)
+
+이 구현은 [Marot·Remacle, §2.1–2.2](https://arxiv.org/abs/2008.08508)에서 설명하는 내부 모서리 제거 중 degree 3의 3→2 교환에 한정한다. 전체 Growing SPR, degree 4~7의 모든 재연결, 새 점 삽입, CAD 경계 이동을 구현했다고 표시하지 않는다. 고정 외피의 품질 상한 자체가 미달인 V6 문제와 구분해서 적용한다.
+
+### 원 CAD 경계 수리의 남은 문제
+
+덕트는 원 CAD 225개 꼭짓점·336개 곡선·115개 면을 유지하면서 초기 Tet의 SICN 미달을 22개에서 5개로 줄였다. 최선 결과는 **755,856Tet, 최소 SICN 0.0603628, 최소 코너 scaled Jacobian 0.0134360**이며 두 하한 중 하나라도 미달인 요소는 **6개**다. 125.45초·최대 약 751MiB로 생성했고 체적 오차 0.1225261%, 외향성·내부 접속·단일 연결성은 통과했지만 품질은 탈락했다. 완성 혼합 메시나 새 합격 사례로 세지 않는다. [최종 Tet 재열기](duct-seed-audit.json) · [원 CAD 소속 독립 검사](duct-independent-ownership.json) · [남은 여섯 요소](duct-remaining-all-floors.json)
+
+수정 표면을 다시 읽어 체적 생성만 실행하면 Gmsh가 외피를 재생성해 수정이 사라지는 경로를 확인했다. 성공적으로 외피를 보존한 연구 실행은 원 CAD부터 표면 수정과 체적 생성을 한 프로세스에서 수행했고, 전후 경계 좌표·CAD 곡선·유향 Tri 해시가 같았다. 내부 apex 이동과 degree 4~7 edge 재연결에서는 두 품질 하한을 함께 넘는 후보를 찾지 못했다. 별도 3mm 분할 예측도 개선 신호가 없어 추가 전체 메싱은 하지 않았다. 이는 제한된 탐색 결과이며 모든 분할의 불가능 증명은 아니다. 다음 작업은 거의 평행한 원 CAD 경계에서 SICN과 코너 SJ를 동시에 만족하는 삼각화 여유를 확보하는 것이다. 이 덕트 연구는 아직 제품 자동 경로에 통합되지 않았다. [3mm 후보 탐색](duct-3mm-boundary-probe.json)
+
+흡입 마운트의 원 CAD는 저장된 공차 아래 유효하지만, 37번 면의 폭은 0.01823mm이고 3D 곡선과 면 위 경계의 최대 표본 오차는 0.04310mm다. 226번 면도 폭 0.02060mm보다 큰 0.02865mm 오차가 있다. 207번 면에서는 경계 자기 교차를 확인했다. 이는 검토한 표본과 OCCT 진단의 관측이며 모든 메셔의 불가능성을 증명한 결과는 아니다. [원본 진단](mount-trim-diagnosis.json)
+
+원본을 복사해 경계만 다시 투영한 단일 후보는 207번 문제를 줄였지만 37·226번 면의 부호 있는 면적이 음수가 되고 전체 BREP가 invalid가 되어 폐기했다. 솔리드·면 개수가 같고 전체 체적 차가 작아도 합격으로 처리하지 않았다. [거절된 수리 후보](mount-repair-rejected.json)
+
 ## 재개와 남은 작업
 
 완료한 초기 Tet와 원 CAD, 단계별 보고서를 항상 남기도록 바꿨다. 품질 탈락이나 후속 중단 때문에 이미 완성한 초기 Tet까지 다시 계산하지 않아도 된다. 원자적 게시로 불완전 파일을 완료본과 구분하고, 옮긴 결과 폴더와 별도 프로세스로 실제 재개했다. 새 재개 폴더도 입력 NPZ와 CAD를 함께 보관하며 실제 계산에 이 사본을 사용한다. [명령·지원 범위](../../pyramid-free-meshing.md)
 
-덕트와 흡입 마운트의 표면 생성은 추가 연구 중이다. 덕트는 기존 경계 겹침을 넘어 전체 115면과 745,962Tet를 만들었으나 22개 초기 품질 불량이 남아 완성 혼합 메시로 인정하지 않았다. 마운트는 일부 원 CAD 면에서 곡선과 면 위 경계의 오차가 그 면의 폭보다 크고, 자기 교차 경계도 확인됐다. 원본을 유지한 별도 수리 후보와 제한된 재시도를 조사하며, 원 CAD 합격으로 합산하지 않는다. 브러시 품질, 먼지통 계산 비용, 다른 HexMe 실패, 순수 Hex와 GUI·solver 통합, Windows 대형 모델은 계속 미완료다. [산업 입력과 원저자 알고리즘의 실제 재현 범위](../../research/adaptive-hex/industrial-reproduction.md)
+[완료 메시와 원 CAD·초기 Tet·로그 복구 ZIP](https://chatgpt.com/library?file_id=libfile_fde3_f-bc8c472fc5d88191b69cea94e8f1e0fc_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal)은 V6·S5·브래킷·더 작은 크기의 스크류 및 첫 HexMe 9종의 실패 기록을 포함한다. 147,045,290바이트, 74항목이며 원파일 72개의 해시·크기를 압축 내부에서 다시 대조했다. 이 첫 ZIP은 후속 M7·덕트 연구 전에 저장한 판본이다. S5·브래킷·스크류의 새 외향성 검사도 재열기 후 통과했다. [저장 합격 3종의 재검사](hexme-outward-audit.json)
+
+[M7·덕트·마운트 후속 복구 ZIP](https://chatgpt.com/library?file_id=libfile_fde3_f-2852ca7f47f48191a96042bfdfadc087_a55d9dfdc8088191b0af2ce7a63d18f8&account_id=personal)은 자동 M7의 완성 MSH·초기 Tet·원 CAD, 독립 검산, 덕트 최선 실패 seed와 필수 표면 입력·재현 스크립트, 마운트의 원형·실패 수리 후보를 포함한다. 60,952,330바이트, 57항목이며 원파일54개의 크기·SHA와 압축 전체 CRC를 다시 확인했다. 덕트 내부 묶음의 manifest 대상32개도 개별 검증했다. 파일 안의 `README.md`, `MANIFEST.json`, `tet-repair-work/DUCT_REPAIR_STATUS.md`에서 상태와 재개 명령을 읽는다. 두 ZIP은 같은 결과 루트에 풀 수 있으며 제품 소스는 저장소에서 가져온다.
+
+덕트와 흡입 마운트는 위 진단에서 멈춘 미완료 작업이다. 마운트는 얇은 면의 원 3D 곡선·면 위 경계·공차를 함께 다루는 수리가 필요하며 단순 재투영 후보는 탈락했다. 브러시 품질, 먼지통 계산 비용, 다른 HexMe 실패, 순수 Hex와 GUI·solver 통합, Windows 대형 모델도 남는다. [산업 입력과 원저자 알고리즘의 실제 재현 범위](../../research/adaptive-hex/industrial-reproduction.md)
 
 V6 재현:
 
@@ -64,6 +105,18 @@ V6 재현:
 python -m pip install -e '.[cad]' netgen-mesher==6.2.2608
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/reconstruction/pyramid_free_hybrid.py original-v6-engine-block.step output --netgen-size-mm 12.5 --seed-timeout 120
 python scripts/reconstruction/render_tangent_seed_retry.py output v6-tangent-retry.png
+```
+
+M7은 공식 원 CAD `i07o_m7.step`에 같은 CLI를 적용한다.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/reconstruction/pyramid_free_hybrid.py i07o_m7.step m7-output --netgen-size-mm 6.408008755668915 --seed-timeout 120
+```
+
+네 단면 그림은 두 복구 묶음의 결과 폴더를 같은 루트에 풀고 다음 명령으로 다시 생성한다.
+
+```sh
+PYTHONPATH=src python scripts/reconstruction/render_hexme_pyramid_free_evidence.py /path/to/result-root sections.png
 ```
 
 그림 생성에는 Matplotlib이 필요하다. 별도 Netgen 환경과 Windows 인터프리터 경로, NPZ 재개는 [일반 사용법](../../pyramid-free-meshing.md)을 따른다. 이 결과는 단일 솔리드용 혼합 메시이며 순수 Hex나 전체 BeidPrep 기능 완료를 뜻하지 않는다.

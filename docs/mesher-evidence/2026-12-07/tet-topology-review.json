@@ -1,0 +1,48 @@
+{
+  "review_complete": true,
+  "blocking_findings": [],
+  "module_sha256": "007b5eecd095c40ad9cb44ba3cb62cf4f55edca647dad86de871b4bb0de4a62d",
+  "tests_sha256": "1727cc2ffe4b90a86f8a4c4766fa5376bc8fca829cc75e7cf1e29fae46458a28",
+  "after_public_api_execution_only_two_reviewed_docstrings_changed": true,
+  "independent_test_runs": [
+    {
+      "command": "pytest -q tests/reconstruction/test_tet_topology_repair.py",
+      "passed": 21,
+      "seconds": 0.15,
+      "note": "Before overlap regression was added"
+    },
+    {
+      "command": "pytest -q tests/reconstruction/test_tet_topology_repair.py::test_overlapping_cavities_use_current_cells_and_report_remaining_failures",
+      "passed": 1,
+      "seconds": 0.11,
+      "note": "The only newly added regression; final implementation differs only in reviewed docstrings"
+    }
+  ],
+  "verified_properties": [
+    "No model filename, face ID or node ID special cases in production algorithm",
+    "Input arrays are not modified",
+    "Complete outward skin and opposite internal-face ownership validated before and after repair",
+    "Only closed degree-three internal-edge cavities are considered",
+    "New internal face with preexisting outside owner is rejected",
+    "Duplicate replacement tetrahedra are rejected",
+    "Both local minimum quality metrics must strictly improve and exceed floors",
+    "Positive determinants and same oriented cavity boundary and volume are required",
+    "Flip count and candidate edge checks are bounded",
+    "Active CSR plus append-only overlay supports overlapping consecutive cavities",
+    "Remaining failures are explicitly counted"
+  ],
+  "independent_real_input_evidence": [
+    "m7-independent-prototype-audit.json",
+    "m7-independent-candidate-comparison.json",
+    "m7-independent-public-api-review.json"
+  ],
+  "overlap_regression_fixture": "overlap-fixture.json",
+  "algorithm_scope": "Bounded 3-to-2 internal edge removal on an existing positive-oriented Tet4 mesh with a complete fixed Tri3 skin",
+  "limitations": [
+    "Not general edge removal, Growing SPR, remeshing, or a guarantee that every bad cell can be repaired",
+    "Absence of geometric intersections between nonadjacent original cells is an input precondition, not certified here",
+    "CAD face/curve ownership arrays stay under caller control; exact retention was independently verified for the actual M7 archive",
+    "Final mixed-mesh acceptance remains a separate downstream gate"
+  ],
+  "primary_reference": "https://arxiv.org/pdf/2008.08508, sections 2.1 and 2.2"
+}

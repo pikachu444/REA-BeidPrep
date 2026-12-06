@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "actual_candidate_sha256": "34bdd7cfbe61d817ee73028914c7ee7ce5d4b065b9896cbfb46747dd71894aa6",
+  "source_seed_sha256": "88a364def16e0ce83118a58a0d47ae048c644e839fc48e5cee4708a21f6349be",
+  "matches_independent_proposals_as_cell_sets": true,
+  "all_positive_determinants": true,
+  "minimum_determinant": 2.0136423786868077e-05,
+  "single_original_body_ownership_retained": true,
+  "bitwise_equal_original_arrays": [
+    "points",
+    "triangles",
+    "face_ids",
+    "boundary_edges",
+    "boundary_edge_ids",
+    "quads",
+    "quad_face_ids",
+    "hexahedra",
+    "wedges",
+    "pyramids",
+    "netgen_version",
+    "cad_face_areas",
+    "cad_body_volumes"
+  ],
+  "coordinate_count": 16782,
+  "cad_face_groups": 112,
+  "cad_curve_groups": 280,
+  "tetrahedra": 83153
+}

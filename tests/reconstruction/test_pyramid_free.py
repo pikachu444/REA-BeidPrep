@@ -220,7 +220,9 @@ def test_netgen_step_timeout_retains_last_face_and_previous_surface_failure(tmp_
 
 
 @pytest.mark.parametrize("outcome", ["improved", "worse", "timeout"])
-def test_quality_retry_keeps_the_better_complete_seed_with_one_shared_budget(tmp_path, monkeypatch, outcome):
+@pytest.mark.parametrize("repair_policy,offset", [("tangent", .001), ("cavity", .1)])
+def test_quality_retry_keeps_the_better_complete_seed_with_one_shared_budget(tmp_path, monkeypatch, outcome,
+                                                                            repair_policy, offset):
     import runpy
     import subprocess
     from pathlib import Path
@@ -239,7 +241,7 @@ def test_quality_retry_keeps_the_better_complete_seed_with_one_shared_budget(tmp
             raise subprocess.TimeoutExpired(command, timeout)
         height = (.8 if outcome == "improved" else .001) if retry else .01
         np.savez_compressed(
-            command[7], points=np.array(((0., 0., 0.), (1., 0., 0.), (0., 1., 0.), (.1, .1, height))),
+            command[7], points=np.array(((0., 0., 0.), (1., 0., 0.), (0., 1., 0.), (offset, offset, height))),
             tetrahedra=np.array(((0, 1, 2, 3),)), body_ids=np.array((0,)),
             triangles=np.array(((0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3))),
             face_ids=np.arange(4), cad_face_areas=np.ones(4), cad_body_volumes=np.array((1.,)),
@@ -256,15 +258,17 @@ def test_quality_retry_keeps_the_better_complete_seed_with_one_shared_budget(tmp
         gmsh.model.add("seed")
         report = {}
         run_seed(tmp_path / "source.step", tmp_path, 2, None, 10, report)
-        assert [a["sizing"] for a in report["seed_attempts"]] == ["stock", "tangent"]
+        assert [a["sizing"] for a in report["seed_attempts"]] == ["stock", repair_policy]
         assert 0 < budgets[1] < budgets[0] <= 10
-        assert commands[1][-2:] == ["--repair-seed", str(tmp_path / "seed-stock.npz")]
-        selected = "tangent" if outcome == "improved" else "stock"
+        assert commands[1][commands[1].index("--repair-seed") + 1] == str(tmp_path / "seed-stock.npz")
+        if repair_policy == "cavity":
+            assert commands[1][-2:] == ["--repair-kind", "cavity"]
+        selected = repair_policy if outcome == "improved" else "stock"
         assert report["selected_seed_policy"] == selected
         assert report["seed_checkpoint"] == f"seed-{selected}.npz"
         assert (tmp_path / "seed-stock.npz").is_file()
         # Gmsh also retains its empty default model after initialize().
-        assert [name for name in gmsh.model.list() if name] == ["tangent-seed" if outcome == "improved" else "seed"]
+        assert [name for name in gmsh.model.list() if name] == [repair_policy + "-seed" if outcome == "improved" else "seed"]
         coordinates = gmsh.model.mesh.getNodes()[1].reshape(-1, 3)
         assert coordinates[:, 2].max() == pytest.approx(.8 if outcome == "improved" else .01)
     finally:
