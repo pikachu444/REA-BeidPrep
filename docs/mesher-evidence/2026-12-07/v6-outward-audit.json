@@ -1,0 +1,43 @@
+{
+  "mesh": "/workspace/scratch/a89b47e29747/tet-repair-work/auto-hybrid/mesh.msh",
+  "sha256": "8dfca32c7cf5521fdf7cb579280f6c748242fcae229f03b948a78eb1dbc6ad1f",
+  "gmsh": "4.15.2",
+  "operation": "Reopened saved MSH; no CAD or volume meshing",
+  "quality_matches_original_report": true,
+  "skin_matches_positive_volume_outward_orientation": true,
+  "quality": {
+    "tet4": {
+      "count": 464670,
+      "corner_sj": 0.03843249107086998,
+      "minSJ": 0.9999999999999999,
+      "minSICN": 0.13129398066012662,
+      "minDetJac": 0.12801808495695066,
+      "volume": 1609224.6047975915
+    },
+    "hex8": {
+      "count": 154890,
+      "corner_sj": 0.07075141732251257,
+      "minSJ": 0.9999999999995511,
+      "minSICN": 0.10033111802772088,
+      "minDetJac": 0.01600226061961553,
+      "volume": 3218449.20959518
+    },
+    "wedge6": {
+      "count": 929340,
+      "corner_sj": 0.036643533556911176,
+      "minSJ": 0.9999999999997442,
+      "minSICN": 0.10341165297114124,
+      "minDetJac": 0.06400904247847342,
+      "volume": 9655347.628785508
+    }
+  },
+  "topology": {
+    "exterior_3": 182568,
+    "interior_3": 1767396,
+    "wedge6_tet4": 948912,
+    "exterior_4": 182568,
+    "interior_4": 1767396,
+    "hex8_wedge6": 819728
+  },
+  "seconds": 21.272122486999933
+}

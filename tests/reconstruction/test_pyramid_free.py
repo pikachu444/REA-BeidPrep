@@ -141,6 +141,26 @@ def test_netgen_step_reopens_pyramid_free_without_a_cached_seed(tmp_path):
     assert report["seed_quality"]["min_abs_sicn"] == pytest.approx(report["quality"]["tet4"]["minSICN"])
     assert [a["sizing"] for a in report["seed_attempts"]] == ["stock"]
     assert (out / report["seed_attempts"][0]["log"]).is_file()
+    assert report["stage"] == "complete"
+    assert (out / report["source_cad"]).read_bytes() == source.read_bytes()
+    seed = out / report["seed_checkpoint"]
+    assert seed.is_file()
+    # A new process can finish from the retained initial mesh without invoking
+    # Netgen again, even after moving the complete result directory.
+    moved = tmp_path / "moved-result"
+    out.rename(moved)
+    resumed = tmp_path / "resumed"
+    result = subprocess.run(
+        [sys.executable, str(script), str(moved / seed.name), str(resumed),
+         "--reference-cad", str(moved / report["source_cad"])],
+        capture_output=True, text=True, timeout=60, check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    replay = json.loads((resumed / "report.json").read_text())
+    assert replay["accepted"] and replay["seed"] == "REA Tet4 checkpoint"
+    assert "seed_attempts" not in replay
+    assert (resumed / replay["seed_checkpoint"]).read_bytes() == (moved / seed.name).read_bytes()
+    assert replay["quality"] == report["quality"]
 
 
 def test_tet_sicn_is_inherited_for_reversed_and_positive_parent():
@@ -199,6 +219,58 @@ def test_netgen_step_timeout_retains_last_face_and_previous_surface_failure(tmp_
     assert (tmp_path / second["log"]).read_text().startswith("Face 9")
 
 
+@pytest.mark.parametrize("outcome", ["improved", "worse", "timeout"])
+def test_quality_retry_keeps_the_better_complete_seed_with_one_shared_budget(tmp_path, monkeypatch, outcome):
+    import runpy
+    import subprocess
+    from pathlib import Path
+
+    gmsh = pytest.importorskip("gmsh")
+    script = Path(__file__).resolve().parents[2] / "scripts/reconstruction/pyramid_free_hybrid.py"
+    run_seed = runpy.run_path(str(script))["fresh_netgen_seed"]
+    budgets, commands = [], []
+
+    def worker(command, *, stdout, timeout, **kwargs):
+        budgets.append(timeout)
+        commands.append(command)
+        retry = "--repair-seed" in command
+        if retry and outcome == "timeout":
+            stdout.write(b"Generating retry mesh\n")
+            raise subprocess.TimeoutExpired(command, timeout)
+        height = (.8 if outcome == "improved" else .001) if retry else .01
+        np.savez_compressed(
+            command[7], points=np.array(((0., 0., 0.), (1., 0., 0.), (0., 1., 0.), (.1, .1, height))),
+            tetrahedra=np.array(((0, 1, 2, 3),)), body_ids=np.array((0,)),
+            triangles=np.array(((0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3))),
+            face_ids=np.arange(4), cad_face_areas=np.ones(4), cad_body_volumes=np.array((1.,)),
+            hexahedra=np.empty((0, 8), int), wedges=np.empty((0, 6), int),
+            pyramids=np.empty((0, 5), int), quads=np.empty((0, 4), int),
+            netgen_version=np.asarray("test-process"),
+        )
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(subprocess, "run", worker)
+    gmsh.initialize(readConfigFiles=False, interruptible=False)
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        gmsh.model.add("seed")
+        report = {}
+        run_seed(tmp_path / "source.step", tmp_path, 2, None, 10, report)
+        assert [a["sizing"] for a in report["seed_attempts"]] == ["stock", "tangent"]
+        assert 0 < budgets[1] < budgets[0] <= 10
+        assert commands[1][-2:] == ["--repair-seed", str(tmp_path / "seed-stock.npz")]
+        selected = "tangent" if outcome == "improved" else "stock"
+        assert report["selected_seed_policy"] == selected
+        assert report["seed_checkpoint"] == f"seed-{selected}.npz"
+        assert (tmp_path / "seed-stock.npz").is_file()
+        # Gmsh also retains its empty default model after initialize().
+        assert [name for name in gmsh.model.list() if name] == ["tangent-seed" if outcome == "improved" else "seed"]
+        coordinates = gmsh.model.mesh.getNodes()[1].reshape(-1, 3)
+        assert coordinates[:, 2].max() == pytest.approx(.8 if outcome == "improved" else .01)
+    finally:
+        gmsh.finalize()
+
+
 @pytest.mark.parametrize("interval", [(0., 0.), (-np.finfo(float).max, np.finfo(float).max)])
 def test_trim_sizing_retains_degenerate_edges_without_native_point_evaluation(interval):
     from types import SimpleNamespace
@@ -212,3 +284,57 @@ def test_trim_sizing_retains_degenerate_edges_without_native_point_evaluation(in
     edge.Value.assert_not_called()
     topology.rebuild.assert_not_called()
     assert sizing["unsampled_curve_edge_ids"] == [0] and sizing["edge_size_bounds"] == []
+
+
+def test_replay_reads_its_archived_bytes_when_original_paths_change(tmp_path, monkeypatch):
+    from hashlib import sha256
+    from itertools import combinations
+    from pathlib import Path
+    import runpy
+    import shutil
+
+    gmsh = pytest.importorskip("gmsh")
+    points = np.array(((0., 0., 0.), (1., 0., 0.), (0., 1., 0.), (0., 0., 1.)))
+    skin = np.array(((0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)))
+    reference = tmp_path / "tet.step"
+    gmsh.initialize(readConfigFiles=False, interruptible=False)
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        occ = gmsh.model.occ
+        nodes = [occ.addPoint(*row) for row in points]
+        edges = {(a, b): occ.addLine(nodes[a], nodes[b]) for a, b in combinations(range(4), 2)}
+        faces = []
+        for triangle in skin:
+            cycle = [edges[(a, b)] if a < b else -edges[(b, a)]
+                     for a, b in zip(triangle, np.roll(triangle, -1))]
+            faces.append(occ.addPlaneSurface([occ.addCurveLoop(cycle)]))
+        occ.addVolume([occ.addSurfaceLoop(faces)])
+        occ.synchronize()
+        gmsh.write(str(reference))
+    finally:
+        gmsh.finalize()
+    source = tmp_path / "seed.npz"
+    np.savez_compressed(source, points=points, tetrahedra=np.array(((0, 1, 2, 3),)),
+                        triangles=skin, face_ids=np.arange(4), body_ids=np.zeros(1, int),
+                        cad_face_areas=np.ones(4), cad_body_volumes=np.array((1/6,)),
+                        hexahedra=np.empty((0, 8), int), wedges=np.empty((0, 6), int),
+                        pyramids=np.empty((0, 5), int), quads=np.empty((0, 4), int))
+    originals = {source: source.read_bytes(), reference: reference.read_bytes()}
+    copy = shutil.copyfile
+
+    def change_original_after_copy(src, dst):
+        value = copy(src, dst)
+        if src in originals:
+            src.write_bytes(b"the caller replaced this input after it was archived")
+        return value
+
+    monkeypatch.setattr(shutil, "copyfile", change_original_after_copy)
+    script = Path(__file__).resolve().parents[2] / "scripts/reconstruction/pyramid_free_hybrid.py"
+    build = runpy.run_path(str(script))["build"]
+    output = tmp_path / "replayed"
+    report = build(source, output, reference_cad=reference)
+    assert report["accepted"], report
+    assert report["sha256"] == sha256(originals[source]).hexdigest()
+    assert report["reference_cad"]["sha256"] == sha256(originals[reference]).hexdigest()
+    assert (output / report["seed_checkpoint"]).read_bytes() == originals[source]
+    assert (output / report["source_cad"]).read_bytes() == originals[reference]

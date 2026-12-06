@@ -1,0 +1,97 @@
+[
+  {
+    "model": "i07o_m7",
+    "source_sha256": "3abf099030d5d243c7546b859e904a0a68b7aab3a65baea36e8241847c3cc06b",
+    "plan": {
+      "minimum_sicn": 0.08,
+      "deficient_facets": 0,
+      "minimum_fixed_facet_bound": 0.3598792864592558,
+      "face_ids": [],
+      "edge_ids": [],
+      "facets": [],
+      "reason": "No fixed boundary obstruction",
+      "eligible": false,
+      "partitions": {},
+      "junctions": [],
+      "source_boundary_changed": false,
+      "cad_geometry_modified": false,
+      "parameter_backend": "arc_length_quadrature",
+      "user_maximum_size": 6.408008755668915,
+      "native_curvature_partition_preserved": true
+    }
+  },
+  {
+    "model": "i26o_gc_turbo_vol1",
+    "source_sha256": "45efd575f37949f6b878bcee61ccb894ceca75575ae1029a39658eb172edfb32",
+    "plan": {
+      "minimum_sicn": 0.08,
+      "deficient_facets": 2,
+      "minimum_fixed_facet_bound": 0.07897454871578281,
+      "face_ids": [
+        64
+      ],
+      "edge_ids": [
+        262,
+        339
+      ],
+      "facets": [
+        {
+          "index": 19792,
+          "face_id": 64,
+          "nodes": [
+            225,
+            4122,
+            4655
+          ],
+          "sicn_upper_bound": 0.07897454871578281
+        },
+        {
+          "index": 19793,
+          "face_id": 64,
+          "nodes": [
+            4121,
+            4655,
+            4122
+          ],
+          "sicn_upper_bound": 0.07930023621963267
+        }
+      ],
+      "reason": "No same-direction tangent CAD trim junction was identified",
+      "eligible": false,
+      "partitions": {},
+      "junctions": [],
+      "source_boundary_changed": false,
+      "cad_geometry_modified": false,
+      "parameter_backend": "arc_length_quadrature",
+      "user_maximum_size": 15.043046774444452,
+      "native_curvature_partition_preserved": true
+    }
+  },
+  {
+    "model": "i27o_gc_turbo_vol2",
+    "source_sha256": "62e8516037c2b59946d76cbaf3baf5fa675caf34ae5868f51d45cffbb63b8be1",
+    "plan": {
+      "minimum_sicn": 0.08,
+      "deficient_facets": 79,
+      "minimum_fixed_facet_bound": 0.009544397092732918,
+      "face_ids": [
+        5,
+        7,
+        43,
+        47,
+        53
+      ],
+      "edge_ids": [],
+      "facets": [],
+      "reason": "More than 64 fixed facets require a different surface-meshing strategy",
+      "eligible": false,
+      "partitions": {},
+      "junctions": [],
+      "source_boundary_changed": false,
+      "cad_geometry_modified": false,
+      "parameter_backend": "arc_length_quadrature",
+      "user_maximum_size": 12.984804285119072,
+      "native_curvature_partition_preserved": true
+    }
+  }
+]
