@@ -6,7 +6,7 @@ CAD에서 메시를 만들고, 재료·하중·접촉을 지정해 OpenRadioss/O
 
 **적응형 Hex 메시**는 원 CAD에 맞는 Cartesian 코어와 방향장 기반 사면체 재조합을 비교합니다. 같은 조건에서 HexMe 63종의 혼합 메시 생성이 51종에서 54종으로 늘었습니다. 추가된 산업 M8·S6·S26의 Hex 체적률은 2.75%·4.20%·22.92%였고 별도 실무 CAD 10종은 같은 자동 설정에서 모두 탈락했습니다. [수정 전후 63종·새 단면·곡면 정밀도](docs/mesher-evidence/2026-12-02/cavity-repair/README.md) 공식 Tet 55종에서는 순수 Hex 변환의 모든 셀이 품질 하한을 충족한 모델이 21개에서 40개로 늘었습니다. [63종 전체 단면 갤러리](docs/mesher-evidence/2026-12-02/hexme-gallery/README.md) · [모델군별 결과·엔진 블록·사용법](docs/adaptive-hex-meshing.md) · [논문·공식 코드·재현 자료](docs/research/adaptive-hex/README.md)
 
-**피라미드 없는 혼합 메시**는 Netgen으로 만든 Tet4를 면이 일치하는 Hex8·Wedge6·Tet4로 나눕니다. 동일한 실무 CAD 10종 중 메인보드 커버, 캠 하우징, V6 헤드·매니폴드와 래디얼 크랭크케이스 5종이 합격했습니다. 크랭크케이스는 CAD 곡선 분할 보정으로 복구했습니다. [실무 CAD 결과와 실제 단면](docs/mesher-evidence/2026-12-03/pyramid-free/README.md) · [API와 실행 방법](docs/pyramid-free-meshing.md)
+**피라미드 없는 혼합 메시**는 Netgen Tet4를 면이 일치하는 Hex8·Wedge6·Tet4로 나눕니다. 실무 CAD 10종의 누적 합격은 6종입니다. 기존 메인보드 커버·캠 하우징·V6 헤드·매니폴드·래디얼 크랭크케이스에 이어, V6 엔진 블록도 CAD 접선의 분할 간격을 자동 조정해 통과했습니다. V6는 원 CAD부터 154만 8,900요소 저장·재열기까지 84.5초·최대 724MiB였고 원 CAD는 수정하지 않았습니다. 완료한 초기 Tet와 원 CAD·진단도 보존해 중단 뒤 이어갈 수 있습니다. [수정 전후 그림·품질·산업형 추가 비교](docs/mesher-evidence/2026-12-07/README.md) · [API·실행·재개 방법](docs/pyramid-free-meshing.md)
 
 ![엔진·전자제품·로봇청소기의 공개 CAD 비교 입력](docs/images/complex-meshing/overview.png)
 

@@ -1,0 +1,681 @@
+[
+  {
+    "model": "i07o_m7",
+    "size_mm": 6.408008755668915,
+    "exit_code": 1,
+    "outer_timeout": false,
+    "wall_seconds": 8.434,
+    "peak_process_tree_rss_mib": 265.56,
+    "accepted": false,
+    "report": {
+      "input": "i07o_m7.step",
+      "sha256": "3abf099030d5d243c7546b859e904a0a68b7aab3a65baea36e8241847c3cc06b",
+      "gmsh": "4.15.2",
+      "method": "ordered-simplex-thirding",
+      "seed": "Netgen OCC",
+      "stage": "rejected",
+      "source_cad": "source.step",
+      "netgen_size_mm": 6.408008755668915,
+      "seed_attempts": [
+        {
+          "sizing": "stock",
+          "log": "netgen-stock.log",
+          "seconds": 7.691,
+          "exit_code": 0,
+          "timed_out": false,
+          "last_reported_face": {
+            "number": 112,
+            "total": 112,
+            "projection": "parameter space projection"
+          },
+          "surface_error_faces": [],
+          "kernel_message": "ImproveMesh"
+        }
+      ],
+      "active_seed_policy": "stock",
+      "seed_seconds": 7.691,
+      "netgen": "6.2.2608",
+      "seed_checkpoint": "seed-stock.npz",
+      "seed_checkpoint_sha256": "88a364def16e0ce83118a58a0d47ae048c644e839fc48e5cee4708a21f6349be",
+      "reference_cad": {
+        "input": "i07o_m7.step",
+        "sha256": "3abf099030d5d243c7546b859e904a0a68b7aab3a65baea36e8241847c3cc06b",
+        "volume": 110133.56252831388,
+        "faces": 112
+      },
+      "checkpoint_cad_volume": 110133.61401769974,
+      "seed_tets": 83156,
+      "seed_quality": {
+        "count": 83156,
+        "min_abs_sicn": 0.05635494972695181,
+        "below_sicn_floor": 3,
+        "worst_element_tag": 18359,
+        "worst_centroid_mm": [
+          -32.31824959059219,
+          -5.8849469062115345,
+          27.15155611880983
+        ]
+      },
+      "failed": [
+        "Tet4 SICN"
+      ],
+      "rejected_stage": "seed_quality",
+      "accepted": false,
+      "error": "Parent Tet4 SICN 0.05635495 is below 0.08; its similar Tet4 children inherit this quality",
+      "seconds": 8.063
+    }
+  },
+  {
+    "model": "i12o_s5",
+    "size_mm": 7.4992432294764795,
+    "exit_code": 0,
+    "outer_timeout": false,
+    "wall_seconds": 2.009,
+    "peak_process_tree_rss_mib": 201.26,
+    "accepted": true,
+    "report": {
+      "input": "i12o_s5.step",
+      "sha256": "826da53e3af7eb79badd4490060e71b03adc8d59438a47bcd60e7ae5b5b7139e",
+      "gmsh": "4.15.2",
+      "method": "ordered-simplex-thirding",
+      "seed": "Netgen OCC",
+      "stage": "complete",
+      "source_cad": "source.step",
+      "netgen_size_mm": 7.4992432294764795,
+      "seed_attempts": [
+        {
+          "sizing": "stock",
+          "log": "netgen-stock.log",
+          "seconds": 0.868,
+          "exit_code": 0,
+          "timed_out": false,
+          "last_reported_face": {
+            "number": 45,
+            "total": 45,
+            "projection": "parameter space projection"
+          },
+          "surface_error_faces": [],
+          "kernel_message": "ImproveMesh"
+        }
+      ],
+      "active_seed_policy": "stock",
+      "seed_seconds": 0.868,
+      "netgen": "6.2.2608",
+      "seed_checkpoint": "seed-stock.npz",
+      "seed_checkpoint_sha256": "2b98f6ca83c6bf0a58cd03df0d01d33ff6e5de9618675fdebc85f196adab423a",
+      "reference_cad": {
+        "input": "i12o_s5.step",
+        "sha256": "826da53e3af7eb79badd4490060e71b03adc8d59438a47bcd60e7ae5b5b7139e",
+        "volume": 100248.26441611598,
+        "faces": 45
+      },
+      "checkpoint_cad_volume": 100248.11907064145,
+      "seed_tets": 4573,
+      "seed_quality": {
+        "count": 4573,
+        "min_abs_sicn": 0.26323697750942926,
+        "below_sicn_floor": 0,
+        "worst_element_tag": 5860,
+        "worst_centroid_mm": [
+          -8.134708075643768,
+          18.6514577001402,
+          -1.7228876075590978
+        ]
+      },
+      "vertex_order": "source",
+      "accepted": true,
+      "failed": [],
+      "quality": {
+        "tet4": {
+          "count": 13719,
+          "corner_sj": 0.05623106198837266,
+          "minSJ": 0.9999999999999999,
+          "minSICN": 0.2632369775094274,
+          "minDetJac": 0.139387347988701,
+          "volume": 11085.489429026427
+        },
+        "hex8": {
+          "count": 4573,
+          "corner_sj": 0.1312953574363347,
+          "minSJ": 0.999999999999895,
+          "minSICN": 0.16834165181208985,
+          "minDetJac": 0.017423418498587286,
+          "volume": 22170.97885805283
+        },
+        "wedge6": {
+          "count": 27438,
+          "corner_sj": 0.05623106198837262,
+          "minSJ": 0.9999999999999273,
+          "minSICN": 0.19453287945566675,
+          "minDetJac": 0.06969367399434978,
+          "volume": 66512.93657415827
+        }
+      },
+      "topology": {
+        "exterior_3": 8712,
+        "interior_3": 50520,
+        "wedge6_tet4": 27264,
+        "exterior_4": 8712,
+        "interior_4": 50520,
+        "hex8_wedge6": 23824
+      },
+      "cad_faces": 45,
+      "meshed_cad_curves": 132,
+      "cad_volume": 100248.26441611598,
+      "relative_volume_error": 0.004776736611526555,
+      "hex_volume_fraction": 0.22222222222222265,
+      "relative_checkpoint_volume_error": 0.004775293679740611,
+      "seconds": 1.641
+    }
+  },
+  {
+    "model": "i16o_s9",
+    "size_mm": 25.17657130801904,
+    "exit_code": 1,
+    "outer_timeout": false,
+    "wall_seconds": 120.419,
+    "peak_process_tree_rss_mib": 615.65,
+    "accepted": false,
+    "report": {
+      "input": "i16o_s9.step",
+      "sha256": "dc6a767962030199feaa1b006b7ab1fea89628674dc064ca6c784c9fa98271b5",
+      "gmsh": "4.15.2",
+      "method": "ordered-simplex-thirding",
+      "seed": "Netgen OCC",
+      "stage": "rejected",
+      "source_cad": "source.step",
+      "netgen_size_mm": 25.17657130801904,
+      "seed_attempts": [
+        {
+          "sizing": "stock",
+          "log": "netgen-stock.log",
+          "seconds": 20.485,
+          "exit_code": 1,
+          "timed_out": false,
+          "last_reported_face": {
+            "number": 27,
+            "total": 27,
+            "projection": "parameter space projection"
+          },
+          "surface_error_faces": [
+            17,
+            20,
+            24,
+            25
+          ],
+          "kernel_message": "Meshing of domain 1 failed with error: Illegal position in Geomsearch"
+        },
+        {
+          "sizing": "trim",
+          "log": "netgen-trim.log",
+          "seconds": 99.526,
+          "exit_code": null,
+          "timed_out": true,
+          "last_reported_face": {
+            "number": 20,
+            "total": 27,
+            "projection": "plane space projection"
+          },
+          "surface_error_faces": [
+            17
+          ],
+          "kernel_message": "Face 20 / 27 (plane space projection)"
+        }
+      ],
+      "active_seed_policy": "trim",
+      "seed_seconds": 120.014,
+      "accepted": false,
+      "error": "Netgen seed exceeded 120 s (see netgen-trim.log)",
+      "seconds": 120.061
+    }
+  },
+  {
+    "model": "i26o_gc_turbo_vol1",
+    "size_mm": 15.043046774444452,
+    "exit_code": 1,
+    "outer_timeout": false,
+    "wall_seconds": 32.215,
+    "peak_process_tree_rss_mib": 465.32,
+    "accepted": false,
+    "report": {
+      "input": "i26o_gc_turbo_vol1.brep",
+      "sha256": "45efd575f37949f6b878bcee61ccb894ceca75575ae1029a39658eb172edfb32",
+      "gmsh": "4.15.2",
+      "method": "ordered-simplex-thirding",
+      "seed": "Netgen OCC",
+      "stage": "rejected",
+      "source_cad": "source.brep",
+      "netgen_size_mm": 15.043046774444452,
+      "seed_attempts": [
+        {
+          "sizing": "stock",
+          "log": "netgen-stock.log",
+          "seconds": 30.839,
+          "exit_code": 0,
+          "timed_out": false,
+          "last_reported_face": {
+            "number": 290,
+            "total": 290,
+            "projection": "parameter space projection"
+          },
+          "surface_error_faces": [],
+          "kernel_message": "ImproveMesh"
+        }
+      ],
+      "active_seed_policy": "stock",
+      "seed_seconds": 30.839,
+      "netgen": "6.2.2608",
+      "seed_checkpoint": "seed-stock.npz",
+      "seed_checkpoint_sha256": "26f12304b348e1f11f49556047b1db3223015e127cd7ed30050881040824e12d",
+      "reference_cad": {
+        "input": "i26o_gc_turbo_vol1.brep",
+        "sha256": "45efd575f37949f6b878bcee61ccb894ceca75575ae1029a39658eb172edfb32",
+        "volume": 1193077.923003358,
+        "faces": 290
+      },
+      "checkpoint_cad_volume": 1191190.303807849,
+      "seed_tets": 236255,
+      "seed_quality": {
+        "count": 236255,
+        "min_abs_sicn": 0.06218657795120289,
+        "below_sicn_floor": 2,
+        "worst_element_tag": 261269,
+        "worst_centroid_mm": [
+          29.289740268324756,
+          -183.9931605268771,
+          -54.75644047108338
+        ]
+      },
+      "failed": [
+        "Tet4 SICN"
+      ],
+      "rejected_stage": "seed_quality",
+      "accepted": false,
+      "error": "Parent Tet4 SICN 0.062186578 is below 0.08; its similar Tet4 children inherit this quality",
+      "seconds": 31.846
+    }
+  },
+  {
+    "model": "i27o_gc_turbo_vol2",
+    "size_mm": 12.984804285119072,
+    "exit_code": 1,
+    "outer_timeout": false,
+    "wall_seconds": 21.895,
+    "peak_process_tree_rss_mib": 305.99,
+    "accepted": false,
+    "report": {
+      "input": "i27o_gc_turbo_vol2.brep",
+      "sha256": "62e8516037c2b59946d76cbaf3baf5fa675caf34ae5868f51d45cffbb63b8be1",
+      "gmsh": "4.15.2",
+      "method": "ordered-simplex-thirding",
+      "seed": "Netgen OCC",
+      "stage": "rejected",
+      "source_cad": "source.brep",
+      "netgen_size_mm": 12.984804285119072,
+      "seed_attempts": [
+        {
+          "sizing": "stock",
+          "log": "netgen-stock.log",
+          "seconds": 2.426,
+          "exit_code": 1,
+          "timed_out": false,
+          "last_reported_face": {
+            "number": 56,
+            "total": 56,
+            "projection": "parameter space projection"
+          },
+          "surface_error_faces": [],
+          "kernel_message": "Meshing of domain 1 failed with error: Stop meshing since boundary mesh is overlapping"
+        },
+        {
+          "sizing": "trim",
+          "log": "netgen-trim.log",
+          "seconds": 18.671,
+          "exit_code": 0,
+          "timed_out": false,
+          "last_reported_face": {
+            "number": 56,
+            "total": 56,
+            "projection": "parameter space projection"
+          },
+          "surface_error_faces": [],
+          "kernel_message": "ImproveMesh"
+        }
+      ],
+      "active_seed_policy": "trim",
+      "seed_seconds": 21.1,
+      "netgen": "6.2.2608",
+      "seed_checkpoint": "seed-trim.npz",
+      "seed_checkpoint_sha256": "a56c96c80cd915f18a86e68d9140efa33c456312f94db1df740b9c81508ee987",
+      "reference_cad": {
+        "input": "i27o_gc_turbo_vol2.brep",
+        "sha256": "62e8516037c2b59946d76cbaf3baf5fa675caf34ae5868f51d45cffbb63b8be1",
+        "volume": 1122219.6539794242,
+        "faces": 56
+      },
+      "checkpoint_cad_volume": 1122119.164044334,
+      "seed_tets": 139270,
+      "seed_quality": {
+        "count": 139270,
+        "min_abs_sicn": 0.007382799712640041,
+        "below_sicn_floor": 108,
+        "worst_element_tag": 57053,
+        "worst_centroid_mm": [
+          16.832150187113818,
+          -31.542959849223738,
+          19.227971280090422
+        ]
+      },
+      "failed": [
+        "Tet4 SICN"
+      ],
+      "rejected_stage": "seed_quality",
+      "accepted": false,
+      "error": "Parent Tet4 SICN 0.0073827997 is below 0.08; its similar Tet4 children inherit this quality",
+      "seconds": 21.42
+    }
+  },
+  {
+    "model": "i28o_gc_tire_1218",
+    "size_mm": 141.38610660552052,
+    "exit_code": 1,
+    "outer_timeout": false,
+    "wall_seconds": 129.332,
+    "peak_process_tree_rss_mib": 1058.69,
+    "accepted": false,
+    "report": {
+      "input": "i28o_gc_tire_1218.step",
+      "sha256": "9ba4ff39f3d087f7f6195f46a3e2ea9417c11e738d9dd9619d33844d66b6c427",
+      "gmsh": "4.15.2",
+      "method": "ordered-simplex-thirding",
+      "seed": "Netgen OCC",
+      "stage": "rejected",
+      "source_cad": "source.step",
+      "netgen_size_mm": 141.38610660552052,
+      "seed_attempts": [
+        {
+          "sizing": "stock",
+          "log": "netgen-stock.log",
+          "seconds": 120.023,
+          "exit_code": null,
+          "timed_out": true,
+          "last_reported_face": {
+            "number": 2734,
+            "total": 2734,
+            "projection": "parameter space projection"
+          },
+          "surface_error_faces": [],
+          "kernel_message": "+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+.........+......."
+        }
+      ],
+      "active_seed_policy": "stock",
+      "seed_seconds": 120.023,
+      "accepted": false,
+      "error": "Netgen seed exceeded 120 s (see netgen-stock.log)",
+      "seconds": 128.838
+    }
+  },
+  {
+    "model": "i29o_bracket",
+    "size_mm": 7.527050299962022,
+    "exit_code": 0,
+    "outer_timeout": false,
+    "wall_seconds": 127.519,
+    "peak_process_tree_rss_mib": 1141.61,
+    "accepted": true,
+    "report": {
+      "input": "i29o_bracket.step",
+      "sha256": "f5a555d9882c1f4dd5d61a97c6aeaa668f09734b4758257ac727f19eb342274e",
+      "gmsh": "4.15.2",
+      "method": "ordered-simplex-thirding",
+      "seed": "Netgen OCC",
+      "stage": "complete",
+      "source_cad": "source.step",
+      "netgen_size_mm": 7.527050299962022,
+      "seed_attempts": [
+        {
+          "sizing": "stock",
+          "log": "netgen-stock.log",
+          "seconds": 57.791,
+          "exit_code": 0,
+          "timed_out": false,
+          "last_reported_face": {
+            "number": 374,
+            "total": 374,
+            "projection": "parameter space projection"
+          },
+          "surface_error_faces": [],
+          "kernel_message": "ImproveMesh"
+        }
+      ],
+      "active_seed_policy": "stock",
+      "seed_seconds": 57.791,
+      "netgen": "6.2.2608",
+      "seed_checkpoint": "seed-stock.npz",
+      "seed_checkpoint_sha256": "1d88f68b0e992ed241e72c548f61c7061b54c63e79ad8a47260e36ebf6908ec0",
+      "reference_cad": {
+        "input": "i29o_bracket.step",
+        "sha256": "f5a555d9882c1f4dd5d61a97c6aeaa668f09734b4758257ac727f19eb342274e",
+        "volume": 36897.61233775648,
+        "faces": 374
+      },
+      "checkpoint_cad_volume": 36897.45146661848,
+      "seed_tets": 283984,
+      "seed_quality": {
+        "count": 283984,
+        "min_abs_sicn": 0.08200380227518432,
+        "below_sicn_floor": 0,
+        "worst_element_tag": 227365,
+        "worst_centroid_mm": [
+          51.234830960105114,
+          23.87686635314703,
+          -4.8213320011664464
+        ]
+      },
+      "vertex_order": "source",
+      "accepted": true,
+      "failed": [],
+      "quality": {
+        "tet4": {
+          "count": 851952,
+          "corner_sj": 0.0301909154094524,
+          "minSJ": 0.9999999999999999,
+          "minSICN": 0.08200380227518121,
+          "minDetJac": 3.750146638018939e-10,
+          "volume": 4096.863522262391
+        },
+        "hex8": {
+          "count": 283984,
+          "corner_sj": 0.041233918617528426,
+          "minSJ": 0.999999999971662,
+          "minSICN": 0.07020179637403759,
+          "minDetJac": 4.687683297496425e-11,
+          "volume": 8193.727044524772
+        },
+        "wedge6": {
+          "count": 1703904,
+          "corner_sj": 0.03019091540945107,
+          "minSJ": 0.9999999999884506,
+          "minSICN": 0.07624781316440792,
+          "minDetJac": 1.8750733189985704e-10,
+          "volume": 24581.18113357424
+        }
+      },
+      "topology": {
+        "exterior_3": 312876,
+        "interior_3": 3251370,
+        "wedge6_tet4": 1752160,
+        "exterior_4": 312876,
+        "interior_4": 3251370,
+        "hex8_wedge6": 1505106
+      },
+      "cad_faces": 374,
+      "meshed_cad_curves": 958,
+      "cad_volume": 36897.61233775648,
+      "relative_volume_error": 0.0007003335922806109,
+      "hex_volume_fraction": 0.22222222222222265,
+      "relative_checkpoint_volume_error": 0.0006959766931412537,
+      "seconds": 127.073
+    }
+  },
+  {
+    "model": "i30o_9858_screw",
+    "size_mm": 1.5170745119607585,
+    "exit_code": 1,
+    "outer_timeout": false,
+    "wall_seconds": 2.423,
+    "peak_process_tree_rss_mib": 198.83,
+    "accepted": false,
+    "report": {
+      "input": "i30o_9858_screw.step",
+      "sha256": "51696bdb0827d41158ac68ec9ee9c2b0522484078d6d244f7266ff978c28a147",
+      "gmsh": "4.15.2",
+      "method": "ordered-simplex-thirding",
+      "seed": "Netgen OCC",
+      "stage": "rejected",
+      "source_cad": "source.step",
+      "netgen_size_mm": 1.5170745119607585,
+      "seed_attempts": [
+        {
+          "sizing": "stock",
+          "log": "netgen-stock.log",
+          "seconds": 1.574,
+          "exit_code": 0,
+          "timed_out": false,
+          "last_reported_face": {
+            "number": 16,
+            "total": 16,
+            "projection": "parameter space projection"
+          },
+          "surface_error_faces": [],
+          "kernel_message": "ImproveMesh"
+        }
+      ],
+      "active_seed_policy": "stock",
+      "seed_seconds": 1.574,
+      "netgen": "6.2.2608",
+      "seed_checkpoint": "seed-stock.npz",
+      "seed_checkpoint_sha256": "5b200bbcf4d927857c576066e8ea4312388ff4757be8d19b6ab00206c394a099",
+      "reference_cad": {
+        "input": "i30o_9858_screw.step",
+        "sha256": "51696bdb0827d41158ac68ec9ee9c2b0522484078d6d244f7266ff978c28a147",
+        "volume": 482.2346390919466,
+        "faces": 16
+      },
+      "checkpoint_cad_volume": 482.2467995019375,
+      "seed_tets": 2627,
+      "seed_quality": {
+        "count": 2627,
+        "min_abs_sicn": 0.10719624213031653,
+        "below_sicn_floor": 0,
+        "worst_element_tag": 4586,
+        "worst_centroid_mm": [
+          -1.969023091752614,
+          -2.3492192947811636,
+          0.7499545926331834
+        ]
+      },
+      "vertex_order": "source",
+      "accepted": false,
+      "failed": [
+        "CAD volume",
+        "checkpoint CAD volume"
+      ],
+      "quality": {
+        "tet4": {
+          "count": 7881,
+          "corner_sj": 0.031158098446208527,
+          "minSJ": 0.9999999999999999,
+          "minSICN": 0.10719624213031657,
+          "minDetJac": 6.528188964603263e-06,
+          "volume": 51.77161937301703
+        },
+        "hex8": {
+          "count": 2627,
+          "corner_sj": 0.048869264194081996,
+          "minSJ": 0.9999999999988195,
+          "minSICN": 0.05379849199595092,
+          "minDetJac": 8.160236205755295e-07,
+          "volume": 103.54323874603398
+        },
+        "wedge6": {
+          "count": 15762,
+          "corner_sj": 0.0311580984462082,
+          "minSJ": 0.9999999999995588,
+          "minSICN": 0.0686550952574433,
+          "minDetJac": 3.2640944823016283e-06,
+          "volume": 310.62971623810085
+        }
+      },
+      "topology": {
+        "exterior_3": 4968,
+        "interior_3": 29040,
+        "wedge6_tet4": 15516,
+        "exterior_4": 4968,
+        "interior_4": 29040,
+        "hex8_wedge6": 13545
+      },
+      "cad_faces": 16,
+      "meshed_cad_curves": 90,
+      "cad_volume": 482.2346390919466,
+      "relative_volume_error": 0.03378037041360016,
+      "hex_volume_fraction": 0.22222222222222274,
+      "relative_checkpoint_volume_error": 0.033804734757436505,
+      "seconds": 2.131
+    }
+  },
+  {
+    "model": "i31o_dlr_f6",
+    "size_mm": 88.03427176833378,
+    "exit_code": 1,
+    "outer_timeout": false,
+    "wall_seconds": 14.274,
+    "peak_process_tree_rss_mib": 212.29,
+    "accepted": false,
+    "report": {
+      "input": "i31o_dlr_f6.brep",
+      "sha256": "a2ecfefc6b94baf3054cb8dca766e3f6270e103fe92da3c4ddf4a5af8effc371",
+      "gmsh": "4.15.2",
+      "method": "ordered-simplex-thirding",
+      "seed": "Netgen OCC",
+      "stage": "rejected",
+      "source_cad": "source.brep",
+      "netgen_size_mm": 88.03427176833378,
+      "seed_attempts": [
+        {
+          "sizing": "stock",
+          "log": "netgen-stock.log",
+          "seconds": 5.642,
+          "exit_code": 1,
+          "timed_out": false,
+          "last_reported_face": {
+            "number": 130,
+            "total": 130,
+            "projection": "parameter space projection"
+          },
+          "surface_error_faces": [],
+          "kernel_message": "Meshing of domain 1 failed with error: Stop meshing since boundary mesh is overlapping"
+        },
+        {
+          "sizing": "trim",
+          "log": "netgen-trim.log",
+          "seconds": 7.849,
+          "exit_code": 1,
+          "timed_out": false,
+          "last_reported_face": {
+            "number": 130,
+            "total": 130,
+            "projection": "parameter space projection"
+          },
+          "surface_error_faces": [],
+          "kernel_message": "Meshing of domain 1 failed with error: Stop meshing since boundary mesh is overlapping"
+        }
+      ],
+      "active_seed_policy": "trim",
+      "seed_seconds": 13.497,
+      "accepted": false,
+      "error": "Netgen seed failed (exit 1): Meshing of domain 1 failed with error: Stop meshing since boundary mesh is overlapping (see netgen-trim.log)",
+      "seconds": 13.758
+    }
+  }
+]

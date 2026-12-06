@@ -186,7 +186,12 @@ def _face_key(rows):
 
 
 def face_incidence(cells, skin):
-    """Pair every skin facet with one owner and every internal facet with opposite winding."""
+    """Require outward skin and oppositely wound internal volume facets.
+
+    Preserving a supplied CAD facet's winding does not prove it was outward.
+    Each skin facet must agree with its positive volume owner's outward cycle;
+    two volume owners of an internal facet must have opposite cycles.
+    """
     stats = {}
     for width, skin_type in ((3, 2), (4, 3)):
         counts = sum(
@@ -198,7 +203,7 @@ def face_incidence(cells, skin):
         # Local zero-based node indices fit into int32 for ordinary single-solid meshes.
         dtype = np.result_type(*(a.dtype for a in [*cells.values(), skin[skin_type]]))
         faces = np.empty((total, width), dtype=dtype)
-        owner = np.zeros(total, dtype=np.int8)
+        owner = np.empty(total, dtype=np.int8)
         cursor = 0
         for typ, block in cells.items():
             for side in FAMILIES[typ][1]:
@@ -208,7 +213,10 @@ def face_incidence(cells, skin):
                 faces[cursor:end], forward = _face_key(block[:, side])
                 owner[cursor:end] = np.where(forward, typ, -typ)
                 cursor = end
-        faces[cursor:], _ = _face_key(skin[skin_type])
+        faces[cursor:], forward = _face_key(skin[skin_type])
+        # +/-1 identifies a skin facet and retains its cyclic orientation.
+        # Volume families use +/-4, +/-5 and +/-6.
+        owner[cursor:] = np.where(forward, 1, -1)
         order = np.lexsort(tuple(faces[:, j] for j in reversed(range(width))))
         left, right = order[::2], order[1::2]
         for start in range(0, len(left), 50000):
@@ -220,8 +228,15 @@ def face_incidence(cells, skin):
             if np.any(np.all(faces[left[start:end]] == faces[left[start + 1 : end + 1]], axis=1)):
                 raise ValueError("Non-manifold or duplicate facet")
         first, second = owner[left], owner[right]
-        if np.any(first * second > 0) or np.any((first == 0) & (second == 0)):
-            raise ValueError("Inconsistent face orientation or duplicate CAD surface facet")
+        first_skin, second_skin = np.abs(first) == 1, np.abs(second) == 1
+        if np.any(first_skin & second_skin):
+            raise ValueError("Duplicate CAD surface facet without a volume owner")
+        exterior = first_skin | second_skin
+        product = first * second
+        if np.any(product[~exterior] > 0):
+            raise ValueError("Inconsistent internal face orientation")
+        if np.any(product[exterior] < 0):
+            raise ValueError("CAD surface facet is not outward relative to its volume owner")
         stats[f"exterior_{width}"] = len(skin[skin_type])
         stats[f"interior_{width}"] = int(len(left) - len(skin[skin_type]))
         for x, y in ((5, 6), (6, 4)):

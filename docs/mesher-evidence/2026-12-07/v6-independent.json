@@ -1,0 +1,148 @@
+{
+  "source_sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+  "method": "Independent OCP STEP import, exact trimmed-edge distances and NumPy oriented incidence; no product imports",
+  "curve_distances_scope": "All endpoints and segment midpoints on four changed original CAD curves; sampled error, not whole-CAD Hausdorff",
+  "case": {
+    "seed": "auto-seed/seed.npz",
+    "sha256": "4c581d60c4bedfbeb8115541a2f91bdb3de73d0d049cd3aab8086606e55d1d30",
+    "points": 40704,
+    "tets": 154890,
+    "triangles": 60856,
+    "all_original_cad_vertices": {
+      "count": 615,
+      "within_1e-7_mm": 615,
+      "distinct_mesh_matches": 615,
+      "maximum_nearest_surface_node_distance_mm": 0.0
+    },
+    "tangent_vertex": {
+      "coordinate_mm": [
+        209.55,
+        87.155,
+        -87.155
+      ],
+      "mesh_node": 161,
+      "distance_mm": 3.4017117524131846e-13
+    },
+    "cad_faces": {
+      "count": 380,
+      "all_ids_present": true
+    },
+    "cad_curves": {
+      "present": 942,
+      "original": 948,
+      "absent_ids": [
+        934,
+        937,
+        939,
+        941,
+        943,
+        947
+      ],
+      "absent_degenerate_ids": [
+        934,
+        937,
+        939,
+        941,
+        943,
+        947
+      ],
+      "missing_non_degenerate": [],
+      "line_count": 9286,
+      "missing_surface_edges": 0,
+      "adjacency_mismatches": 0,
+      "first_mismatches": []
+    },
+    "tet_topology": {
+      "positive_determinants": 154890,
+      "negative_determinants": 0,
+      "zero_determinants": 0,
+      "minimum_absolute_determinant": 3.456488293837795,
+      "faces_with_more_than_2_owners": 0,
+      "interior_faces": 279352,
+      "internal_orientation_failures": 0,
+      "exterior_faces": 60856,
+      "exact_skin_connectivity_match": true,
+      "skin_outward_order": true,
+      "skin_inward_order": false
+    },
+    "volume": {
+      "signed_tet_sum_mm3": 14483021.443178324,
+      "absolute_tet_sum_mm3": 14483021.443178324,
+      "independent_occ_cad_mm3": 14466414.083098283,
+      "relative_error": 0.0011479942427090606
+    },
+    "affected_curves": {
+      "167": {
+        "segments": 11,
+        "cad_adjacent_faces": [
+          39,
+          338
+        ],
+        "maximum_endpoint_to_trimmed_curve_mm": 2.0097183471152322e-14,
+        "maximum_chord_midpoint_to_trimmed_curve_mm": 4.4938668397781776e-14,
+        "p99_chord_midpoint_to_trimmed_curve_mm": 4.186588702952381e-14
+      },
+      "168": {
+        "segments": 8,
+        "cad_adjacent_faces": [
+          39,
+          338
+        ],
+        "maximum_endpoint_to_trimmed_curve_mm": 4.0194366942304644e-14,
+        "maximum_chord_midpoint_to_trimmed_curve_mm": 4.4938668397781776e-14,
+        "p99_chord_midpoint_to_trimmed_curve_mm": 4.460656729589837e-14
+      },
+      "174": {
+        "segments": 11,
+        "cad_adjacent_faces": [
+          39,
+          95
+        ],
+        "maximum_endpoint_to_trimmed_curve_mm": 4.0194366942304644e-14,
+        "maximum_chord_midpoint_to_trimmed_curve_mm": 0.16179072224892072,
+        "p99_chord_midpoint_to_trimmed_curve_mm": 0.16179072224891955
+      },
+      "175": {
+        "segments": 11,
+        "cad_adjacent_faces": [
+          39,
+          95
+        ],
+        "maximum_endpoint_to_trimmed_curve_mm": 3.256115871121665e-14,
+        "maximum_chord_midpoint_to_trimmed_curve_mm": 0.16179072224892357,
+        "p99_chord_midpoint_to_trimmed_curve_mm": 0.16179072224892313
+      }
+    },
+    "automatic_plan": {
+      "spacing_mm": 9.131053216252688,
+      "user_maximum_size_mm": 12.5,
+      "curve_intervals": {
+        "167": {
+          "actual_segment_count": 11,
+          "planned_segment_count": 11,
+          "maximum_actual_chord_mm": 8.412675151252147,
+          "maximum_planned_chord_mm": 8.412675151252138
+        },
+        "168": {
+          "actual_segment_count": 8,
+          "planned_segment_count": 8,
+          "maximum_actual_chord_mm": 8.959949439228888,
+          "maximum_planned_chord_mm": 8.959949439228863
+        },
+        "174": {
+          "actual_segment_count": 11,
+          "planned_segment_count": 11,
+          "maximum_actual_chord_mm": 9.06007626630258,
+          "maximum_planned_chord_mm": 9.06007626630258
+        },
+        "175": {
+          "actual_segment_count": 11,
+          "planned_segment_count": 11,
+          "maximum_actual_chord_mm": 9.060076266302547,
+          "maximum_planned_chord_mm": 9.060076266302548
+        }
+      },
+      "all_actual_chords_within_user_size": true
+    }
+  }
+}

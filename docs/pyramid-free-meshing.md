@@ -20,7 +20,7 @@ python scripts/reconstruction/pyramid_free_hybrid.py original--tet.npz output-fr
 
 ```sh
 python -m venv netgen-env
-netgen-env/bin/python -m pip install netgen-mesher==6.2.2608 numpy
+netgen-env/bin/python -m pip install netgen-mesher==6.2.2608 numpy scipy
 python scripts/reconstruction/pyramid_free_hybrid.py original.step output-netgen --netgen-python netgen-env/bin/python --netgen-size-mm 8 --seed-timeout 240
 ```
 
@@ -28,13 +28,17 @@ Windows에서는 외부 인터프리터 경로로 `netgen-env/Scripts/python.exe
 
 기본값 `--netgen-sizing auto`는 기본 Netgen에서 경계 겹침이나 면 생성 오류로 종료하면 남은 시간에 기존 CAD 메셔의 곡선 분할 보정을 한 번 적용합니다. `stock`은 기본 설정만 재현하며, `trim`은 첫 시도부터 보정합니다. 시간 초과나 프로세스 충돌은 별도로 기록합니다. 시도별 원문은 출력 폴더의 `netgen-stock.log`와 `netgen-trim.log`에 남습니다. `report.json`의 `last_reported_face`는 마지막으로 출력한 면이며, 명시적인 면 오류는 `surface_error_faces`에서 확인합니다. 이 번호들은 Netgen 로그의 1부터 시작하는 면 번호입니다.
 
+초기 Tet가 완성됐지만 SICN 0.08을 넘지 못하면 `auto`는 경계 삼각형의 품질 상한도 계산합니다. 같은 방향으로 접하는 원 CAD 곡선 때문에 현재 삼각형으로는 하한을 달성할 수 없는 경우, 사용자 크기 이내에서 해당 곡선의 호 길이 간격을 탐색하고 한 번 재생성합니다. CAD 자체는 수정하지 않습니다. 새 메시가 이전 것보다 좋아야 선택하며 이후 전체 혼합 메시 검사를 그대로 통과해야 합니다. 이 재시도도 같은 `--seed-timeout` 예산을 사용합니다. 전역 재분할, 64개를 넘는 불량 경계, 잠긴 공유 곡선의 변경은 이 국부 방식의 범위가 아닙니다.
+
+진단과 실제 변경 곡선·간격·표본 현 오차는 `seed-tangent.plan.json`과 `report.json`의 `retry_plan`에 남습니다. 보고서의 `selected_seed_policy`가 선택된 결과입니다. `stock`·`trim` 명시 실행에는 이 자동 품질 재시도가 없습니다. 곡선 호 길이 적분에 SciPy를 쓰므로 별도 Netgen 환경에도 위 설치 명령의 SciPy가 필요합니다. [V6 실제 자동 재시도·독립 검산과 산업 CAD 비교](mesher-evidence/2026-12-07/README.md)
+
 원래 Tet4의 세 축소 복사본이 자식 요소에 남으므로, 원 Tet의 SICN이 품질 하한에 미달하면 이 분할로는 회복할 수 없습니다. `seed_quality`에는 최솟값, 기준 미달 부모 수, 최악 요소의 번호와 중심 좌표(mm)를 저장합니다. 명백한 미달이면 10배 요소를 할당하기 전에 종료합니다. 예전과 같이 탈락 모델까지 실제로 분할·저장·재열기 검사하려면 `--audit-rejected-seed`를 지정하십시오. 경계값 근처에서는 재열기 결과로 판정합니다.
 
 합격하면 `mesh.msh`(Gmsh 4.1 binary)와 `report.json`이 생깁니다. 품질 또는 위상 검사에 탈락하면 최종 혼합 MSH를 게시하지 않고 종료 코드 1을 반환합니다. 완료한 초기 Tet, 원 CAD 사본과 진단 로그는 보존합니다. MSH에서 솔버의 재료·경계 조건과 요소 카드를 구성하는 단계는 별도입니다.
 
 ### 중단 뒤 초기 Tet부터 이어가기
 
-Netgen이 초기 사면체를 완성하면 `seed-stock.npz` 또는 `seed-trim.npz`를 결과 폴더에 보존합니다. 이후 분할·품질 검사에서 탈락해도 초기 Tet와 로그는 지우지 않습니다. `report.json`의 `seed_checkpoint`가 실제 완료 파일 이름이며 `source_cad`는 함께 저장한 원 CAD입니다. 보고서는 단계마다 원자적으로 갱신하고, 초기 Tet도 전체 기록이 끝난 뒤에만 최종 이름으로 바꿉니다. `stage`가 `seed_running`이면 초기 Tet 생성 자체는 끝나지 않았을 수 있습니다.
+Netgen이 초기 사면체를 완성하면 `seed-stock.npz`, `seed-trim.npz` 또는 `seed-tangent.npz`를 결과 폴더에 보존합니다. 이후 분할·품질 검사에서 탈락해도 초기 Tet와 로그는 지우지 않습니다. `report.json`의 `seed_checkpoint`가 실제 완료 파일 이름이며 `source_cad`는 함께 저장한 원 CAD입니다. 보고서는 단계마다 원자적으로 갱신하고, 초기 Tet도 전체 기록이 끝난 뒤에만 최종 이름으로 바꿉니다. `stage`가 `seed_running`이면 초기 Tet 생성 자체는 끝나지 않았을 수 있습니다.
 
 폴더를 옮긴 뒤에도 같은 초기 Tet에서 새 결과를 만들 수 있습니다. 아래 입력 파일 이름은 이전 보고서의 `seed_checkpoint`에 맞춥니다.
 

@@ -146,13 +146,16 @@ def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="aut
     policies = ("stock", "trim") if sizing == "auto" else (sizing,)
     attempts = report["seed_attempts"] = []
     start = monotonic()
-    for policy in policies:
+
+    def generate(policy, *, feature_sizing=False, repair_seed=None):
         seed = output / f"seed-{policy}.npz"
         log = output / f"netgen-{policy}.log"
         command = [str(python or sys.executable), "-u", "-X", "faulthandler", "-m",
                    "caelab_prep.adapters.pyramid_free_netgen", str(source), str(seed), str(size)]
-        if policy == "trim":
+        if feature_sizing:
             command.append("--feature-sizing")
+        if repair_seed is not None:
+            command.extend(("--repair-seed", str(repair_seed)))
         attempt_start = monotonic()
         remaining = None if timeout is None else timeout - (attempt_start - start)
         if remaining is not None and remaining <= 0:
@@ -169,23 +172,74 @@ def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="aut
         report["seed_seconds"] = round(monotonic() - start, 3)
         attempt = dict(sizing=policy, log=log.name, seconds=round(monotonic() - attempt_start, 3),
                        exit_code=code, timed_out=code is None, **summarize_netgen_log(log))
+        plan = seed.with_suffix(".plan.json")
+        if plan.is_file():
+            attempt["retry_plan"] = json.loads(plan.read_text(encoding="utf8"))
         attempts.append(attempt)
         save_report(output, report)
-        if code is None:
-            raise ValueError(f"Netgen seed exceeded {timeout:g} s (see {log.name})")
         if code == 0 and seed.is_file():
-            with np.load(seed, allow_pickle=False) as data:
-                report["netgen"] = str(data["netgen_version"])
-            report.update(stage="seed_saved", seed_checkpoint=seed.name,
-                          seed_checkpoint_sha256=sha256(seed.read_bytes()).hexdigest())
-            save_report(output, report)
-            return checkpoint_seed(seed)
+            return seed, attempt
         if code == 0:
             raise ValueError(f"Netgen worker returned without a Tet4 seed (see {log.name})")
+        return None, attempt
+
+    def select(seed, attempt):
+        with np.load(seed, allow_pickle=False) as data:
+            report["netgen"] = str(data["netgen_version"])
+        report.update(stage="seed_saved", seed_checkpoint=seed.name,
+                      selected_seed_policy=attempt["sizing"],
+                      seed_checkpoint_sha256=sha256(seed.read_bytes()).hexdigest())
+        save_report(output, report)
+
+    for policy in policies:
+        seed, attempt = generate(policy, feature_sizing=policy == "trim")
+        code = attempt["exit_code"]
+        if seed is not None:
+            select(seed, attempt)
+            exact = checkpoint_seed(seed)
+            quality = attempt["quality"] = inherited_tet_quality(gmsh.model)
+            save_report(output, report)
+            break
+        if code is None:
+            raise ValueError(f"Netgen seed exceeded {timeout:g} s (see {attempt['log']})")
         if code <= 0 or not (attempt["surface_error_faces"] or
                              "boundary mesh is overlapping" in attempt["kernel_message"]):
             break
-    raise ValueError(f"Netgen seed failed (exit {code}): {attempt['kernel_message']} (see {log.name})")
+    if seed is None:
+        raise ValueError(f"Netgen seed failed (exit {code}): {attempt['kernel_message']} (see {attempt['log']})")
+
+    # The existing Tet facets can make the SICN floor mathematically
+    # unreachable. Auto sizing gets one diagnosis-driven original-CAD retry,
+    # inside the same total seed budget, before allocating ten child cells.
+    if sizing == "auto" and quality["min_abs_sicn"] < MIN_TET_SICN - 1e-10:
+        if timeout is not None and monotonic() - start >= timeout:
+            report["quality_retry_skipped"] = "Shared seed time budget exhausted"
+        else:
+            candidate, retry = generate("tangent", feature_sizing=policy == "trim", repair_seed=seed)
+            if candidate is not None:
+                original_model = gmsh.model.getCurrent()
+                gmsh.model.add("tangent-seed")
+                try:
+                    new_exact = checkpoint_seed(candidate)
+                    new_quality = retry["quality"] = inherited_tet_quality(gmsh.model)
+                    if new_quality["min_abs_sicn"] > quality["min_abs_sicn"]:
+                        gmsh.model.setCurrent(original_model)
+                        gmsh.model.remove()
+                        gmsh.model.setCurrent("tangent-seed")
+                        exact, seed, attempt = new_exact, candidate, retry
+                        retry["selected"] = True
+                    else:
+                        gmsh.model.remove()
+                        gmsh.model.setCurrent(original_model)
+                        retry["selected"] = False
+                except Exception:
+                    # A malformed retry cannot discard the completed first
+                    # seed. Preserve it for a subsequent diagnostic/restart.
+                    gmsh.model.remove()
+                    gmsh.model.setCurrent(original_model)
+                    raise
+            select(seed, attempt)
+    return exact
 
 
 def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python=None,
@@ -217,14 +271,21 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
         saved_source = output / ("source" + source.suffix.lower())
         shutil.copyfile(source, saved_source)
         report["source_cad"] = saved_source.name
+        # Both native readers use the archived bytes, so a caller changing the
+        # original path cannot silently change a retry's geometry.
+        source = saved_source
     elif reference_cad is not None:
         saved_source = output / ("source" + reference_cad.suffix.lower())
         shutil.copyfile(reference_cad, saved_source)
         report["source_cad"] = saved_source.name
+        reference_cad = saved_source
     if source.suffix.lower() == ".npz":
         saved_seed = output / "seed-input.npz"
         shutil.copyfile(source, saved_seed)
-        report.update(seed_checkpoint=saved_seed.name, seed_checkpoint_sha256=report["sha256"])
+        source = saved_seed
+        report.update(seed_checkpoint=saved_seed.name,
+                      seed_checkpoint_sha256=sha256(saved_seed.read_bytes()).hexdigest())
+    report["sha256"] = sha256(source.read_bytes()).hexdigest()
     save_report(output, report)
     gmsh.initialize(readConfigFiles=False, interruptible=False)
     try:
@@ -317,7 +378,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--seed-timeout", type=float, help="Seconds allowed for the Netgen seed worker")
     parser.add_argument("--netgen-sizing", choices=("auto", "stock", "trim"), default="auto",
-                        help="Auto retries a reported surface failure with trim sizing within the same budget")
+                        help="Auto retries surface failures and diagnosed tangent-trim quality obstructions within one budget")
     parser.add_argument("--audit-rejected-seed", action="store_true",
                         help="Subdivide and audit even when parent Tet4 SICN already precludes acceptance")
     args = parser.parse_args()

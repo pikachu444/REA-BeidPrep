@@ -1,8 +1,8 @@
 # Hex 메시 다음 세션 인계
 
-피라미드를 지원하지 않는 솔버용 경로는 원 CAD의 Netgen Tet4 생성과 공통 세분화로 재개할 수 있다. **12월 3~4일 완료 기록 기준 원 CAD 5/10종 합격이며 크랭크케이스는 곡선 분할 보정으로 해결됐다.** 남은 V6 엔진 블록·브러시는 초기 Tet 품질, 덕트·흡입 마운트는 표면 생성과 경계 겹침을 수정한다. 먼지통은 기본 30분 및 곡선 보정 60분 계산 기록이 있지만 최종 품질을 확인한 메시가 없다. [원 CAD별 최신 결과·재현 명령·장시간 시험](mesher-evidence/2026-12-03/pyramid-free/README.md#seed-diagnosis)
+피라미드를 지원하지 않는 솔버용 경로는 원 CAD의 Netgen Tet4 생성과 공통 세분화로 재개할 수 있다. **12월 7일 V6 엔진 블록의 자동 접선 분할 재시도가 합격해 원 CAD 누적 6/10종이다.** 초기 Tet·CAD·단계 보고서를 보존하며, 옮긴 폴더와 새 프로세스에서도 재개한다. 브러시 품질, 덕트 국부 경계, 흡입 마운트 CAD 수리, 먼지통의 완료 시간·메모리는 남는다. [새 그림·원값·재현](mesher-evidence/2026-12-07/README.md) · [이전 10종 장시간 기록](mesher-evidence/2026-12-03/pyramid-free/README.md#seed-diagnosis)
 
-12월 7일 작업을 재개했다. 현재 코드·원 CAD·저장 결과를 대조한 뒤 CAD 표면과 초기 Tet의 품질을 먼저 개선한다. 이전 실행의 성공 수를 새 실험 결과로 바꾸지 않으며, 새 결과는 실행 조건·생성 파일·품질·형상 보존 검사와 함께 추가한다.
+HexMe 미통과 산업형 9종의 별도 피라미드 없는 경로는 같은 크기에서 S5·브래킷, 더 작은 목표 크기로 스크류가 통과했다. 아래 Cartesian/HXT 54/63과 합산하지 않는다. [원저자 입력·알고리즘 재현 지도](research/adaptive-hex/industrial-reproduction.md)와 새 실행 결과를 함께 읽고 남은 형상을 진행한다.
 
 **현재 재개 지점은 산업형 9종과 별도 실무 CAD 10종이다.** 원 CAD의 혼합 메시는 기본형 17/17, 난형 15/15, 산업형 22/31까지 통과했다. M8·S6·S26은 이번에 실제 메시와 원 CAD 곡선·면 대응까지 확인했다. [현재 63종 표](mesher-evidence/2026-12-02/cavity-repair/models.md) · [단면·실무 10종·재측정](mesher-evidence/2026-12-02/cavity-repair/README.md) · [출처와 구현](research/adaptive-hex/cavity-repair.md) · [코드·검증 PR #8](https://github.com/pikachu444/REA-BeidPrep/pull/8)
 
@@ -13,7 +13,7 @@
 3. **무익한 재시도의 시간.** 외부 10종 중 일곱 모델은 박판 재시도에서 worker 제한에 도달했다. 앞선 시도가 남긴 격자 여유·연결 성분·불량 면 정보를 이용해 완료 가능성이 있는 작업에 시간을 배분한다. CPU/시간 한도·품질 하한·순수 Tet 대체 정책을 기록하고 모든 63+10 형상의 전후 수치를 남긴다.
 4. **순수 Hex와 해석.** 공식 uniform Tet 중 남은 8종은 아래 기준 기록의 메모리·정밀도 원인을 다룬다. 공식 curvature 및 box 입력을 포함한 전체 189개 태그의 점·곡선·면 검증과 실제 하중의 해석 응답은 별도 후속 과제다.
 
-재현은 아래 고정 버전의 HexMe 워크플로와 Gmsh 4.15.2에서 수행한다. 저장소 최상위에서 다음 명령을 실행한다. CAD 경로와 출력 경로는 사용자의 checkout에 맞게 지정한다. 추적된 구버전 제품은 7b0a80d, 새 제품 코드는 746e6c3이다. HXT 결과는 실행에 따라 달라질 수 있어 새 실행의 후보별 수치도 보존한다.
+아래는 **12월2일 당시** 고정 버전의 HexMe 워크플로와 Gmsh4.15.2 재현명령이다. CAD 경로와 출력경로는사용자의checkout에맞게지정한다. 당시비교한구버전제품은7b0a80d, 개선제품은746e6c3이며12월7일코드기준이아니다. HXT결과는실행에따라달라질수있어새실행의후보별수치도보존한다.
 
 ~~~bash
 PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/reconstruction/benchmark_hexme_portfolio.py /path/to/hex-me-if-you-can /path/to/results --jobs 4 --timeout 120

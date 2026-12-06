@@ -1,0 +1,339 @@
+{
+  "input": "008-v6_engine_block.step",
+  "sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+  "gmsh": "4.15.2",
+  "method": "ordered-simplex-thirding",
+  "seed": "Netgen OCC",
+  "stage": "complete",
+  "source_cad": "source.step",
+  "netgen_size_mm": 12.5,
+  "seed_attempts": [
+    {
+      "sizing": "stock",
+      "log": "netgen-stock.log",
+      "seconds": 23.754,
+      "exit_code": 0,
+      "timed_out": false,
+      "last_reported_face": {
+        "number": 380,
+        "total": 380,
+        "projection": "plane space projection"
+      },
+      "surface_error_faces": [],
+      "kernel_message": "ImproveMesh",
+      "quality": {
+        "count": 155435,
+        "min_abs_sicn": 0.0535009282376436,
+        "below_sicn_floor": 5,
+        "worst_element_tag": 158328,
+        "worst_centroid_mm": [
+          209.50141684775753,
+          90.76261133853743,
+          -84.27690273877901
+        ]
+      }
+    },
+    {
+      "sizing": "tangent",
+      "log": "netgen-tangent.log",
+      "seconds": 23.892,
+      "exit_code": 0,
+      "timed_out": false,
+      "last_reported_face": {
+        "number": 380,
+        "total": 380,
+        "projection": "plane space projection"
+      },
+      "surface_error_faces": [],
+      "kernel_message": "ImproveMesh",
+      "retry_plan": {
+        "minimum_sicn": 0.08,
+        "deficient_facets": 4,
+        "minimum_fixed_facet_bound": 0.06272285120685266,
+        "face_ids": [
+          39
+        ],
+        "edge_ids": [
+          167,
+          168,
+          174,
+          175
+        ],
+        "facets": [
+          {
+            "index": 15828,
+            "face_id": 39,
+            "nodes": [
+              161,
+              3338,
+              3077
+            ],
+            "sicn_upper_bound": 0.07068759709511564
+          },
+          {
+            "index": 15829,
+            "face_id": 39,
+            "nodes": [
+              3077,
+              3338,
+              3337
+            ],
+            "sicn_upper_bound": 0.07102286546192839
+          },
+          {
+            "index": 15830,
+            "face_id": 39,
+            "nodes": [
+              161,
+              3034,
+              3313
+            ],
+            "sicn_upper_bound": 0.06733674420134211
+          },
+          {
+            "index": 15831,
+            "face_id": 39,
+            "nodes": [
+              3034,
+              3314,
+              3313
+            ],
+            "sicn_upper_bound": 0.06272285120685266
+          }
+        ],
+        "reason": "A tangent trim retry is available; complete mesh audit is required",
+        "eligible": true,
+        "partitions": {
+          "167": [
+            0.09090909090909091,
+            0.1818181818181818,
+            0.2727272727272727,
+            0.36363636363636365,
+            0.45454545454545453,
+            0.5454545454545454,
+            0.6363636363636364,
+            0.7272727272727273,
+            0.8181818181818182,
+            0.9090909090909091
+          ],
+          "168": [
+            0.125,
+            0.25,
+            0.375,
+            0.5,
+            0.625,
+            0.75,
+            0.875
+          ],
+          "174": [
+            0.09090909090909091,
+            0.18181818181818182,
+            0.2727272727272727,
+            0.36363636363636365,
+            0.4545454545454546,
+            0.5454545454545454,
+            0.6363636363636364,
+            0.7272727272727273,
+            0.8181818181818182,
+            0.9090909090909092
+          ],
+          "175": [
+            0.09090909090909091,
+            0.18181818181818182,
+            0.2727272727272727,
+            0.36363636363636365,
+            0.45454545454545453,
+            0.5454545454545454,
+            0.6363636363636364,
+            0.7272727272727273,
+            0.8181818181818182,
+            0.9090909090909091
+          ]
+        },
+        "junctions": [
+          {
+            "edge_ids": [
+              167,
+              174
+            ],
+            "point": [
+              209.55000000000004,
+              87.15499999999982,
+              -87.15500000000029
+            ],
+            "from_start": [
+              true,
+              true
+            ],
+            "cosine": 1.0
+          },
+          {
+            "edge_ids": [
+              168,
+              175
+            ],
+            "point": [
+              209.55000000000004,
+              87.15499999999982,
+              -87.15500000000029
+            ],
+            "from_start": [
+              false,
+              false
+            ],
+            "cosine": 1.0
+          }
+        ],
+        "source_boundary_changed": true,
+        "cad_geometry_modified": false,
+        "parameter_backend": "arc_length_quadrature",
+        "user_maximum_size": 12.5,
+        "native_curvature_partition_preserved": false,
+        "spacing_search": [
+          {
+            "spacing": 3.5592087178374383,
+            "predicted_min_facet_sicn": 0.06863854277213842
+          },
+          {
+            "spacing": 3.9519960593465915,
+            "predicted_min_facet_sicn": 0.07641507381760536
+          },
+          {
+            "spacing": 4.388130646797413,
+            "predicted_min_facet_sicn": 0.08602824528266617
+          },
+          {
+            "spacing": 4.872396197820691,
+            "predicted_min_facet_sicn": 0.09397605540823854
+          },
+          {
+            "spacing": 5.410104351807267,
+            "predicted_min_facet_sicn": 0.10350916600025646
+          },
+          {
+            "spacing": 6.0071529303252005,
+            "predicted_min_facet_sicn": 0.11521855802575873
+          },
+          {
+            "spacing": 6.6700906270430815,
+            "predicted_min_facet_sicn": 0.129858175241228
+          },
+          {
+            "spacing": 7.40618883670729,
+            "predicted_min_facet_sicn": 0.13871526797194153
+          },
+          {
+            "spacing": 8.223521411025256,
+            "predicted_min_facet_sicn": 0.14861228650242847
+          },
+          {
+            "spacing": 9.131053216252688,
+            "predicted_min_facet_sicn": 0.1732470700063599
+          }
+        ],
+        "predicted_min_facet_sicn": 0.1732470700063599,
+        "requested_spacing": 9.131053216252688,
+        "original_edge_lengths": {
+          "167": 92.5394266637734,
+          "168": 71.67959551383088,
+          "174": 99.74556675147599,
+          "175": 99.74556675147599
+        },
+        "predicted_margin_met": true,
+        "sampled_curve_chord_error": {
+          "167": 1.4210854715202004e-14,
+          "168": 7.105427357601002e-15,
+          "174": 0.1617907222489182,
+          "175": 0.16179072224893182
+        },
+        "maximum_chord": {
+          "167": 8.412675151252138,
+          "168": 8.959949439228863,
+          "174": 9.06007626630258,
+          "175": 9.060076266302548
+        }
+      },
+      "quality": {
+        "count": 154890,
+        "min_abs_sicn": 0.13129398066014583,
+        "below_sicn_floor": 0,
+        "worst_element_tag": 187163,
+        "worst_centroid_mm": [
+          209.28458880070488,
+          80.79130666247875,
+          -96.05330717962188
+        ]
+      },
+      "selected": true
+    }
+  ],
+  "active_seed_policy": "tangent",
+  "seed_seconds": 48.113,
+  "netgen": "6.2.2608",
+  "seed_checkpoint": "seed-tangent.npz",
+  "selected_seed_policy": "tangent",
+  "seed_checkpoint_sha256": "37affac6bd7bd0dfb24b16c2e3ea01e6324b4a303b70353dfe7e547a9c424ad3",
+  "reference_cad": {
+    "input": "source.step",
+    "sha256": "173cfc555d6e339d86a77d177b21d60f77576bd0aed0d0ab06953278a7ca32ed",
+    "volume": 14466414.083098283,
+    "faces": 380
+  },
+  "checkpoint_cad_volume": 14466411.598061569,
+  "seed_tets": 154890,
+  "seed_quality": {
+    "count": 154890,
+    "min_abs_sicn": 0.13129398066014583,
+    "below_sicn_floor": 0,
+    "worst_element_tag": 187163,
+    "worst_centroid_mm": [
+      209.28458880070488,
+      80.79130666247875,
+      -96.05330717962188
+    ]
+  },
+  "vertex_order": "source",
+  "accepted": true,
+  "failed": [],
+  "quality": {
+    "tet4": {
+      "count": 464670,
+      "corner_sj": 0.03843249107086998,
+      "minSJ": 0.9999999999999999,
+      "minSICN": 0.13129398066012662,
+      "minDetJac": 0.12801808495695066,
+      "volume": 1609224.6047975915
+    },
+    "hex8": {
+      "count": 154890,
+      "corner_sj": 0.07075141732251257,
+      "minSJ": 0.9999999999995511,
+      "minSICN": 0.10033111802772088,
+      "minDetJac": 0.01600226061961553,
+      "volume": 3218449.20959518
+    },
+    "wedge6": {
+      "count": 929340,
+      "corner_sj": 0.036643533556911176,
+      "minSJ": 0.9999999999997442,
+      "minSICN": 0.10341165297114124,
+      "minDetJac": 0.06400904247847342,
+      "volume": 9655347.628785508
+    }
+  },
+  "topology": {
+    "exterior_3": 182568,
+    "interior_3": 1767396,
+    "wedge6_tet4": 948912,
+    "exterior_4": 182568,
+    "interior_4": 1767396,
+    "hex8_wedge6": 819728
+  },
+  "cad_faces": 380,
+  "meshed_cad_curves": 942,
+  "cad_volume": 14466414.083098283,
+  "relative_volume_error": 0.001147994242705952,
+  "hex_volume_fraction": 0.2222222222222227,
+  "relative_checkpoint_volume_error": 0.0011481662196681786,
+  "seconds": 84.094
+}
