@@ -1,0 +1,37 @@
+{
+  "tetrahedra": 755856,
+  "positive_tets": 755856,
+  "zero_or_negative_tets": 0,
+  "minimum_unit_corner_SJ": 0.013435958254104548,
+  "minimum_SICN": 0.060362830269968255,
+  "below_corner_floor": 6,
+  "below_SICN_floor": 5,
+  "below_either_floor": 6,
+  "topology": {
+    "exterior_3": 250586,
+    "interior_3": 1386419,
+    "wedge6_tet4": 0,
+    "exterior_4": 0,
+    "interior_4": 0,
+    "hex8_wedge6": 0
+  },
+  "face_connected_components": 1,
+  "linear_mesh_volume_mm3": 8371.054903797436,
+  "CAD_volume_mm3": 8381.324212169491,
+  "relative_volume_error": 0.0012252608432858914,
+  "surface": {
+    "oriented_cad_skin_sha256": "b85a6a53c309d3f022ad7db3784ac6f6cc4fec2b68446c8f78aa42fb43a42457",
+    "boundary_coordinates_sha256": "ab7eb592d5de0f3251c827808f8bcdad16065662db5446ad89141c9ffd2e092b",
+    "boundary_nodes": 125287,
+    "triangles": 250586,
+    "lines": 8215,
+    "minimum_fixed_facet_bound": 0.08409027497672518,
+    "below_floor": 0,
+    "bad": [],
+    "faces_with_triangles": 115,
+    "curves_with_lines": 336
+  },
+  "accepted": false,
+  "seconds": 4.696986325000125,
+  "maxrss_kib": 423744
+}

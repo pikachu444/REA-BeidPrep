@@ -40,7 +40,31 @@ def summarize_netgen_log(path):
                 kernel_message=reason or last_line)
 
 
-def write_seed(source, destination, size, *, feature_sizing=False, repair_seed=None):
+def _save_seed(destination, arrays):
+    """Publish the complete archive; interrupted writes keep their pending name."""
+    pending = destination.with_name(destination.name + ".pending")
+    try:
+        with pending.open("xb") as stream:
+            np.savez_compressed(stream, **arrays)
+            stream.flush()
+            os.fsync(stream.fileno())
+        pending.replace(destination)
+    finally:
+        pending.unlink(missing_ok=True)
+
+
+def _save_plan(destination, plan):
+    path = destination.with_suffix(".plan.json")
+    pending = path.with_suffix(".json.pending")
+    with pending.open("x", encoding="utf8") as stream:
+        json.dump(plan, stream, indent=2, allow_nan=False)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    pending.replace(path)
+
+
+def write_seed(source, destination, size, *, feature_sizing=False, repair_seed=None, repair_kind="tangent"):
     import netgen
     from netgen.meshing import SetMessageImportance
     from pyngcore import SetNumThreads
@@ -49,11 +73,31 @@ def write_seed(source, destination, size, *, feature_sizing=False, repair_seed=N
         raise ValueError("Netgen target size must be finite and positive (mm)")
     if destination.exists():
         raise FileExistsError(destination)
+    if repair_kind not in {"tangent", "cavity"} or (repair_kind == "cavity" and repair_seed is None):
+        raise ValueError("A cavity retry requires a completed seed")
     source_sha256 = sha256(source.read_bytes()).hexdigest()
     if repair_seed is not None:
         with np.load(repair_seed, allow_pickle=False) as original:
             if "source_sha256" not in original or str(original["source_sha256"]) != source_sha256:
                 raise ValueError("Retry requires a Tet seed from these exact original CAD bytes")
+    if repair_kind == "cavity":
+        from ..reconstruction.tet_topology_repair import repair_three_to_two
+
+        with np.load(repair_seed, allow_pickle=False) as original:
+            arrays = {key: original[key] for key in original}
+        old = arrays["tetrahedra"]
+        if (arrays["cad_body_volumes"].shape != (1,) or arrays["body_ids"].shape != (len(old),)
+                or np.any(arrays["body_ids"] != 0)):
+            raise ValueError("Cavity retry requires one complete original CAD body")
+        cells, plan = repair_three_to_two(arrays["points"], old, arrays["triangles"])
+        _save_plan(destination, plan)
+        if np.array_equal(cells, old):
+            raise ValueError("No improving fixed-boundary three-to-two cavity was found")
+        arrays.update(tetrahedra=cells, body_ids=np.zeros(len(cells), dtype=arrays["body_ids"].dtype),
+                      seed_retry_plan=np.asarray(json.dumps(plan, allow_nan=False)))
+        _save_seed(destination, arrays)
+        print("Published a boundary-preserving three-to-two Tet seed retry", flush=True)
+        return
     SetNumThreads(1)
     SetMessageImportance(4)
     print("Reading CAD topology", flush=True)
@@ -69,14 +113,7 @@ def write_seed(source, destination, size, *, feature_sizing=False, repair_seed=N
         with np.load(repair_seed, allow_pickle=False) as original:
             retry_plan = plan_tangent_edge_retry(topology, original, size)
         # Keep the diagnosis even when there is no eligible local retry.
-        plan_path = destination.with_suffix(".plan.json")
-        pending = plan_path.with_suffix(".json.pending")
-        with pending.open("x", encoding="utf8") as stream:
-            json.dump(retry_plan, stream, indent=2, allow_nan=False)
-            stream.write("\n")
-            stream.flush()
-            os.fsync(stream.fileno())
-        pending.replace(plan_path)
+        _save_plan(destination, retry_plan)
         print(retry_plan["reason"], flush=True)
         apply_edge_retry_plan(topology, retry_plan)
     print("Generating Netgen mesh", flush=True)
@@ -98,15 +135,7 @@ def write_seed(source, destination, size, *, feature_sizing=False, repair_seed=N
         arrays["seed_retry_plan"] = np.asarray(json.dumps(retry_plan, allow_nan=False))
     # A finished Tet seed is an expensive reusable result, even if the later
     # mixed-element audit rejects it. Publish only a complete archive.
-    pending = destination.with_name(destination.name + ".pending")
-    try:
-        with pending.open("xb") as stream:
-            np.savez_compressed(stream, **arrays)
-            stream.flush()
-            os.fsync(stream.fileno())
-        pending.replace(destination)
-    finally:
-        pending.unlink(missing_ok=True)
+    _save_seed(destination, arrays)
 
 
 if __name__ == "__main__":
@@ -116,7 +145,8 @@ if __name__ == "__main__":
     parser.add_argument("size", type=float)
     parser.add_argument("--feature-sizing", action="store_true")
     parser.add_argument("--repair-seed", type=Path,
-                        help="Diagnose a completed seed from the same CAD and retry tangent trim intervals")
+                        help="Repair a completed seed from the same CAD using the selected bounded method")
+    parser.add_argument("--repair-kind", choices=("tangent", "cavity"), default="tangent")
     args = parser.parse_args()
     write_seed(args.source, args.destination, args.size, feature_sizing=args.feature_sizing,
-               repair_seed=args.repair_seed)
+               repair_seed=args.repair_seed, repair_kind=args.repair_kind)

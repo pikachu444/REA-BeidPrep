@@ -1,0 +1,62 @@
+{
+  "operation": "Read-only reopening of three stored accepted HexMe mixed meshes",
+  "mesh_generation_performed": false,
+  "current_face_incidence_sha256": "2dcf3ba361350dcac7b7a2fd54f25ad71e1ddde4e8d4a9566af3ffe5a33725aa",
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "i12o_s5",
+      "evidence": "i12o_s5.json",
+      "source_cad_sha256": "826da53e3af7eb79badd4490060e71b03adc8d59438a47bcd60e7ae5b5b7139e",
+      "mesh_sha256": "bc2a19aa38229b8f988af3f16fdc6cbc7b524ddc69100e3e0e50ad68cd8de595",
+      "mesh_unchanged": true,
+      "quality_and_topology_exactly_match_original_report": true,
+      "outward_skin_and_oppositely_oriented_internal_facets": true,
+      "cad_faces": 45,
+      "meshed_cad_curves": 132,
+      "volume_cells": 45730,
+      "minimum_corner_sj": 0.05623106198837262,
+      "minimum_tet_sicn": 0.2632369775094274,
+      "relative_volume_error": 0.004776736611526555,
+      "seconds": 0.5860136109999985,
+      "maxrss_kib": 97136,
+      "checkpoint_source_hash_present": false
+    },
+    {
+      "case": "i29o_bracket",
+      "evidence": "i29o_bracket.json",
+      "source_cad_sha256": "f5a555d9882c1f4dd5d61a97c6aeaa668f09734b4758257ac727f19eb342274e",
+      "mesh_sha256": "645d1b6f4ff1c541834dd4f122c91153d99c65acb0291cdce1bba6875e26c45f",
+      "mesh_unchanged": true,
+      "quality_and_topology_exactly_match_original_report": true,
+      "outward_skin_and_oppositely_oriented_internal_facets": true,
+      "cad_faces": 374,
+      "meshed_cad_curves": 958,
+      "volume_cells": 2839840,
+      "minimum_corner_sj": 0.03019091540945107,
+      "minimum_tet_sicn": 0.08200380227518121,
+      "relative_volume_error": 0.0007003335922806109,
+      "seconds": 37.99085360400022,
+      "maxrss_kib": 1068476,
+      "checkpoint_source_hash_present": false
+    },
+    {
+      "case": "i30o_9858_screw",
+      "evidence": "i30o_9858_screw.json",
+      "source_cad_sha256": "51696bdb0827d41158ac68ec9ee9c2b0522484078d6d244f7266ff978c28a147",
+      "mesh_sha256": "b7e42c472d592a6aa01bb415aa207e6fc4f7ff8bcfe2961710c4e8fd7dec96be",
+      "mesh_unchanged": true,
+      "quality_and_topology_exactly_match_original_report": true,
+      "outward_skin_and_oppositely_oriented_internal_facets": true,
+      "cad_faces": 16,
+      "meshed_cad_curves": 90,
+      "volume_cells": 30530,
+      "minimum_corner_sj": 0.043593619943101986,
+      "minimum_tet_sicn": 0.12198954506070082,
+      "relative_volume_error": 0.02188351440428493,
+      "seconds": 0.3617795899999692,
+      "maxrss_kib": 93048,
+      "checkpoint_source_hash_present": true
+    }
+  ]
+}

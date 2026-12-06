@@ -1,0 +1,29 @@
+{
+  "source_sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+  "surface_mesh_sha256": "a6242e23ce9877c9d8f6ca923206266b000cbd4e389cf147ba0c9169af0dabc7",
+  "operation": "Original CAD import and saved MSH read-only; no mesh generation",
+  "success": true,
+  "original_entity_counts": {
+    "0": 225,
+    "1": 336,
+    "2": 115,
+    "3": 1
+  },
+  "identical_saved_entity_ids": true,
+  "identical_signed_cad_face_curve_incidence": true,
+  "original_cad_vertex_nodes": 225,
+  "maximum_cad_vertex_displacement_mm": 0.0,
+  "all_original_faces_nonempty": true,
+  "all_original_curves_nonempty": true,
+  "all_curve_chains_keep_original_cad_endpoints": true,
+  "all_curve_lines_shared_by_each_original_adjacent_face": true,
+  "no_extra_boundary_lines_inside_cad_faces": true,
+  "triangular_surface_elements": 250586,
+  "curve_line_elements": 8215,
+  "maximum_curve_node_distance_to_original_curve_mm": 0.004038007814521247,
+  "worst_curve_tag": 223,
+  "source_files_unchanged": true,
+  "scope": "CAD entity/vertex/curve ownership and pointwise curve membership; does not certify full surface approximation or Tet quality",
+  "seconds": 1.2033096899999691,
+  "maxrss_kib": 206800
+}

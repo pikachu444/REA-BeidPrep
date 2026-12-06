@@ -1,0 +1,68 @@
+{
+  "success": true,
+  "operation": "Independent raw-array reproduction and audit of recorded cavity proposals; no meshing",
+  "seed_sha256": "88a364def16e0ce83118a58a0d47ae048c644e839fc48e5cee4708a21f6349be",
+  "cad_sha256": "3abf099030d5d243c7546b859e904a0a68b7aab3a65baea36e8241847c3cc06b",
+  "proposals_sha256": "6c964bd7d19d2be5bb258ba5ac4d7bbffab3ce910ce3633ea469284e3fb5b4b2",
+  "before": {
+    "tetrahedra": 83156,
+    "minimum_positive_determinant": 2.0136423786868077e-05,
+    "minimum_corner_sj": 0.03342118350505035,
+    "minimum_sicn": 0.05635494972695181,
+    "below_sicn_008": 3,
+    "positive_volume_sum": 111002.07446216542
+  },
+  "after": {
+    "tetrahedra": 83153,
+    "minimum_positive_determinant": 2.0136423786868077e-05,
+    "minimum_corner_sj": 0.04925690471960852,
+    "minimum_sicn": 0.1192618672363163,
+    "below_sicn_008": 0,
+    "positive_volume_sum": 111002.07446216542
+  },
+  "cavities": [
+    {
+      "removed_internal_edge": [
+        191,
+        443
+      ],
+      "oriented_boundary_faces": 6,
+      "old_volume": 0.052349607265166374,
+      "new_volume": 0.052349607265166374,
+      "maximum_vertex_displacement": 0.0
+    },
+    {
+      "removed_internal_edge": [
+        262,
+        713
+      ],
+      "oriented_boundary_faces": 6,
+      "old_volume": 0.053870270265518445,
+      "new_volume": 0.05387027026551844,
+      "maximum_vertex_displacement": 0.0
+    },
+    {
+      "removed_internal_edge": [
+        261,
+        714
+      ],
+      "oriented_boundary_faces": 6,
+      "old_volume": 0.051395237738152834,
+      "new_volume": 0.05139523773815285,
+      "maximum_vertex_displacement": 0.0
+    }
+  ],
+  "global_oriented_skin_unchanged": true,
+  "all_internal_facets_oppositely_oriented": true,
+  "internal_facets_before": 159078,
+  "internal_facets_after": 159072,
+  "external_triangles": 14468,
+  "cad_face_groups": 112,
+  "cad_curve_groups": 280,
+  "points_and_boundary_ownership_arrays_unchanged": true,
+  "retained_volume_cells_unchanged": true,
+  "maximum_vertex_displacement": 0.0,
+  "scope": "Three independent closed degree-three internal-edge cavities; only recorded proposals independently reproduced",
+  "seconds": 2.6869810119997055,
+  "maxrss_kib": 176484
+}

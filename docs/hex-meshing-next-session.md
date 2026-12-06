@@ -2,7 +2,9 @@
 
 피라미드를 지원하지 않는 솔버용 경로는 원 CAD의 Netgen Tet4 생성과 공통 세분화로 재개할 수 있다. **12월 7일 V6 엔진 블록의 자동 접선 분할 재시도가 합격해 원 CAD 누적 6/10종이다.** 초기 Tet·CAD·단계 보고서를 보존하며, 옮긴 폴더와 새 프로세스에서도 재개한다. 브러시 품질, 덕트 국부 경계, 흡입 마운트 CAD 수리, 먼지통의 완료 시간·메모리는 남는다. [새 그림·원값·재현](mesher-evidence/2026-12-07/README.md) · [이전 10종 장시간 기록](mesher-evidence/2026-12-03/pyramid-free/README.md#seed-diagnosis)
 
-HexMe 미통과 산업형 9종의 별도 피라미드 없는 경로는 같은 크기에서 S5·브래킷, 더 작은 목표 크기로 스크류가 통과했다. 아래 Cartesian/HXT 54/63과 합산하지 않는다. [원저자 입력·알고리즘 재현 지도](research/adaptive-hex/industrial-reproduction.md)와 새 실행 결과를 함께 읽고 남은 형상을 진행한다.
+HexMe 미통과 산업형 9종의 별도 피라미드 없는 경로는 같은 크기에서 M7·S5·브래킷, 더 작은 목표 크기로 스크류가 통과했다. M7의 원 CAD→자동 3→2 연결 수리→831,530개 혼합 요소 재열기는 25.083초·399.95MiB다. 아래 Cartesian/HXT 54/63과 합산하지 않는다. [원저자 입력·알고리즘 재현 지도](research/adaptive-hex/industrial-reproduction.md)와 새 실행 결과를 함께 읽고 남은 형상을 진행한다.
+
+덕트의 보존 seed는 755,856Tet, SICN 미달5개·코너 SJ 미달6개다. 전체 CAD 소속과 유향 외피 보존은 확인했지만 합격 메시가 아니다. 원곡선 분할과 삼각화에서 두 하한을 함께 만족하는 여유가 필요하며, 현재 경계에서 단일 apex 이동이나 degree 4~7 edge 교환을 반복할 근거는 없다. 마운트는 원곡선과 면 위 경계의 공차 문제가 있고 단순 재투영 후보는 BREP invalid로 거절했다. [최신 원값·복구 자료](mesher-evidence/2026-12-07/README.md)를 먼저 복원해 같은 초기 생성 작업을 반복하지 않는다.
 
 **현재 재개 지점은 산업형 9종과 별도 실무 CAD 10종이다.** 원 CAD의 혼합 메시는 기본형 17/17, 난형 15/15, 산업형 22/31까지 통과했다. M8·S6·S26은 이번에 실제 메시와 원 CAD 곡선·면 대응까지 확인했다. [현재 63종 표](mesher-evidence/2026-12-02/cavity-repair/models.md) · [단면·실무 10종·재측정](mesher-evidence/2026-12-02/cavity-repair/README.md) · [출처와 구현](research/adaptive-hex/cavity-repair.md) · [코드·검증 PR #8](https://github.com/pikachu444/REA-BeidPrep/pull/8)
 

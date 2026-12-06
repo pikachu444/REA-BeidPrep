@@ -1,0 +1,181 @@
+{
+  "success": true,
+  "module_sha256": "a2f5a920006a973879134feb1a8e034631dc6445ada29e62e3984f0bb861f442",
+  "source_seed_sha256": "88a364def16e0ce83118a58a0d47ae048c644e839fc48e5cee4708a21f6349be",
+  "public_api_reproduces_independently_audited_cells": true,
+  "points_original_tetrahedra_and_skin_not_mutated": true,
+  "public_quality_matches_independent_native_Gmsh_audit": true,
+  "default_configuration_used": true,
+  "repair": {
+    "method": "degree-three interior edge removal (3-to-2)",
+    "below_before": 3,
+    "flips_applied": 3,
+    "edges_checked": 17,
+    "candidate_cavities": 3,
+    "max_flips": 32,
+    "edge_check_budget": 1536,
+    "tetrahedra_before": 83156,
+    "minimum_sj_before": 0.033421183505050356,
+    "minimum_sicn_before": 0.0563549497269543,
+    "changes": [
+      {
+        "edge": [
+          191,
+          443
+        ],
+        "old_tetrahedra": [
+          [
+            191,
+            442,
+            192,
+            443
+          ],
+          [
+            191,
+            443,
+            192,
+            2214
+          ],
+          [
+            191,
+            2214,
+            442,
+            443
+          ]
+        ],
+        "new_tetrahedra": [
+          [
+            192,
+            191,
+            442,
+            2214
+          ],
+          [
+            192,
+            443,
+            2214,
+            442
+          ]
+        ],
+        "minimum_sj_before": 0.03478541073340979,
+        "minimum_sicn_before": 0.0563549497269543,
+        "minimum_sj_after": 0.212964018892338,
+        "minimum_sicn_after": 0.5103517469086071,
+        "old_volume": 0.05234960726516637,
+        "new_volume": 0.05234960726516637,
+        "oriented_cavity_boundary_preserved": true
+      },
+      {
+        "edge": [
+          261,
+          714
+        ],
+        "old_tetrahedra": [
+          [
+            261,
+            715,
+            714,
+            7113
+          ],
+          [
+            261,
+            714,
+            262,
+            7113
+          ],
+          [
+            261,
+            715,
+            262,
+            714
+          ]
+        ],
+        "new_tetrahedra": [
+          [
+            262,
+            261,
+            715,
+            7113
+          ],
+          [
+            262,
+            714,
+            7113,
+            715
+          ]
+        ],
+        "minimum_sj_before": 0.033421183505050356,
+        "minimum_sicn_before": 0.05677456994561639,
+        "minimum_sj_after": 0.216135051221537,
+        "minimum_sicn_after": 0.5331269635664525,
+        "old_volume": 0.051395237738152834,
+        "new_volume": 0.05139523773815283,
+        "oriented_cavity_boundary_preserved": true
+      },
+      {
+        "edge": [
+          262,
+          713
+        ],
+        "old_tetrahedra": [
+          [
+            262,
+            713,
+            263,
+            7113
+          ],
+          [
+            262,
+            714,
+            263,
+            713
+          ],
+          [
+            262,
+            714,
+            713,
+            7113
+          ]
+        ],
+        "new_tetrahedra": [
+          [
+            263,
+            262,
+            714,
+            7113
+          ],
+          [
+            263,
+            713,
+            7113,
+            714
+          ]
+        ],
+        "minimum_sj_before": 0.03563501154980476,
+        "minimum_sicn_before": 0.05697919040909087,
+        "minimum_sj_after": 0.24013135688476217,
+        "minimum_sicn_after": 0.6267342884491005,
+        "old_volume": 0.05387027026551845,
+        "new_volume": 0.05387027026551844,
+        "oriented_cavity_boundary_preserved": true
+      }
+    ],
+    "rejected": {
+      "boundary_edge": 13,
+      "degree_not_three": 1
+    },
+    "below_after": 0,
+    "tetrahedra_after": 83153,
+    "minimum_sj_after": 0.04925690471960851,
+    "minimum_sicn_after": 0.11926186723631459,
+    "volume_before": 111002.07446216542,
+    "volume_after": 111002.07446216542,
+    "coordinates_unchanged": true,
+    "oriented_skin_unchanged": true,
+    "positive_determinants": true,
+    "unique_tetrahedra": true,
+    "global_oriented_incidence_valid": true,
+    "budget_exhausted": false
+  },
+  "seconds": 1.459564060000048
+}

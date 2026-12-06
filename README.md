@@ -8,6 +8,8 @@ CAD에서 메시를 만들고, 재료·하중·접촉을 지정해 OpenRadioss/O
 
 **피라미드 없는 혼합 메시**는 Netgen Tet4를 면이 일치하는 Hex8·Wedge6·Tet4로 나눕니다. 실무 CAD 10종의 누적 합격은 6종입니다. 기존 메인보드 커버·캠 하우징·V6 헤드·매니폴드·래디얼 크랭크케이스에 이어, V6 엔진 블록도 CAD 접선의 분할 간격을 자동 조정해 통과했습니다. V6는 원 CAD부터 154만 8,900요소 저장·재열기까지 84.5초·최대 724MiB였고 원 CAD는 수정하지 않았습니다. 완료한 초기 Tet와 원 CAD·진단도 보존해 중단 뒤 이어갈 수 있습니다. [수정 전후 그림·품질·산업형 추가 비교](docs/mesher-evidence/2026-12-07/README.md) · [API·실행·재개 방법](docs/pyramid-free-meshing.md)
 
+별도 HexMe 산업형에서는 M7의 내부 Tet 연결을 자동 수리해 **83만 1,530개 혼합 요소를 25.1초·최대 400MiB**에 저장·재열기했습니다. 좌표와 CAD 외피는 그대로 유지합니다. 같은 목표 크기에서 M7·S5·브래킷, 더 작은 목표 크기의 스크류가 통과했습니다. 덕트와 흡입 마운트는 품질·원 CAD 경계 문제를 해결하는 중이며 새 합격으로 세지 않습니다. [저장 메시의 실제 네 단면과 후속 과제](docs/mesher-evidence/2026-12-07/README.md#hexme-미통과-산업형-9종의-별도-경로)
+
 ![엔진·전자제품·로봇청소기의 공개 CAD 비교 입력](docs/images/complex-meshing/overview.png)
 
 엔진 블록·헤드·배기 매니폴드·하우징, 컴퓨터 케이스·덕트, 로봇청소기 부품에 Tri/Quad/Tet/Hex 경로를 적용했습니다. [복잡 CAD 10종의 실제 이미지·품질·시간](docs/complex-meshing-comparison.md)과 [전체 조립체 2종의 별도 결과](docs/assembly-meshing-comparison.md)를 확인하십시오. 위 그림은 원본 CAD이며 생성 메시와 구분합니다. 실패·시간 초과도 결과에 남깁니다.

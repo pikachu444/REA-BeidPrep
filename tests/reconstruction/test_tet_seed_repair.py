@@ -14,7 +14,8 @@ from caelab_prep.reconstruction.tet_seed_repair import (
 )
 
 
-def test_worker_refuses_retry_from_different_or_unbound_original_cad(tmp_path):
+@pytest.mark.parametrize("kind", ["tangent", "cavity"])
+def test_worker_refuses_retry_from_different_or_unbound_original_cad(tmp_path, kind):
     pytest.importorskip("netgen")
     from caelab_prep.adapters.pyramid_free_netgen import write_seed
 
@@ -26,7 +27,7 @@ def test_worker_refuses_retry_from_different_or_unbound_original_cad(tmp_path):
     for data in ({"source_sha256": np.asarray("0" * 64)}, {}):
         np.savez(seed, **data)
         with pytest.raises(ValueError, match="exact original CAD bytes"):
-            write_seed(source, destination, 2, repair_seed=seed)
+            write_seed(source, destination, 2, repair_seed=seed, repair_kind=kind)
         assert not destination.exists()
 
 

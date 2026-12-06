@@ -23,6 +23,7 @@ from caelab_prep.adapters.pyramid_free_mesh import (
     MIN_TET_SICN, audit_reopened_model, inherited_tet_quality, refine_tetrahedral_model,
 )
 from caelab_prep.adapters.pyramid_free_netgen import summarize_netgen_log
+from caelab_prep.reconstruction.tet_seed_repair import fixed_facet_sicn_bounds
 
 
 def save_report(output, report):
@@ -156,6 +157,8 @@ def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="aut
             command.append("--feature-sizing")
         if repair_seed is not None:
             command.extend(("--repair-seed", str(repair_seed)))
+            if policy == "cavity":
+                command.extend(("--repair-kind", "cavity"))
         attempt_start = monotonic()
         remaining = None if timeout is None else timeout - (attempt_start - start)
         if remaining is not None and remaining <= 0:
@@ -208,24 +211,27 @@ def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="aut
     if seed is None:
         raise ValueError(f"Netgen seed failed (exit {code}): {attempt['kernel_message']} (see {attempt['log']})")
 
-    # The existing Tet facets can make the SICN floor mathematically
-    # unreachable. Auto sizing gets one diagnosis-driven original-CAD retry,
-    # inside the same total seed budget, before allocating ten child cells.
+    # First distinguish an obstruction in the fixed boundary from one in the
+    # Tet connectivity. Both bounded repairs share the total seed budget.
     if sizing == "auto" and quality["min_abs_sicn"] < MIN_TET_SICN - 1e-10:
         if timeout is not None and monotonic() - start >= timeout:
             report["quality_retry_skipped"] = "Shared seed time budget exhausted"
         else:
-            candidate, retry = generate("tangent", feature_sizing=policy == "trim", repair_seed=seed)
+            with np.load(seed, allow_pickle=False) as data:
+                bounds = fixed_facet_sicn_bounds(data["points"], data["triangles"])
+            repair = "tangent" if np.any(bounds < MIN_TET_SICN) else "cavity"
+            candidate, retry = generate(repair, feature_sizing=policy == "trim", repair_seed=seed)
             if candidate is not None:
                 original_model = gmsh.model.getCurrent()
-                gmsh.model.add("tangent-seed")
+                candidate_model = repair + "-seed"
+                gmsh.model.add(candidate_model)
                 try:
                     new_exact = checkpoint_seed(candidate)
                     new_quality = retry["quality"] = inherited_tet_quality(gmsh.model)
                     if new_quality["min_abs_sicn"] > quality["min_abs_sicn"]:
                         gmsh.model.setCurrent(original_model)
                         gmsh.model.remove()
-                        gmsh.model.setCurrent("tangent-seed")
+                        gmsh.model.setCurrent(candidate_model)
                         exact, seed, attempt = new_exact, candidate, retry
                         retry["selected"] = True
                     else:
@@ -378,7 +384,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--seed-timeout", type=float, help="Seconds allowed for the Netgen seed worker")
     parser.add_argument("--netgen-sizing", choices=("auto", "stock", "trim"), default="auto",
-                        help="Auto retries surface failures and diagnosed tangent-trim quality obstructions within one budget")
+                        help="Auto retries surface failures or diagnosed boundary/connectivity quality issues within one budget")
     parser.add_argument("--audit-rejected-seed", action="store_true",
                         help="Subdivide and audit even when parent Tet4 SICN already precludes acceptance")
     args = parser.parse_args()

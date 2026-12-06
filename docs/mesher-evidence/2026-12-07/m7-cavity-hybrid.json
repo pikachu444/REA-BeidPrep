@@ -1,0 +1,74 @@
+{
+  "input": "repaired-seed.npz",
+  "sha256": "34bdd7cfbe61d817ee73028914c7ee7ce5d4b065b9896cbfb46747dd71894aa6",
+  "gmsh": "4.15.2",
+  "method": "ordered-simplex-thirding",
+  "seed": "REA Tet4 checkpoint",
+  "stage": "complete",
+  "source_cad": "source.step",
+  "seed_checkpoint": "seed-input.npz",
+  "seed_checkpoint_sha256": "34bdd7cfbe61d817ee73028914c7ee7ce5d4b065b9896cbfb46747dd71894aa6",
+  "reference_cad": {
+    "input": "source.step",
+    "sha256": "3abf099030d5d243c7546b859e904a0a68b7aab3a65baea36e8241847c3cc06b",
+    "volume": 110133.56252831388,
+    "faces": 112
+  },
+  "checkpoint_cad_volume": 110133.61401769974,
+  "seed_tets": 83153,
+  "seed_quality": {
+    "count": 83153,
+    "min_abs_sicn": 0.1192618672363163,
+    "below_sicn_floor": 0,
+    "worst_element_tag": 20649,
+    "worst_centroid_mm": [
+      8.651491254275216,
+      36.96115709737124,
+      77.91700819470421
+    ]
+  },
+  "vertex_order": "source",
+  "accepted": true,
+  "failed": [],
+  "quality": {
+    "tet4": {
+      "count": 249459,
+      "corner_sj": 0.049256904719608224,
+      "minSJ": 0.9999999999999999,
+      "minSICN": 0.11926186723631109,
+      "minDetJac": 7.457934735875087e-07,
+      "volume": 12333.563829129489
+    },
+    "hex8": {
+      "count": 83153,
+      "corner_sj": 0.06386327304328634,
+      "minSJ": 0.9999999999853703,
+      "minSICN": 0.08491264926431936,
+      "minDetJac": 9.322418419836487e-08,
+      "volume": 24667.127658258956
+    },
+    "wedge6": {
+      "count": 498918,
+      "corner_sj": 0.04925690471960742,
+      "minSJ": 0.9999999999943134,
+      "minSICN": 0.09650408499689,
+      "minDetJac": 3.728967367931129e-07,
+      "volume": 74001.38297477661
+    }
+  },
+  "topology": {
+    "exterior_3": 43404,
+    "interior_3": 976134,
+    "wedge6_tet4": 512492,
+    "exterior_4": 43404,
+    "interior_4": 976134,
+    "hex8_wedge6": 444694
+  },
+  "cad_faces": 112,
+  "meshed_cad_curves": 280,
+  "cad_volume": 110133.56252831388,
+  "relative_volume_error": 0.007885987830711594,
+  "hex_volume_fraction": 0.2222222222222227,
+  "relative_checkpoint_volume_error": 0.007885516626429334,
+  "seconds": 14.966
+}

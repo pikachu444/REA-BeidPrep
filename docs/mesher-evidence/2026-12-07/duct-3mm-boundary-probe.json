@@ -1,0 +1,663 @@
+{
+  "trial_maximum_size_mm": 3.0,
+  "native_mesh_generation_performed": false,
+  "source_geometry_modified": false,
+  "quality_floors": [
+    0.025,
+    0.08
+  ],
+  "faces": [
+    {
+      "face": 105,
+      "CAD_vertex": 170,
+      "CAD_curves": [
+        234,
+        254
+      ],
+      "sampled_length_pairs": 14641,
+      "maximum_sampled_fixed_facet_SICN_bound": 0.08598986375745356,
+      "sampled_results": [
+        {
+          "first_arc_lengths_mm": [
+            0.003,
+            0.003
+          ],
+          "fixed_facet_SICN_bound": 0.08598986375745356,
+          "best_joint_floor_ratio_found": 0.9824158618761194,
+          "quality": [
+            0.0245603965469042,
+            0.07859326895008956
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.0033660553629058904,
+            0.0033660553629058904
+          ],
+          "fixed_facet_SICN_bound": 0.08598805560519701,
+          "best_joint_floor_ratio_found": 0.982394714080511,
+          "quality": [
+            0.02455986785206919,
+            0.07859157712644088
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.0037767762353825038,
+            0.0037767762353825038
+          ],
+          "fixed_facet_SICN_bound": 0.08598602666912133,
+          "best_joint_floor_ratio_found": 0.9823709840638288,
+          "quality": [
+            0.024559274601599332,
+            0.0785896787251063
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.004237612633868263,
+            0.004237612633868263
+          ],
+          "fixed_facet_SICN_bound": 0.08598374988700244,
+          "best_joint_floor_ratio_found": 0.9823443553191105,
+          "quality": [
+            0.02455860888297916,
+            0.07858754842552884
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.004754679577383344,
+            0.004754679577383344
+          ],
+          "fixed_facet_SICN_bound": 0.08598119495866788,
+          "best_joint_floor_ratio_found": 0.9823144734729681,
+          "quality": [
+            0.02455786183682534,
+            0.07858515787783744
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.00533483823011677,
+            0.00533483823011677
+          ],
+          "fixed_facet_SICN_bound": 0.08597832784407851,
+          "best_joint_floor_ratio_found": 0.9822809404142341,
+          "quality": [
+            0.0245570235103559,
+            0.07858247523313873
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.005985786944906639,
+            0.005985786944906639
+          ],
+          "fixed_facet_SICN_bound": 0.0859751104185845,
+          "best_joint_floor_ratio_found": 0.9822433102630171,
+          "quality": [
+            0.024556082756580905,
+            0.07857946482104138
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.006716163415705022,
+            0.006716163415705022
+          ],
+          "fixed_facet_SICN_bound": 0.0859714997134702,
+          "best_joint_floor_ratio_found": 0.9822010804894474,
+          "quality": [
+            0.024555027012253684,
+            0.0785760864391558
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.007535659294528742,
+            0.007535659294528742
+          ],
+          "fixed_facet_SICN_bound": 0.08596744763099894,
+          "best_joint_floor_ratio_found": 0.9821536885830934,
+          "quality": [
+            0.02455384221458205,
+            0.07857229508664747
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.008455148793793369,
+            0.008455148793793369
+          ],
+          "fixed_facet_SICN_bound": 0.08596290007587129,
+          "best_joint_floor_ratio_found": 0.9821005018945487,
+          "quality": [
+            0.02455251254736378,
+            0.07856804015156389
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.009486832980505141,
+            0.009486832980505141
+          ],
+          "fixed_facet_SICN_bound": 0.08595779632916334,
+          "best_joint_floor_ratio_found": 0.9820408103173545,
+          "quality": [
+            0.02455102025794349,
+            0.07856326482538836
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.01064440167700727,
+            0.01064440167700727
+          ],
+          "fixed_facet_SICN_bound": 0.08595206816360426,
+          "best_joint_floor_ratio_found": 0.9819738159429372,
+          "quality": [
+            0.024549345398574993,
+            0.07855790527543498
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.011943215116604924,
+            0.011943215116604924
+          ],
+          "fixed_facet_SICN_bound": 0.08594563897608053,
+          "best_joint_floor_ratio_found": 0.9818986229174225,
+          "quality": [
+            0.02454746557293643,
+            0.0785518898333938
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.013400507764528896,
+            0.013400507764528896
+          ],
+          "fixed_facet_SICN_bound": 0.08593842271417819,
+          "best_joint_floor_ratio_found": 0.9818142248921756,
+          "quality": [
+            0.024545355622314413,
+            0.07854513799137405
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.01503561700881818,
+            0.01503561700881818
+          ],
+          "fixed_facet_SICN_bound": 0.08593032264068096,
+          "best_joint_floor_ratio_found": 0.981719490579487,
+          "quality": [
+            0.024542987264488003,
+            0.07853755924635897
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.01687023975571048,
+            0.01687023975571048
+          ],
+          "fixed_facet_SICN_bound": 0.0859212300399216,
+          "best_joint_floor_ratio_found": 0.9816131486290217,
+          "quality": [
+            0.02454032871574002,
+            0.07852905189032174
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.018928720334405805,
+            0.018928720334405805
+          ],
+          "fixed_facet_SICN_bound": 0.08591102278460674,
+          "best_joint_floor_ratio_found": 0.9814937708762727,
+          "quality": [
+            0.02453734427190726,
+            0.07851950167010181
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.02123837353152415,
+            0.02123837353152415
+          ],
+          "fixed_facet_SICN_bound": 0.08589956347052742,
+          "best_joint_floor_ratio_found": 0.981359750537223,
+          "quality": [
+            0.024533993763433057,
+            0.07850878004297784
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.02382984704172845,
+            0.02382984704172845
+          ],
+          "fixed_facet_SICN_bound": 0.08588669763415009,
+          "best_joint_floor_ratio_found": 0.9812092813777124,
+          "quality": [
+            0.024530232034454928,
+            0.07849674251021699
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.026737528144012385,
+            0.026737528144012385
+          ],
+          "fixed_facet_SICN_bound": 0.08587225151608911,
+          "best_joint_floor_ratio_found": 0.9810403315743668,
+          "quality": [
+            0.024526008289362276,
+            0.07848322652594934
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.03,
+            0.03000000000000001
+          ],
+          "fixed_facet_SICN_bound": 0.08585602959709131,
+          "best_joint_floor_ratio_found": 0.9808506149197387,
+          "quality": [
+            0.024521265372994167,
+            0.0784680491935791
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.03,
+            0.03
+          ],
+          "fixed_facet_SICN_bound": 0.08585602959709131,
+          "best_joint_floor_ratio_found": 0.9808506149197387,
+          "quality": [
+            0.024521265372994167,
+            0.0784680491935791
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.03000000000000001,
+            0.03000000000000001
+          ],
+          "fixed_facet_SICN_bound": 0.08585602959709131,
+          "best_joint_floor_ratio_found": 0.9808506149197387,
+          "quality": [
+            0.024521265372994167,
+            0.0784680491935791
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.03000000000000001,
+            0.03
+          ],
+          "fixed_facet_SICN_bound": 0.08585602959709131,
+          "best_joint_floor_ratio_found": 0.9808506149197387,
+          "quality": [
+            0.024521265372994167,
+            0.0784680491935791
+          ],
+          "optimizer_converged": true
+        }
+      ],
+      "best_joint_floor_ratio_found": 0.9824158618761194
+    },
+    {
+      "face": 75,
+      "CAD_vertex": 164,
+      "CAD_curves": [
+        249,
+        227
+      ],
+      "sampled_length_pairs": 14641,
+      "maximum_sampled_fixed_facet_SICN_bound": 0.08598988487884922,
+      "sampled_results": [
+        {
+          "first_arc_lengths_mm": [
+            0.003,
+            0.003
+          ],
+          "fixed_facet_SICN_bound": 0.08598988487884922,
+          "best_joint_floor_ratio_found": 0.982416108907949,
+          "quality": [
+            0.02456040272269879,
+            0.07859328871263592
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.0033660553629058904,
+            0.0033660553629058904
+          ],
+          "fixed_facet_SICN_bound": 0.08598807946535104,
+          "best_joint_floor_ratio_found": 0.9823949931444621,
+          "quality": [
+            0.024559874828612657,
+            0.07859159945155697
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.0037767762353825038,
+            0.0037767762353825038
+          ],
+          "fixed_facet_SICN_bound": 0.0859860535464167,
+          "best_joint_floor_ratio_found": 0.9823712984149248,
+          "quality": [
+            0.024559282460381884,
+            0.07858970387319399
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.004237612633868263,
+            0.004237612633868263
+          ],
+          "fixed_facet_SICN_bound": 0.08598378019312325,
+          "best_joint_floor_ratio_found": 0.9823447097725374,
+          "quality": [
+            0.024558617744332947,
+            0.07858757678180299
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.004754679577383344,
+            0.004754679577383344
+          ],
+          "fixed_facet_SICN_bound": 0.08598122906964414,
+          "best_joint_floor_ratio_found": 0.9823148724266703,
+          "quality": [
+            0.024557871810678627,
+            0.07858518979413362
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.00533483823011677,
+            0.00533483823011677
+          ],
+          "fixed_facet_SICN_bound": 0.08597836621052138,
+          "best_joint_floor_ratio_found": 0.9822813891382609,
+          "quality": [
+            0.024557034728460533,
+            0.07858251113106088
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.005985786944906639,
+            0.005985786944906639
+          ],
+          "fixed_facet_SICN_bound": 0.08597515352392103,
+          "best_joint_floor_ratio_found": 0.9822438144111878,
+          "quality": [
+            0.024556095360279695,
+            0.07857950515289577
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.006716163415705022,
+            0.006716163415705022
+          ],
+          "fixed_facet_SICN_bound": 0.08597154813909447,
+          "best_joint_floor_ratio_found": 0.9822016468614398,
+          "quality": [
+            0.024555041171536198,
+            0.07857613174891519
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.007535659294528742,
+            0.007535659294528742
+          ],
+          "fixed_facet_SICN_bound": 0.08596750198601401,
+          "best_joint_floor_ratio_found": 0.9821543243019855,
+          "quality": [
+            0.024553858107549637,
+            0.07857234594415885
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.008455148793793369,
+            0.008455148793793369
+          ],
+          "fixed_facet_SICN_bound": 0.08596296108876873,
+          "best_joint_floor_ratio_found": 0.9821012154799925,
+          "quality": [
+            0.024552530387038453,
+            0.0785680972383994
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.009486832980505141,
+            0.009486832980505141
+          ],
+          "fixed_facet_SICN_bound": 0.08595786478566392,
+          "best_joint_floor_ratio_found": 0.9820416109588781,
+          "quality": [
+            0.024551040273980557,
+            0.07856332887671025
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.01064440167700727,
+            0.01064440167700727
+          ],
+          "fixed_facet_SICN_bound": 0.08595214496216405,
+          "best_joint_floor_ratio_found": 0.9819747141474457,
+          "quality": [
+            0.024549367853691276,
+            0.07855797713179566
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.011943215116604924,
+            0.011943215116604924
+          ],
+          "fixed_facet_SICN_bound": 0.08594572510298151,
+          "best_joint_floor_ratio_found": 0.9818996302192111,
+          "quality": [
+            0.024547490755480808,
+            0.07855197041753689
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.013400507764528896,
+            0.013400507764528896
+          ],
+          "fixed_facet_SICN_bound": 0.08593851926696959,
+          "best_joint_floor_ratio_found": 0.981815354126417,
+          "quality": [
+            0.024545383853182657,
+            0.07854522833011336
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.01503561700881818,
+            0.01503561700881818
+          ],
+          "fixed_facet_SICN_bound": 0.08593043086206607,
+          "best_joint_floor_ratio_found": 0.9817207562789053,
+          "quality": [
+            0.0245430189069731,
+            0.07853766050231242
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.01687023975571048,
+            0.01687023975571048
+          ],
+          "fixed_facet_SICN_bound": 0.0859213513320842,
+          "best_joint_floor_ratio_found": 0.9816145671909465,
+          "quality": [
+            0.024540364179775703,
+            0.07852916537527573
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.018928720334405805,
+            0.018928720334405805
+          ],
+          "fixed_facet_SICN_bound": 0.08591115865938824,
+          "best_joint_floor_ratio_found": 0.9814953599797225,
+          "quality": [
+            0.02453738399950648,
+            0.0785196287983778
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.02123837353152415,
+            0.02123837353152415
+          ],
+          "fixed_facet_SICN_bound": 0.08589971565897062,
+          "best_joint_floor_ratio_found": 0.9813615304246917,
+          "quality": [
+            0.024534038260620804,
+            0.07850892243397534
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.02382984704172845,
+            0.02382984704172845
+          ],
+          "fixed_facet_SICN_bound": 0.08588686805433264,
+          "best_joint_floor_ratio_found": 0.9812112744779842,
+          "quality": [
+            0.024530281861949606,
+            0.07849690195823873
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.026737528144012385,
+            0.026737528144012385
+          ],
+          "fixed_facet_SICN_bound": 0.08587244229084423,
+          "best_joint_floor_ratio_found": 0.9810425627096105,
+          "quality": [
+            0.024526064067746593,
+            0.07848340501676884
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.03,
+            0.03000000000000001
+          ],
+          "fixed_facet_SICN_bound": 0.0858562430826997,
+          "best_joint_floor_ratio_found": 0.9808531116412105,
+          "quality": [
+            0.02452132779103955,
+            0.07846824893129684
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.03,
+            0.03
+          ],
+          "fixed_facet_SICN_bound": 0.0858562430826997,
+          "best_joint_floor_ratio_found": 0.9808531116412105,
+          "quality": [
+            0.02452132779103955,
+            0.07846824893129684
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.03000000000000001,
+            0.03000000000000001
+          ],
+          "fixed_facet_SICN_bound": 0.0858562430826997,
+          "best_joint_floor_ratio_found": 0.9808531116412105,
+          "quality": [
+            0.02452132779103955,
+            0.07846824893129684
+          ],
+          "optimizer_converged": true
+        },
+        {
+          "first_arc_lengths_mm": [
+            0.03000000000000001,
+            0.03
+          ],
+          "fixed_facet_SICN_bound": 0.0858562430826997,
+          "best_joint_floor_ratio_found": 0.9808531116412105,
+          "quality": [
+            0.02452132779103955,
+            0.07846824893129684
+          ],
+          "optimizer_converged": true
+        }
+      ],
+      "best_joint_floor_ratio_found": 0.982416108907949
+    }
+  ],
+  "seconds": 6.585020171999986,
+  "interpretation": "No sampled candidate reaches both floors if best_joint_floor_ratio_found<1. This bounded grid and numerical search is a negative experimental prediction, not a global infeasibility proof."
+}

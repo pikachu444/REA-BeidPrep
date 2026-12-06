@@ -1,0 +1,257 @@
+[
+  {
+    "face": 37,
+    "edge_deviations": [
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.000256764976956469,
+        "range": [
+          0.995514454505734,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.00025676240932905866
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.00492721010536433,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.004931863542012644
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.0430992963333394,
+        "range": [
+          0.667595169631887,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.04309886534467845
+      }
+    ],
+    "wires": [
+      {
+        "self_intersection": false,
+        "edge_curve_issue": true,
+        "closed_issue": false
+      }
+    ]
+  },
+  {
+    "face": 39,
+    "edge_deviations": [
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.00505781289061243,
+        "range": [
+          0.0,
+          0.999964473841917
+        ],
+        "sampled_max_3d_deviation": 5.813424538189161e-05
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.00467827503412058,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.00016216287199481854
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 9.16194535235474e-05,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.0014521877004378268
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.0279287547841676,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.005144841033422456
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 7.98534793957608e-05,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.0006626174544940398
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.000134564411469249,
+        "range": [
+          0.0,
+          0.999989320103733
+        ],
+        "sampled_max_3d_deviation": 0.00013555170262725147
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.00274299350676655,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.0027433226122367603
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.0105048287488953,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.01050771197856785
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.020327165506506,
+        "range": [
+          0.0,
+          0.99914328280559
+        ],
+        "sampled_max_3d_deviation": 0.0016258433483013045
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.00151130380069388,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 8.669348301504564e-05
+      }
+    ],
+    "wires": [
+      {
+        "self_intersection": false,
+        "edge_curve_issue": true,
+        "closed_issue": false
+      }
+    ]
+  },
+  {
+    "face": 207,
+    "edge_deviations": [
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.0315402654077485,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.027432790780447205
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.0448699397270725,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.04490974049315945
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.0193664285287282,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.019378086458759516
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.00481334701054994,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.0037063930306391654
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.000964474640369945,
+        "range": [
+          4.32206224789942,
+          5.89285857469457
+        ],
+        "sampled_max_3d_deviation": 0.0009739164444617156
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.0165134262318261,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.01653973074949387
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.0368623107468955,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "sampled_max_3d_deviation": 0.0009327383547085414
+      }
+    ],
+    "wires": [
+      {
+        "self_intersection": true,
+        "edge_curve_issue": true,
+        "closed_issue": false
+      }
+    ]
+  },
+  {
+    "face": 226,
+    "edge_deviations": [
+      {
+        "same_parameter_flag": true,
+        "tolerance": 1e-07,
+        "range": [
+          0.0,
+          0.382569506019247
+        ],
+        "sampled_max_3d_deviation": 0
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.0286487894198092,
+        "range": [
+          5.2848186381057,
+          5.94530235257488
+        ],
+        "sampled_max_3d_deviation": 0.028649617479739705
+      },
+      {
+        "same_parameter_flag": true,
+        "tolerance": 0.0246347561382078,
+        "range": [
+          2.10620733051417,
+          2.76669104498332
+        ],
+        "sampled_max_3d_deviation": 0.02465952567205806
+      }
+    ],
+    "wires": [
+      {
+        "self_intersection": false,
+        "edge_curve_issue": true,
+        "closed_issue": false
+      }
+    ]
+  }
+]
