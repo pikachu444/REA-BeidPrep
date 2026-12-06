@@ -8,6 +8,7 @@ import argparse
 import json
 import math
 import os
+import shutil
 import subprocess
 import sys
 from hashlib import sha256
@@ -22,6 +23,17 @@ from caelab_prep.adapters.pyramid_free_mesh import (
     MIN_TET_SICN, audit_reopened_model, inherited_tet_quality, refine_tetrahedral_model,
 )
 from caelab_prep.adapters.pyramid_free_netgen import summarize_netgen_log
+
+
+def save_report(output, report):
+    """Keep the last completed stage readable if meshing or the host stops."""
+    pending = output / "report.json.pending"
+    with pending.open("w", encoding="utf8") as stream:
+        json.dump(report, stream, indent=2, allow_nan=False)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    pending.replace(output / "report.json")
 
 
 def cad_seed(source):
@@ -129,44 +141,51 @@ def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="aut
     src = str(Path(__file__).resolve().parents[2] / "src")
     env = dict(os.environ)
     env["PYTHONPATH"] = os.pathsep.join(filter(None, (src, env.get("PYTHONPATH"))))
-    with TemporaryDirectory(dir=output) as directory:
-        policies = ("stock", "trim") if sizing == "auto" else (sizing,)
-        attempts = report["seed_attempts"] = []
-        start = monotonic()
-        for policy in policies:
-            seed = Path(directory) / f"{policy}.npz"
-            log = output / f"netgen-{policy}.log"
-            command = [str(python or sys.executable), "-u", "-X", "faulthandler", "-m",
-                       "caelab_prep.adapters.pyramid_free_netgen", str(source), str(seed), str(size)]
-            if policy == "trim":
-                command.append("--feature-sizing")
-            attempt_start = monotonic()
-            remaining = None if timeout is None else timeout - (attempt_start - start)
-            if remaining is not None and remaining <= 0:
-                raise ValueError(f"Netgen seed exceeded {timeout:g} s")
-            with log.open("wb") as stream:
-                try:
-                    result = subprocess.run(command, env=env, stdout=stream, stderr=subprocess.STDOUT,
-                                            timeout=remaining, check=False)
-                    code = result.returncode
-                except subprocess.TimeoutExpired:
-                    code = None
-            report["seed_seconds"] = round(monotonic() - start, 3)
-            attempt = dict(sizing=policy, log=log.name, seconds=round(monotonic() - attempt_start, 3),
-                           exit_code=code, timed_out=code is None, **summarize_netgen_log(log))
-            attempts.append(attempt)
-            if code is None:
-                raise ValueError(f"Netgen seed exceeded {timeout:g} s (see {log.name})")
-            if code == 0 and seed.is_file():
-                with np.load(seed, allow_pickle=False) as data:
-                    report["netgen"] = str(data["netgen_version"])
-                return checkpoint_seed(seed)
-            if code == 0:
-                raise ValueError(f"Netgen worker returned without a Tet4 seed (see {log.name})")
-            if code <= 0 or not (attempt["surface_error_faces"] or
-                                 "boundary mesh is overlapping" in attempt["kernel_message"]):
-                break
-        raise ValueError(f"Netgen seed failed (exit {code}): {attempt['kernel_message']} (see {log.name})")
+    # Keep completed seed archives outside the temporary mixed-mesh staging
+    # area. They can be resumed through the existing NPZ input path.
+    policies = ("stock", "trim") if sizing == "auto" else (sizing,)
+    attempts = report["seed_attempts"] = []
+    start = monotonic()
+    for policy in policies:
+        seed = output / f"seed-{policy}.npz"
+        log = output / f"netgen-{policy}.log"
+        command = [str(python or sys.executable), "-u", "-X", "faulthandler", "-m",
+                   "caelab_prep.adapters.pyramid_free_netgen", str(source), str(seed), str(size)]
+        if policy == "trim":
+            command.append("--feature-sizing")
+        attempt_start = monotonic()
+        remaining = None if timeout is None else timeout - (attempt_start - start)
+        if remaining is not None and remaining <= 0:
+            raise ValueError(f"Netgen seed exceeded {timeout:g} s")
+        report.update(stage="seed_running", active_seed_policy=policy)
+        save_report(output, report)
+        with log.open("wb") as stream:
+            try:
+                result = subprocess.run(command, env=env, stdout=stream, stderr=subprocess.STDOUT,
+                                        timeout=remaining, check=False)
+                code = result.returncode
+            except subprocess.TimeoutExpired:
+                code = None
+        report["seed_seconds"] = round(monotonic() - start, 3)
+        attempt = dict(sizing=policy, log=log.name, seconds=round(monotonic() - attempt_start, 3),
+                       exit_code=code, timed_out=code is None, **summarize_netgen_log(log))
+        attempts.append(attempt)
+        save_report(output, report)
+        if code is None:
+            raise ValueError(f"Netgen seed exceeded {timeout:g} s (see {log.name})")
+        if code == 0 and seed.is_file():
+            with np.load(seed, allow_pickle=False) as data:
+                report["netgen"] = str(data["netgen_version"])
+            report.update(stage="seed_saved", seed_checkpoint=seed.name,
+                          seed_checkpoint_sha256=sha256(seed.read_bytes()).hexdigest())
+            save_report(output, report)
+            return checkpoint_seed(seed)
+        if code == 0:
+            raise ValueError(f"Netgen worker returned without a Tet4 seed (see {log.name})")
+        if code <= 0 or not (attempt["surface_error_faces"] or
+                             "boundary mesh is overlapping" in attempt["kernel_message"]):
+            break
+    raise ValueError(f"Netgen seed failed (exit {code}): {attempt['kernel_message']} (see {log.name})")
 
 
 def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python=None,
@@ -192,7 +211,21 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
         "gmsh": gmsh.__version__,
         "method": "ordered-simplex-thirding",
         "seed": "REA Tet4 checkpoint" if source.suffix.lower() == ".npz" else "Gmsh Delaunay",
+        "stage": "initializing",
     }
+    if source.suffix.lower() != ".npz":
+        saved_source = output / ("source" + source.suffix.lower())
+        shutil.copyfile(source, saved_source)
+        report["source_cad"] = saved_source.name
+    elif reference_cad is not None:
+        saved_source = output / ("source" + reference_cad.suffix.lower())
+        shutil.copyfile(reference_cad, saved_source)
+        report["source_cad"] = saved_source.name
+    if source.suffix.lower() == ".npz":
+        saved_seed = output / "seed-input.npz"
+        shutil.copyfile(source, saved_seed)
+        report.update(seed_checkpoint=saved_seed.name, seed_checkpoint_sha256=report["sha256"])
+    save_report(output, report)
     gmsh.initialize(readConfigFiles=False, interruptible=False)
     try:
         gmsh.option.setNumber("General.Terminal", 0)
@@ -216,6 +249,8 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
                 raise ValueError("Face count does not match the supplied original CAD reference")
         seed_quality = inherited_tet_quality(gmsh.model)
         report.update(seed_tets=seed_quality["count"], seed_quality=seed_quality)
+        report["stage"] = "seed_quality_checked"
+        save_report(output, report)
         # Leave borderline cases to the saved-mesh audit to allow for roundoff.
         if not audit_rejected_seed and seed_quality["min_abs_sicn"] < MIN_TET_SICN - 1e-10:
             report.update(failed=["Tet4 SICN"], rejected_stage="seed_quality")
@@ -226,9 +261,13 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
         face_counts = {
             tag: len(gmsh.model.mesh.getElementsByType(2, tag)[0]) for _, tag in gmsh.model.getEntities(2)
         }
+        report["stage"] = "subdividing"
+        save_report(output, report)
         seed_info, expected_skin = refine_tetrahedral_model(gmsh.model)
         curves = seed_info.pop("oriented_curves")
         report.update(seed_info)
+        report["stage"] = "auditing_saved_mesh"
+        save_report(output, report)
         with TemporaryDirectory(dir=output) as directory:
             candidate = Path(directory) / "mesh.msh"
             gmsh.write(str(candidate))
@@ -256,9 +295,8 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
     finally:
         gmsh.finalize()
     report["seconds"] = round(monotonic() - start, 3)
-    (output / "report.json").write_text(
-        json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf8"
-    )
+    report["stage"] = "complete" if report.get("accepted") else "rejected"
+    save_report(output, report)
     return report
 
 

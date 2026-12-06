@@ -141,6 +141,26 @@ def test_netgen_step_reopens_pyramid_free_without_a_cached_seed(tmp_path):
     assert report["seed_quality"]["min_abs_sicn"] == pytest.approx(report["quality"]["tet4"]["minSICN"])
     assert [a["sizing"] for a in report["seed_attempts"]] == ["stock"]
     assert (out / report["seed_attempts"][0]["log"]).is_file()
+    assert report["stage"] == "complete"
+    assert (out / report["source_cad"]).read_bytes() == source.read_bytes()
+    seed = out / report["seed_checkpoint"]
+    assert seed.is_file()
+    # A new process can finish from the retained initial mesh without invoking
+    # Netgen again, even after moving the complete result directory.
+    moved = tmp_path / "moved-result"
+    out.rename(moved)
+    resumed = tmp_path / "resumed"
+    result = subprocess.run(
+        [sys.executable, str(script), str(moved / seed.name), str(resumed),
+         "--reference-cad", str(moved / report["source_cad"])],
+        capture_output=True, text=True, timeout=60, check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    replay = json.loads((resumed / "report.json").read_text())
+    assert replay["accepted"] and replay["seed"] == "REA Tet4 checkpoint"
+    assert "seed_attempts" not in replay
+    assert (resumed / replay["seed_checkpoint"]).read_bytes() == (moved / seed.name).read_bytes()
+    assert replay["quality"] == report["quality"]
 
 
 def test_tet_sicn_is_inherited_for_reversed_and_positive_parent():

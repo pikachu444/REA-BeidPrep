@@ -30,7 +30,19 @@ Windows에서는 외부 인터프리터 경로로 `netgen-env/Scripts/python.exe
 
 원래 Tet4의 세 축소 복사본이 자식 요소에 남으므로, 원 Tet의 SICN이 품질 하한에 미달하면 이 분할로는 회복할 수 없습니다. `seed_quality`에는 최솟값, 기준 미달 부모 수, 최악 요소의 번호와 중심 좌표(mm)를 저장합니다. 명백한 미달이면 10배 요소를 할당하기 전에 종료합니다. 예전과 같이 탈락 모델까지 실제로 분할·저장·재열기 검사하려면 `--audit-rejected-seed`를 지정하십시오. 경계값 근처에서는 재열기 결과로 판정합니다.
 
-합격하면 `mesh.msh`(Gmsh 4.1 binary)와 `report.json`이 생깁니다. 품질 또는 위상 검사에 탈락하면 보고서만 남기고 종료 코드 1을 반환합니다. MSH에서 솔버의 재료·경계 조건과 요소 카드를 구성하는 단계는 별도입니다.
+합격하면 `mesh.msh`(Gmsh 4.1 binary)와 `report.json`이 생깁니다. 품질 또는 위상 검사에 탈락하면 최종 혼합 MSH를 게시하지 않고 종료 코드 1을 반환합니다. 완료한 초기 Tet, 원 CAD 사본과 진단 로그는 보존합니다. MSH에서 솔버의 재료·경계 조건과 요소 카드를 구성하는 단계는 별도입니다.
+
+### 중단 뒤 초기 Tet부터 이어가기
+
+Netgen이 초기 사면체를 완성하면 `seed-stock.npz` 또는 `seed-trim.npz`를 결과 폴더에 보존합니다. 이후 분할·품질 검사에서 탈락해도 초기 Tet와 로그는 지우지 않습니다. `report.json`의 `seed_checkpoint`가 실제 완료 파일 이름이며 `source_cad`는 함께 저장한 원 CAD입니다. 보고서는 단계마다 원자적으로 갱신하고, 초기 Tet도 전체 기록이 끝난 뒤에만 최종 이름으로 바꿉니다. `stage`가 `seed_running`이면 초기 Tet 생성 자체는 끝나지 않았을 수 있습니다.
+
+폴더를 옮긴 뒤에도 같은 초기 Tet에서 새 결과를 만들 수 있습니다. 아래 입력 파일 이름은 이전 보고서의 `seed_checkpoint`에 맞춥니다.
+
+```sh
+python scripts/reconstruction/pyramid_free_hybrid.py previous-output/seed-stock.npz new-output --reference-cad previous-output/source.step
+```
+
+이 재개는 완료한 초기 Tet를 재사용하며, 완료하지 못한 Netgen 내부 계산 중간 단계의 재개는 아닙니다. 초기 Tet 보관과 최종 혼합 메시의 합격은 각각 보고합니다.
 
 ## 구성과 비용
 

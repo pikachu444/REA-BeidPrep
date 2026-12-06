@@ -2,6 +2,7 @@
 
 import argparse
 import math
+import os
 import re
 from pathlib import Path
 
@@ -67,8 +68,19 @@ def write_seed(source, destination, size, *, feature_sizing=False):
         cad_face_areas=np.asarray([face.mass for face in topology.complete.faces]),
         cad_body_volumes=np.asarray([solid.mass for solid in topology.complete.solids]),
     )
-    with destination.open("xb") as stream:
-        np.savez_compressed(stream, **arrays)
+    # A finished Tet seed is an expensive reusable result, even if the later
+    # mixed-element audit rejects it. Publish only a complete archive.
+    if destination.exists():
+        raise FileExistsError(destination)
+    pending = destination.with_name(destination.name + ".pending")
+    try:
+        with pending.open("xb") as stream:
+            np.savez_compressed(stream, **arrays)
+            stream.flush()
+            os.fsync(stream.fileno())
+        pending.replace(destination)
+    finally:
+        pending.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

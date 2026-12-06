@@ -1,6 +1,8 @@
 # Hex 메시 다음 세션 인계
 
-피라미드를 지원하지 않는 솔버용 경로는 원 CAD의 Netgen Tet4 생성과 공통 세분화로 재개할 수 있다. V6 엔진 블록은 Tet4 자체의 SICN 개선이 필요하다. 덕트와 먼지통은 초기 표면 메싱, 브러시·흡입 마운트·크랭크케이스는 Netgen의 표면 오류를 먼저 추적한다. [원 CAD별 결과·재현 명령·추가 시간 시험](mesher-evidence/2026-12-03/pyramid-free/README.md)
+피라미드를 지원하지 않는 솔버용 경로는 원 CAD의 Netgen Tet4 생성과 공통 세분화로 재개할 수 있다. **12월 3~4일 완료 기록 기준 원 CAD 5/10종 합격이며 크랭크케이스는 곡선 분할 보정으로 해결됐다.** 남은 V6 엔진 블록·브러시는 초기 Tet 품질, 덕트·흡입 마운트는 표면 생성과 경계 겹침을 수정한다. 먼지통은 기본 30분 및 곡선 보정 60분 계산 기록이 있지만 최종 품질을 확인한 메시가 없다. [원 CAD별 최신 결과·재현 명령·장시간 시험](mesher-evidence/2026-12-03/pyramid-free/README.md#seed-diagnosis)
+
+12월 7일 작업을 재개했다. 현재 코드·원 CAD·저장 결과를 대조한 뒤 CAD 표면과 초기 Tet의 품질을 먼저 개선한다. 이전 실행의 성공 수를 새 실험 결과로 바꾸지 않으며, 새 결과는 실행 조건·생성 파일·품질·형상 보존 검사와 함께 추가한다.
 
 **현재 재개 지점은 산업형 9종과 별도 실무 CAD 10종이다.** 원 CAD의 혼합 메시는 기본형 17/17, 난형 15/15, 산업형 22/31까지 통과했다. M8·S6·S26은 이번에 실제 메시와 원 CAD 곡선·면 대응까지 확인했다. [현재 63종 표](mesher-evidence/2026-12-02/cavity-repair/models.md) · [단면·실무 10종·재측정](mesher-evidence/2026-12-02/cavity-repair/README.md) · [출처와 구현](research/adaptive-hex/cavity-repair.md) · [코드·검증 PR #8](https://github.com/pikachu444/REA-BeidPrep/pull/8)
 
