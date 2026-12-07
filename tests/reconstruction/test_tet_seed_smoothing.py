@@ -83,7 +83,8 @@ def test_fixed_bad_tetrahedron_is_reported_without_relocating_cad_nodes():
 
 @pytest.mark.parametrize('option', [{'minimum_sj': 0}, {'minimum_sicn': float('nan')},
                                    {'max_coupled_nodes': 5}, {'max_affected_tets': True},
-                                   {'max_deficient_seeds': -1}, {'time_budget_seconds': 0}])
+                                   {'max_deficient_seeds': -1}, {'max_deficient_seeds': 33},
+                                   {'time_budget_seconds': 0}])
 def test_invalid_budgets_and_quality_floors_are_rejected(option):
     with pytest.raises(ValueError):
         repair_seed_interior(*_star(), **option)
@@ -163,4 +164,31 @@ def test_limited_coupled_budget_retains_honest_partial_result():
     result, report = repair_seed_interior(points, cells, skin, max_coupled_nodes=1)
     assert report['below_after'] == 1
     assert all(len(t['nodes']) <= 1 for t in report['coupled_trials'])
+    _assert_preserved(points, cells, skin, result, report)
+
+
+def test_worse_fixed_cell_does_not_consume_the_only_coupled_candidate():
+    points, cells = np.array(_COUPLED_POINTS), np.array(_COUPLED_CELLS)
+    # A disconnected, immutable sliver is worse than the repairable four-node
+    # neighborhood. It must remain reported without starving that neighborhood.
+    fixed = np.array(((3., 0., 0.), (4., 0., 0.), (3., 1., 0.), (3.24, .24, .0001)))
+    fixed_cell = np.arange(len(points), len(points)+4).reshape(1, 4)
+    points = np.vstack((points, fixed))
+    cells = np.vstack((cells, fixed_cell))
+    skin = _outward_skin(points, cells)
+    result, report = repair_seed_interior(points, cells, skin, max_deficient_seeds=1)
+    assert report['below_before'] == 2 and report['below_after'] == 1
+    assert report['coupled_eligible_seed_count'] == 1
+    assert any(len(trial['nodes']) == 4 and trial['minimum_normalized_quality'] > 1
+               for trial in report['coupled_trials'])
+    assert report['changed_interior_nodes'] == 4
+    np.testing.assert_array_equal(result[fixed_cell[0]], points[fixed_cell[0]])
+    _assert_preserved(points, cells, skin, result, report)
+
+
+def test_explicit_extended_candidate_budget_keeps_fixed_geometry_contract():
+    points, cells, skin = _star()
+    result, report = repair_seed_interior(points, cells, skin, max_deficient_seeds=32)
+    assert report['max_deficient_seeds'] == 32
+    assert report['below_after'] == 0
     _assert_preserved(points, cells, skin, result, report)

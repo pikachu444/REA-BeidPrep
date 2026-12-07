@@ -72,8 +72,9 @@ def repair_seed_interior(points, tetrahedra, triangles, *, minimum_sj=.025, mini
                          time_budget_seconds=45.):
     """Return copied coordinates and JSON-safe observations; never change skin.
 
-    At most 32 free nodes are tried per single-star pass (three passes). Each
-    remaining selected seed can grow to at most four movable vertices, chosen
+    At most 32 free nodes are tried per single-star pass (three passes). The
+    default coupled seed count is eight; an explicit budget permits at most
+    32. Each selected seed can grow to at most four movable vertices, chosen
     from active low-quality constraints. All their incident cells are included,
     including cells outside the original bad star. A candidate is accepted only
     when every affected cell exceeds both floors. Budgets bound the search;
@@ -83,7 +84,7 @@ def repair_seed_interior(points, tetrahedra, triangles, *, minimum_sj=.025, mini
 
     if any(not math.isfinite(v) or not 0 < v <= 1 for v in (minimum_sj, minimum_sicn)):
         raise ValueError("Quality floors must be finite and in (0,1]")
-    for value, maximum in ((max_coupled_nodes, 4), (max_affected_tets, 512), (max_deficient_seeds, 8)):
+    for value, maximum in ((max_coupled_nodes, 4), (max_affected_tets, 512), (max_deficient_seeds, 32)):
         if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer)) or not 1 <= value <= maximum:
             raise ValueError("Smoothing budgets must be positive integers within their bounded limits")
     if not math.isfinite(time_budget_seconds) or time_budget_seconds <= 0:
@@ -99,6 +100,8 @@ def repair_seed_interior(points, tetrahedra, triangles, *, minimum_sj=.025, mini
     floors = np.array((minimum_sj, minimum_sicn))
     fixed = np.unique(skin)
     fixed_set = set(map(int, fixed))
+    fixed_mask = np.zeros(len(xyz), dtype=bool)
+    fixed_mask[fixed] = True
     started = monotonic()
     deadline = started+time_budget_seconds
     report = dict(method="bounded constrained single and coupled interior-star smoothing",
@@ -138,6 +141,11 @@ def repair_seed_interior(points, tetrahedra, triangles, *, minimum_sj=.025, mini
 
     quality, _ = _quality_and_volume(xyz, tets)
     bad = np.flatnonzero(np.any(quality < floors, axis=1))
+    # An immutable boundary-only cell cannot seed an interior optimization.
+    # Exclude it before spending the bounded candidate count, so harder fixed
+    # cells do not hide a repairable interior neighborhood farther in the list.
+    bad = bad[np.any(~fixed_mask[tets[bad]], axis=1)]
+    report['coupled_eligible_seed_count'] = len(bad)
     bad = bad[np.argsort((quality[bad]/floors).min(1), kind="stable")][:max_deficient_seeds]
     for bad_row in bad:
         if monotonic() >= deadline:

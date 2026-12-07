@@ -1,0 +1,5286 @@
+{
+  "input": "i27o_gc_turbo_vol2.brep",
+  "source_original_path": "/workspace/scratch/a89b47e29747/hexme-upstream/original/i27o_gc_turbo_vol2.brep",
+  "original_input_paths": [
+    "/workspace/scratch/a89b47e29747/hexme-upstream/original/i27o_gc_turbo_vol2.brep"
+  ],
+  "sha256": "62e8516037c2b59946d76cbaf3baf5fa675caf34ae5868f51d45cffbb63b8be1",
+  "gmsh": "4.15.2",
+  "method": "ordered-simplex-thirding",
+  "seed": "Netgen OCC",
+  "stage": "complete",
+  "requested_boundary_tolerance_mm": 0.02,
+  "source_cad": "source.brep",
+  "netgen_size_mm": 12.984804285119072,
+  "seed_attempts": [
+    {
+      "sizing": "stock",
+      "log": "netgen-stock.log",
+      "seconds": 4.828,
+      "exit_code": 1,
+      "timed_out": false,
+      "last_reported_face": {
+        "number": 56,
+        "total": 56,
+        "projection": "parameter space projection"
+      },
+      "surface_error_faces": [],
+      "kernel_message": "Meshing of domain 1 failed with error: Stop meshing since boundary mesh is overlapping"
+    },
+    {
+      "sizing": "trim",
+      "log": "netgen-trim.log",
+      "seconds": 20.372,
+      "exit_code": 0,
+      "timed_out": false,
+      "last_reported_face": {
+        "number": 56,
+        "total": 56,
+        "projection": "parameter space projection"
+      },
+      "surface_error_faces": [],
+      "kernel_message": "ImproveMesh",
+      "quality": {
+        "count": 139270,
+        "min_abs_sicn": 0.007382799712640041,
+        "below_sicn_floor": 108,
+        "min_corner_sj": 0.0020940840773344682,
+        "below_sj_floor": 100,
+        "worst_element_tag": 57053,
+        "worst_centroid_mm": [
+          16.832150187113818,
+          -31.542959849223738,
+          19.227971280090422
+        ]
+      }
+    },
+    {
+      "sizing": "tangent",
+      "log": "netgen-tangent.log",
+      "seconds": 42.55,
+      "exit_code": 0,
+      "timed_out": false,
+      "last_reported_face": {
+        "number": 56,
+        "total": 56,
+        "projection": "parameter space projection"
+      },
+      "surface_error_faces": [],
+      "kernel_message": "Completed boundary retry checkpoint: seed-tangent-smoothed.npz",
+      "retry_plan": {
+        "kind": "surface_width",
+        "eligible": true,
+        "diagnosis": {
+          "minimum_sicn": 0.08,
+          "deficient_facets": 79,
+          "minimum_fixed_facet_bound": 0.009544397092732918,
+          "face_ids": [
+            5,
+            7,
+            43,
+            47,
+            53
+          ],
+          "edge_ids": [],
+          "facets": [],
+          "reason": "More than 64 fixed facets require a different surface-meshing strategy"
+        },
+        "maximum_size": 12.984804285119072,
+        "width_factor": 4.0,
+        "maximum_intervals": 4096,
+        "maximum_deficient_facets": 128,
+        "source_boundary_changed": true,
+        "cad_geometry_modified": false,
+        "native_curvature_restrictions_retained": true,
+        "reason": "Diagnosed thin-face width bounds are available; full mesh audit is required",
+        "face_size_bounds": [
+          {
+            "face_id": 5,
+            "original_area": 38.91637878724268,
+            "original_perimeter": 77.3076401743374,
+            "face_width": 1.0067925679656469,
+            "maximum_size": 4.0271702718625875
+          },
+          {
+            "face_id": 7,
+            "original_area": 23.657722614108838,
+            "original_perimeter": 116.84179907066441,
+            "face_width": 0.4049530699163739,
+            "maximum_size": 1.6198122796654957
+          },
+          {
+            "face_id": 43,
+            "original_area": 3.047339931683651,
+            "original_perimeter": 33.555781283633856,
+            "face_width": 0.18162831053913972,
+            "maximum_size": 0.7265132421565589
+          },
+          {
+            "face_id": 47,
+            "original_area": 66.27240562294631,
+            "original_perimeter": 110.17861186205414,
+            "face_width": 1.2029994661018366,
+            "maximum_size": 4.8119978644073464
+          },
+          {
+            "face_id": 53,
+            "original_area": 2.0509884523565978,
+            "original_perimeter": 128.7307766346762,
+            "face_width": 0.03186477244951419,
+            "maximum_size": 0.12745908979805676
+          }
+        ],
+        "affected_edge_ids": [
+          2,
+          4,
+          15,
+          19,
+          20,
+          21,
+          25,
+          27,
+          28,
+          59,
+          71,
+          74,
+          75,
+          152,
+          155
+        ],
+        "edge_size_bounds": {
+          "2": 4.0271702718625875,
+          "4": 0.12745908979805676,
+          "15": 0.12745908979805676,
+          "19": 4.0271702718625875,
+          "20": 4.0271702718625875,
+          "21": 1.6198122796654957,
+          "25": 4.8119978644073464,
+          "27": 1.6198122796654957,
+          "28": 0.7265132421565589,
+          "59": 0.12745908979805676,
+          "71": 4.8119978644073464,
+          "74": 0.7265132421565589,
+          "75": 4.8119978644073464,
+          "152": 0.7265132421565589,
+          "155": 4.8119978644073464
+        },
+        "original_edge_lengths": {
+          "2": 36.774478514003164,
+          "19": 2.7316662387947237,
+          "20": 37.80149542153951,
+          "21": 58.292790706874165,
+          "27": 58.198390029625315,
+          "28": 0.35061833416493093,
+          "74": 16.601080066929534,
+          "152": 16.60408288253939,
+          "25": 53.421808229949534,
+          "71": 2.376344903689346,
+          "75": 16.17629518474131,
+          "155": 38.20416354367396,
+          "4": 64.28995434020233,
+          "15": 0.10161673810596039,
+          "59": 64.33920555636792
+        },
+        "estimated_intervals": 1176,
+        "previous_boundary_diagnosis": {
+          "minimum_sicn": 0.08,
+          "deficient_facets": 79,
+          "minimum_fixed_facet_bound": 0.009544397092732918,
+          "face_ids": [
+            5,
+            7,
+            43,
+            47,
+            53
+          ],
+          "edge_ids": [],
+          "facets": [],
+          "reason": "No improving bounded CAD curve-junction retry",
+          "eligible": false,
+          "partitions": {},
+          "junctions": [],
+          "source_boundary_changed": false,
+          "cad_geometry_modified": false,
+          "parameter_backend": "arc_length_quadrature",
+          "user_maximum_size": 12.984804285119072,
+          "native_curvature_partition_preserved": true,
+          "kind": "junction"
+        },
+        "checkpoints": [
+          "seed-tangent-surface-before.npz",
+          "seed-tangent-surface-after.npz",
+          "seed-tangent-volume.npz",
+          "seed-tangent-smoothed.npz"
+        ],
+        "surface_repair": {
+          "method": "UV-convex same-CAD-face diagonal exchange",
+          "changes": [],
+          "deficient_facets_before": 20,
+          "coordinates_unchanged": true,
+          "cad_curve_segments_unchanged": true,
+          "cad_face_ownership_unchanged": true,
+          "maximum_flips": 32,
+          "applied_flips": 0,
+          "affected_cad_faces": [],
+          "deficient_facets_after": 20,
+          "minimum_fixed_facet_bound": 0.014360798309923532,
+          "changed_triangle_rows": 0,
+          "budget_exhausted": false
+        },
+        "actual_curve_discretization": {
+          "2": {
+            "intervals": 16,
+            "maximum_native_chord_mm": 2.496947886688418,
+            "native_curve_id": 2,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 0.018636628071205447,
+            "maximum_chord_mm": 2.496947886688418,
+            "parameter_recovery_error_mm": 3.552713678800501e-15,
+            "exact_cad_parameter_recovery": true
+          },
+          "4": {
+            "intervals": 456,
+            "maximum_native_chord_mm": 0.14962021244291224,
+            "native_curve_id": 4,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 6.690129575482738e-05,
+            "maximum_chord_mm": 0.14962021244291224,
+            "parameter_recovery_error_mm": 2.087809746938608e-14,
+            "exact_cad_parameter_recovery": true
+          },
+          "15": {
+            "intervals": 1,
+            "maximum_native_chord_mm": 0.10161673810596042,
+            "native_curve_id": 15,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 5.0242958677880805e-15,
+            "maximum_chord_mm": 0.10161673810596042,
+            "parameter_recovery_error_mm": 0.0,
+            "exact_cad_parameter_recovery": true
+          },
+          "19": {
+            "intervals": 2,
+            "maximum_native_chord_mm": 1.5607578799728288,
+            "native_curve_id": 19,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 3.552713678800501e-15,
+            "maximum_chord_mm": 1.5607578799728288,
+            "parameter_recovery_error_mm": 0.0,
+            "exact_cad_parameter_recovery": true
+          },
+          "20": {
+            "intervals": 14,
+            "maximum_native_chord_mm": 3.306568317330463,
+            "native_curve_id": 20,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 0.02902333800092607,
+            "maximum_chord_mm": 3.306568317330463,
+            "parameter_recovery_error_mm": 1.0048591735576161e-14,
+            "exact_cad_parameter_recovery": true
+          },
+          "21": {
+            "intervals": 113,
+            "maximum_native_chord_mm": 0.5661408115963277,
+            "native_curve_id": 21,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 0.0007419385808738469,
+            "maximum_chord_mm": 0.5661408115963277,
+            "parameter_recovery_error_mm": 2.929642751054232e-14,
+            "exact_cad_parameter_recovery": true
+          },
+          "25": {
+            "intervals": 103,
+            "maximum_native_chord_mm": 0.5920447837976451,
+            "native_curve_id": 25,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 0.0008113880379511025,
+            "maximum_chord_mm": 0.5920447837976438,
+            "parameter_recovery_error_mm": 4.0351070721557915e-14,
+            "exact_cad_parameter_recovery": true
+          },
+          "27": {
+            "intervals": 110,
+            "maximum_native_chord_mm": 0.6468505754491483,
+            "native_curve_id": 27,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 0.0009843855413575622,
+            "maximum_chord_mm": 0.6468505754491434,
+            "parameter_recovery_error_mm": 2.929642751054232e-14,
+            "exact_cad_parameter_recovery": true
+          },
+          "28": {
+            "intervals": 1,
+            "maximum_native_chord_mm": 0.34882514859759395,
+            "native_curve_id": 28,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 0.015327336661342351,
+            "maximum_chord_mm": 0.34882514859759395,
+            "parameter_recovery_error_mm": 0.0,
+            "exact_cad_parameter_recovery": true
+          },
+          "59": {
+            "intervals": 450,
+            "maximum_native_chord_mm": 0.14976132566100803,
+            "native_curve_id": 59,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 7.013873628905267e-05,
+            "maximum_chord_mm": 0.149761325661008,
+            "parameter_recovery_error_mm": 2.3402279449867432e-14,
+            "exact_cad_parameter_recovery": true
+          },
+          "71": {
+            "intervals": 6,
+            "maximum_native_chord_mm": 0.5118070270835005,
+            "native_curve_id": 71,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 0.020749015510834155,
+            "maximum_chord_mm": 0.5118070270834811,
+            "parameter_recovery_error_mm": 2.4613922385709617e-14,
+            "exact_cad_parameter_recovery": true
+          },
+          "74": {
+            "intervals": 31,
+            "maximum_native_chord_mm": 0.5745977858340205,
+            "native_curve_id": 74,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 0.0007726400113710412,
+            "maximum_chord_mm": 0.574597785834017,
+            "parameter_recovery_error_mm": 2.0097183471152322e-14,
+            "exact_cad_parameter_recovery": true
+          },
+          "75": {
+            "intervals": 33,
+            "maximum_native_chord_mm": 0.5897137909414153,
+            "native_curve_id": 75,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 0.005504553172319055,
+            "maximum_chord_mm": 0.5897137909414153,
+            "parameter_recovery_error_mm": 3.2766441552384e-14,
+            "exact_cad_parameter_recovery": true
+          },
+          "152": {
+            "intervals": 31,
+            "maximum_native_chord_mm": 0.5844847601208313,
+            "native_curve_id": 152,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 0.0007907984482505574,
+            "maximum_chord_mm": 0.5844847601208313,
+            "parameter_recovery_error_mm": 1.0060458552775756e-13,
+            "exact_cad_parameter_recovery": true
+          },
+          "155": {
+            "intervals": 75,
+            "maximum_native_chord_mm": 0.5992131898458783,
+            "native_curve_id": 155,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 0.0008468379573627738,
+            "maximum_chord_mm": 0.5992131898458884,
+            "parameter_recovery_error_mm": 2.27845031657011e-13,
+            "exact_cad_parameter_recovery": true
+          }
+        },
+        "boundary_quality_deferred": {
+          "deficient_facets": 20,
+          "minimum_fixed_facet_bound": 0.014360798309923532,
+          "maximum_deficient_facets": 128,
+          "closed_oriented_skin": true,
+          "final_parent_quality_and_geometry_audit_required": true,
+          "source_CAD_geometry_modified": false,
+          "reason": "Explicit tolerance may repair the completed Tet seed; this candidate is not accepted yet"
+        },
+        "volume_fill_preservation": {
+          "boundary_coordinates_unchanged": true,
+          "oriented_owned_triangles_unchanged": true,
+          "oriented_curve_segments_unchanged": true,
+          "curve_ownership_unchanged": true
+        },
+        "interior_smoothing": {
+          "method": "bounded constrained single and coupled interior-star smoothing",
+          "below_before": 67,
+          "single_trials": 96,
+          "coupled_trials": [
+            {
+              "nodes": [
+                40319
+              ],
+              "affected_tetrahedra": 12,
+              "minimum_normalized_quality": 0.16065040444636905,
+              "iterations": 11,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40319
+              ],
+              "affected_tetrahedra": 12,
+              "minimum_normalized_quality": 0.16065040444101908,
+              "iterations": 9,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40309
+              ],
+              "affected_tetrahedra": 12,
+              "minimum_normalized_quality": 0.16384397095329015,
+              "iterations": 10,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40309
+              ],
+              "affected_tetrahedra": 12,
+              "minimum_normalized_quality": 0.16384397095328648,
+              "iterations": 13,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40309,
+                40323
+              ],
+              "affected_tetrahedra": 18,
+              "minimum_normalized_quality": 0.165596832971752,
+              "iterations": 13,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40309,
+                40323
+              ],
+              "affected_tetrahedra": 18,
+              "minimum_normalized_quality": 0.16559683297329103,
+              "iterations": 9,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40309,
+                40323
+              ],
+              "affected_tetrahedra": 18,
+              "minimum_normalized_quality": 0.16559683297130443,
+              "iterations": 17,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40323
+              ],
+              "affected_tetrahedra": 10,
+              "minimum_normalized_quality": 0.32164013215443943,
+              "iterations": 9,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40323
+              ],
+              "affected_tetrahedra": 10,
+              "minimum_normalized_quality": 0.3216401321516697,
+              "iterations": 12,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40323,
+                40309
+              ],
+              "affected_tetrahedra": 18,
+              "minimum_normalized_quality": 0.1655968329716983,
+              "iterations": 13,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40323,
+                40309
+              ],
+              "affected_tetrahedra": 18,
+              "minimum_normalized_quality": 0.16559683297308736,
+              "iterations": 13,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40323,
+                40309
+              ],
+              "affected_tetrahedra": 18,
+              "minimum_normalized_quality": 0.1655968329733196,
+              "iterations": 14,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40318
+              ],
+              "affected_tetrahedra": 16,
+              "minimum_normalized_quality": 0.3248522168603562,
+              "iterations": 9,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40318
+              ],
+              "affected_tetrahedra": 16,
+              "minimum_normalized_quality": 0.32485221685905075,
+              "iterations": 12,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40318,
+                40324
+              ],
+              "affected_tetrahedra": 28,
+              "minimum_normalized_quality": 0.32701891455144233,
+              "iterations": 11,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40318,
+                40324
+              ],
+              "affected_tetrahedra": 28,
+              "minimum_normalized_quality": 0.32701891454991705,
+              "iterations": 7,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40318,
+                40324
+              ],
+              "affected_tetrahedra": 28,
+              "minimum_normalized_quality": 0.3270189145508273,
+              "iterations": 13,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40320
+              ],
+              "affected_tetrahedra": 14,
+              "minimum_normalized_quality": 0.44121101332140256,
+              "iterations": 6,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40320
+              ],
+              "affected_tetrahedra": 14,
+              "minimum_normalized_quality": 0.44121101332134854,
+              "iterations": 9,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40320
+              ],
+              "affected_tetrahedra": 14,
+              "minimum_normalized_quality": 0.44121101332140256,
+              "iterations": 6,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40320
+              ],
+              "affected_tetrahedra": 14,
+              "minimum_normalized_quality": 0.4412110133213957,
+              "iterations": 9,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40324
+              ],
+              "affected_tetrahedra": 16,
+              "minimum_normalized_quality": 0.47886427741569676,
+              "iterations": 9,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40324
+              ],
+              "affected_tetrahedra": 16,
+              "minimum_normalized_quality": 0.4788642774157538,
+              "iterations": 11,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40324,
+                40318
+              ],
+              "affected_tetrahedra": 28,
+              "minimum_normalized_quality": 0.3270189145514231,
+              "iterations": 11,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40324,
+                40318
+              ],
+              "affected_tetrahedra": 28,
+              "minimum_normalized_quality": 0.3270189145511528,
+              "iterations": 11,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40324,
+                40318
+              ],
+              "affected_tetrahedra": 28,
+              "minimum_normalized_quality": 0.32701891455178145,
+              "iterations": 15,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40324,
+                40318,
+                23758
+              ],
+              "affected_tetrahedra": 48,
+              "minimum_normalized_quality": 0.3270189145507331,
+              "iterations": 10,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40324,
+                40318,
+                23758
+              ],
+              "affected_tetrahedra": 48,
+              "minimum_normalized_quality": 0.32701891455178167,
+              "iterations": 1,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40324,
+                40318,
+                23758
+              ],
+              "affected_tetrahedra": 48,
+              "minimum_normalized_quality": 0.3270189145467444,
+              "iterations": 12,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40324,
+                40318,
+                23758,
+                23781
+              ],
+              "affected_tetrahedra": 58,
+              "minimum_normalized_quality": 0.3270189145488083,
+              "iterations": 10,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40324,
+                40318,
+                23758,
+                23781
+              ],
+              "affected_tetrahedra": 58,
+              "minimum_normalized_quality": 0.3270189145517816,
+              "iterations": 1,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40324,
+                40318,
+                23758,
+                23781
+              ],
+              "affected_tetrahedra": 58,
+              "minimum_normalized_quality": 0.3270189145474422,
+              "iterations": 10,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40311
+              ],
+              "affected_tetrahedra": 10,
+              "minimum_normalized_quality": 0.4808058579957102,
+              "iterations": 9,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40311
+              ],
+              "affected_tetrahedra": 10,
+              "minimum_normalized_quality": 0.4808058579956979,
+              "iterations": 12,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40311,
+                40418
+              ],
+              "affected_tetrahedra": 16,
+              "minimum_normalized_quality": 0.48418120975483303,
+              "iterations": 12,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40311,
+                40418
+              ],
+              "affected_tetrahedra": 16,
+              "minimum_normalized_quality": 0.4841812097546673,
+              "iterations": 7,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                40311,
+                40418
+              ],
+              "affected_tetrahedra": 16,
+              "minimum_normalized_quality": 0.4841812097548974,
+              "iterations": 14,
+              "solver_success": true
+            }
+          ],
+          "changes": [
+            {
+              "node": 21133,
+              "before": [
+                16.760344966469937,
+                -31.46915330005654,
+                19.218411440913492
+              ],
+              "after": [
+                16.779071495255028,
+                -31.42736538949747,
+                19.22230445216107
+              ],
+              "method": "single"
+            },
+            {
+              "node": 20994,
+              "before": [
+                17.47137384710979,
+                -31.468983957626197,
+                18.933225328800187
+              ],
+              "after": [
+                17.45028110925978,
+                -31.43352317836747,
+                18.92748875369378
+              ],
+              "method": "single"
+            },
+            {
+              "node": 40476,
+              "before": [
+                16.634408842756283,
+                -31.452652754382544,
+                19.261069725466868
+              ],
+              "after": [
+                16.66339331276245,
+                -31.417134881842397,
+                19.269572072631135
+              ],
+              "method": "single"
+            }
+          ],
+          "time_budget_seconds": 45.0,
+          "max_coupled_nodes": 4,
+          "max_affected_tets": 512,
+          "max_deficient_seeds": 8,
+          "budget_exhausted": false,
+          "coupled_eligible_seed_count": 64,
+          "below_after": 64,
+          "minimum_sj_before": 0.0037948134495152538,
+          "minimum_sicn_before": 0.011708990582260796,
+          "minimum_sj_after": 0.0037948134495152538,
+          "minimum_sicn_after": 0.011708990582260796,
+          "changed_interior_nodes": 3,
+          "boundary_coordinates_unchanged": true,
+          "connectivity_unchanged": true,
+          "positive_determinants": true,
+          "volume_before": 1114952.7732286567,
+          "volume_after": 1114952.7732286565,
+          "seconds": 3.007637374998012
+        }
+      },
+      "quality": {
+        "count": 200409,
+        "min_abs_sicn": 0.011708990582246408,
+        "below_sicn_floor": 64,
+        "min_corner_sj": 0.0037948134495152525,
+        "below_sj_floor": 25,
+        "worst_element_tag": 30628,
+        "worst_centroid_mm": [
+          1.5049835901112862,
+          -31.399888248867708,
+          22.70594007103657
+        ]
+      },
+      "selected": true
+    }
+  ],
+  "active_seed_policy": "tangent",
+  "seed_seconds": 68.106,
+  "netgen": "6.2.2608",
+  "cad_domain_selection": {
+    "policy": "original_single_solid",
+    "source_solid_id": 0,
+    "cad_geometry_modified": false,
+    "inventory": {
+      "faces": {
+        "source": 56,
+        "solid_domain": 56
+      },
+      "edges": {
+        "source": 159,
+        "solid_domain": 159
+      },
+      "vertices": {
+        "source": 107,
+        "solid_domain": 107
+      }
+    },
+    "domain_to_source": {
+      "faces": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "edges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158
+      ],
+      "vertices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106
+      ]
+    },
+    "excluded_lower_dimensional_entities": {
+      "faces": [],
+      "edges": [],
+      "vertices": []
+    },
+    "all_original_solid_faces_retained": true
+  },
+  "seed_checkpoint": "seed-tolerance.msh",
+  "selected_seed_policy": "boundary_tolerance",
+  "seed_checkpoint_sha256": "0a44f3205f421d994a2d2be5afe31f4648e3bf46ce4f36db371794ba736c1397",
+  "seed_source_binding": {
+    "kind": "msh_source_sha256",
+    "cad_sha256": "62e8516037c2b59946d76cbaf3baf5fa675caf34ae5868f51d45cffbb63b8be1",
+    "seed_sha256": "0a44f3205f421d994a2d2be5afe31f4648e3bf46ce4f36db371794ba736c1397"
+  },
+  "reference_cad": {
+    "input": "source.brep",
+    "sha256": "62e8516037c2b59946d76cbaf3baf5fa675caf34ae5868f51d45cffbb63b8be1",
+    "volume": 1122219.6539794242,
+    "faces": 56
+  },
+  "checkpoint_cad_volume": 1122119.164044334,
+  "boundary_tolerance_attempt": {
+    "method": "bounded joint curve-node and interior-star regularization",
+    "requested_tolerance": 0.02,
+    "original_cad_vertices": 107,
+    "below_before": 64,
+    "trials": [
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 29,
+        "minimum_ratio": 0.5140250187274218,
+        "boundary_shift": 0.01999999999988934,
+        "iterations": 13,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 29,
+        "minimum_ratio": 0.5140250187274135,
+        "boundary_shift": 0.01999999999988786,
+        "iterations": 12,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319,
+          40323
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 35,
+        "minimum_ratio": 0.5659444948588968,
+        "boundary_shift": 0.019999999999889547,
+        "iterations": 15,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319,
+          40323
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 35,
+        "minimum_ratio": 0.5659444948588968,
+        "boundary_shift": 0.019999999999889547,
+        "iterations": 15,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319,
+          40323
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 35,
+        "minimum_ratio": 0.5659444948586723,
+        "boundary_shift": 0.019999999999887955,
+        "iterations": 16,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319,
+          40323,
+          40309
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 36,
+        "minimum_ratio": 0.5675829520974437,
+        "boundary_shift": 0.01999999999988784,
+        "iterations": 16,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319,
+          40323,
+          40309
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 36,
+        "minimum_ratio": 0.5675829521002803,
+        "boundary_shift": 0.0199999999998884,
+        "iterations": 15,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319,
+          40323,
+          40309
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 36,
+        "minimum_ratio": 0.5675829521015999,
+        "boundary_shift": 0.019999999999888017,
+        "iterations": 17,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1738,
+        "interior_nodes": [
+          40309
+        ],
+        "boundary_nodes": [
+          642,
+          2728,
+          2729
+        ],
+        "affected_tets": 36,
+        "minimum_ratio": 1.0299999999994265,
+        "boundary_shift": 0.003926673487713137,
+        "iterations": 3,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 2591,
+        "interior_nodes": [
+          40320
+        ],
+        "boundary_nodes": [
+          1729,
+          1730,
+          2010
+        ],
+        "affected_tets": 31,
+        "minimum_ratio": 1.0300035478115726,
+        "boundary_shift": 0.0069662844153580055,
+        "iterations": 3,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 43,
+        "minimum_ratio": 0.8089469039510189,
+        "boundary_shift": 0.019999999999890078,
+        "iterations": 11,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 43,
+        "minimum_ratio": 0.8089469039509921,
+        "boundary_shift": 0.01999999999988733,
+        "iterations": 11,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324,
+          40418
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 49,
+        "minimum_ratio": 0.8864665196612517,
+        "boundary_shift": 0.019999999999888187,
+        "iterations": 14,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324,
+          40418
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 49,
+        "minimum_ratio": 0.8864665196612517,
+        "boundary_shift": 0.019999999999888187,
+        "iterations": 14,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324,
+          40418
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 49,
+        "minimum_ratio": 0.8864665196615416,
+        "boundary_shift": 0.01999999999988752,
+        "iterations": 14,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324,
+          40418,
+          40311
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 49,
+        "minimum_ratio": 0.887634887288395,
+        "boundary_shift": 0.019999999999887438,
+        "iterations": 14,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324,
+          40418,
+          40311
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 49,
+        "minimum_ratio": 0.887634887290309,
+        "boundary_shift": 0.01999999999988971,
+        "iterations": 14,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324,
+          40418,
+          40311
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 49,
+        "minimum_ratio": 0.887634887290511,
+        "boundary_shift": 0.019999999999888947,
+        "iterations": 17,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 2269,
+        "interior_nodes": [
+          40311
+        ],
+        "boundary_nodes": [
+          640,
+          2726,
+          2727
+        ],
+        "affected_tets": 41,
+        "minimum_ratio": 1.0299999999997425,
+        "boundary_shift": 0.0025471714509748954,
+        "iterations": 3,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 59532,
+        "interior_nodes": [
+          40349
+        ],
+        "boundary_nodes": [
+          2802,
+          3146
+        ],
+        "affected_tets": 27,
+        "minimum_ratio": 1.029999999975398,
+        "boundary_shift": 0.0038840511203169057,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 73223,
+        "interior_nodes": [
+          37497
+        ],
+        "boundary_nodes": [
+          156,
+          1716,
+          157
+        ],
+        "affected_tets": 46,
+        "minimum_ratio": 1.0300003030618652,
+        "boundary_shift": 0.019715681526513748,
+        "iterations": 4,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 92883,
+        "interior_nodes": [
+          39858
+        ],
+        "boundary_nodes": [
+          1999,
+          2000,
+          2832
+        ],
+        "affected_tets": 36,
+        "minimum_ratio": 1.030025817752984,
+        "boundary_shift": 0.003833188070370609,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 1,
+        "seed": 83312,
+        "interior_nodes": [
+          23678
+        ],
+        "boundary_nodes": [
+          638,
+          2725,
+          639
+        ],
+        "affected_tets": 58,
+        "minimum_ratio": 1.0300000011048311,
+        "boundary_shift": 0.019724861889902717,
+        "iterations": 4,
+        "converged": true
+      },
+      {
+        "round": 1,
+        "seed": 57477,
+        "interior_nodes": [
+          40346
+        ],
+        "boundary_nodes": [
+          534,
+          2621,
+          2622
+        ],
+        "affected_tets": 45,
+        "minimum_ratio": 1.029999999999828,
+        "boundary_shift": 0.0023637105416126018,
+        "iterations": 3,
+        "converged": true
+      },
+      {
+        "round": 1,
+        "seed": 194087,
+        "interior_nodes": [
+          40457
+        ],
+        "boundary_nodes": [
+          637,
+          2723,
+          2724
+        ],
+        "affected_tets": 47,
+        "minimum_ratio": 1.0301931058660536,
+        "boundary_shift": 0.0016548700161746518,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 1,
+        "seed": 121762,
+        "interior_nodes": [
+          21046
+        ],
+        "boundary_nodes": [
+          527,
+          2614,
+          2615
+        ],
+        "affected_tets": 51,
+        "minimum_ratio": 1.0300000000373277,
+        "boundary_shift": 0.003680045619754539,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 1,
+        "seed": 7162,
+        "interior_nodes": [
+          21278
+        ],
+        "boundary_nodes": [
+          536,
+          2623,
+          2624
+        ],
+        "affected_tets": 49,
+        "minimum_ratio": 1.0299999999995102,
+        "boundary_shift": 0.000985985015056243,
+        "iterations": 3,
+        "converged": true
+      },
+      {
+        "round": 1,
+        "seed": 68134,
+        "interior_nodes": [
+          40362
+        ],
+        "boundary_nodes": [
+          531,
+          2618,
+          2619
+        ],
+        "affected_tets": 37,
+        "minimum_ratio": 1.0300000000039053,
+        "boundary_shift": 0.0018069094375028625,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 2,
+        "seed": 176667,
+        "interior_nodes": [
+          21286
+        ],
+        "boundary_nodes": [
+          537,
+          2625,
+          538
+        ],
+        "affected_tets": 55,
+        "minimum_ratio": 1.0300000000510976,
+        "boundary_shift": 0.0015979171876116737,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 2,
+        "seed": 93592,
+        "interior_nodes": [
+          40384
+        ],
+        "boundary_nodes": [
+          529,
+          2617,
+          530
+        ],
+        "affected_tets": 42,
+        "minimum_ratio": 1.0299999999996414,
+        "boundary_shift": 0.0007289619510766068,
+        "iterations": 3,
+        "converged": true
+      },
+      {
+        "round": 2,
+        "seed": 47016,
+        "interior_nodes": [
+          40333
+        ],
+        "boundary_nodes": [
+          532,
+          2620,
+          533
+        ],
+        "affected_tets": 38,
+        "minimum_ratio": 1.0302162216076953,
+        "boundary_shift": 0.0003263310351743942,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 2,
+        "seed": 197710,
+        "interior_nodes": [
+          21372
+        ],
+        "boundary_nodes": [
+          541,
+          2628,
+          2629
+        ],
+        "affected_tets": 47,
+        "minimum_ratio": 1.029999999983765,
+        "boundary_shift": 0.001252214899165587,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 2,
+        "seed": 193944,
+        "interior_nodes": [
+          40458
+        ],
+        "boundary_nodes": [
+          539,
+          2626,
+          2627
+        ],
+        "affected_tets": 36,
+        "minimum_ratio": 1.0300000000330398,
+        "boundary_shift": 0.0003253543677034476,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 2,
+        "seed": 47391,
+        "interior_nodes": [
+          40334
+        ],
+        "boundary_nodes": [
+          524,
+          2611,
+          2612
+        ],
+        "affected_tets": 38,
+        "minimum_ratio": 1.0299999999989977,
+        "boundary_shift": 0.0008912010420505588,
+        "iterations": 3,
+        "converged": true
+      },
+      {
+        "round": 2,
+        "seed": 116740,
+        "interior_nodes": [
+          40421
+        ],
+        "boundary_nodes": [
+          525,
+          2613,
+          526
+        ],
+        "affected_tets": 35,
+        "minimum_ratio": 1.0301251528975774,
+        "boundary_shift": 0.00018989761640437493,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 3,
+        "seed": 74776,
+        "interior_nodes": [
+          40368
+        ],
+        "boundary_nodes": [
+          522,
+          2609,
+          2610
+        ],
+        "affected_tets": 44,
+        "minimum_ratio": 1.0300000000004912,
+        "boundary_shift": 0.00013764941789127396,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 3,
+        "seed": 193832,
+        "interior_nodes": [
+          40460
+        ],
+        "boundary_nodes": [
+          543,
+          2630,
+          2631
+        ],
+        "affected_tets": 44,
+        "minimum_ratio": 1.030024804631493,
+        "boundary_shift": 9.130266086636788e-05,
+        "iterations": 2,
+        "converged": true
+      }
+    ],
+    "changes": [
+      {
+        "round": 0,
+        "nodes": [
+          40309,
+          642,
+          2728,
+          2729
+        ],
+        "positions": [
+          [
+            1.5926892744242787,
+            -31.466317231845597,
+            22.72114022598719
+          ],
+          [
+            1.5530873116454602,
+            -31.37685079777749,
+            22.704437800119535
+          ],
+          [
+            1.687580426112174,
+            -31.376373283128157,
+            22.706845589081734
+          ],
+          [
+            1.5478397491598184,
+            -31.3773843322247,
+            22.70998777596407
+          ]
+        ]
+      },
+      {
+        "round": 0,
+        "nodes": [
+          40320,
+          1729,
+          1730,
+          2010
+        ],
+        "positions": [
+          [
+            25.80061566281847,
+            -71.92244701146763,
+            -66.03884635587161
+          ],
+          [
+            25.93743885400893,
+            -71.9298921553873,
+            -66.45473264732232
+          ],
+          [
+            26.42418265324966,
+            -71.92466651020982,
+            -66.18400388140377
+          ],
+          [
+            25.937496353349353,
+            -71.90615499867852,
+            -66.45397755994755
+          ]
+        ]
+      },
+      {
+        "round": 0,
+        "nodes": [
+          40311,
+          640,
+          2726,
+          2727
+        ],
+        "positions": [
+          [
+            1.8752699295807518,
+            -31.464586577177126,
+            22.711663486359644
+          ],
+          [
+            1.8365374204973135,
+            -31.37692076154297,
+            22.693714373463322
+          ],
+          [
+            1.9712827859202162,
+            -31.376474039492543,
+            22.69449729606482
+          ],
+          [
+            1.8293647492520757,
+            -31.37728944610092,
+            22.699308833909956
+          ]
+        ]
+      },
+      {
+        "round": 0,
+        "nodes": [
+          40349,
+          2802,
+          3146
+        ],
+        "positions": [
+          [
+            51.268342586601065,
+            -71.88959662309995,
+            -3.1707895243587387
+          ],
+          [
+            51.62386298202469,
+            -71.90655202553475,
+            -3.2506841209146526
+          ],
+          [
+            51.616480074337495,
+            -71.92671574585175,
+            -3.22375050972952
+          ]
+        ]
+      },
+      {
+        "round": 0,
+        "nodes": [
+          37497,
+          156,
+          1716,
+          157
+        ],
+        "positions": [
+          [
+            -28.22232361528602,
+            -33.174628771594634,
+            11.18375767800892
+          ],
+          [
+            -28.494771189542394,
+            -31.37742846857248,
+            11.500968824476772
+          ],
+          [
+            -28.56521369353787,
+            -31.37525560249333,
+            11.582338015046398
+          ],
+          [
+            -30.24422525060141,
+            -31.377196384903062,
+            9.801225914400097
+          ]
+        ]
+      },
+      {
+        "round": 0,
+        "nodes": [
+          39858,
+          1999,
+          2000,
+          2832
+        ],
+        "positions": [
+          [
+            7.241316013704383,
+            -71.92136304737194,
+            -72.19099547515859
+          ],
+          [
+            6.775774634456522,
+            -71.9229430749939,
+            -72.66461593617134
+          ],
+          [
+            7.296295676475453,
+            -71.92677138851607,
+            -72.59642592683406
+          ],
+          [
+            7.296160029879281,
+            -71.90435437413846,
+            -72.59596273639136
+          ]
+        ]
+      },
+      {
+        "round": 1,
+        "nodes": [
+          23678,
+          638,
+          2725,
+          639
+        ],
+        "positions": [
+          [
+            2.077133447092701,
+            -31.472611147278855,
+            22.671063967756318
+          ],
+          [
+            2.132745255194775,
+            -31.375392543973994,
+            22.666873948271565
+          ],
+          [
+            2.1130110735224226,
+            -31.37704370436665,
+            22.685779951548206
+          ],
+          [
+            1.978282645112833,
+            -31.377117839527198,
+            22.68873116318991
+          ]
+        ]
+      },
+      {
+        "round": 1,
+        "nodes": [
+          40346,
+          534,
+          2621,
+          2622
+        ],
+        "positions": [
+          [
+            16.313398456646404,
+            -31.466553573694327,
+            19.440730134333332
+          ],
+          [
+            16.32448068094279,
+            -31.3771178395272,
+            19.418396628527123
+          ],
+          [
+            16.373718217314792,
+            -31.37679705786759,
+            19.40396942301162
+          ],
+          [
+            16.23515022882146,
+            -31.376900618078547,
+            19.461291612800252
+          ]
+        ]
+      },
+      {
+        "round": 1,
+        "nodes": [
+          40457,
+          637,
+          2723,
+          2724
+        ],
+        "positions": [
+          [
+            2.3012623241135697,
+            -31.462839820923893,
+            22.694455639191673
+          ],
+          [
+            2.2609645841377017,
+            -31.377237019769648,
+            22.67383839656306
+          ],
+          [
+            2.399124022992659,
+            -31.377323071846543,
+            22.672415364041694
+          ],
+          [
+            2.2548516784263164,
+            -31.37689635640717,
+            22.679557761078232
+          ]
+        ]
+      },
+      {
+        "round": 1,
+        "nodes": [
+          21046,
+          527,
+          2614,
+          2615
+        ],
+        "positions": [
+          [
+            17.21433376094471,
+            -31.466080794578744,
+            19.05639579450575
+          ],
+          [
+            17.2251900378328,
+            -31.377117839527198,
+            19.02402930827966
+          ],
+          [
+            17.260164576491466,
+            -31.376582954226468,
+            19.01639024743341
+          ],
+          [
+            17.13211481536473,
+            -31.376854662518532,
+            19.070912127629512
+          ]
+        ]
+      },
+      {
+        "round": 1,
+        "nodes": [
+          21278,
+          536,
+          2623,
+          2624
+        ],
+        "positions": [
+          [
+            16.01808418664953,
+            -31.46341953849339,
+            19.54975337178645
+          ],
+          [
+            16.059049476669877,
+            -31.37703474537862,
+            19.52947286787
+          ],
+          [
+            16.104006841316682,
+            -31.37717134857894,
+            19.51562313813321
+          ],
+          [
+            15.973031190436668,
+            -31.376621120098573,
+            19.570466890668673
+          ]
+        ]
+      },
+      {
+        "round": 1,
+        "nodes": [
+          40362,
+          531,
+          2618,
+          2619
+        ],
+        "positions": [
+          [
+            16.700020216992986,
+            -31.456518987216985,
+            19.276955083653668
+          ],
+          [
+            16.708242167119987,
+            -31.3771178395272,
+            19.25345306794536
+          ],
+          [
+            16.757399960694382,
+            -31.376705080044434,
+            19.237896272559166
+          ],
+          [
+            16.625960046744513,
+            -31.376782764195745,
+            19.294186896575255
+          ]
+        ]
+      },
+      {
+        "round": 2,
+        "nodes": [
+          21286,
+          537,
+          2625,
+          538
+        ],
+        "positions": [
+          [
+            15.862758179049887,
+            -31.468042750962006,
+            19.596593776657283
+          ],
+          [
+            15.934282574215347,
+            -31.3771178395272,
+            19.58148116439281
+          ],
+          [
+            15.848624008679362,
+            -31.377041615851038,
+            19.620717465673586
+          ],
+          [
+            15.807187327743891,
+            -31.376944849552288,
+            19.631890836490655
+          ]
+        ]
+      },
+      {
+        "round": 2,
+        "nodes": [
+          40384,
+          529,
+          2617,
+          530
+        ],
+        "positions": [
+          [
+            16.887836929607953,
+            -31.461715698010615,
+            19.160763928933573
+          ],
+          [
+            16.96761467070737,
+            -31.377023482731094,
+            19.138597441078172
+          ],
+          [
+            16.88670274139284,
+            -31.37708707595936,
+            19.179486957498828
+          ],
+          [
+            16.838104499002885,
+            -31.377091666553827,
+            19.1964204596837
+          ]
+        ]
+      },
+      {
+        "round": 2,
+        "nodes": [
+          40333,
+          532,
+          2620,
+          533
+        ],
+        "positions": [
+          [
+            16.509457802952777,
+            -31.454140490160917,
+            19.325322244632098
+          ],
+          [
+            16.585225495879804,
+            -31.377100356529628,
+            19.30671128249754
+          ],
+          [
+            16.501491720389826,
+            -31.37710645184833,
+            19.34716114195921
+          ],
+          [
+            16.461395070212635,
+            -31.377077252348382,
+            19.359827647213557
+          ]
+        ]
+      },
+      {
+        "round": 2,
+        "nodes": [
+          21372,
+          541,
+          2628,
+          2629
+        ],
+        "positions": [
+          [
+            15.410924265606036,
+            -31.464126898000256,
+            19.813303559207572
+          ],
+          [
+            15.420359297964888,
+            -31.3771178395272,
+            19.789258542598166
+          ],
+          [
+            15.465903104587753,
+            -31.37680862710008,
+            19.776730153541642
+          ],
+          [
+            15.332514142971915,
+            -31.376964637829932,
+            19.828776463598683
+          ]
+        ]
+      },
+      {
+        "round": 2,
+        "nodes": [
+          40458,
+          539,
+          2626,
+          2627
+        ],
+        "positions": [
+          [
+            15.671741012796506,
+            -31.45399118381996,
+            19.709050361211762
+          ],
+          [
+            15.676345604063291,
+            -31.377158201727525,
+            19.686424409905836
+          ],
+          [
+            15.72366395352496,
+            -31.377008249284543,
+            19.67186433803554
+          ],
+          [
+            15.591086621355949,
+            -31.377065108797648,
+            19.725634740821842
+          ]
+        ]
+      },
+      {
+        "round": 2,
+        "nodes": [
+          40334,
+          524,
+          2611,
+          2612
+        ],
+        "positions": [
+          [
+            17.596379588307762,
+            -31.46236082921573,
+            18.875516708997875
+          ],
+          [
+            17.606512359764668,
+            -31.377101161067085,
+            18.84929060919088
+          ],
+          [
+            17.648862175626668,
+            -31.37685222455254,
+            18.835197187537634
+          ],
+          [
+            17.518848033041742,
+            -31.377096895569924,
+            18.894683772573433
+          ]
+        ]
+      },
+      {
+        "round": 2,
+        "nodes": [
+          40421,
+          525,
+          2613,
+          526
+        ],
+        "positions": [
+          [
+            17.399634026396747,
+            -31.452292590831924,
+            18.930590216587014
+          ],
+          [
+            17.477778899097764,
+            -31.377109341309943,
+            18.908814004641524
+          ],
+          [
+            17.38873040063614,
+            -31.377075252698912,
+            18.95419062197232
+          ],
+          [
+            17.35530343534571,
+            -31.377091828738322,
+            18.96480688442127
+          ]
+        ]
+      },
+      {
+        "round": 3,
+        "nodes": [
+          40368,
+          522,
+          2609,
+          2610
+        ],
+        "positions": [
+          [
+            17.857668903170943,
+            -31.462280686658403,
+            18.756614447849234
+          ],
+          [
+            17.86339857218493,
+            -31.37713966115017,
+            18.728974949557585
+          ],
+          [
+            17.905600271451306,
+            -31.377012096051608,
+            18.71406558166436
+          ],
+          [
+            17.777156907442865,
+            -31.37703885797503,
+            18.774537382555856
+          ]
+        ]
+      },
+      {
+        "round": 3,
+        "nodes": [
+          40460,
+          543,
+          2630,
+          2631
+        ],
+        "positions": [
+          [
+            15.153351119093395,
+            -31.456200575600455,
+            19.911959265006246
+          ],
+          [
+            15.152419108122531,
+            -31.377134335420074,
+            19.894363661021334
+          ],
+          [
+            15.204102825941387,
+            -31.377024758955525,
+            19.87881132553885
+          ],
+          [
+            15.071784588477419,
+            -31.377026638465427,
+            19.93025887611048
+          ]
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "round": 0,
+        "below_before": 64,
+        "below_after": 45,
+        "eligible_seeds": 64,
+        "inspected_seeds": 16,
+        "accepted_local_changes": 6
+      },
+      {
+        "round": 1,
+        "below_before": 45,
+        "below_after": 22,
+        "eligible_seeds": 45,
+        "inspected_seeds": 16,
+        "accepted_local_changes": 6
+      },
+      {
+        "round": 2,
+        "below_before": 22,
+        "below_after": 3,
+        "eligible_seeds": 22,
+        "inspected_seeds": 16,
+        "accepted_local_changes": 7
+      },
+      {
+        "round": 3,
+        "below_before": 3,
+        "below_after": 0,
+        "eligible_seeds": 3,
+        "inspected_seeds": 3,
+        "accepted_local_changes": 2
+      }
+    ],
+    "maximum_rounds": 4,
+    "seeds_per_round": 16,
+    "budget_exhausted": false,
+    "cad_distance_verified": true,
+    "stage": "accepted",
+    "seconds": 5.524976658001833,
+    "changed_curve_node_distance_max": 0.01971254081881304,
+    "adjacent_trimmed_face_distance_max": 0.01971254081881304,
+    "changed_skin_clearance": {
+      "changed_triangles": 204,
+      "aabb_pairs": 1684,
+      "shared_node_pairs_excluded": 1570,
+      "nonadjacent_sat_pairs": 114,
+      "possible_intersections": [],
+      "accepted": true,
+      "scope": "Final changed linear triangles versus all nonadjacent linear skin triangles",
+      "projection_tolerance": 2.429289805861549e-12,
+      "minimum_separating_gap": 0.0041653825736849125
+    },
+    "candidate_below_after": 0,
+    "candidate_minimum_sj": 0.02574999999938493,
+    "candidate_minimum_sicn": 0.08016633377461316,
+    "maximum_boundary_displacement": 0.019724861889902717,
+    "linear_skin_additional_hausdorff_bound": 0.019724861889902717,
+    "reference_volume": 1114952.7732286565,
+    "input_volume": 1114952.7732286565,
+    "output_volume": 1114952.6981197419,
+    "relative_volume_change": 6.736510860250178e-08,
+    "original_cad_vertices_unchanged": true,
+    "exact_original_geometry": false,
+    "accepted": true,
+    "enabled": true,
+    "applied": true,
+    "requested_tolerance_mm": 0.02,
+    "source_binding": {
+      "kind": "npz_source_sha256",
+      "cad_sha256": "62e8516037c2b59946d76cbaf3baf5fa675caf34ae5868f51d45cffbb63b8be1",
+      "seed_sha256": "506bec290e5e1fc65e797f5452f8a1faa0f687b70ef64d7bd352b1e75a85f343"
+    },
+    "reference_model_removed": true,
+    "curve_mapping": [
+      {
+        "seed_curve": 3,
+        "original_curve": 3,
+        "original_adjacent_faces": [
+          1,
+          6
+        ],
+        "verified_interior_curve_nodes": 15,
+        "sample_nodes": [
+          157,
+          158,
+          159,
+          160,
+          161
+        ],
+        "maximum_sample_distance": 1.4210854715202004e-14
+      },
+      {
+        "seed_curve": 5,
+        "original_curve": 5,
+        "original_adjacent_faces": [
+          1,
+          54
+        ],
+        "verified_interior_curve_nodes": 455,
+        "sample_nodes": [
+          189,
+          190,
+          191,
+          192,
+          193
+        ],
+        "maximum_sample_distance": 1.9459014222361976e-14
+      },
+      {
+        "seed_curve": 21,
+        "original_curve": 21,
+        "original_adjacent_faces": [
+          6,
+          13
+        ],
+        "verified_interior_curve_nodes": 13,
+        "sample_nodes": [
+          1717,
+          1718,
+          1719,
+          1720,
+          1721
+        ],
+        "maximum_sample_distance": 1.0087767680389479e-14
+      },
+      {
+        "seed_curve": 22,
+        "original_curve": 22,
+        "original_adjacent_faces": [
+          7,
+          8
+        ],
+        "verified_interior_curve_nodes": 112,
+        "sample_nodes": [
+          1730,
+          1731,
+          1732,
+          1733,
+          1734
+        ],
+        "maximum_sample_distance": 3.256115871121665e-14
+      },
+      {
+        "seed_curve": 26,
+        "original_curve": 26,
+        "original_adjacent_faces": [
+          7,
+          48
+        ],
+        "verified_interior_curve_nodes": 102,
+        "sample_nodes": [
+          1900,
+          1901,
+          1902,
+          1903,
+          1904
+        ],
+        "maximum_sample_distance": 3.256115871121665e-14
+      },
+      {
+        "seed_curve": 28,
+        "original_curve": 28,
+        "original_adjacent_faces": [
+          8,
+          14
+        ],
+        "verified_interior_curve_nodes": 109,
+        "sample_nodes": [
+          2011,
+          2012,
+          2013,
+          2014,
+          2015
+        ],
+        "maximum_sample_distance": 2.929642751054232e-14
+      },
+      {
+        "seed_curve": 60,
+        "original_curve": 60,
+        "original_adjacent_faces": [
+          13,
+          54
+        ],
+        "verified_interior_curve_nodes": 449,
+        "sample_nodes": [
+          2282,
+          2283,
+          2284,
+          2285,
+          2286
+        ],
+        "maximum_sample_distance": 1.589442370446406e-14
+      },
+      {
+        "seed_curve": 75,
+        "original_curve": 75,
+        "original_adjacent_faces": [
+          14,
+          44
+        ],
+        "verified_interior_curve_nodes": 30,
+        "sample_nodes": [
+          2803,
+          2804,
+          2805,
+          2806,
+          2807
+        ],
+        "maximum_sample_distance": 2.8435583831733384e-14
+      },
+      {
+        "seed_curve": 76,
+        "original_curve": 76,
+        "original_adjacent_faces": [
+          14,
+          48
+        ],
+        "verified_interior_curve_nodes": 32,
+        "sample_nodes": [
+          2833,
+          2834,
+          2835,
+          2836,
+          2837
+        ],
+        "maximum_sample_distance": 2.0581989848012347e-14
+      },
+      {
+        "seed_curve": 153,
+        "original_curve": 153,
+        "original_adjacent_faces": [
+          44,
+          49
+        ],
+        "verified_interior_curve_nodes": 30,
+        "sample_nodes": [
+          3118,
+          3119,
+          3120,
+          3121,
+          3122
+        ],
+        "maximum_sample_distance": 2.95110562224397e-14
+      }
+    ],
+    "quality_view_reoriented_tets": 0,
+    "maximum_boundary_displacement_mm": 0.019724861889902717,
+    "changed_boundary_nodes_count": 54,
+    "maximum_changed_node_curve_distance_mm": 0.01971254081881304,
+    "maximum_changed_node_face_distance_mm": 0.01971254081881304,
+    "moved_node_tags": [
+      157,
+      158,
+      523,
+      525,
+      526,
+      527,
+      530,
+      531,
+      533,
+      534,
+      537,
+      539,
+      540,
+      544,
+      638,
+      639,
+      641,
+      643,
+      1717,
+      1730,
+      1731,
+      2000,
+      2001,
+      2011,
+      2610,
+      2611,
+      2612,
+      2613,
+      2614,
+      2615,
+      2616,
+      2618,
+      2619,
+      2620,
+      2621,
+      2622,
+      2623,
+      2624,
+      2625,
+      2627,
+      2628,
+      2629,
+      2630,
+      2631,
+      2632,
+      2724,
+      2725,
+      2727,
+      2728,
+      2729,
+      2730,
+      2803,
+      2833,
+      3147,
+      37498,
+      39859,
+      40312,
+      40321,
+      40334,
+      40350,
+      40369,
+      40385,
+      40422,
+      40458,
+      40459,
+      40461
+    ],
+    "moved_boundary_node_tags": [
+      157,
+      158,
+      523,
+      525,
+      526,
+      527,
+      530,
+      531,
+      533,
+      534,
+      537,
+      539,
+      540,
+      544,
+      638,
+      639,
+      641,
+      643,
+      1717,
+      1730,
+      1731,
+      2000,
+      2001,
+      2011,
+      2610,
+      2611,
+      2612,
+      2613,
+      2614,
+      2615,
+      2616,
+      2618,
+      2619,
+      2620,
+      2621,
+      2622,
+      2623,
+      2624,
+      2625,
+      2627,
+      2628,
+      2629,
+      2630,
+      2631,
+      2632,
+      2724,
+      2725,
+      2727,
+      2728,
+      2729,
+      2730,
+      2803,
+      2833,
+      3147
+    ],
+    "positions": [
+      [
+        -28.494771189542394,
+        -31.37742846857248,
+        11.500968824476772
+      ],
+      [
+        -30.24422525060141,
+        -31.377196384903062,
+        9.801225914400097
+      ],
+      [
+        17.86339857218493,
+        -31.37713966115017,
+        18.728974949557585
+      ],
+      [
+        17.606512359764668,
+        -31.377101161067085,
+        18.84929060919088
+      ],
+      [
+        17.477778899097764,
+        -31.377109341309943,
+        18.908814004641524
+      ],
+      [
+        17.35530343534571,
+        -31.377091828738322,
+        18.96480688442127
+      ],
+      [
+        16.96761467070737,
+        -31.377023482731094,
+        19.138597441078172
+      ],
+      [
+        16.838104499002885,
+        -31.377091666553827,
+        19.1964204596837
+      ],
+      [
+        16.585225495879804,
+        -31.377100356529628,
+        19.30671128249754
+      ],
+      [
+        16.461395070212635,
+        -31.377077252348382,
+        19.359827647213557
+      ],
+      [
+        16.059049476669877,
+        -31.37703474537862,
+        19.52947286787
+      ],
+      [
+        15.807187327743891,
+        -31.376944849552288,
+        19.631890836490655
+      ],
+      [
+        15.676345604063291,
+        -31.377158201727525,
+        19.686424409905836
+      ],
+      [
+        15.152419108122531,
+        -31.377134335420074,
+        19.894363661021334
+      ],
+      [
+        2.2609645841377017,
+        -31.377237019769648,
+        22.67383839656306
+      ],
+      [
+        2.132745255194775,
+        -31.375392543973994,
+        22.666873948271565
+      ],
+      [
+        1.8365374204973135,
+        -31.37692076154297,
+        22.693714373463322
+      ],
+      [
+        1.5530873116454602,
+        -31.37685079777749,
+        22.704437800119535
+      ],
+      [
+        -28.56521369353787,
+        -31.37525560249333,
+        11.582338015046398
+      ],
+      [
+        25.93743885400893,
+        -71.9298921553873,
+        -66.45473264732232
+      ],
+      [
+        26.42418265324966,
+        -71.92466651020982,
+        -66.18400388140377
+      ],
+      [
+        6.775774634456522,
+        -71.9229430749939,
+        -72.66461593617134
+      ],
+      [
+        7.296295676475453,
+        -71.92677138851607,
+        -72.59642592683406
+      ],
+      [
+        25.937496353349353,
+        -71.90615499867852,
+        -66.45397755994755
+      ],
+      [
+        17.905600271451306,
+        -31.377012096051608,
+        18.71406558166436
+      ],
+      [
+        17.777156907442865,
+        -31.37703885797503,
+        18.774537382555856
+      ],
+      [
+        17.648862175626668,
+        -31.37685222455254,
+        18.835197187537634
+      ],
+      [
+        17.518848033041742,
+        -31.377096895569924,
+        18.894683772573433
+      ],
+      [
+        17.38873040063614,
+        -31.377075252698912,
+        18.95419062197232
+      ],
+      [
+        17.260164576491466,
+        -31.376582954226468,
+        19.01639024743341
+      ],
+      [
+        17.13211481536473,
+        -31.376854662518532,
+        19.070912127629512
+      ],
+      [
+        16.88670274139284,
+        -31.37708707595936,
+        19.179486957498828
+      ],
+      [
+        16.757399960694382,
+        -31.376705080044434,
+        19.237896272559166
+      ],
+      [
+        16.625960046744513,
+        -31.376782764195745,
+        19.294186896575255
+      ],
+      [
+        16.501491720389826,
+        -31.37710645184833,
+        19.34716114195921
+      ],
+      [
+        16.373718217314792,
+        -31.37679705786759,
+        19.40396942301162
+      ],
+      [
+        16.23515022882146,
+        -31.376900618078547,
+        19.461291612800252
+      ],
+      [
+        16.104006841316682,
+        -31.37717134857894,
+        19.51562313813321
+      ],
+      [
+        15.973031190436668,
+        -31.376621120098573,
+        19.570466890668673
+      ],
+      [
+        15.72366395352496,
+        -31.377008249284543,
+        19.67186433803554
+      ],
+      [
+        15.591086621355949,
+        -31.377065108797648,
+        19.725634740821842
+      ],
+      [
+        15.465903104587753,
+        -31.37680862710008,
+        19.776730153541642
+      ],
+      [
+        15.332514142971915,
+        -31.376964637829932,
+        19.828776463598683
+      ],
+      [
+        15.204102825941387,
+        -31.377024758955525,
+        19.87881132553885
+      ],
+      [
+        15.071784588477419,
+        -31.377026638465427,
+        19.93025887611048
+      ],
+      [
+        2.399124022992659,
+        -31.377323071846543,
+        22.672415364041694
+      ],
+      [
+        2.2548516784263164,
+        -31.37689635640717,
+        22.679557761078232
+      ],
+      [
+        1.9712827859202162,
+        -31.376474039492543,
+        22.69449729606482
+      ],
+      [
+        1.8293647492520757,
+        -31.37728944610092,
+        22.699308833909956
+      ],
+      [
+        1.687580426112174,
+        -31.376373283128157,
+        22.706845589081734
+      ],
+      [
+        1.5478397491598184,
+        -31.3773843322247,
+        22.70998777596407
+      ],
+      [
+        51.62386298202469,
+        -71.90655202553475,
+        -3.2506841209146526
+      ],
+      [
+        7.296160029879281,
+        -71.90435437413846,
+        -72.59596273639136
+      ],
+      [
+        51.616480074337495,
+        -71.92671574585175,
+        -3.22375050972952
+      ],
+      [
+        -28.22232361528602,
+        -33.174628771594634,
+        11.18375767800892
+      ],
+      [
+        7.241316013704383,
+        -71.92136304737194,
+        -72.19099547515859
+      ],
+      [
+        1.8752699295807518,
+        -31.464586577177126,
+        22.711663486359644
+      ],
+      [
+        25.80061566281847,
+        -71.92244701146763,
+        -66.03884635587161
+      ],
+      [
+        16.509457802952777,
+        -31.454140490160917,
+        19.325322244632098
+      ],
+      [
+        51.268342586601065,
+        -71.88959662309995,
+        -3.1707895243587387
+      ],
+      [
+        17.857668903170943,
+        -31.462280686658403,
+        18.756614447849234
+      ],
+      [
+        16.887836929607953,
+        -31.461715698010615,
+        19.160763928933573
+      ],
+      [
+        17.399634026396747,
+        -31.452292590831924,
+        18.930590216587014
+      ],
+      [
+        2.3012623241135697,
+        -31.462839820923893,
+        22.694455639191673
+      ],
+      [
+        15.671741012796506,
+        -31.45399118381996,
+        19.709050361211762
+      ],
+      [
+        15.153351119093395,
+        -31.456200575600455,
+        19.911959265006246
+      ]
+    ],
+    "save_parametric": false,
+    "seconds_total": 6.49927370399746
+  },
+  "geometry_provenance": {
+    "method": "bounded joint curve-node and interior-star regularization",
+    "requested_tolerance": 0.02,
+    "original_cad_vertices": 107,
+    "below_before": 64,
+    "trials": [
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 29,
+        "minimum_ratio": 0.5140250187274218,
+        "boundary_shift": 0.01999999999988934,
+        "iterations": 13,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 29,
+        "minimum_ratio": 0.5140250187274135,
+        "boundary_shift": 0.01999999999988786,
+        "iterations": 12,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319,
+          40323
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 35,
+        "minimum_ratio": 0.5659444948588968,
+        "boundary_shift": 0.019999999999889547,
+        "iterations": 15,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319,
+          40323
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 35,
+        "minimum_ratio": 0.5659444948588968,
+        "boundary_shift": 0.019999999999889547,
+        "iterations": 15,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319,
+          40323
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 35,
+        "minimum_ratio": 0.5659444948586723,
+        "boundary_shift": 0.019999999999887955,
+        "iterations": 16,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319,
+          40323,
+          40309
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 36,
+        "minimum_ratio": 0.5675829520974437,
+        "boundary_shift": 0.01999999999988784,
+        "iterations": 16,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319,
+          40323,
+          40309
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 36,
+        "minimum_ratio": 0.5675829521002803,
+        "boundary_shift": 0.0199999999998884,
+        "iterations": 15,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1781,
+        "interior_nodes": [
+          40319,
+          40323,
+          40309
+        ],
+        "boundary_nodes": [
+          642,
+          2729
+        ],
+        "affected_tets": 36,
+        "minimum_ratio": 0.5675829521015999,
+        "boundary_shift": 0.019999999999888017,
+        "iterations": 17,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 1738,
+        "interior_nodes": [
+          40309
+        ],
+        "boundary_nodes": [
+          642,
+          2728,
+          2729
+        ],
+        "affected_tets": 36,
+        "minimum_ratio": 1.0299999999994265,
+        "boundary_shift": 0.003926673487713137,
+        "iterations": 3,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 2591,
+        "interior_nodes": [
+          40320
+        ],
+        "boundary_nodes": [
+          1729,
+          1730,
+          2010
+        ],
+        "affected_tets": 31,
+        "minimum_ratio": 1.0300035478115726,
+        "boundary_shift": 0.0069662844153580055,
+        "iterations": 3,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 43,
+        "minimum_ratio": 0.8089469039510189,
+        "boundary_shift": 0.019999999999890078,
+        "iterations": 11,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 43,
+        "minimum_ratio": 0.8089469039509921,
+        "boundary_shift": 0.01999999999988733,
+        "iterations": 11,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324,
+          40418
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 49,
+        "minimum_ratio": 0.8864665196612517,
+        "boundary_shift": 0.019999999999888187,
+        "iterations": 14,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324,
+          40418
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 49,
+        "minimum_ratio": 0.8864665196612517,
+        "boundary_shift": 0.019999999999888187,
+        "iterations": 14,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324,
+          40418
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 49,
+        "minimum_ratio": 0.8864665196615416,
+        "boundary_shift": 0.01999999999988752,
+        "iterations": 14,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324,
+          40418,
+          40311
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 49,
+        "minimum_ratio": 0.887634887288395,
+        "boundary_shift": 0.019999999999887438,
+        "iterations": 14,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324,
+          40418,
+          40311
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 49,
+        "minimum_ratio": 0.887634887290309,
+        "boundary_shift": 0.01999999999988971,
+        "iterations": 14,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 62378,
+        "interior_nodes": [
+          40324,
+          40418,
+          40311
+        ],
+        "boundary_nodes": [
+          640,
+          2727,
+          641
+        ],
+        "affected_tets": 49,
+        "minimum_ratio": 0.887634887290511,
+        "boundary_shift": 0.019999999999888947,
+        "iterations": 17,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 2269,
+        "interior_nodes": [
+          40311
+        ],
+        "boundary_nodes": [
+          640,
+          2726,
+          2727
+        ],
+        "affected_tets": 41,
+        "minimum_ratio": 1.0299999999997425,
+        "boundary_shift": 0.0025471714509748954,
+        "iterations": 3,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 59532,
+        "interior_nodes": [
+          40349
+        ],
+        "boundary_nodes": [
+          2802,
+          3146
+        ],
+        "affected_tets": 27,
+        "minimum_ratio": 1.029999999975398,
+        "boundary_shift": 0.0038840511203169057,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 73223,
+        "interior_nodes": [
+          37497
+        ],
+        "boundary_nodes": [
+          156,
+          1716,
+          157
+        ],
+        "affected_tets": 46,
+        "minimum_ratio": 1.0300003030618652,
+        "boundary_shift": 0.019715681526513748,
+        "iterations": 4,
+        "converged": true
+      },
+      {
+        "round": 0,
+        "seed": 92883,
+        "interior_nodes": [
+          39858
+        ],
+        "boundary_nodes": [
+          1999,
+          2000,
+          2832
+        ],
+        "affected_tets": 36,
+        "minimum_ratio": 1.030025817752984,
+        "boundary_shift": 0.003833188070370609,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 1,
+        "seed": 83312,
+        "interior_nodes": [
+          23678
+        ],
+        "boundary_nodes": [
+          638,
+          2725,
+          639
+        ],
+        "affected_tets": 58,
+        "minimum_ratio": 1.0300000011048311,
+        "boundary_shift": 0.019724861889902717,
+        "iterations": 4,
+        "converged": true
+      },
+      {
+        "round": 1,
+        "seed": 57477,
+        "interior_nodes": [
+          40346
+        ],
+        "boundary_nodes": [
+          534,
+          2621,
+          2622
+        ],
+        "affected_tets": 45,
+        "minimum_ratio": 1.029999999999828,
+        "boundary_shift": 0.0023637105416126018,
+        "iterations": 3,
+        "converged": true
+      },
+      {
+        "round": 1,
+        "seed": 194087,
+        "interior_nodes": [
+          40457
+        ],
+        "boundary_nodes": [
+          637,
+          2723,
+          2724
+        ],
+        "affected_tets": 47,
+        "minimum_ratio": 1.0301931058660536,
+        "boundary_shift": 0.0016548700161746518,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 1,
+        "seed": 121762,
+        "interior_nodes": [
+          21046
+        ],
+        "boundary_nodes": [
+          527,
+          2614,
+          2615
+        ],
+        "affected_tets": 51,
+        "minimum_ratio": 1.0300000000373277,
+        "boundary_shift": 0.003680045619754539,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 1,
+        "seed": 7162,
+        "interior_nodes": [
+          21278
+        ],
+        "boundary_nodes": [
+          536,
+          2623,
+          2624
+        ],
+        "affected_tets": 49,
+        "minimum_ratio": 1.0299999999995102,
+        "boundary_shift": 0.000985985015056243,
+        "iterations": 3,
+        "converged": true
+      },
+      {
+        "round": 1,
+        "seed": 68134,
+        "interior_nodes": [
+          40362
+        ],
+        "boundary_nodes": [
+          531,
+          2618,
+          2619
+        ],
+        "affected_tets": 37,
+        "minimum_ratio": 1.0300000000039053,
+        "boundary_shift": 0.0018069094375028625,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 2,
+        "seed": 176667,
+        "interior_nodes": [
+          21286
+        ],
+        "boundary_nodes": [
+          537,
+          2625,
+          538
+        ],
+        "affected_tets": 55,
+        "minimum_ratio": 1.0300000000510976,
+        "boundary_shift": 0.0015979171876116737,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 2,
+        "seed": 93592,
+        "interior_nodes": [
+          40384
+        ],
+        "boundary_nodes": [
+          529,
+          2617,
+          530
+        ],
+        "affected_tets": 42,
+        "minimum_ratio": 1.0299999999996414,
+        "boundary_shift": 0.0007289619510766068,
+        "iterations": 3,
+        "converged": true
+      },
+      {
+        "round": 2,
+        "seed": 47016,
+        "interior_nodes": [
+          40333
+        ],
+        "boundary_nodes": [
+          532,
+          2620,
+          533
+        ],
+        "affected_tets": 38,
+        "minimum_ratio": 1.0302162216076953,
+        "boundary_shift": 0.0003263310351743942,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 2,
+        "seed": 197710,
+        "interior_nodes": [
+          21372
+        ],
+        "boundary_nodes": [
+          541,
+          2628,
+          2629
+        ],
+        "affected_tets": 47,
+        "minimum_ratio": 1.029999999983765,
+        "boundary_shift": 0.001252214899165587,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 2,
+        "seed": 193944,
+        "interior_nodes": [
+          40458
+        ],
+        "boundary_nodes": [
+          539,
+          2626,
+          2627
+        ],
+        "affected_tets": 36,
+        "minimum_ratio": 1.0300000000330398,
+        "boundary_shift": 0.0003253543677034476,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 2,
+        "seed": 47391,
+        "interior_nodes": [
+          40334
+        ],
+        "boundary_nodes": [
+          524,
+          2611,
+          2612
+        ],
+        "affected_tets": 38,
+        "minimum_ratio": 1.0299999999989977,
+        "boundary_shift": 0.0008912010420505588,
+        "iterations": 3,
+        "converged": true
+      },
+      {
+        "round": 2,
+        "seed": 116740,
+        "interior_nodes": [
+          40421
+        ],
+        "boundary_nodes": [
+          525,
+          2613,
+          526
+        ],
+        "affected_tets": 35,
+        "minimum_ratio": 1.0301251528975774,
+        "boundary_shift": 0.00018989761640437493,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 3,
+        "seed": 74776,
+        "interior_nodes": [
+          40368
+        ],
+        "boundary_nodes": [
+          522,
+          2609,
+          2610
+        ],
+        "affected_tets": 44,
+        "minimum_ratio": 1.0300000000004912,
+        "boundary_shift": 0.00013764941789127396,
+        "iterations": 2,
+        "converged": true
+      },
+      {
+        "round": 3,
+        "seed": 193832,
+        "interior_nodes": [
+          40460
+        ],
+        "boundary_nodes": [
+          543,
+          2630,
+          2631
+        ],
+        "affected_tets": 44,
+        "minimum_ratio": 1.030024804631493,
+        "boundary_shift": 9.130266086636788e-05,
+        "iterations": 2,
+        "converged": true
+      }
+    ],
+    "changes": [
+      {
+        "round": 0,
+        "nodes": [
+          40309,
+          642,
+          2728,
+          2729
+        ],
+        "positions": [
+          [
+            1.5926892744242787,
+            -31.466317231845597,
+            22.72114022598719
+          ],
+          [
+            1.5530873116454602,
+            -31.37685079777749,
+            22.704437800119535
+          ],
+          [
+            1.687580426112174,
+            -31.376373283128157,
+            22.706845589081734
+          ],
+          [
+            1.5478397491598184,
+            -31.3773843322247,
+            22.70998777596407
+          ]
+        ]
+      },
+      {
+        "round": 0,
+        "nodes": [
+          40320,
+          1729,
+          1730,
+          2010
+        ],
+        "positions": [
+          [
+            25.80061566281847,
+            -71.92244701146763,
+            -66.03884635587161
+          ],
+          [
+            25.93743885400893,
+            -71.9298921553873,
+            -66.45473264732232
+          ],
+          [
+            26.42418265324966,
+            -71.92466651020982,
+            -66.18400388140377
+          ],
+          [
+            25.937496353349353,
+            -71.90615499867852,
+            -66.45397755994755
+          ]
+        ]
+      },
+      {
+        "round": 0,
+        "nodes": [
+          40311,
+          640,
+          2726,
+          2727
+        ],
+        "positions": [
+          [
+            1.8752699295807518,
+            -31.464586577177126,
+            22.711663486359644
+          ],
+          [
+            1.8365374204973135,
+            -31.37692076154297,
+            22.693714373463322
+          ],
+          [
+            1.9712827859202162,
+            -31.376474039492543,
+            22.69449729606482
+          ],
+          [
+            1.8293647492520757,
+            -31.37728944610092,
+            22.699308833909956
+          ]
+        ]
+      },
+      {
+        "round": 0,
+        "nodes": [
+          40349,
+          2802,
+          3146
+        ],
+        "positions": [
+          [
+            51.268342586601065,
+            -71.88959662309995,
+            -3.1707895243587387
+          ],
+          [
+            51.62386298202469,
+            -71.90655202553475,
+            -3.2506841209146526
+          ],
+          [
+            51.616480074337495,
+            -71.92671574585175,
+            -3.22375050972952
+          ]
+        ]
+      },
+      {
+        "round": 0,
+        "nodes": [
+          37497,
+          156,
+          1716,
+          157
+        ],
+        "positions": [
+          [
+            -28.22232361528602,
+            -33.174628771594634,
+            11.18375767800892
+          ],
+          [
+            -28.494771189542394,
+            -31.37742846857248,
+            11.500968824476772
+          ],
+          [
+            -28.56521369353787,
+            -31.37525560249333,
+            11.582338015046398
+          ],
+          [
+            -30.24422525060141,
+            -31.377196384903062,
+            9.801225914400097
+          ]
+        ]
+      },
+      {
+        "round": 0,
+        "nodes": [
+          39858,
+          1999,
+          2000,
+          2832
+        ],
+        "positions": [
+          [
+            7.241316013704383,
+            -71.92136304737194,
+            -72.19099547515859
+          ],
+          [
+            6.775774634456522,
+            -71.9229430749939,
+            -72.66461593617134
+          ],
+          [
+            7.296295676475453,
+            -71.92677138851607,
+            -72.59642592683406
+          ],
+          [
+            7.296160029879281,
+            -71.90435437413846,
+            -72.59596273639136
+          ]
+        ]
+      },
+      {
+        "round": 1,
+        "nodes": [
+          23678,
+          638,
+          2725,
+          639
+        ],
+        "positions": [
+          [
+            2.077133447092701,
+            -31.472611147278855,
+            22.671063967756318
+          ],
+          [
+            2.132745255194775,
+            -31.375392543973994,
+            22.666873948271565
+          ],
+          [
+            2.1130110735224226,
+            -31.37704370436665,
+            22.685779951548206
+          ],
+          [
+            1.978282645112833,
+            -31.377117839527198,
+            22.68873116318991
+          ]
+        ]
+      },
+      {
+        "round": 1,
+        "nodes": [
+          40346,
+          534,
+          2621,
+          2622
+        ],
+        "positions": [
+          [
+            16.313398456646404,
+            -31.466553573694327,
+            19.440730134333332
+          ],
+          [
+            16.32448068094279,
+            -31.3771178395272,
+            19.418396628527123
+          ],
+          [
+            16.373718217314792,
+            -31.37679705786759,
+            19.40396942301162
+          ],
+          [
+            16.23515022882146,
+            -31.376900618078547,
+            19.461291612800252
+          ]
+        ]
+      },
+      {
+        "round": 1,
+        "nodes": [
+          40457,
+          637,
+          2723,
+          2724
+        ],
+        "positions": [
+          [
+            2.3012623241135697,
+            -31.462839820923893,
+            22.694455639191673
+          ],
+          [
+            2.2609645841377017,
+            -31.377237019769648,
+            22.67383839656306
+          ],
+          [
+            2.399124022992659,
+            -31.377323071846543,
+            22.672415364041694
+          ],
+          [
+            2.2548516784263164,
+            -31.37689635640717,
+            22.679557761078232
+          ]
+        ]
+      },
+      {
+        "round": 1,
+        "nodes": [
+          21046,
+          527,
+          2614,
+          2615
+        ],
+        "positions": [
+          [
+            17.21433376094471,
+            -31.466080794578744,
+            19.05639579450575
+          ],
+          [
+            17.2251900378328,
+            -31.377117839527198,
+            19.02402930827966
+          ],
+          [
+            17.260164576491466,
+            -31.376582954226468,
+            19.01639024743341
+          ],
+          [
+            17.13211481536473,
+            -31.376854662518532,
+            19.070912127629512
+          ]
+        ]
+      },
+      {
+        "round": 1,
+        "nodes": [
+          21278,
+          536,
+          2623,
+          2624
+        ],
+        "positions": [
+          [
+            16.01808418664953,
+            -31.46341953849339,
+            19.54975337178645
+          ],
+          [
+            16.059049476669877,
+            -31.37703474537862,
+            19.52947286787
+          ],
+          [
+            16.104006841316682,
+            -31.37717134857894,
+            19.51562313813321
+          ],
+          [
+            15.973031190436668,
+            -31.376621120098573,
+            19.570466890668673
+          ]
+        ]
+      },
+      {
+        "round": 1,
+        "nodes": [
+          40362,
+          531,
+          2618,
+          2619
+        ],
+        "positions": [
+          [
+            16.700020216992986,
+            -31.456518987216985,
+            19.276955083653668
+          ],
+          [
+            16.708242167119987,
+            -31.3771178395272,
+            19.25345306794536
+          ],
+          [
+            16.757399960694382,
+            -31.376705080044434,
+            19.237896272559166
+          ],
+          [
+            16.625960046744513,
+            -31.376782764195745,
+            19.294186896575255
+          ]
+        ]
+      },
+      {
+        "round": 2,
+        "nodes": [
+          21286,
+          537,
+          2625,
+          538
+        ],
+        "positions": [
+          [
+            15.862758179049887,
+            -31.468042750962006,
+            19.596593776657283
+          ],
+          [
+            15.934282574215347,
+            -31.3771178395272,
+            19.58148116439281
+          ],
+          [
+            15.848624008679362,
+            -31.377041615851038,
+            19.620717465673586
+          ],
+          [
+            15.807187327743891,
+            -31.376944849552288,
+            19.631890836490655
+          ]
+        ]
+      },
+      {
+        "round": 2,
+        "nodes": [
+          40384,
+          529,
+          2617,
+          530
+        ],
+        "positions": [
+          [
+            16.887836929607953,
+            -31.461715698010615,
+            19.160763928933573
+          ],
+          [
+            16.96761467070737,
+            -31.377023482731094,
+            19.138597441078172
+          ],
+          [
+            16.88670274139284,
+            -31.37708707595936,
+            19.179486957498828
+          ],
+          [
+            16.838104499002885,
+            -31.377091666553827,
+            19.1964204596837
+          ]
+        ]
+      },
+      {
+        "round": 2,
+        "nodes": [
+          40333,
+          532,
+          2620,
+          533
+        ],
+        "positions": [
+          [
+            16.509457802952777,
+            -31.454140490160917,
+            19.325322244632098
+          ],
+          [
+            16.585225495879804,
+            -31.377100356529628,
+            19.30671128249754
+          ],
+          [
+            16.501491720389826,
+            -31.37710645184833,
+            19.34716114195921
+          ],
+          [
+            16.461395070212635,
+            -31.377077252348382,
+            19.359827647213557
+          ]
+        ]
+      },
+      {
+        "round": 2,
+        "nodes": [
+          21372,
+          541,
+          2628,
+          2629
+        ],
+        "positions": [
+          [
+            15.410924265606036,
+            -31.464126898000256,
+            19.813303559207572
+          ],
+          [
+            15.420359297964888,
+            -31.3771178395272,
+            19.789258542598166
+          ],
+          [
+            15.465903104587753,
+            -31.37680862710008,
+            19.776730153541642
+          ],
+          [
+            15.332514142971915,
+            -31.376964637829932,
+            19.828776463598683
+          ]
+        ]
+      },
+      {
+        "round": 2,
+        "nodes": [
+          40458,
+          539,
+          2626,
+          2627
+        ],
+        "positions": [
+          [
+            15.671741012796506,
+            -31.45399118381996,
+            19.709050361211762
+          ],
+          [
+            15.676345604063291,
+            -31.377158201727525,
+            19.686424409905836
+          ],
+          [
+            15.72366395352496,
+            -31.377008249284543,
+            19.67186433803554
+          ],
+          [
+            15.591086621355949,
+            -31.377065108797648,
+            19.725634740821842
+          ]
+        ]
+      },
+      {
+        "round": 2,
+        "nodes": [
+          40334,
+          524,
+          2611,
+          2612
+        ],
+        "positions": [
+          [
+            17.596379588307762,
+            -31.46236082921573,
+            18.875516708997875
+          ],
+          [
+            17.606512359764668,
+            -31.377101161067085,
+            18.84929060919088
+          ],
+          [
+            17.648862175626668,
+            -31.37685222455254,
+            18.835197187537634
+          ],
+          [
+            17.518848033041742,
+            -31.377096895569924,
+            18.894683772573433
+          ]
+        ]
+      },
+      {
+        "round": 2,
+        "nodes": [
+          40421,
+          525,
+          2613,
+          526
+        ],
+        "positions": [
+          [
+            17.399634026396747,
+            -31.452292590831924,
+            18.930590216587014
+          ],
+          [
+            17.477778899097764,
+            -31.377109341309943,
+            18.908814004641524
+          ],
+          [
+            17.38873040063614,
+            -31.377075252698912,
+            18.95419062197232
+          ],
+          [
+            17.35530343534571,
+            -31.377091828738322,
+            18.96480688442127
+          ]
+        ]
+      },
+      {
+        "round": 3,
+        "nodes": [
+          40368,
+          522,
+          2609,
+          2610
+        ],
+        "positions": [
+          [
+            17.857668903170943,
+            -31.462280686658403,
+            18.756614447849234
+          ],
+          [
+            17.86339857218493,
+            -31.37713966115017,
+            18.728974949557585
+          ],
+          [
+            17.905600271451306,
+            -31.377012096051608,
+            18.71406558166436
+          ],
+          [
+            17.777156907442865,
+            -31.37703885797503,
+            18.774537382555856
+          ]
+        ]
+      },
+      {
+        "round": 3,
+        "nodes": [
+          40460,
+          543,
+          2630,
+          2631
+        ],
+        "positions": [
+          [
+            15.153351119093395,
+            -31.456200575600455,
+            19.911959265006246
+          ],
+          [
+            15.152419108122531,
+            -31.377134335420074,
+            19.894363661021334
+          ],
+          [
+            15.204102825941387,
+            -31.377024758955525,
+            19.87881132553885
+          ],
+          [
+            15.071784588477419,
+            -31.377026638465427,
+            19.93025887611048
+          ]
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "round": 0,
+        "below_before": 64,
+        "below_after": 45,
+        "eligible_seeds": 64,
+        "inspected_seeds": 16,
+        "accepted_local_changes": 6
+      },
+      {
+        "round": 1,
+        "below_before": 45,
+        "below_after": 22,
+        "eligible_seeds": 45,
+        "inspected_seeds": 16,
+        "accepted_local_changes": 6
+      },
+      {
+        "round": 2,
+        "below_before": 22,
+        "below_after": 3,
+        "eligible_seeds": 22,
+        "inspected_seeds": 16,
+        "accepted_local_changes": 7
+      },
+      {
+        "round": 3,
+        "below_before": 3,
+        "below_after": 0,
+        "eligible_seeds": 3,
+        "inspected_seeds": 3,
+        "accepted_local_changes": 2
+      }
+    ],
+    "maximum_rounds": 4,
+    "seeds_per_round": 16,
+    "budget_exhausted": false,
+    "cad_distance_verified": true,
+    "stage": "accepted",
+    "seconds": 5.524976658001833,
+    "changed_curve_node_distance_max": 0.01971254081881304,
+    "adjacent_trimmed_face_distance_max": 0.01971254081881304,
+    "changed_skin_clearance": {
+      "changed_triangles": 204,
+      "aabb_pairs": 1684,
+      "shared_node_pairs_excluded": 1570,
+      "nonadjacent_sat_pairs": 114,
+      "possible_intersections": [],
+      "accepted": true,
+      "scope": "Final changed linear triangles versus all nonadjacent linear skin triangles",
+      "projection_tolerance": 2.429289805861549e-12,
+      "minimum_separating_gap": 0.0041653825736849125
+    },
+    "candidate_below_after": 0,
+    "candidate_minimum_sj": 0.02574999999938493,
+    "candidate_minimum_sicn": 0.08016633377461316,
+    "maximum_boundary_displacement": 0.019724861889902717,
+    "linear_skin_additional_hausdorff_bound": 0.019724861889902717,
+    "reference_volume": 1114952.7732286565,
+    "input_volume": 1114952.7732286565,
+    "output_volume": 1114952.6981197419,
+    "relative_volume_change": 6.736510860250178e-08,
+    "original_cad_vertices_unchanged": true,
+    "exact_original_geometry": false,
+    "accepted": true,
+    "enabled": true,
+    "applied": true,
+    "requested_tolerance_mm": 0.02,
+    "source_binding": {
+      "kind": "npz_source_sha256",
+      "cad_sha256": "62e8516037c2b59946d76cbaf3baf5fa675caf34ae5868f51d45cffbb63b8be1",
+      "seed_sha256": "506bec290e5e1fc65e797f5452f8a1faa0f687b70ef64d7bd352b1e75a85f343"
+    },
+    "reference_model_removed": true,
+    "curve_mapping": [
+      {
+        "seed_curve": 3,
+        "original_curve": 3,
+        "original_adjacent_faces": [
+          1,
+          6
+        ],
+        "verified_interior_curve_nodes": 15,
+        "sample_nodes": [
+          157,
+          158,
+          159,
+          160,
+          161
+        ],
+        "maximum_sample_distance": 1.4210854715202004e-14
+      },
+      {
+        "seed_curve": 5,
+        "original_curve": 5,
+        "original_adjacent_faces": [
+          1,
+          54
+        ],
+        "verified_interior_curve_nodes": 455,
+        "sample_nodes": [
+          189,
+          190,
+          191,
+          192,
+          193
+        ],
+        "maximum_sample_distance": 1.9459014222361976e-14
+      },
+      {
+        "seed_curve": 21,
+        "original_curve": 21,
+        "original_adjacent_faces": [
+          6,
+          13
+        ],
+        "verified_interior_curve_nodes": 13,
+        "sample_nodes": [
+          1717,
+          1718,
+          1719,
+          1720,
+          1721
+        ],
+        "maximum_sample_distance": 1.0087767680389479e-14
+      },
+      {
+        "seed_curve": 22,
+        "original_curve": 22,
+        "original_adjacent_faces": [
+          7,
+          8
+        ],
+        "verified_interior_curve_nodes": 112,
+        "sample_nodes": [
+          1730,
+          1731,
+          1732,
+          1733,
+          1734
+        ],
+        "maximum_sample_distance": 3.256115871121665e-14
+      },
+      {
+        "seed_curve": 26,
+        "original_curve": 26,
+        "original_adjacent_faces": [
+          7,
+          48
+        ],
+        "verified_interior_curve_nodes": 102,
+        "sample_nodes": [
+          1900,
+          1901,
+          1902,
+          1903,
+          1904
+        ],
+        "maximum_sample_distance": 3.256115871121665e-14
+      },
+      {
+        "seed_curve": 28,
+        "original_curve": 28,
+        "original_adjacent_faces": [
+          8,
+          14
+        ],
+        "verified_interior_curve_nodes": 109,
+        "sample_nodes": [
+          2011,
+          2012,
+          2013,
+          2014,
+          2015
+        ],
+        "maximum_sample_distance": 2.929642751054232e-14
+      },
+      {
+        "seed_curve": 60,
+        "original_curve": 60,
+        "original_adjacent_faces": [
+          13,
+          54
+        ],
+        "verified_interior_curve_nodes": 449,
+        "sample_nodes": [
+          2282,
+          2283,
+          2284,
+          2285,
+          2286
+        ],
+        "maximum_sample_distance": 1.589442370446406e-14
+      },
+      {
+        "seed_curve": 75,
+        "original_curve": 75,
+        "original_adjacent_faces": [
+          14,
+          44
+        ],
+        "verified_interior_curve_nodes": 30,
+        "sample_nodes": [
+          2803,
+          2804,
+          2805,
+          2806,
+          2807
+        ],
+        "maximum_sample_distance": 2.8435583831733384e-14
+      },
+      {
+        "seed_curve": 76,
+        "original_curve": 76,
+        "original_adjacent_faces": [
+          14,
+          48
+        ],
+        "verified_interior_curve_nodes": 32,
+        "sample_nodes": [
+          2833,
+          2834,
+          2835,
+          2836,
+          2837
+        ],
+        "maximum_sample_distance": 2.0581989848012347e-14
+      },
+      {
+        "seed_curve": 153,
+        "original_curve": 153,
+        "original_adjacent_faces": [
+          44,
+          49
+        ],
+        "verified_interior_curve_nodes": 30,
+        "sample_nodes": [
+          3118,
+          3119,
+          3120,
+          3121,
+          3122
+        ],
+        "maximum_sample_distance": 2.95110562224397e-14
+      }
+    ],
+    "quality_view_reoriented_tets": 0,
+    "maximum_boundary_displacement_mm": 0.019724861889902717,
+    "changed_boundary_nodes_count": 54,
+    "maximum_changed_node_curve_distance_mm": 0.01971254081881304,
+    "maximum_changed_node_face_distance_mm": 0.01971254081881304,
+    "moved_node_tags": [
+      157,
+      158,
+      523,
+      525,
+      526,
+      527,
+      530,
+      531,
+      533,
+      534,
+      537,
+      539,
+      540,
+      544,
+      638,
+      639,
+      641,
+      643,
+      1717,
+      1730,
+      1731,
+      2000,
+      2001,
+      2011,
+      2610,
+      2611,
+      2612,
+      2613,
+      2614,
+      2615,
+      2616,
+      2618,
+      2619,
+      2620,
+      2621,
+      2622,
+      2623,
+      2624,
+      2625,
+      2627,
+      2628,
+      2629,
+      2630,
+      2631,
+      2632,
+      2724,
+      2725,
+      2727,
+      2728,
+      2729,
+      2730,
+      2803,
+      2833,
+      3147,
+      37498,
+      39859,
+      40312,
+      40321,
+      40334,
+      40350,
+      40369,
+      40385,
+      40422,
+      40458,
+      40459,
+      40461
+    ],
+    "moved_boundary_node_tags": [
+      157,
+      158,
+      523,
+      525,
+      526,
+      527,
+      530,
+      531,
+      533,
+      534,
+      537,
+      539,
+      540,
+      544,
+      638,
+      639,
+      641,
+      643,
+      1717,
+      1730,
+      1731,
+      2000,
+      2001,
+      2011,
+      2610,
+      2611,
+      2612,
+      2613,
+      2614,
+      2615,
+      2616,
+      2618,
+      2619,
+      2620,
+      2621,
+      2622,
+      2623,
+      2624,
+      2625,
+      2627,
+      2628,
+      2629,
+      2630,
+      2631,
+      2632,
+      2724,
+      2725,
+      2727,
+      2728,
+      2729,
+      2730,
+      2803,
+      2833,
+      3147
+    ],
+    "positions": [
+      [
+        -28.494771189542394,
+        -31.37742846857248,
+        11.500968824476772
+      ],
+      [
+        -30.24422525060141,
+        -31.377196384903062,
+        9.801225914400097
+      ],
+      [
+        17.86339857218493,
+        -31.37713966115017,
+        18.728974949557585
+      ],
+      [
+        17.606512359764668,
+        -31.377101161067085,
+        18.84929060919088
+      ],
+      [
+        17.477778899097764,
+        -31.377109341309943,
+        18.908814004641524
+      ],
+      [
+        17.35530343534571,
+        -31.377091828738322,
+        18.96480688442127
+      ],
+      [
+        16.96761467070737,
+        -31.377023482731094,
+        19.138597441078172
+      ],
+      [
+        16.838104499002885,
+        -31.377091666553827,
+        19.1964204596837
+      ],
+      [
+        16.585225495879804,
+        -31.377100356529628,
+        19.30671128249754
+      ],
+      [
+        16.461395070212635,
+        -31.377077252348382,
+        19.359827647213557
+      ],
+      [
+        16.059049476669877,
+        -31.37703474537862,
+        19.52947286787
+      ],
+      [
+        15.807187327743891,
+        -31.376944849552288,
+        19.631890836490655
+      ],
+      [
+        15.676345604063291,
+        -31.377158201727525,
+        19.686424409905836
+      ],
+      [
+        15.152419108122531,
+        -31.377134335420074,
+        19.894363661021334
+      ],
+      [
+        2.2609645841377017,
+        -31.377237019769648,
+        22.67383839656306
+      ],
+      [
+        2.132745255194775,
+        -31.375392543973994,
+        22.666873948271565
+      ],
+      [
+        1.8365374204973135,
+        -31.37692076154297,
+        22.693714373463322
+      ],
+      [
+        1.5530873116454602,
+        -31.37685079777749,
+        22.704437800119535
+      ],
+      [
+        -28.56521369353787,
+        -31.37525560249333,
+        11.582338015046398
+      ],
+      [
+        25.93743885400893,
+        -71.9298921553873,
+        -66.45473264732232
+      ],
+      [
+        26.42418265324966,
+        -71.92466651020982,
+        -66.18400388140377
+      ],
+      [
+        6.775774634456522,
+        -71.9229430749939,
+        -72.66461593617134
+      ],
+      [
+        7.296295676475453,
+        -71.92677138851607,
+        -72.59642592683406
+      ],
+      [
+        25.937496353349353,
+        -71.90615499867852,
+        -66.45397755994755
+      ],
+      [
+        17.905600271451306,
+        -31.377012096051608,
+        18.71406558166436
+      ],
+      [
+        17.777156907442865,
+        -31.37703885797503,
+        18.774537382555856
+      ],
+      [
+        17.648862175626668,
+        -31.37685222455254,
+        18.835197187537634
+      ],
+      [
+        17.518848033041742,
+        -31.377096895569924,
+        18.894683772573433
+      ],
+      [
+        17.38873040063614,
+        -31.377075252698912,
+        18.95419062197232
+      ],
+      [
+        17.260164576491466,
+        -31.376582954226468,
+        19.01639024743341
+      ],
+      [
+        17.13211481536473,
+        -31.376854662518532,
+        19.070912127629512
+      ],
+      [
+        16.88670274139284,
+        -31.37708707595936,
+        19.179486957498828
+      ],
+      [
+        16.757399960694382,
+        -31.376705080044434,
+        19.237896272559166
+      ],
+      [
+        16.625960046744513,
+        -31.376782764195745,
+        19.294186896575255
+      ],
+      [
+        16.501491720389826,
+        -31.37710645184833,
+        19.34716114195921
+      ],
+      [
+        16.373718217314792,
+        -31.37679705786759,
+        19.40396942301162
+      ],
+      [
+        16.23515022882146,
+        -31.376900618078547,
+        19.461291612800252
+      ],
+      [
+        16.104006841316682,
+        -31.37717134857894,
+        19.51562313813321
+      ],
+      [
+        15.973031190436668,
+        -31.376621120098573,
+        19.570466890668673
+      ],
+      [
+        15.72366395352496,
+        -31.377008249284543,
+        19.67186433803554
+      ],
+      [
+        15.591086621355949,
+        -31.377065108797648,
+        19.725634740821842
+      ],
+      [
+        15.465903104587753,
+        -31.37680862710008,
+        19.776730153541642
+      ],
+      [
+        15.332514142971915,
+        -31.376964637829932,
+        19.828776463598683
+      ],
+      [
+        15.204102825941387,
+        -31.377024758955525,
+        19.87881132553885
+      ],
+      [
+        15.071784588477419,
+        -31.377026638465427,
+        19.93025887611048
+      ],
+      [
+        2.399124022992659,
+        -31.377323071846543,
+        22.672415364041694
+      ],
+      [
+        2.2548516784263164,
+        -31.37689635640717,
+        22.679557761078232
+      ],
+      [
+        1.9712827859202162,
+        -31.376474039492543,
+        22.69449729606482
+      ],
+      [
+        1.8293647492520757,
+        -31.37728944610092,
+        22.699308833909956
+      ],
+      [
+        1.687580426112174,
+        -31.376373283128157,
+        22.706845589081734
+      ],
+      [
+        1.5478397491598184,
+        -31.3773843322247,
+        22.70998777596407
+      ],
+      [
+        51.62386298202469,
+        -71.90655202553475,
+        -3.2506841209146526
+      ],
+      [
+        7.296160029879281,
+        -71.90435437413846,
+        -72.59596273639136
+      ],
+      [
+        51.616480074337495,
+        -71.92671574585175,
+        -3.22375050972952
+      ],
+      [
+        -28.22232361528602,
+        -33.174628771594634,
+        11.18375767800892
+      ],
+      [
+        7.241316013704383,
+        -71.92136304737194,
+        -72.19099547515859
+      ],
+      [
+        1.8752699295807518,
+        -31.464586577177126,
+        22.711663486359644
+      ],
+      [
+        25.80061566281847,
+        -71.92244701146763,
+        -66.03884635587161
+      ],
+      [
+        16.509457802952777,
+        -31.454140490160917,
+        19.325322244632098
+      ],
+      [
+        51.268342586601065,
+        -71.88959662309995,
+        -3.1707895243587387
+      ],
+      [
+        17.857668903170943,
+        -31.462280686658403,
+        18.756614447849234
+      ],
+      [
+        16.887836929607953,
+        -31.461715698010615,
+        19.160763928933573
+      ],
+      [
+        17.399634026396747,
+        -31.452292590831924,
+        18.930590216587014
+      ],
+      [
+        2.3012623241135697,
+        -31.462839820923893,
+        22.694455639191673
+      ],
+      [
+        15.671741012796506,
+        -31.45399118381996,
+        19.709050361211762
+      ],
+      [
+        15.153351119093395,
+        -31.456200575600455,
+        19.911959265006246
+      ]
+    ],
+    "save_parametric": false,
+    "seconds_total": 6.49927370399746
+  },
+  "seed_tets": 200409,
+  "seed_quality": {
+    "count": 200409,
+    "min_abs_sicn": 0.08016633377463997,
+    "below_sicn_floor": 0,
+    "min_corner_sj": 0.02574999999938493,
+    "below_sj_floor": 0,
+    "worst_element_tag": 82927,
+    "worst_centroid_mm": [
+      14.757670595487369,
+      -31.39908711563036,
+      20.052833658490847
+    ]
+  },
+  "seed_mesh_volume": 1114952.6981197419,
+  "estimated_full_model_bytes": 1336671728,
+  "vertex_order": "source",
+  "storage_backend": "gmsh_full_model",
+  "accepted": true,
+  "failed": [],
+  "quality": {
+    "tet4": {
+      "count": 601227,
+      "corner_sj": 0.02574999999936811,
+      "minSJ": 0.9999999999999999,
+      "minSICN": 0.0801663337746015,
+      "minDetJac": 9.271550365593765e-07,
+      "volume": 123883.63312441576
+    },
+    "hex8": {
+      "count": 200409,
+      "corner_sj": 0.03441108322034306,
+      "minSJ": 0.9999999999917673,
+      "minSICN": 0.046326639999867636,
+      "minDetJac": 1.1589437956955926e-07,
+      "volume": 247767.2662488313
+    },
+    "wedge6": {
+      "count": 1202454,
+      "corner_sj": 0.02574999999936803,
+      "minSJ": 0.9999999999954078,
+      "minSICN": 0.050460285968902764,
+      "minDetJac": 4.6357751827925254e-07,
+      "volume": 743301.7987464913
+    }
+  },
+  "topology": {
+    "exterior_3": 76188,
+    "interior_3": 2366814,
+    "wedge6_tet4": 1243814,
+    "exterior_4": 76188,
+    "interior_4": 2366814,
+    "hex8_wedge6": 1072616
+  },
+  "cad_faces": 56,
+  "meshed_cad_curves": 159,
+  "cad_volume": 1122219.6539794242,
+  "relative_volume_error": 0.006475520040944649,
+  "hex_volume_fraction": 0.2222222222222227,
+  "relative_seed_mesh_volume_error": 3.1086244689504383e-15,
+  "relative_checkpoint_volume_error": 0.006386546237002522,
+  "mesh_sha256": "d3e632037cb693f6460694a620659860a245b3c5dc059273bce99b6ab92beccd",
+  "seconds": 113.62
+}

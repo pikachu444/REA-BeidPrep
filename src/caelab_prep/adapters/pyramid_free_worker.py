@@ -141,7 +141,10 @@ def original_cad_reference(path):
         gmsh.model.remove()
 
 
-def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="auto"):
+def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="auto", *,
+                      boundary_tolerance_mm=0.):
+    if not math.isfinite(boundary_tolerance_mm) or boundary_tolerance_mm < 0:
+        raise ValueError("Boundary tolerance must be finite and nonnegative")
     from caelab_prep.reconstruction.geometry_runtime import netgen_runtime
     python, env, _ = netgen_runtime(python=python)
     src = str(Path(__file__).resolve().parents[2])
@@ -164,6 +167,8 @@ def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="aut
             if policy == "cavity":
                 command.extend(("--repair-kind", "cavity"))
             else:
+                if boundary_tolerance_mm > 0:
+                    command.append("--defer-boundary-quality")
                 command.extend(("--repair-kind", "boundary"))
         attempt_start = monotonic()
         remaining = None if timeout is None else timeout - (attempt_start - start)
@@ -441,8 +446,10 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
                 report["geometry_provenance"] = geometry
         gmsh.model.add("seed")
         if netgen_size is not None:
+            seed_options = ({"boundary_tolerance_mm": boundary_tolerance_mm}
+                            if boundary_tolerance_mm > 0 else {})
             exact = fresh_netgen_seed(source, output, netgen_size, netgen_python, seed_timeout, report,
-                                      netgen_sizing)
+                                      netgen_sizing, **seed_options)
             report["seed_source_binding"] = validate_seed_source(output / report["seed_checkpoint"], source)
         else:
             if source.suffix.lower() == ".npz":

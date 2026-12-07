@@ -94,7 +94,30 @@ def _parametric_patch_error(face, points, triangles, uv):
                 scope="Linear interpolation versus exact CAD at matching UV samples; not a closest-point or continuous maximum")
 
 
-def _junction_seed(topology, destination, size, source_sha256, version, plan):
+def _boundary_quality_gate(surface, diagnosis, *, defer=False):
+    """Permit a bounded closed candidate only for a later explicit tolerance audit."""
+    count = diagnosis["deficient_facets_after"]
+    if not count:
+        return None
+    if not defer:
+        raise ValueError("The repaired surface still precludes the unchanged Tet SICN floor")
+    minimum = diagnosis["minimum_fixed_facet_bound"]
+    if count > 128 or not math.isfinite(minimum) or minimum <= 0:
+        raise ValueError("The deficient surface exceeds the bounded deferred-quality seed contract")
+    triangles = surface["triangles"]
+    edges = triangles[:, ((0, 1), (1, 2), (2, 0))].reshape(-1, 2)
+    _, inverse, counts = np.unique(np.sort(edges, axis=1), axis=0, return_inverse=True, return_counts=True)
+    winding = np.bincount(inverse, weights=np.where(edges[:, 0] < edges[:, 1], 1, -1))
+    if np.any(counts != 2) or np.any(winding != 0):
+        raise ValueError("Cannot defer quality for an open or inconsistently directed surface")
+    return dict(deficient_facets=int(count), minimum_fixed_facet_bound=float(minimum),
+                maximum_deficient_facets=128, closed_oriented_skin=True,
+                final_parent_quality_and_geometry_audit_required=True,
+                source_CAD_geometry_modified=False,
+                reason="Explicit tolerance may repair the completed Tet seed; this candidate is not accepted yet")
+
+
+def _junction_seed(topology, destination, size, source_sha256, version, plan, *, defer_boundary_quality=False):
     """Keep staged surface/volume checkpoints around the bounded repairs."""
     from netgen.meshing import Element2D, ElementId2D, MeshingStep
     from ..reconstruction.cad_surface_quality import canonical_oriented_triangles, repair_surface_diagonals
@@ -144,8 +167,10 @@ def _junction_seed(topology, destination, size, source_sha256, version, plan):
         if plan.get("kind") == "surface_width" else
         measure_curve_discretization(topology, surface, plan["affected_edge_ids"]))
     checkpoint("surface-after", surface, surface_uv)
-    if swaps["deficient_facets_after"]:
-        raise ValueError("The repaired surface still precludes the unchanged Tet SICN floor")
+    deferred = _boundary_quality_gate(surface, swaps, defer=defer_boundary_quality)
+    if deferred is not None:
+        plan["boundary_quality_deferred"] = deferred
+        _save_plan(destination, plan)
     # The public MESHSURFACE enum is the final surface-optimization stage (4).
     # Stage 5 fills the volume without rerunning or undoing the repaired skin.
     mesh = topology.geometry.GenerateMesh(mesh=mesh, perfstepsstart=int(MeshingStep.MESHSURFACE)+1, **options)
@@ -166,7 +191,8 @@ def _junction_seed(topology, destination, size, source_sha256, version, plan):
     return arrays
 
 
-def write_seed(source, destination, size, *, feature_sizing=False, repair_seed=None, repair_kind="tangent"):
+def write_seed(source, destination, size, *, feature_sizing=False, repair_seed=None, repair_kind="tangent",
+               defer_boundary_quality=False):
     import netgen
     from netgen.meshing import SetMessageImportance
     from pyngcore import SetNumThreads
@@ -177,6 +203,9 @@ def write_seed(source, destination, size, *, feature_sizing=False, repair_seed=N
         raise FileExistsError(destination)
     if repair_kind not in {"tangent", "boundary", "cavity"} or (repair_kind in {"boundary", "cavity"} and repair_seed is None):
         raise ValueError("A boundary or cavity retry requires a completed seed")
+    if type(defer_boundary_quality) is not bool or (defer_boundary_quality and
+            (repair_kind != "boundary" or repair_seed is None)):
+        raise ValueError("Deferred boundary quality requires an explicit boundary retry")
     source_sha256 = sha256(source.read_bytes()).hexdigest()
     if repair_seed is not None:
         with np.load(repair_seed, allow_pickle=False) as original:
@@ -233,7 +262,8 @@ def write_seed(source, destination, size, *, feature_sizing=False, repair_seed=N
             apply_edge_retry_plan(topology, retry_plan)
     print("Generating Netgen mesh", flush=True)
     if retry_plan is not None and retry_plan.get("kind") in {"junction", "surface_width"}:
-        arrays = _junction_seed(topology, destination, size, source_sha256, netgen.__version__, retry_plan)
+        arrays = _junction_seed(topology, destination, size, source_sha256, netgen.__version__, retry_plan,
+                                defer_boundary_quality=defer_boundary_quality)
     else:
         mesh = topology.geometry.GenerateMesh(
             maxh=size, grading=0.3, curvaturesafety=2, segmentsperedge=1, quad_dominated=False
@@ -255,6 +285,9 @@ if __name__ == "__main__":
     parser.add_argument("--repair-seed", type=Path,
                         help="Repair a completed seed from the same CAD using the selected bounded method")
     parser.add_argument("--repair-kind", choices=("tangent", "boundary", "cavity"), default="tangent")
+    parser.add_argument("--defer-boundary-quality", action="store_true",
+                        help="Keep a bounded closed boundary candidate for a subsequent explicit tolerance audit")
     args = parser.parse_args()
     write_seed(args.source, args.destination, args.size, feature_sizing=args.feature_sizing,
-               repair_seed=args.repair_seed, repair_kind=args.repair_kind)
+               repair_seed=args.repair_seed, repair_kind=args.repair_kind,
+               defer_boundary_quality=args.defer_boundary_quality)

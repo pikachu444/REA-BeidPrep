@@ -1,0 +1,37 @@
+{
+  "scope": "Local integrated followup regression; includes actual Netgen and Qt menu; no claim about later remote CI",
+  "base_commit": "dd38769f3b5bca88ff8a4c1253d564c040f79912",
+  "branch": "codex/remaining-cad-repairs-20261207",
+  "passed": 154,
+  "failed": 0,
+  "skipped": 0,
+  "elapsed_seconds": 14.58,
+  "warnings": [
+    {
+      "source": "external anyio pytest plugin",
+      "message": "CallSpec2 renamed to CallSpec; removal in pytest 10"
+    }
+  ],
+  "environment": {
+    "QT_QPA_PLATFORM": "offscreen",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "REA_TEST_NETGEN_PYTHON": "/workspace/scratch/a89b47e29747/rea-env/bin/python"
+  },
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/reconstruction/test_tet_face_repair.py",
+    "tests/reconstruction/test_tet_edge_ring_repair.py",
+    "tests/reconstruction/test_tet_seed_smoothing.py",
+    "tests/reconstruction/test_staged_netgen_research.py",
+    "tests/reconstruction/test_tet_tolerance_repair.py",
+    "tests/reconstruction/test_pyramid_free_tolerance.py",
+    "tests/reconstruction/test_pyramid_free_deferred_boundary.py",
+    "tests/reconstruction/test_pyramid_free.py",
+    "tests/test_pyramid_free_stream_application.py",
+    "tests/test_pyramid_free_ui.py::test_real_menu_file_open_and_all_family_export"
+  ]
+}

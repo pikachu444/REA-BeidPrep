@@ -19,6 +19,14 @@ from ..reconstruction.tet_tolerance_repair import repair_tet_boundary_tolerance
 from ..reconstruction.tet_topology_repair import _quality_and_volume
 
 
+# Bound CAD matching separately from the four rounds of sixteen local seeds.
+# A catalog contains all initially deficient candidates, so later rounds do
+# not inherit an artificial restriction to the first sixteen curve nodes.
+_MAX_DEFICIENT_TETS = 256
+_MAX_MOVABLE_BOUNDARY_NODES = 1024
+_MAX_MAPPED_CURVES = 64
+
+
 def _curve_endpoints(cells):
     """Require one connected, nonbranching chain or loop before CAD mapping."""
     if not len(cells) or len(np.unique(np.sort(cells, axis=1), axis=0)) != len(cells):
@@ -40,6 +48,40 @@ def _curve_endpoints(cells):
     if len(seen) != len(nodes):
         raise ValueError('Original curve mesh contains disconnected chains or loops')
     return nodes, endpoints
+
+
+def _apply_accepted_coordinates(model, ids, points, moved_nodes, check_time):
+    """Apply the final proposal transactionally, including a failing native call."""
+    import gmsh
+    saved = {}
+    for n in moved_nodes:
+        old = model.mesh.getNode(int(ids[n]))
+        saved[int(n)] = (np.asarray(old[0]).copy(), np.asarray(old[1]).copy())
+    saved_parametric = gmsh.option.getNumber('Mesh.SaveParametric')
+    try:
+        for n in moved_nodes:
+            check_time()
+            model.mesh.setNode(int(ids[n]), points[n], [])
+        readback = np.array([model.mesh.getNode(int(ids[n]))[0] for n in moved_nodes])
+        if not np.array_equal(readback, points[moved_nodes]):
+            raise ValueError('Native seed coordinate update did not preserve the accepted proposal')
+        check_time()
+        # An off-CAD regularized point has no exact original parameter.
+        gmsh.option.setNumber('Mesh.SaveParametric', 0)
+    except BaseException as error:
+        restoration_errors = []
+        for n, old in saved.items():
+            try:
+                model.mesh.setNode(int(ids[n]), old[0], old[1])
+            except Exception as restore_error:
+                restoration_errors.append(restore_error)
+        try:
+            gmsh.option.setNumber('Mesh.SaveParametric', saved_parametric)
+        except Exception as restore_error:
+            restoration_errors.append(restore_error)
+        if restoration_errors:
+            raise RuntimeError('Native mesh refused complete coordinate rollback') from error
+        raise
 
 
 def repair_boundary_tolerance(model, source_cad, tolerance_mm=0., *, source_seed=None,
@@ -89,17 +131,21 @@ def repair_boundary_tolerance(model, source_cad, tolerance_mm=0., *, source_seed
     quality, _ = _quality_and_volume(points, tets)
     floors = np.array((.025, .08))
     bad = np.flatnonzero(np.any(quality < floors, axis=1))
+    skin_nodes = np.unique(skin)
     if not len(bad):
         if inherited is not None:
             return dict(inherited, enabled=True, applied=False, accepted=True,
                         inherited_geometry_provenance=True, source_binding=binding,
                         reason='Previously regularized seed already satisfies both quality floors')
-        return dict(enabled=True, applied=False, accepted=True, requested_tolerance_mm=float(tolerance_mm),
-                    exact_original_geometry=True, reason='Seed already satisfies both quality floors',
-                    source_binding=binding)
+        if np.array_equal(points[skin_nodes], reference[skin_nodes]):
+            return dict(enabled=True, applied=False, accepted=True, requested_tolerance_mm=float(tolerance_mm),
+                        exact_original_geometry=True, reason='Seed already satisfies both quality floors',
+                        source_binding=binding)
     if inherited is not None and reference_points is None:
         raise ValueError('Further regularization requires the preserved unregularized reference coordinates')
-    bad = bad[np.argsort((quality[bad]/floors).min(axis=1))][:16]
+    if len(bad) > _MAX_DEFICIENT_TETS:
+        raise ValueError('The deficient Tet catalog exceeds the bounded tolerance-repair limit')
+    bad = bad[np.argsort((quality[bad]/floors).min(axis=1))]
     curves = {tag: cells for (dim, tag), cells in entities.items() if dim == 1}
     if not curves:
         raise ValueError('No original CAD curve mesh groups are available for bounded regularization')
@@ -107,7 +153,6 @@ def repair_boundary_tolerance(model, source_cad, tolerance_mm=0., *, source_seed
     for tag, cells in curves.items():
         for node in np.unique(cells):
             memberships.setdefault(int(node), set()).add(tag)
-    skin_nodes = np.unique(skin)
     reference_name = 'rea-tolerance-reference-' + uuid4().hex
     mapping, adjacent = {}, {}
     created = False
@@ -139,6 +184,8 @@ def repair_boundary_tolerance(model, source_cad, tolerance_mm=0., *, source_seed
         if any(len(memberships[n]) != 1 for n in allowed):
             raise ValueError('A movable nonvertex node has ambiguous CAD curve membership')
         selected_curves = sorted({next(iter(memberships[n])) for n in allowed})
+        if len(allowed) > _MAX_MOVABLE_BOUNDARY_NODES or len(selected_curves) > _MAX_MAPPED_CURVES:
+            raise ValueError('The curve-node catalog exceeds the bounded tolerance-repair limit')
         original_endpoints = {}
         for _, tag in model.getEntities(1):
             endpoint_tags = [abs(int(t)) for _, t in model.getBoundary([(1, tag)], combined=False, oriented=True)]
@@ -220,7 +267,8 @@ def repair_boundary_tolerance(model, source_cad, tolerance_mm=0., *, source_seed
             raise TimeoutError('No runtime budget remains after original CAD mapping')
         result = repair_tet_boundary_tolerance(points, tets, skin,
             protected_cad_vertices=protected, allowed_boundary_nodes=allowed, reference_points=reference,
-            maximum_displacement=tolerance_mm, cad_distances=cad_distances, max_seconds=remaining,
+            maximum_displacement=tolerance_mm, cad_distances=cad_distances, max_rounds=4,
+            max_deficient_seeds=16, max_seconds=remaining,
             cancel=cancel, progress=progress)
     finally:
         if created:
@@ -236,22 +284,7 @@ def repair_boundary_tolerance(model, source_cad, tolerance_mm=0., *, source_seed
                  maximum_changed_node_curve_distance_mm=float(result.stats.get('changed_curve_node_distance_max', 0.)),
                  maximum_changed_node_face_distance_mm=float(result.stats.get('adjacent_trimmed_face_distance_max', 0.)))
     if result.accepted and len(result.moved_nodes):
-        saved = {int(n): model.mesh.getNode(int(ids[n])) for n in result.moved_nodes}
-        applied = []
-        try:
-            for n in result.moved_nodes:
-                check_cancelled(cancel)
-                model.mesh.setNode(int(ids[n]), result.points[n], [])
-                applied.append(int(n))
-            readback = np.array([model.mesh.getNode(int(ids[n]))[0] for n in result.moved_nodes])
-            if not np.array_equal(readback, result.points[result.moved_nodes]):
-                raise ValueError('Native seed coordinate update did not preserve the accepted proposal')
-        except BaseException:
-            for n in applied:
-                model.mesh.setNode(int(ids[n]), saved[n][0], saved[n][1])
-            raise
-        # An off-CAD regularized mesh point has no exact original parametric coordinate.
-        gmsh.option.setNumber('Mesh.SaveParametric', 0)
+        _apply_accepted_coordinates(model, ids, result.points, result.moved_nodes, check_time)
         stats.update(applied=True, moved_node_tags=ids[result.moved_nodes].tolist(),
                      moved_boundary_node_tags=ids[result.moved_boundary_nodes].tolist(),
                      positions=result.points[result.moved_nodes].tolist(), save_parametric=False)
