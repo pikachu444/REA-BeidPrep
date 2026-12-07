@@ -1,0 +1,71 @@
+{
+  "schema": "rea-durable-cad-evidence-index-v1",
+  "archive_filename": "REA_CAD_incremental_checkpoint9_20261207.tar.gz",
+  "archive_sha256": "a9f7d6f68faf6d2850248e8e33f0bce2992122e3a0ee5f45be45e2d7b16e1b4a",
+  "archive_bytes": 65381097,
+  "manifest_sha256": "9f803f3e78f77c365e931658a53ab9f034bb8a73750841ad33cc87f63df3a7f3",
+  "file_count": 186,
+  "expanded_bytes": 160528063,
+  "unique_bytes": 158225522,
+  "all_archived_files_reread_and_sha256_verified": true,
+  "persistence_verified": true,
+  "library_file_id": "libfile_fde3_f-83e0ee40d5bc8191bdb02fd2a5eff3f3_a55d9dfdc8088191b0af2ce7a63d18f8",
+  "library_version": 0,
+  "independent_metadata": {
+    "id": "file_000000006674820682fda5e3c4829a4b",
+    "kind": "file",
+    "name": "REA_CAD_incremental_checkpoint9_20261207.tar.gz",
+    "path": "/REA_CAD_incremental_checkpoint9_20261207.tar.gz",
+    "file_id": "file_000000006674820682fda5e3c4829a4b",
+    "library_file_id": "libfile_fde3_f-83e0ee40d5bc8191bdb02fd2a5eff3f3_a55d9dfdc8088191b0af2ce7a63d18f8",
+    "library_artifact_type": "other",
+    "version_id": "0",
+    "mime_type": "application/x-tar",
+    "size_bytes": 65381097,
+    "created_at": "2026-12-07T08:34:59.288291+00:00",
+    "modified_at": "2026-12-07T08:34:59.288291+00:00",
+    "model_generated": true,
+    "surface": "library"
+  },
+  "base_main_commit": "48da6c2be9e041f8bf97ff96326d9e0e36e94aa0",
+  "base_tree": "048c43de0d67853f236734d4fc2d3343d98f878c",
+  "main_PR": 21,
+  "main_CI": {
+    "run_id": 47778715383,
+    "passed_jobs": 12
+  },
+  "prior_archive_dependencies": [
+    {
+      "library_file_id": "libfile_fde3_f-dfcc278be1948191a397cea4b7c2b824_a55d9dfdc8088191b0af2ce7a63d18f8",
+      "archive_filename": "REA_CAD_incremental_checkpoint8_20261207.tar.gz",
+      "sha256": "c4cce7c0b2a859829501bcaeab4970afbfe9abaa5f89c6ae776efa7fb344a594",
+      "manifest_sha256": "9d27956b65a50ec86bbf87c5895d73624eec35768935828c9bb64f9e8aa4a188"
+    }
+  ],
+  "scope": {
+    "mount": "Explicit face211 geometry candidate:1578368 Tri,31 deficient facets,2 opposite normals(face25,37). Saved CAD/mesh, full ownership/normal/closed-skin audit and changed-patch exact intersections retained. Not original-STEP-exact or whole-volume acceptance.",
+    "s9": "Analytic v8:17335 Tet,101 deficient,minSJ .003186334345,minSICN .010196275605. Original CAD/trim/normals/intersections/h/immutable174-reference stations/volume/saved reopen audited. Later98/96 candidates are excluded.",
+    "dust": "Sliver-v3 delta removes2442 near-flat Tet from checkpoint8 raw, yielding2843487 Tet/187774 below quality and zero internal orientation defects. Numerical zero1/negative1 remain. Actual subsequent native-MSH replay and opt010 are excluded.",
+    "brush": "Seven radius.01mm local edge cuts yield valid1900face single-solid candidate. Original12 strict planar line-line corner obstructions removed; all7617 such corners audited with0 below the .025 necessary bound. Sampled bidirectional maximum .010836280871609434mm within.02mm screening; no continuous-distance or full-mesh proof. Frozen1D and128face checkpoint included; later1772faces excluded."
+  },
+  "input_manifests": [
+    {
+      "manifest_archive_path": "input-manifests/mount-face211-31-archive-inputs.json",
+      "files_prefix": "sets/mount31/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/s9-analytic-archive-inputs-1.json",
+      "files_prefix": "sets/s9-analytic/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/dust-planar-peel-archive-inputs.json",
+      "files_prefix": "sets/dust-sliver/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/root-local-cad-completed-inputs-v2.json",
+      "files_prefix": "sets/root-local/"
+    }
+  ],
+  "repo_backed_source_is_in_git_only": true,
+  "index_note": "Published through GitHub after executor disconnection, reconstructed from the completed archive verification and independently retained persistence receipt. Does not assert byte-identity to the inaccessible uncommitted local index."
+}
