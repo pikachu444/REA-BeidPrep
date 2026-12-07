@@ -4,6 +4,16 @@
 
 [실무 원 CAD와 보관 Tet4의 결과·단면·CalculiX 입력 덱](mesher-evidence/2026-12-03/pyramid-free/README.md)
 
+## 프로그램에서 생성·재열기
+
+**Mesh → 피라미드 없는 CAD 혼합 메시…**에서 단일 STEP/BREP, 최대 요소 크기(mm), 계산 제한 시간을 지정한다. 기존 CAD·메시 runtime 설정의 Netgen을 사용한다. 생성과 재열기 검사는 별도 프로세스로 실행되고, 완료한 Tet와 원 CAD는 결과 폴더에 남는다. Linux 작업자는 기본 주소 공간 3GiB와 1개 계산 스레드를 사용하며 취소·시간 초과에는 소유한 자식 프로세스도 정리한다. Windows 프로세스 그룹 정리 경로는 기존 구현을 사용하며 메모리 한도·실제 화면 검증은 별도 확인이 필요하다.
+
+**저장된 혼합 메시 열기**는 같은 폴더의 원 CAD·완료 Tet·`mesh.msh`·`report.json`을 함께 읽는다. 실제 경계 좌표와 방향, 모든 요소의 품질·체적을 다시 검사한다. 전체 외피를 미리보기로 표시하면서 체적 요소는 배열에 보존해, 화면을 열 때 수백만 개 Python 객체를 먼저 만들지 않는다. **메시와 원본 함께 저장**으로 이동한 폴더에서도 다시 열 수 있다.
+
+**CalculiX 메시 내보내기**는 모든 Tet4/Hex8/Wedge6를 C3D4/C3D8/C3D6로 저장한다. 메시 include이므로 재료·조건·해석 단계는 사용하는 CalculiX 모델에서 지정한다. 출력할 좌표 정밀도를 다시 검사하며 기존 파일을 덮어쓰지 않는다. RAD 모델 적용은 실제 Wedge 질량·응답 검증을 통과한 별도 솔버 프로필 연결을 진행 중이다. 기본 OpenCourant의 `/PENTA6`를 솔리드 Wedge로 간주하거나, 질량중심이 틀린 기본 `/BRICK` 변환을 허용하지 않는다.
+
+설치 패키지 API는 `caelab_prep.application.pyramid_free.generate_pyramid_free_candidate`, `load_pyramid_free_candidate`, `write_calculix_include`이다. CLI도 설치 패키지에서 `python -m caelab_prep.adapters.pyramid_free_worker ...`로 실행할 수 있으며 아래 기존 scripts 경로도 유지한다.
+
 ## 실행
 
 프로젝트 루트에서 CAD 의존성을 설치한 뒤 실행합니다. 출력 폴더는 새 경로로 지정하십시오.
