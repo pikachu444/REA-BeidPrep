@@ -1,8 +1,8 @@
 # REA-BeidPrep 개발 인계 · 2026년 12월 7일
 
-## 현재 기준과 진행 작업 · 13:48 KST
+## 현재 기준과 진행 작업 · 14:43 KST
 
-사용자는 알고리즘 개선을 계속하고, 세션 중단 예방·중간 저장·복구를 작업자가 관리하도록 지시했다. 원자료 이동이나 복구를 사용자에게 맡기지 않는다. **PR #16까지 main `470782ed56775f4b8e10ecd7c22df2b2af4ddfca`에 병합 완료**했다. worker 자체 종료 보호의 최종 head `f2ee59944b6ad7f0cab88ceebae65e2403b85fb3`에서 Linux/Windows·CAD·GUI·native·solver 등 자동 검사 12개가 모두 통과했다(Actions `47745747585`). 앞선 알고리즘 PR #15도 main `0229db0`에 병합했고 최종 head `3276704`의 검사 12개가 통과했다(Actions `47743603394`). 현재 후속 브랜치는 `codex/cad-shared-boundary-continuation-20261207`이다. 아래 과거 시점의 진행 중/실패 기록을 현재 상태와 혼동하지 않는다.
+사용자는 알고리즘 개선을 계속하고, 세션 중단 예방·중간 저장·복구를 작업자가 관리하도록 지시했다. 원자료 이동이나 복구를 사용자에게 맡기지 않는다. **PR #17까지 main `077782fb842d844325033b70e9dcd4ce247a3c48`에 병합 완료**했다. 면별 저장·재개 PR #17의 최종 head `257d6e5960cdecd7e60a341d2ded764527266bbf`에서 자동 검사 12개가 모두 통과했다(Actions `47752037335`). worker 자체 종료 보호의 최종 head `f2ee59944b6ad7f0cab88ceebae65e2403b85fb3`에서 Linux/Windows·CAD·GUI·native·solver 등 자동 검사 12개가 모두 통과했다(Actions `47745747585`). 앞선 알고리즘 PR #15도 main `0229db0`에 병합했고 최종 head `3276704`의 검사 12개가 통과했다(Actions `47743603394`). 현재 후속 브랜치는 `codex/cad-local-reapproximation-20261207`이다. 아래 과거 시점의 진행 중/실패 기록을 현재 상태와 혼동하지 않는다.
 
 ### 추가 중단 보호
 
@@ -14,11 +14,23 @@ GUI 부모의 timeout에만 의존하던 생성·Netgen·재열기 worker에 자
 
 ### 면별 계산 재개 후속
 
-`gmsh_surface_batches.py`는 16–32면 단위로 완료한 표면을 실제 새 CAD model에 다시 불러와 검산한 뒤 원자 저장한다. 원 0D/1D, 비대상 유향 삼각형, native parameter를 보존하며 동시에 같은 폴더에 쓰는 작업은 POSIX lock으로 막는다. Tri가 있다는 이유로 완료 처리하지 않고 실제 면적과 원 CAD wire 경계를 확인한다. 현재/직전 슬롯은 내부 재개용이고 후속 소비자는 별도 export를 사용한다. 초기 1D에만 명시 2D 프로필을 허용하며 producer/effective 설정을 모두 남긴다. 실제 cylinder 종단·중단·잠금·parameter·기존 Netgen 재개를 합친 **93개 검사 PASS, 10.50초**다. [실행과 범위](docs/research/staged-gmsh-surfaces.md), [원값](docs/mesher-evidence/2026-12-07/surface-batch-regressions.json)을 따른다. 새 코드의 원격 CI/병합은 다음 게시에서 별도 확인한다.
+`gmsh_surface_batches.py`는 16–32면 단위로 완료한 표면을 실제 새 CAD model에 다시 불러와 검산한 뒤 원자 저장한다. 원 0D/1D, 비대상 유향 삼각형, native parameter를 보존하며 동시에 같은 폴더에 쓰는 작업은 POSIX lock으로 막는다. Tri가 있다는 이유로 완료 처리하지 않고 실제 면적과 원 CAD wire 경계를 확인한다. 현재/직전 슬롯은 내부 재개용이고 후속 소비자는 별도 export를 사용한다. 초기 1D에만 명시 2D 프로필을 허용하며 producer/effective 설정을 모두 남긴다. 실제 cylinder 종단·중단·잠금·parameter·기존 Netgen 재개를 합친 **93개 검사 PASS, 10.50초**다. [실행과 범위](docs/research/staged-gmsh-surfaces.md), [원값](docs/mesher-evidence/2026-12-07/surface-batch-regressions.json)을 따른다. PR #17 최종 head의 원격 CI 12개가 모두 통과했고 main에 병합했다.
 
 Mount에서 256면까지 저장한 뒤 같은 두 endpoint로 축약된 원호 2개 때문에 `[a,a,b]` 퇴화 Tri가 생긴 면을 검출했다. 원호의 원 CAD 중점 두 개만 추가하고 그 인접 3면을 다시 만들어 정상 면적·경계·저장재열기를 통과했다. 나머지 253면·원 CAD 꼭짓점과 parameter는 그대로였다. 이어지는 면도 같은 후보에서 계속 저장한다. Dust에서는 기존 MeshAdapt가 170초를 넘긴 면을 같은 1D의 Frontal 알고리즘으로 3.68초에 생성·재열기했으나 facet 품질 미달 457개는 남아 있어 성공으로 세지 않는다.
 
 Tire96/S9 174/Brush v5/Mount 후보 1D 등 추가 완료 원자료 **256개**의 보관과 전 항목 SHA 검산도 완료했다. [복구 식별자](docs/mesher-evidence/2026-12-07/cad-incremental-storage.json)를 사용한다. 이후 Tire66/S9 130/새 면 배치 단계는 더 나중의 별도 상태이며 이 보관본에 포함됐다고 표시하지 않는다.
+
+### 면별 재개 후 별도 후보의 진행
+
+Tire는 원 CAD 곡선의 분할점을 곡선 위에서 이동하고 인접 내부점과 함께 최적화해 미달 **66→50→48→31→22→19→18개**까지 줄였다. 원 CAD 꼭짓점 5,070개, 원 curve/face 소속, 전체 유향 양수 Tet 복합체, 변경 외피 교차와 전체 체적을 재검산했다. 18개가 남아 전체 합격은 아니다. 기존 station을 이동하는 계산은 점·구간·Tet 수를 늘리지 않으므로 native 재생성의 4,096구간 예산을 이 탐색의 중단 조건으로 잘못 적용하지 않는다. 별도 이동점/공동/시간·메모리 예산을 유지한다.
+
+Dust는 원 곡선 분할을 고정하고 CAD 면의 UV를 실제 길이에 맞춰 변환한 평면에서 삼각화한 뒤 원 CAD로 돌려놓는 방법으로, 면164의 facet 미달457개를0개로 줄였다(4,366 Tri, 최소 상계0.883435). 오래 멈추던 면575도3,868 Tri/미달0개로 생성했다. 원 solid에서의 면 방향을 그대로 저장해 후속 native가 기존 면의 winding을 바꾸지 않게 했다. 두 patch의 원 경계 XYZ 이동0, 실제 저장·재열기와 교차 검사를 통과했다. 전체890/890면·832,550 Tri는 생성/폐합을 완료했지만, 다른17면에 facet 미달46개가 남아 수리 중이다. 아직 체적/혼합 합격은 아니다.
+
+Mount는 변경된 trim 표현 후보의 원 Circle3023(길이0.407968 mm)가4,788구간인 것을 확인했다. 인접1109/1110면이 모두 미완료인 상태에서 이 원 곡선만32구간으로 재분할했다. 기존1,088면의 XYZ/UV/유향 연결과 모든 원 CAD 꼭짓점은 보존했다. 새 두 면 native 생성0.0574초, 저장·재열기까지13.53초로 정체를 해소했다. 최대 chord0.0127468 mm, 중간점의 chord 표본 오차0.000101577 mm, 새 절점 CAD 거리0이다. 후속 면을 작은 묶음으로 이어 전체1,729면/1,578,088 Tri를 저장했다. 전역 열린 edge0이지만 facet49개와 면37의6개 rim winding 문제가 남아 국소 수리 중이다. 원 STEP의 exact 성공으로 세지 않는다.
+
+원곡선 분할점 및 면/내부점을 함께 조정한 S9는 실제 MSH 전체 감사를 통과한111개 미달 저장본에서 외피 고정 수리로108개까지 줄었다. 새 원호/physical chart 두 연구 CLI와 기존 재개·worker 보호를 합친142개 검사가 통과했다. 이후 원호 최종 입력 hash 재확인 보강의 해당21개도 다시 통과했다. 실제 큰 입력·범위·검사 원값은 [국소 CAD 수리](docs/research/local-cad-surface-repair.md), [회귀 원값](docs/mesher-evidence/2026-12-07/local-cad-surface-regressions.json)을 따른다.
+
+추가 원자료189개(완료 Tire66/S9 130/Dust544/Mount1088 및 재현 입력)의 영속 저장과 전 항목 SHA 재검산을 마쳤다. [보관 식별자](docs/mesher-evidence/2026-12-07/cad-incremental2-storage.json)에서 이전 보관본 의존성까지 복원한다. 이후 Tire22·Dust890·Mount1090 등의 더 최신 상태는 이 보관본에 포함됐다고 표시하지 않는다.
 
 ### 이번 후속에서 완료한 것
 

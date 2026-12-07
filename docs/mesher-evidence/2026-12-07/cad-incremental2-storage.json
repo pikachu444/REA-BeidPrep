@@ -1,0 +1,31 @@
+{
+  "sha256": "dbe5c359499f55c9eeabbe960f050ec97d60a2a87543e7d3b0308f1c66f4d2df",
+  "size": 253304190,
+  "manifest_sha256": "108cd42dc8aa1ee2a48d2a1bd32f1811b50cfc91fadd37792aadb1ce4371cbbc",
+  "file_count": 189,
+  "expanded_bytes": 442326397,
+  "unique_bytes": 442146377,
+  "verified_all_files": true,
+  "elapsed_seconds": 10.483110001001478,
+  "library_file_id": "libfile_fde3_f-6c1fa8fc4a488191a3f85e06284418c6_a55d9dfdc8088191b0af2ce7a63d18f8",
+  "library_version": 0,
+  "archive_filename": "REA_CAD_incremental_checkpoint2_20261207.tar.gz",
+  "manifest_member": "MANIFEST.json",
+  "repository": "https://github.com/pikachu444/REA-BeidPrep",
+  "product_commit": "077782fb842d844325033b70e9dcd4ce247a3c48",
+  "product_tree": "5fd11f7bfa4b8cbc1373505ac3295cbf17bbba3a",
+  "prior_archive_dependency": {
+    "library_file_id": "libfile_fde3_f-5beb9b2c475481918652b6b5c5d5237d_a55d9dfdc8088191b0af2ce7a63d18f8",
+    "archive_filename": "REA_CAD_incremental_checkpoint_20261207.tar.gz",
+    "sha256": "6c6573f69f8f7da1817b5c424daaa654798d12c527418495a2c1a79ca2fb5b65",
+    "manifest_sha256": "7baf6591853255d0abb5675874ad9e4a1106aef4c6613451ac1fd3dbdb55c0ad",
+    "scope": "Tire96 and S9 174 references, Mount earlier CAD candidate, and transitive original CAD dependencies"
+  },
+  "scope": {
+    "tire": "89 original CAD curves/3317 intervals; 265158 Tri; native875487 Tet and partial topology/interior repair reaches66 deficient. Whole mesh not accepted.",
+    "s9": "Original CAD-constrained face/volume relocation and unchanged original vertices/curves reaches130 deficient; CAD volume error decreases to.35273275%. Later125/122 not included.",
+    "dust": "Original CAD 1D and explicit Algorithm6/Extend0 profile,544 completed topological faces, parameter/owned boundary preservation and actual reopen. Face164 has457 bad facet bounds,575 hits timeout. No whole surface/volume acceptance.",
+    "mount": "1088 completed faces from repaired trim candidate; original curve midpoint refinement fixes degenerate lens; source1110 pcurve reprojected and699126 saved node CAD evaluations verified for safe rebinding. Frontal still times out on1110; no full surface/volume acceptance."
+  },
+  "restore": "The agent restores and verifies this archive and its transitive referenced archives, then validates the input CAD/settings/domain before resuming. No manual recovery is requested from the user."
+}

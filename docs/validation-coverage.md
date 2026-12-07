@@ -1,5 +1,7 @@
 # 검증 요청과 확보된 증거의 대조
 
+**12월7일 표면 생성 후속.** 원호 과분할 조정과 원 CAD의 실제 길이 기반 UV chart로 Dust890면·Mount 후보1,729면을 전체 저장했다. 전체 체적 합격, 형상 근사, 제품 자동 경로와 Windows 범위는 [국소 표면 개선](research/local-cad-surface-repair.md) 및 [최신 형상별 결과](mesher-evidence/2026-12-07/cad-boundary-continuation.md)에서 구분한다. 원격에 반영한 면별 재개는 PR #17의12개 CI를 통과했다.
+
 12월 7일 피라미드 없는 혼합 메시의 원 CAD 합격은 실무 누적 6/10종, 같은 최대 크기의 별도 산업형 5/9종이다. 추가 Turbo1·DLR의 전체 생성·저장·재열기, 큰 메시의 실제 Qt 열기, 작은 혼합 모델의 실제 해석 경로를 [전체 검증 범위](mesher-evidence/2026-12-07/large-mesh-continuation.md)에 연결했다. 덕트 0.005 mm와 [Turbo2 0.02 mm](mesher-evidence/2026-12-07/turbo2-tolerance-continuation.md)는 별도 명시 공차 성공이다. 이 수치는 모든 옛 입력의 새 전수 재실행이나 큰 모델의 전체 솔버 검증을 뜻하지 않는다. PR #14–16은 기본 브랜치에 반영했고 각 최종 원격 자동 검사를 통과했다. 생성/재열기 자식의 자체 기한·메모리 보호는 [실제 부모 강제 종료·native 확인](research/mesh-worker-lifetime.md)을 포함한다. 타이어·S9의 부분 개선, 마운트/먼지통의 표면 후속, 원 브러시의 경계 품질 제약, 남은 Windows·GUI·고급 기능은 [현재 인계](../HANDOFF.md)에 구분한다. 12월 3일 비교는 [당시 결과](mesher-evidence/2026-12-03/pyramid-free/README.md)로 보존한다.
 
 12월 2일의 Tet 복구, 실제 덕트 재검사 및 Hex 판정은 [마감 결과](mesh-closure-20261202.md)에 있습니다.

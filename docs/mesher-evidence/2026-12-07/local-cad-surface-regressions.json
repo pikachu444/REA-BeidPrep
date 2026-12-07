@@ -1,0 +1,35 @@
+{
+  "scope": "Source-preserving local CAD surface research operations and existing bounded staged-resume regressions",
+  "integrated_regressions": {
+    "passed": 142,
+    "skipped": 0,
+    "seconds": 12.32,
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/reconstruction/test_physical_surface_chart.py tests/reconstruction/test_repartition_unmeshed_circle.py tests/reconstruction/test_gmsh_surface_batches.py tests/reconstruction/test_gmsh_surface_batches_native.py tests/reconstruction/test_worker_limits.py tests/reconstruction/test_staged_netgen_research.py",
+    "log_sha256": "1135083b38f78d7f7e4657b7644c6e22d6d35ced377cd2c545e101a4f00e6cc5"
+  },
+  "final_coarsener_input_hash_recheck": {
+    "passed": 21,
+    "skipped": 0,
+    "seconds": 0.79,
+    "log_sha256": "5eeb254651197a0f7cd62001db5adbd79c262193023cbe0395fa8a1d31d7e979",
+    "note": "Only affected coarsener tests repeated after additional final source/input-record hash guard; do not add counts to integrated suite"
+  },
+  "files": {
+    "scripts/research/physical_surface_chart.py": "115b77e76df81d5f7a0c2dbdbdbff4cfc2e26324e24989bfd506e32b01f2dfda",
+    "scripts/research/repartition_unmeshed_circle.py": "cd63e6a788f33a6c0f827d97013f908f2ad6cac56175da3ea5090139d797b872",
+    "tests/reconstruction/test_physical_surface_chart.py": "419be74a03574e68a6f91ef22c0d4cda0ac5caf4cfda3f60421df1ef8daec89d",
+    "tests/reconstruction/test_repartition_unmeshed_circle.py": "e948812b6bbd4fa291c8435ef56e7a2135ca8eb325beeb9026a3d299e9d36727"
+  },
+  "native_cases": [
+    "Actual cylinder partial restart, exported snapshot and parametric preservation",
+    "Actual half-cylinder100-to8 curve repartition with existing face preservation, full5-face native continuation and already-meshed incident-face rejection",
+    "Actual box positive/negative solid face charts, repeated lineage, full6-face continuation, stale-volume input rejection and late CAD-source change rejection"
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "gmsh": "4.15.2",
+    "platform": "Linux POSIX"
+  },
+  "warning": "External anyio pytest plugin CallSpec2 deprecation; no project failure",
+  "whole_industrial_mesh_acceptance": false
+}
