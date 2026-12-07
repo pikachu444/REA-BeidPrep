@@ -19,6 +19,7 @@ import numpy as np
 
 from ..cae_core.errors import PrepError
 from ..reconstruction.meshing_process import OwnedMeshingProcess, cancellable_iter, check_cancelled, current_cancellation
+from ..reconstruction.worker_limits import with_worker_deadline
 from .mesh_candidates import AssetDigest, CellInventory, MeshCell, MeshNode, MeshPart, NativeMesh, _sha
 
 
@@ -52,14 +53,14 @@ def package_assets(path):
     return folder, report, tuple(assets)
 
 
-def worker_environment(*, memory_limit_mib=3072):
+def worker_environment(*, memory_limit_mib=3072, timeout=None):
     if type(memory_limit_mib) is not int or memory_limit_mib < 256:
         raise ValueError("The meshing memory limit must be an integer of at least 256 MiB.")
     env = dict(os.environ)
     env["PYTHONPATH"] = os.pathsep.join(filter(None, (str(Path(__file__).resolve().parents[2]), env.get("PYTHONPATH"))))
     env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
                NUMEXPR_NUM_THREADS="1", REA_MESH_MEMORY_LIMIT_MIB=str(memory_limit_mib))
-    return env
+    return with_worker_deadline(env, timeout)
 
 
 def _inspect(folder, assets, *, cancel=None, timeout=300., coordinates=None):
@@ -72,7 +73,7 @@ def _inspect(folder, assets, *, cancel=None, timeout=300., coordinates=None):
         if coordinates is not None:
             np.save(temporary / "coordinates.npy", coordinates, allow_pickle=False)
             command.append("--coordinates")
-        result = OwnedMeshingProcess(command, env=worker_environment(), cancel=cancel, timeout=timeout).run()
+        result = OwnedMeshingProcess(command, env=worker_environment(timeout=timeout), cancel=cancel, timeout=timeout).run()
         check_cancelled(cancel)
         reply = temporary / "result.json"
         if not reply.is_file():
@@ -221,7 +222,7 @@ def generate_pyramid_free_candidate(source, parent, *, size_mm, cancel=None, tim
         preview = Path(temp)
         command.extend(("--preview-output", str(preview)))
         try:
-            result = OwnedMeshingProcess(command, env=worker_environment(memory_limit_mib=memory_limit_mib),
+            result = OwnedMeshingProcess(command, env=worker_environment(memory_limit_mib=memory_limit_mib, timeout=timeout),
                                          cancel=cancel, timeout=timeout).run(log_path=parent / (output.name + ".log"))
         except Exception as error:
             # Completed CAD/Tet stages intentionally survive cancellation or a

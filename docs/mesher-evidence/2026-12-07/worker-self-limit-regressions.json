@@ -1,0 +1,94 @@
+{
+  "base_commit": "0229db094d688b179e639733569bc19a286d42a0",
+  "branch": "codex/worker-self-limits-20261207",
+  "local_integrated": {
+    "passed": 76,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 17.15,
+    "scope": "New lifetime limits, existing process ownership, real Netgen boundary retries, native and streamed package reopen, actual Qt menu/export",
+    "external_warning": "anyio pytest plugin CallSpec2 deprecation"
+  },
+  "independent_review": "Separate agent read the worker limits, entry points, shared environments and process cleanup; no blocking finding",
+  "previous_algorithm_merge": {
+    "pr": 15,
+    "merged_commit": "0229db094d688b179e639733569bc19a286d42a0",
+    "checked_head": "3276704ef4e7c0368661a7a0f8fd4f4fc4597fc6",
+    "workflow_run": 47743603394,
+    "jobs": [
+      {
+        "id": 146380232458,
+        "name": "solver-smoke",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146380232699,
+        "name": "native-optimizer",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146380232779,
+        "name": "document (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146380232812,
+        "name": "document (windows-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146380232836,
+        "name": "structured-recipes",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146380232837,
+        "name": "cad-midsurface",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146380232842,
+        "name": "cad-worker",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146380232853,
+        "name": "representative-native",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146380232857,
+        "name": "live-automation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146380232868,
+        "name": "native-render",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146380232871,
+        "name": "qt-document",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146380232997,
+        "name": "wheel",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "new_remote_CI": "Pending publication; previous success is not attributed to these new changes"
+}

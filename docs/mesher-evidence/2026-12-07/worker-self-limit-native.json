@@ -1,0 +1,21 @@
+{
+  "scope": "Real Netgen CAD meshing and Gmsh initialization retain the self-enforced POSIX timer and memory bound",
+  "returncode": -14,
+  "elapsed_seconds": 1.5085221910012478,
+  "timeout_seconds": 1.5,
+  "base_commit": "0229db094d688b179e639733569bc19a286d42a0",
+  "native": {
+    "netgen_version": "6.2.2608",
+    "gmsh_version": "4.15.2",
+    "actual_native_tetrahedra": 28,
+    "remaining_self_timer_seconds": 1.2818800000000001,
+    "memory_limits_bytes": [
+      3221225472,
+      3221225472
+    ],
+    "SIGALRM_default_after_native_imports": true
+  },
+  "stdout_tail": "",
+  "stderr_tail": "",
+  "passed": true
+}

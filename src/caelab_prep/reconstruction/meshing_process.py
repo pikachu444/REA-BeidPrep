@@ -14,6 +14,8 @@ import subprocess
 import tempfile
 import time
 
+from .worker_limits import alarm_deadline_expired
+
 
 _OPERATION_CANCEL = ContextVar('owned_meshing_cancel', default=None)
 
@@ -86,6 +88,8 @@ class OwnedMeshingProcess:
                     while True:
                         check_cancelled(self.cancel)
                         if process.poll() is not None:
+                            if alarm_deadline_expired(process.returncode, self.env if self.env is not None else os.environ):
+                                raise subprocess.TimeoutExpired(self.command, self.timeout)
                             break
                         if self.timeout is not None and time.monotonic() - started >= self.timeout:
                             raise subprocess.TimeoutExpired(self.command, self.timeout)

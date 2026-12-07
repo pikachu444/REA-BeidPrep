@@ -8,6 +8,11 @@ import os
 import re
 from pathlib import Path
 
+from ..reconstruction.worker_limits import arm_worker_limits
+
+if __name__ == "__main__":
+    arm_worker_limits()
+
 import numpy as np
 
 from ..reconstruction.cad_mesh_pipeline import CadTopology, read_netgen_mesh

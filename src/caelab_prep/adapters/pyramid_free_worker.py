@@ -16,6 +16,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import monotonic
 
+from ..reconstruction.worker_limits import arm_worker_limits, alarm_deadline_expired, with_worker_deadline
+
+if __name__ == "__main__":
+    arm_worker_limits()
+
 import gmsh
 import numpy as np
 
@@ -153,6 +158,7 @@ def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="aut
     # area. They can be resumed through the existing NPZ input path.
     policies = ("stock", "trim") if sizing == "auto" else (sizing,)
     attempts = report["seed_attempts"] = []
+    env = with_worker_deadline(env, timeout)
     start = monotonic()
 
     def generate(policy, *, feature_sizing=False, repair_seed=None):
@@ -174,13 +180,14 @@ def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="aut
         remaining = None if timeout is None else timeout - (attempt_start - start)
         if remaining is not None and remaining <= 0:
             raise ValueError(f"Netgen seed exceeded {timeout:g} s")
+        attempt_env = with_worker_deadline(env, remaining)
         report.update(stage="seed_running", active_seed_policy=policy)
         save_report(output, report)
         with log.open("wb") as stream:
             try:
-                result = subprocess.run(command, env=env, stdout=stream, stderr=subprocess.STDOUT,
+                result = subprocess.run(command, env=attempt_env, stdout=stream, stderr=subprocess.STDOUT,
                                         timeout=remaining, check=False)
-                code = result.returncode
+                code = None if alarm_deadline_expired(result.returncode, attempt_env) else result.returncode
             except subprocess.TimeoutExpired:
                 code = None
         report["seed_seconds"] = round(monotonic() - start, 3)
@@ -528,11 +535,7 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
 
 
 def main():
-    memory_limit = os.environ.get("REA_MESH_MEMORY_LIMIT_MIB")
-    if memory_limit and os.name != "nt":
-        import resource
-        memory_bytes = int(memory_limit) * 1024 ** 2
-        resource.setrlimit(resource.RLIMIT_AS, (memory_bytes, memory_bytes))
+    arm_worker_limits()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)

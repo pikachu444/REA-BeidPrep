@@ -16,6 +16,8 @@ RAD 모델에는 **실제 Wedge 질량·응답을 검증한 별도 Linux DP 솔�
 
 새 초기 Tet에는 원 CAD의 SHA256을 기록하고 재개·재열기에서 반드시 대조한다. Gmsh 초기 MSH에도 같은 출처 연결을 기록한다. 과거 완전 패키지는 원 CAD 직접 생성 보고서의 CAD·초기 메시 해시가 모두 일치할 때만 `legacy_generation_record`로 구분해 복원한다. 출처가 없는 단독 초기 메시를 같은 체적의 다른 CAD와 결합해 승인하지 않는다.
 
+POSIX의 별도 생성·Netgen·재열기 프로세스는 SDK를 불러오기 전에 자기 메모리 한도와 종료 기한을 설정한다. 하위 계산은 상위의 절대 기한과 자기 예산 중 더 이른 값을 물려받는다. 상위 감시 프로세스가 갑자기 종료돼도 각 계산의 타이머가 남으며, 실제 부모 SIGKILL 뒤 두 세대의 계산이 모두 기한에 종료되는 검사를 포함한다. 호스트에서 모듈을 import하는 동작에는 타이머나 메모리 제한을 적용하지 않는다. Windows는 기존 job object 소유·정리 경로를 유지한다. [실제 native 호출 뒤 한도 유지 검사](mesher-evidence/2026-12-07/worker-self-limit-native.json)
+
 설치 패키지 API는 `caelab_prep.application.pyramid_free.generate_pyramid_free_candidate`, `load_pyramid_free_candidate`, `write_calculix_include`이다. CLI도 설치 패키지에서 `python -m caelab_prep.adapters.pyramid_free_worker ...`로 실행할 수 있으며 아래 기존 scripts 경로도 유지한다.
 
 ### 대형 메시와 명시적 경계 공차
