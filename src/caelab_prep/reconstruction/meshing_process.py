@@ -37,6 +37,22 @@ def check_cancelled(cancel):
         raise InterruptedError("Meshing cancelled.")
 
 
+def cancellable_iter(values, cancel=None):
+    """Check an explicitly owned operation between bounded batches of rows.
+
+    No implicit context is read here: low-level document restoration and undo
+    must remain unaffected unless their caller explicitly passes a token.
+    """
+    if cancel is None:
+        yield from values
+        return
+    for index, value in enumerate(values):
+        if index % 4096 == 0:
+            check_cancelled(cancel)
+        yield value
+    check_cancelled(cancel)
+
+
 class OwnedMeshingProcess:
     """One subprocess and its descendants, with cooperative owner cancellation."""
 

@@ -10,9 +10,23 @@
 
 **저장된 혼합 메시 열기**는 같은 폴더의 원 CAD·완료 Tet·`mesh.msh`·`report.json`을 함께 읽는다. 실제 경계 좌표와 방향, 모든 요소의 품질·체적을 다시 검사한다. 전체 외피를 미리보기로 표시하면서 체적 요소는 배열에 보존해, 화면을 열 때 수백만 개 Python 객체를 먼저 만들지 않는다. **메시와 원본 함께 저장**으로 이동한 폴더에서도 다시 열 수 있다.
 
-**CalculiX 메시 내보내기**는 모든 Tet4/Hex8/Wedge6를 C3D4/C3D8/C3D6로 저장한다. 메시 include이므로 재료·조건·해석 단계는 사용하는 CalculiX 모델에서 지정한다. 출력할 좌표 정밀도를 다시 검사하며 기존 파일을 덮어쓰지 않는다. RAD 모델 적용은 실제 Wedge 질량·응답 검증을 통과한 별도 솔버 프로필 연결을 진행 중이다. 기본 OpenCourant의 `/PENTA6`를 솔리드 Wedge로 간주하거나, 질량중심이 틀린 기본 `/BRICK` 변환을 허용하지 않는다.
+**CalculiX 메시 내보내기**는 모든 Tet4/Hex8/Wedge6를 C3D4/C3D8/C3D6로 저장한다. 메시 include이므로 재료·조건·해석 단계는 사용하는 CalculiX 모델에서 지정한다. 출력할 좌표 정밀도를 다시 검사하며 기존 파일을 덮어쓰지 않는다. CalculiX 2.24의 실제 1,270셀 인장·전단에서 자유 내부 절점 387개를 풀었고 변위 최대 오차는 5.0e-10mm, 응력 최대 상대 오차는 2.39e-7 미만이었다.
+
+RAD 모델에는 **실제 Wedge 질량·응답을 검증한 별도 Linux DP 솔버 프로필** `opencourant-solid-wedge6-law1-20261207-linux64-dp`를 선택하고 해당 속성을 만든 뒤 적용한다. LAW1/Isolid17/Ismstr4의 소변형 구조 시험 범위다. 모든 Hex8·solid Wedge6·Tet4의 채택·Undo/Redo·프로젝트 재열기와 실제 Starter/Engine 실행을 확인했다. [소스 패치와 물리 검증 범위](research/wedge6-native-20261207/README.md)를 따른다. `/PENTA6` thick shell이나 질량이 잘못 분배되는 기본 배포본의 퇴화 BRICK을 이 솔리드 Wedge 경로에 사용하지 않는다.
+
+새 초기 Tet에는 원 CAD의 SHA256을 기록하고 재개·재열기에서 반드시 대조한다. Gmsh 초기 MSH에도 같은 출처 연결을 기록한다. 과거 완전 패키지는 원 CAD 직접 생성 보고서의 CAD·초기 메시 해시가 모두 일치할 때만 `legacy_generation_record`로 구분해 복원한다. 출처가 없는 단독 초기 메시를 같은 체적의 다른 CAD와 결합해 승인하지 않는다.
 
 설치 패키지 API는 `caelab_prep.application.pyramid_free.generate_pyramid_free_candidate`, `load_pyramid_free_candidate`, `write_calculix_include`이다. CLI도 설치 패키지에서 `python -m caelab_prep.adapters.pyramid_free_worker ...`로 실행할 수 있으며 아래 기존 scripts 경로도 유지한다.
+
+### 일반 경계 수리와 Turbo1
+
+초기 Tet의 SICN과 코너 Jacobian을 함께 검사한다. 고정 표면 삼각형이 이미 품질 한계를 만들면 CAD 곡선의 첫 간격과 연결된 분할을 함께 바꾸고, 필요한 경우 같은 CAD 면에서 UV와 실제 평면 투영의 볼록성을 확인한 대각선만 교환한다. 내부 수리는 영향을 받는 모든 Tet를 함께 검사한다. 특정 모델명·면 번호를 조건으로 사용하지 않는다.
+
+원본 Turbo1의 `maxh=15.043046774444452mm`에서 235,873 Tet 모두 두 하한을 만족했고 2,358,730개 혼합 요소 저장·재열기가 149.424초/956.65MiB에 합격했다. 실제 데스크톱의 전체 외피 재열기·표시는 65.629초, 호스트 926.75MiB/별도 검사 1,077.36MiB였다. 초기 표면 분할을 바꾸므로 기존 stock Tri와 좌표가 동일하다는 뜻은 아니다. 두 수리 곡선의 표본 chord 편차는 각각 최대 약0.1221mm, 0.4057mm이며 인증된 전역 Hausdorff 상한은 아니다. 원 CAD 파일과 꼭짓점 및 면·곡선 소속을 보존한다. 최종 체적 오차0.550692%, 최소 코너 Jacobian0.025625, Tet SICN0.0820000을 실제 저장 MSH에서 다시 측정했다. [자동 처리 원값](mesher-evidence/2026-12-07/turbo1-automatic-report.json)과 [실제 창 측정](mesher-evidence/2026-12-07/turbo1-desktop-report.json)을 보존한다.
+
+![Turbo1의 실제 Qt/VTK 전체 외피와 품질 표시](mesher-evidence/2026-12-07/turbo1-desktop.png)
+
+메시 적용 전에는 Python 요소 객체·ID 지도·native 문서·별도 검사 프로세스의 추가 메모리를 추산하고 OS/cgroup/주소 공간의 실제 여유와 대조한다. 생성·미리보기·배열 기반 내보내기와 달리 편집 가능한 native 문서에는 더 많은 메모리가 필요하다. 여유가 부족하면 객체를 대량 생성하기 전에 중단하며 기존 프로젝트를 보존한다. ID 변환·좌표 쓰기·요소 쓰기·문서 파싱·프로필 검사에도 취소를 전달하고 마지막 게시 이전에는 private 문서만 변경한다. 검증 및 문서를 두 번 읽던 경로는 각각 한 번으로 줄였다.
 
 ## 실행
 

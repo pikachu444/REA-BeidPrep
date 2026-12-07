@@ -155,8 +155,10 @@ def requirement_comment(requirement):
 def requirements_in_bytes(data):
     if b"REA solver requirement" not in data:
         return []
+    from ..radioss.deck import _text_lines
+    from ..reconstruction.meshing_process import cancellable_iter, current_cancellation
     result = []
-    for line in data.decode("latin1").splitlines():
+    for line in cancellable_iter(_text_lines(data.decode("latin1")), current_cancellation()):
         if line.lstrip().startswith(_REQUIREMENT_PREFIX.rstrip()):
             try:
                 value = json.loads(line.lstrip()[len(_REQUIREMENT_PREFIX):])
@@ -184,22 +186,26 @@ def _validate_structural_profile_decks(contents, *, profile_id):
     an experimental label is never evidence that arbitrary RAD options work.
     """
     from ..radioss.deck import DeckResource
+    from ..reconstruction.meshing_process import cancellable_iter, check_cancelled, current_cancellation
+    cancel = current_cancellation()
+    check_cancelled(cancel)
     contents = tuple(contents)
+    decks = [DeckResource(data, name=name, is_include=True, cancel=cancel)
+             for name, data in cancellable_iter(contents, cancel)]
     active_parts = active_properties = active_materials = None
     if profile_id == EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID:
         # Unused definitions do not contribute to the solved model. Preserve
         # the older Pyramid profile's all-definition contract; this profile
         # validates every physical cell and exactly its referenced definitions.
         active_parts, active_properties, active_materials = set(), set(), set()
-        decks = [DeckResource(data, name=name, is_include=True) for name, data in contents]
         try:
-            for deck in decks:
-                for card in deck.cards:
+            for deck in cancellable_iter(decks, cancel):
+                for card in cancellable_iter(deck.cards, cancel):
                     key = card.keyword.upper().strip("/").split("/")
                     if key[0] in {"BRICK", "TETRA4"} and card.data:
                         active_parts.add(int(key[1]))
-            for deck in decks:
-                for card in deck.cards:
+            for deck in cancellable_iter(decks, cancel):
+                for card in cancellable_iter(deck.cards, cancel):
                     key = card.keyword.upper().strip("/").split("/")
                     if key[0] == "PART" and int(key[1]) in active_parts:
                         row = deck.lines[card.data[1]]
@@ -209,12 +215,14 @@ def _validate_structural_profile_decks(contents, *, profile_id):
             raise PrepError("solver_profile_mismatch", "실험 solid의 요소·파트 참조를 읽을 수 없습니다.") from exc
     materials, properties, parts, element_parts = {}, {}, {}, set()
     element_count = 0
-    for name, data in contents:
-        deck = DeckResource(data, name=name, is_include=True)
-        for card in deck.cards:
+    for (name, _), deck in cancellable_iter(zip(contents, decks), cancel):
+        for card in cancellable_iter(deck.cards, cancel):
             key = card.keyword.upper().strip("/").split("/")
             family = key[0]
-            rows = [deck.lines[i].rstrip("\r\n") for i in card.data]
+            # NODE and element blocks may contain millions of rows. Only
+            # material/property/options require an indexed local row list.
+            rows = ([deck.lines[i].rstrip("\r\n") for i in cancellable_iter(card.data, cancel)]
+                    if family in {"MAT", "PROP", "PART", "DT"} else ())
             try:
                 if family == "MAT":
                     if active_materials is not None and int(key[2]) not in active_materials:
@@ -254,9 +262,10 @@ def _validate_structural_profile_decks(contents, *, profile_id):
                         _fail("실험 PART의 추가 모델 옵션 또는 중복 ID는 지원하지 않습니다.")
                     parts[identifier] = tuple(fields[:2])
                 elif family in {"BRICK", "TETRA4"}:
-                    element_parts.add(int(key[1])); element_count += len(rows)
+                    element_parts.add(int(key[1])); element_count += len(card.data)
                     count = 8 if family == "BRICK" else 4
-                    for row in rows:
+                    for index in cancellable_iter(card.data, cancel):
+                        row = deck.lines[index].rstrip("\r\n")
                         fields = [int(row[i:i+10]) for i in range(0,len(row),10) if row[i:i+10].strip()]
                         if len(fields) != count+1 or any(x <= 0 for x in fields):
                             _fail("실험 solid 연결에는 완전한 양의 절점 ID가 필요합니다.")
@@ -292,6 +301,7 @@ def _validate_structural_profile_decks(contents, *, profile_id):
                 raise PrepError("solver_profile_mismatch", f"실험 solver 조건을 읽을 수 없습니다: {name}: {card.keyword}") from exc
     if not element_count or not element_parts <= parts.keys() or any(prop not in properties or mat not in materials for prop,mat in parts.values()):
         _fail("실험 solid의 재료·속성·파트 연결이 완전하지 않습니다.")
+    check_cancelled(cancel)
     return {"profile_id": profile_id, "material_count":len(materials),
             "property_count":len(properties), "part_count":len(parts), "element_count":element_count,
             "scope":"structural-lagrange-small-deformation"}

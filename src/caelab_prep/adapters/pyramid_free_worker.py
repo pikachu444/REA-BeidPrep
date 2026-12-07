@@ -23,6 +23,9 @@ from caelab_prep.adapters.pyramid_free_mesh import (
     MIN_TET_SICN, audit_reopened_model, inherited_tet_quality, refine_tetrahedral_model,
 )
 from caelab_prep.adapters.pyramid_free_netgen import summarize_netgen_log
+from caelab_prep.adapters.pyramid_free_provenance import (
+    bind_gmsh_seed, generation_record, validate_seed_source,
+)
 from caelab_prep.reconstruction.tet_seed_repair import fixed_facet_sicn_bounds
 
 
@@ -269,6 +272,7 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
         raise ValueError("Netgen sizing must be auto, stock or trim")
     if seed_timeout is not None and (not math.isfinite(seed_timeout) or seed_timeout <= 0):
         raise ValueError("Seed timeout must be finite and positive")
+    legacy_record = generation_record(source.parent) if source.suffix.lower() == ".npz" else None
     output.mkdir(parents=True, exist_ok=False)
     start = monotonic()
     report = {
@@ -312,10 +316,13 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
             reference_cad = source
             report.update(seed="Netgen OCC", netgen_size_mm=netgen_size)
         reference = original_cad_reference(reference_cad) if reference_cad is not None else None
+        if source.suffix.lower() == ".npz" and reference_cad is not None:
+            report["seed_source_binding"] = validate_seed_source(source, reference_cad, record=legacy_record)
         gmsh.model.add("seed")
         if netgen_size is not None:
             exact = fresh_netgen_seed(source, output, netgen_size, netgen_python, seed_timeout, report,
                                       netgen_sizing)
+            report["seed_source_binding"] = validate_seed_source(output / report["seed_checkpoint"], source)
         else:
             exact = checkpoint_seed(source) if source.suffix.lower() == ".npz" else cad_seed(source)
         if reference is not None:
@@ -346,6 +353,8 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
         if "seed_checkpoint" not in report:
             seed_path = output / "seed.msh"
             gmsh.write(str(seed_path))
+            bind_gmsh_seed(seed_path, source)
+            report["seed_source_binding"] = validate_seed_source(seed_path, source)
             report.update(seed_checkpoint=seed_path.name,
                           seed_checkpoint_sha256=sha256(seed_path.read_bytes()).hexdigest())
         report["stage"] = "subdividing"

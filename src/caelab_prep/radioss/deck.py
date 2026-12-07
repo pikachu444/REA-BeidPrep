@@ -16,6 +16,7 @@ import re
 from uuid import UUID, uuid4, uuid5
 
 from ..cae_core.errors import PrepError
+from ..reconstruction.meshing_process import cancellable_iter, check_cancelled
 from .modeling import ELEMENT_ALIASES, condition_scalar_default, reject_default_zero
 
 
@@ -25,6 +26,18 @@ def number(value: str) -> float:
 
 _INCLUDE = re.compile(r"^\s*#include\b(.*)$", re.I)
 _FILE_DIRECTIVE = re.compile(r"^\s*#(?:include|enddata)\b", re.I)
+_TEXT_LINES = re.compile(r"([^\n\r\v\f\x1c-\x1e\x85\u2028\u2029]*)(?:\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]|$)")
+
+
+def _text_lines(text):
+    """Iterate splitlines-compatible rows without retaining a second row list."""
+    for match in _TEXT_LINES.finditer(text):
+        if match.start() < len(text):
+            yield match[1]
+
+
+def _first_line(text):
+    return next(_text_lines(text), "")
 
 
 @dataclass(frozen=True)
@@ -49,16 +62,16 @@ class IncludeDirective:
         lines[row] = body[:start] + prefix + path + ending
 
 
-def _include_layout(lines, stop):
+def _include_layout(lines, stop, *, cancel=None):
     references = []
-    for index in range(stop):
+    for index in cancellable_iter(range(stop), cancel):
         line = lines[index]
         if not line.lstrip().startswith("#") or not (match := _INCLUDE.match(line)):
             continue
         path = match[1].strip()
         filename_row = index
         if not path:
-            for cursor in range(index + 1, stop):
+            for cursor in cancellable_iter(range(index + 1, stop), cancel):
                 candidate = lines[cursor].strip()
                 if candidate.startswith("/") or _FILE_DIRECTIVE.match(candidate):
                     break
@@ -115,7 +128,8 @@ class DeckResource:
     kind = "radioss-deck"
 
     def __init__(self, raw: bytes, *, resource_id: str | None = None, name: str = "model_0000.rad",
-                 is_include: bool = False):
+                 is_include: bool = False, cancel=None):
+        check_cancelled(cancel)
         self.id = resource_id or str(uuid4())
         UUID(self.id)
         self.raw = bytes(raw)
@@ -132,25 +146,25 @@ class DeckResource:
         self._state_token_cache = None
         self._structure_token_cache = None
         self._source_lines = self.raw.decode("latin1").splitlines(keepends=True)
-        self._parse_layout(self._source_lines)
+        self._parse_layout(self._source_lines, cancel=cancel)
         self._source_cards = tuple(self.cards)
         self._source_active_stop = self.active_stop
         if not self.cards and not is_include:
             raise PrepError("invalid_deck", "Radioss 블록 카드가 없는 파일입니다.", {"name": name})
 
-    def _parse_layout(self, lines, card_ids=None, *, comment_boundaries=()):
+    def _parse_layout(self, lines, card_ids=None, *, comment_boundaries=(), cancel=None):
         """Build the editing projection; explicit identities survive structural edits."""
         self.lines = list(lines)
-        self.active_stop = next((i for i, line in enumerate(self.lines)
+        self.active_stop = next((i for i, line in cancellable_iter(enumerate(self.lines), cancel)
                                  if self.is_include and re.match(r"^\s*#enddata\b", line, re.I)), len(self.lines))
-        self.include_directives = _include_layout(self.lines, self.active_stop)
+        self.include_directives = _include_layout(self.lines, self.active_stop, cancel=cancel)
         include_starts = [item.header_row for item in self.include_directives]
         filename_rows = {item.filename_row for item in self.include_directives}
-        starts = [i for i, line in enumerate(self.lines[:self.active_stop]) if line.startswith("/")]
+        starts = [i for i in cancellable_iter(range(self.active_stop), cancel) if self.lines[i].startswith("/")]
         if card_ids is not None and len(card_ids) != len(starts):
             raise PrepError("invalid_project", "Card identity count does not match the deck layout.")
         self.cards, self.diagnostics = [], []
-        for ordinal, start in enumerate(starts):
+        for ordinal, start in cancellable_iter(enumerate(starts), cancel):
             stop = starts[ordinal + 1] if ordinal + 1 < len(starts) else self.active_stop
             if comment_boundaries:
                 boundary = bisect_right(comment_boundaries, start)
@@ -166,9 +180,9 @@ class DeckResource:
                 if boundary < len(include_starts) and include_starts[boundary]<stop:
                     first=include_starts[boundary]
                     continuation=any(i not in filename_rows and self.lines[i].strip() and
-                                     not self.lines[i].lstrip().startswith('#') for i in range(first+1,stop))
+                                     not self.lines[i].lstrip().startswith('#') for i in cancellable_iter(range(first+1,stop), cancel))
                     if not continuation:stop=first
-            data = tuple(i for i in range(start + 1, stop)
+            data = tuple(i for i in cancellable_iter(range(start + 1, stop), cancel)
                          if i not in filename_rows and self.lines[i].strip() and not self.lines[i].lstrip().startswith("#"))
             category = self._category(keyword)
             title = self.lines[data[0]].strip() if data and category not in ("Nodes", "Elements") else ""
@@ -179,7 +193,7 @@ class DeckResource:
             identity = card_ids[ordinal] if card_ids is not None else str(uuid5(UUID(self.id), str(ordinal) + ":" + keyword))
             self.cards.append(Card(identity, keyword, start, stop, data, title, category))
         self._by_id = {card.id: card for card in self.cards}
-        for card in self.cards:
+        for card in cancellable_iter(self.cards, cancel):
             if card.keyword.upper().startswith("/TRANSFORM"):
                 self.diagnostics.append({"severity": "warning", "code": "display_transform_not_applied",
                     "message": "변환 카드는 원문으로 보존합니다. 3D 표시는 변환 전 좌표일 수 있습니다.", "card_id": card.id})
@@ -195,11 +209,11 @@ class DeckResource:
             if line.endswith("\r"): return "\r"
         return "\n"
 
-    def _rebuild_layout(self):
+    def _rebuild_layout(self, *, cancel=None):
         """Retain original spans and explicitly anchored insertions."""
         first = self._source_cards[0].start if self._source_cards else self._source_active_stop
-        begins=[item for item in self._created if [line.strip().upper() for line in item.get('text','').splitlines()[:1]]==['/BEGIN']]
-        insertion=min([first,*[item.header_row for item in _include_layout(self._source_lines,self._source_active_stop)]]) if begins else first
+        begins=[item for item in cancellable_iter(self._created, cancel) if _first_line(item.get('text','')).strip().upper()=='/BEGIN']
+        insertion=min([first,*[item.header_row for item in _include_layout(self._source_lines,self._source_active_stop,cancel=cancel)]]) if begins else first
         chunks = ["".join(self._source_lines[:insertion])]
         detached_comments = []
         identities, inserted = [], False
@@ -209,7 +223,7 @@ class DeckResource:
                 chunks.append(text)
 
         following = {}
-        for item in self._created:
+        for item in cancellable_iter(self._created, cancel):
             if "after" in item:
                 following.setdefault(item["after"], []).append(item)
 
@@ -217,6 +231,7 @@ class DeckResource:
             # Iterative traversal also supports long, ordered attachment chains.
             pending = list(reversed(items))
             while pending:
+                check_cancelled(cancel)
                 item = pending.pop()
                 if "comments" in item:
                     retain(item["comments"])
@@ -236,11 +251,12 @@ class DeckResource:
                 chunks.append(self.newline)
             emit([item for item in self._created if item not in begins and "after" not in item])
             inserted = True
-        for ordinal, card in enumerate(self._source_cards):
+        for ordinal, card in cancellable_iter(enumerate(self._source_cards), cancel):
             if card.keyword.upper() == "/END" and not inserted:
                 insert()
             if card.id not in self._deleted:
-                chunks.append(self._replaced.get(card.id, "".join(self._source_lines[card.start:card.stop])))
+                chunks.append(self._replaced[card.id] if card.id in self._replaced
+                              else "".join(self._source_lines[card.start:card.stop]))
                 identities.append(card.id)
             elif card.id in self._retained_comments:
                 retain(self._retained_comments[card.id])
@@ -253,6 +269,7 @@ class DeckResource:
         if not inserted: insert()
         chunks.append("".join(self._source_lines[self._source_active_stop:]))
         lines = "".join(chunks).splitlines(keepends=True)
+        check_cancelled(cancel)
         boundaries = ()
         if detached_comments:
             offsets = list(accumulate(map(len, chunks), initial=0))
@@ -260,7 +277,7 @@ class DeckResource:
             # Retained comments belong to the file and must not enter adjacent card edits.
             boundaries = tuple(row for row, offset in enumerate(accumulate(map(len, lines), initial=0))
                                if offset in comment_offsets)
-        self._parse_layout(lines, identities, comment_boundaries=boundaries)
+        self._parse_layout(lines, identities, comment_boundaries=boundaries, cancel=cancel)
 
     def _comment_text(self, lines):
         return "".join(line if line.endswith(("\r", "\n")) else line + self.newline
@@ -461,16 +478,16 @@ class DeckResource:
                 "replaced": dict(self._replaced), "retained_comments": dict(self._retained_comments),
                 "node_positions": {key: list(value) for key, value in self._node_positions.items()}}
 
-    def _position_rows(self, positions):
+    def _position_rows(self, positions, *, cancel=None):
         if not isinstance(positions, dict):
             raise PrepError("invalid_project", "Node positions must be a sparse native-ID mapping.")
         if not positions:
             return {}
         rows = {}
-        for card in self.cards:
+        for card in cancellable_iter(self.cards, cancel):
             if card.keyword.upper() != "/NODE":
                 continue
-            for index in card.data:
+            for index in cancellable_iter(card.data, cancel):
                 try:
                     identifier = str(int(self.lines[index][:10]))
                 except ValueError:
@@ -479,7 +496,7 @@ class DeckResource:
                     raise PrepError("ambiguous_reference", "Node coordinates require unique IDs in their resource.")
                 rows[identifier] = index
         result = {}
-        for identifier, xyz in positions.items():
+        for identifier, xyz in cancellable_iter(positions.items(), cancel):
             if (not isinstance(identifier, str) or not identifier.isascii() or not identifier.isdecimal()
                     or str(int(identifier)) != identifier or int(identifier) < 1 or identifier not in rows
                     or not isinstance(xyz, (list, tuple)) or len(xyz) != 3
@@ -507,8 +524,9 @@ class DeckResource:
         candidate.restore(state)
         return candidate.snapshot()
 
-    def restore(self, state: dict) -> None:
+    def restore(self, state: dict, *, cancel=None) -> None:
         """Validate a candidate before replacing live state; legacy patch dictionaries still read."""
+        check_cancelled(cancel)
         if not isinstance(state, dict):
             raise PrepError("invalid_project", "편집 패치 형식이 잘못됐습니다.")
         if "state_version" in state and type(state["state_version"]) is not int:
@@ -534,7 +552,7 @@ class DeckResource:
         allowed_created_keys = ({"id", "text"}, {"id", "comments"}) if original_version >= 5 else ({"id", "text"},)
         if original_version >= 6:
             allowed_created_keys += ({"id", "text", "after"}, {"id", "comments", "after"})
-        for item in state["created"]:
+        for item in cancellable_iter(state["created"], cancel):
             if (not isinstance(item, dict) or set(item) not in allowed_created_keys
                     or not all(isinstance(value, str) for value in item.values())):
                 raise PrepError("invalid_project", "Invalid created card block.")
@@ -553,27 +571,29 @@ class DeckResource:
                 created.append(dict(item))
                 used.add(item["id"])
                 continue
-            lines = item["text"].splitlines()
-            if (not lines or not lines[0].startswith("/")
-                    or len([line for line in lines if line.startswith("/")]) != 1
-                    or lines[0].upper().strip() == "/END"
-                    or any(re.match(r"^\s*#(?:include|enddata)\b", line, re.I) for line in lines)
+            header = _first_line(item["text"])
+            starts, directive = 0, False
+            for line in cancellable_iter(_text_lines(item["text"]), cancel):
+                starts += int(line.startswith("/"))
+                directive |= bool(_FILE_DIRECTIVE.match(line))
+            if (not header.startswith("/") or starts != 1
+                    or header.upper().strip() == "/END" or directive
                     or not item["text"].endswith(("\n", "\r"))):
                 raise PrepError("invalid_project", "Invalid created card block boundaries.")
-            if lines[0].upper().strip()=='/BEGIN' and (self.is_include or
+            if header.upper().strip()=='/BEGIN' and (self.is_include or
                     any(card.keyword.upper()=='/BEGIN' for card in self._source_cards) or
-                    any([line.strip().upper() for line in previous.get('text','').splitlines()[:1]]==['/BEGIN'] for previous in created)):
+                    any(_first_line(previous.get('text','')).strip().upper()=='/BEGIN' for previous in created)):
                 raise PrepError('invalid_project','A BEGIN card can only be added once to a root file that has none.')
             used.add(item["id"])
             created.append(dict(item))
         anchors = {item["id"]: item["after"] for item in created if "after" in item}
         end_ids = {card.id for card in self._source_cards if card.keyword.upper() == "/END"}
-        for item in created:
+        for item in cancellable_iter(created, cancel):
             if "after" in item and (item["after"] not in used or item["after"] in end_ids
-                    or [line.strip().upper() for line in item.get("text", "").splitlines()[:1]] == ["/BEGIN"]):
+                    or _first_line(item.get("text", "")).strip().upper() == "/BEGIN"):
                 raise PrepError("invalid_project", "Invalid created card placement anchor.")
         resolved = set()
-        for identity in anchors:
+        for identity in cancellable_iter(anchors, cancel):
             path = set()
             while identity in anchors and identity not in resolved:
                 if identity in path:
@@ -588,14 +608,14 @@ class DeckResource:
         retained_comments = state["retained_comments"]
         if any(card_id not in deleted or not _valid_retained_comments(text) for card_id, text in retained_comments.items()):
             raise PrepError("invalid_project", "Invalid retained comments for a deleted source card.")
-        for card in self._source_cards:
+        for card in cancellable_iter(self._source_cards, cancel):
             if card.id in deleted:
                 text = "".join(self._source_lines[card.start:card.stop])
                 if card.keyword.upper() in ("/BEGIN", "/END") or re.search(r"^\s*#include\b", text, re.I | re.M):
                     raise PrepError("invalid_project", "Cannot remove a document boundary or INCLUDE directive.")
         replaced = {}
         original_by_id = {card.id: card for card in self._source_cards}
-        for card_id, text in state["replaced"].items():
+        for card_id, text in cancellable_iter(state["replaced"].items(), cancel):
             if card_id not in original_by_id or card_id in deleted or not isinstance(text, str):
                 raise PrepError("invalid_project", "Invalid replaced card identity.")
             self._validate_replacement(original_by_id[card_id].keyword, text)
@@ -609,28 +629,35 @@ class DeckResource:
         if structural_changed:
             candidate._structure_token_cache = None
         if structural_changed or retained_comments != self._retained_comments:
-            candidate._rebuild_layout()
-        positions = candidate._position_rows(state["node_positions"])
+            candidate._rebuild_layout(cancel=cancel)
+        positions = candidate._position_rows(state["node_positions"], cancel=cancel)
         candidate.lines = list(candidate.lines)
-        for index, line in positions.items():
+        for index, line in cancellable_iter(positions.items(), cancel):
             candidate.lines[index] = line
         candidate._node_positions = {key: list(value) for key, value in state["node_positions"].items()}
-        for card_id, values in state["patches"].items():
+        for card_id, values in cancellable_iter(state["patches"].items(), cancel):
             if not isinstance(values, dict):
                 raise PrepError("invalid_project", "필드 패치 형식이 잘못됐습니다.")
             candidate._patches = candidate.fields_state(card_id, values, _restore_default_zero=True)["patches"]
         candidate._restored_state_version = original_version
+        check_cancelled(cancel)
         self.__dict__.update(candidate.__dict__)
 
-    def inserted_states(self, texts, *, card_ids=None):
-        """Prepare a batch in one resource; the dispatcher commits it once."""
+    def prepared_insertions(self, texts, *, card_ids=None, cancel=None):
+        """Return private validated state and its parsed view for further checks."""
+        check_cancelled(cancel)
         identities = list(card_ids) if card_ids is not None else [str(uuid4()) for _ in texts]
         if len(identities) != len(texts):
             raise PrepError("invalid_command", "Every inserted block needs one identity.")
         state = self.snapshot()
         state["created"].extend({"id": identity, "text": text} for identity, text in zip(identities, texts))
         candidate = copy(self)
-        candidate.restore(state)
+        candidate.restore(state, cancel=cancel)
+        return state, identities, candidate
+
+    def inserted_states(self, texts, *, card_ids=None):
+        """Prepare a batch in one resource; the dispatcher commits it once."""
+        state, identities, _ = self.prepared_insertions(texts, card_ids=card_ids)
         return state, identities
 
     def inserted_state(self, text: str, *, card_id=None, after_id=None):
@@ -742,11 +769,12 @@ class DeckResource:
                 self._raw_digest + json.dumps(structure, sort_keys=True).encode()).hexdigest()
         return self._structure_token_cache
 
-    def render(self) -> bytes:
+    def render(self, *, cancel=None) -> bytes:
+        check_cancelled(cancel)
         if not self._patches and not self._created and not self._deleted and not self._replaced and not self._node_positions:
             return self.raw
         lines = list(self.lines)
-        for card_id, values in self._patches.items():
+        for card_id, values in cancellable_iter(self._patches.items(), cancel):
             schema = {f.name: f for f in self._schema(self.card(card_id))}
             for name, value in values.items():
                 field = schema[name]
@@ -756,7 +784,9 @@ class DeckResource:
                 text = (("1" if value else "0") if field.type == "bool" else
                         (str(value) if field.type == "int" else repr(float(value))).rjust(field.stop - field.start))
                 lines[field.line] = content[:field.start] + text + content[field.stop:] + ending
-        return "".join(lines).encode("latin1")
+        result = "".join(lines).encode("latin1")
+        check_cancelled(cancel)
+        return result
 
     def list_cards(self) -> list[dict]:
         return [{"id": c.id, "keyword": c.keyword, "title": c.title, "category": c.category,

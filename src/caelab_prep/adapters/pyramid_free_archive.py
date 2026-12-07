@@ -11,12 +11,14 @@ import numpy as np
 
 from .pyramid_free_mesh import audit_reopened_model, refine_tetrahedral_model
 from .pyramid_free_worker import checkpoint_seed, original_cad_reference
+from .pyramid_free_provenance import validate_seed_source
 from ..application.pyramid_free import FAMILIES, package_assets
 
 
 def inspect_package(folder, output, *, coordinates=False):
     folder, report, before = package_assets(folder)
     assets = {a.kind: Path(a.path) for a in before}
+    binding = validate_seed_source(assets["seed"], assets["source"], record=report)
     gmsh.initialize(readConfigFiles=False, interruptible=False)
     try:
         gmsh.option.setNumber("General.Terminal", 0)
@@ -62,6 +64,7 @@ def inspect_package(folder, output, *, coordinates=False):
                 gmsh.model.mesh.setNode(int(node), point, [])
         audit = audit_reopened_model(gmsh.model, cad_volume=reference["volume"], source_face_counts=face_counts,
                                     expected_skin=skin, expected_curves=curves)
+        audit["source_binding"] = binding
         if not audit["accepted"]:
             raise ValueError("The saved mesh no longer satisfies: " + ", ".join(audit["failed"]))
         if not coordinates:

@@ -358,6 +358,7 @@ def test_replay_reads_its_archived_bytes_when_original_paths_change(tmp_path, mo
         gmsh.finalize()
     source = tmp_path / "seed.npz"
     np.savez_compressed(source, points=points, tetrahedra=np.array(((0, 1, 2, 3),)),
+                        source_sha256=np.asarray(sha256(reference.read_bytes()).hexdigest()),
                         triangles=skin, face_ids=np.arange(4), body_ids=np.zeros(1, int),
                         cad_face_areas=np.ones(4), cad_body_volumes=np.array((1/6,)),
                         hexahedra=np.empty((0, 8), int), wedges=np.empty((0, 6), int),

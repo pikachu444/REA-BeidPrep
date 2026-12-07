@@ -18,7 +18,7 @@ from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 import numpy as np
 
 from ..cae_core.errors import PrepError
-from ..reconstruction.meshing_process import OwnedMeshingProcess, check_cancelled, current_cancellation
+from ..reconstruction.meshing_process import OwnedMeshingProcess, cancellable_iter, check_cancelled, current_cancellation
 from .mesh_candidates import AssetDigest, CellInventory, MeshCell, MeshNode, MeshPart, NativeMesh, _sha
 
 
@@ -119,7 +119,10 @@ class PyramidFreeCandidate:
         return sum(len(self.arrays[name]) for _, name, _ in FAMILIES)
 
     def _parts_and_inventory(self):
-        ids = sorted(int(i) for _, name, _ in FAMILIES for i in self.arrays[name + "_ids"])
+        cancel = current_cancellation()
+        ids = sorted(int(i) for _, name, _ in FAMILIES
+                     for i in cancellable_iter(self.arrays[name + "_ids"], cancel))
+        check_cancelled(cancel)
         parts = (MeshPart(self.part_uuid, 3, self.solid_tag, "CAD solid", tuple(ids)),)
         inventory = tuple(CellInventory(3, typ, title, 1, len(self.arrays[name]), "physical", True)
                           for typ, name, title in FAMILIES)
@@ -135,6 +138,10 @@ class PyramidFreeCandidate:
         if not self.admissible or package_assets(self.folder)[2] != self.assets:
             raise PrepError("candidate_changed", "Reopen the complete accepted candidate before adoption.")
         a = self.arrays
+        from .mesh_adoption_resources import preflight_adoption
+        preflight_adoption(len(a["points"]),
+            ((a[name].shape[1], len(a[name]), int(typ == 6)) for typ, name, _ in FAMILIES))
+        check_cancelled(cancel)
         owner = self.part_uuid
         nodes = []
         for index, (i, xyz) in enumerate(zip(a["node_ids"], a["points"])):
@@ -149,6 +156,7 @@ class PyramidFreeCandidate:
                     check_cancelled(cancel)
                 cells.append(MeshCell(int(i), 3, typ, title, 1, tuple(map(int, a["node_ids"][row])), owner))
         cells.sort(key=lambda cell: cell.id)
+        check_cancelled(cancel)
         parts, inventory = self._parts_and_inventory()
         return NativeMesh(nodes, tuple(cells), parts, "mm", None, self.mesh_uuid, 3, inventory,
                           len(a["triangles"]) + len(a["quads"]), (), self.assets, SOURCE_KIND)
@@ -245,7 +253,7 @@ def read_native_admission(native, *, solver_adoption, solver_selection=None):
         if node != MeshNode(int(i), tuple(map(float, xyz))):
             raise PrepError("invalid_native_mesh", "Native coordinates differ from the saved candidate.")
     # Compare without allocating a second million-element Python object graph.
-    by_id = {cell.id: cell for cell in native.elements}
+    by_id = {cell.id: cell for cell in cancellable_iter(native.elements, cancel)}
     if len(by_id) != c.element_count:
         raise PrepError("invalid_native_mesh", "Duplicate native element IDs.")
     owner = c.part_uuid

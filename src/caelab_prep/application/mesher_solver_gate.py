@@ -24,6 +24,7 @@ _PROFILES = {("calculix", "2.21"): _CCX, ("opencourant", "20261011"): _RAD,
 
 def require_generated_mesh_support(mesh, *, solver, version, solver_selection=None):
     """Validate the entire physical connectivity before opening an export file."""
+    from ..reconstruction.meshing_process import cancellable_iter, current_cancellation
     profile = _PROFILES.get((solver, version))
     if solver_selection is not None:
         from .solver_capabilities import (verify_solver_selection, EXPERIMENTAL_PYRAMID_PROFILE_ID,
@@ -39,7 +40,7 @@ def require_generated_mesh_support(mesh, *, solver, version, solver_selection=No
     if profile is None or not mesh.elements:
         raise PrepError("solver_element_unsupported", f"No generated-mesh profile for {solver} {version}, or empty mesh.")
     kinds = set()
-    for cell in mesh.elements:
+    for cell in cancellable_iter(mesh.elements, current_cancellation()):
         key = (cell.element_type, cell.dimension, cell.order, len(cell.node_ids))
         if key not in profile or len(set(cell.node_ids)) != len(cell.node_ids):
             raise PrepError("solver_element_unsupported",

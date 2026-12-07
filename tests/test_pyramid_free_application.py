@@ -18,6 +18,7 @@ from caelab_prep.cae_core.errors import PrepError
 def mixed_package(tmp_path_factory):
     gmsh = pytest.importorskip("gmsh")
     from caelab_prep.adapters.pyramid_free_mesh import refine_tetrahedral_model, audit_reopened_model
+    from caelab_prep.adapters.pyramid_free_provenance import bind_gmsh_seed
     root = tmp_path_factory.mktemp("real-pyramid-free")
     gmsh.initialize(readConfigFiles=False, interruptible=False)
     try:
@@ -34,6 +35,7 @@ def mixed_package(tmp_path_factory):
         gmsh.option.setNumber("Mesh.MeshSizeMin", 1)
         gmsh.model.mesh.generate(3)
         gmsh.write(str(root / "seed.msh"))
+        bind_gmsh_seed(root / "seed.msh", root / "source.brep")
         counts = {tag: len(gmsh.model.mesh.getElementsByType(2, tag)[0]) for _, tag in gmsh.model.getEntities(2)}
         info, skin = refine_tetrahedral_model(gmsh.model)
         gmsh.write(str(root / "mesh.msh"))
@@ -101,6 +103,25 @@ def test_changed_boundary_is_rejected_even_with_updated_report_hash(mixed_packag
     report["mesh_sha256"] = sha256((package / "mesh.msh").read_bytes()).hexdigest()
     (package / "report.json").write_text(json.dumps(report))
     with pytest.raises(PrepError, match="boundary"):
+        load_pyramid_free_candidate(package)
+
+
+def test_same_volume_translated_cad_cannot_replace_the_seed_source(mixed_package, tmp_path):
+    gmsh = pytest.importorskip("gmsh")
+    package = tmp_path / "wrong-cad"
+    shutil.copytree(mixed_package, package)
+    gmsh.initialize(readConfigFiles=False, interruptible=False)
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        gmsh.model.occ.addBox(20, 30, 40, 2, 3, 4)
+        gmsh.model.occ.synchronize()
+        gmsh.write(str(package / "source.brep"))
+    finally:
+        gmsh.finalize()
+    report = json.loads((package / "report.json").read_text())
+    report["sha256"] = sha256((package / "source.brep").read_bytes()).hexdigest()
+    (package / "report.json").write_text(json.dumps(report))
+    with pytest.raises(PrepError, match="different original CAD"):
         load_pyramid_free_candidate(package)
 
 

@@ -1,0 +1,13 @@
+{
+  "archive": "REA_turbo1_desktop_validation_20261207.tar.gz",
+  "archive_bytes": 80951895,
+  "archive_sha256": "a352ff1a0dadda9d322b1d44ac03f0ec1a5d9982282ecf9724d42facdc84f37e",
+  "manifest_sha256": "0fda6c569bdbfcb50fb373b2b6684f04d87723d50d79b1a8f0604f02d5c4fa2e",
+  "file_count": 65,
+  "expanded_bytes": 207941946,
+  "library_file_id": "libfile_fde3_f-2d2a194ff6f88191a4b3ad1b1755c595_a55d9dfdc8088191b0af2ce7a63d18f8",
+  "library_version": 0,
+  "code_checkpoint": "1d039e6a6ef65bde2649272aa2d6e030dfe865fd",
+  "scope": "Original Turbo1 CAD and complete automatic mixed mesh package; actual M7 Qt/VTK window, UI-native solver run and CalculiX affine raw files.",
+  "restore_policy": "Agent restores the archive into a new directory and verifies every manifest hash. No user-managed download or manual recovery is required."
+}
