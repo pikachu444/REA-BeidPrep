@@ -1,0 +1,280 @@
+{
+  "schema": "rea-smooth-audit-recovery-regressions-v1",
+  "created_at_kst": "2026-12-07T17:11:22.878200+09:00",
+  "base_main": "9023cf10579a334e3d19f447044ee7b7b82e9e69",
+  "base_main_pr": 20,
+  "base_main_ci": {
+    "run_id": 47772118974,
+    "passed_jobs": 12
+  },
+  "tested_product_file_sha256": {
+    "src/caelab_prep/reconstruction/tet_seed_smoothing.py": "4cd9ecf12478edb9d13f4523aad938e06d68a420cd0db342811fd4b1ff245ec7",
+    "src/caelab_prep/reconstruction/tet_tolerance_repair.py": "bb79471ca4a0505eaa3075bc907ebec5fe7572bc70bf4a0fca0ef5b32dc68dd7",
+    "src/caelab_prep/adapters/pyramid_free_resume.py": "88c7d8808c3e88b841f67f66430092954b09d568bf846f52ca13a96cb737026a",
+    "src/caelab_prep/adapters/pyramid_free_worker.py": "3123fe72f750b934b697651c5e200101dee0a4120bf622d1780c3eb29d754fa0"
+  },
+  "integration": {
+    "unique_tests_passed": 142,
+    "outstanding_skips": 0,
+    "runs": [
+      {
+        "suite": "audit-recovery-combined",
+        "junit_sha256": "910b71cccc6bc9f574d2fb0b6296f35f0716b4a629b17a108b75fb8f5519069d",
+        "tests": 142,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "pytest_seconds": 18.908,
+        "skip_details": [
+          {
+            "test": "tests.test_pyramid_free_stream_application.test_fresh_netgen_stream_uses_verified_private_preview_transfer",
+            "reason": "Stock Netgen interpreter not selected"
+          }
+        ],
+        "usage": {
+          "module": "pytest",
+          "entry_sha256": "df9445a69f8fa85f8f0569c3b166fcd681117cf23ea0924752b1bb314c5d7326",
+          "arguments": [
+            "-q",
+            "tests/test_pyramid_free_resume.py",
+            "tests/test_pyramid_free_stream_application.py",
+            "tests/test_pyramid_free_archive_audit.py",
+            "tests/test_pyramid_free_application.py",
+            "tests/reconstruction/test_pyramid_free_stream.py",
+            "tests/reconstruction/test_pyramid_free_provenance.py",
+            "tests/reconstruction/test_pyramid_free_tolerance.py",
+            "tests/reconstruction/test_tet_seed_smoothing.py",
+            "tests/reconstruction/test_tet_tolerance_repair.py",
+            "tests/reconstruction/test_worker_limits.py",
+            "--junitxml=/workspace/scratch/a89b47e29747/audit-recovery-combined-tests.xml"
+          ],
+          "elapsed_seconds": 19.339424161000352,
+          "peak_rss_mib": 103.453125,
+          "address_space_limit_bytes": 3221225472,
+          "threads": {
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1"
+          }
+        }
+      },
+      {
+        "suite": "audit-recovery-netgen",
+        "junit_sha256": "c4198ceabf02a0c7e58af9177c4e562065f6410a34dd273cf2f3564480d97919",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pytest_seconds": 1.527,
+        "skip_details": [],
+        "usage": {
+          "module": "pytest",
+          "entry_sha256": "df9445a69f8fa85f8f0569c3b166fcd681117cf23ea0924752b1bb314c5d7326",
+          "arguments": [
+            "-q",
+            "tests/test_pyramid_free_stream_application.py::test_fresh_netgen_stream_uses_verified_private_preview_transfer",
+            "--junitxml=/workspace/scratch/a89b47e29747/audit-recovery-netgen-test.xml"
+          ],
+          "elapsed_seconds": 1.9255792149997433,
+          "peak_rss_mib": 86.265625,
+          "address_space_limit_bytes": 3221225472,
+          "threads": {
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1"
+          }
+        }
+      }
+    ],
+    "interpretation": "First invocation passed141 and skipped one explicitly unselected Netgen interpreter. That exact case then passed with the installed stock interpreter;142 unique cases pass. Do not add the overlapping earlier43/48 test suites."
+  },
+  "optimizer": {
+    "constraint_representation": "Each of the four actual signed Tet corner scaled Jacobians and SICN, rather than only their minimum",
+    "original_final_thresholds": {
+      "corner_sj": 0.025,
+      "tet_sicn": 0.08
+    },
+    "same_feasible_set": true,
+    "actual_product_seed_regressions": [
+      {
+        "case": "Duct",
+        "report_path": "/workspace/scratch/a89b47e29747/tire-repair-next/smooth-duct-product/report.json",
+        "report_sha256": "44184f8522fd07ba6d5e6f0ca1b4b07d3d8dfa42c624ddc120b24de7593e47a0",
+        "stage": "complete",
+        "source_binding": {
+          "kind": "msh_source_sha256",
+          "cad_sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+          "seed_sha256": "469735bc4bf3fb1bebe5833202bde12c93955dbc00cee2b66cbfc4c41a399198"
+        },
+        "requested_tolerance_mm": 0.005,
+        "tet_quality": {
+          "count": 755856,
+          "min_abs_sicn": 0.0823999999998058,
+          "below_sicn_floor": 0,
+          "min_corner_sj": 0.02561815593040441,
+          "below_sj_floor": 0,
+          "worst_element_tag": 329262,
+          "worst_centroid_mm": [
+            -203.5780516619687,
+            57.644399100613605,
+            179.44718038814622
+          ]
+        },
+        "below_before": 6,
+        "below_after": 0,
+        "rounds": [
+          {
+            "round": 0,
+            "below_before": 6,
+            "below_after": 0,
+            "eligible_seeds": 6,
+            "inspected_seeds": 6,
+            "accepted_local_changes": 4
+          }
+        ],
+        "original_cad_vertices": 225,
+        "original_cad_vertices_unchanged": true,
+        "native_entity_connectivity_unchanged": true,
+        "original_file_bytes_unchanged": true,
+        "nodes_changed": 14,
+        "boundary_nodes_changed": 10,
+        "maximum_boundary_displacement_mm": 0.002394273524002764,
+        "maximum_changed_node_trimmed_face_distance_mm": 0.0023942640213013623,
+        "changed_skin_clearance": {
+          "changed_triangles": 47,
+          "aabb_pairs": 464,
+          "shared_node_pairs_excluded": 428,
+          "nonadjacent_sat_pairs": 36,
+          "possible_intersections": [],
+          "accepted": true,
+          "scope": "Final changed linear triangles versus all nonadjacent linear skin triangles",
+          "projection_tolerance": 3.156230832246365e-12,
+          "minimum_separating_gap": 0.01378972888958205
+        },
+        "whole_mixed_recomputed": false,
+        "elapsed_seconds": 13.154068726998958,
+        "peak_rss_mib": 834.8984375
+      },
+      {
+        "case": "Turbo2 width precondition",
+        "report_path": "/workspace/scratch/a89b47e29747/tire-repair-next/smooth-turbo2-product-v3/report.json",
+        "report_sha256": "412461e6bda931ec62638e9aa3034e541a7e96edb99f6d7cda25972b782e69f4",
+        "stage": "complete",
+        "source_binding": {
+          "kind": "npz_source_sha256",
+          "cad_sha256": "62e8516037c2b59946d76cbaf3baf5fa675caf34ae5868f51d45cffbb63b8be1",
+          "seed_sha256": "eed589aa7c825ca65d0c96ad5d97f6600bfa5a7db312eb2fa450f9097b1c4ea5"
+        },
+        "requested_tolerance_mm": 0.02,
+        "tet_quality": {
+          "count": 149530,
+          "min_abs_sicn": 0.08072768137339978,
+          "below_sicn_floor": 0,
+          "min_corner_sj": 0.025750001106926403,
+          "below_sj_floor": 0,
+          "worst_element_tag": 175103,
+          "worst_centroid_mm": [
+            16.838327254948506,
+            -31.46803098288854,
+            19.216963265396448
+          ]
+        },
+        "below_before": 69,
+        "below_after": 0,
+        "rounds": [
+          {
+            "round": 0,
+            "below_before": 69,
+            "below_after": 49,
+            "eligible_seeds": 69,
+            "inspected_seeds": 16,
+            "accepted_local_changes": 6
+          },
+          {
+            "round": 1,
+            "below_before": 49,
+            "below_after": 22,
+            "eligible_seeds": 49,
+            "inspected_seeds": 16,
+            "accepted_local_changes": 7
+          },
+          {
+            "round": 2,
+            "below_before": 22,
+            "below_after": 1,
+            "eligible_seeds": 22,
+            "inspected_seeds": 16,
+            "accepted_local_changes": 8
+          },
+          {
+            "round": 3,
+            "below_before": 1,
+            "below_after": 0,
+            "eligible_seeds": 1,
+            "inspected_seeds": 1,
+            "accepted_local_changes": 1
+          }
+        ],
+        "original_cad_vertices": 107,
+        "original_cad_vertices_unchanged": true,
+        "native_entity_connectivity_unchanged": true,
+        "original_file_bytes_unchanged": true,
+        "nodes_changed": 68,
+        "boundary_nodes_changed": 56,
+        "maximum_boundary_displacement_mm": 0.018607230862146523,
+        "maximum_changed_node_trimmed_face_distance_mm": 0.01860422448436219,
+        "changed_skin_clearance": {
+          "changed_triangles": 206,
+          "aabb_pairs": 1689,
+          "shared_node_pairs_excluded": 1586,
+          "nonadjacent_sat_pairs": 103,
+          "possible_intersections": [],
+          "accepted": true,
+          "scope": "Final changed linear triangles versus all nonadjacent linear skin triangles",
+          "projection_tolerance": 2.429289805861549e-12,
+          "minimum_separating_gap": 0.004032955895560435
+        },
+        "whole_mixed_recomputed": false,
+        "elapsed_seconds": 8.242858704994433,
+        "peak_rss_mib": 217.44921875
+      }
+    ],
+    "raw_evidence_index": "cad-incremental7-storage.json",
+    "scope": "Actual saved-seed adapter runs, not fresh whole CAD-to-mixed regeneration or an old/new solver superiority benchmark."
+  },
+  "completed_write_recovery": {
+    "checkpoint_schema": "rea-pyramid-free-completed-stream-v1",
+    "exact_source_seed_mesh_hashes_required": true,
+    "whole_saved_msh_native_topology_boundary_volume_audit": true,
+    "quality_or_geometry_policy_relaxed": false,
+    "fault_injection": [
+      "native quality chunk hard exit",
+      "writer anchor saved before report publication",
+      "verified MSH rename before accepted report publication",
+      "parallel recovery lock and OS release after exit",
+      "source/seed/MSH and policy corruption",
+      "cancel/observer mutation",
+      "auxiliary progress write failure after durable acceptance",
+      "native import stall after inherited deadline and memory limits"
+    ],
+    "limits": {
+      "cli_seconds": 240,
+      "address_space_mib": 3072,
+      "threads": 1,
+      "earlier_inherited_limits_preserved": true,
+      "windows_standalone_posix_equivalence_claimed": false
+    },
+    "raw_evidence_index": "cad-incremental8-storage.json"
+  },
+  "remaining_models": {
+    "S9": "Audited17335Tet/quality-deficient101; four full-component variants and fixed-skin refill did not eliminate the remaining failures.",
+    "Dust": "Original847828Tri fixed skin produced2845929Tet raw;190216 quality-deficient, not admitted. Exact raw and diagnostics now archived separately.",
+    "Mount": "Stored1578282Tri/33 deficient facets; face30 opposite triangle removed, faces25/37/211 still require repair. Representation candidate, not original STEP exact pass.",
+    "Brush": "Explicit.02mm partial geometry candidate removes3 faces;10 original acute corners remain."
+  },
+  "limits": [
+    "Existing complete Tire8,755,030-cell result remains evidenced in the prior PR; this change does not create another industrial completion.",
+    "The new Duct and Turbo2 seed results use explicit boundary movement budgets; they are not exact original-boundary success.",
+    "Automatic end-to-end GUI recovery, remaining industrial inputs, large-model document adoption/solver and Windows demonstration remain separate work."
+  ]
+}

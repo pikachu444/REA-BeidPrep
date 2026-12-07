@@ -1,0 +1,76 @@
+{
+  "sha256": "14ca204bd88aab4d2327d494704dbc379140808b8d29016e129a60da7d9e74f0",
+  "size": 55170687,
+  "manifest_sha256": "6a946cf0cbe52bc83f136b8af1a22863f9b30f6e2c65285bde1b3c63ec69efb5",
+  "file_count": 134,
+  "expanded_bytes": 108859592,
+  "unique_bytes": 108799745,
+  "verified_all_files": true,
+  "elapsed_seconds": 2.890591964998748,
+  "library_file_id": "libfile_fde3_f-baa1d15c6f5c8191a504e89cb5878c21_a55d9dfdc8088191b0af2ce7a63d18f8",
+  "library_version": 0,
+  "archive_filename": "REA_CAD_incremental_checkpoint7_20261207.tar.gz",
+  "manifest_member": "MANIFEST.json",
+  "repository": "https://github.com/pikachu444/REA-BeidPrep",
+  "product_base_commit": "9023cf10579a334e3d19f447044ee7b7b82e9e69",
+  "product_base_tree": "f4d696b02a68a4e5980d05b2f58baf00487c9cd4",
+  "pending_product_changes": {
+    "isolated_commit": "b5eafae5ea8edbdda16c6754c5bcefbdc58da035",
+    "integrated_local_commit": "ae6e5bc5e7e25e4615738b2426cae785020b2b14",
+    "paths_sha256": {
+      "src/caelab_prep/reconstruction/tet_seed_smoothing.py": "4cd9ecf12478edb9d13f4523aad938e06d68a420cd0db342811fd4b1ff245ec7",
+      "src/caelab_prep/reconstruction/tet_tolerance_repair.py": "bb79471ca4a0505eaa3075bc907ebec5fe7572bc70bf4a0fca0ef5b32dc68dd7",
+      "tests/reconstruction/test_tet_seed_smoothing.py": "d49e441820559dd55d1bf75befa8367c816698b10e013c2b2cbc11a6f760cbac",
+      "tests/reconstruction/test_tet_tolerance_repair.py": "3771db4ff896c60ee2333e509b203d155734643b42c8ed2e13cfd00db7dab1a6"
+    },
+    "note": "The matching product code is published in the continuation PR; only per-file hashes and commit metadata are archived here."
+  },
+  "prior_archive_dependencies": [
+    {
+      "library_file_id": "libfile_fde3_f-07788a2e7f708191ac0677f0b2c79621_a55d9dfdc8088191b0af2ce7a63d18f8",
+      "archive_filename": "REA_CAD_incremental_checkpoint6_20261207.tar.gz",
+      "sha256": "7bc4d243df0b5d5c6f11b2fe69620c8776931833d64ab8832decc569ad3a3be8",
+      "manifest_sha256": "e47cc70911da048e3d1614505dd6043fd8fcbc196a87e3d82b15b93ca0b3989d"
+    }
+  ],
+  "scope": {
+    "s9": "Original-CAD full audit still passes at17335Tet/union101/SICN46; all auxiliary joint witnesses now strictly>=1. Completed fixed-skin HXT9266Tet473 and repaired9275Tet390 are worse alternatives and not adopted. Complete-component/joint optimizer variants remain partial; no S9 mixed admission.",
+    "mount": "Source face30 pcurve-only representation candidate passes actual BREP valid single-solid, original vertex and sampled3Dcurve/surface invariance. Selected remesh removes its opposite triangle; full1578282Tri has33 deficient facets, closed oriented skin. Faces25/37/211 still have opposite triangles. Original STEP exact success is not claimed.",
+    "smooth_product": "Four corner-SJ plus SICN optimizer constraints retain the original final gates.43 tests and actual tolerance adapter Duct755856Tet6->0 (.005mm) /Turbo2 width149530Tet69->0 (.02mm) pass. New coordinates are preserved as deltas, no duplicate whole mixed claim."
+  },
+  "input_manifest_prefixes": [
+    {
+      "manifest_archive_path": "input-manifests/s9-incremental-archive-inputs-20261207-fixed-refill.json",
+      "files_prefix": "sets/s9-fixed-refill/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/smooth-constraint-archive-inputs-9.json",
+      "files_prefix": "sets/smooth-product/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/mount-face30-33-archive-inputs.json",
+      "files_prefix": "sets/mount33/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/root-s9-completion-inputs-20261207.json",
+      "files_prefix": "sets/root-s9/"
+    }
+  ],
+  "persistent_metadata_verified": {
+    "id": "file_00000000191482069b05292765cffe1f",
+    "kind": "file",
+    "name": "REA_CAD_incremental_checkpoint7_20261207.tar.gz",
+    "path": "/REA_CAD_incremental_checkpoint7_20261207.tar.gz",
+    "file_id": "file_00000000191482069b05292765cffe1f",
+    "library_file_id": "libfile_fde3_f-baa1d15c6f5c8191a504e89cb5878c21_a55d9dfdc8088191b0af2ce7a63d18f8",
+    "library_artifact_type": "other",
+    "version_id": "0",
+    "mime_type": "application/x-tar",
+    "size_bytes": 55170687,
+    "created_at": "2026-12-07T07:59:44.306708+00:00",
+    "modified_at": "2026-12-07T07:59:44.306708+00:00",
+    "model_generated": true,
+    "surface": "library"
+  },
+  "restore": "Agent restores exact bytes and dependencies; no manual user recovery."
+}

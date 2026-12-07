@@ -6,7 +6,7 @@ import json
 import numpy as np
 import pytest
 
-from caelab_prep.reconstruction.tet_seed_smoothing import repair_seed_interior
+from caelab_prep.reconstruction.tet_seed_smoothing import repair_seed_interior, tet_corner_quality, tet_quality
 
 
 def _outward_skin(points, cells):
@@ -67,6 +67,78 @@ def test_single_star_improves_without_moving_boundary_or_mutating_input():
     assert not report['coupled_trials']
     _assert_preserved(before, cells, skin, result, report)
     np.testing.assert_array_equal(points, before)
+
+
+def test_expanded_corner_constraints_keep_the_original_quality_feasible_set():
+    rng = np.random.default_rng(723)
+    points = rng.normal(size=(24, 4, 3))
+    reverse = np.linalg.det(points[:, 1:] - points[:, :1]) < 0
+    points[reverse] = points[reverse][:, [1, 0, 2, 3]]
+    floors = np.array([.025, .08])
+    for scale in (.001, 1., 1000.):
+        actual = points * scale + np.array([10., -2., 7.]) * scale
+        expanded = tet_corner_quality(actual)
+        reduced = tet_quality(actual)
+        assert expanded.shape == (24, 5)
+        np.testing.assert_array_equal(expanded[:, :4].min(axis=1), reduced[:, 0])
+        np.testing.assert_array_equal(expanded[:, 4], reduced[:, 1])
+        np.testing.assert_array_equal(np.all(expanded >= floors[[0, 0, 0, 0, 1]], axis=1),
+                                      np.all(reduced >= floors, axis=1))
+        # Independent signed triple products check every corner, not only its
+        # minimum; these are the original four inequalities represented directly.
+        for row, xyz in enumerate(actual):
+            determinant = np.dot(xyz[1] - xyz[0], np.cross(xyz[2] - xyz[0], xyz[3] - xyz[0]))
+            expected = [determinant / np.prod([np.linalg.norm(xyz[i] - xyz[j])
+                                              for j in range(4) if j != i]) for i in range(4)]
+            np.testing.assert_allclose(expanded[row, :4], expected, rtol=2e-12, atol=1e-15)
+
+
+def test_corner_switch_has_smooth_individual_constraints():
+    # Stretching one edge of this symmetric Tet switches the minimum from
+    # corner 2/3 to corner 1. Its one-sided minimum slopes differ by .75, while
+    # each of the five physical inequalities retains its own smooth derivative.
+    points = np.array([[[0., 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]]])
+    step = 1e-6
+    left, right = points.copy(), points.copy()
+    left[0, 1, 0] -= step
+    right[0, 1, 0] += step
+    center = tet_corner_quality(points)[0]
+    backward = (center - tet_corner_quality(left)[0]) / step
+    forward = (tet_corner_quality(right)[0] - center) / step
+    np.testing.assert_allclose(backward, forward, atol=2e-6, rtol=2e-5)
+    old_backward = (tet_quality(points)[0, 0] - tet_quality(left)[0, 0]) / step
+    old_forward = (tet_quality(right)[0, 0] - tet_quality(points)[0, 0]) / step
+    assert old_backward == pytest.approx(.25, abs=1e-6)
+    assert old_forward == pytest.approx(-.5, abs=1e-6)
+
+
+@pytest.mark.parametrize("kind", ["flat", "reversed", "coincident", "nonfinite"])
+def test_invalid_trial_cannot_satisfy_expanded_positive_floors(kind):
+    points = np.array([[[0., 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]]])
+    if kind == "flat":
+        points[0, 3] = [.2, .2, 0]
+    elif kind == "reversed":
+        points = points[:, [1, 0, 2, 3]]
+    elif kind == "coincident":
+        points[0, 3] = points[0, 0]
+    else:
+        points[0, 3, 0] = np.nan
+    values = tet_corner_quality(points)
+    assert np.isfinite(values).all()
+    assert not np.all(values >= [.025, .025, .025, .025, .08])
+
+
+def test_optimizer_constraints_do_not_replace_the_final_original_quality_gate(monkeypatch):
+    from caelab_prep.reconstruction import tet_seed_smoothing as core
+
+    points, cells, _ = _star()
+    patch = points[cells]
+    before = patch.copy()
+    # An incorrectly optimistic optimizer callback must not turn a deficient
+    # physical placement into an accepted repair. The original final audit wins.
+    monkeypatch.setattr(core, "tet_corner_quality", lambda p: np.ones((len(p), 5)))
+    assert core._star_position(patch, cells == 4, np.array([.025, .08])) is None
+    np.testing.assert_array_equal(patch, before)
 
 
 def test_fixed_bad_tetrahedron_is_reported_without_relocating_cad_nodes():

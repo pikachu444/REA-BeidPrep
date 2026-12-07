@@ -1,0 +1,77 @@
+{
+  "schema": "rea-durable-cad-evidence-index-v1",
+  "archive_filename": "REA_CAD_incremental_checkpoint8_20261207.tar.gz",
+  "archive_sha256": "c4cce7c0b2a859829501bcaeab4970afbfe9abaa5f89c6ae776efa7fb344a594",
+  "archive_bytes": 63033158,
+  "manifest_sha256": "9d27956b65a50ec86bbf87c5895d73624eec35768935828c9bb64f9e8aa4a188",
+  "file_count": 71,
+  "expanded_bytes": 195127861,
+  "unique_bytes": 185950477,
+  "all_archived_files_reread_and_sha256_verified": true,
+  "library_file_id": "libfile_fde3_f-dfcc278be1948191a397cea4b7c2b824_a55d9dfdc8088191b0af2ce7a63d18f8",
+  "library_version": 0,
+  "persistence_verified": true,
+  "independent_metadata": {
+    "id": "file_0000000011e88206ad26af7cd8cd4277",
+    "kind": "file",
+    "name": "REA_CAD_incremental_checkpoint8_20261207.tar.gz",
+    "path": "/REA_CAD_incremental_checkpoint8_20261207.tar.gz",
+    "file_id": "file_0000000011e88206ad26af7cd8cd4277",
+    "library_file_id": "libfile_fde3_f-dfcc278be1948191a397cea4b7c2b824_a55d9dfdc8088191b0af2ce7a63d18f8",
+    "library_artifact_type": "other",
+    "version_id": "0",
+    "mime_type": "application/x-tar",
+    "size_bytes": 63033158,
+    "created_at": "2026-12-07T08:11:51.707312+00:00",
+    "modified_at": "2026-12-07T08:11:51.707312+00:00",
+    "model_generated": true,
+    "surface": "library"
+  },
+  "base_main_commit": "9023cf10579a334e3d19f447044ee7b7b82e9e69",
+  "base_tree": "f4d696b02a68a4e5980d05b2f58baf00487c9cd4",
+  "product_code_binding": {
+    "local_integrated_commit": "611b99a1b88f793683d0fb9ee4b5ad9e6d041030",
+    "isolated_commits": [
+      "b5eafae5ea8edbdda16c6754c5bcefbdc58da035",
+      "6af4f1c2b6c026c14b15f8cf99591be3bb30d0e1"
+    ],
+    "paths_sha256": {
+      "src/caelab_prep/reconstruction/tet_seed_smoothing.py": "4cd9ecf12478edb9d13f4523aad938e06d68a420cd0db342811fd4b1ff245ec7",
+      "src/caelab_prep/reconstruction/tet_tolerance_repair.py": "bb79471ca4a0505eaa3075bc907ebec5fe7572bc70bf4a0fca0ef5b32dc68dd7",
+      "src/caelab_prep/adapters/pyramid_free_resume.py": "88c7d8808c3e88b841f67f66430092954b09d568bf846f52ca13a96cb737026a",
+      "src/caelab_prep/adapters/pyramid_free_worker.py": "3123fe72f750b934b697651c5e200101dee0a4120bf622d1780c3eb29d754fa0",
+      "tests/reconstruction/test_tet_seed_smoothing.py": "d49e441820559dd55d1bf75befa8367c816698b10e013c2b2cbc11a6f760cbac",
+      "tests/reconstruction/test_tet_tolerance_repair.py": "3771db4ff896c60ee2333e509b203d155734643b42c8ed2e13cfd00db7dab1a6",
+      "tests/test_pyramid_free_resume.py": "c88d31e7fb8d506cbaa67867a2575e207a82f11a69437ed0f788a6201db201b5"
+    },
+    "note": "Git-backed source is published with the continuation PR, not duplicated in this archive; these exact content hashes identify the executed product files."
+  },
+  "prior_archive_dependencies": [
+    {
+      "library_file_id": "libfile_fde3_f-baa1d15c6f5c8191a504e89cb5878c21_a55d9dfdc8088191b0af2ce7a63d18f8",
+      "archive_filename": "REA_CAD_incremental_checkpoint7_20261207.tar.gz",
+      "sha256": "14ca204bd88aab4d2327d494704dbc379140808b8d29016e129a60da7d9e74f0",
+      "manifest_sha256": "6a946cf0cbe52bc83f136b8af1a22863f9b30f6e2c65285bde1b3c63ec69efb5"
+    }
+  ],
+  "scope": {
+    "dust": "Exact original CAD and immutable847828Tri fixed skin produced2845929Tet raw;190216 below quality floors and near-planar cavities, not accepted. Baseline and all completed diagnoses retained; current repairs excluded.",
+    "audit_resume": "New product recovery passes real source-bound native audit and interruption/corruption regressions;48 overlapping focused tests plus142 unique merged integration cases passed. Does not add an industrial whole-pass model.",
+    "limits": "Each native process is bounded independently; no claim of control over ChatGPT service availability."
+  },
+  "input_manifests": [
+    {
+      "manifest_archive_path": "input-manifests/dust-raw-volume-archive-inputs.json",
+      "files_prefix": "sets/dust-raw/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/audit-resume-archive-inputs-10.json",
+      "files_prefix": "sets/audit-resume/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/audit-recovery-root-inputs.json",
+      "files_prefix": "sets/integration/"
+    }
+  ],
+  "repo_backed_source_is_in_git_only": true
+}

@@ -33,6 +33,30 @@ def tet_quality(points):
     return np.nan_to_num(np.column_stack((sj, sicn)), nan=-1., posinf=-1., neginf=-1.)
 
 
+def tet_corner_quality(points):
+    """Four signed corner SJ values followed by regular-reference SICN.
+
+    Constrain each column independently during optimization. Taking the minimum
+    of the four corner values inside one constraint creates a derivative jump
+    when its active corner changes. The five inequalities have exactly the same
+    feasible set on valid Tets; final acceptance still uses ``tet_quality`` and
+    the unchanged whole-mesh geometry/quality gates. Invalid trial values remain
+    infeasible at positive floors, including singular or nonfinite Tets.
+    """
+    points = np.asarray(points, dtype=float)
+    if points.ndim != 3 or points.shape[1:] != (4, 3):
+        raise ValueError("Expected Nx4x3 tetrahedral coordinates")
+    edges = points[:, 1:] - points[:, :1]
+    jac = edges.transpose(0, 2, 1) @ _REFERENCE_INVERSE
+    cof = np.cross(np.roll(jac, -1, axis=2), np.roll(jac, -2, axis=2), axis=1)
+    lengths = np.stack([np.linalg.norm(points[:, i] - points[:, j], axis=1) for i, j in _EDGES], axis=1)
+    products = lengths[:, _CORNER_EDGES].prod(axis=2)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        corners = np.linalg.det(edges)[:, None] / products
+        sicn = 3 * np.linalg.det(jac) / (np.linalg.norm(jac, axis=(1, 2)) * np.linalg.norm(cof, axis=(1, 2)))
+    return np.nan_to_num(np.column_stack((corners, sicn)), nan=-1., posinf=-1., neginf=-1.)
+
+
 def _star_position(points, movable, floors):
     """Original single-star optimizer, retained for existing adapter callers."""
     from scipy.optimize import minimize
@@ -43,11 +67,12 @@ def _star_position(points, movable, floors):
     if not np.isfinite(radius) or radius == 0:
         return None
     local = delta/radius
-    weights = np.where(floors > 0, floors, 1.)
+    constraint_floors = np.asarray(floors)[..., [0, 0, 0, 0, 1]]
+    weights = np.where(constraint_floors > 0, constraint_floors, 1.)
 
     def margins(position):
         local[movable] = position
-        return ((tet_quality(local)-floors)/weights).ravel()
+        return ((tet_corner_quality(local)-constraint_floors)/weights).ravel()
 
     start = np.zeros(3)
     initial = margins(start).min()
@@ -98,6 +123,7 @@ def repair_seed_interior(points, tetrahedra, triangles, *, minimum_sj=.025, mini
     initial, before_volume = _quality_and_volume(xyz, tets)
     _complex(tets, skin)
     floors = np.array((minimum_sj, minimum_sicn))
+    constraint_floors = floors[[0, 0, 0, 0, 1]]
     fixed = np.unique(skin)
     fixed_set = set(map(int, fixed))
     fixed_mask = np.zeros(len(xyz), dtype=bool)
@@ -173,7 +199,7 @@ def repair_seed_interior(points, tetrahedra, triangles, *, minimum_sj=.025, mini
                     raise _BudgetExpired
                 for mask, position in zip(masks, flat.reshape(-1, 3)):
                     local[mask] = position
-                return tet_quality(local)/floors
+                return tet_corner_quality(local)/constraint_floors
 
             starts = [positions.ravel()]
             if previous:

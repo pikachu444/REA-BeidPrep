@@ -443,6 +443,7 @@ jobs:
             tests/reconstruction/test_gmsh_size_fields.py \
             tests/reconstruction/test_gmsh_size_field_continuation.py \
             tests/test_pyramid_free_archive_audit.py \
+            tests/test_pyramid_free_resume.py \
             tests/test_pyramid_free_application.py \
             tests/test_pyramid_free_stream_application.py \
             tests/test_mesh_adoption_resources.py \

@@ -50,6 +50,20 @@ def test_default_zero_tolerance_does_not_change_geometry():
     assert result.stats['exact_original_geometry']
 
 
+def test_expanded_optimizer_values_cannot_override_original_physical_quality(monkeypatch):
+    from caelab_prep.reconstruction import tet_tolerance_repair as core
+
+    points, tets, skin = acute_star()
+    # Deliberately optimistic optimizer inequalities cannot replace the physical
+    # Tet audit. This tiny permitted movement leaves the acute skin unresolved.
+    monkeypatch.setattr(core, 'tet_corner_quality', lambda p: np.ones((len(p), 5)))
+    result = repair(points, tets, skin, maximum_displacement=.0001)
+    assert not result.accepted
+    assert result.stats['candidate_below_after'] > 0
+    assert np.array_equal(result.points, points)
+    assert len(result.moved_nodes) == 0
+
+
 def test_cad_distance_failure_discards_an_otherwise_passing_candidate():
     points, tets, skin = acute_star()
     result = repair(points, tets, skin, cad_distances=lambda nodes, positions: np.full((len(nodes), 2), .2))
