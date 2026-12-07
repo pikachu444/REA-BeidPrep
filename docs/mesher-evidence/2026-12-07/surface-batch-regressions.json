@@ -1,0 +1,23 @@
+{
+  "scope": "Local integration of actual Gmsh cylinder surface restart, checkpoint contracts, worker ownership and existing staged Netgen. Does not assert remote CI or whole industrial mesh acceptance.",
+  "base_commit": "470782ed56775f4b8e10ecd7c22df2b2af4ddfca",
+  "passed": 93,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 10.5,
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/reconstruction/test_gmsh_surface_batches.py",
+    "tests/reconstruction/test_gmsh_surface_batches_native.py",
+    "tests/reconstruction/test_worker_limits.py",
+    "tests/reconstruction/test_staged_netgen_research.py"
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "external_warning": "anyio pytest plugin uses CallSpec2 alias deprecated by pytest10"
+}

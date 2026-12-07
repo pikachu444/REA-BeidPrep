@@ -434,6 +434,8 @@ jobs:
             tests/reconstruction/test_pyramid_free_stream.py \
             tests/reconstruction/test_pyramid_free_tolerance.py \
             tests/reconstruction/test_staged_netgen_research.py \
+            tests/reconstruction/test_gmsh_surface_batches.py \
+            tests/reconstruction/test_gmsh_surface_batches_native.py \
             tests/test_pyramid_free_application.py \
             tests/test_pyramid_free_stream_application.py \
             tests/test_mesh_adoption_resources.py \

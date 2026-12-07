@@ -1,16 +1,24 @@
 # REA-BeidPrep 개발 인계 · 2026년 12월 7일
 
-## 현재 기준과 진행 작업 · 12:54 KST
+## 현재 기준과 진행 작업 · 13:48 KST
 
-사용자는 알고리즘 개선을 계속하고, 세션 중단 예방·중간 저장·복구를 작업자가 관리하도록 지시했다. 원자료 이동이나 복구를 사용자에게 맡기지 않는다. **PR #15도 main `0229db094d688b179e639733569bc19a286d42a0`에 병합 완료**했다. 최종 head `3276704ef4e7c0368661a7a0f8fd4f4fc4597fc6`에서 Linux/Windows·CAD·GUI·native·solver 등 자동 검사 12개가 모두 통과했다(Actions `47743603394`). PR #14는 그보다 앞서 병합됐다. 현재 후속 브랜치는 `codex/worker-self-limits-20261207`이다. 아래 과거 시점의 진행 중/실패 기록을 현재 상태와 혼동하지 않는다.
+사용자는 알고리즘 개선을 계속하고, 세션 중단 예방·중간 저장·복구를 작업자가 관리하도록 지시했다. 원자료 이동이나 복구를 사용자에게 맡기지 않는다. **PR #16까지 main `470782ed56775f4b8e10ecd7c22df2b2af4ddfca`에 병합 완료**했다. worker 자체 종료 보호의 최종 head `f2ee59944b6ad7f0cab88ceebae65e2403b85fb3`에서 Linux/Windows·CAD·GUI·native·solver 등 자동 검사 12개가 모두 통과했다(Actions `47745747585`). 앞선 알고리즘 PR #15도 main `0229db0`에 병합했고 최종 head `3276704`의 검사 12개가 통과했다(Actions `47743603394`). 현재 후속 브랜치는 `codex/cad-shared-boundary-continuation-20261207`이다. 아래 과거 시점의 진행 중/실패 기록을 현재 상태와 혼동하지 않는다.
 
 ### 추가 중단 보호
 
 GUI 부모의 timeout에만 의존하던 생성·Netgen·재열기 worker에 자체 POSIX 기한을 추가했다. SDK import 전에 3 GiB 등 지정 메모리와 SIGALRM을 설정하고, 하위 worker는 같은 절대 monotonic 기한과 자기 예산 중 더 이른 값을 받는다. 기존 더 엄격한 메모리/타이머를 늘리지 않는다. 호스트 import에는 적용하지 않으며 Qt의 subprocess preexec를 추가하지 않는다. Windows는 기존 job object 경로를 유지한다.
 
-실제 SDK import 정지, exec, 부모 SIGKILL 뒤 자식·손자 종료를 포함한 76개 생성·취소·재열기·실제 메뉴 검사가 통과했다. Netgen 6.2.2608로 실제 CAD의 28 Tet를 만들고 Gmsh 4.15.2까지 초기화한 뒤에도 기본 SIGALRM과 3 GiB가 유지됐고, 부모의 5초 감시 제한보다 먼저 자체 1.5초 한도에 종료했다. [native 원값](docs/mesher-evidence/2026-12-07/worker-self-limit-native.json), [보호 범위와 재현 검사](docs/research/mesh-worker-lifetime.md)를 따른다. 새 보호 변경의 원격 CI는 별도 게시 후 확인한다.
+실제 SDK import 정지, exec, 부모 SIGKILL 뒤 자식·손자 종료를 포함한 76개 생성·취소·재열기·실제 메뉴 검사가 통과했다. Netgen 6.2.2608로 실제 CAD의 28 Tet를 만들고 Gmsh 4.15.2까지 초기화한 뒤에도 기본 SIGALRM과 3 GiB가 유지됐고, 부모의 5초 감시 제한보다 먼저 자체 1.5초 한도에 종료했다. [native 원값](docs/mesher-evidence/2026-12-07/worker-self-limit-native.json), [보호 범위와 재현 검사](docs/research/mesh-worker-lifetime.md)를 따른다. 이 자체 종료 보호는 PR #16의 원격 검사 12개까지 통과해 main에 반영했다.
 
 연구 runner들도 이후 실행부터 자체 child alarm과 메모리 제한을 적용했다. 완료 로그와 source snapshot은 수정하지 않았고, 실제 exec 및 부모 SIGKILL/SIGTERM 검사를 각 연구자가 확인했다. S9/Tire/Brush는 저장된 완료 표면·체적에서 계속 수리하며 최종 전체 합격 이전의 개선 후보는 성공으로 세지 않는다.
+
+### 면별 계산 재개 후속
+
+`gmsh_surface_batches.py`는 16–32면 단위로 완료한 표면을 실제 새 CAD model에 다시 불러와 검산한 뒤 원자 저장한다. 원 0D/1D, 비대상 유향 삼각형, native parameter를 보존하며 동시에 같은 폴더에 쓰는 작업은 POSIX lock으로 막는다. Tri가 있다는 이유로 완료 처리하지 않고 실제 면적과 원 CAD wire 경계를 확인한다. 현재/직전 슬롯은 내부 재개용이고 후속 소비자는 별도 export를 사용한다. 초기 1D에만 명시 2D 프로필을 허용하며 producer/effective 설정을 모두 남긴다. 실제 cylinder 종단·중단·잠금·parameter·기존 Netgen 재개를 합친 **93개 검사 PASS, 10.50초**다. [실행과 범위](docs/research/staged-gmsh-surfaces.md), [원값](docs/mesher-evidence/2026-12-07/surface-batch-regressions.json)을 따른다. 새 코드의 원격 CI/병합은 다음 게시에서 별도 확인한다.
+
+Mount에서 256면까지 저장한 뒤 같은 두 endpoint로 축약된 원호 2개 때문에 `[a,a,b]` 퇴화 Tri가 생긴 면을 검출했다. 원호의 원 CAD 중점 두 개만 추가하고 그 인접 3면을 다시 만들어 정상 면적·경계·저장재열기를 통과했다. 나머지 253면·원 CAD 꼭짓점과 parameter는 그대로였다. 이어지는 면도 같은 후보에서 계속 저장한다. Dust에서는 기존 MeshAdapt가 170초를 넘긴 면을 같은 1D의 Frontal 알고리즘으로 3.68초에 생성·재열기했으나 facet 품질 미달 457개는 남아 있어 성공으로 세지 않는다.
+
+Tire96/S9 174/Brush v5/Mount 후보 1D 등 추가 완료 원자료 **256개**의 보관과 전 항목 SHA 검산도 완료했다. [복구 식별자](docs/mesher-evidence/2026-12-07/cad-incremental-storage.json)를 사용한다. 이후 Tire66/S9 130/새 면 배치 단계는 더 나중의 별도 상태이며 이 보관본에 포함됐다고 표시하지 않는다.
 
 ### 이번 후속에서 완료한 것
 
@@ -24,9 +32,12 @@ GUI 부모의 timeout에만 의존하던 생성·Netgen·재열기 worker에 자
 
 ### 현재 남은 형상
 
-- 타이어: 실제 원 CAD 곡선과 마주 보는 절점 사이의 좁은 간격을 측정해 15곡선을 국소 분할했다. 2,734면·7,688곡선을 보존한 264,560 Tri 전체 외피의 고정 facet SICN 상한 미달은 16→0개다. 체적 873,738 Tet의 두 기준 합집합 미달은 147개였고, 내부 smoothing 129개·ring 교환 111개·face 교환 109개까지 줄였다. **전체 메시 합격은 아니다.** 남은 표면에 대해 SICN뿐 아니라 corner SJ를 동시에 만족할 수 있는 곡선 연결/간격을 조사한다.
-- S9: 원 CAD 50꼭짓점·75곡선·27면을 유지한 2,642 Tri 외피를 만들었다. 정확한 float 기반 전체 비인접 교차·퇴화 검사는 0개이고 고정 facet SICN 상한은 0.0843738 이상이다. 같은 외피의 내부 체적 품질이 남아 있어 내부 교환/공동 최적화를 진행한다. 수치퇴화 후보 처리 수정 후 실제 17,345 Tet를 17,370 Tet로 교환해 미달 550→501개까지 줄였고 외피·소속·체적 보존을 다시 확인했다. **표면 통과를 전체 체적 합격으로 세지 않는다.**
-- Turbo2의 공차 0 경로, practical 원 CAD의 mount/brush/dust는 미완료다. mount의 공동 wire/face ShapeFix는 원 CAD 개수와 체적을 지켰으나 원래 pcurve 불일치가 남아 있어 수리 성공이 아니다. brush/dust는 최신 완료 단계부터 후속 수리를 시작한다.
+- 타이어: 원 CAD의 2,734면·7,688곡선·5,070꼭짓점을 유지하고 72개 곡선의 분할 위치를 공동 조정했다. 원곡선과의 좌표 잔차는 2.07e-13 mm 이하다. 265,108 Tri 외피에서 고정 facet 상한 미달은 0개이며 낮은 133개 facet 모두 SJ와 SICN 동시 만족 apex가 수치적으로 확인됐다. 실제 Netgen 체적은 874,149 Tet/미달 164개였고 ring·내부 이동·국소 교환을 거쳐 **96개**까지 줄인 완료본을 고정했다. 이어 원 CAD의 22개 곡선 구간을 선별 분할한 89곡선/265,158 Tri 후보에서 875,487 Tet를 만들고 내부 수리로 **66개**까지 줄였다. 새 후보는 원 CAD를 유지하며 이전 96개와 별도 경로에 저장했다. **전체 메시 합격은 아니다.** 남은 실제 곡선 간격의 국소 분할을 별도 입력으로 시험한다. 연구 중의 128곡선 옵션은 제품 기본 cap을 변경하지 않는다.
+- S9: 원 CAD 50꼭짓점·75곡선·27면과 2,642 Tri 외피를 유지했다. 원 CAD 면 위에서 국소 UV를 조정해 낮은 facet의 SJ/SICN 동시 apex 검사까지 통과했으나 실제 내부 체적에는 문제가 남는다. 내부 이동·교환·내부점 제거로 **17,372 Tet/미달 174개**까지 줄였다. `native-surface-recovery-work/s9-best-parameterized/seed.msh`는 1,267개 곡선/면 parameter를 실제 저장·재열기까지 보존한 현재 재개본이다. 원 curve/vertex 좌표 이동 0, 면 거리 최대 4.399e-8 mm이며 원 CAD 공차 1e-7 mm 이하다. 이후 같은 CAD 면의 UV와 내부점을 공동 조정한 별도 후보는 **130개**까지 줄었고, CAD 체적 오차 0.35294349→0.35273275%로 감소했다. 새 Tet 총체적과 새 유향 외피 체적, 원 CAD 소속·parameter·교차를 전량 확인했지만 일부 표본 거리 분포는 증가해 그대로 남겼다. **표면 통과나 부분 수리를 전체 합격으로 세지 않는다.**
+- Brush: 원 CAD의 평면·직선이 만나는 12개 볼록 모서리를 원본에서 독립 재확인했다. 원각 0.0870895°–0.2257442° 때문에 그 모서리와 CAD 면 분할을 보존하는 conforming Tri3/Tet4 seed의 corner SJ 상한이 0.001520–0.003940으로 기준 0.025보다 작다. 같은 정확 경계의 세분화만으로는 이 계약을 만족하지 못한다. 이는 현재 표현/경계 계약의 충돌이며 모든 메시 방식의 불가능 판정이 아니다. 명시 공차나 virtual topology의 별도 표현은 아직 전체 합격으로 실증하지 않았다. affine UV로 다시 검사한 v5의 12개가 기준이며, 이전 clamped 역투영의 9개 기록을 대체한다.
+- Mount: pcurve를 다시 투영한 뒤 공동 ShapeFix를 적용해 양의 면적과 BRep 유효성을 회복한 별도 후보를 저장했다. 원 꼭짓점 좌표는 같지만 trim 표현과 체적은 달라진 후보이며 원형 합격이 아니다. 후보의 1D 메시를 저장했고 2D는 자체 180초 기한에 중단했다. 저장된 1D에서 작은 면 배치로 재개하는 helper를 적용한다. 원 CAD에서 처음부터 같은 2D 계산을 반복하지 않는다.
+- Dust: h=3 mm/curvature=12 조건의 1D를 저장했다. 경계 크기의 전파를 끄자 2D peak가 약 2.8 GiB에서 593 MiB로 줄었지만 자체 180초 기한까지 192/890면이었다. `MeshOnlyVisible`로 작은 면 묶음을 생성하고 완료 묶음만 원자 저장하는 공통 helper를 실증한다.
+- Turbo2의 공차 0 경로도 미완료다. 아래 명시적 0.02 mm 성공을 원형 성공에 포함하지 않는다.
 
 원형 그대로의 집계는 practical 6/10, 별도 산업형 5/9다. 덕트 0.005 mm와 Turbo2 0.02 mm는 각각 명시 공차를 사용한 별도 성공이며 원형 집계에 더하지 않는다. screw의 더 작은 전역 크기 성공도 구분한다. 기존 Cartesian/HXT 54/63과 strict 순수 Hex 40/55는 이번 수치와 다른 시험이다.
 
@@ -34,7 +45,7 @@ GUI 부모의 timeout에만 의존하던 생성·Netgen·재열기 worker에 자
 
 native 연구는 각각 1 thread·3 GiB·최대 240초로 분리한다. 계산 자식에도 자체 메모리/타이머를 설정해 부모가 사라져도 무제한 실행하지 않는다. 각 완료 표면·체적·최적화는 원 CAD SHA256, 설정, domain mapping, 이전 재시도 이력과 함께 원자 저장한다. 재개는 이 이력까지 대조하며 이미 완료한 폴더나 로그는 덮어쓰지 않는다. SIGTERM/취소 시 소유 자식 그룹을 정리한다. [단계별 재개 명령과 보호 검사](docs/research/staged-netgen-continuation.md)를 따른다.
 
-DLR·덕트 56개 원자료 및 대형 완성 메시의 영구 보관과 전 항목 SHA256 검산을 완료했다. [복원 식별자](docs/mesher-evidence/2026-12-07/large-mesh-storage.json), [Turbo1/실제 데스크톱](docs/mesher-evidence/2026-12-07/turbo1-desktop-storage.json), [검증한 Wedge 솔버](docs/research/wedge6-native-20261207/storage.json)를 사용한다. 새 Turbo2/S9/Tire 및 mount 진단 원자료 246개도 영구 보관했고, 모든 파일과 압축본의 SHA256을 다시 확인했다. [새 복원 식별자](docs/mesher-evidence/2026-12-07/remaining-cad-storage.json)를 사용한다. 최신 후속 자동 검사는 이 브랜치 게시 뒤 별도로 확인하며, main의 성공을 새 변경의 CI 성공으로 표시하지 않는다.
+DLR·덕트 56개 원자료 및 대형 완성 메시의 영구 보관과 전 항목 SHA256 검산을 완료했다. [복원 식별자](docs/mesher-evidence/2026-12-07/large-mesh-storage.json), [Turbo1/실제 데스크톱](docs/mesher-evidence/2026-12-07/turbo1-desktop-storage.json), [검증한 Wedge 솔버](docs/research/wedge6-native-20261207/storage.json)를 사용한다. 새 Turbo2/S9/Tire 및 mount 진단 원자료 246개도 영구 보관했고, 모든 파일과 압축본의 SHA256을 다시 확인했다. [새 복원 식별자](docs/mesher-evidence/2026-12-07/remaining-cad-storage.json)를 사용한다. 새 원곡선/UV 수리와 면별 재개 helper는 아직 후속 브랜치 작업이다. 이미 완료한 main의 CI 성공을 새 변경의 성공으로 표시하지 않는다.
 
 ## 이전 진행 기록
 

@@ -1,0 +1,32 @@
+{
+  "sha256": "6c6573f69f8f7da1817b5c424daaa654798d12c527418495a2c1a79ca2fb5b65",
+  "size": 218495324,
+  "manifest_sha256": "7baf6591853255d0abb5675874ad9e4a1106aef4c6613451ac1fd3dbdb55c0ad",
+  "file_count": 256,
+  "expanded_bytes": 290680035,
+  "unique_bytes": 290404744,
+  "verified_all_files": true,
+  "elapsed_seconds": 7.672266972000216,
+  "library_file_id": "libfile_fde3_f-5beb9b2c475481918652b6b5c5d5237d_a55d9dfdc8088191b0af2ce7a63d18f8",
+  "library_version": 0,
+  "archive_filename": "REA_CAD_incremental_checkpoint_20261207.tar.gz",
+  "manifest_member": "MANIFEST.json",
+  "repository": "https://github.com/pikachu444/REA-BeidPrep",
+  "product_commit": "470782ed56775f4b8e10ecd7c22df2b2af4ddfca",
+  "product_tree": "4a46d86146ddc38a1c01a029c4dadb6b99453a29",
+  "prior_archive_dependency": {
+    "library_file_id": "libfile_fde3_f-b588c24687948191b15f1d170e6a297f_a55d9dfdc8088191b0af2ce7a63d18f8",
+    "archive_filename": "REA_remaining_CAD_checkpoint_20261207.tar.gz",
+    "sha256": "8bcc5ff0eebefee213667b21493de8fd271998882bbd8e88e6422a4ebe8c5627",
+    "manifest_sha256": "93461c4ba570b0a3379367a26aedb1ec145cf7fac365d734c0dabd54b6ef600d",
+    "scope": "Original Tire/S9/Mount CAD and earlier research inputs explicitly listed by child manifests"
+  },
+  "scope": {
+    "tire": "Original CAD 72-curve paired stations, 265108 Tri, Netgen volume and current partial 96 deficient Tet; alternative HXT399 deficient. No whole acceptance.",
+    "s9": "Exact CAD joint surface feasibility, partial 17372 Tet/174 deficient, preserved parametric MSH actual reopen and audits. No whole acceptance; later137 state not included.",
+    "brush": "12 original planar straight convex corners impose SJ upper bounds below .025 for unchanged conforming Tri3/Tet4 boundary contract; affine-UV v5 source-only audit. No exact acceptance.",
+    "mount": "Reprojected shared wire/face repair preserves all original vertices and sampled nondegenerate curves; adds a degenerate pole edge. Valid but changed trim representation/volume, completed 1D. Full2D self-timed out; no full surface or volume acceptance."
+  },
+  "repository_backed_source": "Product source remains in Git; this archive retains completed research inputs, private candidate states, audits and their standalone reproducers.",
+  "restore": "The agent restores both referenced retained archives, verifies their SHA256 and every MANIFEST.json entry, and resumes only from the stated completed candidate. No manual user recovery step is required."
+}
