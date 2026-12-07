@@ -1,0 +1,80 @@
+{
+  "scope": "Research Gmsh size-field continuation integration; no whole-mesh acceptance claim",
+  "git_base": "4618d6fb54869803d9530919e919e02ea505c8f7",
+  "code": [
+    {
+      "path": "scripts/research/gmsh_surface_batches.py",
+      "sha256": "6e4cc7bd1293e8a4dc2d362490673eaf663f9d12b2d47cc781fb7b50174f0c2a"
+    },
+    {
+      "path": "scripts/research/gmsh_curve_order.py",
+      "sha256": "d77ccd1a9446c3de2ee61081f32bcf3269bcdedfd443ee1e86e295f79251d2f6"
+    },
+    {
+      "path": "scripts/research/physical_surface_chart.py",
+      "sha256": "4092c5f77af42625dd74ea602b120f618473b3e72acdfd3f8690a252867c1df9"
+    },
+    {
+      "path": "scripts/research/repartition_unmeshed_circle.py",
+      "sha256": "adf9da3621f0bd3bc4afcf876d8136175140c06a865f9f8565b6bcfbd380368a"
+    },
+    {
+      "path": "tests/reconstruction/test_gmsh_surface_batches.py",
+      "sha256": "46f085d4ae161b58dc6959191ad3320c5e4041460e6777181db70e2814036d49"
+    },
+    {
+      "path": "tests/reconstruction/test_gmsh_size_field_continuation.py",
+      "sha256": "d3c5b7b13ae57a1c4151e9b2b8546441279b26603c6997996152fd1ce2965d26"
+    },
+    {
+      "path": "scripts/research/gmsh_size_fields.py",
+      "sha256": "eea1eefca6df86bcdec70bfda8c6847f315e1db52e902fe477786334d113fd5f"
+    },
+    {
+      "path": "tests/reconstruction/test_gmsh_size_fields.py",
+      "sha256": "96a49a67e0f31ea21b1f640414128f55a1e8f5d870573eef8c768b3922fbcc83"
+    }
+  ],
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "137",
+    "time": "9.881",
+    "timestamp": "2026-12-07T16:10:03.934543+09:00",
+    "hostname": "a4b38bfa1ffb"
+  },
+  "junit_sha256": "66b568e06b87786c10a5c9604a3e7251535fbab446640712fc60fbb7a9307290",
+  "native_comparison": [
+    {
+      "target_face": 5,
+      "field_reference_triangles": 184,
+      "resumed_triangles": 184,
+      "without_field_triangles": 48,
+      "full_fingerprints_reference_equal_resume": true,
+      "identical_0D_1D_all_three": true,
+      "selection": "/workspace/scratch/a89b47e29747/size-field-continuation-work/test-regression/test_actual_batch_export_resum0/case/selection.json"
+    }
+  ],
+  "actual_paths_verified": [
+    "batch init -> immutable export -> new init and resume",
+    "curve-order explicit append -> fresh curve-order without new plan -> chart -> batch init",
+    "circle repartition -> batch init"
+  ],
+  "independent_review": "remaining_scope_audit: no blocker in field lineage, original CAD/domain/profile, options-before-install, atomic source preservation; chart original-CAD-only field scope explicitly documented",
+  "source_policy_preserved": true,
+  "product_files_changed": [
+    "scripts/research/gmsh_surface_batches.py",
+    "scripts/research/gmsh_curve_order.py",
+    "scripts/research/physical_surface_chart.py",
+    "scripts/research/repartition_unmeshed_circle.py",
+    "tests/reconstruction/test_gmsh_surface_batches.py",
+    "tests/reconstruction/test_gmsh_size_field_continuation.py"
+  ],
+  "other_owned_field_module_dependencies": [
+    "scripts/research/gmsh_size_fields.py",
+    "tests/reconstruction/test_gmsh_size_fields.py"
+  ],
+  "native_processes_owned": 0
+}

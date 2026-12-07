@@ -1,17 +1,27 @@
 """Gmsh adapter for conforming pyramid-free refinement of a single Tet4 solid."""
 
 from hashlib import sha256
-from itertools import combinations
+from itertools import combinations, permutations
+import time
 
 import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
 from ..reconstruction.pyramid_free import PyramidFreeSubdivision
+from ..reconstruction.meshing_process import check_cancelled, current_cancellation
 from .gmsh_quality import FAMILIES, _corner_jacobians
 
 
 MIN_TET_SICN = 0.08
+
+_PARENT_EDGES = tuple(combinations(range(4), 2))
+# Distinct corner triples of the Hex8, Wedge6 and Tet4 templates. Edge indices
+# follow 01, 02, 03, 12, 13, 23; their determinant magnitude is common.
+_CHILD_CORNER_TRIPLES = (
+    (0, 3, 5), (0, 1, 5), (0, 3, 4), (0, 4, 5),
+    (1, 3, 5), (0, 1, 2), (2, 4, 5),
+)
 
 
 def inherited_tet_quality(model):
@@ -88,20 +98,106 @@ def _check_connected_seed(tets):
         raise ValueError("Expected a single face-connected tetrahedral domain")
 
 
-def _vertex_order(points, tets, floor):
-    """Choose a global order that meets the corner floor when an axis order can.
+def _child_corner_scores(points, cells, rank):
+    """Minimum child corner score per parent, without creating child arrays."""
+    sorted_nodes = np.take_along_axis(cells, np.argsort(rank[cells], axis=1), axis=1)
+    xyz = points[sorted_nodes]
+    lengths = np.stack(
+        [np.linalg.norm(xyz[:, a] - xyz[:, b], axis=1) for a, b in _PARENT_EDGES], axis=1
+    )
+    denominator = np.maximum.reduce(
+        [lengths[:, a] * lengths[:, b] * lengths[:, c] for a, b, c in _CHILD_CORNER_TRIPLES]
+    )
+    determinant = np.abs(np.linalg.det(xyz[:, 1:] - xyz[:, :1]))
+    if np.any(denominator == 0):
+        raise ValueError("Degenerate source tetrahedron")
+    scores = determinant / denominator
+    if not np.isfinite(scores).all():
+        raise ValueError("Non-finite child corner quality")
+    return scores
+
+
+def _repair_vertex_order(points, tets, risky, order, scores, floor, *, deadline, cancel):
+    """Try at most 16 deficient parents, with 24 rank permutations per parent.
+
+    Publish only a fully passing order.
+    Swapping existing ranks leaves every coordinate and coarse simplex intact.
+    All cells still use a single global order, so shared-face subdivisions agree.
+    Non-risky cells satisfy the order-independent bound in ``_vertex_order``;
+    every risky cell incident to a changed node is rechecked before a swap.
+    The complete parent inventory is checked again before returning a result.
+    """
+    rank = np.argsort(order)
+    scores = scores.copy()
+    bad = np.flatnonzero(scores < floor)
+    bad = bad[np.argsort(scores[bad], kind="stable")]
+    for target in bad[:16]:
+        check_cancelled(cancel)
+        if time.monotonic() >= deadline:
+            return None
+        if scores[target] >= floor:
+            continue
+        nodes = risky[target]
+        positions = rank[nodes].copy()
+        affected = np.flatnonzero(np.any(np.isin(risky, nodes), axis=1))
+        # Do not let one unusually large vertex star consume an unbounded trial.
+        if len(affected) > 4096:
+            continue
+        best = None
+        try:
+            for candidate in permutations(sorted(map(int, positions))):
+                check_cancelled(cancel)
+                if time.monotonic() >= deadline:
+                    return None
+                rank[nodes] = candidate
+                local = _child_corner_scores(points, risky[affected], rank)
+                minimum = float(local.min())
+                if minimum >= floor and (best is None or minimum > best[0]):
+                    best = minimum, candidate, local
+        finally:
+            rank[nodes] = positions
+        if best is not None:
+            rank[nodes] = best[1]
+            scores[affected] = best[2]
+    if np.any(scores < floor):
+        return None
+    for start in range(0, len(tets), 20000):
+        check_cancelled(cancel)
+        if time.monotonic() >= deadline:
+            return None
+        if np.any(_child_corner_scores(points, tets[start:start + 20000], rank) < floor):
+            return None
+    check_cancelled(cancel)
+    if time.monotonic() >= deadline:
+        return None
+    return np.argsort(rank)
+
+
+def _vertex_order(points, tets, floor, *, cancel=None, repair_seconds=5.0):
+    """Choose a conforming global order, with a bounded local-rank fallback.
 
     Every child edge is parallel to a parent edge and every child corner uses
     three distinct such edges. Their unnormalized determinant is the parent
     determinant divided by 27. The three longest parent edges thus give a
     lower bound on every child corner score, for every ordering.
+
+    The existing source/x/y/z choices retain priority. Only when all four fail
+    do we permute the four ranks of deficient parents. An incomplete or timed
+    out fallback returns the original best axis order, never a partial result.
+    Saved native child-quality checks remain the final acceptance gate.
     """
-    edges = list(combinations(range(4), 2))
+    cancel = current_cancellation(cancel)
+    check_cancelled(cancel)
+    if not np.isfinite(repair_seconds) or repair_seconds < 0:
+        raise ValueError("The order-repair time budget must be finite and nonnegative")
     risky = []
     for start in range(0, len(tets), 20000):
+        check_cancelled(cancel)
         chunk = tets[start : start + 20000]
         xyz = points[chunk]
-        lengths = np.stack([np.linalg.norm(xyz[:, a] - xyz[:, b], axis=1) for a, b in edges], axis=1)
+        lengths = np.stack(
+            [np.linalg.norm(xyz[:, a] - xyz[:, b], axis=1) for a, b in _PARENT_EDGES], axis=1
+        )
         longest = np.partition(lengths, 3, axis=1)[:, 3:]
         determinant = np.abs(np.linalg.det(xyz[:, 1:] - xyz[:, :1]))
         risky.append(chunk[determinant <= (floor + 1e-10) * longest.prod(axis=1)])
@@ -109,9 +205,6 @@ def _vertex_order(points, tets, floor):
     ids = np.arange(len(points))
     if not len(risky):
         return "source", ids
-    # Distinct corner triples across the three cell templates. Edge indices follow
-    # 01, 02, 03, 12, 13, 23. The determinant magnitude is common to all triples.
-    triples = ((0, 3, 5), (0, 1, 5), (0, 3, 4), (0, 4, 5), (1, 3, 5), (0, 1, 2), (2, 4, 5))
     best = None
     for axis, name in enumerate(("source", "x", "y", "z")):
         if axis == 0:
@@ -120,23 +213,25 @@ def _vertex_order(points, tets, floor):
             k = axis - 1
             order = np.lexsort((ids, points[:, (k + 2) % 3], points[:, (k + 1) % 3], points[:, k]))
         rank = np.argsort(order)
-        worst = 1.0
+        values = np.empty(len(risky))
         for start in range(0, len(risky), 20000):
+            check_cancelled(cancel)
             chunk = risky[start : start + 20000]
-            sorted_nodes = np.take_along_axis(chunk, np.argsort(rank[chunk], axis=1), axis=1)
-            xyz = points[sorted_nodes]
-            lengths = np.stack([np.linalg.norm(xyz[:, a] - xyz[:, b], axis=1) for a, b in edges], axis=1)
-            denominator = np.maximum.reduce(
-                [lengths[:, a] * lengths[:, b] * lengths[:, c] for a, b, c in triples]
-            )
-            determinant = np.abs(np.linalg.det(xyz[:, 1:] - xyz[:, :1]))
-            if np.any(denominator == 0):
-                raise ValueError("Degenerate source tetrahedron")
-            worst = min(worst, float(np.min(determinant / denominator)))
+            values[start:start + len(chunk)] = _child_corner_scores(points, chunk, rank)
+        worst = float(values.min())
         if worst >= floor:
+            check_cancelled(cancel)
             return name, order
         if best is None or worst > best[0]:
-            best = worst, name, order
+            best = worst, name, order, values
+    if repair_seconds > 0:
+        repaired = _repair_vertex_order(
+            points, tets, risky, best[2], best[3], floor,
+            deadline=time.monotonic() + repair_seconds, cancel=cancel,
+        )
+        if repaired is not None:
+            return best[1] + "+local-ranks", repaired
+    check_cancelled(cancel)
     return best[1], best[2]
 
 

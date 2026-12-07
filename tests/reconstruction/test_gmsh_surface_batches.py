@@ -182,7 +182,10 @@ def test_corrupted_current_is_not_silently_rebound(tmp_path):
 def test_export_is_a_new_immutable_snapshot_and_cannot_overwrite(tmp_path):
     work = tmp_path / "work"; work.mkdir()
     original, state = initial_state(work)
-    batches.atomic_json(work / "SESSION.json", {"source_policy": "representation_candidate"})
+    batches.atomic_json(work / "SESSION.json", dict(
+        source_policy="representation_candidate", source_sha256="a"*64,
+        initial_mesh_sha256=batches.digest(original), settings={},
+        producer_record={"history": []}, domain={"inventory": {"3": [1]}}))
     state["session_sha256"] = batches.digest(work / "SESSION.json")
     batches.atomic_json(work / "CURRENT.json", state)
     destination = tmp_path / "consumer"
@@ -190,6 +193,9 @@ def test_export_is_a_new_immutable_snapshot_and_cannot_overwrite(tmp_path):
     assert (destination / "surface.msh").read_bytes() == original.read_bytes()
     assert result["session"]["source_policy"] == "representation_candidate"
     assert result["full_mesh_accepted"] is False
+    producer = json.loads((destination / "producer-binding.json").read_text())
+    assert producer["source_policy"] == "representation_candidate"
+    assert producer["mesh_sha256"] == batches.digest(original)
     assert (destination / "surface.msh").stat().st_mode & 0o222 == 0
     with pytest.raises(FileExistsError):
         batches.export_checkpoint(work, destination)

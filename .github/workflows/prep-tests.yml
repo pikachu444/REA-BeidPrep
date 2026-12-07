@@ -432,6 +432,7 @@ jobs:
           REA_TEST_NETGEN_PYTHON="$RUNNER_TEMP/pyramid-netgen/bin/python" python -m pytest -q \
             tests/reconstruction/test_pyramid_free_provenance.py \
             tests/reconstruction/test_pyramid_free_stream.py \
+            tests/reconstruction/test_pyramid_free_order_repair.py \
             tests/reconstruction/test_pyramid_free_tolerance.py \
             tests/reconstruction/test_staged_netgen_research.py \
             tests/reconstruction/test_gmsh_surface_batches.py \
@@ -439,6 +440,9 @@ jobs:
             tests/reconstruction/test_repartition_unmeshed_circle.py \
             tests/reconstruction/test_physical_surface_chart.py \
             tests/reconstruction/test_gmsh_curve_order.py \
+            tests/reconstruction/test_gmsh_size_fields.py \
+            tests/reconstruction/test_gmsh_size_field_continuation.py \
+            tests/test_pyramid_free_archive_audit.py \
             tests/test_pyramid_free_application.py \
             tests/test_pyramid_free_stream_application.py \
             tests/test_mesh_adoption_resources.py \

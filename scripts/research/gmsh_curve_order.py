@@ -5,10 +5,15 @@ Usage::
     python scripts/research/gmsh_curve_order.py CAD INPUT_MSH PRODUCER_JSON NEW_DIR \
         --faces FACE_ID [FACE_ID ...] --seconds 120
 
-An optional ``--curve-plan`` accepts a source/input-bound local size plan from
-the narrow-curve research trials. Without it, the producer's six global surface
-settings are reused. The output ``surface.msh`` and ``producer-binding.json``
-can be passed directly to this CLI or ``gmsh_surface_batches.py init``.
+The producer's recorded size options and ``active_size_fields`` are restored on
+every invocation. An optional ``--curve-plan`` appends a source/input-bound
+recipe update; existing recipes are retained unless explicitly replaced by ID.
+The update JSON uses schema ``rea.gmsh-size-field-update.v1``, source_sha256,
+input_mesh_sha256, recipes and optional replace_ids. Recipes follow
+``gmsh_size_fields.py``. Legacy narrow-curve plans remain accepted and become
+named curve-distance recipes tied to their exact input JSON hash. The output
+``surface.msh`` and ``producer-binding.json`` can be passed directly to this CLI
+or ``gmsh_surface_batches.py init`` without resupplying the plan.
 
 This changes storage order only: owned node IDs, XYZ and parameters, original
 Line2 IDs/connectivity, source vertices and every unselected owned Tri3/UV are
@@ -262,9 +267,9 @@ def output_producer_record(producer, binding, report, report_sha256):
                  ordered_curves=report["curve_order"]["reordered_curves"],
                  background_fields=report["background_fields"], script_sha256=report["script_sha256"],
                  helper_sha256=report["helper_sha256"], report_sha256=report_sha256)
-    return dict(source_sha256=binding["source_sha256"], mesh_sha256=report["output_mesh_sha256"],
+    return _batches().carry_size_fields(dict(source_sha256=binding["source_sha256"], mesh_sha256=report["output_mesh_sha256"],
                 source_policy=binding["source_policy"], settings=dict(binding["settings"]),
-                producer_record=producer, history=[*history, entry], lineage=entry, full_mesh_accepted=False)
+                producer_record=producer, history=[*history, entry], lineage=entry, full_mesh_accepted=False), binding)
 
 
 def _size_plan(plan, binding, available_curves):
@@ -285,6 +290,32 @@ def _size_plan(plan, binding, available_curves):
         seen.add(curve)
         result.append(dict(curve=curve, limit_mm=float(size), sampling=min(4096, max(64, 2 * intervals)), growth=.3))
     return result
+
+
+def append_size_plan(plan, binding, domain, input_plan_sha256):
+    """Convert an exactly bound explicit update without dropping prior fields."""
+    batches = _batches()
+    fields = batches.size_fields_module()
+    if plan.get("schema") == "rea.gmsh-size-field-update.v1":
+        required = {"schema", "source_sha256", "input_mesh_sha256", "recipes"}
+        if set(plan) not in (required, required | {"replace_ids"}):
+            raise ValueError("Unsupported explicit size recipe update keys")
+        if (plan["source_sha256"] != binding["source_sha256"]
+                or plan["input_mesh_sha256"] != binding["initial_mesh_sha256"]):
+            raise ValueError("The size recipe update does not bind this exact CAD and input mesh")
+        recipes, replacements = plan["recipes"], plan.get("replace_ids", ())
+    else:
+        rows = _size_plan(plan, binding, set(domain["inventory"]["1"]))
+        recipes = [dict(id=f"curve-plan-{input_plan_sha256}-{row['curve']}",
+                        kind="curve_distance", curves=[row["curve"]], sampling=row["sampling"],
+                        minimum_size_mm=row["limit_mm"], growth=row["growth"]) for row in rows]
+        replacements = ()
+    options = {"Mesh.MeshSizeFactor": 1., **binding["settings"]}
+    updated = fields.make_plan(source_sha256=binding["source_sha256"], domain=domain,
+                              size_options={key: options[key] for key in fields.SIZE_OPTIONS},
+                              recipes=recipes, previous=batches.active_size_fields(binding),
+                              replace_ids=replacements)
+    return batches.carry_size_fields(binding, {"active_size_fields": updated})
 
 
 def _source_normal_observations(model, faces):
@@ -386,33 +417,25 @@ def main(argv=None):
         original_elements = _preserved_elements(gmsh.model, faces)
         if any(before["faces"][str(face)]["elements"] for face in faces):
             raise ValueError("Only empty selected faces may be resumed")
-        curves = sorted({abs(int(curve)) for face in faces for dim, curve in gmsh.model.getBoundary(
-            [(2, face)], combined=False, oriented=True) if dim == 1})
-        curve_order = reorder_curve_nodes(gmsh.model, curves, check=check)
-        if batches.fingerprints(gmsh.model) != before:
-            raise ValueError("Storage reordering changed the original logical mesh")
-        fields = _size_plan(plan, binding, set(domain["inventory"]["1"])) if plan is not None else []
-        field_tags = []
-        for item in fields:
-            distance = gmsh.model.mesh.field.add("Distance")
-            gmsh.model.mesh.field.setNumbers(distance, "CurvesList", [item["curve"]])
-            gmsh.model.mesh.field.setNumber(distance, "Sampling", item["sampling"])
-            field = gmsh.model.mesh.field.add("MathEval")
-            gmsh.model.mesh.field.setString(field, "F", f"{item['limit_mm']:.17g}+{item['growth']:.17g}*F{distance}")
-            field_tags.append(field)
-        if field_tags:
-            field = gmsh.model.mesh.field.add("Min")
-            gmsh.model.mesh.field.setNumbers(field, "FieldsList", field_tags)
-            gmsh.model.mesh.field.setAsBackgroundMesh(field)
+        if plan is not None:
+            binding = append_size_plan(plan, binding, domain, plan_hash)
         options = {**binding["settings"], "Mesh.MaxRetries": 0, "Mesh.MeshOnlyVisible": 1,
                    "Mesh.MeshOnlyEmpty": 1, "Mesh.Renumber": 0, "Mesh.SaveAll": 1,
                    "Mesh.SaveParametric": 1, "Mesh.Binary": 1, "Mesh.MshFileVersion": 4.1}
         for name, value in options.items():
             gmsh.option.setNumber(name, value)
+        field_replay = batches.restore_meshing_settings(gmsh, binding, source, check=check)
+        curves = sorted({abs(int(curve)) for face in faces for dim, curve in gmsh.model.getBoundary(
+            [(2, face)], combined=False, oriented=True) if dim == 1})
+        curve_order = reorder_curve_nodes(gmsh.model, curves, check=check)
+        if batches.fingerprints(gmsh.model) != before:
+            raise ValueError("Storage reordering changed the original logical mesh")
+        active_plan = batches.active_size_fields(binding)
+        fields = active_plan["recipes"] if active_plan is not None else []
         gmsh.model.setVisibility(gmsh.model.getEntities(), 0, recursive=False)
         gmsh.model.setVisibility([(2, face) for face in faces], 1, recursive=False)
         save("native_surface_generation", curve_order=curve_order, effective_options=options,
-             background_fields=fields, gmsh_version=gmsh.__version__,
+             background_fields=fields, size_field_replay=field_replay, gmsh_version=gmsh.__version__,
              logical_and_tagged_mesh_unchanged_by_ordering=True)
         gmsh.model.mesh.generate(2)
         check()

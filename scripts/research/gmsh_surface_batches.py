@@ -10,6 +10,10 @@ See https://gmsh.info/doc/texinfo/#Mesh-options .
 new immutable consumer snapshot. Only two owned MSH slots are retained: the
 current and preceding commit. Never consume those rotating slots as immutable
 inputs; use export. Initial inputs and exported snapshots are never overwritten.
+Export includes a directly reusable ``producer-binding.json``. Explicit
+``active_size_fields`` recipes travel with every checkpoint and are reinstalled
+after the recorded size options on each fresh native invocation. An MSH alone
+does not retain these fields.
 
 An interrupted slot write cannot invalidate the current committed checkpoint.
 The previous slot may be replaced before the final pointer commit. JSON/log
@@ -20,7 +24,9 @@ from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager
+from copy import deepcopy
 from hashlib import file_digest, sha256
+import importlib.util
 import json
 import math
 import os
@@ -70,6 +76,75 @@ def load_json(path):
     return json.loads(Path(path).read_text())
 
 
+def size_fields_module():
+    path = Path(__file__).with_name("gmsh_size_fields.py")
+    spec = importlib.util.spec_from_file_location("rea_restart_size_fields", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def active_size_fields(record):
+    """Read an explicit plan, including a legacy wrapper's recorded producer.
+
+    This never guesses fields from old free-form history. A plan digest without
+    its plan is rejected: deleting an active field must not silently revert to
+    global sizes or to an older ancestor's fields.
+    """
+    current = record
+    for _ in range(128):
+        if not isinstance(current, dict):
+            # Older metadata may store a producer path/string, not an embedded
+            # JSON record. It contains no explicit plan that can be replayed.
+            return None
+        if "active_size_fields" in current:
+            plan = current["active_size_fields"]
+            if not isinstance(plan, dict):
+                raise ValueError("An active size field plan must be an explicit object")
+            digest_value = size_fields_module().plan_sha256(plan)
+            expected = current.get("active_size_fields_sha256")
+            if expected is not None and expected != digest_value:
+                raise ValueError("Active size field plan digest changed")
+            return deepcopy(plan)
+        if "active_size_fields_sha256" in current:
+            raise ValueError("Recorded active size field plan is missing")
+        if "producer_record" not in current:
+            return None
+        current = current["producer_record"]
+    raise ValueError("Producer ancestry exceeds the bounded size-plan lookup")
+
+
+def carry_size_fields(record, binding):
+    """Attach the exact active plan to a new consumer producer record."""
+    result = dict(record)
+    plan = active_size_fields(binding)
+    if plan is not None:
+        result["active_size_fields"] = plan
+        result["active_size_fields_sha256"] = size_fields_module().plan_sha256(plan)
+    return result
+
+
+def restore_meshing_settings(gmsh, binding, source, *, check=None):
+    """Restore scalar options first, then source/domain-bound native fields.
+
+    Older producers did not record MeshSizeFactor; their existing fresh-process
+    behavior was the native default 1. Explicit factors are always retained.
+    This function is used once on each freshly imported original CAD model.
+    """
+    fields = size_fields_module()
+    settings = {"Mesh.MeshSizeFactor": 1., **binding["settings"]}
+    plan = active_size_fields(binding)
+    if plan is not None:
+        fields.validate_plan(plan, source_sha256=digest(source),
+                             domain=domain_record(gmsh.model),
+                             size_options={key: settings[key] for key in fields.SIZE_OPTIONS})
+    for key, value in settings.items():
+        gmsh.option.setNumber(key, value)
+    if plan is None:
+        return None
+    return fields.install_plan(gmsh, plan, source_path=source, check=check)
+
+
 @contextmanager
 def work_lock(work):
     """Exclusive POSIX ownership, released by the OS even after SIGKILL."""
@@ -101,24 +176,27 @@ def normalize_record(record, source, mesh):
             recorded_mesh = matches[0]
     if recorded_mesh != mesh_hash:
         raise ValueError("Producer record does not bind these exact input MSH bytes")
-    settings = record.get("settings", record.get("options", {}))
-    settings = {key: settings[key] for key in SETTING_KEYS}
+    recorded_settings = record.get("settings", record.get("options", {}))
+    settings = {key: recorded_settings[key] for key in SETTING_KEYS}
+    if "Mesh.MeshSizeFactor" in recorded_settings:
+        settings["Mesh.MeshSizeFactor"] = recorded_settings["Mesh.MeshSizeFactor"]
     if any(isinstance(v, bool) or not isinstance(v, (float, int))
            or not math.isfinite(v) for v in settings.values()):
         raise ValueError("Meshing settings must be finite numbers")
     if (settings["Mesh.MeshSizeMax"] <= 0 or settings["Mesh.MeshSizeMin"] < 0
             or settings["Mesh.MeshSizeMin"] > settings["Mesh.MeshSizeMax"]
-            or settings["Mesh.MeshSizeFromCurvature"] < 0):
+            or settings["Mesh.MeshSizeFromCurvature"] < 0
+            or settings.get("Mesh.MeshSizeFactor", 1.) <= 0):
         raise ValueError("Invalid recorded mesh size settings")
     policy = record.get("source_policy")
     if policy is None and record.get("cad_geometry_modified") is False:
         policy = "original_geometry"
     if policy not in {"original_geometry", "representation_candidate", "explicit_geometry_candidate"}:
         raise ValueError("An explicit original/candidate geometry policy is required")
-    return dict(source_sha256=source_hash, initial_mesh_sha256=mesh_hash,
+    return carry_size_fields(dict(source_sha256=source_hash, initial_mesh_sha256=mesh_hash,
                 settings=settings, source_policy=policy,
                 producer_record_sha256=sha256(encoded(record)).hexdigest(),
-                producer_inventory=record.get("cad_inventory"))
+                producer_inventory=record.get("cad_inventory")), record)
 
 
 def validate_surface_overrides(value):
@@ -390,10 +468,25 @@ def export_checkpoint(work, destination):
     source = resolve_current(work, state)
     destination.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(source, destination / "surface.msh")
+    with (destination / "surface.msh").open("rb") as stream:
+        os.fsync(stream.fileno())
     session = load_json(work / "SESSION.json")
     exported = dict(session=session, state=state, mesh_sha256=digest(destination / "surface.msh"),
                     producer_work=str(work.resolve()), partial_surface=True, full_mesh_accepted=False)
     atomic_json(destination / "checkpoint.json", exported)
+    prior = session["producer_record"]
+    history = prior.get("history", [])
+    if not isinstance(history, list):
+        raise ValueError("Producer history must be a JSON list")
+    entry = dict(operation="immutable staged surface export", generation=state["generation"],
+                 input_mesh_sha256=session["initial_mesh_sha256"],
+                 session_sha256=state["session_sha256"], mesh_sha256=exported["mesh_sha256"])
+    producer = carry_size_fields(dict(source_sha256=session["source_sha256"],
+                    mesh_sha256=exported["mesh_sha256"], settings=dict(session["settings"]),
+                    source_policy=session["source_policy"], cad_inventory=session["domain"]["inventory"],
+                    producer_record=prior, history=[*history, entry], lineage=entry,
+                    full_mesh_accepted=False), session)
+    atomic_json(destination / "producer-binding.json", producer)
     for path in destination.iterdir():
         path.chmod(0o444)
     return exported
@@ -511,6 +604,7 @@ def run_locked(args, work):
         if args.mode == "init" and args.surface_settings:
             session["settings"] = effective_surface_settings(session["producer_settings"],
                 session["requested_surface_overrides"], input_triangles=sum(row["elements"] for row in before["faces"].values()))
+        field_replay = restore_meshing_settings(gmsh, session, source)
         completion = native_face_completion(gmsh.model, [int(tag) for tag in before["faces"]])
         if args.mode == "init":
             session["baseline"] = dict(vertices=before["vertices"], curves=before["curves"])
@@ -574,6 +668,7 @@ def run_locked(args, work):
             record = dict(schema=SCHEMA, source_sha256=session["source_sha256"], domain_sha256=session["domain_sha256"],
                           script_sha256=script_hash,
                           settings=session["settings"], source_policy=session["source_policy"], fingerprints=after,
+                          size_field_replay=field_replay,
                           selected_faces=selected, completed_faces=completed, seconds=time.monotonic()-batch_started,
                           selected_face_completion=selected_completion,
                           original_0d_1d_preserved=True, unselected_owned_oriented_triangles_preserved=True,
@@ -591,6 +686,7 @@ def run_locked(args, work):
         atomic_json(work / "ACTIVE.json", dict(pid=None, stage="batch_invocation_complete", generation=state["generation"],
                     checkpoint=str(work / "CURRENT.json"), remaining_faces=remaining, seconds=time.monotonic()-started,
                     source_policy=session["source_policy"], full_mesh_accepted=False,
+                    size_field_replay=field_replay,
                     next_step="Resume missing faces; audit whole skin before volume meshing"))
     finally:
         gmsh.finalize()
