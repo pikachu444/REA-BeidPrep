@@ -1,0 +1,277 @@
+{
+  "schema": "rea-interruption-recovery-state-v1",
+  "recorded_at": "2026-12-07T17:56:00+09:00",
+  "observed_environment_status": "offline",
+  "source_of_status": "Explicit environment status plus exec-server transport failure, recovery timeout and502. Root cause is not established.",
+  "base_main_commit": "48da6c2be9e041f8bf97ff96326d9e0e36e94aa0",
+  "base_tree": "048c43de0d67853f236734d4fc2d3343d98f878c",
+  "executed_product_PR": 21,
+  "executed_product_head": "b849d75cca0b962da5a80cd09127c917ce541db0",
+  "verified_product_CI": {
+    "run_id": 47778715383,
+    "jobs_passed": 12
+  },
+  "latest_durable_evidence_index": "cad-incremental9-storage.json",
+  "recovery_owner": "assistant",
+  "user_manual_recovery_required": false,
+  "safeguards": {
+    "native_worker_seconds_max": 240,
+    "address_space_MiB_max": 3072,
+    "threads": 1,
+    "inherited_earlier_limits_preserved": true,
+    "atomic_checkpoints": true,
+    "completed_mesh_audit_resume_in_main": true,
+    "service_availability_guarantee": false,
+    "last_observed_free_disk_MiB_approx": 387,
+    "disk_observation_is_not_a_diagnosis_of_disconnection": true
+  },
+  "root_directory": "/workspace/scratch/a89b47e29747",
+  "complete_model": {
+    "name": "Tire",
+    "tet_seed_count": 875503,
+    "mixed_cell_count": 8755030,
+    "full_saved_mesh_audit": true,
+    "independent_product_reopen": true,
+    "original_CAD_unchanged": true,
+    "linear_boundary_approximation_changed": true,
+    "evidence_index": "cad-incremental5-storage.json",
+    "large_GUI_and_solver_not_run": true
+  },
+  "after_checkpoint9_local_only": {
+    "s9": {
+      "last_full_audit_confirmed": "v12",
+      "deficient": 96,
+      "minSJ": 0.005065980079,
+      "minSICN": 0.016211136384,
+      "seed_sha256": "c528ab202b5032f753255262030ed7c475d9b3c6bc00ffd3203776f21df649ee",
+      "best_record": "s9-repair-next/BEST.json",
+      "v13": {
+        "generation_exit_code": 0,
+        "deficient": 96,
+        "minSJ": 0.006332473702,
+        "minSICN": 0.020263916742,
+        "seed_sha256": "3cfea37dc972b1e4bb77fcc2f9b7142290aac4402ebb852b4b2893d417767294",
+        "audit_session_id": 35343,
+        "audit_result_not_collected": true,
+        "seed": "s9-repair-next/joint-analytic-v13/seed.msh",
+        "audit_report": "s9-repair-next/joint-analytic-v13-audit/report.json"
+      },
+      "pending_manifests": [
+        {
+          "path": "s9-repair-next/s9-analytic-archive-inputs-2.json",
+          "sha256": "37ea2171a054822e99721fac5fce2554ee22d217605a83a131ecb652172751a2",
+          "file_count": 40,
+          "bytes": 3979094,
+          "covered_through": "audited v9 fixed-skin continuation:98 deficient tetrahedra"
+        }
+      ],
+      "v14_not_written_or_executed": true,
+      "all_original_quality_and_CAD_gates_unchanged": true,
+      "tetrahedra": 17339,
+      "not_yet_manifested": [
+        "v11",
+        "v12",
+        "v13"
+      ],
+      "seed": "s9-repair-next/joint-analytic-v12/seed.msh",
+      "full_audit": "s9-repair-next/joint-analytic-v12-audit/report.json",
+      "reference_seed": {
+        "path": "native-surface-recovery-work/s9-best-parameterized/seed.msh",
+        "sha256": "9e16a0890f6f302d9743c0476d4337b450ee3fc0fe243ab6804330965d07195f",
+        "deficient_tetrahedra": 174,
+        "h_mm": 25.17657130801904
+      }
+    },
+    "mount": {
+      "preserved_checkpoint9_candidate": {
+        "triangles": 1578368,
+        "deficient_facets": 31,
+        "opposite_normals": 2
+      },
+      "new_candidate": {
+        "cad": "mount-cad-consistency-work/vertex266-split-topology-v7/candidate.brep",
+        "cad_sha256": "3e0b99d9dba9514af12a461d237cc7ff0c6957dc5bf3ac7a52f17ee0b1d69159",
+        "mesh": "mount-cad-consistency-work/vertex266-split-surface-v1/surface.msh",
+        "mesh_sha256": "ab70c5eaf2bec3eb601a7f02acdad2ab13bcec8988033e3f1c2325af4c6383a9",
+        "triangles": 1578392,
+        "nodes": 789160,
+        "deficient_facets": 34,
+        "whole_opposite_normals": 0,
+        "open_or_winding_edges": 0,
+        "changed_triangle_count": 13154,
+        "exact_pair_checks": 84941,
+        "changed_patch_intersections": 0
+      },
+      "whole_audit": "mount-cad-consistency-work/vertex266-split-whole-audit/report.json",
+      "exact_patch_audit": "mount-cad-consistency-work/vertex266-split-exact-patch-audit/report.json",
+      "ownership_audit": "mount-cad-consistency-work/vertex266-split-ownership-audit",
+      "ownership_audit_start_or_completion_unknown": true,
+      "incremental_sample_max_mm": 0.0215483523,
+      "incremental_screen_mm": 0.025,
+      "cumulative_original_STEP_sample_max_mm": 0.0339352475,
+      "original_STEP_absolute_025_screen_passed": false,
+      "cumulative_max_equal_to_previous_candidate_baseline": true,
+      "valid_single_solid_after_save_reopen": true,
+      "vertices_split_2250_to_2251": true,
+      "executed_transfer_script": "mount-cad-consistency-work/topology-code/remesh_split_topology.py",
+      "unexecuted_followup_script": "mount-cad-consistency-work/topology-code/remesh_split_topology_v2.py",
+      "new_candidate_not_a_replacement_for_quality31": true,
+      "full_mesh_accepted": false
+    },
+    "dust": {
+      "canonical_delta_sha256": "f36e2452ea0235e28ed3f054cc2c0eac949a73d0073848ed21326c3bbaf00e38",
+      "canonical_partial": {
+        "tet_count": 2843487,
+        "deficient": 187774,
+        "nonmanifold": 0,
+        "internal_winding_errors": 0,
+        "numerical_zero": 1,
+        "numerical_negative": 1
+      },
+      "replay": {
+        "mesh": "industrial-repair-next/dust-planar-peel-native-replay/partial-seed.msh",
+        "sha256": "2b05e4bd146a90a066bb091cdb074fc0127e67d87efda206ea58a5e0faa56993",
+        "bytes": 172635393,
+        "fresh_CAD_reopen_passed": true
+      },
+      "exact_sign_diagnostic": {
+        "report": "industrial-repair-next/dust-planar-peel-nonpositive-exact/report.json",
+        "sha256": "6b9c0641e1467d90bb6787e3d9bb1dfe70b83f1ecbf52abf836e9fa01bc3d05c",
+        "determinants": [
+          2.3467363327918538e-20,
+          3.979186376251092e-31
+        ],
+        "quality_failures_are_not_promoted_to_pass": true
+      },
+      "rejected_optimizer": {
+        "mesh": "industrial-repair-next/dust-planar-peel-native-opt010/seed.msh",
+        "sha256": "884511ac3577a927963a28feda7c0de59345e2445b5faf77b16a3db08bb67f9d",
+        "tet_count": 2788192,
+        "deficient": 172109,
+        "nonmanifold": 38,
+        "internal_winding_errors": 42,
+        "duplicate_tetrahedra": 19,
+        "adopted": false,
+        "duplicate_groups": 19,
+        "duplicate_extra_cells": 19,
+        "copies_in_duplicate_groups": 38
+      },
+      "topology_diagnostic": {
+        "report": "industrial-repair-next/dust-opt010-topology-defects/report.json",
+        "patches": "industrial-repair-next/dust-opt010-topology-defects/defect-patches.npz",
+        "patches_sha256": "7071f8aaf9e0f19323c2d4d22f1f6629c118df97c74f1ffbb13d184a0b6c2aa7",
+        "incident_tets": 119,
+        "boundary_nodes": 140,
+        "boundary_node_movement": 0,
+        "old_patch_cells": 768,
+        "new_patch_cells": 740,
+        "simple_duplicate_deletion_is_insufficient": true
+      },
+      "pending_manifests": [
+        {
+          "path": "industrial-repair-next/dust-planar-peel-reload-archive-inputs.json",
+          "sha256": "99ba0dbf767c6577c08d739f25cacb2626895e7113384531142ff2fae388f026",
+          "file_count": 5,
+          "bytes": 543877
+        },
+        {
+          "path": "industrial-repair-next/dust-netgen-fixed-boundary-archive-inputs.json",
+          "sha256": "1c27c779e1117f08509c74e56ef23ac59b0d28d510d2aad8fbac06b6ee6b83bb",
+          "file_count": 30,
+          "bytes": 18352103
+        }
+      ],
+      "netgen_no_accepted_volume": true,
+      "netgen_65_fields_are_not_equivalent_to_Gmsh": true,
+      "planned_local_interface_rollback_not_executed": true,
+      "all_native_sessions_collected": true,
+      "canonical_delta_evidence_index": "cad-incremental9-storage.json",
+      "canonical_delta_durably_preserved": true
+    },
+    "brush": {
+      "candidate_CAD": "brush-tolerance-repair-work/seven-edge-tubes-v3/candidate.brep",
+      "candidate_sha256": "b2abb2ddc30118613ba41f48bf69996ed5c6f7bc59fbd400f3a4b699cd3a340f",
+      "actual_saved_faces": 1772,
+      "total_faces": 1900,
+      "work": "brush-tolerance-repair-work/seven-edge-surface-batches",
+      "deferred_face_ranges": [
+        [
+          129,
+          160
+        ],
+        [
+          449,
+          480
+        ],
+        [
+          1057,
+          1088
+        ],
+        [
+          1761,
+          1792
+        ]
+      ],
+      "completed_queue_reports": [
+        "surface-queue-01",
+        "surface-queue-02",
+        "surface-queue-03",
+        "surface-queue-04"
+      ],
+      "diagnosed_curve_additions": {
+        "reports": [
+          "curve-changes-129/report.json",
+          "curve-changes-449/report.json",
+          "curve-changes-1057/report.json"
+        ],
+        "all_old_owned_XYZ_and_parameters_retained_as_sets": true,
+        "native_node_IDs_not_adopted": true
+      },
+      "last_probe": {
+        "path": "brush-tolerance-repair-work/curve-changes-1761/report.json",
+        "session_id": 20049,
+        "result_not_collected": false,
+        "exit_code": 0,
+        "exit_collected_at": "2026-12-07T17:57:54+09:00",
+        "report_contents_not_yet_read": true
+      },
+      "latest_partial_export": "brush-tolerance-repair-work/surface1772-export",
+      "latest_partial_export_start_or_completion_unknown": true,
+      "next_action": "Read CURRENT and saved hashes; collect last probe, export1772 checkpoint if needed. Insert only additional true-CAD parameters while preserving every existing node ID/XYZ/parameter, clear all incident faces and regenerate in bounded batches. Do not relax the0D/1D preservation guard.",
+      "full_mesh_accepted": false,
+      "unpublished_repository_files": [
+        "scripts/research/cut_cad_edge_tubes.py",
+        "tests/reconstruction/test_cad_edge_tubes.py"
+      ],
+      "local_native_tests": {
+        "passed": 3,
+        "seconds": 6.39,
+        "logs": [
+          "cad-edge-tubes-tests.log",
+          "cad-edge-tubes-tests.xml",
+          "cad-edge-tubes-tests-usage.json"
+        ],
+        "raw_test_evidence_not_yet_durable": true
+      },
+      "independent_code_review_not_completed": true,
+      "recoverable_private_predecessor_in_checkpoint9": "sets/root-local:cut_source_edge_tubes_v3.py and actual Brush runs; public refactor and new tests are not asserted to be in that archive"
+    }
+  },
+  "recovery_order": [
+    "Try the existing execution environment; do not ask the user to create a new session or transfer recovery files.",
+    "If accessible, verify the new source/mesh hashes and collect exited audit results before changing files.",
+    "Freeze completed local-only artifacts into checkpoint10; validate every archived SHA and independently verify persistence before reclaiming raw files.",
+    "If the old workspace is unavailable, restore checkpoint9 and its dependency chain through checkpoint8..5; preserve exact originals and distinguish regenerated evidence.",
+    "Continue Brush incident-face refinement, S9 constrained optimization, Mount remaining34 facets and Dust invalid-optimizer patch rollback, with all original admission gates.",
+    "Review and publish new repository code only with matching source and test evidence; code written after PR21 is not yet merged.",
+    "Do not mark a partial mesh, a changed-CAD candidate or a sampled-distance screen as an original-CAD whole-model pass."
+  ],
+  "remaining_project_scope": [
+    "S9/Dust/Mount/Brush full quality and full mixed mesh acceptance",
+    "automatic product/GUI pipeline integration",
+    "large model GUI and solver validation",
+    "Windows deployment",
+    "separate pure Hex and complex CAD midsurface tasks"
+  ],
+  "followup_observation": "After the17:56 snapshot the retained Brush probe process exit0 was collected. File access still fails with502; no new native worker started."
+}
