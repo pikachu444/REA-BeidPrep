@@ -1,0 +1,20 @@
+{
+  "archive": "REA_large_mesh_validation_20261207.tar.gz",
+  "sha256": "28d56c542bc0d3816456952f13c8071a4b7e4036e9f28640e615146171880af3",
+  "size": 358231415,
+  "manifest": "large-mesh-validation-manifest.json",
+  "manifest_sha256": "3ad396c923223666606688ff4e341f4d4b39412cb63813f41fb763aa97c6451a",
+  "file_count": 56,
+  "expanded_bytes": 1628877025,
+  "unique_bytes": 955511662,
+  "verified_all_files": true,
+  "elapsed_seconds": 17.727506556000662,
+  "library_file_id": "libfile_fde3_f-2a3fc0728b248191848c0b99f0b72b51_a55d9dfdc8088191b0af2ce7a63d18f8",
+  "library_version": 0,
+  "repository_commit": "823a8cc45885678c0d986f0f430823afc850ab92",
+  "repository_tree": "8d36a900bf0bd4521082432fbcb550fee2f17aaf",
+  "scope": {
+    "dlr": "Exact original selected solid, unchanged global maximum size; whole mixed mesh accepted",
+    "duct": "Explicit 0.005 mm tolerance variant; ten boundary nodes moved; original CAD vertices unchanged; not counted as exact geometry"
+  }
+}

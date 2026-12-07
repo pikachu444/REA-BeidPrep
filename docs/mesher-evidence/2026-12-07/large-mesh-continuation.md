@@ -49,3 +49,7 @@ python -m caelab_prep.adapters.pyramid_free_worker unregularized-seed.msh output
 편집 가능한 native 문서는 프리뷰보다 추가 메모리가 필요하다. 7.56M 요소를 native 문서에 전부 적용하고 해석했다는 측정은 아니다. 실제 채택/Undo/Redo/프로젝트 재열기/Starter·Engine 실행은 2,040셀의 연결된 혼합 모델로 확인했고, Wedge의 독립 물리 시험과 지원 범위는 [별도 기록](../../research/wedge6-native-20261207/README.md)을 따른다. CalculiX 2.24의 1,270셀/자유 내부 387절점 인장·전단도 실제 계산했다.
 
 현재 묶음의 211회귀가 실제 Netgen·수정 Wedge 물리·GUI·기존 structured 채택을 포함해 전부 통과했다. 변경마다 같은 검사를 반복한 수치를 합산하지 않았다. 원자료 복원은 작업자가 관리하며 사용자에게 압축파일 다운로드나 수동 복구를 요구하지 않는다.
+
+## 원본과 완료 결과 보관
+
+DLR과 덕트의 원본, 수리 전 초기 Tet, 완성 MSH, 실제 데스크톱 결과, 독립 진단을 56개 파일로 보존했다. 모든 파일을 저장 묶음에서 다시 읽어 SHA256을 확인했다. [복원 식별자와 파일 묶음 해시](large-mesh-storage.json)에 검증한 코드 커밋과 함께 기록했으며, 사용자가 압축 파일을 내려받아 관리할 필요는 없다.

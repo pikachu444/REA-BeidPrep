@@ -18,6 +18,21 @@ RAD 모델에는 **실제 Wedge 질량·응답을 검증한 별도 Linux DP 솔�
 
 설치 패키지 API는 `caelab_prep.application.pyramid_free.generate_pyramid_free_candidate`, `load_pyramid_free_candidate`, `write_calculix_include`이다. CLI도 설치 패키지에서 `python -m caelab_prep.adapters.pyramid_free_worker ...`로 실행할 수 있으며 아래 기존 scripts 경로도 유지한다.
 
+### 대형 메시와 명시적 경계 공차
+
+대형 결과는 예상 메모리에 따라 자동으로 나누어 저장하고 검사한다. `--storage-mode stream`으로 같은 경로를 명시할 수도 있다. 저장된 MSH의 모든 요소를 작은 묶음으로 읽어 native 품질을 검사하며, 전체 면 접속·CAD 소속·좌표와 체적도 검사한다. 화면에 외피만 보이더라도 체적 요소를 생략한 결과는 아니다. 새 생성 결과는 소유한 검사 프로세스가 확인한 배열을 전달하므로 같은 파일을 즉시 두 번 검사하지 않는다. 이후 저장 폴더를 다시 열 때는 원 CAD와 초기 Tet를 대조하고 전체 검사를 다시 수행한다.
+
+생성 창의 **경계 수리 공차(mm)** 기본값은 `0`이다. 양수를 명시하면 원 CAD 꼭짓점을 고정한 채 일부 경계 절점을 이동하는 별도 후보를 시도한다. 이동량뿐 아니라 변경한 점과 원 CAD 곡선·면 사이 거리, 변경 외피의 비인접 교차를 검사한다. 이 결과는 원형 정확 메시로 표시하지 않는다. 공차 이력은 초기 메시 자체에도 기록되므로 폴더를 옮기거나 그 초기 메시에서 재개해도 사라지지 않는다. 더 작은 공차가 필요하면 수리 전 초기 메시에서 다시 시작한다.
+
+```sh
+python -m caelab_prep.adapters.pyramid_free_worker previous-output/seed-stock.npz output-stream --reference-cad previous-output/source.step --storage-mode stream
+python -m caelab_prep.adapters.pyramid_free_worker previous-output/seed-input.msh output-tolerance --reference-cad previous-output/source.step --boundary-tolerance-mm 0.005
+```
+
+두 명령의 입력은 원 CAD와 출처가 연결된 완료 Tet여야 한다. 두 번째 명령의 0.005 mm는 별도 덕트 검증에서 사용한 값이며 모든 모델의 권장 공차를 뜻하지 않는다. 덕트에서는 경계 절점 10개가 최대 0.00239715 mm 이동한 후보로 7,558,560개 혼합 요소의 저장·전량 검사가 통과했고 실제 프로그램 재열기와 전체 외피 표시도 완료했다. 이 측정은 변경한 점의 CAD 거리와 기존 선형 외피에서 추가된 변화에 대한 것이며, 전체 곡면 CAD와 메시 사이의 최대 오차를 인증한 것은 아니다.
+
+DLR은 별도 공차 없이 원본 compound의 실제 단일 solid를 선택하고 좁은 면의 폭에 따라 국소 크기를 정해 2,760,660개 혼합 요소를 완성했다. 원본 파일에 있던 solid 밖의 겹치는 독립 면은 삭제하지 않고 선택 영역의 이력으로 남긴다. 사용자 최대 크기는 유지한다. [DLR·덕트의 실제 처리 시간, 메모리, 검증 범위](mesher-evidence/2026-12-07/large-mesh-continuation.md)를 참고한다.
+
 ### 일반 경계 수리와 Turbo1
 
 초기 Tet의 SICN과 코너 Jacobian을 함께 검사한다. 고정 표면 삼각형이 이미 품질 한계를 만들면 CAD 곡선의 첫 간격과 연결된 분할을 함께 바꾸고, 필요한 경우 같은 CAD 면에서 UV와 실제 평면 투영의 볼록성을 확인한 대각선만 교환한다. 내부 수리는 영향을 받는 모든 Tet를 함께 검사한다. 특정 모델명·면 번호를 조건으로 사용하지 않는다.
