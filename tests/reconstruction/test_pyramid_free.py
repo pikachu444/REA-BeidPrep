@@ -268,11 +268,12 @@ def test_quality_retry_keeps_the_better_complete_seed_with_one_shared_budget(tmp
     gmsh = pytest.importorskip("gmsh")
     script = Path(__file__).resolve().parents[2] / "scripts/reconstruction/pyramid_free_hybrid.py"
     run_seed = runpy.run_path(str(script))["fresh_netgen_seed"]
-    budgets, commands = [], []
+    budgets, commands, deadlines = [], [], []
 
     def worker(command, *, stdout, timeout, **kwargs):
         budgets.append(timeout)
         commands.append(command)
+        deadlines.append(float(kwargs['env']['REA_MESH_DEADLINE_MONOTONIC']))
         retry = "--repair-seed" in command
         if retry and outcome == "timeout":
             stdout.write(b"Generating retry mesh\n")
@@ -299,6 +300,7 @@ def test_quality_retry_keeps_the_better_complete_seed_with_one_shared_budget(tmp
                  boundary_tolerance_mm=boundary_tolerance)
         assert [a["sizing"] for a in report["seed_attempts"]] == ["stock", repair_policy]
         assert 0 < budgets[1] < budgets[0] <= 10
+        assert deadlines[1] == deadlines[0]
         assert commands[1][commands[1].index("--repair-seed") + 1] == str(tmp_path / "seed-stock.npz")
         assert "--defer-boundary-quality" not in commands[0]
         assert ("--defer-boundary-quality" in commands[1]) == (boundary_tolerance > 0 and repair_policy == "tangent")

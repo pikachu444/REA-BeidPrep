@@ -6,6 +6,11 @@ import json
 import os
 from pathlib import Path
 
+from ..reconstruction.worker_limits import arm_worker_limits
+
+if __name__ == "__main__":
+    arm_worker_limits()
+
 import gmsh
 import numpy as np
 
@@ -118,11 +123,7 @@ def inspect_package(folder, output, *, coordinates=False):
 
 
 def main():
-    limit = os.environ.get("REA_MESH_MEMORY_LIMIT_MIB")
-    if limit and os.name != "nt":
-        import resource
-        size = int(limit) * 1024**2
-        resource.setrlimit(resource.RLIMIT_AS, (size, size))
+    arm_worker_limits()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("output", type=Path)
