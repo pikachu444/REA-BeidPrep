@@ -1,0 +1,39 @@
+{
+  "sha256": "49ed873c9aed75841e943b18195fbc2eda96be776c60e2483e7f916ff00bd7c6",
+  "size": 37874019,
+  "manifest_sha256": "6342b937dbfa0c2be9b52cb1a9ad4fcd71c105419173e97097b7aec802e1fd7c",
+  "file_count": 11,
+  "expanded_bytes": 39118801,
+  "unique_bytes": 39118801,
+  "verified_all_files": true,
+  "elapsed_seconds": 1.3592065180018835,
+  "library_file_id": "libfile_fde3_f-9dce77963ef881918e432f7d791a644a_a55d9dfdc8088191b0af2ce7a63d18f8",
+  "library_version": 0,
+  "archive_filename": "REA_tire_metadata_correction_20261207.tar.gz",
+  "manifest_member": "MANIFEST.json",
+  "product_commit": "28221ca5d84c55322de339e884c3409d1a369d8c",
+  "product_tree": "38ea90a40089def75f5e09ac1e06b454875c65f0",
+  "prior_archive_dependency": {
+    "library_file_id": "libfile_fde3_f-2816189962988191be2c40c1387d2fd5_a55d9dfdc8088191b0af2ce7a63d18f8",
+    "archive_filename": "REA_CAD_incremental_checkpoint3_20261207.tar.gz",
+    "sha256": "70027d04975725b90dfbcd93017aafaf87dc4e5e44e5a40965ed334bc9679f04",
+    "manifest_sha256": "504b08b7d3bfcdac07ce18f32ff7a18f51bb814c30945be7a75742951669f052",
+    "scope": "Original Tire16 insertion/affine records being corrected, source provenance, and transitive CAD/earlier seed dependencies"
+  },
+  "scope": {
+    "tire": "Only cad_boundary_refinement.linear_boundary_approximation_modified is corrected from false to true. original_cad_geometry_modified remains false: the original CAD is unchanged. Every other NPZ array is exactly equal; the stored positive oriented complex and 16 quality failures were reverified. Original archives remain immutable."
+  },
+  "input_manifest_prefixes": [
+    {
+      "manifest_archive_path": "input-manifests/tire-metadata-correction-archive-inputs.json",
+      "files_prefix": "sets/tire-metadata-correction-archive-inputs/"
+    }
+  ],
+  "archive_manifest_scope_clarification": {
+    "field": "scope.tire",
+    "archived_text": "Only cad_boundary_refinement.linear_boundary_approximation_modified false-to-true is corrected. Source CAD unchanged remains false; all other NPZ arrays exactly equal, whole stored positive/oriented complex and16 quality failures reverified. Original archives remain immutable.",
+    "correct_interpretation": "Only cad_boundary_refinement.linear_boundary_approximation_modified is corrected from false to true. original_cad_geometry_modified remains false: the original CAD is unchanged. Every other NPZ array is exactly equal; the stored positive oriented complex and 16 quality failures were reverified. Original archives remain immutable.",
+    "archive_bytes_and_hashes_unchanged": true,
+    "numerical_evidence_changed": false
+  }
+}

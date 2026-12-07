@@ -1,0 +1,67 @@
+{
+  "schema": "rea_source_bound_metadata_correction_v1",
+  "stage": "complete",
+  "reason": "The insertion writer left an initial false bool despite two exact-CAD curve insertions changing the linear skin.",
+  "original_cad_geometry_modified": false,
+  "linear_boundary_approximation_modified": true,
+  "archived_files_changed": false,
+  "full_mesh_accepted": false,
+  "entries": [
+    {
+      "original_seed_path": "/workspace/scratch/a89b47e29747/tire-repair-next/curve-edge-insertion-1/seed.npz",
+      "original_seed_sha256": "7c3e216e297d3792e37667258b361123b5159bf1eb9942aaac5f1486b5b3db6e",
+      "original_report_path": "/workspace/scratch/a89b47e29747/tire-repair-next/curve-edge-insertion-1/report.json",
+      "original_report_sha256": "3de151bcb82a4b31618a8dbf80b5986a1a53e5f7d7a70fd8f758924e17e8cd72",
+      "only_changed_npz_field": "cad_boundary_refinement.linear_boundary_approximation_modified",
+      "old_value": false,
+      "new_value": true,
+      "all_other_npz_arrays_exactly_equal": true,
+      "source_cad_sha256": "9ba4ff39f3d087f7f6195f46a3e2ea9417c11e738d9dd9619d33844d66b6c427",
+      "whole_stored_quality_identical": true,
+      "complete_positive_oriented_complex_verified": true,
+      "measured_quality": {
+        "tetrahedra": 875503,
+        "points": 219192,
+        "minimum_sj": 0.019041405481414423,
+        "minimum_sicn": 0.07147517383533815,
+        "below_sj": 14,
+        "below_sicn": 9,
+        "below_union": 16,
+        "volume": 65095165.54284665
+      },
+      "new_seed_path": "/workspace/scratch/a89b47e29747/tire-repair-next/metadata-correction-16/insertion/seed.npz",
+      "new_seed_sha256": "50d603657a346ae5511ebaa5afca995361660789a22f05b8edbe289db2940b00",
+      "new_report_path": "/workspace/scratch/a89b47e29747/tire-repair-next/metadata-correction-16/insertion/report.json",
+      "new_report_sha256": "46b1b42520fa9ccd230cd3f3252fb95671099a41be78fefcc0b49a7b79294f32"
+    },
+    {
+      "original_seed_path": "/workspace/scratch/a89b47e29747/tire-repair-next/insertion-affine-interior/seed.npz",
+      "original_seed_sha256": "1631b613d25e8006c419fb212b84823d2e002b080761016173a41407154ad18b",
+      "original_report_path": "/workspace/scratch/a89b47e29747/tire-repair-next/insertion-affine-interior/report.json",
+      "original_report_sha256": "63cee6b6d1b87bcb61b0be555289ed9ec6654526179b0c6cafd51f4268f0b843",
+      "only_changed_npz_field": "cad_boundary_refinement.linear_boundary_approximation_modified",
+      "old_value": false,
+      "new_value": true,
+      "all_other_npz_arrays_exactly_equal": true,
+      "source_cad_sha256": "9ba4ff39f3d087f7f6195f46a3e2ea9417c11e738d9dd9619d33844d66b6c427",
+      "whole_stored_quality_identical": true,
+      "complete_positive_oriented_complex_verified": true,
+      "measured_quality": {
+        "tetrahedra": 875503,
+        "points": 219192,
+        "minimum_sj": 0.019409230800777603,
+        "minimum_sicn": 0.0671926287004433,
+        "below_sj": 14,
+        "below_sicn": 9,
+        "below_union": 16,
+        "volume": 65095165.54284665
+      },
+      "new_seed_path": "/workspace/scratch/a89b47e29747/tire-repair-next/metadata-correction-16/affine/seed.npz",
+      "new_seed_sha256": "4149f0385f158ccded18b1e117f7e89de05b4b04fe177b20883be70a4164c53a",
+      "new_report_path": "/workspace/scratch/a89b47e29747/tire-repair-next/metadata-correction-16/affine/report.json",
+      "new_report_sha256": "52aeb24d46a5170c54ebc8c7f79cc33ab2bed59288b1619e6cee3f3cfb6d1eb1"
+    }
+  ],
+  "seconds": 21.357180457998766,
+  "peak_rss_mib": 636.66015625
+}

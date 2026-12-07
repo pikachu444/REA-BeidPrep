@@ -1,0 +1,73 @@
+{
+  "sha256": "70027d04975725b90dfbcd93017aafaf87dc4e5e44e5a40965ed334bc9679f04",
+  "size": 420387083,
+  "manifest_sha256": "504b08b7d3bfcdac07ce18f32ff7a18f51bb814c30945be7a75742951669f052",
+  "file_count": 399,
+  "expanded_bytes": 682485572,
+  "unique_bytes": 680857256,
+  "verified_all_files": true,
+  "elapsed_seconds": 17.793235858996923,
+  "library_file_id": "libfile_fde3_f-2816189962988191be2c40c1387d2fd5_a55d9dfdc8088191b0af2ce7a63d18f8",
+  "library_version": 0,
+  "archive_filename": "REA_CAD_incremental_checkpoint3_20261207.tar.gz",
+  "manifest_member": "MANIFEST.json",
+  "repository": "https://github.com/pikachu444/REA-BeidPrep",
+  "product_commit": "28221ca5d84c55322de339e884c3409d1a369d8c",
+  "product_tree": "38ea90a40089def75f5e09ac1e06b454875c65f0",
+  "prior_archive_dependency": {
+    "library_file_id": "libfile_fde3_f-6c1fa8fc4a488191a3f85e06284418c6_a55d9dfdc8088191b0af2ce7a63d18f8",
+    "archive_filename": "REA_CAD_incremental_checkpoint2_20261207.tar.gz",
+    "sha256": "dbe5c359499f55c9eeabbe960f050ec97d60a2a87543e7d3b0308f1c66f4d2df",
+    "manifest_sha256": "108cd42dc8aa1ee2a48d2a1bd32f1811b50cfc91fadd37792aadb1ce4371cbbc",
+    "scope": "Tire66/S9 130, Dust original1D/544 faces, Mount1088/rebound CAD, and transitive original CAD dependencies"
+  },
+  "scope": {
+    "tire": "Original-CAD curve/volume joint station movement66-to31-to22-to19; fixed-boundary topology reaches18, exact curve-edge insertions2 points/8 Tet reaches16; immutable source/UV/whole-skin/complex/volume and final byte-array audits. Whole mesh not accepted.",
+    "s9": "Original-CAD constrained curve/face/volume relocation, fixed-boundary topology, bounded connected-component optimization reaches103 deficient. Original vertices and original174 station envelope retained. CAD volume error decreases; changed surface sampled distances also increase and are recorded. Whole mesh not accepted.",
+    "dust": "Original890-face full closed/oriented832550-Tri surface after two physical-metric charts,46 deficient facets. Local defect-distance sizing onface42 reaches832726Tri/32 deficient with176 added triangles. No Tet/mixed acceptance.",
+    "mount": "Repaired trim candidate completes1729 faces, with49 deficient facets and6 bad winding edges. Exact curve refinement and local neighbor splits close the oriented skin but leave84 deficient facets. Local plane sizing reduces to1394304Tri with84 deficiencies. Both different candidates, source/shape caveats and raw reproduction inputs are retained."
+  },
+  "input_manifest_prefixes": [
+    {
+      "manifest_archive_path": "input-manifests/tire-incremental-archive-inputs-3.json",
+      "files_prefix": "sets/tire-incremental-archive-inputs-3/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/tire-incremental-archive-inputs-4.json",
+      "files_prefix": "sets/tire-incremental-archive-inputs-4/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/tire-incremental-archive-inputs-5.json",
+      "files_prefix": "sets/tire-incremental-archive-inputs-5/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/s9-incremental-archive-inputs-20261207-cad111.json",
+      "files_prefix": "sets/s9-incremental-archive-inputs-20261207-cad111/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/s9-incremental-archive-inputs-20261207-cad103.json",
+      "files_prefix": "sets/s9-incremental-archive-inputs-20261207-cad103/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/dust-full-surface-archive-inputs.json",
+      "files_prefix": "sets/dust-full-surface-archive-inputs/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/dust-local-sizefield-archive-inputs.json",
+      "files_prefix": "sets/dust-local-sizefield-archive-inputs/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/root-cad-local-surface-inputs-20261207.json",
+      "files_prefix": "sets/root-cad-local-surface-inputs-20261207/"
+    }
+  ],
+  "restore": "The agent restores and verifies this archive and its transitive dependencies, checks CAD/settings/domain and resumes from completed states. No manual file recovery is requested from the user.",
+  "metadata_corrections": [
+    {
+      "record": "tire-linear-boundary-metadata-correction.json",
+      "storage": "tire-metadata-correction-storage.json",
+      "library_file_id": "libfile_fde3_f-9dce77963ef881918e432f7d791a644a_a55d9dfdc8088191b0af2ce7a63d18f8",
+      "scope": "Two Tire16 seed/reports inherited linear_boundary_approximation_modified=false. Correct value is true. All other arrays and whole quality are identical; original source CAD remains unchanged."
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "schema": "rea_periodic_curve_restart_regressions_v1",
+  "date": "2026-12-07",
+  "upstream": {
+    "url": "https://gmsh.info/src/gmsh-4.15.2-source.tgz",
+    "archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+    "archive_size": 18496049,
+    "files": [
+      {
+        "upstream_path": "gmsh-4.15.2-source/src/geo/GEdge.cpp",
+        "path": "GEdge.cpp",
+        "sha256": "fa6935859cd380cfb32716576c2484908a5354f51a895fbbdade1d2a5899427c"
+      },
+      {
+        "upstream_path": "gmsh-4.15.2-source/src/mesh/meshGFace.cpp",
+        "path": "meshGFace.cpp",
+        "sha256": "2e43546c141b89feb6a5349e911b00b2cf506a918f61764c3f568146b3da6e99"
+      }
+    ]
+  },
+  "source_files": {
+    "scripts/research/gmsh_curve_order.py": "0af59041eb2282aaddea134dfd338f68fbe98e770dc3815b5b6c1b1706e82560",
+    "tests/reconstruction/test_gmsh_curve_order.py": "a57c69f31aa10c21336ba920b47ee888cbe9cf8c82c1612f34e646800a3e22bf",
+    "scripts/research/gmsh_surface_batches.py": "5879009a496a74510e036c80b14227f718106b6eccc33258a7e1d4f5a3c5e22b"
+  },
+  "integrated_tests": {
+    "passed": 155,
+    "skipped": 0,
+    "seconds": 13.83,
+    "warning": "Installed anyio pytest plugin imports deprecated pytest CallSpec2; no test failed.",
+    "modules": [
+      "test_gmsh_curve_order.py",
+      "test_physical_surface_chart.py",
+      "test_repartition_unmeshed_circle.py",
+      "test_gmsh_surface_batches.py",
+      "test_gmsh_surface_batches_native.py",
+      "test_worker_limits.py",
+      "test_staged_netgen_research.py"
+    ],
+    "log_sha256": "14bf5c85253f57207bcf9b9d51fd1dff90082decb360f4cac39abe5ca9ab18cf"
+  },
+  "controlled_regression": {
+    "gmsh_version": "4.15.2",
+    "opposite_axis_cylinder_cases": 2,
+    "appended_owned_nodes": "periodic generation fails",
+    "lookup_cache_rebuild": "same failure",
+    "ascending_intrinsic_parameter_storage": "generation succeeds",
+    "original_0D_1D_ids_xyz_native_parameters_and_Line2_unchanged": true,
+    "reversed_Line2_direction_preserved": true,
+    "rollback_original_storage_verified": true,
+    "actual_saved_MSH_consumed_by_fresh_process": true,
+    "existing_volume_elements_rejected": true
+  },
+  "dust_actual_cli": {
+    "source_sha256": "560af6f6f59093afd661523c69440d6d23d5fa0b682a6cbd727bbd0a5d3273b5",
+    "input_mesh_sha256": "b1bb52d52dc9fe5b33400de0b39e2526bc8398f9e281996feaad954c2c9536f8",
+    "input_record_sha256": "7089d63887a335667245623a2cf04974db75718d1d42ecae4106acc79dd5e300",
+    "script_sha256": "45ba87267dea40afdc8e42e9fda35a16b9a3df489e21bb7c658e0ead6e1c1757",
+    "helper_sha256": "5879009a496a74510e036c80b14227f718106b6eccc33258a7e1d4f5a3c5e22b",
+    "output_mesh_sha256": "66bd74f69248431fe7b7f48e2a265b338e06e5db4d7a8be232435f25b463fa24",
+    "seconds": 15.008625526999822,
+    "curve_order": {
+      "curves": [
+        {
+          "curve": 525,
+          "owned_nodes": 0,
+          "incident_faces": [
+            60,
+            77
+          ],
+          "parameter_bounds": [
+            86.37393955918851,
+            86.41802574229894
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 537,
+          "owned_nodes": 27,
+          "incident_faces": [
+            60,
+            63
+          ],
+          "parameter_bounds": [
+            4.43346231829279,
+            82.10944234097218
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 554,
+          "owned_nodes": 14,
+          "incident_faces": [
+            63,
+            434
+          ],
+          "parameter_bounds": [
+            -1.775726084460608,
+            -0.20808712242528693
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 555,
+          "owned_nodes": 742,
+          "incident_faces": [
+            63,
+            436
+          ],
+          "parameter_bounds": [
+            0.20059796184979994,
+            77.9427226175021
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 556,
+          "owned_nodes": 11,
+          "incident_faces": [
+            63,
+            77
+          ],
+          "parameter_bounds": [
+            0.1135692613421026,
+            1.0
+          ],
+          "storage_reordered": true
+        },
+        {
+          "curve": 557,
+          "owned_nodes": 1,
+          "incident_faces": [
+            63,
+            77
+          ],
+          "parameter_bounds": [
+            1.3158903266339422e-05,
+            1.0
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 581,
+          "owned_nodes": 0,
+          "incident_faces": [
+            77,
+            439
+          ],
+          "parameter_bounds": [
+            0.2035214785944711,
+            0.24598702144320028
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 582,
+          "owned_nodes": 14,
+          "incident_faces": [
+            77,
+            440
+          ],
+          "parameter_bounds": [
+            -1.5663104959530463,
+            8.126851250435034e-15
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 597,
+          "owned_nodes": 20,
+          "incident_faces": [
+            80,
+            387
+          ],
+          "parameter_bounds": [
+            -4.873969261111082,
+            -2.7345089276623114
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 598,
+          "owned_nodes": 0,
+          "incident_faces": [
+            80,
+            384
+          ],
+          "parameter_bounds": [
+            6.2809868526515835,
+            6.283185307179586
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 630,
+          "owned_nodes": 4,
+          "incident_faces": [
+            87,
+            129
+          ],
+          "parameter_bounds": [
+            -114.4063035748328,
+            -108.75328497336196
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 790,
+          "owned_nodes": 18,
+          "incident_faces": [
+            124,
+            387
+          ],
+          "parameter_bounds": [
+            0.08892350456452926,
+            2.060871369072912
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 806,
+          "owned_nodes": 12,
+          "incident_faces": [
+            128,
+            129
+          ],
+          "parameter_bounds": [
+            0.0640639747526933,
+            0.134746889596856
+          ],
+          "storage_reordered": true
+        },
+        {
+          "curve": 807,
+          "owned_nodes": 2,
+          "incident_faces": [
+            128,
+            182
+          ],
+          "parameter_bounds": [
+            -5.99999999635675e-08,
+            0.000227687214725334
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 808,
+          "owned_nodes": 35,
+          "incident_faces": [
+            128,
+            172
+          ],
+          "parameter_bounds": [
+            0.0,
+            0.00374148795503342
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 809,
+          "owned_nodes": 136,
+          "incident_faces": [
+            129,
+            191
+          ],
+          "parameter_bounds": [
+            0.0,
+            0.0142614994005544
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 810,
+          "owned_nodes": 3,
+          "incident_faces": [
+            129,
+            181
+          ],
+          "parameter_bounds": [
+            -5.99999999958076e-08,
+            0.000414188415788283
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 811,
+          "owned_nodes": 77,
+          "incident_faces": [
+            129,
+            190
+          ],
+          "parameter_bounds": [
+            2.4689013332203e-05,
+            0.00815202931203558
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 812,
+          "owned_nodes": 3,
+          "incident_faces": [
+            129,
+            197
+          ],
+          "parameter_bounds": [
+            0.0,
+            0.000322327638673473
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 813,
+          "owned_nodes": 67,
+          "incident_faces": [
+            129,
+            204
+          ],
+          "parameter_bounds": [
+            0.0,
+            0.0071095829682998
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 814,
+          "owned_nodes": 2,
+          "incident_faces": [
+            129,
+            217
+          ],
+          "parameter_bounds": [
+            0.0,
+            0.00028166443406305
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 934,
+          "owned_nodes": 7,
+          "incident_faces": [
+            184,
+            383
+          ],
+          "parameter_bounds": [
+            4.71238898038469,
+            6.283185307179586
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 935,
+          "owned_nodes": 0,
+          "incident_faces": [
+            184,
+            384
+          ],
+          "parameter_bounds": [
+            0.0,
+            0.0021984545284710875
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 945,
+          "owned_nodes": 8,
+          "incident_faces": [
+            193,
+            383
+          ],
+          "parameter_bounds": [
+            4.71238898038469,
+            6.283185307179586
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 1211,
+          "owned_nodes": 159,
+          "incident_faces": [
+            383,
+            384
+          ],
+          "parameter_bounds": [
+            4.752214014727862,
+            6.28416403488284
+          ],
+          "storage_reordered": true
+        },
+        {
+          "curve": 1212,
+          "owned_nodes": 0,
+          "incident_faces": [
+            383
+          ],
+          "parameter_bounds": [
+            0.0,
+            1.004078706515341
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 1213,
+          "owned_nodes": 191,
+          "incident_faces": [
+            384,
+            387
+          ],
+          "parameter_bounds": [
+            4.752213923173809,
+            6.284164037251717
+          ],
+          "storage_reordered": true
+        },
+        {
+          "curve": 1217,
+          "owned_nodes": 5,
+          "incident_faces": [
+            387,
+            429
+          ],
+          "parameter_bounds": [
+            1.5707963267948966,
+            3.1027464408729655
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 1394,
+          "owned_nodes": 45,
+          "incident_faces": [
+            515,
+            529
+          ],
+          "parameter_bounds": [
+            0.1999999999999993,
+            4.999999999999999
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 1395,
+          "owned_nodes": 1,
+          "incident_faces": [
+            515,
+            533
+          ],
+          "parameter_bounds": [
+            -2.3171220071053133e-14,
+            0.12231612827842149
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 1396,
+          "owned_nodes": 13,
+          "incident_faces": [
+            515,
+            516
+          ],
+          "parameter_bounds": [
+            41.0,
+            45.8
+          ],
+          "storage_reordered": true
+        },
+        {
+          "curve": 1397,
+          "owned_nodes": 1,
+          "incident_faces": [
+            515,
+            527
+          ],
+          "parameter_bounds": [
+            5.6211930962682315,
+            5.743509224546677
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 1398,
+          "owned_nodes": 139,
+          "incident_faces": [
+            516,
+            536
+          ],
+          "parameter_bounds": [
+            0.06560367416870588,
+            14.706609952789085
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 1399,
+          "owned_nodes": 64,
+          "incident_faces": [
+            516,
+            537
+          ],
+          "parameter_bounds": [
+            -0.3780289113652528,
+            6.4265288614070695
+          ],
+          "storage_reordered": false
+        },
+        {
+          "curve": 1400,
+          "owned_nodes": 185,
+          "incident_faces": [
+            516,
+            530
+          ],
+          "parameter_bounds": [
+            -14.776256137217086,
+            4.687820375496533
+          ],
+          "storage_reordered": false
+        }
+      ],
+      "reordered_curves": [
+        556,
+        806,
+        1211,
+        1213,
+        1396
+      ],
+      "intrinsic_parameter_order": "ascending",
+      "original_ids_XYZ_parameters_and_Line2_preserved": true
+    },
+    "native_element_ID_restoration": {
+      "restored_original_element_tags": 997274,
+      "reassigned_generated_element_tags": 0
+    },
+    "source_normal_observations": [
+      {
+        "face": 63,
+        "triangles": 1136,
+        "minimum_normal_alignment": 0.9998410498913907,
+        "deficient_fixed_facets": 2,
+        "minimum_fixed_facet_bound": 0.01607877421873065
+      },
+      {
+        "face": 77,
+        "triangles": 29,
+        "minimum_normal_alignment": 0.9999855968847372,
+        "deficient_fixed_facets": 0,
+        "minimum_fixed_facet_bound": 0.14971879612469882
+      },
+      {
+        "face": 128,
+        "triangles": 68,
+        "minimum_normal_alignment": 0.9999999891707881,
+        "deficient_fixed_facets": 1,
+        "minimum_fixed_facet_bound": 0.06513493681198732
+      },
+      {
+        "face": 129,
+        "triangles": 494,
+        "minimum_normal_alignment": 0.999999135070043,
+        "deficient_fixed_facets": 0,
+        "minimum_fixed_facet_bound": 0.18573673763085635
+      },
+      {
+        "face": 383,
+        "triangles": 1181,
+        "minimum_normal_alignment": 0.9929934079140948,
+        "deficient_fixed_facets": 0,
+        "minimum_fixed_facet_bound": 0.14781610622322944
+      },
+      {
+        "face": 384,
+        "triangles": 368,
+        "minimum_normal_alignment": 0.999982699478162,
+        "deficient_fixed_facets": 0,
+        "minimum_fixed_facet_bound": 0.5175778496677779
+      },
+      {
+        "face": 387,
+        "triangles": 1434,
+        "minimum_normal_alignment": 0.9904652182042686,
+        "deficient_fixed_facets": 0,
+        "minimum_fixed_facet_bound": 0.14422865108515823
+      },
+      {
+        "face": 515,
+        "triangles": 64,
+        "minimum_normal_alignment": 0.9999999999999998,
+        "deficient_fixed_facets": 0,
+        "minimum_fixed_facet_bound": 0.48334213820013316
+      },
+      {
+        "face": 516,
+        "triangles": 627,
+        "minimum_normal_alignment": 0.9999999999999998,
+        "deficient_fixed_facets": 0,
+        "minimum_fixed_facet_bound": 0.19999999999999635
+      }
+    ],
+    "serialized_reopen_verified": true,
+    "unchanged_prescribed_owned_0D_1D": true,
+    "unchanged_unselected_owned_Tri_UV": true,
+    "full_mesh_accepted": false,
+    "execution_source_note": "The recorded executed script precedes the final standalone-helper existing-volume guard. The CLI already rejected volume elements through shared input fingerprints. The two guard lines do not affect this surface-only input. The final source hashes above are covered by all155 integrated tests, including standalone volume rejection."
+  },
+  "mount_same_storage_correction_with_bounded_source_curve_refinement": {
+    "source_policy": "representation_candidate",
+    "original_STEP_exact_accepted": false,
+    "subdivisions_per_existing_interval": 2,
+    "input_mesh_sha256": "e6b201e7af1ce1b9137d90f977bb2b8557afd3caf339f575536b9147caea0a1f",
+    "output_mesh_sha256": "fefac0177115a28e638db16a178695b2b6477997665e92b42691d94ee45e2c54",
+    "triangles": 1578142,
+    "cad_faces": 1729,
+    "unpaired_edges": 0,
+    "winding_mismatches": 0,
+    "deficient_facets": 55,
+    "generation_and_reopen_seconds": 17.23095295800158,
+    "global_inspection": {
+      "seconds": 11.879642111998692,
+      "max_rss_mib": 966.078125,
+      "inspector_sha256": "752cfbbc742b9c87ecb0f5e5745e4d190eb89776a776351f0dde1e6d1e45e8bf",
+      "mesh_sha256": "fefac0177115a28e638db16a178695b2b6477997665e92b42691d94ee45e2c54"
+    },
+    "changed_face_CAD_audit": {
+      "source_sha256": "35d09960f05ab62946d3da21ec63b05ee12da939dafeba522c62e0549ae948bb",
+      "mesh_sha256": "fefac0177115a28e638db16a178695b2b6477997665e92b42691d94ee45e2c54",
+      "full_mesh_accepted": false,
+      "faces": [
+        {
+          "face": 20,
+          "triangles": 12944,
+          "owned_nodes": 6301,
+          "owned_nodes_inside_trim": 6301,
+          "maximum_owned_CAD_residual_mm": 0.0,
+          "minimum_centroid_normal_alignment": 0.9802302635738024,
+          "nonpositive_normal_count": 0,
+          "all_normal_values_finite": true
+        },
+        {
+          "face": 25,
+          "triangles": 154,
+          "owned_nodes": 42,
+          "owned_nodes_inside_trim": 42,
+          "maximum_owned_CAD_residual_mm": 1.0395861869767154e-14,
+          "minimum_centroid_normal_alignment": -0.06833121038194057,
+          "nonpositive_normal_count": 1,
+          "all_normal_values_finite": true
+        },
+        {
+          "face": 28,
+          "triangles": 24,
+          "owned_nodes": 5,
+          "owned_nodes_inside_trim": 5,
+          "maximum_owned_CAD_residual_mm": 0.0,
+          "minimum_centroid_normal_alignment": 0.9496810469311465,
+          "nonpositive_normal_count": 0,
+          "all_normal_values_finite": true
+        },
+        {
+          "face": 37,
+          "triangles": 12,
+          "owned_nodes": 1,
+          "owned_nodes_inside_trim": 1,
+          "maximum_owned_CAD_residual_mm": 0.0,
+          "minimum_centroid_normal_alignment": -0.9996450327144658,
+          "nonpositive_normal_count": 1,
+          "all_normal_values_finite": true
+        }
+      ],
+      "seconds": 1.8868362499997602,
+      "max_rss_mib": 350.2265625
+    },
+    "full_mesh_accepted": false,
+    "source_normal_audit_passed": false,
+    "remaining_nonpositive_CAD_normal_triangles": 2,
+    "status": "Topologically closed oriented candidate; rejected for whole acceptance because faces25 and37 each retain one triangle opposing its source-CAD normal, in addition to55 deficient facets."
+  },
+  "scope": "Research restart CLI. Source CAD and original curve mesh data are unchanged by sorting; separately requested source-curve refinement changes the piecewise-linear boundary. No whole Tet/mixed mesh or GUI default success is inferred.",
+  "prior_completed_raw_storage": "cad-incremental3-storage.json",
+  "metadata_correction": "tire-linear-boundary-metadata-correction.json"
+}
