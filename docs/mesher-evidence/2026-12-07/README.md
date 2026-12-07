@@ -1,5 +1,7 @@
 # 원 CAD 경계와 Tet 연결 품질 개선 · 2026년 12월 7일
 
+**표면 생성 개선 후속.** 원호 과분할과 실제 길이 기반 CAD chart를 고쳐 Dust890면·Mount후보1,729면의 전체 표면을 저장했습니다. Tire/S9의 남은 품질 수리, 원CAD 근사 변화, 전체 체적 미완료 범위는 [최신 형상별 기록](cad-boundary-continuation.md)과 [실행 가능한 연구 도구](../../research/local-cad-surface-repair.md)를 따릅니다. [추가 보관본](cad-incremental2-storage.json) · [실제 native 회귀](local-cad-surface-regressions.json)
+
 **V6·M7에 이어 Turbo1·DLR이 원 CAD 경로에서 추가 통과했다.** 피라미드 없는 혼합 메시의 원형 합격은 실무 누적 **6/10종**, 별도 산업형 **5/9종**이다. 기존 성공 전체를 이번에 다시 계산한 수치는 아니다. 덕트 0.005 mm와 Turbo2 0.02 mm의 명시 공차 성공, 더 작은 전역 크기의 스크류는 원형·동일 크기 집계에 더하지 않는다. 기존 Cartesian/HXT 54/63은 다른 시험이다. [전체 메시·실제 데스크톱·솔버 범위](large-mesh-continuation.md) · [Turbo2 자동 공차 수리](turbo2-tolerance-continuation.md) · [남은 CAD와 부분 수리](cad-boundary-continuation.md)
 
 아래 V6·M7 절은 그 단계의 입력·설정·독립 검산을 유지한다. 최신 완료 코드와 원격 반영은 [현재 인계](../../../HANDOFF.md)를 따른다.
