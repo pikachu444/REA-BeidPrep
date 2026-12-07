@@ -258,8 +258,9 @@ def test_corner_only_seed_failure_triggers_retry_and_accepts_joint_improvement(t
 
 @pytest.mark.parametrize("outcome", ["improved", "worse", "timeout"])
 @pytest.mark.parametrize("repair_policy,offset", [("tangent", .001), ("cavity", .1)])
+@pytest.mark.parametrize("boundary_tolerance", [0., .02])
 def test_quality_retry_keeps_the_better_complete_seed_with_one_shared_budget(tmp_path, monkeypatch, outcome,
-                                                                            repair_policy, offset):
+                                                                            repair_policy, offset, boundary_tolerance):
     import runpy
     import subprocess
     from pathlib import Path
@@ -294,10 +295,13 @@ def test_quality_retry_keeps_the_better_complete_seed_with_one_shared_budget(tmp
         gmsh.option.setNumber("General.Terminal", 0)
         gmsh.model.add("seed")
         report = {}
-        run_seed(tmp_path / "source.step", tmp_path, 2, None, 10, report)
+        run_seed(tmp_path / "source.step", tmp_path, 2, None, 10, report,
+                 boundary_tolerance_mm=boundary_tolerance)
         assert [a["sizing"] for a in report["seed_attempts"]] == ["stock", repair_policy]
         assert 0 < budgets[1] < budgets[0] <= 10
         assert commands[1][commands[1].index("--repair-seed") + 1] == str(tmp_path / "seed-stock.npz")
+        assert "--defer-boundary-quality" not in commands[0]
+        assert ("--defer-boundary-quality" in commands[1]) == (boundary_tolerance > 0 and repair_policy == "tangent")
         if repair_policy == "cavity":
             assert commands[1][-2:] == ["--repair-kind", "cavity"]
         else:

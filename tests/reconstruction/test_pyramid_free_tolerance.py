@@ -106,3 +106,92 @@ def test_curve_mapping_accepts_connected_open_and_closed_incidence():
     assert np.array_equal(nodes, [0, 1, 2, 3]) and np.array_equal(ends, [0, 3])
     nodes, ends = adapter._curve_endpoints(np.array([[1, 2], [0, 1], [2, 0]]))
     assert np.array_equal(nodes, [0, 1, 2]) and len(ends) == 0
+
+
+def native_transaction(monkeypatch, *, fail_after_mutation=False, corrupt_readback=False,
+                       fail_parameter_option=False):
+    import sys
+    original = np.array([[10., 20., 30.], [40., 50., 60.]])
+    values = original.copy()
+    parameters = [[.25], [.75]]
+    calls = [0]
+    option = [1.]
+    option_failed = [False]
+
+    def get_node(tag):
+        index = tag//10-1
+        return values[index].copy(), np.array(parameters[index]), 1, 7
+
+    def set_node(tag, position, param):
+        index = tag//10-1
+        calls[0] += 1
+        values[index] = position
+        parameters[index] = list(param)
+        if calls[0] == 2:
+            if corrupt_readback:
+                values[index, 0] += 1e-6
+            if fail_after_mutation:
+                raise OSError('Native setter failed after its mutation')
+
+    def set_option(name, value):
+        option[0] = value
+        if fail_parameter_option and value == 0 and not option_failed[0]:
+            option_failed[0] = True
+            raise OSError('Native parameter option failed')
+
+    monkeypatch.setitem(sys.modules, 'gmsh', SimpleNamespace(option=SimpleNamespace(
+        getNumber=lambda name: option[0], setNumber=set_option)))
+    model = SimpleNamespace(mesh=SimpleNamespace(getNode=get_node, setNode=set_node))
+    return model, original, values, parameters, option
+
+
+def test_native_setter_failure_restores_even_the_point_that_mutated_before_raising(monkeypatch):
+    model, original, actual, parameters, option = native_transaction(monkeypatch, fail_after_mutation=True)
+    with pytest.raises(OSError, match='after its mutation'):
+        adapter._apply_accepted_coordinates(model, np.array([10, 20]), original+.01,
+                                            np.array([0, 1]), lambda: None)
+    assert np.array_equal(actual, original)
+    assert parameters == [[.25], [.75]] and option[0] == 1
+
+
+@pytest.mark.parametrize('stop_after,error', ((2, InterruptedError), (3, TimeoutError)))
+def test_cancellation_or_deadline_during_native_application_restores_every_point(monkeypatch, stop_after, error):
+    model, original, actual, parameters, option = native_transaction(monkeypatch)
+    calls = [0]
+
+    def check_time():
+        calls[0] += 1
+        if calls[0] == stop_after:
+            raise error('Owned operation stopped')
+
+    with pytest.raises(error, match='stopped'):
+        adapter._apply_accepted_coordinates(model, np.array([10, 20]), original+.01,
+                                            np.array([0, 1]), check_time)
+    assert np.array_equal(actual, original)
+    assert parameters == [[.25], [.75]] and option[0] == 1
+
+
+def test_native_readback_mismatch_discards_the_whole_update(monkeypatch):
+    model, original, actual, parameters, option = native_transaction(monkeypatch, corrupt_readback=True)
+    with pytest.raises(ValueError, match='did not preserve'):
+        adapter._apply_accepted_coordinates(model, np.array([10, 20]), original+.01,
+                                            np.array([0, 1]), lambda: None)
+    assert np.array_equal(actual, original)
+    assert parameters == [[.25], [.75]] and option[0] == 1
+
+
+def test_parameter_option_failure_also_rolls_back_coordinates_and_parameters(monkeypatch):
+    model, original, actual, parameters, option = native_transaction(monkeypatch, fail_parameter_option=True)
+    with pytest.raises(OSError, match='parameter option failed'):
+        adapter._apply_accepted_coordinates(model, np.array([10, 20]), original+.01,
+                                            np.array([0, 1]), lambda: None)
+    assert np.array_equal(actual, original)
+    assert parameters == [[.25], [.75]] and option[0] == 1
+
+
+def test_successful_native_application_updates_only_final_coordinates(monkeypatch):
+    model, original, actual, parameters, option = native_transaction(monkeypatch)
+    final = original+.01
+    adapter._apply_accepted_coordinates(model, np.array([10, 20]), final, np.array([0, 1]), lambda: None)
+    assert np.array_equal(actual, final)
+    assert parameters == [[], []] and option[0] == 0

@@ -60,7 +60,52 @@ def resume_record(path, source_hash, options):
         raise ValueError('The resume settings changed')
     if type(metadata['completed_step']) is not int or metadata['completed_step'] not in (2, 3, 4, 5, 6):
         raise ValueError('The saved native meshing stage is invalid')
+    retained_retry_plan(metadata)
     return metadata
+
+
+def retained_retry_plan(metadata):
+    """Keep a JSON sizing history without treating it as a new sizing action."""
+    if metadata is None or 'seed_retry_plan' not in metadata:
+        return None
+    plan = metadata['seed_retry_plan']
+    if not isinstance(plan, dict):
+        raise ValueError('The saved seed retry plan must be a finite JSON object')
+    try:
+        copied = json.loads(json.dumps(plan, allow_nan=False))
+    except (TypeError, ValueError) as error:
+        raise ValueError('The saved seed retry plan must be a finite JSON object') from error
+    binding = copied.get('source_binding', {})
+    if not isinstance(binding, dict) or binding.get('cad_sha256', metadata['source_sha256']) != metadata['source_sha256']:
+        raise ValueError('The saved seed retry plan refers to another original CAD')
+    for key in ('maximum_size', 'user_maximum_size', 'global_maxh'):
+        if key in copied and copied[key] != metadata['options']['maxh']:
+            raise ValueError('The saved seed retry plan global size changed')
+    if copied.get('cad_domain_selection', metadata['cad_domain_selection']) != metadata['cad_domain_selection']:
+        raise ValueError('The saved seed retry plan CAD entity map changed')
+    return copied
+
+
+def checkpoint_metadata(native_path, *, source_hash, step, options, domain, previous=None):
+    """Bind the new native bytes and carry the already-applied sizing history."""
+    if previous is not None:
+        if previous['source_sha256'] != source_hash:
+            raise ValueError('The checkpoint history refers to another original CAD')
+        old_options = {key:value for key, value in previous['options'].items() if key != 'blockfill'}
+        new_options = {key:value for key, value in options.items() if key != 'blockfill'}
+        if old_options != new_options:
+            raise ValueError('The checkpoint history settings changed')
+        if previous['cad_domain_selection'] != domain:
+            raise ValueError('The checkpoint history CAD entity map changed')
+    record = dict(source_sha256=source_hash, native_sha256=digest(native_path),
+                  completed_step=step, options=options, cad_domain_selection=domain)
+    plan = retained_retry_plan(previous)
+    if plan is not None:
+        record['seed_retry_plan'] = plan
+        # Also reject applying a valid old history to different new settings.
+        retained_retry_plan(record)
+    atomic_json(native_path.with_name(native_path.name+'.json'), record)
+    return record
 
 
 def remaining_steps(phase, completed):
@@ -128,6 +173,9 @@ def native_worker(args):
         SetNumThreads(1)
         SetMessageImportance(4)
         metadata = resume_record(args.resume, source_hash, options) if args.resume is not None else None
+        retry_plan = retained_retry_plan(metadata)
+        if retry_plan is not None:
+            report['seed_retry_plan'] = retry_plan
         last_step = metadata['completed_step'] if metadata is not None else 0
         steps = remaining_steps(args.phase, last_step)
         publish('reading_original_cad')
@@ -170,12 +218,10 @@ def native_worker(args):
             publish('saving_'+label, current_native_seconds=native_seconds)
             mesh.Save(str(pending))
             pending.replace(native_path)
-            metadata = dict(source_sha256=source_hash, native_sha256=digest(native_path),
-                            completed_step=step, options=options,
-                            cad_domain_selection=topology.solid_domain_selection)
-            atomic_json(native_path.with_name(native_path.name+'.json'), metadata)
+            metadata = checkpoint_metadata(native_path, source_hash=source_hash, step=step, options=options,
+                                           domain=topology.solid_domain_selection, previous=metadata)
             arrays, uv = read_netgen_mesh(mesh, topology)
-            _seed_metadata(arrays, topology, source_hash, netgen.__version__)
+            _seed_metadata(arrays, topology, source_hash, netgen.__version__, plan=retry_plan)
             arrays['completed_native_step'] = np.asarray(step)
             arrays['surface_uv'] = np.asarray(uv)
             seed_path = args.output/(label+'.npz')

@@ -141,6 +141,8 @@ jobs:
           tests/reconstruction/test_linear_skin_guard.py
           tests/reconstruction/test_tet_seed_smoothing.py
           tests/reconstruction/test_tet_tolerance_repair.py
+          tests/reconstruction/test_tet_face_repair.py
+          tests/reconstruction/test_tet_edge_ring_repair.py
           tests/test_solid_wedge_geometry.py
       - run: python -m pytest -q tests/test_structured_adoption.py -k mismatched_original
       - name: Surface input, process ownership and Tet10 geometry contracts
@@ -421,7 +423,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/pyramid-netgen"
           "$RUNNER_TEMP/pyramid-netgen/bin/python" -m pip install 'netgen-mesher==6.2.2608' 'numpy>=1.26' 'scipy>=1.12' pytest
           PYTHONPATH=src "$RUNNER_TEMP/pyramid-netgen/bin/python" -m pytest -q tests/reconstruction/test_tet_seed_repair.py tests/reconstruction/test_tet_topology_repair.py
-          PYTHONPATH=src "$RUNNER_TEMP/pyramid-netgen/bin/python" -m pytest -q tests/reconstruction/test_cad_solid_domain.py tests/reconstruction/test_cad_surface_width.py
+          PYTHONPATH=src "$RUNNER_TEMP/pyramid-netgen/bin/python" -m pytest -q tests/reconstruction/test_cad_solid_domain.py tests/reconstruction/test_cad_surface_width.py tests/reconstruction/test_pyramid_free_deferred_boundary.py
           REA_TEST_NETGEN_PYTHON="$RUNNER_TEMP/pyramid-netgen/bin/python" python -m pytest -q tests/reconstruction/test_pyramid_free.py tests/reconstruction/test_pyramid_free_skin_orientation.py
       - name: Source-bound large-mesh inspection, tolerance and atomic adoption
         run: |

@@ -143,3 +143,71 @@ def test_worker_allows_only_its_new_supervisor_log_and_live_status(tmp_path):
     (tmp_path/'surface.npz').write_bytes(b'completed checkpoint')
     with pytest.raises(ValueError, match='new empty output'):
         staged.require_fresh_output(tmp_path, native_worker=True)
+
+
+def test_applied_curve_plan_survives_two_source_bound_native_checkpoints(tmp_path):
+    source, native, options, record = checkpoint(tmp_path)
+    plan = dict(source_binding={'cad_sha256': staged.digest(source)}, global_maxh=10.,
+                cad_domain_selection={}, edge_size_bounds={'2': .4}, geometry_modified=False)
+    record['seed_retry_plan'] = plan
+    staged.atomic_json(native.with_name(native.name+'.json'), record)
+    for name, step in [('volume', 5), ('optimized', 6)]:
+        resumed = staged.resume_record(native, staged.digest(source), options)
+        native = tmp_path/(name+'.vol.gz')
+        native.write_bytes(('completed '+name).encode())
+        staged.checkpoint_metadata(native, source_hash=staged.digest(source), step=step,
+                                   options=options, domain={}, previous=resumed)
+        saved = staged.resume_record(native, staged.digest(source), options)
+        assert saved['seed_retry_plan'] == plan
+        assert saved['completed_step'] == step
+        assert saved['native_sha256'] == staged.digest(native)
+    # A caller cannot mutate the validated, retained history through an alias.
+    copied = staged.retained_retry_plan(saved)
+    copied['edge_size_bounds']['2'] = 100
+    assert saved['seed_retry_plan']['edge_size_bounds']['2'] == .4
+
+
+@pytest.mark.parametrize('plan, reason', [
+    ([], 'finite JSON object'),
+    ({'edge_size_bounds': {'2': float('nan')}}, 'finite JSON object'),
+    ({'source_binding': {'cad_sha256': 'another CAD'}}, 'another original CAD'),
+    ({'global_maxh': 20.}, 'global size changed'),
+    ({'maximum_size': 20.}, 'global size changed'),
+    ({'user_maximum_size': 20.}, 'global size changed'),
+    ({'cad_domain_selection': {'faces': [1, 0]}}, 'CAD entity map changed'),
+])
+def test_inconsistent_retry_history_is_rejected_before_native_resume(tmp_path, plan, reason):
+    source, native, options, record = checkpoint(tmp_path)
+    record['seed_retry_plan'] = plan
+    # Deliberately write invalid JSON floats to verify the reader, not writer.
+    native.with_name(native.name+'.json').write_text(json.dumps(record))
+    with pytest.raises(ValueError, match=reason):
+        staged.resume_record(native, staged.digest(source), options)
+
+
+@pytest.mark.parametrize('changed, reason', [
+    ({'source_hash':'another CAD'}, 'another original CAD'),
+    ({'options':{'maxh':20.}}, 'settings changed'),
+    ({'domain':{'faces':[1,0]}}, 'CAD entity map changed'),
+])
+def test_sparse_legacy_plan_cannot_be_attached_to_a_changed_checkpoint(tmp_path, changed, reason):
+    source, native, options, record = checkpoint(tmp_path)
+    record['seed_retry_plan'] = {'edge_size_bounds':{'2':.4}}
+    target = tmp_path/'volume.vol.gz'
+    target.write_bytes(b'completed volume')
+    arguments = dict(source_hash=staged.digest(source), step=5, options=options, domain={}, previous=record)
+    arguments.update(changed)
+    with pytest.raises(ValueError, match=reason):
+        staged.checkpoint_metadata(target, **arguments)
+    assert not target.with_name(target.name+'.json').exists()
+
+
+def test_checkpoint_history_preserves_the_explicit_blockfill_comparison_exception(tmp_path):
+    source, native, options, record = checkpoint(tmp_path)
+    record['seed_retry_plan'] = {'edge_size_bounds':{'2':.4}}
+    target = tmp_path/'volume.vol.gz'
+    target.write_bytes(b'completed volume')
+    new = staged.checkpoint_metadata(target, source_hash=staged.digest(source), step=5,
+                                    options=dict(options, blockfill=False), domain={}, previous=record)
+    assert new['seed_retry_plan'] == record['seed_retry_plan']
+    assert new['options']['blockfill'] is False

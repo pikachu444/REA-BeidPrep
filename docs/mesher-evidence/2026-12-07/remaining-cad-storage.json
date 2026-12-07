@@ -1,0 +1,25 @@
+{
+  "sha256": "8bcc5ff0eebefee213667b21493de8fd271998882bbd8e88e6422a4ebe8c5627",
+  "size": 368384940,
+  "manifest_sha256": "93461c4ba570b0a3379367a26aedb1ec145cf7fac365d734c0dabd54b6ef600d",
+  "file_count": 246,
+  "expanded_bytes": 516447375,
+  "unique_bytes": 496102402,
+  "verified_all_files": true,
+  "elapsed_seconds": 12.215355418997206,
+  "library_file_id": "libfile_fde3_f-b588c24687948191b15f1d170e6a297f_a55d9dfdc8088191b0af2ce7a63d18f8",
+  "library_version": 0,
+  "repository": "https://github.com/pikachu444/REA-BeidPrep",
+  "product_commit": "fad438c4578a8de7286d49afc534e47536c66422",
+  "product_tree": "bc02ae50d5f6b56000b5c7c9f749657ad14e5c17",
+  "scope": {
+    "turbo2": "Original CAD to 2,004,090 whole accepted mixed cells with explicit 0.02 mm node displacement/trimmed-CAD distance tolerance; zero-tolerance case remains incomplete",
+    "tire": "264,560 Tri skin and completed native volume; interior repair reaches 109 deficient Tet; whole mixed mesh remains incomplete",
+    "s9": "Original 2,642 Tri skin with exact intersection and independent ownership audit; current 17,370 Tet still has 501 deficient cells; no whole-mesh acceptance",
+    "mount": "Shared wire/face ShapeFix preserved counts and volume but left original pcurve discrepancies; rejected as a meshing fix"
+  },
+  "repository_backed_source": "Retrieve source from Git commit; eight implementation snapshots were verified against Git and omitted from the archive",
+  "restore": "Restore the retained archive by library_file_id; verify archive SHA256, then every file against MANIFEST.json before using checkpoints. The agent manages restore; no manual user handoff is required.",
+  "archive_filename": "REA_remaining_CAD_checkpoint_20261207.tar.gz",
+  "manifest_member": "MANIFEST.json"
+}
