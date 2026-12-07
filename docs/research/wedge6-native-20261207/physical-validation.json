@@ -1,0 +1,342 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "scope": "Independent affine small-deformation LAW1/Isolid17/Ismstr4 physical oracle.",
+      "passed": true,
+      "failed": [],
+      "kind": "wedge",
+      "mode": "extension",
+      "starter_mass": 3.9e-09,
+      "expected_mass": 3.9e-09,
+      "starter_mass_center": [
+        0.3333333333333,
+        0.3333333333333,
+        0.5
+      ],
+      "expected_mass_center": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5
+      ],
+      "maximum_relative_errors": {
+        "mass": 0.0,
+        "stress": 7.29961330179821e-05,
+        "integration_stress": 7.29961330179821e-05,
+        "energy": 4.851872352440996e-05,
+        "energy_density": 4.816976931880438e-05,
+        "volume": 1.3175337678927577e-07,
+        "kinetic_energy": 0.0,
+        "momentum": 0.0
+      },
+      "expected_kinetic_energy": 6.5e-08,
+      "expected_x_momentum": 1.3e-08,
+      "binaries": {
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/starter_linux64_gf_db": "cec537afac28aa08f70b06ab2ac73c0057de196478bdc24641c38377534e05fa",
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/engine_linux64_gf_db": "852ed566ec6b4c8fc4dc0b50b5585c319f72d83aacf0ec4d073d6be1d0823956",
+        "/workspace/scratch/a89b47e29747/solver-connect-work/runtime/OpenCourant-latest-20261011-linux64/OpenCourant/exec/th_to_csv_linux64_gf": "704d647331ae4befd329d18b991d644f2af930abd117c5d204c23925f75fc8db"
+      }
+    },
+    {
+      "scope": "Independent affine small-deformation LAW1/Isolid17/Ismstr4 physical oracle.",
+      "passed": true,
+      "failed": [],
+      "kind": "mixed",
+      "mode": "extension",
+      "starter_mass": 1.3e-08,
+      "expected_mass": 1.3e-08,
+      "starter_mass_center": [
+        -0.16875,
+        0.43125,
+        0.575
+      ],
+      "expected_mass_center": [
+        -0.16874999999999998,
+        0.43124999999999997,
+        0.575
+      ],
+      "maximum_relative_errors": {
+        "mass": 0.0,
+        "stress": 7.29961330179821e-05,
+        "integration_stress": 7.29961330179821e-05,
+        "energy": 4.8867677729939875e-05,
+        "energy_density": 4.904215483262916e-05,
+        "volume": 2.682265167704084e-07,
+        "kinetic_energy": 9.016624395760644e-08,
+        "momentum": 0.0
+      },
+      "expected_kinetic_energy": 2.77265625e-07,
+      "expected_x_momentum": -2.19375e-08,
+      "binaries": {
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/starter_linux64_gf_db": "cec537afac28aa08f70b06ab2ac73c0057de196478bdc24641c38377534e05fa",
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/engine_linux64_gf_db": "852ed566ec6b4c8fc4dc0b50b5585c319f72d83aacf0ec4d073d6be1d0823956",
+        "/workspace/scratch/a89b47e29747/solver-connect-work/runtime/OpenCourant-latest-20261011-linux64/OpenCourant/exec/th_to_csv_linux64_gf": "704d647331ae4befd329d18b991d644f2af930abd117c5d204c23925f75fc8db"
+      }
+    },
+    {
+      "scope": "Independent affine small-deformation LAW1/Isolid17/Ismstr4 physical oracle.",
+      "passed": true,
+      "failed": [],
+      "kind": "skewed_mixed",
+      "mode": "extension",
+      "starter_mass": 2.21e-08,
+      "expected_mass": 2.21e-08,
+      "starter_mass_center": [
+        0.075625,
+        0.48875,
+        0.9775
+      ],
+      "expected_mass_center": [
+        0.075625,
+        0.48874999999999996,
+        0.9774999999999999
+      ],
+      "maximum_relative_errors": {
+        "mass": 0.0,
+        "stress": 7.297638645080704e-05,
+        "integration_stress": 7.297638645080704e-05,
+        "energy": 4.8613835512449025e-05,
+        "energy_density": 4.876780138696221e-05,
+        "volume": 3.0171012208158265e-07,
+        "kinetic_energy": 9.091384340532201e-08,
+        "momentum": 2.2624434396352292e-07
+      },
+      "expected_kinetic_energy": 4.4685164062500007e-07,
+      "expected_x_momentum": 1.6713125e-08,
+      "binaries": {
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/starter_linux64_gf_db": "cec537afac28aa08f70b06ab2ac73c0057de196478bdc24641c38377534e05fa",
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/engine_linux64_gf_db": "852ed566ec6b4c8fc4dc0b50b5585c319f72d83aacf0ec4d073d6be1d0823956",
+        "/workspace/scratch/a89b47e29747/solver-connect-work/runtime/OpenCourant-latest-20261011-linux64/OpenCourant/exec/th_to_csv_linux64_gf": "704d647331ae4befd329d18b991d644f2af930abd117c5d204c23925f75fc8db"
+      }
+    },
+    {
+      "scope": "Independent affine small-deformation LAW1/Isolid17/Ismstr4 physical oracle.",
+      "passed": true,
+      "failed": [],
+      "kind": "wedge",
+      "mode": "shear",
+      "starter_mass": 3.9e-09,
+      "expected_mass": 3.9e-09,
+      "starter_mass_center": [
+        0.3333333333333,
+        0.3333333333333,
+        0.5
+      ],
+      "expected_mass_center": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5
+      ],
+      "maximum_relative_errors": {
+        "mass": 0.0,
+        "stress": 4.489187460268564e-05,
+        "integration_stress": 1.664468734349888e-07,
+        "energy": 2.819571399264562e-07,
+        "energy_density": 2.858192178447065e-07,
+        "volume": 0.0,
+        "kinetic_energy": 0.0,
+        "momentum": 0.0
+      },
+      "expected_kinetic_energy": 6.5e-08,
+      "expected_x_momentum": 1.3e-08,
+      "binaries": {
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/starter_linux64_gf_db": "cec537afac28aa08f70b06ab2ac73c0057de196478bdc24641c38377534e05fa",
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/engine_linux64_gf_db": "852ed566ec6b4c8fc4dc0b50b5585c319f72d83aacf0ec4d073d6be1d0823956",
+        "/workspace/scratch/a89b47e29747/solver-connect-work/runtime/OpenCourant-latest-20261011-linux64/OpenCourant/exec/th_to_csv_linux64_gf": "704d647331ae4befd329d18b991d644f2af930abd117c5d204c23925f75fc8db"
+      }
+    },
+    {
+      "scope": "Independent affine small-deformation LAW1/Isolid17/Ismstr4 physical oracle.",
+      "passed": true,
+      "failed": [],
+      "kind": "mixed",
+      "mode": "shear",
+      "starter_mass": 1.3e-08,
+      "expected_mass": 1.3e-08,
+      "starter_mass_center": [
+        -0.16875,
+        0.43125,
+        0.575
+      ],
+      "expected_mass_center": [
+        -0.16874999999999998,
+        0.43124999999999997,
+        0.575
+      ],
+      "maximum_relative_errors": {
+        "mass": 0.0,
+        "stress": 4.507107369394207e-05,
+        "integration_stress": 1.664468734349888e-07,
+        "energy": 3.0489471114306997e-07,
+        "energy_density": 2.858192178447065e-07,
+        "volume": 2.0000000006126228e-07,
+        "kinetic_energy": 9.016624395760644e-08,
+        "momentum": 1.180369213007665e-16
+      },
+      "expected_kinetic_energy": 2.77265625e-07,
+      "expected_x_momentum": 5.6062499999999997e-08,
+      "binaries": {
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/starter_linux64_gf_db": "cec537afac28aa08f70b06ab2ac73c0057de196478bdc24641c38377534e05fa",
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/engine_linux64_gf_db": "852ed566ec6b4c8fc4dc0b50b5585c319f72d83aacf0ec4d073d6be1d0823956",
+        "/workspace/scratch/a89b47e29747/solver-connect-work/runtime/OpenCourant-latest-20261011-linux64/OpenCourant/exec/th_to_csv_linux64_gf": "704d647331ae4befd329d18b991d644f2af930abd117c5d204c23925f75fc8db"
+      }
+    },
+    {
+      "scope": "Independent affine small-deformation LAW1/Isolid17/Ismstr4 physical oracle.",
+      "passed": true,
+      "failed": [],
+      "kind": "skewed_mixed",
+      "mode": "shear",
+      "starter_mass": 2.21e-08,
+      "expected_mass": 2.21e-08,
+      "starter_mass_center": [
+        0.075625,
+        0.48875,
+        0.9775
+      ],
+      "expected_mass_center": [
+        0.075625,
+        0.48874999999999996,
+        0.9774999999999999
+      ],
+      "maximum_relative_errors": {
+        "mass": 0.0,
+        "stress": 4.507200818150107e-05,
+        "integration_stress": 2.0557617144801439e-07,
+        "energy": 1.9450385791434313e-07,
+        "energy_density": 4.437777446495603e-07,
+        "volume": 1.176470587616052e-07,
+        "kinetic_energy": 2.355178594705745e-08,
+        "momentum": 4.6290402850860305e-07
+      },
+      "expected_kinetic_energy": 5.307453125e-07,
+      "expected_x_momentum": 1.0801375e-07,
+      "binaries": {
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/starter_linux64_gf_db": "cec537afac28aa08f70b06ab2ac73c0057de196478bdc24641c38377534e05fa",
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/engine_linux64_gf_db": "852ed566ec6b4c8fc4dc0b50b5585c319f72d83aacf0ec4d073d6be1d0823956",
+        "/workspace/scratch/a89b47e29747/solver-connect-work/runtime/OpenCourant-latest-20261011-linux64/OpenCourant/exec/th_to_csv_linux64_gf": "704d647331ae4befd329d18b991d644f2af930abd117c5d204c23925f75fc8db"
+      }
+    },
+    {
+      "scope": "Three independently free top Z DOFs, all bottom fixed, all XY fixed; no prescribed top displacement or constraint coupling. LAW1 infinitesimal uniform extension eigenmode.",
+      "isolid": 17,
+      "passed": true,
+      "failed": [],
+      "starter_mass": 3.9e-09,
+      "starter_mass_center": [
+        0.3333333333333,
+        0.3333333333333,
+        0.5
+      ],
+      "expected_mass_center": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5
+      ],
+      "expected_period": 7.379979854591389e-07,
+      "expected_initial_energy": 9.75e-10,
+      "observed_initial_energy": 9.75e-10,
+      "maximum_relative_total_energy_error": 0.0007151791179484945,
+      "maximum_top_relative_displacement_spread": 8.513824466764085e-08,
+      "nodes": [
+        {
+          "node": 4,
+          "period": 7.379101089957697e-07,
+          "period_ratio": 0.9998809258763565,
+          "amplitude_ratio": 1.0003437254197907
+        },
+        {
+          "node": 5,
+          "period": 7.379101087527602e-07,
+          "period_ratio": 0.9998809255470744,
+          "amplitude_ratio": 1.0003437254197907
+        },
+        {
+          "node": 6,
+          "period": 7.379101089957697e-07,
+          "period_ratio": 0.9998809258763565,
+          "amplitude_ratio": 1.0003437254197907
+        }
+      ],
+      "binaries": {
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/starter_linux64_gf_db": "cec537afac28aa08f70b06ab2ac73c0057de196478bdc24641c38377534e05fa",
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/engine_linux64_gf_db": "852ed566ec6b4c8fc4dc0b50b5585c319f72d83aacf0ec4d073d6be1d0823956",
+        "/workspace/scratch/a89b47e29747/solver-connect-work/runtime/OpenCourant-latest-20261011-linux64/OpenCourant/exec/th_to_csv_linux64_gf": "704d647331ae4befd329d18b991d644f2af930abd117c5d204c23925f75fc8db"
+      }
+    }
+  ],
+  "source_manifest": "source-build-manifest.json",
+  "stock_failure": {
+    "formulations": [
+      1,
+      14,
+      17,
+      24
+    ],
+    "modes": [
+      "extension",
+      "shear"
+    ],
+    "true_mass_center": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.5
+    ],
+    "stock_mass_center": [
+      0.25,
+      0.5,
+      0.5
+    ],
+    "stock_free_dof": {
+      "scope": "Three independently free top Z DOFs, all bottom fixed, all XY fixed; no prescribed top displacement or constraint coupling. LAW1 infinitesimal uniform extension eigenmode.",
+      "isolid": 17,
+      "passed": false,
+      "failed": [
+        "center of mass",
+        "node 4 free period",
+        "node 4 free amplitude",
+        "node 5 free period",
+        "node 5 free amplitude",
+        "node 6 free period",
+        "node 6 free amplitude",
+        "independent top nodes no longer follow uniform extension mode"
+      ],
+      "starter_mass": 3.9e-09,
+      "starter_mass_center": [
+        0.25,
+        0.5,
+        0.5
+      ],
+      "expected_mass_center": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5
+      ],
+      "expected_period": 7.379979854591389e-07,
+      "expected_initial_energy": 9.75e-10,
+      "observed_initial_energy": 9.75e-10,
+      "maximum_relative_total_energy_error": 0.0006993948717950449,
+      "maximum_top_relative_displacement_spread": 2.4803517239963697,
+      "nodes": [
+        {
+          "node": 4,
+          "period": 6.095772295399945e-07,
+          "period_ratio": 0.8259876606041836,
+          "amplitude_ratio": 0.8670776823782724
+        },
+        {
+          "node": 5,
+          "period": 7.083692715806172e-07,
+          "period_ratio": 0.9598525816298964,
+          "amplitude_ratio": 1.959218314612644
+        },
+        {
+          "node": 6,
+          "period": 1.1733588401519042e-06,
+          "period_ratio": 1.5899214676336946,
+          "amplitude_ratio": 1.3592082378765513
+        }
+      ]
+    }
+  }
+}

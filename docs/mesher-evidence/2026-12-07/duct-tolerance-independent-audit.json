@@ -1,0 +1,140 @@
+{
+  "source_sha256": "18bb5e902be856b2bfe1fb64df36ddd656f0bb5a455d628187f797b5368c39a5",
+  "source_mesh": "/workspace/scratch/a89b47e29747/tet-repair-work/duct-one-process-fill/seed.msh",
+  "candidate": "/workspace/scratch/a89b47e29747/tet-repair-next/tolerance-5um/seed.npz",
+  "original_cad_vertices": 225,
+  "maximum_original_vertex_mesh_residual_mm": 0.0,
+  "original_cad_vertices_unchanged": true,
+  "source_connectivity_unchanged": true,
+  "original_face_ownership_unchanged": true,
+  "all_positive_tets": true,
+  "global_oriented_incidence_and_complete_outward_skin_valid": true,
+  "old_new_skin_normals_same_hemisphere": true,
+  "boundary_nodes_changed": 10,
+  "boundary_points_preserved": false,
+  "exact_original_geometry": false,
+  "minimum_corner_sj": 0.025618155930404375,
+  "minimum_sicn": 0.08239999999990268,
+  "below_corner_sj": 0,
+  "below_sicn": 0,
+  "volume_original": 8371.054903797436,
+  "volume_candidate": 8371.054875457708,
+  "relative_volume_change": 3.3854428149737714e-09,
+  "maximum_boundary_displacement_mm": 0.0023971471996097594,
+  "maximum_distance_to_original_curve_mm": 0.0023971389480155563,
+  "maximum_distance_to_adjacent_original_trimmed_face_mm": 0.0023971389480155563,
+  "changed_nodes": [
+    {
+      "node_index": 2520,
+      "node_tag": 2521,
+      "original_curve": 227,
+      "displacement_mm": 0.0023971471996097594,
+      "distance_to_original_trimmed_curve_mm": 0.0023971389480155563,
+      "distances_to_adjacent_original_trimmed_faces_mm": {
+        "66": 0.0023933633723674927,
+        "75": 0.0023971389480155563
+      }
+    },
+    {
+      "node_index": 2543,
+      "node_tag": 2544,
+      "original_curve": 229,
+      "displacement_mm": 0.0002432957904551557,
+      "distance_to_original_trimmed_curve_mm": 0.0002373016610208559,
+      "distances_to_adjacent_original_trimmed_faces_mm": {
+        "66": 0.0002373016610208559,
+        "69": 0.0002373016610208559
+      }
+    },
+    {
+      "node_index": 2544,
+      "node_tag": 2545,
+      "original_curve": 229,
+      "displacement_mm": 0.002323628642956203,
+      "distance_to_original_trimmed_curve_mm": 0.002323394055699997,
+      "distances_to_adjacent_original_trimmed_faces_mm": {
+        "66": 2.5693642549877386e-05,
+        "69": 0.002323394055699997
+      }
+    },
+    {
+      "node_index": 2549,
+      "node_tag": 2550,
+      "original_curve": 232,
+      "displacement_mm": 0.0015653925538473901,
+      "distance_to_original_trimmed_curve_mm": 0.0015645498650603367,
+      "distances_to_adjacent_original_trimmed_faces_mm": {
+        "66": 9.072876517220972e-05,
+        "69": 0.0015645498650603367
+      }
+    },
+    {
+      "node_index": 2571,
+      "node_tag": 2572,
+      "original_curve": 234,
+      "displacement_mm": 0.001600996536772527,
+      "distance_to_original_trimmed_curve_mm": 0.0016009918623391085,
+      "distances_to_adjacent_original_trimmed_faces_mm": {
+        "66": 0.001596432808231752,
+        "105": 0.0016009918623391085
+      }
+    },
+    {
+      "node_index": 2803,
+      "node_tag": 2804,
+      "original_curve": 249,
+      "displacement_mm": 0.002359105357858633,
+      "distance_to_original_trimmed_curve_mm": 0.0023591025037153768,
+      "distances_to_adjacent_original_trimmed_faces_mm": {
+        "69": 0.002357323474099352,
+        "75": 0.0023591025037153768
+      }
+    },
+    {
+      "node_index": 2807,
+      "node_tag": 2808,
+      "original_curve": 250,
+      "displacement_mm": 0.0023276710763287553,
+      "distance_to_original_trimmed_curve_mm": 0.002327609850499295,
+      "distances_to_adjacent_original_trimmed_faces_mm": {
+        "69": 0.002327609850499295,
+        "76": 5.6833527471623315e-05
+      }
+    },
+    {
+      "node_index": 2822,
+      "node_tag": 2823,
+      "original_curve": 253,
+      "displacement_mm": 0.0016059070361908354,
+      "distance_to_original_trimmed_curve_mm": 0.00160587944138566,
+      "distances_to_adjacent_original_trimmed_faces_mm": {
+        "69": 0.00160587944138566,
+        "104": 9.573677979506753e-09
+      }
+    },
+    {
+      "node_index": 2823,
+      "node_tag": 2824,
+      "original_curve": 253,
+      "displacement_mm": 7.613472517481851e-05,
+      "distance_to_original_trimmed_curve_mm": 6.81329029959712e-05,
+      "distances_to_adjacent_original_trimmed_faces_mm": {
+        "69": 6.81329029959712e-05,
+        "104": 1.4380534521924272e-05
+      }
+    },
+    {
+      "node_index": 2830,
+      "node_tag": 2831,
+      "original_curve": 254,
+      "displacement_mm": 0.0015865595587505378,
+      "distance_to_original_trimmed_curve_mm": 0.0015865552304849253,
+      "distances_to_adjacent_original_trimmed_faces_mm": {
+        "69": 0.0015782343314140676,
+        "105": 0.0015865552304849253
+      }
+    }
+  ],
+  "seconds": 3.584443834999547,
+  "scope": "Saved linear mesh and exact OCC point-to-trimmed-shape distances; not a continuous mesh-to-CAD maximum"
+}

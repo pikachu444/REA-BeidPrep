@@ -58,6 +58,7 @@ _KO_ACTION_LABELS = {
     "mesh.import": "외부 메시 가져오기…",
     "mesh.candidate": "CAD / 메시 후보 검토…",
     "mesh.netgen_boundary_hybrid": "저장된 CAD 경계로 하이브리드 메시…",
+    "mesh.pyramid_free": "피라미드 없는 CAD 혼합 메시…",
     "mesh.structured_builder": "구조화 사각 / 스윕 육면체 메시…",
     "mesh.geometry_features": "형상 특징선 검사…",
     "mesh.move_nodes": "절점 좌표 이동…",
@@ -233,6 +234,7 @@ class MainWindow(PrepController, PrepWorkspace, QMainWindow):
         editable = not self._busy and not self._replacement_conflict
         self.mesh_workflow.structured_mesh_action.setEnabled(loaded and editable)
         self.mesh_workflow.netgen_boundary_action.setEnabled(loaded and editable)
+        self.mesh_workflow.pyramid_free_action.setEnabled(loaded and editable)
 
     def _compose_window_stylesheet(self) -> str:
         adapter_key = self.presentation or "beidprep"

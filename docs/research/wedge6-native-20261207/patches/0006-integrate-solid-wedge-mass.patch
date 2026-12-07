@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Apply after the five preserved Pyramid5 patches on OpenCourant cb760c206e346eff12161a2268b134ef9d48a4ef.
+--- a/common_source/elements/pyramid8_integrals_mod.F90
++++ b/common_source/elements/pyramid8_integrals_mod.F90
+@@ -1,13 +1,13 @@
+ ! SPDX-License-Identifier: AGPL-3.0-or-later
+-! Geometry integrals for a BRICK whose one quadrilateral face is a single apex.
+-! The eight trilinear functions are retained; functions sharing the apex are
+-! assembled onto the same physical node. No tetrahedral replacement is used.
++! Geometry integrals for collapsed BRICK Pyramid5 and solid Wedge6 cells.
++! The eight trilinear functions are retained; repeated corners are assembled
++! onto the same physical node. No shell or tetrahedral replacement is used.
+ module pyramid8_integrals_mod
+   use precision_mod, only: WP
+   implicit none
+   private
+   public :: is_pyramid8, pyramid8_shape, pyramid8_integrals, pyramid8_reweight_mass
+-  public :: brick8_mass_moments
++  public :: brick8_mass_moments, is_wedge8, is_collapsed_solid8
+   integer, parameter :: corner(3,8) = reshape([ &
+        -1,-1,-1,  1,-1,-1,  1,1,-1, -1,1,-1, &
+        -1,-1,1,   1,-1,1,   1,1,1,  -1,1,1], [3,8])
+@@ -28,6 +28,42 @@
+       end do
+       return
+     end do
++  end function
++
++  pure logical function is_wedge8(nodes) result(found)
++    ! A wedge collapses two opposite parallel edges of one reference face.
++    ! Merely having six unique nodes is not enough: crossed and diagonal
++    ! repetitions do not define the same element or its five physical faces.
++    integer, intent(in) :: nodes(8)
++    integer :: pairs(2,2), npair, k, j, axis, previous_axis, multiplicity
++    integer :: middle_first(3), middle_second(3)
++    found=.false.; npair=0; previous_axis=0
++    do k=1,8
++      multiplicity=count(nodes == nodes(k))
++      if (multiplicity == 1) cycle
++      if (multiplicity /= 2) return
++      do j=k+1,8
++        if (nodes(j) /= nodes(k)) cycle
++        if (count(corner(:,k) /= corner(:,j)) /= 1) return
++        npair=npair+1
++        if (npair > 2) return
++        pairs(:,npair)=[k,j]
++        do axis=1,3
++          if (corner(axis,k) == corner(axis,j)) cycle
++          if (previous_axis /= 0 .and. previous_axis /= axis) return
++          previous_axis=axis
++        end do
++      end do
++    end do
++    if (npair /= 2) return
++    middle_first=corner(:,pairs(1,1))+corner(:,pairs(2,1))
++    middle_second=corner(:,pairs(1,2))+corner(:,pairs(2,2))
++    found=count(middle_first /= middle_second) == 1
++  end function
++
++  pure logical function is_collapsed_solid8(nodes) result(found)
++    integer, intent(in) :: nodes(8)
++    found=is_pyramid8(nodes) .or. is_wedge8(nodes)
+   end function
+ 
+   pure function pyramid8_shape(r,s,t) result(shape)
+--- a/starter/source/elements/solid/solide8z/s8zinit3.F
++++ b/starter/source/elements/solid/solide8z/s8zinit3.F
+@@ -450,13 +450,13 @@
+      .     YD1  ,YD2  ,YD3  ,YD4  ,YD5  ,YD6  ,YD7  ,YD8   ,
+      .     ZD1  ,ZD2  ,ZD3  ,ZD4  ,ZD5  ,ZD6  ,ZD7  ,ZD8   )
+ C     The central Jacobian above remains available for the strain operator.
+-C     A collapsed-face Pyramid needs the integrated volume for material
++C     Collapsed Pyramid5 and Wedge6 need integrated volume for material
+ C     averages and reference energy, and integral(N_i dV) for nodal mass.
+       PYRAMID=.FALSE.
+       PYRAMID_NODAL_MASS=ZERO
+       DO I=1,NEL
+         PYRAMID_NODES(:,I)=[IX1(I),IX2(I),IX3(I),IX4(I),IX5(I),IX6(I),IX7(I),IX8(I)]
+-        PYRAMID(I)=IS_PYRAMID8(PYRAMID_NODES(:,I))
++        PYRAMID(I)=IS_COLLAPSED_SOLID8(PYRAMID_NODES(:,I))
+         IF (.NOT.PYRAMID(I)) CYCLE
+         DO PYRAMID_K=1,8
+           PYRAMID_X(:,PYRAMID_K)=X(3*PYRAMID_NODES(PYRAMID_K,I)-2:3*PYRAMID_NODES(PYRAMID_K,I))
+--- a/engine/source/elements/solid/solide8e/s8eforc3.F
++++ b/engine/source/elements/solid/solide8e/s8eforc3.F
+@@ -165,7 +165,7 @@
+       USE sz_dt1_mod, only : sz_dt1
+       use element_mod , only : nixs
+       use s8dlenmax_sm_mod
+-      USE PYRAMID8_INTEGRALS_MOD, ONLY : IS_PYRAMID8, PYRAMID8_SHAPE, BRICK8_MASS_MOMENTS
++      USE PYRAMID8_INTEGRALS_MOD, ONLY : IS_COLLAPSED_SOLID8, PYRAMID8_SHAPE, BRICK8_MASS_MOMENTS
+ C-----------------------------------------------
+ C   I m p l i c i t   T y p e s
+ C-----------------------------------------------
+@@ -1050,7 +1050,7 @@
+       VOLG_INTEGRATED(1:NEL)=VOLG(1:NEL)
+       PYRAMID_WEIGHTS=ZERO
+       DO I=1,NEL
+-        PYRAMID(I)=IS_PYRAMID8([NC1(I),NC2(I),NC3(I),NC4(I),NC5(I),NC6(I),NC7(I),NC8(I)])
++        PYRAMID(I)=IS_COLLAPSED_SOLID8([NC1(I),NC2(I),NC3(I),NC4(I),NC5(I),NC6(I),NC7(I),NC8(I)])
+         IF (PYRAMID(I)) THEN
+           VOLG_INTEGRATED(I)=SUM(VOLP(I,1:NPTR*NPTS*NPTT))
+         ENDIF

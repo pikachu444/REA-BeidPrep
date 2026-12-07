@@ -1,4 +1,4 @@
-"""Diagnose fixed Tet facets and propose CAD seeds at tangent trim junctions.
+"""Diagnose fixed Tet facets and propose CAD seeds at original curve junctions.
 
 This changes the *discretization* of selected original CAD curves, not the CAD.
 It is deliberately separate from fixed-boundary interior Tet optimization.
@@ -6,6 +6,7 @@ The upper bound is necessary, not sufficient: the new complete mesh still has
 to pass the unchanged Tet and mixed-element quality and topology checks.
 """
 
+from collections import defaultdict
 from itertools import combinations
 import math
 import sys
@@ -276,3 +277,204 @@ def apply_edge_retry_plan(topology, plan):
             edge.partition = old
         topology.rebuild()
         raise
+
+
+def _curve_parameter_table(edge, from_start):
+    """Dense chord-length table; evaluations themselves remain on exact CAD."""
+    first, last = map(float, edge.parameter_interval)
+    if not (-sys.float_info.max < first < last < sys.float_info.max and math.isfinite(last-first)):
+        raise ValueError("A selected curve needs a finite parameter interval")
+    fractions = np.unique(np.r_[np.linspace(0., 1., 4097), np.geomspace(1e-9, .1, 128),
+                                1-np.geomspace(1e-9, .1, 128)])
+    parameters = first+fractions*(last-first)
+    points = np.array([tuple(edge.Value(float(t))) for t in parameters])
+    if not np.isfinite(points).all():
+        raise ValueError("Non-finite source CAD curve sample")
+    if not from_start:
+        points, parameters = points[::-1], parameters[::-1]
+    arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))]
+    if not arc[-1] > 0 or np.any(np.diff(arc) <= 0):
+        raise ValueError("A selected curve cannot be ordered by sampled arc length")
+    return arc, parameters, points
+
+
+def _native_curve_chain(edge, curve_id, junction, from_start, arrays):
+    """Recover a complete original curve chain and its exact CAD parameters."""
+    graph = defaultdict(list)
+    lines = arrays["boundary_edges"][arrays["boundary_edge_ids"] == curve_id]
+    for a, b in lines:
+        graph[int(a)].append(int(b))
+        graph[int(b)].append(int(a))
+    endpoints = [n for n, adjacent in graph.items() if len(adjacent) == 1]
+    if len(endpoints) != 2 or any(len(adjacent) not in (1, 2) for adjacent in graph.values()):
+        raise ValueError("Expected one complete open CAD curve chain")
+    xyz = np.asarray(arrays["points"])
+    start = min(endpoints, key=lambda n: np.linalg.norm(xyz[n]-junction))
+    tolerance = max(1., float(edge.mass))*1e-9
+    if np.linalg.norm(xyz[start]-junction) > tolerance:
+        raise ValueError("The source CAD junction vertex is absent from the seed")
+    chain, visited, previous, current = [start], {start}, None, start
+    while True:
+        following = [n for n in graph[current] if n != previous]
+        if not following:
+            break
+        previous, current = current, following[0]
+        if current in visited:
+            raise ValueError("Repeated or closed source curve chain")
+        chain.append(current)
+        visited.add(current)
+    if len(chain) != len(graph) or len(chain) > 4096:
+        raise ValueError("Disconnected curve chain or local curve-node budget exceeded")
+    arc, parameters, samples = _curve_parameter_table(edge, from_start)
+    lo, hi = map(float, edge.parameter_interval)
+    other_endpoint = np.asarray(tuple(edge.Value(hi if from_start else lo)))
+    if np.linalg.norm(xyz[chain[-1]]-other_endpoint) > tolerance:
+        raise ValueError("The source CAD curve endpoint is absent from the seed chain")
+    recovered, residuals = [], []
+    for node in chain:
+        point = xyz[node]
+        t = float(parameters[np.argmin(np.linalg.norm(samples-point, axis=1))])
+        for _ in range(12):
+            delta = np.asarray(tuple(edge.Value(t)))-point
+            derivative = edge.Tangent(t)
+            tangent = np.array((derivative.x, derivative.y, derivative.z))
+            norm2 = float(tangent@tangent)
+            if not math.isfinite(norm2) or norm2 <= 0:
+                raise ValueError("A selected curve has no finite positive tangent")
+            step = float(delta@tangent)/norm2
+            t = float(np.clip(t-step, lo, hi))
+            if abs(step) <= max(1., abs(t))*1e-15:
+                break
+        residual = float(np.linalg.norm(np.asarray(tuple(edge.Value(t)))-point))
+        if residual > tolerance:
+            raise ValueError("A seed node cannot be recovered on its original CAD curve")
+        recovered.append(t)
+        residuals.append(residual)
+    recovered = np.asarray(recovered)
+    distance = (np.interp(recovered, parameters, arc) if from_start
+                else np.interp(recovered, parameters[::-1], arc[::-1]))
+    if np.any(np.diff(distance) <= 0):
+        raise ValueError("Seed nodes are not ordered along their original CAD curve")
+    return np.array(chain), recovered, distance, max(residuals)
+
+
+def measure_curve_discretization(topology, arrays, edge_ids):
+    """Measure actual saved curve chords with quarter/midpoint CAD samples.
+
+    These samples and parameter-recovery residuals are observations, not a
+    continuous Hausdorff-error certificate. The caller records this scope.
+    """
+    result = {}
+    for edge_id in sorted(set(map(int, edge_ids))):
+        edge = topology.complete.edges[edge_id]
+        lo, hi = map(float, edge.parameter_interval)
+        if not (-sys.float_info.max < lo < hi < sys.float_info.max and math.isfinite(hi-lo)):
+            raise ValueError("A measured curve needs a finite parameter interval")
+        nodes, parameters, _, residual = _native_curve_chain(
+            edge, edge_id, np.asarray(tuple(edge.Value(lo))), True, arrays)
+        error, chord = _curve_sample_error(edge, (parameters[1:-1]-lo)/(hi-lo))
+        result[str(edge_id)] = dict(intervals=len(nodes)-1, sampled_maximum_deviation_mm=error,
+                                   maximum_chord_mm=chord, parameter_recovery_error_mm=residual)
+    return result
+
+
+def plan_boundary_edge_retry(topology, arrays, size, *, minimum_sicn=.08, locked_edge_ids=()):
+    """Keep the existing tangent policy, then try one general curve junction.
+
+    The fallback selects unequal first intervals from the existing exact-CAD
+    seed nodes. It coarsens only the two prefixes and their transition, keeping
+    all later partition points. Its corner prediction is only a necessary
+    quality condition: the complete surface, volume and saved mixed mesh must
+    still pass their checks. One junction, at most 16 nominated curves and
+    4096 first-interval pairs bound this retry; no model IDs are selection rules.
+    """
+    tangent = plan_tangent_edge_retry(topology, arrays, size, minimum_sicn=minimum_sicn,
+                                      locked_edge_ids=locked_edge_ids)
+    if tangent["eligible"]:
+        return dict(tangent, kind="tangent")
+    diagnosis = diagnose_seed_boundary(arrays, minimum_sicn)
+    rejected = dict(tangent, kind="junction", reason="No improving bounded CAD curve-junction retry")
+    if not 0 < diagnosis["deficient_facets"] <= 64 or not 1 < len(diagnosis["edge_ids"]) <= 16:
+        return rejected
+    locked = set(map(int, locked_edge_ids))
+    proposals, errors, tested_total = [], [], 0
+    for first, second in combinations(diagnosis["edge_ids"], 2):
+        if {first, second}.intersection(locked):
+            errors.append("A nominated curve has a locked user or interface partition")
+            continue
+        a, b = topology.complete.edges[first], topology.complete.edges[second]
+        if not any(a in face.edges and b in face.edges for face in
+                   (topology.complete.faces[i] for i in diagnosis["face_ids"])):
+            continue
+        for vertex in sorted(set(a.vertices).intersection(b.vertices), key=lambda v: tuple(v.p)):
+            ends = [_endpoint(a, vertex), _endpoint(b, vertex)]
+            if any(end is None for end in ends):
+                continue
+            try:
+                curves = [_native_curve_chain(edge, edge_id, ends[0][0], end[1], arrays)
+                          for edge, edge_id, end in zip((a, b), (first, second), ends)]
+                corner = {int(curves[0][0][0]), int(curves[0][0][1]), int(curves[1][0][1])}
+                if not any(set(facet["nodes"]) == corner for facet in diagnosis["facets"]):
+                    continue
+                available = [np.flatnonzero((curve[2] > 0) & (curve[2] <= size*(1+1e-10))) for curve in curves]
+                if any(not len(values) for values in available):
+                    continue
+                candidate_count = len(available[0])*len(available[1])
+                if tested_total+candidate_count > 4096:
+                    errors.append("The first-interval candidate budget exceeds 4096")
+                    continue
+                tested_total += candidate_count
+                left, right = np.meshgrid(available[0], available[1], indexing="ij")
+                pairs = np.column_stack((left.ravel(), right.ravel()))
+                triangles = np.column_stack((np.full(candidate_count, curves[0][0][0]),
+                                             curves[0][0][pairs[:, 0]], curves[1][0][pairs[:, 1]]))
+                bounds = fixed_facet_sicn_bounds(arrays["points"], triangles)
+                best, i, j = max((float(bound), int(i), int(j)) for bound, (i, j) in zip(bounds, pairs))
+                if best <= max(minimum_sicn, diagnosis["minimum_fixed_facet_bound"]):
+                    continue
+                partitions, samples, lengths, selection = {}, {}, {}, []
+                transition = max(curves[0][2][i], curves[1][2][j])
+                for edge, edge_id, data, chosen in zip((a, b), (first, second), curves, (i, j)):
+                    nodes, parameters, arc, residual = data
+                    lo, hi = map(float, edge.parameter_interval)
+                    old = np.sort((parameters[1:-1]-lo)/(hi-lo))
+                    transition_index = max(chosen, int(np.argmin(np.abs(arc-transition))))
+                    retained = np.unique(np.r_[0, chosen, np.arange(transition_index, len(nodes))])
+                    interior = np.sort((parameters[retained[1:-1]]-lo)/(hi-lo))
+                    before, after = _curve_sample_error(edge, old), _curve_sample_error(edge, interior)
+                    if after[1] > size*(1+1e-10):
+                        raise ValueError("A retained interval exceeds the user's maximum chord size")
+                    key = str(edge_id)
+                    partitions[key], lengths[key] = interior.tolist(), float(edge.mass)
+                    samples[key] = dict(before_sampled_maximum_deviation_mm=before[0],
+                                        planned_sampled_maximum_deviation_mm=after[0],
+                                        before_maximum_chord_mm=before[1], planned_maximum_chord_mm=after[1])
+                    selection.append(dict(edge_id=edge_id, first_original_node=int(nodes[chosen]),
+                                          estimated_first_arc_interval=float(arc[chosen]),
+                                          removed_prefix_nodes=chosen-1,
+                                          removed_transition_nodes=max(0, transition_index-chosen-1),
+                                          estimated_transition_arc=float(arc[transition_index]),
+                                          coordinate_recovery_error_mm=residual))
+                if not any(s["removed_prefix_nodes"]+s["removed_transition_nodes"] for s in selection):
+                    continue
+                proposals.append(dict(diagnosis, eligible=True, kind="junction", partitions=partitions,
+                                      original_edge_lengths=lengths, affected_edge_ids=[first, second],
+                                      method="unequal first-interval CAD curve retry with coordinated transition",
+                                      reason="A general CAD curve junction admits an improved boundary discretization",
+                                      predicted_min_facet_sicn=best, tested_candidates=candidate_count,
+                                      junction_tangent_angle_degrees=float(np.degrees(np.arccos(np.clip(ends[0][2]@ends[1][2], -1, 1)))),
+                                      selection=selection, curve_chord_samples=samples,
+                                      approximation_scope="Quarter/midpoint samples on curve chords; not a certified maximum",
+                                      parameter_backend="native seed coordinate projection and dense chord arc table",
+                                      source_boundary_changed=True, cad_geometry_modified=False,
+                                      native_curvature_partition_preserved=False, user_maximum_size=float(size),
+                                      requires_surface_repair=True))
+            except ValueError as error:
+                errors.append(str(error))
+    if not proposals:
+        if errors:
+            rejected["reason"] = "; ".join(sorted(set(errors)))
+        return rejected
+    result = max(proposals, key=lambda proposal: proposal["predicted_min_facet_sicn"])
+    result["total_first_interval_pairs_evaluated"] = tested_total
+    return result

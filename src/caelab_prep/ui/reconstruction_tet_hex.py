@@ -8,7 +8,7 @@ import threading
 import numpy as np
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Qt, Signal
 from PySide6.QtWidgets import (QComboBox, QFileDialog, QFormLayout, QHBoxLayout,
-                              QLabel, QPushButton, QSplitter, QVBoxLayout, QWidget)
+                              QLabel, QPushButton, QScrollArea, QSplitter, QVBoxLayout, QWidget)
 
 from ..application.tet_hex_conversion import (cancellation_scope, convert_tet4_archive,
                                               load_tet_hex_candidate)
@@ -65,6 +65,8 @@ class TetHexConversionDialog(NativeDialog):
         self._closing = False
         self._candidate_stamp = None
         self._preview_consistent = True
+        self.candidate_label = 'Tet4 to Hex8'
+        self.adoption_success_text = 'Adopted every reviewed Hex8 as new parts. Undo restores the previous model.'
         self.setWindowTitle('Tet4 to Hex8 · explicit FE subdivision')
         self.resize(1080, 730)
         layout = QVBoxLayout(self)
@@ -80,7 +82,16 @@ class TetHexConversionDialog(NativeDialog):
             split.addWidget(self.viewport)
         panel = QWidget()
         controls = QVBoxLayout(panel)
-        split.addWidget(panel)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setMinimumWidth(390)
+        scroll.setWidget(panel)
+        split.addWidget(scroll)
+        split.setChildrenCollapsible(False)
+        if self.viewport is not None:
+            split.setStretchFactor(0, 1)
+            split.setStretchFactor(1, 0)
+            split.setSizes([680, 400])
         self.quality_mode = QComboBox()
         self.quality_mode.addItem('Barycentric split', False)
         self.quality_mode.addItem('Improve low-quality Hex8', True)
@@ -102,8 +113,10 @@ class TetHexConversionDialog(NativeDialog):
         form = QFormLayout()
         controls.addLayout(form)
         self.material, self.property = QComboBox(), QComboBox()
-        form.addRow('Material', self.material)
-        form.addRow('Solid property · Isolid=1', self.property)
+        self.material_label = QLabel('Material')
+        form.addRow(self.material_label, self.material)
+        self.property_label = QLabel('Solid property · Isolid=1')
+        form.addRow(self.property_label, self.property)
         for card in self.session.list_cards():
             family = card['keyword'].strip('/').split('/')
             if family[:1] == ['MAT']:
@@ -114,9 +127,10 @@ class TetHexConversionDialog(NativeDialog):
         row = QHBoxLayout()
         self.adopt_button = QPushButton('Adopt as new Hex8 parts')
         self.cancel_button = QPushButton('Cancel operation')
+        row.addStretch()
         row.addWidget(self.adopt_button)
         row.addWidget(self.cancel_button)
-        controls.addLayout(row)
+        layout.addLayout(row)
         self.adopt_button.clicked.connect(self.adopt)
         self.cancel_button.clicked.connect(self.cancel_event.set)
         self.status = QLabel('Choose an explicit conversion or reopen a complete conversion package.')
@@ -146,12 +160,15 @@ class TetHexConversionDialog(NativeDialog):
         self.task = _Task(operation, call, self._stamp(), self.cancel_event)
         task = self.task
         task.signals.finished.connect(lambda result, error: self._finished(result, error, task))
-        self.status.setText({'convert': 'Converting the complete FE mesh and preserving its source package…',
-            'load': 'Checking every saved Hex8 against the original Tet arrays…',
-            'save': 'Saving the complete source and conversion package…',
-            'adopt': 'Checking native field precision and preparing all Hex8 parts…'}[operation])
+        self.status.setText(self._operation_text(operation))
         self._buttons()
         QThreadPool.globalInstance().start(task)
+
+    def _operation_text(self, operation):
+        return {'convert': 'Converting the complete FE mesh and preserving its source package…',
+            'load': 'Checking every saved Hex8 against the original Tet arrays…',
+            'save': 'Saving the complete source and conversion package…',
+            'adopt': 'Checking native field precision and preparing all Hex8 parts…'}[operation]
 
     def convert(self, parent=None):
         if self.archive is None or self.task is not None:
@@ -191,11 +208,15 @@ class TetHexConversionDialog(NativeDialog):
                 raise ValueError('Finish the active model operation before adoption.')
             candidate = self.candidate
             material, prop = self.material.currentData(), self.property.currentData()
+            options = self._adoption_options()
             self._start('adopt', lambda: self.session._prepare_mesh_adoption(
-                candidate.to_native_mesh(), material_id=material, property_id=prop, name='Tet4 to Hex8'))
+                candidate.to_native_mesh(), material_id=material, property_id=prop, name=self.candidate_label, **options))
         except Exception as error:
             self.status.setText(str(error))
             self._buttons()
+
+    def _adoption_options(self):
+        return {}
 
     def _finished(self, result, error, task):
         if not task.completed.is_set():
@@ -211,14 +232,14 @@ class TetHexConversionDialog(NativeDialog):
             self.status.setText('Operation cancelled. The previous candidate is retained.')
         elif error:
             self.status.setText(error)
-        elif task.operation == 'save':
-            self.status.setText(f'Saved complete conversion package: {result}')
+        elif task.operation in ('save', 'export'):
+            self.status.setText(self._artifact_complete(task.operation, result))
         elif self._stamp() != task.stamp:
             self.status.setText('The model changed during the operation. The previous candidate is retained; reopen before adoption.')
         elif task.operation == 'adopt':
             try:
                 result = self.session._publish_mesh_adoption(result, expected_revision=task.stamp[2])
-                self.status.setText('Adopted every reviewed Hex8 as new parts. Undo restores the previous model.')
+                self.status.setText(self.adoption_success_text)
                 self.adopted.emit(result)
             except Exception as failure:
                 self.status.setText(str(failure))
@@ -244,6 +265,9 @@ class TetHexConversionDialog(NativeDialog):
                 self.status.setText(str(failure) + (' Previous candidate and preview restored.' if restored else
                     ' Preview restoration failed; adoption is locked. Reopen the dialog and candidate.'))
         self._buttons()
+
+    def _artifact_complete(self, operation, result):
+        return f'Saved complete conversion package: {result}'
 
     def _show_summary(self):
         c = self.candidate

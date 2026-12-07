@@ -21,7 +21,7 @@ from ..cae_core.errors import PrepError
 from .mesh_candidates import AssetDigest, NativeMesh, _sha
 
 
-GENERATED_SOLID_SOURCES = frozenset({"revolved_hex_sweep", "hybrid_hex_core", "hybrid_assembly", "tet4_to_hex8"})
+GENERATED_SOLID_SOURCES = frozenset({"revolved_hex_sweep", "hybrid_hex_core", "hybrid_assembly", "tet4_to_hex8", "pyramid_free"})
 
 
 def _saved_boundary_input_paths(request, report, assets, *, required):
@@ -140,11 +140,19 @@ class GeneratedSolidAdmission:
 
     @classmethod
     def read(cls, native, *, solver_adoption=True, solver_selection=None):
+        if native.source_kind == 'pyramid_free':
+            from .pyramid_free import read_native_admission
+            try:
+                return read_native_admission(native, solver_adoption=solver_adoption, solver_selection=solver_selection)
+            except (PrepError, InterruptedError):
+                raise
+            except (KeyError, TypeError, ValueError, OSError) as error:
+                raise PrepError('invalid_native_mesh', 'Malformed pyramid-free source package.', {'reason': str(error)}) from error
         if native.source_kind == 'tet4_to_hex8':
             from .tet_hex_conversion import read_native_admission
             try:
                 return read_native_admission(native, solver_adoption=solver_adoption)
-            except PrepError:
+            except (PrepError, InterruptedError):
                 raise
             except (KeyError, TypeError, ValueError, OSError) as error:
                 raise PrepError('invalid_native_mesh', 'Malformed Tet-to-Hex source assets.', {'reason': str(error)}) from error
@@ -302,6 +310,9 @@ class GeneratedSolidAdmission:
 
     def validate_coordinates(self, coordinates, *, reference_cad=None):
         """Check full SDK Jacobians and volumes after native field rounding."""
+        if self.mesh.source_kind == 'pyramid_free':
+            from .pyramid_free import validate_native_coordinates
+            return validate_native_coordinates(self, coordinates)
         if self.mesh.source_kind == 'tet4_to_hex8':
             from .tet_hex_conversion import validate_native_coordinates
             return validate_native_coordinates(self, coordinates)
@@ -327,7 +338,7 @@ class GeneratedSolidAdmission:
             raise PrepError("native_precision", "Native coordinate rounding invalidated the generated mesh.",
                             {"reason": report.get("error", process.stderr[-1000:])})
         counts = Counter(e.element_type for e in self.mesh.elements)
-        families = {4: "tet4", 5: "hex8", 7: "pyramid5"}
+        families = {4: "tet4", 5: "hex8", 6: "wedge6", 7: "pyramid5"}
         for typ, count in counts.items():
             row = report["quality"]["by_type"][families[typ]]
             floors = {"min_scaled_jacobian": self.minimum_scaled_jacobian,
@@ -364,6 +375,10 @@ def _reopen_with_quality(path, *, source_path=None, reference_cad=None):
         raw = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(raw, dict):
             raise PrepError("invalid_candidate", "A saved report must be a JSON object.")
+        if raw.get('method') == 'ordered-simplex-thirding':
+            from .pyramid_free import load_pyramid_free_candidate
+            candidate = load_pyramid_free_candidate(path)
+            return candidate, candidate.audit
         if raw.get('format') == 'caelab-tet4-to-hex8' or raw.get('source_kind') == 'tet4_to_hex8':
             from .tet_hex_conversion import load_tet_hex_candidate
             return load_tet_hex_candidate(path), None

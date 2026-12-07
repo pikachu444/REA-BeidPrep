@@ -50,6 +50,18 @@ def available_memory():
                 candidates.append(max(0, limit - used))
         except (OSError, ValueError):
             pass
+    if os.name != "nt":
+        try:
+            import resource
+
+            limit, _ = resource.getrlimit(resource.RLIMIT_AS)
+            if limit != resource.RLIM_INFINITY:
+                # Linux exposes virtual size separately from physical RSS;
+                # RLIMIT_AS limits virtual mappings, including shared libs.
+                pages = int(Path("/proc/self/statm").read_text().split()[0])
+                candidates.append(max(0, limit - pages * os.sysconf("SC_PAGE_SIZE")))
+        except (ImportError, AttributeError, OSError, ValueError, IndexError):
+            pass
     if os.name == "nt":
         try:
             import ctypes

@@ -3008,6 +3008,8 @@ class MeshWorkflow(QObject):
                                                    action_id="mesh.structured_builder")
         self.netgen_boundary_action = host._action("mesh", "Hybrid from saved CAD boundary…", self.netgen_boundary_mesh,
                                                    action_id="mesh.netgen_boundary_hybrid")
+        self.pyramid_free_action = host._action("mesh", "Pyramid-free CAD mixed mesh…", self.pyramid_free_mesh,
+                                               action_id="mesh.pyramid_free")
         self.features_action = host._action("mesh", "Inspect geometry features…", self.geometry_features,
                                             action_id="mesh.geometry_features")
         self.export_action = host._action("export", "Export Starter and Engine…", self.export, action_id="file.export_solver")
@@ -3097,6 +3099,17 @@ class MeshWorkflow(QObject):
             theme_mode=getattr(self.host, "theme_mode", "light"))
         if self.dialog.exec():
             self.host.refresh_document(rebuild_viewport=True)
+
+    def pyramid_free_mesh(self):
+        if self.host._busy or not self.host._finish_pending_edits():
+            return
+        if not self.host.session.describe().get("document_id"):
+            self.host.statusBar().showMessage("Create or open a model and prepare its material and solid property first.")
+            return
+        from .pyramid_free_workflow import PyramidFreeMeshDialog
+        self.dialog = PyramidFreeMeshDialog(self.host, enable_preview=self.host.viewport is not None)
+        self.dialog.adopted.connect(lambda result: self.host.refresh_document(rebuild_viewport=True))
+        self.dialog.exec()
 
     def export(self):
         if self.host._busy or not self.host._finish_pending_edits():

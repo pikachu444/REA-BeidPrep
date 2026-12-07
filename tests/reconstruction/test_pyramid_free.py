@@ -219,6 +219,43 @@ def test_netgen_step_timeout_retains_last_face_and_previous_surface_failure(tmp_
     assert (tmp_path / second["log"]).read_text().startswith("Face 9")
 
 
+def test_corner_only_seed_failure_triggers_retry_and_accepts_joint_improvement(tmp_path, monkeypatch):
+    """Passing SICN cannot hide a failed corner Jacobian, or veto its repair."""
+    import subprocess
+    from caelab_prep.adapters.pyramid_free_worker import fresh_netgen_seed
+    gmsh = pytest.importorskip("gmsh")
+    initial = np.array(((0., 0., 0.), (1., 0., 0.), (.5, .04, 0.), (.5, .016, .03)))
+    improved = np.array(((0., 0., 0.), (1., 0., 0.),
+        (.18828051356678077, .08965553693422709, 0.),
+        (.6671935532589381, .4424246587047094, .1593275395021247)))
+    commands = []
+
+    def worker(command, **kwargs):
+        commands.append(command)
+        np.savez_compressed(command[7], points=initial if len(commands) == 1 else improved,
+            tetrahedra=np.array(((0, 1, 2, 3),)), body_ids=np.array((0,)),
+            triangles=np.array(((0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3))),
+            face_ids=np.arange(4), cad_face_areas=np.ones(4), cad_body_volumes=np.array((1.,)),
+            hexahedra=np.empty((0, 8), int), wedges=np.empty((0, 6), int),
+            pyramids=np.empty((0, 5), int), quads=np.empty((0, 4), int), netgen_version=np.asarray("test"))
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(subprocess, "run", worker)
+    gmsh.initialize(readConfigFiles=False, interruptible=False)
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        gmsh.model.add("seed")
+        report = {}
+        fresh_netgen_seed(tmp_path / "source.step", tmp_path, 1., None, 10., report)
+        first, second = report["seed_attempts"]
+        assert first["quality"]["min_abs_sicn"] > .08
+        assert first["quality"]["min_corner_sj"] < .025
+        assert .08 < second["quality"]["min_abs_sicn"] < first["quality"]["min_abs_sicn"]
+        assert second["quality"]["min_corner_sj"] > .025 and second["selected"]
+    finally:
+        gmsh.finalize()
+
+
 @pytest.mark.parametrize("outcome", ["improved", "worse", "timeout"])
 @pytest.mark.parametrize("repair_policy,offset", [("tangent", .001), ("cavity", .1)])
 def test_quality_retry_keeps_the_better_complete_seed_with_one_shared_budget(tmp_path, monkeypatch, outcome,
@@ -263,6 +300,8 @@ def test_quality_retry_keeps_the_better_complete_seed_with_one_shared_budget(tmp
         assert commands[1][commands[1].index("--repair-seed") + 1] == str(tmp_path / "seed-stock.npz")
         if repair_policy == "cavity":
             assert commands[1][-2:] == ["--repair-kind", "cavity"]
+        else:
+            assert commands[1][-2:] == ["--repair-kind", "boundary"]
         selected = repair_policy if outcome == "improved" else "stock"
         assert report["selected_seed_policy"] == selected
         assert report["seed_checkpoint"] == f"seed-{selected}.npz"
@@ -319,6 +358,7 @@ def test_replay_reads_its_archived_bytes_when_original_paths_change(tmp_path, mo
         gmsh.finalize()
     source = tmp_path / "seed.npz"
     np.savez_compressed(source, points=points, tetrahedra=np.array(((0, 1, 2, 3),)),
+                        source_sha256=np.asarray(sha256(reference.read_bytes()).hexdigest()),
                         triangles=skin, face_ids=np.arange(4), body_ids=np.zeros(1, int),
                         cad_face_areas=np.ones(4), cad_body_volumes=np.array((1/6,)),
                         hexahedra=np.empty((0, 8), int), wedges=np.empty((0, 6), int),

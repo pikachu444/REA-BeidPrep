@@ -140,7 +140,7 @@ def snapshot_radioss_input(input_path: str | Path, run_dir: Path, check_cancelle
         visit(engine)
         stage["restart_letter"]=engine_restart_letter(files[engine]["data"],name,stage["run_number"])
     from ...application.solver_capabilities import (requirement_for_selection, requirements_in_bytes,
-        validate_requirement, validate_pyramid_profile_decks)
+        validate_requirement, validate_solver_profile_decks)
     requirement = requirement_for_selection(solver_selection) if solver_selection is not None else None
     declared = [value for item in files.values() for value in requirements_in_bytes(item["data"])]
     if declared and any(value != requirement for value in declared):
@@ -177,7 +177,7 @@ def snapshot_radioss_input(input_path: str | Path, run_dir: Path, check_cancelle
     if requirement is not None:
         contents = [(item["execution_path"], item["data"]) for item in files.values()]
         contents.extend((str(path), data) for path, data, _ in inherited_model)
-        physics_validation = validate_pyramid_profile_decks(contents)
+        physics_validation = validate_solver_profile_decks(contents, requirement)
     from .paths import ensure_snapshot_paths
     ensure_snapshot_paths(item['execution_path'] for item in files.values())
     owned_outputs={f'{name}.results.vtkhdf'.casefold(),f'{name}.results-cache.log'.casefold(),

@@ -31,6 +31,7 @@ def menu_sections(host):
                     groups["Object"], groups["Assignment"])),
         ("&Mesh", ((host.mesh_import.action, host.mesh_workflow.mesh_action,
                     host.mesh_workflow.structured_mesh_action, host.mesh_workflow.netgen_boundary_action,
+                    host.mesh_workflow.pyramid_free_action,
                     host.mesh_workflow.features_action),
                    (host.node_move_action, host.node_merge_action, host.shell_normal_action, host.element_deletion_action,
                     host.edge_split_action, host.part_reassignment_action, host.prepared_mesh_action))),

@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "id": "22067ca89ea5463fb917ed6797ea43a5",
+  "workdir": "/workspace/scratch/a89b47e29747/pyramid-free-gui-work/actual-ui-solver/runs/22067ca89ea5463fb917ed6797ea43a5",
+  "state": "completed",
+  "created_at": "2026-12-07T01:12:31.184131+00:00",
+  "finished_at": "2026-12-07T01:12:34.706079+00:00",
+  "request": {
+    "starter": "/workspace/scratch/a89b47e29747/pyramid-free-gui-work/actual-ui-solver/input/mixed_0000.rad",
+    "starter_executable": "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/starter_linux64_gf_db",
+    "engine_executable": "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/engine_linux64_gf_db",
+    "solver_root": "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge",
+    "threads": 1,
+    "processes": 1,
+    "mpi_executable": null,
+    "extra_arguments": [],
+    "timeout": 30,
+    "units": {
+      "mass": "Mg",
+      "length": "mm",
+      "time": "s"
+    },
+    "environment": {},
+    "engine_inputs": [
+      "/workspace/scratch/a89b47e29747/pyramid-free-gui-work/actual-ui-solver/input/mixed_0001.rad"
+    ],
+    "restart_from": null,
+    "solver_selection": {
+      "profile_id": "opencourant-solid-wedge6-law1-20261207-linux64-dp",
+      "starter_executable": "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/starter_linux64_gf_db",
+      "engine_executable": "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/engine_linux64_gf_db",
+      "starter_sha256": "cec537afac28aa08f70b06ab2ac73c0057de196478bdc24641c38377534e05fa",
+      "engine_sha256": "852ed566ec6b4c8fc4dc0b50b5585c319f72d83aacf0ec4d073d6be1d0823956"
+    }
+  },
+  "stages": [
+    {
+      "name": "starter",
+      "run_number": 0,
+      "input": "mixed_0000.rad",
+      "argv": [
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/starter_linux64_gf_db",
+        "-i",
+        "mixed_0000.rad",
+        "-np",
+        "1",
+        "-nt",
+        "1"
+      ],
+      "state": "completed",
+      "started_at": "2026-12-07T01:12:31.663605+00:00",
+      "log": "starter.log",
+      "solver_binding": {
+        "profile_id": "opencourant-solid-wedge6-law1-20261207-linux64-dp",
+        "starter_executable": "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/starter_linux64_gf_db",
+        "engine_executable": "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/engine_linux64_gf_db",
+        "starter_sha256": "cec537afac28aa08f70b06ab2ac73c0057de196478bdc24641c38377534e05fa",
+        "engine_sha256": "852ed566ec6b4c8fc4dc0b50b5585c319f72d83aacf0ec4d073d6be1d0823956"
+      },
+      "restart_inputs": {},
+      "returncode": 0,
+      "restart_artifacts": {
+        "mixed_0000_0001.rst": {
+          "sha256": "efea520c11a5bae8cde37cf108d4fdea41fe01cdf0c1d25788977f06ae4b7657",
+          "bytes": 3101631
+        }
+      },
+      "finished_at": "2026-12-07T01:12:32.630671+00:00",
+      "progress": {},
+      "control_state": {},
+      "listing": "mixed_0000.out",
+      "warning": false,
+      "user_break": false
+    },
+    {
+      "name": "engine",
+      "run_number": 1,
+      "input": "mixed_0001.rad",
+      "argv": [
+        "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/engine_linux64_gf_db",
+        "-i",
+        "mixed_0001.rad",
+        "-nt",
+        "1"
+      ],
+      "state": "completed",
+      "started_at": "2026-12-07T01:12:32.898970+00:00",
+      "log": "engine.log",
+      "solver_binding": {
+        "profile_id": "opencourant-solid-wedge6-law1-20261207-linux64-dp",
+        "starter_executable": "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/starter_linux64_gf_db",
+        "engine_executable": "/workspace/scratch/a89b47e29747/solver-connect-work/OpenCourant-wedge/exec/engine_linux64_gf_db",
+        "starter_sha256": "cec537afac28aa08f70b06ab2ac73c0057de196478bdc24641c38377534e05fa",
+        "engine_sha256": "852ed566ec6b4c8fc4dc0b50b5585c319f72d83aacf0ec4d073d6be1d0823956"
+      },
+      "restart_inputs": {
+        "mixed_0000_0001.rst": {
+          "sha256": "efea520c11a5bae8cde37cf108d4fdea41fe01cdf0c1d25788977f06ae4b7657",
+          "bytes": 3101631
+        }
+      },
+      "returncode": 0,
+      "restart_artifacts": {
+        "mixed_0001_0001.rst": {
+          "sha256": "3847f4a96091edfb0e9fe090128150116bd7359a1fa18a884fa9a5d921dd76c8",
+          "bytes": 3101895
+        }
+      },
+      "finished_at": "2026-12-07T01:12:34.588105+00:00",
+      "progress": {
+        "cycle": 200,
+        "time": 9.4338e-07,
+        "elapsed_seconds": 1.64,
+        "remaining_seconds": 0.09,
+        "total_cycles": 213
+      },
+      "control_state": {
+        "cycle": 130,
+        "time": 6.131952e-07,
+        "time_step": 4.716886e-09,
+        "energy_error_percent": 0.0,
+        "internal_energy": 0.0,
+        "kinetic_energy": 0.0,
+        "rotational_kinetic_energy": 0.0,
+        "external_work": 0.0,
+        "relative_mass_error": 0.0,
+        "elapsed_seconds": 1.05,
+        "remaining_seconds": 0.66,
+        "time_step_limiter": "SOLID",
+        "time_step_entity": 3585,
+        "reported_actions": [],
+        "observed_at": "2026-12-07T01:12:33.973249+00:00",
+        "source": "mixed_0001.ctl"
+      },
+      "listing": "mixed_0001.out",
+      "warning": false,
+      "user_break": false
+    }
+  ],
+  "progress": {
+    "cycle": 200,
+    "time": 9.4338e-07,
+    "elapsed_seconds": 1.64,
+    "remaining_seconds": 0.09,
+    "total_cycles": 213
+  },
+  "snapshot": {
+    "input_path": "/workspace/scratch/a89b47e29747/pyramid-free-gui-work/actual-ui-solver/input/mixed_0000.rad",
+    "solver_cwd": "/workspace/scratch/a89b47e29747/pyramid-free-gui-work/actual-ui-solver/input",
+    "input_revision": "d39c590d4df97aceaaf5078a917debf084ad6709766ab40765a0b238231ef19a",
+    "files": [
+      {
+        "source_path": "/workspace/scratch/a89b47e29747/pyramid-free-gui-work/actual-ui-solver/input/mixed_0000.rad",
+        "source_copy": ".source/000000.rad",
+        "execution_path": "mixed_0000.rad",
+        "stat": {
+          "st_size": 293963,
+          "st_mtime_ns": 1796605857757593270,
+          "st_ctime_ns": 1796605950908812110,
+          "st_ino": 1191348,
+          "st_dev": 65040
+        },
+        "original_sha256": "d39c590d4df97aceaaf5078a917debf084ad6709766ab40765a0b238231ef19a",
+        "execution_sha256": "d39c590d4df97aceaaf5078a917debf084ad6709766ab40765a0b238231ef19a"
+      },
+      {
+        "source_path": "/workspace/scratch/a89b47e29747/pyramid-free-gui-work/actual-ui-solver/input/mixed_0001.rad",
+        "source_copy": ".source/000001.rad",
+        "execution_path": "mixed_0001.rad",
+        "stat": {
+          "st_size": 114,
+          "st_mtime_ns": 1796605857757731436,
+          "st_ctime_ns": 1796605950908679637,
+          "st_ino": 1191347,
+          "st_dev": 65040
+        },
+        "original_sha256": "7aa3e6d5c58d9e1184d82f7bc7ced61decc1a7351ff47e071c3f8a720e9f72f6",
+        "execution_sha256": "7aa3e6d5c58d9e1184d82f7bc7ced61decc1a7351ff47e071c3f8a720e9f72f6"
+      }
+    ],
+    "includes": [],
+    "execution_input": "mixed_0000.rad",
+    "engine_input": "mixed_0001.rad",
+    "engine_files": [
+      {
+        "input": "mixed_0001.rad",
+        "run_number": 1,
+        "restart_letter": null
+      }
+    ],
+    "restart_inputs": [],
+    "run_name": "mixed",
+    "solver_requirement": {
+      "schema_version": 1,
+      "profile_id": "opencourant-solid-wedge6-law1-20261207-linux64-dp",
+      "starter_sha256": "cec537afac28aa08f70b06ab2ac73c0057de196478bdc24641c38377534e05fa",
+      "engine_sha256": "852ed566ec6b4c8fc4dc0b50b5585c319f72d83aacf0ec4d073d6be1d0823956",
+      "source_patch": "wedge6-row-sum-mass-20261207",
+      "material": "LAW1",
+      "isolid": 17,
+      "ismstr": 4,
+      "precision": "double",
+      "processes": 1,
+      "threads": 1,
+      "scope": "structural-lagrange-small-deformation"
+    },
+    "physics_validation": {
+      "profile_id": "opencourant-solid-wedge6-law1-20261207-linux64-dp",
+      "material_count": 1,
+      "property_count": 1,
+      "part_count": 1,
+      "element_count": 2040,
+      "scope": "structural-lagrange-small-deformation"
+    },
+    "model_files": [
+      {
+        "source_path": "/workspace/scratch/a89b47e29747/pyramid-free-gui-work/actual-ui-solver/input/mixed_0000.rad",
+        "source_copy": ".source/000000.rad",
+        "execution_path": "mixed_0000.rad",
+        "stat": {
+          "st_size": 293963,
+          "st_mtime_ns": 1796605857757593270,
+          "st_ctime_ns": 1796605950908812110,
+          "st_ino": 1191348,
+          "st_dev": 65040
+        },
+        "original_sha256": "d39c590d4df97aceaaf5078a917debf084ad6709766ab40765a0b238231ef19a",
+        "execution_sha256": "d39c590d4df97aceaaf5078a917debf084ad6709766ab40765a0b238231ef19a"
+      },
+      {
+        "source_path": "/workspace/scratch/a89b47e29747/pyramid-free-gui-work/actual-ui-solver/input/mixed_0001.rad",
+        "source_copy": ".source/000001.rad",
+        "execution_path": "mixed_0001.rad",
+        "stat": {
+          "st_size": 114,
+          "st_mtime_ns": 1796605857757731436,
+          "st_ctime_ns": 1796605950908679637,
+          "st_ino": 1191347,
+          "st_dev": 65040
+        },
+        "original_sha256": "7aa3e6d5c58d9e1184d82f7bc7ced61decc1a7351ff47e071c3f8a720e9f72f6",
+        "execution_sha256": "7aa3e6d5c58d9e1184d82f7bc7ced61decc1a7351ff47e071c3f8a720e9f72f6"
+      }
+    ],
+    "parent_run_id": null
+  },
+  "error": "",
+  "artifacts": {
+    "mixedA001": {
+      "sha256": "120d359d27daa8e39387ba5527a692e21ac79bf93362ec8486b2ae72835ce7b3",
+      "bytes": 143532
+    },
+    "mixedA004": {
+      "sha256": "860a3937ad5360e96bab6d4366102ecb52920591d81c8bc2999f1beb5bcb8123",
+      "bytes": 143532
+    },
+    "mixed_0001_0001.rst": {
+      "sha256": "3847f4a96091edfb0e9fe090128150116bd7359a1fa18a884fa9a5d921dd76c8",
+      "bytes": 3101895
+    },
+    "mixedA003": {
+      "sha256": "306a4d440f8cae84183777a92dc9fafc816c665026759b85a9779815afcd546b",
+      "bytes": 143532
+    },
+    "mixed_0001.ctl": {
+      "sha256": "6fe440bcf4c2e83b86de96caa280a10f3a87480f1ee777b7f4e0ffb33b028127",
+      "bytes": 456
+    },
+    "mixedA002": {
+      "sha256": "a8abe96a798706cd8aa3b7211a1d04c89908e5d9082d22fd260bf97722dd3fb3",
+      "bytes": 143532
+    },
+    "mixedA006": {
+      "sha256": "d6c7457686198341b47a6a5d2215e1881f96f50a9dcda637316d923905845c7a",
+      "bytes": 143532
+    },
+    "engine.log": {
+      "sha256": "d1f9c48b695810d2eb267e63458e787055a2b7bf0727ea4a9ffc51fac453e4d3",
+      "bytes": 3716
+    },
+    "mixedA009": {
+      "sha256": "611d5fb39660a9a1b425ab8475232802c832137e583b07b657e3e75b854eb6e1",
+      "bytes": 143532
+    },
+    "mixedT01": {
+      "sha256": "3b314bca76707d16916701a73cc424d5c4bfa39398ff21fc9e74d91f7e0ec67d",
+      "bytes": 1788
+    },
+    "mixedA008": {
+      "sha256": "2be89d6704749dd7fd042fa56e06efd85af94623591c6787c1900f5bb85f5f31",
+      "bytes": 143532
+    },
+    "mixedA005": {
+      "sha256": "07263232e93d1fe3636c562dd802212e5802ffc7c276508b763261ca5d22bf85",
+      "bytes": 143532
+    },
+    "mixed_0001.out": {
+      "sha256": "1f5587703c36be3524f85a1b8d860a06ce2dc0890dfee777555a77e1566f7e8b",
+      "bytes": 9962
+    },
+    "mixedA010": {
+      "sha256": "4a090682b3c8fd2b8516e898cef22bf28162cec28ce6c3d3ab127880121764fc",
+      "bytes": 143532
+    },
+    "mixedA007": {
+      "sha256": "6a8cc4e5ff5a9731c242789965e43cdfc6a638bcc775047cbe661abd0ae81739",
+      "bytes": 143532
+    },
+    "mixed_0000_0001.rst": {
+      "sha256": "efea520c11a5bae8cde37cf108d4fdea41fe01cdf0c1d25788977f06ae4b7657",
+      "bytes": 3101631
+    },
+    "mixed_0000.out": {
+      "sha256": "7a9a2b6a17e79fdbab9ab78e1d70881f41b3a37acc2ff43a4b804af3653c0524",
+      "bytes": 28286
+    },
+    "starter.log": {
+      "sha256": "69148a7631cb91c32cae72359b81ff05545ca17f091aa5273f06bcabb8ff1191",
+      "bytes": 3176
+    },
+    "mixed.results-cache.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "user_stop_requested": false,
+  "solver_requirement": {
+    "schema_version": 1,
+    "profile_id": "opencourant-solid-wedge6-law1-20261207-linux64-dp",
+    "starter_sha256": "cec537afac28aa08f70b06ab2ac73c0057de196478bdc24641c38377534e05fa",
+    "engine_sha256": "852ed566ec6b4c8fc4dc0b50b5585c319f72d83aacf0ec4d073d6be1d0823956",
+    "source_patch": "wedge6-row-sum-mass-20261207",
+    "material": "LAW1",
+    "isolid": 17,
+    "ismstr": 4,
+    "precision": "double",
+    "processes": 1,
+    "threads": 1,
+    "scope": "structural-lagrange-small-deformation"
+  },
+  "results_file": {
+    "state": "failed",
+    "files": 0,
+    "vtkhdf": null,
+    "message": "CACHE_WORKER: ModuleNotFoundError: No module named 'h5py'",
+    "final": true,
+    "observed_files": 10
+  },
+  "phase": "engine",
+  "active_engine": 1,
+  "control_state": {
+    "cycle": 130,
+    "time": 6.131952e-07,
+    "time_step": 4.716886e-09,
+    "energy_error_percent": 0.0,
+    "internal_energy": 0.0,
+    "kinetic_energy": 0.0,
+    "rotational_kinetic_energy": 0.0,
+    "external_work": 0.0,
+    "relative_mass_error": 0.0,
+    "elapsed_seconds": 1.05,
+    "remaining_seconds": 0.66,
+    "time_step_limiter": "SOLID",
+    "time_step_entity": 3585,
+    "reported_actions": [],
+    "observed_at": "2026-12-07T01:12:33.973249+00:00",
+    "source": "mixed_0001.ctl"
+  },
+  "last_control": null,
+  "log_tail": "************************************************************************\n**                                                                    **\n**                                                                    **\n**                         OpenCourant Engine                         **\n**                                                                    **\n**            Non-linear Finite Element Analysis Software             **\n**                                                                    **\n**                                                                    **\n**                                                                    **\n**                    Linux 64 bits, GNU compiler                     **\n**                      Double Precision Version                      **\n**                                                                    **\n**                                                                    **\n**                                                                    **\n************************************************************************\n** OpenCourant Software                                               **\n** COPYRIGHT (C) 2026 Siemens                                         **\n** Licensed under GNU Affero General Public License.                  **\n** See License file.                                                  **\n************************************************************************\n \n ROOT: mixed  RESTART: 0001\n NUMBER OF HMPP PROCESSES     1\n 07/12/2026\n NC=       0 T= 0.0000E+00 DT= 4.7169E-09 ERR=  0.0% DM/M= 0.0000E+00\n     ANIMATION FILE: mixedA001 WRITTEN\n     ANIMATION FILE: mixedA002 WRITTEN\n     ANIMATION FILE: mixedA003 WRITTEN\n     ANIMATION FILE: mixedA004 WRITTEN\n     ANIMATION FILE: mixedA005 WRITTEN\n NC=     100 T= 4.7169E-07 DT= 4.7169E-09 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          0.83 s  REMAINING TIME=          0.93 s\n     ANIMATION FILE: mixedA006 WRITTEN\n     ANIMATION FILE: mixedA007 WRITTEN\n     ANIMATION FILE: mixedA008 WRITTEN\n     ANIMATION FILE: mixedA009 WRITTEN\n     ANIMATION FILE: mixedA010 WRITTEN\n NC=     200 T= 9.4338E-07 DT= 4.7169E-09 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          1.55 s  REMAINING TIME=          0.09 s\n     RESTART FILES: mixed_0001_[0001-0001].rst WRITTEN\n  \n                           ** CPU USER TIME **\n  \n  \n                        ** SUMMARY **\n  \n #PROC  ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    \n   1   .1437E+01 .1005E-02 .5338E-02 .2686E-01 .1248E-02 .7696E-01 .1555E+01\n \n                   ** CUMULATIVE CPU TIME SUMMARY **\n  \n CONTACT SORTING.............: .0000E+00     0.00 % \n CONTACT FORCES..............: .8392E-04     0.01 % \n ELEMENT FORCES..............: .1437E+01    92.43 % \n KINEMATIC COND..............: .1005E-02     0.06 % \n INTEGRATION.................: .5338E-02     0.34 % \n ASSEMBLING..................: .7696E-01     4.95 % \n OTHERS (including I/O)......: .3432E-01     2.21 % \n TOTAL.......................: .1555E+01   100.00 % \n  \n                   ** MEMORY USAGE STATISTICS **\n  \n TOTAL MEMORY USED .........................:       43 MB\n MAXIMUM MEMORY PER PROCESSOR...............:       43 MB\n MINIMUM MEMORY PER PROCESSOR...............:       43 MB\n AVERAGE MEMORY PER PROCESSOR...............:       43 MB\n  \n                   ** DISK USAGE STATISTICS **\n  \n TOTAL DISK SPACE USED .....................:          4 MB\n ANIMATION/H3D/TH/OUTP SIZE ................:          1 MB\n RESTART FILE SIZE .........................:          2 MB\n  \n ELAPSED TIME     =          1.64 s\n                          0:00:01\n  \n     NORMAL TERMINATION      \n     TOTAL NUMBER OF CYCLES  :     213\n"
+}

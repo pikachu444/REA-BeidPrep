@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/workspace/scratch/a89b47e29747/rea-env/bin/python",
+    "-u",
+    "-X",
+    "faulthandler",
+    "-m",
+    "caelab_prep.adapters.pyramid_free_worker",
+    "/workspace/scratch/a89b47e29747/hexme-pyramid-free-dec07/i31o_dlr_f6/source.brep",
+    "/workspace/scratch/a89b47e29747/native-surface-recovery-work/dlr-production-auto/candidate",
+    "--netgen-size-mm",
+    "88.03427176833378",
+    "--seed-timeout",
+    "225"
+  ],
+  "output": "/workspace/scratch/a89b47e29747/native-surface-recovery-work/dlr-production-auto",
+  "state": "completed",
+  "timeout_seconds": 240,
+  "memory_limit_mib": 3072,
+  "returncode": 0,
+  "seconds": 134.0157605659988
+}
