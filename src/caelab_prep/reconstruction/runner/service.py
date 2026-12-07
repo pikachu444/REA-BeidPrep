@@ -381,7 +381,7 @@ class RunService:
         selection = _verify_selected_solver(request)
         restart_inputs = {}
         if selection is not None:
-            from ...application.solver_capabilities import requirement_for_selection, validate_pyramid_profile_decks
+            from ...application.solver_capabilities import requirement_for_selection, validate_solver_profile_decks
             snapshot=self._record["snapshot"]
             if snapshot["solver_requirement"] != requirement_for_selection(selection):
                 raise ValueError("실행 snapshot의 solver 요구조건이 달라졌습니다.")
@@ -396,7 +396,7 @@ class RunService:
                 if hashlib.sha256(data).hexdigest()!=item["execution_sha256"]:
                     raise ValueError("실행 직전 실험 입력 사본이 변경되었습니다.")
                 contents.append((item["execution_path"],data))
-            validate_pyramid_profile_decks(contents)
+            validate_solver_profile_decks(contents, snapshot["solver_requirement"])
             if phase == "engine":
                 from ._snapshot import restart_filename
                 engine_stage = next(item for item in snapshot["engine_files"] if item["run_number"] == run_number)

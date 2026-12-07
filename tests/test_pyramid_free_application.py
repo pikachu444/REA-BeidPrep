@@ -29,6 +29,7 @@ def mixed_package(tmp_path_factory):
         gmsh.model.occ.addBox(0, 0, 0, 2, 3, 4)
         gmsh.model.occ.synchronize()
         gmsh.write(str(root / "source.brep"))
+        shutil.copyfile(root / "source.brep", root / "original-input.brep")
         gmsh.option.setNumber("Mesh.MeshSizeMax", 1)
         gmsh.option.setNumber("Mesh.MeshSizeMin", 1)
         gmsh.model.mesh.generate(3)
@@ -42,6 +43,7 @@ def mixed_package(tmp_path_factory):
             expected_skin=skin, expected_curves=info["oriented_curves"])
         assert report["accepted"]
         report.update(method="ordered-simplex-thirding", source_cad="source.brep", seed_checkpoint="seed.msh",
+            source_original_path=str(root / "original-input.brep"), original_input_paths=[str(root / "original-input.brep")],
             sha256=sha256((root / "source.brep").read_bytes()).hexdigest(),
             seed_checkpoint_sha256=sha256((root / "seed.msh").read_bytes()).hexdigest(),
             mesh_sha256=sha256((root / "mesh.msh").read_bytes()).hexdigest())
@@ -59,6 +61,7 @@ def test_real_package_keeps_all_families_and_survives_relocation(mixed_package, 
     native = candidate.to_native_mesh()
     admission = GeneratedSolidAdmission.read(native, solver_adoption=False)
     assert admission.minimum_scaled_jacobian == .025
+    assert str(mixed_package / "original-input.brep") in admission.original_input_paths
     admission.validate_coordinates({n.id: n.xyz for n in native.nodes})
     saved = candidate.save(tmp_path)
     relocated = tmp_path / "renamed"
@@ -108,6 +111,22 @@ def test_cancelled_open_leaves_saved_package_unchanged(mixed_package):
     with pytest.raises(InterruptedError):
         load_pyramid_free_candidate(mixed_package, cancel=cancel)
     assert package_assets(mixed_package)[2] == before
+
+
+def test_adoption_cancellation_reaches_nested_inspections_and_resets(mixed_package):
+    from caelab_prep.application.tet_hex_conversion import cancellation_scope
+    from caelab_prep.reconstruction.meshing_process import current_cancellation
+    candidate = load_pyramid_free_candidate(mixed_package)
+    native = candidate.to_native_mesh()
+    cancel = Event()
+    cancel.set()
+    with cancellation_scope(cancel):
+        with pytest.raises(InterruptedError):
+            candidate.to_native_mesh()
+        with pytest.raises(InterruptedError):
+            GeneratedSolidAdmission.read(native, solver_adoption=False)
+    assert current_cancellation() is None
+    assert candidate.to_native_mesh() == native
 
 
 def test_saved_asset_names_cannot_escape_package(mixed_package, tmp_path):

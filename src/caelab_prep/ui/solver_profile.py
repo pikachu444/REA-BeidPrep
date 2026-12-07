@@ -3,7 +3,8 @@ from PySide6.QtCore import QSettings, Signal
 from PySide6.QtWidgets import QComboBox, QFileDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton, QVBoxLayout, QWidget
 
 from ..application.solver_capabilities import (EXPERIMENTAL_PYRAMID_LABEL,
-    EXPERIMENTAL_PYRAMID_LIMITS, EXPERIMENTAL_PYRAMID_PROFILE_ID, select_solver_profile)
+    EXPERIMENTAL_PYRAMID_LIMITS, EXPERIMENTAL_PYRAMID_PROFILE_ID, select_solver_profile,
+    EXPERIMENTAL_SOLID_WEDGE_LABEL, EXPERIMENTAL_SOLID_WEDGE_LIMITS, EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID)
 
 
 class SolverProfileSelector(QWidget):
@@ -14,8 +15,9 @@ class SolverProfileSelector(QWidget):
         layout=QVBoxLayout(self);layout.setContentsMargins(0,0,0,0)
         row=QHBoxLayout();layout.addLayout(row)
         self.profile=QComboBox();self.profile.setObjectName("solver.experimental_profile")
-        self.profile.addItem("기본 실행 · Pyramid5 실험 미사용", "")
+        self.profile.addItem("기본 실행 · 실험 solid 미사용", "")
         self.profile.addItem(EXPERIMENTAL_PYRAMID_LABEL, EXPERIMENTAL_PYRAMID_PROFILE_ID)
+        self.profile.addItem(EXPERIMENTAL_SOLID_WEDGE_LABEL, EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID)
         row.addWidget(self.profile,1)
         self.verify_button=QPushButton("실험 실행 파일 확인");row.addWidget(self.verify_button)
         self.note=QLabel();self.note.setWordWrap(True);layout.addWidget(self.note)
@@ -35,9 +37,13 @@ class SolverProfileSelector(QWidget):
     def _changed(self, *_):
         selected=bool(self.profile_id)
         self.verify_button.setVisible(selected)
-        self._set_note(EXPERIMENTAL_PYRAMID_LIMITS if selected else
-                          "기존 solver 실행을 사용합니다. 실험 Pyramid5가 필요한 모델은 별도 프로필을 선택해야 합니다.")
+        self._set_note(self._limits() if selected else
+                          "기존 solver 실행을 사용합니다. 실험 solid가 필요한 모델은 해당 프로필을 선택해야 합니다.")
         self.selectionChanged.emit()
+
+    def _limits(self):
+        return (EXPERIMENTAL_SOLID_WEDGE_LIMITS if self.profile_id == EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID
+                else EXPERIMENTAL_PYRAMID_LIMITS)
 
     def _set_note(self, text):
         self.note.setText(text)
@@ -64,9 +70,9 @@ class SolverProfileSelector(QWidget):
     def _verify(self):
         try:
             if self.selection() is not None:
-                self._set_note("검증된 실험 Starter·Engine 쌍을 확인했습니다. 실행 직전에 다시 확인합니다.\n"+EXPERIMENTAL_PYRAMID_LIMITS)
+                self._set_note("검증된 실험 Starter·Engine 쌍을 확인했습니다. 실행 직전에 다시 확인합니다.\n"+self._limits())
         except Exception as exc:
-            self._set_note(str(exc)+"\n"+EXPERIMENTAL_PYRAMID_LIMITS)
+            self._set_note(str(exc)+"\n"+self._limits())
         self.selectionChanged.emit()
 
 

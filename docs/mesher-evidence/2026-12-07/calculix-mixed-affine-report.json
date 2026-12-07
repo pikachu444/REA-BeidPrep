@@ -1,0 +1,23 @@
+{
+  "accepted": true,
+  "source_package": "/workspace/scratch/a89b47e29747/pyramid-free-gui-work/calculix-affine-v3/pyramid-free-1b546a26fe4d",
+  "cells": 1270,
+  "nodes": 812,
+  "free_interior_nodes": 387,
+  "results": [
+    {
+      "mode": "extension",
+      "max_displacement_error_mm": 4.976901852877386e-10,
+      "max_relative_stress_error": 4.012874761904762e-14,
+      "integration_points": 2921,
+      "seconds": 0.11203895600010583
+    },
+    {
+      "mode": "shear",
+      "max_displacement_error_mm": 4.998106616083131e-10,
+      "max_relative_stress_error": 2.3809523803547128e-07,
+      "integration_points": 2921,
+      "seconds": 0.05925583399948664
+    }
+  ]
+}

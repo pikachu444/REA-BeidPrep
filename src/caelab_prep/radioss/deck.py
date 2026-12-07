@@ -766,7 +766,7 @@ class DeckResource:
     def includes(self) -> list[dict]:
         return [{"path": item.path, "line": item.header_row + 1} for item in self.include_directives]
 
-    def mesh_projection(self, *, experimental_pyramid_mapping=False) -> dict:
+    def mesh_projection(self, *, experimental_pyramid_mapping=False, experimental_solid_wedge_mapping=False) -> dict:
         # Sparse coordinate edits retain native node IDs and original raw bytes.
         nodes: dict[int, list[float]] = {}
         cells = []
@@ -774,6 +774,8 @@ class DeckResource:
         part_element_kinds: dict[int, set[str]] = {}
         pyramid_ids = {int(match.group(1)) for line in self.lines
                        if (match := re.fullmatch(r"\s*# REA Pyramid5 element ([1-9]\d*)\s*", line))}
+        wedge_ids = {int(match.group(1)) for line in self.lines
+                     if (match := re.fullmatch(r"\s*# REA solid Wedge6 element ([1-9]\d*)\s*", line))}
         shapes = {"SHELL": ("quad", 4), "QUAD": ("quad", 4), "SH3N": ("triangle", 3), "BRICK": ("hexahedron", 8),
                   "TETRA4": ("tetra", 4), "TETRA10": ("tetra10", 10), "BEAM": ("line", 2), "TRUSS": ("line", 2),
                   "SPRING": ("line", 2), "SPHCEL": ("vertex", 1), "PENTA6": ("wedge",6), "PYRA5": ("pyramid",5)}
@@ -850,7 +852,7 @@ class DeckResource:
                         connectivity = ([identifier] if formulation == "SPHCEL" else
                                         [int(line[p:p + 10]) for p in range(10, (count + 1) * 10, 10)])
                         cell_kind = kind
-                        if formulation == "BRICK" and identifier in pyramid_ids and experimental_pyramid_mapping:
+                        if formulation == "BRICK" and identifier in pyramid_ids and experimental_pyramid_mapping and identifier not in wedge_ids:
                             if len(set(connectivity[:4])) != 4 or len(set(connectivity[4:])) != 1 or connectivity[4] in connectivity[:4]:
                                 raise ValueError("Marked Pyramid5 requires a distinct base and repeated apex.")
                             cell_kind, connectivity = "pyramid", connectivity[:5]
@@ -858,6 +860,15 @@ class DeckResource:
                             diagnostics.append({"severity": "warning", "code": "unverified_pyramid_mapping",
                                 "message": "Pyramid5 marker has no valid model solver requirement; original BRICK connectivity is retained.",
                                 "element_id": identifier, "part_id": part, "card_id": card.id, "resource_id": self.id})
+                        if formulation == "BRICK" and identifier in wedge_ids:
+                            if experimental_solid_wedge_mapping and identifier not in pyramid_ids:
+                                from .solid_wedge import solid_wedge_nodes_from_native
+                                connectivity = list(solid_wedge_nodes_from_native(connectivity))
+                                cell_kind = "wedge"
+                            else:
+                                diagnostics.append({"severity": "warning", "code": "unverified_solid_wedge_mapping",
+                                    "message": "Solid Wedge6 marker needs its matching model solver requirement; original BRICK connectivity is retained.",
+                                    "element_id": identifier, "part_id": part, "card_id": card.id, "resource_id": self.id})
                         if part is not None and formulation == "BRICK":
                             # Geometric type is determined per row; a pure
                             # Pyramid part must not acquire a phantom Hex kind.

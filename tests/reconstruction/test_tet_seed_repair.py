@@ -2,6 +2,7 @@
 
 import math
 import sys
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -10,11 +11,12 @@ from caelab_prep.reconstruction.tet_seed_repair import (
     apply_edge_retry_plan,
     diagnose_seed_boundary,
     fixed_facet_sicn_bounds,
+    plan_boundary_edge_retry,
     plan_tangent_edge_retry,
 )
 
 
-@pytest.mark.parametrize("kind", ["tangent", "cavity"])
+@pytest.mark.parametrize("kind", ["tangent", "boundary", "cavity"])
 def test_worker_refuses_retry_from_different_or_unbound_original_cad(tmp_path, kind):
     pytest.importorskip("netgen")
     from caelab_prep.adapters.pyramid_free_netgen import write_seed
@@ -138,6 +140,7 @@ def test_native_curve_retry_preserves_geometry_and_respects_size(tmp_path):
     shape = topology.complete.shape
     mass, faces, vertices = shape.mass, len(shape.faces), [tuple(v.p) for v in shape.vertices]
     plan = plan_tangent_edge_retry(topology, arrays, .5)
+    assert plan_boundary_edge_retry(topology, arrays, .5) == dict(plan, kind="tangent")
     assert plan["eligible"] and plan["predicted_min_facet_sicn"] >= .16
     assert plan["edge_ids"] == sorted(selected)
     assert max(plan["maximum_chord"].values()) <= .5
@@ -165,3 +168,85 @@ def test_too_small_requested_size_does_not_silently_raise_the_limit(tmp_path):
     plan = plan_tangent_edge_retry(topology, arrays, .02)
     assert not plan["eligible"] and plan["partitions"] == {}
     assert max(row["spacing"] for row in plan["spacing_search"]) <= .02
+
+
+def _junction_fixture():
+    class Vertex:
+        def __init__(self, point):
+            self.p = point
+
+    shared = Vertex((0., 0., 0.))
+
+    class Curve:
+        parameter_interval = (0., 10.)
+        partition = None
+
+        def __init__(self, slope):
+            self.slope = slope
+            self.vertices = [shared, Vertex(self.Value(10.))]
+            primitive = lambda u: .5*(u*np.sqrt(1+u*u)+np.arcsinh(u))
+            self.mass = float((primitive(slope)-primitive(slope-.6))/.06)
+
+        def Value(self, parameter):
+            return (parameter, self.slope*parameter-.03*parameter**2, 0.)
+
+        def Tangent(self, parameter):
+            return SimpleNamespace(x=1., y=self.slope-.06*parameter, z=0.)
+
+    curves = [Curve(math.tan(math.radians(1.81))), Curve(0.)]
+    topology = SimpleNamespace(complete=SimpleNamespace(edges=curves, faces=[SimpleNamespace(edges=curves)]),
+                               original_edges={curve: i for i, curve in enumerate(curves)}, rebuild=lambda: None)
+    points, lines, owners, first = [(0., 0., 0.)], [], [], []
+    for owner, curve in enumerate(curves):
+        previous = 0
+        for value in np.linspace(.25, 10., 40):
+            node = len(points)
+            if previous == 0:
+                first.append(node)
+            points.append(curve.Value(value))
+            lines.append((previous, node))
+            owners.append(owner)
+            previous = node
+    arrays = dict(points=np.asarray(points), triangles=np.array(((0, *first),)), face_ids=np.array((0,)),
+                  boundary_edges=np.array(lines), boundary_edge_ids=np.array(owners))
+    return topology, arrays
+
+
+def test_general_junction_selects_unequal_existing_curve_intervals_without_changing_cad():
+    topology, arrays = _junction_fixture()
+    assert not plan_tangent_edge_retry(topology, arrays, 6.)['eligible']
+    original = arrays['points'].copy()
+    plan = plan_boundary_edge_retry(topology, arrays, 6.)
+    assert plan['eligible'] and plan['kind'] == 'junction'
+    assert plan['predicted_min_facet_sicn'] > .08
+    assert plan['total_first_interval_pairs_evaluated'] <= 4096
+    assert not np.isclose(*[s['estimated_first_arc_interval'] for s in plan['selection']])
+    assert all(s['estimated_first_arc_interval'] <= 6. for s in plan['selection'])
+    assert all(s['planned_maximum_chord_mm'] <= 6. for s in plan['curve_chord_samples'].values())
+    assert all(s['coordinate_recovery_error_mm'] < 1e-9 for s in plan['selection'])
+    apply_edge_retry_plan(topology, plan)
+    for i, curve in enumerate(topology.complete.edges):
+        # Every retained partition is a native seed sample; later samples stay.
+        assert np.allclose(np.array(curve.partition)*40, np.round(np.array(curve.partition)*40), atol=1e-8)
+        assert curve.partition[-1] == pytest.approx(.975)
+        assert curve.Value(10.) == tuple(original[40 if i == 0 else 80])
+    np.testing.assert_array_equal(arrays['points'], original)
+    assert plan['source_boundary_changed'] and not plan['cad_geometry_modified']
+
+
+@pytest.mark.parametrize('obstruction', ['locked', 'size', 'missing_endpoint', 'off_curve'])
+def test_general_junction_rejects_ineligible_curve_chains(obstruction):
+    topology, arrays = _junction_fixture()
+    options, size = {}, 6.
+    if obstruction == 'locked':
+        options['locked_edge_ids'] = [0]
+    elif obstruction == 'size':
+        size = .01
+    elif obstruction == 'missing_endpoint':
+        arrays['boundary_edges'] = np.delete(arrays['boundary_edges'], 39, axis=0)
+        arrays['boundary_edge_ids'] = np.delete(arrays['boundary_edge_ids'], 39)
+    elif obstruction == 'off_curve':
+        arrays['points'][20, 2] += .01
+    plan = plan_boundary_edge_retry(topology, arrays, size, **options)
+    assert not plan['eligible'] and plan['partitions'] == {}
+    assert not plan['source_boundary_changed']

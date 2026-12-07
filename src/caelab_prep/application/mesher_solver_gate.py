@@ -12,7 +12,8 @@ from .tet10_geometry import native_tet10_nodes
 
 
 # (Gmsh type, dimension, order, full node count). The tested OpenCourant wedge
-# keyword selects a thick shell, so an ordinary wedge has no entry here.
+# keyword selects a thick shell, and stock BRICK misallocates repeated-corner
+# mass. Solid Wedge6 is enabled only by its measured separate binary profile.
 _CCX = {(4, 3, 1, 4): "C3D4", (5, 3, 1, 8): "C3D8", (6, 3, 1, 6): "C3D6",
         (11, 3, 2, 10): "C3D10", (2, 2, 1, 3): "S3", (3, 2, 1, 4): "S4"}
 _RAD = {(4, 3, 1, 4): "/TETRA4", (5, 3, 1, 8): "/BRICK",
@@ -25,11 +26,16 @@ def require_generated_mesh_support(mesh, *, solver, version, solver_selection=No
     """Validate the entire physical connectivity before opening an export file."""
     profile = _PROFILES.get((solver, version))
     if solver_selection is not None:
-        from .solver_capabilities import verify_solver_selection
+        from .solver_capabilities import (verify_solver_selection, EXPERIMENTAL_PYRAMID_PROFILE_ID,
+                                          EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID)
         selection = verify_solver_selection(solver_selection)
         if solver != "opencourant" or version != selection.profile_id:
             raise PrepError("solver_profile_mismatch", "The experimental binary profile must be selected explicitly; it does not change a released solver profile.")
-        profile = {(4, 3, 1, 4): "/TETRA4", (5, 3, 1, 8): "/BRICK", (7, 3, 1, 5): "/BRICK:Pyramid5"}
+        profile = {(4, 3, 1, 4): "/TETRA4", (5, 3, 1, 8): "/BRICK"}
+        if selection.profile_id == EXPERIMENTAL_PYRAMID_PROFILE_ID:
+            profile[(7, 3, 1, 5)] = "/BRICK:Pyramid5"
+        elif selection.profile_id == EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID:
+            profile[(6, 3, 1, 6)] = "/BRICK:SolidWedge6"
     if profile is None or not mesh.elements:
         raise PrepError("solver_element_unsupported", f"No generated-mesh profile for {solver} {version}, or empty mesh.")
     kinds = set()

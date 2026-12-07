@@ -539,9 +539,15 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
             resource = self._model_resource(resource_id)
             identifier = self._allocate_native_id("PROP", native_id)
             text = solid_block(identifier, name, newline=resource.newline, element_family=element_family)
-            if element_family == "pyramid5_experimental":
-                from .solver_capabilities import requirement_for_selection, requirement_comment
-                comment = requirement_comment(requirement_for_selection(solver_selection))
+            if element_family in {"pyramid5_experimental", "solid_wedge6_experimental"}:
+                from .solver_capabilities import (requirement_for_selection, requirement_comment,
+                    EXPERIMENTAL_PYRAMID_PROFILE_ID, EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID)
+                requirement = requirement_for_selection(solver_selection)
+                expected_profile = (EXPERIMENTAL_PYRAMID_PROFILE_ID if element_family == "pyramid5_experimental"
+                                    else EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID)
+                if requirement["profile_id"] != expected_profile:
+                    raise PrepError("solver_profile_mismatch", "The property family needs its matching verified solver profile.")
+                comment = requirement_comment(requirement)
                 text = text.replace(resource.newline, resource.newline + comment + resource.newline, 1)
             return self._insert_model_card(resource, text,
                                            f"Create {element_family} property", expected_revision)
@@ -850,12 +856,19 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                 keyword = "SHELL" if structured_quad else "BRICK" if structured_hex else "TETRA10" if tetra10 else "SH3N" if native_mesh.dimension == 2 else "TETRA4"
                 cells = cells_by_part.get(part.uuid, [])
                 if generated_solid:
-                    for family, keyword in ((5, "BRICK"), (7, "BRICK"), (4, "TETRA4")):
+                    for family, keyword in ((5, "BRICK"), (6, "BRICK"), (7, "BRICK"), (4, "TETRA4")):
                         family_cells = [cell for cell in cells if cell.element_type == family]
                         if family_cells:
                             rows = []
                             for cell in family_cells:
                                 connectivity = cell.node_ids
+                                if family == 6:
+                                    from ..radioss.solid_wedge import native_solid_wedge_nodes
+                                    from .solver_capabilities import EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID
+                                    if solver_requirement is None or solver_requirement["profile_id"] != EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID:
+                                        raise PrepError("solver_element_unsupported", "Solid Wedge6 requires its explicit verified solver profile.")
+                                    rows.append(f"# REA solid Wedge6 element {element_map[cell.id]}")
+                                    connectivity = native_solid_wedge_nodes(connectivity)
                                 if family == 7:
                                     if solver_requirement is None:
                                         raise PrepError("solver_element_unsupported", "Pyramid5 requires an explicit verified solver profile.")
@@ -1742,16 +1755,23 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                 resources = self._deck_resources(document)
                 nodes: dict[int, list[float]] = {}; node_resources: dict[int, list[str]] = {}; cells = []; diagnostics = []
                 part_element_kinds: dict[int, set[str]] = {}
-                from .solver_capabilities import requirements_in_bytes
+                from .solver_capabilities import (requirements_in_bytes, EXPERIMENTAL_PYRAMID_PROFILE_ID,
+                                                  EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID)
                 markers = "\n".join(line for resource in resources for line in resource.lines
                                     if "REA solver requirement" in line).encode("latin1")
                 try:
-                    experimental_pyramid_mapping = bool(requirements_in_bytes(markers))
+                    profiles = {item["profile_id"] for item in requirements_in_bytes(markers)}
+                    experimental_pyramid_mapping = profiles == {EXPERIMENTAL_PYRAMID_PROFILE_ID}
+                    experimental_solid_wedge_mapping = profiles == {EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID}
+                    if len(profiles) > 1:
+                        diagnostics.append({"severity": "warning", "code": "conflicting_solver_requirements",
+                                            "message": "Conflicting experimental profiles; original BRICK connectivity is retained."})
                 except PrepError as exc:
-                    experimental_pyramid_mapping = False
+                    experimental_pyramid_mapping = experimental_solid_wedge_mapping = False
                     diagnostics.append({"severity": "warning", "code": "invalid_solver_requirement", "message": str(exc)})
                 for resource in resources:
-                    projection = resource.mesh_projection(experimental_pyramid_mapping=experimental_pyramid_mapping)
+                    projection = resource.mesh_projection(experimental_pyramid_mapping=experimental_pyramid_mapping,
+                        experimental_solid_wedge_mapping=experimental_solid_wedge_mapping)
                     for part, kinds in projection["part_element_kinds"].items():
                         part_element_kinds.setdefault(part, set()).update(kinds)
                     for identifier, point in zip(projection["node_ids"], projection["points"]):
@@ -2814,14 +2834,14 @@ class PrepSession(AnalysisCaseCommands, SourceModelCommands, ModelRelationComman
                     "diagnostics": self.diagnostics(), "engine_companion": "preserved imported roots" if has_native_roots else "not generated or rewritten"}
 
     def _validate_solver_profile(self, contents, solver_selection=None):
-        from .solver_capabilities import requirement_for_selection, requirements_in_bytes, validate_pyramid_profile_decks
+        from .solver_capabilities import requirement_for_selection, requirements_in_bytes, validate_solver_profile_decks
         declared = [value for _, payload in contents for value in requirements_in_bytes(payload)]
         if not declared and solver_selection is None:
             return None
         requirement = requirement_for_selection(solver_selection)
         if any(value != requirement for value in declared):
             raise PrepError("solver_profile_mismatch", "The model requires a different experimental solver profile.")
-        validate_pyramid_profile_decks(contents)
+        validate_solver_profile_decks(contents, requirement)
         return requirement
 
     @_file_boundary

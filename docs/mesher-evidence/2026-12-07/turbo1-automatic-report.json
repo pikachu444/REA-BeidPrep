@@ -1,0 +1,697 @@
+{
+  "input": "i26o_gc_turbo_vol1.brep",
+  "source_original_path": "/workspace/scratch/a89b47e29747/hexme-upstream/original/i26o_gc_turbo_vol1.brep",
+  "original_input_paths": [
+    "/workspace/scratch/a89b47e29747/hexme-upstream/original/i26o_gc_turbo_vol1.brep"
+  ],
+  "sha256": "45efd575f37949f6b878bcee61ccb894ceca75575ae1029a39658eb172edfb32",
+  "gmsh": "4.15.2",
+  "method": "ordered-simplex-thirding",
+  "seed": "Netgen OCC",
+  "stage": "complete",
+  "source_cad": "source.brep",
+  "netgen_size_mm": 15.043046774444452,
+  "seed_attempts": [
+    {
+      "sizing": "stock",
+      "log": "netgen-stock.log",
+      "seconds": 31.077,
+      "exit_code": 0,
+      "timed_out": false,
+      "last_reported_face": {
+        "number": 290,
+        "total": 290,
+        "projection": "parameter space projection"
+      },
+      "surface_error_faces": [],
+      "kernel_message": "ImproveMesh",
+      "quality": {
+        "count": 236255,
+        "min_abs_sicn": 0.06218657795120289,
+        "below_sicn_floor": 2,
+        "min_corner_sj": 0.01831173332769162,
+        "below_sj_floor": 2,
+        "worst_element_tag": 261269,
+        "worst_centroid_mm": [
+          29.289740268324756,
+          -183.9931605268771,
+          -54.75644047108338
+        ]
+      }
+    },
+    {
+      "sizing": "tangent",
+      "log": "netgen-tangent.log",
+      "seconds": 61.623,
+      "exit_code": 0,
+      "timed_out": false,
+      "last_reported_face": {
+        "number": 290,
+        "total": 290,
+        "projection": "parameter space projection"
+      },
+      "surface_error_faces": [],
+      "kernel_message": "Completed boundary retry checkpoint: seed-tangent-smoothed.npz",
+      "retry_plan": {
+        "minimum_sicn": 0.08,
+        "deficient_facets": 2,
+        "minimum_fixed_facet_bound": 0.07897454871578281,
+        "face_ids": [
+          64
+        ],
+        "edge_ids": [
+          262,
+          339
+        ],
+        "facets": [
+          {
+            "index": 19792,
+            "face_id": 64,
+            "nodes": [
+              225,
+              4122,
+              4655
+            ],
+            "sicn_upper_bound": 0.07897454871578281
+          },
+          {
+            "index": 19793,
+            "face_id": 64,
+            "nodes": [
+              4121,
+              4655,
+              4122
+            ],
+            "sicn_upper_bound": 0.07930023621963267
+          }
+        ],
+        "reason": "A general CAD curve junction admits an improved boundary discretization",
+        "eligible": true,
+        "kind": "junction",
+        "partitions": {
+          "262": [
+            0.018118040187864032,
+            0.03629716798131854,
+            0.05453735822078164,
+            0.07283905650832301,
+            0.09120326088838009,
+            0.10963087670086637,
+            0.1281975868875192,
+            0.1472381766091393,
+            0.16372693839556687,
+            0.1785256460763059,
+            0.19315010398239496,
+            0.20780224414513584,
+            0.2224968476742408,
+            0.23723401757806578,
+            0.2520135779101912,
+            0.2682945598928758,
+            0.2831600314149731,
+            0.2980623888094419,
+            0.3129628637986115,
+            0.3277815925572725,
+            0.34258690171502715,
+            0.3574637841649636,
+            0.37249013257780283,
+            0.38763737438487683,
+            0.40283322381096576,
+            0.4180109638555758,
+            0.43311553862550506,
+            0.44819564699674175,
+            0.4632767387684645,
+            0.47835667251504266,
+            0.4934342527262884,
+            0.5085087031073823,
+            0.5235797859835312,
+            0.5386476218836121,
+            0.5537192711315612,
+            0.5690010686895022,
+            0.5845532728549216,
+            0.6001226562810578,
+            0.6154410117941541,
+            0.6305208894064365,
+            0.6455961783032085,
+            0.6606785884556043,
+            0.6757688841473547,
+            0.6909473434757631,
+            0.7063440981842508,
+            0.7218184174058824,
+            0.7371952909443719,
+            0.7524306593769023,
+            0.7693447595311229,
+            0.7848361348469313,
+            0.8002588509831968,
+            0.8155225855733172,
+            0.8307699657900894,
+            0.8460428524257255,
+            0.86134579222879,
+            0.9227738188118842
+          ],
+          "339": [
+            0.02595854200705722,
+            0.05174683022977933,
+            0.07737511613882775,
+            0.1028534190009421,
+            0.12819154225847118,
+            0.15339908923901616,
+            0.17848547825275005,
+            0.2034596663869523,
+            0.22832991468794725,
+            0.25310657929925967,
+            0.27779847238029964,
+            0.30241428999262154,
+            0.3269626244822839,
+            0.3514519765636552,
+            0.3758907671408994,
+            0.40028720370178394,
+            0.42464952818542573,
+            0.4489864527163204,
+            0.4733061914251179,
+            0.4976169357690581,
+            0.5219268654744492,
+            0.5462441594477682,
+            0.57057700668597,
+            0.5949337613918529,
+            0.6217168060988749,
+            0.6461510604165283,
+            0.6706350346998462,
+            0.6951771448765864,
+            0.7197858861093124,
+            0.7444698446209149,
+            0.7692377097844524
+          ]
+        },
+        "original_edge_lengths": {
+          "262": 100.18391841214451,
+          "339": 60.66796877976093
+        },
+        "affected_edge_ids": [
+          262,
+          339
+        ],
+        "method": "unequal first-interval CAD curve retry with coordinated transition",
+        "predicted_min_facet_sicn": 0.11101194872723914,
+        "tested_candidates": 81,
+        "junction_tangent_angle_degrees": 1.8100478341856974,
+        "selection": [
+          {
+            "edge_id": 262,
+            "first_original_node": 4118,
+            "estimated_first_arc_interval": 7.526503329842211,
+            "removed_prefix_nodes": 4,
+            "removed_transition_nodes": 3,
+            "estimated_transition_arc": 13.54770930511597,
+            "coordinate_recovery_error_mm": 3.351623381340333e-14
+          },
+          {
+            "edge_id": 339,
+            "first_original_node": 4647,
+            "estimated_first_arc_interval": 13.731591606833607,
+            "removed_prefix_nodes": 8,
+            "removed_transition_nodes": 0,
+            "estimated_transition_arc": 13.731591606833607,
+            "coordinate_recovery_error_mm": 3.256115871121665e-14
+          }
+        ],
+        "curve_chord_samples": {
+          "262": {
+            "before_sampled_maximum_deviation_mm": 0.008017341467220511,
+            "planned_sampled_maximum_deviation_mm": 0.12207030294794605,
+            "before_maximum_chord_mm": 1.9299406680913533,
+            "planned_maximum_chord_mm": 7.521222351503122
+          },
+          "339": {
+            "before_sampled_maximum_deviation_mm": 0.005917394376848333,
+            "planned_sampled_maximum_deviation_mm": 0.40568760591907943,
+            "before_maximum_chord_mm": 1.6572715311868693,
+            "planned_maximum_chord_mm": 13.699568045409094
+          }
+        },
+        "approximation_scope": "Quarter/midpoint samples on curve chords; not a certified maximum",
+        "parameter_backend": "native seed coordinate projection and dense chord arc table",
+        "source_boundary_changed": true,
+        "cad_geometry_modified": false,
+        "native_curvature_partition_preserved": false,
+        "user_maximum_size": 15.043046774444452,
+        "requires_surface_repair": true,
+        "total_first_interval_pairs_evaluated": 81,
+        "checkpoints": [
+          "seed-tangent-surface-before.npz",
+          "seed-tangent-surface-after.npz",
+          "seed-tangent-volume.npz",
+          "seed-tangent-smoothed.npz"
+        ],
+        "surface_repair": {
+          "method": "UV-convex same-CAD-face diagonal exchange",
+          "changes": [
+            {
+              "face_id": 64,
+              "triangle_indices": [
+                19760,
+                19761
+              ],
+              "old_triangles": [
+                [
+                  4640,
+                  225,
+                  4114
+                ],
+                [
+                  4114,
+                  225,
+                  4115
+                ]
+              ],
+              "new_triangles": [
+                [
+                  225,
+                  4115,
+                  4640
+                ],
+                [
+                  4114,
+                  4640,
+                  4115
+                ]
+              ],
+              "old_uv": [
+                [
+                  [
+                    3.9421415102381276,
+                    0.146976555225535
+                  ],
+                  [
+                    4.1872046154341,
+                    0.146976555225535
+                  ],
+                  [
+                    3.945410895580461,
+                    0.4977331129698906
+                  ]
+                ],
+                [
+                  [
+                    3.945410895580461,
+                    0.4977331129698906
+                  ],
+                  [
+                    4.1872046154341,
+                    0.146976555225535
+                  ],
+                  [
+                    4.051045453033816,
+                    0.3663436435468387
+                  ]
+                ]
+              ],
+              "new_uv": [
+                [
+                  [
+                    4.1872046154341,
+                    0.146976555225535
+                  ],
+                  [
+                    4.051045453033816,
+                    0.3663436435468387
+                  ],
+                  [
+                    3.9421415102381276,
+                    0.146976555225535
+                  ]
+                ],
+                [
+                  [
+                    3.945410895580461,
+                    0.4977331129698906
+                  ],
+                  [
+                    3.9421415102381276,
+                    0.146976555225535
+                  ],
+                  [
+                    4.051045453033816,
+                    0.3663436435468387
+                  ]
+                ]
+              ],
+              "old_bounds": [
+                0.06602966646382943,
+                0.09637851438471559
+              ],
+              "new_bounds": [
+                0.1110119487272385,
+                0.14115344522351603
+              ],
+              "oriented_patch_perimeter_preserved": true,
+              "convex_in_cad_uv": true,
+              "projection_crossing_fractions": [
+                0.8454333163646098,
+                0.3670620965582325
+              ],
+              "before_cad_sampling": {
+                "centroid_deviations_mm": [
+                  0.3700247274042617,
+                  0.2737701334863841
+                ],
+                "edge_midpoint_deviations_mm": [
+                  0.41981210447869405,
+                  0.4084688807501639,
+                  8.350901128627864e-05,
+                  0.4084688807501639,
+                  0.12707187750645585,
+                  0.0801339036697371
+                ],
+                "sampled_maximum_mm": 0.41981210447869405,
+                "scope": "Linear interpolation versus exact CAD at matching UV samples; not a closest-point or continuous maximum"
+              },
+              "after_cad_sampling": {
+                "centroid_deviations_mm": [
+                  0.2810377267086347,
+                  0.0736674667359616
+                ],
+                "edge_midpoint_deviations_mm": [
+                  0.12707187750645585,
+                  0.08520921853104992,
+                  0.41981210447869405,
+                  8.350901128627864e-05,
+                  0.08520921853104992,
+                  0.0801339036697371
+                ],
+                "sampled_maximum_mm": 0.41981210447869405,
+                "scope": "Linear interpolation versus exact CAD at matching UV samples; not a closest-point or continuous maximum"
+              }
+            }
+          ],
+          "deficient_facets_before": 1,
+          "coordinates_unchanged": true,
+          "cad_curve_segments_unchanged": true,
+          "cad_face_ownership_unchanged": true,
+          "maximum_flips": 32,
+          "applied_flips": 1,
+          "affected_cad_faces": [
+            64
+          ],
+          "deficient_facets_after": 0,
+          "minimum_fixed_facet_bound": 0.1110119487272385,
+          "changed_triangle_rows": 2,
+          "budget_exhausted": false
+        },
+        "actual_curve_discretization": {
+          "262": {
+            "intervals": 57,
+            "sampled_maximum_deviation_mm": 0.12207030294794605,
+            "maximum_chord_mm": 7.521222351503122,
+            "parameter_recovery_error_mm": 2.929642751054232e-14
+          },
+          "339": {
+            "intervals": 32,
+            "sampled_maximum_deviation_mm": 0.40568760591907943,
+            "maximum_chord_mm": 13.699568045409094,
+            "parameter_recovery_error_mm": 8.788928253162695e-14
+          }
+        },
+        "volume_fill_preservation": {
+          "boundary_coordinates_unchanged": true,
+          "oriented_owned_triangles_unchanged": true,
+          "oriented_curve_segments_unchanged": true,
+          "curve_ownership_unchanged": true
+        },
+        "interior_smoothing": {
+          "method": "bounded constrained single and coupled interior-star smoothing",
+          "below_before": 2,
+          "single_trials": 3,
+          "coupled_trials": [
+            {
+              "nodes": [
+                55576
+              ],
+              "affected_tetrahedra": 28,
+              "minimum_normalized_quality": 0.8250349887953989,
+              "iterations": 29,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                55576
+              ],
+              "affected_tetrahedra": 28,
+              "minimum_normalized_quality": 0.8250349805838588,
+              "iterations": 120,
+              "solver_success": false
+            },
+            {
+              "nodes": [
+                55576,
+                55574
+              ],
+              "affected_tetrahedra": 39,
+              "minimum_normalized_quality": 0.918433772306965,
+              "iterations": 7,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                55576,
+                55574
+              ],
+              "affected_tetrahedra": 39,
+              "minimum_normalized_quality": 0.9184337723076528,
+              "iterations": 12,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                55576,
+                55574
+              ],
+              "affected_tetrahedra": 39,
+              "minimum_normalized_quality": 0.9184337723076565,
+              "iterations": 14,
+              "solver_success": true
+            },
+            {
+              "nodes": [
+                55576,
+                55574,
+                55645
+              ],
+              "affected_tetrahedra": 40,
+              "minimum_normalized_quality": 0.9929918938022053,
+              "iterations": 65,
+              "solver_success": false
+            },
+            {
+              "nodes": [
+                55576,
+                55574,
+                55645
+              ],
+              "affected_tetrahedra": 40,
+              "minimum_normalized_quality": 0.9929787342716514,
+              "iterations": 120,
+              "solver_success": false
+            },
+            {
+              "nodes": [
+                55576,
+                55574,
+                55645
+              ],
+              "affected_tetrahedra": 40,
+              "minimum_normalized_quality": 0.9929919180349134,
+              "iterations": 120,
+              "solver_success": false
+            },
+            {
+              "nodes": [
+                55576,
+                55574,
+                55645,
+                55585
+              ],
+              "affected_tetrahedra": 49,
+              "minimum_normalized_quality": 1.0249999999996366,
+              "iterations": 5,
+              "solver_success": true
+            }
+          ],
+          "changes": [
+            {
+              "node": 44392,
+              "before": [
+                36.541867025913845,
+                -181.01468005595686,
+                -47.28818912192035
+              ],
+              "after": [
+                35.81897720334074,
+                -181.43669727479957,
+                -47.93159734820994
+              ],
+              "method": "single"
+            },
+            {
+              "node": 55576,
+              "before": [
+                32.82445606422941,
+                -182.5985388466833,
+                -50.22438730261038
+              ],
+              "after": [
+                31.99226279463125,
+                -181.98879366639167,
+                -50.00647238418803
+              ],
+              "method": "coupled"
+            },
+            {
+              "node": 55574,
+              "before": [
+                31.57270842085754,
+                -182.7773333416171,
+                -49.979553386578885
+              ],
+              "after": [
+                31.311109139909654,
+                -182.27743602423533,
+                -49.76640946426824
+              ],
+              "method": "coupled"
+            },
+            {
+              "node": 55645,
+              "before": [
+                32.19494917572895,
+                -182.02431575641924,
+                -51.24037295645151
+              ],
+              "after": [
+                32.05282920274743,
+                -181.49794054448398,
+                -51.0963548974509
+              ],
+              "method": "coupled"
+            },
+            {
+              "node": 55585,
+              "before": [
+                32.774060540880654,
+                -181.28622083742997,
+                -51.137973405743686
+              ],
+              "after": [
+                32.598138797594686,
+                -181.05813932949482,
+                -51.08144408637805
+              ],
+              "method": "coupled"
+            }
+          ],
+          "time_budget_seconds": 45.0,
+          "max_coupled_nodes": 4,
+          "max_affected_tets": 512,
+          "max_deficient_seeds": 8,
+          "budget_exhausted": false,
+          "below_after": 0,
+          "minimum_sj_before": 0.01766230916347141,
+          "minimum_sicn_before": 0.07456565833836447,
+          "minimum_sj_after": 0.025624999999990926,
+          "minimum_sicn_after": 0.08200000000063817,
+          "changed_interior_nodes": 5,
+          "boundary_coordinates_unchanged": true,
+          "connectivity_unchanged": true,
+          "positive_determinants": true,
+          "volume_before": 1186507.73495114,
+          "volume_after": 1186507.7349511397,
+          "seconds": 2.842475409999679
+        }
+      },
+      "quality": {
+        "count": 235873,
+        "min_abs_sicn": 0.08200000000063719,
+        "below_sicn_floor": 0,
+        "min_corner_sj": 0.02562499999999094,
+        "below_sj_floor": 0,
+        "worst_element_tag": 76603,
+        "worst_centroid_mm": [
+          31.16806117511384,
+          -182.11716636469606,
+          -50.2687913798457
+        ]
+      },
+      "selected": true
+    }
+  ],
+  "active_seed_policy": "tangent",
+  "seed_seconds": 93.526,
+  "netgen": "6.2.2608",
+  "seed_checkpoint": "seed-tangent.npz",
+  "selected_seed_policy": "tangent",
+  "seed_checkpoint_sha256": "df751dc35df9133d2978f662d757deaa06b940c46c7562df00be72969eeb4db8",
+  "reference_cad": {
+    "input": "source.brep",
+    "sha256": "45efd575f37949f6b878bcee61ccb894ceca75575ae1029a39658eb172edfb32",
+    "volume": 1193077.923003358,
+    "faces": 290
+  },
+  "checkpoint_cad_volume": 1191190.303807849,
+  "seed_tets": 235873,
+  "seed_quality": {
+    "count": 235873,
+    "min_abs_sicn": 0.08200000000063719,
+    "below_sicn_floor": 0,
+    "min_corner_sj": 0.02562499999999094,
+    "below_sj_floor": 0,
+    "worst_element_tag": 76603,
+    "worst_centroid_mm": [
+      31.16806117511384,
+      -182.11716636469606,
+      -50.2687913798457
+    ]
+  },
+  "vertex_order": "x",
+  "accepted": true,
+  "failed": [],
+  "quality": {
+    "tet4": {
+      "count": 707619,
+      "corner_sj": 0.02562499999999196,
+      "minSJ": 0.9999999999999999,
+      "minSICN": 0.08200000000064495,
+      "minDetJac": 7.998025408544496e-07,
+      "volume": 131834.19277234885
+    },
+    "hex8": {
+      "count": 235873,
+      "corner_sj": 0.048222745420510305,
+      "minSJ": 0.9999999999950918,
+      "minSICN": 0.09595051780381701,
+      "minDetJac": 9.997531760669642e-08,
+      "volume": 263668.38554469746
+    },
+    "wedge6": {
+      "count": 1415238,
+      "corner_sj": 0.040919986622566726,
+      "minSJ": 0.9999999999956379,
+      "minSICN": 0.07540901503997847,
+      "minDetJac": 3.999012704259173e-07,
+      "volume": 791005.1566340898
+    }
+  },
+  "topology": {
+    "exterior_3": 175500,
+    "interior_3": 2742726,
+    "wedge6_tet4": 1516710,
+    "exterior_4": 175500,
+    "interior_4": 2742726,
+    "hex8_wedge6": 1380053
+  },
+  "cad_faces": 290,
+  "meshed_cad_curves": 715,
+  "cad_volume": 1193077.923003358,
+  "relative_volume_error": 0.00550692283005505,
+  "hex_volume_fraction": 0.22222222222222268,
+  "relative_checkpoint_volume_error": 0.003930999808967717,
+  "mesh_sha256": "2de174987876cfef4f808a94cbeecbf494b893ab96123dad8a6d817d731e7674",
+  "seconds": 149.03
+}

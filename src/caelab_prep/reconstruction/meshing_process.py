@@ -5,12 +5,31 @@ waiting for its output to be consumed. Only a bounded tail is returned.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 import os
 from pathlib import Path
 import signal
 import subprocess
 import tempfile
 import time
+
+
+_OPERATION_CANCEL = ContextVar('owned_meshing_cancel', default=None)
+
+
+@contextmanager
+def meshing_cancellation_scope(cancel):
+    """Carry the owner's cancellation into nested source/native inspections."""
+    token = _OPERATION_CANCEL.set(cancel)
+    try:
+        yield
+    finally:
+        _OPERATION_CANCEL.reset(token)
+
+
+def current_cancellation(explicit=None):
+    return _OPERATION_CANCEL.get() if explicit is None else explicit
 
 
 def check_cancelled(cancel):
@@ -21,11 +40,12 @@ def check_cancelled(cancel):
 class OwnedMeshingProcess:
     """One subprocess and its descendants, with cooperative owner cancellation."""
 
-    def __init__(self, command, *, env=None, cancel=None, timeout=None):
+    def __init__(self, command, *, env=None, cancel=None, timeout=None, cwd=None):
         self.command = list(map(str, command))
         self.env = env
         self.cancel = cancel
         self.timeout = timeout
+        self.cwd = cwd
         self.elapsed_seconds = 0.0
 
     def run(self, *, log_path=None):
@@ -37,7 +57,7 @@ class OwnedMeshingProcess:
         try:
             with stream as log:
                 process = subprocess.Popen(
-                    self.command, env=self.env, stdin=subprocess.DEVNULL,
+                    self.command, env=self.env, cwd=self.cwd, stdin=subprocess.DEVNULL,
                     stdout=log, stderr=subprocess.STDOUT,
                     start_new_session=os.name != "nt",
                     creationflags=0x00000004 if os.name == "nt" else 0,

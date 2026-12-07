@@ -12,7 +12,7 @@ from ..radioss.modeling import native_identity, real, title, integer
 
 FAMILIES = {"triangle":("SH3N",3,2),"quad":("SHELL",4,2),
     "tetra":("TETRA4",4,3),"tetra10":("TETRA10",10,3),
-    "hexahedron":("BRICK",8,3),"wedge":("PENTA6",6,3),
+    "hexahedron":("BRICK",8,3),"wedge":("BRICK",6,3),
     "pyramid":("PYRA5",5,3),"line":("TRUSS",2,1)}
 
 PROPERTY_FAMILIES_BY_DIMENSION = {
@@ -98,13 +98,43 @@ def _allocate(count,used):
     return result
 
 
-def _texts(xyz,blocks,node_ids,element_ids,part_id,material_id,property_id,name,newline="\n",*,include_nodes=True):
+def _solver_requirement(blocks, solver_selection):
+    """A solid wedge cannot silently become a PENTA6 thick shell."""
+    if solver_selection is None:
+        if "wedge" in blocks:
+            raise PrepError("solver_element_unsupported", "Solid Wedge6 requires its explicitly verified solver profile; PENTA6 is a thick shell.")
+        return None
+    from ..application.solver_capabilities import requirement_for_selection, EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID
+    requirement = requirement_for_selection(solver_selection)
+    if "wedge" in blocks and requirement["profile_id"] != EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID:
+        raise PrepError("solver_profile_mismatch", "Choose the measured solid Wedge6 solver profile.")
+    return requirement
+
+
+def _validate_profile_trial(session, target, state, solver_selection):
+    """Check actual referenced materials and properties before publication."""
+    if solver_selection is None and not any("REA solver requirement" in line
+            for source in session._deck_resources() for line in source.lines):
+        return
+    from copy import copy
+    trial = copy(target)
+    trial.restore(state)
+    session._validate_solver_profile([(source.name, (trial if source.id == target.id else source).render())
+                                     for source in session._deck_resources()], solver_selection)
+
+
+def _texts(xyz,blocks,node_ids,element_ids,part_id,material_id,property_id,name,newline="\n",*,include_nodes=True,solver_requirement=None):
     result=[]
     if include_nodes:
         rows=["/NODE"]
         rows.extend(integer(node)+"".join(real(float(v)) for v in point) for node,point in zip(node_ids,xyz))
         result.append(newline.join(rows)+newline)
-    result.append(newline.join([f"/PART/{part_id}",title(name),integer(property_id)+integer(material_id)+f"{0:10d}",""]))
+    part_rows = [f"/PART/{part_id}", title(name)]
+    if solver_requirement is not None:
+        from ..application.solver_capabilities import requirement_comment
+        part_rows.append(requirement_comment(solver_requirement))
+    part_rows.extend([integer(property_id)+integer(material_id)+f"{0:10d}", ""])
+    result.append(newline.join(part_rows))
     offset=0
     for kind,connectivity in blocks.items():
         keyword=FAMILIES[kind][0]
@@ -112,7 +142,14 @@ def _texts(xyz,blocks,node_ids,element_ids,part_id,material_id,property_id,name,
         for row in connectivity:
             eid=element_ids[offset];offset+=1
             nodes=[node_ids[int(n)] for n in row]
-            if kind=="tetra10":
+            if kind=="wedge":
+                from ..radioss.solid_wedge import native_solid_wedge_nodes
+                from ..application.solver_capabilities import EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID
+                if solver_requirement is None or solver_requirement["profile_id"] != EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID:
+                    raise PrepError("solver_element_unsupported", "Unverified solid Wedge6 native mapping.")
+                rows.append(f"# REA solid Wedge6 element {eid}")
+                rows.append(integer(eid)+"".join(integer(n) for n in native_solid_wedge_nodes(nodes)))
+            elif kind=="tetra10":
                 from ..application.tet10_geometry import native_tet10_nodes
                 rows.extend([integer(eid),"".join(integer(n) for n in native_tet10_nodes(nodes))])
             else:
@@ -122,7 +159,7 @@ def _texts(xyz,blocks,node_ids,element_ids,part_id,material_id,property_id,name,
 
 
 def adopt_generated_mesh(session,points,blocks,*,length_unit,material_id,property_id,
-                         name="Generated mesh",expected_revision=None):
+                         name="Generated mesh",expected_revision=None,solver_selection=None):
     """Append one physical part and its mixed elements as a single Undo command.
 
     IDs are allocated from every native mesh row, including invisible elements.
@@ -130,6 +167,7 @@ def adopt_generated_mesh(session,points,blocks,*,length_unit,material_id,propert
     as separate parts; mixed triangles/quads or tetrahedra/hexahedra are valid.
     """
     xyz,cells=validated_mesh(points,blocks)
+    requirement = _solver_requirement(cells, solver_selection)
     dimensions={FAMILIES[k][2] for k in cells}
     if len(dimensions)!=1:
         raise PrepError("incompatible_property","Surface, line and volume elements require separate physical parts.")
@@ -149,18 +187,24 @@ def adopt_generated_mesh(session,points,blocks,*,length_unit,material_id,propert
         node_ids=allocator.reserve("NODE",len(xyz))
         element_ids=allocator.reserve("ELEMENT",sum(len(v) for v in cells.values()))
         part_id=allocator.reserve("PART")[0]
-        texts=_texts(xyz,cells,node_ids,element_ids,part_id,mat[1],prop[1],name,target.newline)
+        texts=_texts(xyz,cells,node_ids,element_ids,part_id,mat[1],prop[1],name,target.newline,solver_requirement=requirement)
         state,card_ids=target.inserted_states(texts)
+        _validate_profile_trial(session, target, state, solver_selection)
         change=session.dispatcher.execute_many({target.id:state},"Adopt generated mesh",expected_revision=session.document.revision,kind="structure")
         return {"node_ids":node_ids,"element_ids":element_ids,"part_id":part_id,"card_ids":card_ids,
                 "change":change.to_dict() if change else None}
 
 
-def write_generated_rad(path,points,blocks,*,material_id,property_id,name="Generated mesh",part_id=1):
-    """Write a mesh INCLUDE. Referenced MAT/PROP definitions stay in its parent deck."""
+def write_generated_rad(path,points,blocks,*,material_id,property_id,name="Generated mesh",part_id=1,solver_selection=None):
+    """Write a mesh INCLUDE; MAT/PROP definitions remain in its parent deck.
+
+    A solid-wedge INCLUDE retains the measured solver requirement. Adoption or
+    execution must validate its parent's actual LAW1/Isolid17 definitions.
+    """
     xyz,cells=validated_mesh(points,blocks)
+    requirement = _solver_requirement(cells, solver_selection)
     node_ids=list(range(1,len(xyz)+1));element_ids=list(range(1,1+sum(map(len,cells.values()))))
-    content="".join(_texts(xyz,cells,node_ids,element_ids,part_id,material_id,property_id,name))
+    content="".join(_texts(xyz,cells,node_ids,element_ids,part_id,material_id,property_id,name,solver_requirement=requirement))
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
     fd,temp=tempfile.mkstemp(prefix=".mesh-",dir=path.parent)
     try:
@@ -173,7 +217,7 @@ def write_generated_rad(path,points,blocks,*,material_id,property_id,name="Gener
 
 
 def adopt_generated_parts(session, points, parts, *, length_unit, expected_revision=None,
-                          label="Adopt CAD analysis mesh",recipe=None):
+                          label="Adopt CAD analysis mesh",recipe=None,solver_selection=None):
     """Adopt CAD regions in one transaction, sharing interface node identities.
 
     Each part declares blocks, material_id/property_id (document UUIDs), name,
@@ -191,6 +235,7 @@ def adopt_generated_parts(session, points, parts, *, length_unit, expected_revis
         if len(dimensions) != 1:
             raise PrepError('incompatible_property', 'A physical part requires elements of one dimension.')
         prepared.append((part, blocks, dimensions.pop()))
+    requirements = [_solver_requirement(blocks, solver_selection) for _, blocks, _ in prepared]
     with session._lock:
         session._check_model_edit(expected_revision, None)
         target = session._model_resource(None)
@@ -201,7 +246,7 @@ def adopt_generated_parts(session, points, parts, *, length_unit, expected_revis
         text = []
         records = []
         ancestry = []
-        for part, blocks, dimension in prepared:
+        for (part, blocks, dimension), requirement in zip(prepared, requirements):
             _, _, mat = session._unique_card(part['material_id'], 'MAT')
             _, prop_card, prop = session._unique_card(part['property_id'], 'PROP')
             propname = prop_card.keyword.upper().strip('/').split('/')[1]
@@ -210,7 +255,8 @@ def adopt_generated_parts(session, points, parts, *, length_unit, expected_revis
             part_id = allocator.reserve('PART')[0]
             element_ids = allocator.reserve('ELEMENT', sum(map(len, blocks.values())))
             blocks_text = _texts(xyz, blocks, node_ids, element_ids, part_id, mat[1], prop[1],
-                                 part.get('name', f'CAD region {part_id}'), target.newline,include_nodes=not text)
+                                 part.get('name', f'CAD region {part_id}'), target.newline,include_nodes=not text,
+                                 solver_requirement=requirement)
             if part.get('thickness') is not None:
                 from .thickness import apply_shell_thickness
                 blocks_text=apply_shell_thickness(blocks_text,blocks,element_ids,part['thickness'],property_keyword=prop_card.keyword)
@@ -231,6 +277,7 @@ def adopt_generated_parts(session, points, parts, *, length_unit, expected_revis
             text.extend(blocks_text)
             records.append({'part_id': part_id, 'element_ids': element_ids, 'cad_binding': binding})
         state, card_ids = target.inserted_states(text)
+        _validate_profile_trial(session, target, state, solver_selection)
         states={target.id:state};additions=[]
         bound=[record['cad_binding'] for record in records if record['cad_binding'] is not None]
         if bound:

@@ -7,8 +7,6 @@ the coordinates actually written to RAD remain the final publication boundary.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from contextlib import contextmanager
-from contextvars import ContextVar
 import json
 import math
 import os
@@ -22,7 +20,8 @@ import numpy as np
 
 from ..cae_core.errors import PrepError
 from ..reconstruction.cad_mesh_archive import CadMeshArchive, _digest
-from ..reconstruction.meshing_process import OwnedMeshingProcess, check_cancelled
+from ..reconstruction.meshing_process import (OwnedMeshingProcess, check_cancelled, current_cancellation,
+                                              meshing_cancellation_scope as cancellation_scope)
 from ..reconstruction import tet_hex as kernel
 from .mesh_candidates import AssetDigest, CellInventory, MeshCell, MeshNode, MeshPart, NativeMesh
 from .storage import preflight_archive, require_memory
@@ -40,17 +39,6 @@ _ARRAYS = ('points', 'hexahedra', 'parent_tetrahedra', 'part_ids', 'boundary_qua
            'source_edges', 'source_faces', 'source_tetrahedron_volumes')
 _QUALITY = ('corner_minimum_determinant', 'gauss_minimum_determinant', 'minimum_scaled_jacobian', 'volume')
 _CAD_ARRAYS = ('cad_quads', 'cad_quad_face_ids', 'cad_quad_parent_triangles')
-_CANCEL = ContextVar('tet_hex_cancel', default=None)
-
-
-@contextmanager
-def cancellation_scope(cancel):
-    """Carry cancellation through the existing generated-solid admission API."""
-    token = _CANCEL.set(cancel)
-    try:
-        yield
-    finally:
-        _CANCEL.reset(token)
 
 
 def _json(path, data):
@@ -489,7 +477,7 @@ def _read(folder, *, verify, cancel=None):
 
 
 def _run(operation, folder, *, cancel=None, coordinates=None, expected_assets=None):
-    cancel = _CANCEL.get() if cancel is None else cancel
+    cancel = current_cancellation(cancel)
     with tempfile.TemporaryDirectory(prefix='caelab-tet-hex-worker-') as temporary:
         result = Path(temporary)/'result.json'
         command = [sys.executable, '-m', __name__, operation, str(folder), str(result)]
@@ -576,12 +564,12 @@ def _native(candidate):
     def nodes_iter():
         for i, xyz in enumerate(a['points']):
             if i % 4096 == 0:
-                check_cancelled(_CANCEL.get())
+                check_cancelled(current_cancellation())
             yield MeshNode(i+1, tuple(map(float, xyz)))
     def cells_iter():
         for i, (cell, part) in enumerate(zip(a['hexahedra'], a['part_ids'])):
             if i % 4096 == 0:
-                check_cancelled(_CANCEL.get())
+                check_cancelled(current_cancellation())
             yield MeshCell(i+1, 3, 5, 'Hexahedron 8', 1, tuple(map(int, cell+1)), uuids[int(part)])
     nodes, cells = tuple(nodes_iter()), tuple(cells_iter())
     omitted = len(a.get('cad_quads', a['boundary_quads']))

@@ -1,5 +1,7 @@
 """Real Qt menu, saved mixed-mesh recovery and complete CalculiX output."""
+import os
 import time
+import pytest
 
 from PySide6.QtCore import QTimer, Qt
 from PySide6.QtTest import QTest
@@ -83,6 +85,56 @@ def test_real_menu_file_open_and_all_family_export(mixed_package, tmp_path, qt_w
     assert not errors, errors
     assert output.is_file() and window.session.describe()['revision'] == before
     window.session.save_project(str(tmp_path / 'workflow.caeprep'))
+    window.close()
+
+
+def test_verified_wedge_profile_adopt_undo_save_reopen_export(mixed_package, tmp_path, qt_widgets):
+    from caelab_prep.application.solver_capabilities import select_solver_profile, EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID
+    starter = os.environ.get('CAELAB_SOLID_WEDGE_STARTER')
+    engine = os.environ.get('CAELAB_SOLID_WEDGE_ENGINE')
+    if not starter or not engine:
+        pytest.skip('The verified solid-Wedge executable pair is required for this actual UI adoption.')
+    selection = select_solver_profile(EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID, starter, engine)
+    window = host()
+    dialog = PyramidFreeMeshDialog(window, enable_preview=False)
+    dialog.solver_selection.set_selection(selection)
+    dialog.open_saved(mixed_package)
+    settle(dialog)
+    assert dialog.candidate is not None, dialog.status.text()
+    dialog._create_experimental_property()
+    assert dialog.property.currentText() == 'Hex8 / Wedge6 / Tet4', dialog.status.text()
+    assert dialog.adopt_button.isEnabled()
+    cells = dialog.candidate.element_count
+    before = window.session.describe()['revision']
+    QTest.mouseClick(dialog.adopt_button, Qt.MouseButton.LeftButton)
+    settle(dialog)
+    assert window.session.describe()['revision'] == before + 1, dialog.status.text()
+    assert window.session.describe()['element_count'] == cells
+    window.session.undo()
+    assert window.session.describe()['element_count'] == 0
+    window.session.redo()
+    assert window.session.describe()['element_count'] == cells
+    project = tmp_path / 'mixed.caeprep'
+    window.session.save_project(str(project))
+    reopened = PrepSession()
+    reopened.open_project(str(project))
+    assert reopened.describe()['element_count'] == cells
+    families = {cell['type'] for cell in reopened.mesh_view()['cells']}
+    assert families == {'tetra', 'hexahedron', 'wedge'}
+    with pytest.raises(Exception, match='profile|solver|프로필'):
+        reopened.export_solver_inputs(str(tmp_path / 'stock' / 'mixed_0000.rad'), 1e-6, 1e-7)
+    exported = reopened.export_solver_inputs(str(tmp_path / 'verified' / 'mixed_0000.rad'), 1e-6, 1e-7,
+                                            solver_selection=selection)
+    from pathlib import Path
+    text = Path(exported['starter_path']).read_text()
+    assert '/BRICK' in text and '/TETRA4' in text and '/PENTA6' not in text
+    assert EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID in text
+    original = mixed_package / 'original-input.brep'
+    before_original = original.read_bytes()
+    with pytest.raises(Exception):
+        reopened.export_rad(str(original), solver_selection=selection)
+    assert original.read_bytes() == before_original
+    dialog.reject()
     window.close()
 
 

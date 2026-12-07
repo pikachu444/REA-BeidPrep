@@ -8,6 +8,7 @@ import numpy as np
 from PySide6.QtWidgets import QDoubleSpinBox, QFileDialog, QFormLayout, QHBoxLayout, QLineEdit, QPushButton
 
 from ..application.pyramid_free import generate_pyramid_free_candidate, load_pyramid_free_candidate, write_calculix_include
+from ..application.solver_capabilities import EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID
 from .reconstruction_tet_hex import TetHexConversionDialog
 
 
@@ -84,6 +85,7 @@ class PyramidFreeMeshDialog(TetHexConversionDialog):
         self.export_button.clicked.connect(lambda: self.export_calculix())
         controls.insertWidget(4, self.export_button)
         self.property_label.setText(self._text('솔리드 해석 속성', 'Solid property'))
+        self.material_label.setText(self._text('재료', 'Material'))
         self.convert_button.setText(self._text('메시 생성…', 'Generate mesh…'))
         self.open_button.setText(self._text('저장된 혼합 메시 열기…', 'Open saved mixed mesh…'))
         self.save_button.setText(self._text('메시와 원본 함께 저장…', 'Save complete package elsewhere…'))
@@ -114,7 +116,7 @@ class PyramidFreeMeshDialog(TetHexConversionDialog):
         idle = self.task is None
         self.convert_button.setEnabled(idle)
         self.export_button.setEnabled(idle and self.candidate is not None and self.candidate.admissible)
-        supported = self.solver_selection.selector.profile_id == 'opencourant-solid-wedge6-law1-20261207-linux64-dp'
+        supported = self.solver_selection.selector.profile_id == EXPERIMENTAL_SOLID_WEDGE_PROFILE_ID
         self.adopt_button.setEnabled(self.adopt_button.isEnabled() and supported)
         self.adopt_button.setToolTip(self._text(
             'Wedge6 질량·응답 검증을 통과한 솔버 프로필을 선택하세요. CalculiX 메시 내보내기는 별도로 사용할 수 있습니다.',

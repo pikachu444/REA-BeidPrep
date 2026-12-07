@@ -160,6 +160,8 @@ def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="aut
             command.extend(("--repair-seed", str(repair_seed)))
             if policy == "cavity":
                 command.extend(("--repair-kind", "cavity"))
+            else:
+                command.extend(("--repair-kind", "boundary"))
         attempt_start = monotonic()
         remaining = None if timeout is None else timeout - (attempt_start - start)
         if remaining is not None and remaining <= 0:
@@ -214,7 +216,10 @@ def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="aut
 
     # First distinguish an obstruction in the fixed boundary from one in the
     # Tet connectivity. Both bounded repairs share the total seed budget.
-    if sizing == "auto" and quality["min_abs_sicn"] < MIN_TET_SICN - 1e-10:
+    def score(value):
+        return min(value["min_abs_sicn"] / MIN_TET_SICN, value["min_corner_sj"] / .025)
+
+    if sizing == "auto" and score(quality) < 1 - 1e-10:
         if timeout is not None and monotonic() - start >= timeout:
             report["quality_retry_skipped"] = "Shared seed time budget exhausted"
         else:
@@ -229,7 +234,7 @@ def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="aut
                 try:
                     new_exact = checkpoint_seed(candidate)
                     new_quality = retry["quality"] = inherited_tet_quality(gmsh.model)
-                    if new_quality["min_abs_sicn"] > quality["min_abs_sicn"]:
+                    if score(new_quality) > score(quality):
                         gmsh.model.setCurrent(original_model)
                         gmsh.model.remove()
                         gmsh.model.setCurrent(candidate_model)
@@ -269,6 +274,7 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
     report = {
         "input": source.name,
         "source_original_path": str(source.resolve()),
+        "original_input_paths": [str(source.resolve())] + ([str(reference_cad.resolve())] if reference_cad is not None else []),
         "sha256": sha256(source.read_bytes()).hexdigest(),
         "gmsh": gmsh.__version__,
         "method": "ordered-simplex-thirding",
@@ -321,10 +327,15 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
         report["stage"] = "seed_quality_checked"
         save_report(output, report)
         # Leave borderline cases to the saved-mesh audit to allow for roundoff.
-        if not audit_rejected_seed and seed_quality["min_abs_sicn"] < MIN_TET_SICN - 1e-10:
-            report.update(failed=["Tet4 SICN"], rejected_stage="seed_quality")
+        if not audit_rejected_seed and (seed_quality["min_abs_sicn"] < MIN_TET_SICN - 1e-10
+                                       or seed_quality["min_corner_sj"] < .025 - 1e-10):
+            problems = (["Tet4 SICN"] if seed_quality["min_abs_sicn"] < MIN_TET_SICN - 1e-10 else [])
+            if seed_quality["min_corner_sj"] < .025 - 1e-10:
+                problems.append("Tet4 corner Jacobian")
+            report.update(failed=problems, rejected_stage="seed_quality")
             raise ValueError(
-                f"Parent Tet4 SICN {seed_quality['min_abs_sicn']:.8g} is below {MIN_TET_SICN:g}; "
+                f"Parent Tet4 SICN {seed_quality['min_abs_sicn']:.8g} (limit {MIN_TET_SICN:g}), "
+                f"corner Jacobian {seed_quality['min_corner_sj']:.8g} (limit 0.025); "
                 "its similar Tet4 children inherit this quality"
             )
         face_counts = {

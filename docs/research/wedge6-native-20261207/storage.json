@@ -1,0 +1,12 @@
+{
+  "archive": "REA_wedge6_runtime_20261207.tar.gz",
+  "archive_bytes": 101414117,
+  "archive_sha256": "2ecc85f23584993097ca390bc8e6759e4695a81a8506359eb61abd65f70b3df7",
+  "manifest_sha256": "c5f5f2dd087b3deac40a763ed44712abada83f942b33c5355e7514b4f8e78570",
+  "file_count": 2990,
+  "expanded_bytes": 328753872,
+  "library_file_id": "libfile_fde3_f-a393589ef0d48191bafb33939c1bbdbb_a55d9dfdc8088191b0af2ce7a63d18f8",
+  "library_version": 0,
+  "restore_policy": "The agent restores this archive and verifies its manifest; the user does not manage recovery downloads.",
+  "scope": "Minimal Linux DP Wedge6 runtime, corresponding upstream source and six patches, linked libraries and licenses, raw physical validations. No compiler or object cache."
+}

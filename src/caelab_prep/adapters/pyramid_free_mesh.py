@@ -17,12 +17,26 @@ MIN_TET_SICN = 0.08
 def inherited_tet_quality(model):
     """Each parent leaves three similar child Tets, even when reoriented."""
     mesh = model.mesh
-    tags, _ = mesh.getElementsByType(4)
+    tags, connectivity = mesh.getElementsByType(4)
     if not len(tags):
         raise ValueError("No Tet4 seed elements")
     quality = np.abs(mesh.getElementQualities(tags, "minSICN"))
     if not np.isfinite(quality).all():
         raise ValueError("Non-finite Tet4 seed SICN")
+    node_ids, xyz, _ = mesh.getNodes()
+    ordering = np.argsort(node_ids)
+    points = xyz.reshape(-1, 3)[ordering]
+    rows = np.searchsorted(node_ids[ordering], connectivity).reshape(-1, 4)
+    minimum_corner = np.empty(len(rows))
+    for start in range(0, len(rows), 20000):
+        # Reversed input is reoriented by the established subdivision. Orient
+        # the temporary quality coordinates before taking the corner minimum.
+        coordinates = points[rows[start:start + 20000]]
+        reversed_rows = np.linalg.det(coordinates[:, 1:] - coordinates[:, :1]) < 0
+        coordinates[reversed_rows] = coordinates[reversed_rows][:, [1, 0, 2, 3]]
+        minimum_corner[start:start + 20000] = _corner_jacobians(coordinates, FAMILIES[4][1])
+    if not np.isfinite(minimum_corner).all():
+        raise ValueError("Non-finite Tet4 seed corner Jacobian")
     worst = int(np.argmin(quality))
     tag = int(tags[worst])
     _, nodes, _, _ = mesh.getElement(tag)
@@ -31,6 +45,8 @@ def inherited_tet_quality(model):
         "count": len(tags),
         "min_abs_sicn": float(quality[worst]),
         "below_sicn_floor": int(np.count_nonzero(quality < MIN_TET_SICN)),
+        "min_corner_sj": float(minimum_corner.min()),
+        "below_sj_floor": int(np.count_nonzero(minimum_corner < .025)),
         "worst_element_tag": tag,
         "worst_centroid_mm": center.tolist(),
     }

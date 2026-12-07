@@ -144,7 +144,7 @@ class GeneratedSolidAdmission:
             from .pyramid_free import read_native_admission
             try:
                 return read_native_admission(native, solver_adoption=solver_adoption, solver_selection=solver_selection)
-            except PrepError:
+            except (PrepError, InterruptedError):
                 raise
             except (KeyError, TypeError, ValueError, OSError) as error:
                 raise PrepError('invalid_native_mesh', 'Malformed pyramid-free source package.', {'reason': str(error)}) from error
@@ -152,7 +152,7 @@ class GeneratedSolidAdmission:
             from .tet_hex_conversion import read_native_admission
             try:
                 return read_native_admission(native, solver_adoption=solver_adoption)
-            except PrepError:
+            except (PrepError, InterruptedError):
                 raise
             except (KeyError, TypeError, ValueError, OSError) as error:
                 raise PrepError('invalid_native_mesh', 'Malformed Tet-to-Hex source assets.', {'reason': str(error)}) from error

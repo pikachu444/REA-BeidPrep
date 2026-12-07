@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "profile_id": "opencourant-solid-wedge6-law1-20261207-linux64-dp",
+  "upstream": {
+    "repository": "https://github.com/OpenCourant/OpenCourant",
+    "commit": "cb760c206e346eff12161a2268b134ef9d48a4ef",
+    "archive_sha256": "4bd747f6128b6186e018ce7d2960364dc1619159d4bcd1bf6ef2451fbcc6959f"
+  },
+  "predecessor_patches": [
+    {
+      "path": "docs/research/pyramid5-native-20261201/patches/0001-Keep-scalar-type-visible-in-Python-disabled-callback.patch",
+      "sha256": "0b266f3607ee8ec181f2ef68bb7ac9086a17b38b0526631c0b95d2bbc58242a3"
+    },
+    {
+      "path": "docs/research/pyramid5-native-20261201/patches/0002-Complete-Python-disabled-stubs-for-current-Fortran-b.patch",
+      "sha256": "e6650aa95cc044b25c1881f447d73ed55ca5955343843eaac91327b176ba03e5"
+    },
+    {
+      "path": "docs/research/pyramid5-native-20261201/patches/0003-Prototype-integrated-Pyramid5-volumes-and-row-sum-no.patch",
+      "sha256": "e30e8ee1e0968ddecb2b60930fbd12ad0fadb493c00df25db86d87bb7ff4d2a0"
+    },
+    {
+      "path": "docs/research/pyramid5-native-20261201/patches/0004-Provide-disabled-stubs-for-engine-context-and-monito.patch",
+      "sha256": "5d815e221c113326f595601fc99e6c161b342f0dc23679f08011813195531920"
+    },
+    {
+      "path": "docs/research/pyramid5-native-20261201/patches/0005-Add-isolated-native-Pyramid5-integral-and-mass-state.patch",
+      "sha256": "36115c5ce74fa21186f3bdeac2f80b12bcdbdead8f378d0957591463f4c56d6e"
+    }
+  ],
+  "wedge_patch": {
+    "path": "docs/research/wedge6-native-20261207/patches/0006-integrate-solid-wedge-mass.patch",
+    "sha256": "e5e360ed4e755773cbead897ea34b4b0c1efe62f192075743ae797a39cfda140"
+  },
+  "toolchain_lock": {
+    "path": "docs/research/pyramid5-native-20261201/conda-linux-64.lock.txt",
+    "sha256": "08f1bd15c29ab7796968bc9e8902e8a3531adc3cb780206708645d8bb0e2baea"
+  },
+  "license": {
+    "spdx": "AGPL-3.0-or-later",
+    "path": "docs/research/pyramid5-native-20261201/LICENSE.md"
+  },
+  "extlib": {
+    "version": "82",
+    "delivery_date": "2026-09-22",
+    "bundled": false,
+    "source": "official upstream extlib v82, recovered from a community-donated source checkout",
+    "archived_at": "https://github.com/OpenCourant/extlib/releases/tag/upstream-v82-extlib",
+    "git_history": "https://github.com/OpenCourant/extlib/tree/upstream-v82",
+    "required_files": [
+      "h3d/includes/h3dpublic_defs.h",
+      "h3d/includes/h3dpublic_export.h",
+      "h3d/includes/h3dpublic_import.h",
+      "md5/include/md5.h",
+      "exprtk/exprtk.hpp",
+      "boost/boost_1_70_0/boost/filesystem.hpp",
+      "hm_reader/linux64/libhm_reader_linux64.so",
+      "hm_reader/linux64/libapr-1.so.0",
+      "hm_reader/linuxa64/libhm_reader_linuxa64.so",
+      "hm_reader/linuxa64/libapr-1.so.0",
+      "hm_reader/win64/hm_reader_win64.dll",
+      "hm_reader/win64/hm_reader_win64.lib"
+    ],
+    "reader_components": {
+      "all_platforms": {
+        "build_id": "20260918_f907fe76",
+        "effective_extlib_era": "v82",
+        "missing_symbols": [],
+        "notes": "pristine upstream package; readers match the Starter with no compatibility fallbacks",
+        "linux64_reader_sha256": "5c9c46b12a155853598970f7668b1cc29f654be3d0066de6db4f574789331afb"
+      }
+    },
+    "package_tag": "upstream-v82-extlib",
+    "package_date": "2026-10-11",
+    "url": "https://github.com/OpenCourant/extlib/releases/download/upstream-v82-extlib/extlib.zip",
+    "sha256": "2d0365018e67dd4813e6a2cf2ebf19d00d4771aa1aeb9b9706b7ea45fbb56982"
+  },
+  "build": {
+    "architecture": "linux64_gf",
+    "precision": "double",
+    "debug": 1,
+    "threads": 1,
+    "python": false,
+    "memory_limit_bytes": 3221225472
+  },
+  "binaries": {
+    "starter_linux64_gf_db": {
+      "sha256": "cec537afac28aa08f70b06ab2ac73c0057de196478bdc24641c38377534e05fa",
+      "size": 60664728
+    },
+    "engine_linux64_gf_db": {
+      "sha256": "852ed566ec6b4c8fc4dc0b50b5585c319f72d83aacf0ec4d073d6be1d0823956",
+      "size": 99414528
+    }
+  },
+  "validation": {
+    "wedge_integral_cases": 96,
+    "pyramid_integral_regression_cases": 96,
+    "wedge_native_affine_cases": 6,
+    "wedge_native_free_dof_cases": 1,
+    "legacy_pyramid_native_affine_cases": 6,
+    "legacy_pyramid_native_dynamic_cases": 1,
+    "pure_hex_tet_native_controls": 2,
+    "stock_wedge_native_affine_failures": 8,
+    "stock_wedge_free_dof_failure": 1
+  },
+  "scope": "LAW1/Isolid17/Ismstr4; small-deformation structural Lagrange; Linux DP; one process/thread. No stock profile, Pyramid5, thick shell, contact, plasticity, failure, thermal, mass scaling, ALE, MPI or Windows admission."
+}

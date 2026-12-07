@@ -18,7 +18,7 @@ from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 import numpy as np
 
 from ..cae_core.errors import PrepError
-from ..reconstruction.meshing_process import OwnedMeshingProcess, check_cancelled
+from ..reconstruction.meshing_process import OwnedMeshingProcess, check_cancelled, current_cancellation
 from .mesh_candidates import AssetDigest, CellInventory, MeshCell, MeshNode, MeshPart, NativeMesh, _sha
 
 
@@ -63,6 +63,8 @@ def worker_environment(*, memory_limit_mib=3072):
 
 
 def _inspect(folder, assets, *, cancel=None, timeout=180., coordinates=None):
+    cancel = current_cancellation(cancel)
+    check_cancelled(cancel)
     with TemporaryDirectory(prefix="rea-pyramid-free-") as temp:
         temporary = Path(temp)
         command = [sys.executable, "-u", "-X", "faulthandler", "-m",
@@ -126,21 +128,33 @@ class PyramidFreeCandidate:
         return parts, inventory
 
     def to_native_mesh(self, *, length_unit=None):
+        cancel = current_cancellation()
+        check_cancelled(cancel)
         if length_unit not in (None, "mm"):
             raise PrepError("unit_mismatch", "This CAD mesh was generated in millimetres; relabeling is not a conversion.")
         if not self.admissible or package_assets(self.folder)[2] != self.assets:
             raise PrepError("candidate_changed", "Reopen the complete accepted candidate before adoption.")
         a = self.arrays
         owner = self.part_uuid
-        nodes = tuple(MeshNode(int(i), tuple(map(float, xyz))) for i, xyz in zip(a["node_ids"], a["points"]))
-        cells = [MeshCell(int(i), 3, typ, title, 1, tuple(map(int, a["node_ids"][row])), owner)
-                 for typ, name, title in FAMILIES for i, row in zip(a[name + "_ids"], a[name])]
+        nodes = []
+        for index, (i, xyz) in enumerate(zip(a["node_ids"], a["points"])):
+            if index % 4096 == 0:
+                check_cancelled(cancel)
+            nodes.append(MeshNode(int(i), tuple(map(float, xyz))))
+        nodes = tuple(nodes)
+        cells = []
+        for typ, name, title in FAMILIES:
+            for index, (i, row) in enumerate(zip(a[name + "_ids"], a[name])):
+                if index % 4096 == 0:
+                    check_cancelled(cancel)
+                cells.append(MeshCell(int(i), 3, typ, title, 1, tuple(map(int, a["node_ids"][row])), owner))
         cells.sort(key=lambda cell: cell.id)
         parts, inventory = self._parts_and_inventory()
         return NativeMesh(nodes, tuple(cells), parts, "mm", None, self.mesh_uuid, 3, inventory,
                           len(a["triangles"]) + len(a["quads"]), (), self.assets, SOURCE_KIND)
 
     def save(self, parent, cancel=None):
+        cancel = current_cancellation(cancel)
         check_cancelled(cancel)
         if package_assets(self.folder)[2] != self.assets:
             raise PrepError("candidate_changed", "The source package changed before saving.")
@@ -166,6 +180,7 @@ class PyramidFreeCandidate:
 
 
 def load_pyramid_free_candidate(path, *, cancel=None, timeout=180.):
+    cancel = current_cancellation(cancel)
     check_cancelled(cancel)
     folder, report, assets = package_assets(path)
     arrays, audit, solid_tag = _inspect(folder, assets, cancel=cancel, timeout=timeout)
@@ -174,6 +189,8 @@ def load_pyramid_free_candidate(path, *, cancel=None, timeout=180.):
 
 def generate_pyramid_free_candidate(source, parent, *, size_mm, cancel=None, timeout=300.,
                                     netgen_python=None, memory_limit_mib=3072):
+    cancel = current_cancellation(cancel)
+    check_cancelled(cancel)
     if not math.isfinite(size_mm) or size_mm <= 0 or not math.isfinite(timeout) or timeout <= 0:
         raise ValueError("Mesh size and computation time limit must be finite and positive.")
     source = Path(source).expanduser().resolve()
@@ -205,6 +222,8 @@ def generate_pyramid_free_candidate(source, parent, *, size_mm, cancel=None, tim
 
 
 def read_native_admission(native, *, solver_adoption, solver_selection=None):
+    cancel = current_cancellation()
+    check_cancelled(cancel)
     from .generated_mesh_adoption import GeneratedSolidAdmission, require_supported_generated_solid
     if solver_adoption:
         require_supported_generated_solid(native, solver_selection=solver_selection)
@@ -220,7 +239,9 @@ def read_native_admission(native, *, solver_adoption, solver_selection=None):
             or native.omitted_boundary_cells != len(a["triangles"]) + len(a["quads"])
             or len(native.nodes) != len(a["points"]) or len(native.elements) != c.element_count):
         raise PrepError("invalid_native_mesh", "Native ownership or inventory differs from its saved mesh.")
-    for node, i, xyz in zip(native.nodes, a["node_ids"], a["points"]):
+    for index, (node, i, xyz) in enumerate(zip(native.nodes, a["node_ids"], a["points"])):
+        if index % 4096 == 0:
+            check_cancelled(cancel)
         if node != MeshNode(int(i), tuple(map(float, xyz))):
             raise PrepError("invalid_native_mesh", "Native coordinates differ from the saved candidate.")
     # Compare without allocating a second million-element Python object graph.
@@ -229,13 +250,21 @@ def read_native_admission(native, *, solver_adoption, solver_selection=None):
         raise PrepError("invalid_native_mesh", "Duplicate native element IDs.")
     owner = c.part_uuid
     for typ, name, title in FAMILIES:
-        for i, row in zip(a[name + "_ids"], a[name]):
+        for index, (i, row) in enumerate(zip(a[name + "_ids"], a[name])):
+            if index % 4096 == 0:
+                check_cancelled(cancel)
             expected = MeshCell(int(i), 3, typ, title, 1, tuple(map(int, a["node_ids"][row])), owner)
             if by_id.get(int(i)) != expected:
                 raise PrepError("invalid_native_mesh", "Native connectivity differs from the saved candidate.")
     volumes = {c.solid_tag: sum(q["volume"] for q in c.audit["quality"].values())}
-    return GeneratedSolidAdmission(native, .025, .08, volumes, c.report.get("source_original_path"),
-                                   tuple(asset.path for asset in c.assets))
+    original = c.report.get("source_original_path")
+    origins = c.report.get("original_input_paths", [original] if original is not None else [])
+    if (not isinstance(origins, list) or any(not isinstance(path, str) or not path.strip()
+            or not (Path(path).is_absolute() or PureWindowsPath(path).is_absolute()) for path in origins)
+            or original is not None and (not isinstance(original, str) or original not in origins)):
+        raise PrepError("invalid_native_mesh", "Original pyramid-free input paths are incomplete or invalid.")
+    return GeneratedSolidAdmission(native, .025, .08, volumes, original,
+                                   tuple(dict.fromkeys([*(asset.path for asset in c.assets), *origins])))
 
 
 def validate_native_coordinates(admission, coordinates):
@@ -255,6 +284,7 @@ def validate_native_coordinates(admission, coordinates):
 def write_calculix_include(candidate, destination, *, cancel=None):
     """Stream every native C3D4/C3D8/C3D6 without building a Python cell graph."""
     from .mesher_solver_gate import _ccx_coordinate
+    cancel = current_cancellation(cancel)
     check_cancelled(cancel)
     if package_assets(candidate.folder)[2] != candidate.assets:
         raise PrepError("candidate_changed", "The saved candidate changed before export.")

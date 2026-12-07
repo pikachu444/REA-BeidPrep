@@ -192,11 +192,11 @@ def solid_block(identifier, name, *, newline="\n", element_family="tetra4"):
     prop_type14_solid_starter_r.htm; FORMAT(radioss2023) prop_p14_solid.cfg.
     """
     integer(identifier)
-    if element_family not in ("tetra4", "tetra10", "hexa8", "pyramid5_experimental"):
+    if element_family not in ("tetra4", "tetra10", "hexa8", "pyramid5_experimental", "solid_wedge6_experimental"):
         raise PrepError("unsupported_operation", "Choose an explicit supported solid formulation.")
     # Formatting alone does not authorize this experimental profile. The
     # application binds its selection and model requirement to verified binaries.
-    isolid = 17 if element_family == "pyramid5_experimental" else 1
+    isolid = 17 if element_family in {"pyramid5_experimental", "solid_wedge6_experimental"} else 1
     fields = (isolid, 4, 0, 0, 1000 if element_family == "tetra10" else 0, 0, 1000, 1)
     return newline.join([f"/PROP/SOLID/{identifier}", title(name),
         "".join(f"{value:10d}" for value in fields) + real(0),

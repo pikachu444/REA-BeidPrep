@@ -1,0 +1,12 @@
+{
+  "returncode": 0,
+  "wall_seconds": 149.42401381499985,
+  "child_peak_mib": 956.6484375,
+  "output": "/workspace/scratch/a89b47e29747/industrial-repair-next/turbo1-automatic-original",
+  "log": "/workspace/scratch/a89b47e29747/industrial-repair-next/turbo1-automatic-original.log",
+  "stage": "complete",
+  "accepted": true,
+  "error": null,
+  "selected_seed_policy": "tangent",
+  "seed_seconds": 93.526
+}
