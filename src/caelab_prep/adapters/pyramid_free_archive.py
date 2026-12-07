@@ -20,7 +20,12 @@ from .pyramid_free_provenance import read_seed_geometry_provenance, validate_see
 from ..application.pyramid_free import FAMILIES, package_assets
 
 
-def inspect_package(folder, output, *, coordinates=False):
+def inspect_package(folder, output, *, coordinates=False, audit_only=False):
+    """Validate a complete saved package, optionally without a preview copy.
+
+    ``audit_only`` retains every source, geometry, topology and quality check.
+    It only suppresses the derived ``mesh.npz`` preview, which can be large.
+    """
     folder, report, before = package_assets(folder)
     assets = {a.kind: Path(a.path) for a in before}
     binding = validate_seed_source(assets["seed"], assets["source"], record=report)
@@ -33,7 +38,7 @@ def inspect_package(folder, output, *, coordinates=False):
             assets["seed"], assets["source"], record=report)
         values = np.load(output / "coordinates.npy", allow_pickle=False) if coordinates else None
         result = inspect_stream_mesh(assets["msh"], expected, reference, seed_volume,
-                                     coordinates=values, output=output)
+                                     coordinates=values, output=None if audit_only else output)
         result["audit"]["source_binding"] = binding
         if geometry is not None:
             result["audit"]["geometry_provenance"] = geometry
@@ -41,6 +46,8 @@ def inspect_package(folder, output, *, coordinates=False):
             raise ValueError("The package changed during the SDK inspection")
         if not result["ok"]:
             raise ValueError("The saved mesh no longer satisfies: " + ", ".join(result["audit"]["failed"]))
+        if audit_only:
+            result["audit_only"] = True
         return result
     gmsh.initialize(readConfigFiles=False, interruptible=False)
     try:
@@ -114,10 +121,14 @@ def inspect_package(folder, output, *, coordinates=False):
                     tags.append(np.full(len(ids), tag, dtype=np.int32))
                 arrays[name] = np.concatenate(blocks).astype(np.int32 if len(node_ids) < 2**31 else np.int64)
                 arrays[name + "_tags"] = np.concatenate(tags)
-            np.savez_compressed(output / "mesh.npz", **arrays)
+            if not audit_only:
+                np.savez_compressed(output / "mesh.npz", **arrays)
         if package_assets(folder)[2] != before:
             raise ValueError("The package changed during the SDK inspection")
-        return {"ok": True, "audit": audit, "solid_tag": solids[0][1]}
+        result = {"ok": True, "audit": audit, "solid_tag": solids[0][1]}
+        if audit_only:
+            result["audit_only"] = True
+        return result
     finally:
         gmsh.finalize()
 
@@ -128,9 +139,13 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--coordinates", action="store_true")
+    parser.add_argument("--audit-only", action="store_true",
+                        help="Validate the complete package without creating a mesh.npz preview")
     args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
     try:
-        result = inspect_package(args.folder, args.output, coordinates=args.coordinates)
+        result = inspect_package(args.folder, args.output, coordinates=args.coordinates,
+                                 audit_only=args.audit_only)
     except Exception as error:
         result = {"ok": False, "error": str(error)}
     pending = args.output / "result.json.pending"

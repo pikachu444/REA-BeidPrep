@@ -1,0 +1,63 @@
+{
+  "sha256": "271a591aecf9239a92b1aeb8dba5b1ceb7ea68af95799d7863f5017fcef01f85",
+  "size": 267576383,
+  "manifest_sha256": "0fdf1952cd035df7aae3732dd5f203e8a612b3c4519a5246ea208f42aa4489ca",
+  "file_count": 50,
+  "expanded_bytes": 718756811,
+  "unique_bytes": 718756811,
+  "verified_all_files": true,
+  "elapsed_seconds": 12.35695171399857,
+  "library_file_id": "libfile_fde3_f-1c967854b24c819184635058ff75cb66_a55d9dfdc8088191b0af2ce7a63d18f8",
+  "library_version": 0,
+  "archive_filename": "REA_CAD_incremental_checkpoint5_20261207.tar.gz",
+  "manifest_member": "MANIFEST.json",
+  "repository": "https://github.com/pikachu444/REA-BeidPrep",
+  "product_base_commit": "4618d6fb54869803d9530919e919e02ea505c8f7",
+  "product_base_tree": "e3e38550f2a4c0f6a74d641076a5999e9abc38f5",
+  "integration_branch": "codex/cad-quality-completion-20261207",
+  "executed_product_sha_members": "sets/tire-incremental-archive-inputs-8/tire-repair-next/archive-repro-incremental-8/product-implementation.json",
+  "prior_archive_dependencies": [
+    {
+      "library_file_id": "libfile_fde3_f-be6d171a5d108191828efa1bc21990a2_a55d9dfdc8088191b0af2ce7a63d18f8",
+      "archive_filename": "REA_CAD_incremental_checkpoint4_20261207.tar.gz",
+      "sha256": "fd57883ed5c66fe6f016e9e5d43f42c501920c638258868054bfc457deaedf2b",
+      "manifest_sha256": "c4d71c299646c91b634f81348a9f658e0e3ec3a1330afddfca8eba0e68d90eb9"
+    }
+  ],
+  "scope": {
+    "tire": "875503 original-CAD Tet pass; all8755030 mixed cells and independent source-derived CLI reopen pass. Source CAD unchanged; linear boundary approximation modified. No off-CAD tolerance. Original5070 CAD vertex coordinates audited separately; package native0D entity inventory is0, not a retained0D classification claim. Creation240s, complete audit205.37s and independent reopen219.294s are separate bounded stages.",
+    "s9": "103 to101 deficient Tet with original CAD, trim, normal, full skin intersection and oriented volume audits. Quality remains below floors; no whole mixed success.",
+    "fields": "Native fresh-process size-field restoration reproduces the same complete surface fingerprint; missing recipe is detectably different."
+  },
+  "input_manifest_prefixes": [
+    {
+      "manifest_archive_path": "input-manifests/tire-incremental-archive-inputs-8.json",
+      "files_prefix": "sets/tire-incremental-archive-inputs-8/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/s9-incremental-archive-inputs-20261207-smooth101.json",
+      "files_prefix": "sets/s9-smooth101/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/root-completion-inputs-20261207.json",
+      "files_prefix": "sets/completion-regressions/"
+    }
+  ],
+  "persistent_metadata_verified": {
+    "id": "file_000000002dec82119889c8361058a56f",
+    "kind": "file",
+    "name": "REA_CAD_incremental_checkpoint5_20261207.tar.gz",
+    "path": "/REA_CAD_incremental_checkpoint5_20261207.tar.gz",
+    "file_id": "file_000000002dec82119889c8361058a56f",
+    "library_file_id": "libfile_fde3_f-1c967854b24c819184635058ff75cb66_a55d9dfdc8088191b0af2ce7a63d18f8",
+    "library_artifact_type": "other",
+    "version_id": "0",
+    "mime_type": "application/x-tar",
+    "size_bytes": 267576383,
+    "created_at": "2026-12-07T07:24:04.217255+00:00",
+    "modified_at": "2026-12-07T07:24:04.217255+00:00",
+    "model_generated": true,
+    "surface": "library"
+  },
+  "restore": "Agent restores the exact bytes and transitive dependencies; no manual recovery is delegated to the user."
+}

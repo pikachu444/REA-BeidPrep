@@ -1,0 +1,210 @@
+{
+  "schema": "rea.cad-quality-completion-evidence.v1",
+  "source_CAD_sha256": "9ba4ff39f3d087f7f6195f46a3e2ea9417c11e738d9dd9619d33844d66b6c427",
+  "seed_sha256": "50b78334eb3ae22e1261222bdc939f4d9f2b66ff2c3894bbacc7903acfaab4c4",
+  "mesh_sha256": "14137a620303b305904472851be049ed8f17a522fe06e0134b3639b53704bbdf",
+  "mesh_size_bytes": 670259246,
+  "original_CAD_changed": false,
+  "linear_boundary_approximation_changed": true,
+  "off_CAD_tolerance_used": false,
+  "quality_floors": {
+    "corner_sj": 0.025,
+    "tet_sicn": 0.08
+  },
+  "seed_tets": 875503,
+  "volume_elements": 8755030,
+  "quality": {
+    "tet4": {
+      "count": 2626509,
+      "corner_sj": 0.025000002499998328,
+      "minSJ": 0.9999999999999999,
+      "minSICN": 0.08000000784294282,
+      "minDetJac": 7.369610936945816e-06,
+      "volume": 7232795.982577315,
+      "accepted": true
+    },
+    "hex8": {
+      "count": 875503,
+      "corner_sj": 0.026287749728492373,
+      "minSJ": 0.9999999999873612,
+      "minSICN": 0.04250047334926974,
+      "minDetJac": 9.212013671152908e-07,
+      "volume": 14465591.965154614,
+      "accepted": true
+    },
+    "wedge6": {
+      "count": 5253018,
+      "corner_sj": 0.02500002499886607,
+      "minSJ": 0.9999999999908247,
+      "minSICN": 0.04930603065047786,
+      "minDetJac": 3.684805468456078e-06,
+      "volume": 43396775.89546372,
+      "accepted": true
+    }
+  },
+  "topology": {
+    "exterior_3": 795486,
+    "interior_3": 10108293,
+    "wedge6_tet4": 5604098,
+    "exterior_4": 795486,
+    "interior_4": 10108293,
+    "hex8_wedge6": 5087900
+  },
+  "cad_faces": 2734,
+  "cad_curves": 7688,
+  "native_0D_entities": 0,
+  "CAD_vertex_scope": "5070 original vertex coordinates were separately audited in the original-CAD seed; this package contains no native0D entities and does not claim retained0D classification.",
+  "native_volume_relative_error": 0.00013831128658248204,
+  "adaptive_reference_volume_error_percent": 0.013265,
+  "complete_audit": {
+    "seconds": 205.36673592100124,
+    "peak_rss_mib": 1583.41015625,
+    "no_mesh_regeneration": true,
+    "complete": true
+  },
+  "independent_reopen": {
+    "result": {
+      "ok": true,
+      "audit": {
+        "accepted": true,
+        "failed": [],
+        "quality": {
+          "tet4": {
+            "count": 2626509,
+            "corner_sj": 0.025000002499998328,
+            "minSJ": 0.9999999999999999,
+            "minSICN": 0.08000000784294282,
+            "minDetJac": 7.369610936945816e-06,
+            "volume": 7232795.982577315,
+            "accepted": true
+          },
+          "hex8": {
+            "count": 875503,
+            "corner_sj": 0.026287749728492373,
+            "minSJ": 0.9999999999873612,
+            "minSICN": 0.04250047334926974,
+            "minDetJac": 9.212013671152908e-07,
+            "volume": 14465591.965154614,
+            "accepted": true
+          },
+          "wedge6": {
+            "count": 5253018,
+            "corner_sj": 0.02500002499886607,
+            "minSJ": 0.9999999999908247,
+            "minSICN": 0.04930603065047786,
+            "minDetJac": 3.684805468456078e-06,
+            "volume": 43396775.89546372,
+            "accepted": true
+          }
+        },
+        "topology": {
+          "exterior_3": 795486,
+          "interior_3": 10108293,
+          "wedge6_tet4": 5604098,
+          "exterior_4": 795486,
+          "interior_4": 10108293,
+          "hex8_wedge6": 5087900
+        },
+        "cad_faces": 2734,
+        "meshed_cad_curves": 7688,
+        "cad_vertices": 0,
+        "cad_volume": 65086161.69243325,
+        "relative_volume_error": 0.00013831128658248204,
+        "relative_seed_mesh_volume_error": 2.7755575615628914e-15,
+        "hex_volume_fraction": 0.22222222222222263,
+        "boundary": {
+          "cad_faces": 2734,
+          "meshed_cad_curves": 7688,
+          "cad_vertices": 0,
+          "node_classification_checked": 4557331,
+          "signed_incidence_unchanged": true,
+          "discrete_shared_curve_junctions": 5070,
+          "oriented_skin_unchanged": true,
+          "oriented_curves_unchanged": true,
+          "original_cad_vertices_unchanged": true
+        },
+        "inspection_method": "MSH 4.1 bytes, all native cell chunks, global facets and bound seed reconstruction",
+        "source_binding": {
+          "kind": "npz_source_sha256",
+          "cad_sha256": "9ba4ff39f3d087f7f6195f46a3e2ea9417c11e738d9dd9619d33844d66b6c427",
+          "seed_sha256": "50b78334eb3ae22e1261222bdc939f4d9f2b66ff2c3894bbacc7903acfaab4c4"
+        }
+      },
+      "solid_tag": 1,
+      "audit_only": true
+    },
+    "runtime": {
+      "module": "caelab_prep.adapters.pyramid_free_archive",
+      "entry_sha256": "e100701d350b3487edd946ab8e6cd00ae5265a4c385907108d86e02ece197126",
+      "arguments": [
+        "tire-repair-next/tire-whole-mixed",
+        "tire-repair-next/tire-whole-mixed-reopen",
+        "--audit-only"
+      ],
+      "elapsed_seconds": 219.29415791000065,
+      "peak_rss_mib": 1594.93359375,
+      "address_space_limit_bytes": 3221225472,
+      "threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      }
+    },
+    "preview_created": false
+  },
+  "bounded_stages": {
+    "initial_generation_deadline_seconds": 240,
+    "creation_report_seconds_is_sum_of_bounded_stages": 445.3798161119994,
+    "each_process_address_space_bytes": 3221225472,
+    "threads": 1
+  },
+  "product_code": [
+    {
+      "path": "src/caelab_prep/adapters/pyramid_free_mesh.py",
+      "sha256": "f337b83f118f456ea3946d4efbe3c5eab08fca68b15ae193870051fd6ae58221"
+    },
+    {
+      "path": "src/caelab_prep/adapters/pyramid_free_archive.py",
+      "sha256": "e100701d350b3487edd946ab8e6cd00ae5265a4c385907108d86e02ece197126"
+    },
+    {
+      "path": "src/caelab_prep/reconstruction/pyramid_free.py",
+      "sha256": "f5a3b20d97c4a7ba7038e02aed678484a7e97d04689c069da01824c94d36c016"
+    },
+    {
+      "path": "scripts/research/gmsh_size_fields.py",
+      "sha256": "eea1eefca6df86bcdec70bfda8c6847f315e1db52e902fe477786334d113fd5f"
+    },
+    {
+      "path": "scripts/research/gmsh_surface_batches.py",
+      "sha256": "6e4cc7bd1293e8a4dc2d362490673eaf663f9d12b2d47cc781fb7b50174f0c2a"
+    },
+    {
+      "path": "scripts/research/gmsh_curve_order.py",
+      "sha256": "d77ccd1a9446c3de2ee61081f32bcf3269bcdedfd443ee1e86e295f79251d2f6"
+    },
+    {
+      "path": "scripts/research/physical_surface_chart.py",
+      "sha256": "4092c5f77af42625dd74ea602b120f618473b3e72acdfd3f8690a252867c1df9"
+    },
+    {
+      "path": "scripts/research/repartition_unmeshed_circle.py",
+      "sha256": "adf9da3621f0bd3bc4afcf876d8136175140c06a865f9f8565b6bcfbd380368a"
+    }
+  ],
+  "integrated_tests": {
+    "tests": "266",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "24.775",
+    "log_sha256": "2aa572bf3ba09ab6cf765ba763f9b392d5a471b9e3544a329251ce55acd873ac",
+    "junit_sha256": "cb54855adc1155680b1c9ab9a145f5bd0e62e4ed1bf8a2e66d082fda7e69594b"
+  },
+  "persistent_storage": "cad-incremental5-storage.json",
+  "limitations": [
+    "Whole original-CAD Tire result is proven from the archived repaired seed; the entire private CAD/UV optimization sequence is not yet the GUI default pipeline.",
+    "The successful pending-audit resume used a source-bound wrapper; a generic product pending-audit resume entry point remains follow-up work.",
+    "Large Tire interactive document adoption and full-scale solver execution were not tested in this run."
+  ]
+}

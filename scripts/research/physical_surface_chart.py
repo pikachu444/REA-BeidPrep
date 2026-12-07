@@ -13,6 +13,9 @@ The disposable CLI retains the producer policy/settings, CAD/source binding,
 surface checkpoints and actual serialized-reopen audit. Endpoint UV choices
 can only be reconciled within the tolerance of the identified source CAD
 vertex. Its XYZ is never moved and its native parameter data is never changed.
+Recorded CAD size fields are validated/restored on the source model and passed
+unchanged to the output producer. They are not transformed onto the temporary
+metric chart, whose explicit local sizing profile is reported separately.
 
 This emits a private surface candidate, including its deficient-facet count.
 It does not certify whole-skin intersections, volume quality or product
@@ -46,7 +49,7 @@ def assert_inputs_unchanged(source, mesh, record, binding, digest):
             raise ValueError(f'{label} changed during the surface operation')
 
 
-def output_producer_record(producer, binding, report, report_sha256):
+def output_producer_record(producer, binding, report, report_sha256, *, helper=None):
     """Keep the incoming history and make this private surface directly resumable."""
     history = producer.get('history', [])
     if not isinstance(history, list):
@@ -64,10 +67,11 @@ def output_producer_record(producer, binding, report, report_sha256):
         script_sha256=report['script_sha256'], helper_sha256=report['helper_sha256'],
         report_sha256=report_sha256,
     )
-    return dict(source_sha256=binding['source_sha256'],
+    helper = helper or load_helper(Path(__file__).with_name('gmsh_surface_batches.py'))
+    return helper.carry_size_fields(dict(source_sha256=binding['source_sha256'],
                 mesh_sha256=report['output_mesh_sha256'], source_policy=binding['source_policy'],
                 settings=dict(binding['settings']), producer_record=producer,
-                lineage=entry, history=[*history, entry], full_mesh_accepted=False)
+                lineage=entry, history=[*history, entry], full_mesh_accepted=False), binding)
 
 
 def directed_loop(lines):
@@ -296,7 +300,10 @@ def main(argv=None):
             raise ValueError('Input mesh changes source domain identity')
         if binding['producer_inventory'] is not None and binding['producer_inventory'] != domain['inventory']:
             raise ValueError('Producer domain inventory differs from the original CAD source')
-        report.update(gmsh_version=gmsh.__version__, domain_sha256=sha256(h.encoded(domain)).hexdigest())
+        field_replay = h.restore_meshing_settings(gmsh, binding, a.source)
+        report.update(gmsh_version=gmsh.__version__, domain_sha256=sha256(h.encoded(domain)).hexdigest(),
+                      size_field_replay=field_replay,
+                      temporary_chart_size_field_policy='Original CAD fields retained on the source model; temporary chart uses its separately reported physical-metric profile')
         solid_face_uses = {}
         for _, signed_face in gmsh.model.getBoundary(gmsh.model.getEntities(3), combined=False, oriented=True):
             solid_face_uses.setdefault(abs(signed_face), []).append(1 if signed_face > 0 else -1)
@@ -389,7 +396,7 @@ def main(argv=None):
                 gmsh.model.geo.synchronize()
                 for line in lines:
                     gmsh.model.mesh.setTransfiniteCurve(line, 2)
-                options = {'Mesh.MeshSizeMax': maximum_h * scale, 'Mesh.MeshSizeMin': 0, 'Mesh.MeshSizeFromPoints': 1, 'Mesh.MeshSizeFromCurvature': 0, 'Mesh.MeshSizeExtendFromBoundary': 1, 'Mesh.MeshOnlyEmpty': 0, 'Mesh.MeshOnlyVisible': 0, 'Mesh.Algorithm': 6, 'Mesh.RandomFactor': 1e-14, 'Mesh.MaxRetries': 1, 'Mesh.Renumber': 0, 'Mesh.SaveAll': 1, 'Mesh.Binary': 1, 'Mesh.SaveParametric': 1}
+                options = {'Mesh.MeshSizeMax': maximum_h * scale, 'Mesh.MeshSizeMin': 0, 'Mesh.MeshSizeFactor': 1., 'Mesh.MeshSizeFromPoints': 1, 'Mesh.MeshSizeFromCurvature': 0, 'Mesh.MeshSizeExtendFromBoundary': 1, 'Mesh.MeshOnlyEmpty': 0, 'Mesh.MeshOnlyVisible': 0, 'Mesh.Algorithm': 6, 'Mesh.RandomFactor': 1e-14, 'Mesh.MaxRetries': 1, 'Mesh.Renumber': 0, 'Mesh.SaveAll': 1, 'Mesh.Binary': 1, 'Mesh.SaveParametric': 1}
                 obs['effective_chart_options'] = dict(options)
                 for key, value in options.items():
                     gmsh.option.setNumber(key, value)
@@ -469,7 +476,7 @@ def main(argv=None):
         target = a.output / 'surface.msh'
         pending.replace(target)
         save('surface_candidate_saved', original_0d_1d_unchanged=True, other_owned_oriented_faces_and_parameters_unchanged=True, serialized_reopen_verified=True, output_mesh_sha256=h.digest(target), source_domain_unchanged=True, producer_binding='producer-binding.json')
-        output_record = output_producer_record(producer, binding, report, h.digest(a.output / 'report.json'))
+        output_record = output_producer_record(producer, binding, report, h.digest(a.output / 'report.json'), helper=h)
         h.atomic_json(a.output / 'producer-binding.json', output_record)
         print(json.dumps({k: report[k] for k in ('stage', 'seconds', 'faces', 'full_mesh_accepted')}))
     except BaseException as error:

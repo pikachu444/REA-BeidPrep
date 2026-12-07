@@ -101,6 +101,10 @@ class PyramidFreeSubdivision:
         keys, inverse = np.unique(tets[:, words].reshape(-1, 3), axis=0, return_inverse=True)
         local = inverse.reshape(-1, len(words))
         hexes, wedges, tets = _cell_template()
+        # _indices uses contiguous int64 structured rows. Prepare its global
+        # lookup once, rather than copying all keys for every CAD curve/face
+        # when a compact int32 seed is supplied by the streaming adapter.
+        keys = np.ascontiguousarray(keys, dtype=np.int64)
         # Differences from one support point reduce cancellation for translated CAD.
         base = p[keys[:, 0]]
         xyz = base + ((p[keys[:, 1]] - base) / 3 + (p[keys[:, 2]] - base) / 3)

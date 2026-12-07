@@ -121,6 +121,7 @@ def main(argv=None):
             raise ValueError("Input mesh changes the source CAD domain")
         if any(len(tags) for tags in gmsh.model.mesh.getElements(3)[1]):
             raise ValueError("A volume mesh must not be repartitioned by this surface operation")
+        report["size_field_replay"] = helper.restore_meshing_settings(gmsh, binding, source)
         before = helper.fingerprints(gmsh.model)
         curve = args.curve
         if str(curve) not in before["curves"] or gmsh.model.getType(1, curve) != "Circle":
@@ -207,6 +208,7 @@ def main(argv=None):
         output_record["circle_station_reapproximation_history"] = history
         output_record["circle_station_reapproximation"] = report
         output_record["transform_script_sha256"] = report["script_sha256"]
+        output_record = helper.carry_size_fields(output_record, binding)
         helper.atomic_json(args.output/"producer-binding.json", output_record)
         import json
         print(json.dumps({key: report[key] for key in

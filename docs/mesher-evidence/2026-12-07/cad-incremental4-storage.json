@@ -1,0 +1,91 @@
+{
+  "sha256": "fd57883ed5c66fe6f016e9e5d43f42c501920c638258868054bfc457deaedf2b",
+  "size": 241090073,
+  "manifest_sha256": "c4d71c299646c91b634f81348a9f658e0e3ec3a1330afddfca8eba0e68d90eb9",
+  "file_count": 269,
+  "expanded_bytes": 594463461,
+  "unique_bytes": 491097065,
+  "verified_all_files": true,
+  "elapsed_seconds": 11.864690506998159,
+  "library_file_id": "libfile_fde3_f-be6d171a5d108191828efa1bc21990a2_a55d9dfdc8088191b0af2ce7a63d18f8",
+  "library_version": 0,
+  "archive_filename": "REA_CAD_incremental_checkpoint4_20261207.tar.gz",
+  "manifest_member": "MANIFEST.json",
+  "repository": "https://github.com/pikachu444/REA-BeidPrep",
+  "product_commit": "4618d6fb54869803d9530919e919e02ea505c8f7",
+  "product_tree": "e3e38550f2a4c0f6a74d641076a5999e9abc38f5",
+  "prior_archive_dependencies": [
+    {
+      "library_file_id": "libfile_fde3_f-2816189962988191be2c40c1387d2fd5_a55d9dfdc8088191b0af2ce7a63d18f8",
+      "archive_filename": "REA_CAD_incremental_checkpoint3_20261207.tar.gz",
+      "sha256": "70027d04975725b90dfbcd93017aafaf87dc4e5e44e5a40965ed334bc9679f04",
+      "manifest_sha256": "504b08b7d3bfcdac07ce18f32ff7a18f51bb814c30945be7a75742951669f052",
+      "scope": "Previous Tire16/S9 103/Dust32/Mount84 and transitive original source dependencies"
+    },
+    {
+      "library_file_id": "libfile_fde3_f-9dce77963ef881918e432f7d791a644a_a55d9dfdc8088191b0af2ce7a63d18f8",
+      "archive_filename": "REA_tire_metadata_correction_20261207.tar.gz",
+      "sha256": "49ed873c9aed75841e943b18195fbc2eda96be776c60e2483e7f916ff00bd7c6",
+      "manifest_sha256": "6342b937dbfa0c2be9b52cb1a9ad4fcd71c105419173e97097b7aec802e1fd7c",
+      "scope": "Tire16 linear-boundary metadata false-to-true correction; original CAD is unchanged"
+    }
+  ],
+  "scope": {
+    "tire": "875503 Tet/219192 points satisfy SJ>=.025 and SICN>=.08 on original CAD. Source/trim/parameters/normals/nonadjacent skin intersections/positive oriented volume and saved arrays audited. Product mixed-order preflight still found1 child-quality failure. Whole mixed success is not claimed. Earlier joint12/4 states reconstruct byte-identically from base12 plus archived deltas.",
+    "dust": "846984 Tri across890 original faces, fixed SICN bound>=.08 with closed oriented nondegenerate skin. Smooth joint corner-SJ/SICN witness search still has12 misses among2768 selected facets. No Tet/mixed acceptance. Original curve registration reproduction, saved native CLI and local adaptive stages retained.",
+    "s9": "CSR interior-star collapse core preserves source geometry and oriented cavity boundaries; small S9 reproducer and large Tire no-improvement trial. Prior103 state remains the best archived S9 whole-volume candidate.",
+    "mount": "Original representation candidate. Sorted curve storage resumes periodic neighbors. Minimum2-way curve refinement gives55 deficient facets with closed winding; CAD audit detects2 opposite triangles and source vertex/surface inconsistency. Width-based original-curve refinement fixes16 facets onface15 and leaves39. A wider audit of those16 deficient faces finds4 opposite triangles on25/30/37/211; all-face normals were not audited. Native-remesh and feature-removal refusals retained. No full mesh acceptance.",
+    "brush": "Explicit .02mm geometry candidate removes3 original feature faces, valid single solid, actual BREP reopen. Fresh-original changed-patch bidirectional sample maximum .00788503mm, volume change1.50912e-7 relative.10 original acute corners remain. No certified Hausdorff or full mesh acceptance."
+  },
+  "input_manifest_prefixes": [
+    {
+      "manifest_archive_path": "input-manifests/tire-incremental-archive-inputs-6.json",
+      "files_prefix": "sets/tire-incremental-archive-inputs-6/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/tire-incremental-archive-inputs-7.json",
+      "files_prefix": "sets/tire-incremental-archive-inputs-7/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/s9-incremental-archive-inputs-20261207-collapse-core.json",
+      "files_prefix": "sets/s9-incremental-archive-inputs-20261207-collapse-core/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/dust-adaptive-best2-archive-inputs.json",
+      "files_prefix": "sets/dust-adaptive-best2-archive-inputs/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/dust-surface-zero-archive-inputs.json",
+      "files_prefix": "sets/dust-surface-zero-archive-inputs/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/dust-cli-archive-inputs.json",
+      "files_prefix": "sets/dust-cli-archive-inputs/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/brush-geometry-candidate-archive-inputs.json",
+      "files_prefix": "sets/brush-geometry-candidate-archive-inputs/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/root-cad-quality-inputs-v2-20261207.json",
+      "files_prefix": "sets/root-cad-quality-inputs-v2-20261207/"
+    }
+  ],
+  "persistent_metadata_verified": {
+    "id": "file_000000000518820696a923301e1530c6",
+    "kind": "file",
+    "name": "REA_CAD_incremental_checkpoint4_20261207.tar.gz",
+    "path": "/REA_CAD_incremental_checkpoint4_20261207.tar.gz",
+    "file_id": "file_000000000518820696a923301e1530c6",
+    "library_file_id": "libfile_fde3_f-be6d171a5d108191828efa1bc21990a2_a55d9dfdc8088191b0af2ce7a63d18f8",
+    "library_artifact_type": "other",
+    "version_id": "0",
+    "mime_type": "application/x-tar",
+    "size_bytes": 241090073,
+    "created_at": "2026-12-07T07:00:16.631940+00:00",
+    "modified_at": "2026-12-07T07:00:16.631940+00:00",
+    "model_generated": true,
+    "surface": "library"
+  },
+  "restore": "Agent restores exact bytes and transitive dependencies; no manual file recovery is delegated to the user."
+}
