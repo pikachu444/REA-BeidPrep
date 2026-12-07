@@ -1,0 +1,17 @@
+{
+  "candidate": "/workspace/scratch/a89b47e29747/tet-repair-next/tolerance-5um/seed.npz",
+  "original_mesh": "/workspace/scratch/a89b47e29747/tet-repair-work/duct-one-process-fill/seed.msh",
+  "skin_triangles": 250586,
+  "changed_skin_triangles": 47,
+  "changed_boundary_nodes": 10,
+  "swept_aabb_pairs": 482,
+  "topologically_adjacent_pairs_excluded": 428,
+  "nonadjacent_sat_pairs": 54,
+  "projection_tolerance_mm": 1e-10,
+  "final_possible_intersections": [],
+  "newly_possible_intersections": 0,
+  "minimum_positive_separating_gap_mm": 0.01371690013964844,
+  "method": "Both triangle normals, nine edge cross products and six coplanar edge-normal SAT axes",
+  "scope": "Final moved linear skin versus all nonadjacent original/repaired linear triangles; no claim about continuous CAD error or intermediate motion",
+  "seconds": 1.628125920000457
+}

@@ -24,7 +24,7 @@ from caelab_prep.adapters.pyramid_free_mesh import (
 )
 from caelab_prep.adapters.pyramid_free_netgen import summarize_netgen_log
 from caelab_prep.adapters.pyramid_free_provenance import (
-    bind_gmsh_seed, generation_record, validate_seed_source,
+    bind_gmsh_seed, digest, generation_record, read_seed_geometry_provenance, validate_seed_source,
 )
 from caelab_prep.reconstruction.tet_seed_repair import fixed_facet_sicn_bounds
 
@@ -195,6 +195,8 @@ def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="aut
     def select(seed, attempt):
         with np.load(seed, allow_pickle=False) as data:
             report["netgen"] = str(data["netgen_version"])
+            if "cad_domain_selection" in data:
+                report["cad_domain_selection"] = json.loads(str(data["cad_domain_selection"]))
         report.update(stage="seed_saved", seed_checkpoint=seed.name,
                       selected_seed_policy=attempt["sizing"],
                       seed_checkpoint_sha256=sha256(seed.read_bytes()).hexdigest())
@@ -257,14 +259,125 @@ def fresh_netgen_seed(source, output, size, python, timeout, report, sizing="aut
     return exact
 
 
+def _finish_native(output, report, reference, exact, face_counts):
+    seed_info, expected_skin = refine_tetrahedral_model(gmsh.model)
+    curves = seed_info.pop("oriented_curves")
+    report.update(seed_info, stage="auditing_saved_mesh", storage_backend="gmsh_full_model")
+    save_report(output, report)
+    with TemporaryDirectory(dir=output) as directory:
+        candidate = Path(directory) / "mesh.msh"
+        gmsh.write(str(candidate))
+        gmsh.clear()
+        gmsh.open(str(candidate))
+        report.update(audit_reopened_model(gmsh.model,
+            cad_volume=reference["volume"] if reference else exact,
+            source_face_counts=face_counts, expected_skin=expected_skin, expected_curves=curves))
+        mesh_volume = sum(q["volume"] for q in report["quality"].values())
+        report["relative_seed_mesh_volume_error"] = abs(mesh_volume / report["seed_mesh_volume"] - 1)
+        if report["relative_seed_mesh_volume_error"] > 1e-9:
+            report["failed"].append("Tet subdivision volume conservation")
+            report["accepted"] = False
+        if reference is not None:
+            report["relative_checkpoint_volume_error"] = abs(mesh_volume / exact - 1)
+            if report["relative_checkpoint_volume_error"] > .03:
+                report["failed"].append("checkpoint CAD volume")
+                report["accepted"] = False
+        if report["accepted"]:
+            candidate.replace(output / "mesh.msh")
+            report["mesh_sha256"] = digest(output / "mesh.msh")
+
+
+def _finish_stream(output, report, reference, exact, preview_output=None):
+    import gc
+    from caelab_prep.adapters.pyramid_free_stream import prepare_stream_seed, write_pyramid_free_msh, atomic_json
+    from caelab_prep.adapters.pyramid_free_stream_inspect import inspect_stream_mesh
+
+    prepared = prepare_stream_seed(gmsh.model)
+    report.update(vertex_order=prepared.vertex_order, storage_backend="chunked_msh41")
+    gmsh.finalize()
+    last_update, previous_stage = 0., None
+
+    def progress(value):
+        nonlocal last_update, previous_stage
+        now = monotonic()
+        if now - last_update >= 1. or value["stage"] != previous_stage:
+            report.update(value)
+            save_report(output, report)
+            last_update, previous_stage = now, value["stage"]
+
+    candidate = output / "mesh-unverified.msh"
+    manifest = write_pyramid_free_msh(candidate, prepared.points, prepared.tetrahedra,
+        prepared.entity_cells, prepared.entities, progress=progress)
+    del prepared
+    gc.collect()
+    report["stream_manifest"] = manifest
+    reference = reference or {"volume": exact, "faces": len(manifest["source_face_counts"])}
+    result = inspect_stream_mesh(candidate, manifest, reference, report["seed_mesh_volume"],
+                                 output=preview_output, progress=progress)
+    report.update(result["audit"])
+    mesh_volume = sum(q["volume"] for q in report["quality"].values())
+    report["relative_checkpoint_volume_error"] = abs(mesh_volume / exact - 1)
+    if report["relative_checkpoint_volume_error"] > .03:
+        report["failed"].append("checkpoint CAD volume")
+        report["accepted"] = False
+    if report["accepted"]:
+        candidate.replace(output / "mesh.msh")
+        report["mesh_sha256"] = digest(output / "mesh.msh")
+        manifest["path"] = "mesh.msh"
+        if preview_output is not None:
+            result.update(mesh_sha256=report["mesh_sha256"], compact_sha256=digest(preview_output / "mesh.npz"))
+            atomic_json(preview_output / "result.json", result)
+
+
+def _try_boundary_tolerance(output, report, source_cad, tolerance, seconds):
+    from caelab_prep.adapters.pyramid_free_tolerance import repair_boundary_tolerance
+    if "seed_checkpoint" not in report:
+        seed = output / "seed-before-tolerance.msh"
+        gmsh.write(str(seed))
+        bind_gmsh_seed(seed, source_cad)
+        report.update(seed_checkpoint=seed.name, seed_checkpoint_sha256=digest(seed))
+    seed = output / report["seed_checkpoint"]
+    report.update(stage="repairing_boundary_with_tolerance")
+    save_report(output, report)
+    try:
+        attempt = repair_boundary_tolerance(gmsh.model, source_cad, tolerance,
+            source_seed=seed, source_record=report, max_seconds=seconds)
+    except (ValueError, TimeoutError) as error:
+        report["boundary_tolerance_attempt"] = {"accepted": False, "error": str(error)}
+        save_report(output, report)
+        return
+    report["boundary_tolerance_attempt"] = attempt
+    if attempt.get("accepted") and attempt.get("applied"):
+        geometry = attempt if attempt.get("exact_original_geometry") is False else report.get("geometry_provenance")
+        repaired = output / "seed-tolerance.msh"
+        gmsh.write(str(repaired))
+        bind_gmsh_seed(repaired, source_cad, geometry_provenance=geometry)
+        report.update(seed_checkpoint=repaired.name, seed_checkpoint_sha256=digest(repaired),
+                      selected_seed_policy="boundary_tolerance",
+                      seed_source_binding=validate_seed_source(repaired, source_cad))
+        if geometry is not None:
+            report["geometry_provenance"] = geometry
+    save_report(output, report)
+
+
 def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python=None,
-          seed_timeout=None, netgen_sizing="auto", audit_rejected_seed=False):
-    if source.suffix.lower() not in {".step", ".stp", ".brep", ".npz"} or not source.is_file():
-        raise ValueError("Expected a STEP, BREP or REA Tet4 NPZ input")
-    if reference_cad is not None and source.suffix.lower() != ".npz":
+          seed_timeout=None, netgen_sizing="auto", audit_rejected_seed=False,
+          storage_mode="auto", preview_output=None, boundary_tolerance_mm=0.):
+    is_checkpoint = source.suffix.lower() in {".npz", ".msh"}
+    if source.suffix.lower() not in {".step", ".stp", ".brep", ".npz", ".msh"} or not source.is_file():
+        raise ValueError("Expected a STEP, BREP or bound Tet4 NPZ/MSH input")
+    if reference_cad is not None and not is_checkpoint:
         raise ValueError("A separate original CAD reference is used only with a Tet4 checkpoint")
+    if source.suffix.lower() == ".msh" and reference_cad is None:
+        raise ValueError("A saved MSH Tet seed requires its original CAD reference")
+    if storage_mode not in {"auto", "native", "stream"}:
+        raise ValueError("Expected auto, native or stream storage")
+    if not math.isfinite(boundary_tolerance_mm) or boundary_tolerance_mm < 0:
+        raise ValueError("Boundary tolerance must be finite and nonnegative")
+    if boundary_tolerance_mm > 0 and is_checkpoint and reference_cad is None:
+        raise ValueError("A boundary tolerance requires the original CAD reference")
     if netgen_size is not None:
-        if source.suffix.lower() == ".npz" or not math.isfinite(netgen_size) or netgen_size <= 0:
+        if is_checkpoint or not math.isfinite(netgen_size) or netgen_size <= 0:
             raise ValueError("Use a positive Netgen target size in mm with a STEP/BREP input")
     elif netgen_python is not None or seed_timeout is not None or netgen_sizing != "auto":
         raise ValueError("Netgen worker options require --netgen-size-mm")
@@ -272,7 +385,7 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
         raise ValueError("Netgen sizing must be auto, stock or trim")
     if seed_timeout is not None and (not math.isfinite(seed_timeout) or seed_timeout <= 0):
         raise ValueError("Seed timeout must be finite and positive")
-    legacy_record = generation_record(source.parent) if source.suffix.lower() == ".npz" else None
+    legacy_record = generation_record(source.parent) if is_checkpoint else None
     output.mkdir(parents=True, exist_ok=False)
     start = monotonic()
     report = {
@@ -282,10 +395,11 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
         "sha256": sha256(source.read_bytes()).hexdigest(),
         "gmsh": gmsh.__version__,
         "method": "ordered-simplex-thirding",
-        "seed": "REA Tet4 checkpoint" if source.suffix.lower() == ".npz" else "Gmsh Delaunay",
+        "seed": "REA Tet4 checkpoint" if is_checkpoint else "Gmsh Delaunay",
         "stage": "initializing",
+        "requested_boundary_tolerance_mm": boundary_tolerance_mm,
     }
-    if source.suffix.lower() != ".npz":
+    if not is_checkpoint:
         saved_source = output / ("source" + source.suffix.lower())
         shutil.copyfile(source, saved_source)
         report["source_cad"] = saved_source.name
@@ -297,8 +411,8 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
         shutil.copyfile(reference_cad, saved_source)
         report["source_cad"] = saved_source.name
         reference_cad = saved_source
-    if source.suffix.lower() == ".npz":
-        saved_seed = output / "seed-input.npz"
+    if is_checkpoint:
+        saved_seed = output / ("seed-input" + source.suffix.lower())
         shutil.copyfile(source, saved_seed)
         source = saved_seed
         report.update(seed_checkpoint=saved_seed.name,
@@ -316,21 +430,49 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
             reference_cad = source
             report.update(seed="Netgen OCC", netgen_size_mm=netgen_size)
         reference = original_cad_reference(reference_cad) if reference_cad is not None else None
-        if source.suffix.lower() == ".npz" and reference_cad is not None:
+        if is_checkpoint and reference_cad is not None:
             report["seed_source_binding"] = validate_seed_source(source, reference_cad, record=legacy_record)
+            geometry = read_seed_geometry_provenance(source)
+            if geometry is not None:
+                if boundary_tolerance_mm > 0 and max(geometry[k] for k in (
+                    "maximum_boundary_displacement_mm", "maximum_changed_node_curve_distance_mm",
+                    "maximum_changed_node_face_distance_mm")) > boundary_tolerance_mm:
+                    raise ValueError("The saved repair exceeds this tolerance; resume its unregularized seed")
+                report["geometry_provenance"] = geometry
         gmsh.model.add("seed")
         if netgen_size is not None:
             exact = fresh_netgen_seed(source, output, netgen_size, netgen_python, seed_timeout, report,
                                       netgen_sizing)
             report["seed_source_binding"] = validate_seed_source(output / report["seed_checkpoint"], source)
         else:
-            exact = checkpoint_seed(source) if source.suffix.lower() == ".npz" else cad_seed(source)
+            if source.suffix.lower() == ".npz":
+                exact = checkpoint_seed(source)
+            elif source.suffix.lower() == ".msh":
+                gmsh.open(str(source))
+                if set(gmsh.model.mesh.getElementTypes(3)) != {4} or set(gmsh.model.mesh.getElementTypes(2)) != {2}:
+                    raise ValueError("A saved MSH seed must contain Tet4 volume and Tri3 boundary")
+                exact = reference["volume"]
+            else:
+                exact = cad_seed(source)
         if reference is not None:
             report.update(reference_cad=reference, checkpoint_cad_volume=exact)
             if reference["faces"] != len(gmsh.model.getEntities(2)):
                 raise ValueError("Face count does not match the supplied original CAD reference")
         seed_quality = inherited_tet_quality(gmsh.model)
+        if boundary_tolerance_mm > 0 and (seed_quality["min_abs_sicn"] < MIN_TET_SICN - 1e-10
+                                         or seed_quality["min_corner_sj"] < .025 - 1e-10):
+            seconds = 180. if seed_timeout is None else min(180., seed_timeout - (monotonic() - start))
+            if seconds > 0:
+                _try_boundary_tolerance(output, report, reference_cad if is_checkpoint else source,
+                                        boundary_tolerance_mm, seconds)
+                seed_quality = inherited_tet_quality(gmsh.model)
+            else:
+                report["boundary_tolerance_attempt"] = {"accepted": False, "error": "Shared seed time budget exhausted"}
         report.update(seed_tets=seed_quality["count"], seed_quality=seed_quality)
+        seed_volumes = gmsh.model.mesh.getElementQualities(gmsh.model.mesh.getElementsByType(4)[0], "volume")
+        if not np.isfinite(seed_volumes).all() or np.any(seed_volumes == 0):
+            raise ValueError("The Tet seed contains a degenerate or nonfinite cell")
+        report["seed_mesh_volume"] = float(np.abs(seed_volumes).sum())
         report["stage"] = "seed_quality_checked"
         save_report(output, report)
         # Leave borderline cases to the saved-mesh audit to allow for roundoff.
@@ -359,38 +501,19 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
                           seed_checkpoint_sha256=sha256(seed_path.read_bytes()).hexdigest())
         report["stage"] = "subdividing"
         save_report(output, report)
-        seed_info, expected_skin = refine_tetrahedral_model(gmsh.model)
-        curves = seed_info.pop("oriented_curves")
-        report.update(seed_info)
-        report["stage"] = "auditing_saved_mesh"
-        save_report(output, report)
-        with TemporaryDirectory(dir=output) as directory:
-            candidate = Path(directory) / "mesh.msh"
-            gmsh.write(str(candidate))
-            gmsh.clear()
-            gmsh.open(str(candidate))
-            report.update(
-                audit_reopened_model(
-                    gmsh.model,
-                    cad_volume=reference["volume"] if reference else exact,
-                    source_face_counts=face_counts,
-                    expected_skin=expected_skin,
-                    expected_curves=curves,
-                )
-            )
-            if reference is not None:
-                mesh_volume = sum(q["volume"] for q in report["quality"].values())
-                report["relative_checkpoint_volume_error"] = abs(mesh_volume / exact - 1)
-                if report["relative_checkpoint_volume_error"] > 0.03:
-                    report["failed"].append("checkpoint CAD volume")
-                    report["accepted"] = False
-            if report["accepted"]:
-                candidate.replace(output / "mesh.msh")
-                report["mesh_sha256"] = sha256((output / "mesh.msh").read_bytes()).hexdigest()
+        memory_budget = int(os.environ.get("REA_MESH_MEMORY_LIMIT_MIB", "3072")) * 1024**2
+        estimate = 128 * 1024**2 + seed_quality["count"] * 10 * 600
+        report["estimated_full_model_bytes"] = estimate
+        use_stream = storage_mode == "stream" or storage_mode == "auto" and estimate > memory_budget * .7
+        if use_stream:
+            _finish_stream(output, report, reference, exact, preview_output)
+        else:
+            _finish_native(output, report, reference, exact, face_counts)
     except Exception as error:  # noqa: BLE001 - Gmsh reports CAD kernel failures as Exception.
         report.update(accepted=False, error=str(error))
     finally:
-        gmsh.finalize()
+        if gmsh.isInitialized():
+            gmsh.finalize()
     report["seconds"] = round(monotonic() - start, 3)
     report["stage"] = "complete" if report.get("accepted") else "rejected"
     save_report(output, report)
@@ -422,6 +545,10 @@ def main():
                         help="Auto retries surface failures or diagnosed boundary/connectivity quality issues within one budget")
     parser.add_argument("--audit-rejected-seed", action="store_true",
                         help="Subdivide and audit even when parent Tet4 SICN already precludes acceptance")
+    parser.add_argument("--storage-mode", choices=("auto", "native", "stream"), default="auto")
+    parser.add_argument("--boundary-tolerance-mm", type=float, default=0.,
+                        help="Opt in to bounded CAD curve-node movement; default 0 preserves the original boundary policy")
+    parser.add_argument("--preview-output", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
     report = build(
         args.source.resolve(),
@@ -432,6 +559,9 @@ def main():
         seed_timeout=args.seed_timeout,
         netgen_sizing=args.netgen_sizing,
         audit_rejected_seed=args.audit_rejected_seed,
+        storage_mode=args.storage_mode,
+        preview_output=args.preview_output,
+        boundary_tolerance_mm=args.boundary_tolerance_mm,
     )
     print(json.dumps(report))
     raise SystemExit(0 if report["accepted"] else 1)

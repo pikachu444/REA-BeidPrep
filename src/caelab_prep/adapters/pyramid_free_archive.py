@@ -11,7 +11,7 @@ import numpy as np
 
 from .pyramid_free_mesh import audit_reopened_model, refine_tetrahedral_model
 from .pyramid_free_worker import checkpoint_seed, original_cad_reference
-from .pyramid_free_provenance import validate_seed_source
+from .pyramid_free_provenance import read_seed_geometry_provenance, validate_seed_source
 from ..application.pyramid_free import FAMILIES, package_assets
 
 
@@ -19,6 +19,24 @@ def inspect_package(folder, output, *, coordinates=False):
     folder, report, before = package_assets(folder)
     assets = {a.kind: Path(a.path) for a in before}
     binding = validate_seed_source(assets["seed"], assets["source"], record=report)
+    geometry = read_seed_geometry_provenance(assets["seed"])
+    if geometry != report.get("geometry_provenance"):
+        raise ValueError("The saved geometry repair policy differs from its Tet seed")
+    if report.get("storage_backend") == "chunked_msh41":
+        from .pyramid_free_stream_inspect import expected_from_saved_seed, inspect_stream_mesh
+        expected, reference, seed_volume, binding = expected_from_saved_seed(
+            assets["seed"], assets["source"], record=report)
+        values = np.load(output / "coordinates.npy", allow_pickle=False) if coordinates else None
+        result = inspect_stream_mesh(assets["msh"], expected, reference, seed_volume,
+                                     coordinates=values, output=output)
+        result["audit"]["source_binding"] = binding
+        if geometry is not None:
+            result["audit"]["geometry_provenance"] = geometry
+        if package_assets(folder)[2] != before:
+            raise ValueError("The package changed during the SDK inspection")
+        if not result["ok"]:
+            raise ValueError("The saved mesh no longer satisfies: " + ", ".join(result["audit"]["failed"]))
+        return result
     gmsh.initialize(readConfigFiles=False, interruptible=False)
     try:
         gmsh.option.setNumber("General.Terminal", 0)
@@ -65,6 +83,8 @@ def inspect_package(folder, output, *, coordinates=False):
         audit = audit_reopened_model(gmsh.model, cad_volume=reference["volume"], source_face_counts=face_counts,
                                     expected_skin=skin, expected_curves=curves)
         audit["source_binding"] = binding
+        if geometry is not None:
+            audit["geometry_provenance"] = geometry
         if not audit["accepted"]:
             raise ValueError("The saved mesh no longer satisfies: " + ", ".join(audit["failed"]))
         if not coordinates:

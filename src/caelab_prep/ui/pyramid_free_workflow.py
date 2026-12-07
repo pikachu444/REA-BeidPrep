@@ -71,6 +71,16 @@ class PyramidFreeMeshDialog(TetHexConversionDialog):
         self.time_limit.setValue(300)
         self.time_limit.setSuffix(' s')
         form.addRow(self._text('계산 제한 시간', 'Computation time limit'), self.time_limit)
+        self.boundary_tolerance = QDoubleSpinBox()
+        self.boundary_tolerance.setObjectName('pyramid_free.boundary_tolerance')
+        self.boundary_tolerance.setDecimals(6)
+        self.boundary_tolerance.setRange(0., 1000.)
+        self.boundary_tolerance.setValue(0.)
+        self.boundary_tolerance.setSuffix(' mm')
+        self.boundary_tolerance.setToolTip(self._text(
+            '0이면 경계점 이동 수리를 사용하지 않습니다. 양수이면 원 CAD 꼭짓점을 고정하고 이 공차 안에서만 경계점을 움직입니다. 결과에 실제 이동과 CAD 거리를 기록합니다.',
+            'Zero disables boundary-node movement. A positive value permits movement within this tolerance while fixing original CAD vertices; actual movement and CAD distances are recorded.'))
+        form.addRow(self._text('경계점 수리 허용오차', 'Boundary repair tolerance'), self.boundary_tolerance)
         controls.insertLayout(0, form)
         from .solver_profile import SolverExecutableSelection
         self.solver_selection = SolverExecutableSelection(self)
@@ -123,7 +133,7 @@ class PyramidFreeMeshDialog(TetHexConversionDialog):
             'Select the solver profile verified for Wedge6 mass and response. CalculiX mesh export is also available.'))
         self.experimental_property.setEnabled(idle and supported and self.candidate is not None)
         self.solver_selection.setEnabled(idle)
-        for widget in (self.source_path, self.source_browse, self.size, self.time_limit):
+        for widget in (self.source_path, self.source_browse, self.size, self.time_limit, self.boundary_tolerance):
             widget.setEnabled(idle)
 
     def browse_source(self, path=None):
@@ -144,9 +154,9 @@ class PyramidFreeMeshDialog(TetHexConversionDialog):
             return
         parent = parent or QFileDialog.getExistingDirectory(self, self._text('완료 단계와 메시 저장 폴더', 'Save mesh and completed stages'))
         if parent:
-            size, timeout = self.size.value(), self.time_limit.value()
+            size, timeout, tolerance = self.size.value(), self.time_limit.value(), self.boundary_tolerance.value()
             self._start('convert', lambda: generate_pyramid_free_candidate(source, parent, size_mm=size,
-                timeout=timeout, cancel=self.cancel_event))
+                timeout=timeout, boundary_tolerance_mm=tolerance, cancel=self.cancel_event))
 
     def open_saved(self, path=None):
         if self.task is not None:
@@ -161,6 +171,10 @@ class PyramidFreeMeshDialog(TetHexConversionDialog):
             return
         c, a = self.candidate, self.candidate.arrays
         used = np.unique(np.concatenate((a['triangles'].ravel(), a['quads'].ravel())))
+        from ..application.storage import require_memory
+        require_memory(96 * 1024**2 + 256 * len(used)
+                       + 900 * (len(a['triangles']) + len(a['quads'])),
+                       label='Complete CAD boundary display')
         self.viewport.set_mesh({'document_id': c.mesh_uuid, 'document_epoch': c.mesh_uuid,
             'revision': 0, 'projection_revision': 0, 'resource_revisions': {'pyramid-free-boundary': 0},
             'node_ids': a['node_ids'][used], 'points': a['points'][used], 'node_resources': {},
@@ -206,6 +220,11 @@ class PyramidFreeMeshDialog(TetHexConversionDialog):
 
     def _show_summary(self):
         c = self.candidate
+        self.source_path.setText(next(asset.path for asset in c.assets if asset.kind == 'source'))
+        if c.report.get('netgen_size_mm') is not None:
+            self.size.setValue(c.report['netgen_size_mm'])
+        self.boundary_tolerance.setValue(c.report.get('geometry_provenance', {}).get(
+            'requested_tolerance_mm', c.report.get('requested_boundary_tolerance_mm', 0.)))
         q = c.audit['quality']
         counts = ' · '.join(f'{label}: {q[key]["count"]:,}' for label, key in
                             (('Hex8', 'hex8'), ('Wedge6', 'wedge6'), ('Tet4', 'tet4')))
@@ -219,4 +238,14 @@ class PyramidFreeMeshDialog(TetHexConversionDialog):
             f'Tet SICN: {q["tet4"]["minSICN"]:.6g} / limit 0.08\n'
             f'CAD volume error: {100*c.audit["relative_volume_error"]:.4f}%\n'
             f'All {c.audit["cad_faces"]:,} CAD faces retained. Preview shows the complete exterior.'))
+        geometry = c.report.get('geometry_provenance')
+        if geometry is not None:
+            distance = max(geometry['maximum_changed_node_curve_distance_mm'], geometry['maximum_changed_node_face_distance_mm'])
+            self.summary.setText(self.summary.text() + '\n' + self._text(
+                f'공차 수리 후보: 경계점 {geometry["changed_boundary_nodes_count"]:,}개 이동\n'
+                f'변경한 점의 원 CAD 거리 최대 {distance:.6g} mm / 허용 {geometry["requested_tolerance_mm"]:.6g} mm\n'
+                '원 CAD 파일과 꼭짓점은 보존했습니다.',
+                f'Tolerance-repaired candidate: {geometry["changed_boundary_nodes_count"]:,} boundary nodes moved\n'
+                f'Maximum changed-node CAD distance {distance:.6g} mm / permitted {geometry["requested_tolerance_mm"]:.6g} mm\n'
+                'Original CAD file and vertices are preserved.'))
         self.status.setText(self._text(f'저장된 메시: {c.folder}', f'Saved mesh: {c.folder}'))

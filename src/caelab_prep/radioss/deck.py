@@ -652,7 +652,10 @@ class DeckResource:
         state = self.snapshot()
         state["created"].extend({"id": identity, "text": text} for identity, text in zip(identities, texts))
         candidate = copy(self)
-        candidate.restore(state, cancel=cancel)
+        if cancel is None:
+            candidate.restore(state)
+        else:
+            candidate.restore(state, cancel=cancel)
         return state, identities, candidate
 
     def inserted_states(self, texts, *, card_ids=None):

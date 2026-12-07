@@ -9,7 +9,19 @@
 - 제품 연결: 피라미드 없는 저장 결과의 일반 GUI 진입·재열기·솔버 내보내기를 연결한다. Wedge6의 실제 솔버 표현과 물리 응답을 확인하며 요소를 누락하거나 지원을 추정하지 않는다.
 - 실행 관리: native 작업은 각각 1 thread, 개별 메모리 3GiB·시간 240초 한도에서 분리한다. 대량 로그는 파일에 쓰고 완료 단계는 원자 저장한다. 연구 작업은 각각 `ACTIVE.json`에 실행 명령·PID·완료 파일·다음 단계를 갱신한다. 의미 있는 코드와 재현 절차는 이 브랜치에 중간 반영하고, 큰 원자료는 아래 기존 보관처와 같은 방식으로 작업자가 보존·복원한다.
 
-### 후속 중간 저장 · 10:43 KST
+### 후속 중간 저장 · 11:24 KST
+
+새 일반 수리·stream·공차·실제 GUI·솔버·기존 structured 채택을 합친 **211개 검사가 모두 통과**했다(31.83초, 실제 Netgen 및 수정 Wedge 물리 포함). stream 통합 및 공차 adapter/core/외피 교차 검사는 별도 독립 검토에서 차단 지적이 없다. `d2219dc`의 CAD-worker CI 실패2개는 취소값이None인데도 기존restore hook에 새keyword를 주던 호환성 문제였으며 기존 호출을 유지하도록 고쳐 두 회귀를 통과했다. 해당 SHA의 Windows Netgen 설치는 성공했다. 새 묶음의 최종 CI는 다음 push 후 확인한다.
+
+**DLR 원 CAD 자동 경로가 전체 합격**했다:234,410→276,066 Tet, 2,760,660 혼합 요소,133.619초(상위134.016초), 원CAD체적오차0.0333676071%, 최소SJ0.04805935697/Tet SICN0.13348786737. 단일solid에 속하지 않고 기존면과 겹치던 독립face1개를 원본파일에 그대로 두고 실제solid129면/354곡선을 대상으로 삼았다. 좁은면폭의4배 이하를 국소크기상한으로 주되 globalh88.0342717683mm는 유지했다. 일반 domain/width5파일은 동결·검토·90회귀 통과다.
+
+**덕트 제품 경로도 실제 완료**했다. 원래 불량이 남은 source-bound Tet MSH에서 `--boundary-tolerance-mm .005`를 주면 일반 CAD curve mapping·원vertex보호·14절점공동수리(경계10/내부4)·실제CAD거리·변경외피교차검사 후전체7,558,560 혼합 요소를저장하고전량검사한다.160.738초/최대1,274.35MiB, 기존검증된완성mesh와바이트SHA가같다. 실제Qt/VTK재열기·전체외피표시는173.196초/호스트1,993.89MiB/검사1,249.32MiB이며 [실제화면](docs/mesher-evidence/2026-12-07/duct-tolerance-desktop.png)에공차후보임을표시한다. 공차메타를seed안에저장해이동·재개로exact승격되지않는다. 원CAD정확합격수는바꾸지않는다.
+
+대형검사는producer보고서대신실제savedseed에서좌표·유향외피·곡선·CAD소유기대값을재구성하고모든nativecell을chunk로검사한다. fresh생성에서는소유worker가검증한private배열을전달해같은검사를즉시두번반복하지않으며나중재열기는전량재검사한다. 프리뷰·native문서적용에는OS/cgroup/주소공간메모리확인과취소를적용한다. [현재결과와명령](docs/mesher-evidence/2026-12-07/large-mesh-continuation.md)
+
+남은산업3모델은별도작업중이다:Turbo2는좁은면/끝점정합표면연결,S9는503mm모델안4e-7mm곡선의periodic표면수치처리,tire는CAD읽기/2D/3D를분리해완료단계부터재개한다. 마지막폐곡면/초기Tet와ACTIVE.json을보존한다. 추가실무mount/brush/dust,기존strict순수Hex/Windows기타범위는완료로바꾸지않는다.
+
+### 이전 후속 중간 저장 · 10:43 KST
 
 [PR #14](https://github.com/pikachu444/REA-BeidPrep/pull/14)에 일반 경계 수리·배열 기반 데스크톱·수정 Wedge 솔버를 반영했다. `1d039e6`의 일반 CI 12개와 별도 Full public solver Windows workflow가 통과했으며 Patched Netgen Windows installation은 진행 중이다. 이후 원 CAD 출처 연결과 대형 적용 메모리·취소 보완도 독립 검토와 실제 회귀를 마쳤다. 현재 수행 중인 추가 변경의 CI 통과로 확대하지 않는다.
 

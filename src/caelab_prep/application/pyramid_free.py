@@ -62,7 +62,7 @@ def worker_environment(*, memory_limit_mib=3072):
     return env
 
 
-def _inspect(folder, assets, *, cancel=None, timeout=180., coordinates=None):
+def _inspect(folder, assets, *, cancel=None, timeout=300., coordinates=None):
     cancel = current_cancellation(cancel)
     check_cancelled(cancel)
     with TemporaryDirectory(prefix="rea-pyramid-free-") as temp:
@@ -187,7 +187,7 @@ class PyramidFreeCandidate:
         return target
 
 
-def load_pyramid_free_candidate(path, *, cancel=None, timeout=180.):
+def load_pyramid_free_candidate(path, *, cancel=None, timeout=300.):
     cancel = current_cancellation(cancel)
     check_cancelled(cancel)
     folder, report, assets = package_assets(path)
@@ -196,11 +196,16 @@ def load_pyramid_free_candidate(path, *, cancel=None, timeout=180.):
 
 
 def generate_pyramid_free_candidate(source, parent, *, size_mm, cancel=None, timeout=300.,
-                                    netgen_python=None, memory_limit_mib=3072):
+                                    netgen_python=None, memory_limit_mib=3072, storage_mode="auto",
+                                    boundary_tolerance_mm=0.):
     cancel = current_cancellation(cancel)
     check_cancelled(cancel)
     if not math.isfinite(size_mm) or size_mm <= 0 or not math.isfinite(timeout) or timeout <= 0:
         raise ValueError("Mesh size and computation time limit must be finite and positive.")
+    if storage_mode not in {"auto", "native", "stream"}:
+        raise ValueError("Expected auto, native or stream storage.")
+    if not math.isfinite(boundary_tolerance_mm) or boundary_tolerance_mm < 0:
+        raise ValueError("Boundary tolerance must be finite and nonnegative.")
     source = Path(source).expanduser().resolve()
     if source.suffix.lower() not in (".step", ".stp", ".brep") or not source.is_file():
         raise ValueError("Choose a STEP or BREP file containing one closed solid.")
@@ -208,24 +213,47 @@ def generate_pyramid_free_candidate(source, parent, *, size_mm, cancel=None, tim
     parent.mkdir(parents=True, exist_ok=True)
     output = parent / ("pyramid-free-" + uuid4().hex[:12])
     command = [sys.executable, "-u", "-X", "faulthandler", "-m", "caelab_prep.adapters.pyramid_free_worker",
-               str(source), str(output), "--netgen-size-mm", str(size_mm), "--seed-timeout", str(timeout * .75)]
+               str(source), str(output), "--netgen-size-mm", str(size_mm), "--seed-timeout", str(timeout * .75),
+               "--storage-mode", storage_mode, "--boundary-tolerance-mm", str(boundary_tolerance_mm)]
     if netgen_python is not None:
         command.extend(("--netgen-python", str(netgen_python)))
-    try:
-        result = OwnedMeshingProcess(command, env=worker_environment(memory_limit_mib=memory_limit_mib),
-                                     cancel=cancel, timeout=timeout).run(log_path=parent / (output.name + ".log"))
-    except Exception as error:
-        # Completed CAD/Tet stages intentionally survive cancellation or a
-        # timeout. The next invocation can reopen them without repeating work.
-        if isinstance(error, InterruptedError):
-            raise
-        raise PrepError("pyramid_free_worker", "Meshing stopped; completed stages are retained.",
-                        {"folder": str(output), "reason": str(error)}) from error
-    report_path = output / "report.json"
-    report = json.loads(report_path.read_text(encoding="utf8")) if report_path.is_file() else {}
-    if result.returncode or report.get("accepted") is not True:
-        raise PrepError("mesh_quality", report.get("error", "Meshing did not produce an accepted mesh."),
-                        {"folder": str(output), "stage": report.get("stage")})
+    with TemporaryDirectory(prefix="rea-pyramid-preview-") as temp:
+        preview = Path(temp)
+        command.extend(("--preview-output", str(preview)))
+        try:
+            result = OwnedMeshingProcess(command, env=worker_environment(memory_limit_mib=memory_limit_mib),
+                                         cancel=cancel, timeout=timeout).run(log_path=parent / (output.name + ".log"))
+        except Exception as error:
+            # Completed CAD/Tet stages intentionally survive cancellation or a
+            # timeout. The next invocation can reopen them without repeating work.
+            if isinstance(error, InterruptedError):
+                raise
+            raise PrepError("pyramid_free_worker", "Meshing stopped; completed stages are retained.",
+                            {"folder": str(output), "reason": str(error)}) from error
+        report_path = output / "report.json"
+        report = json.loads(report_path.read_text(encoding="utf8")) if report_path.is_file() else {}
+        if result.returncode or report.get("accepted") is not True:
+            raise PrepError("mesh_quality", report.get("error", "Meshing did not produce an accepted mesh."),
+                            {"folder": str(output), "stage": report.get("stage")})
+        if report.get("storage_backend") == "chunked_msh41":
+            # The owned generation process already inspected every saved byte
+            # and native cell. Its private transfer avoids immediately repeating
+            # that expensive inspection; future saved-package opens recheck it.
+            folder, report, assets = package_assets(output)
+            reply = json.loads((preview / "result.json").read_text(encoding="utf8"))
+            path = preview / "mesh.npz"
+            if (reply.get("ok") is not True or reply.get("mesh_sha256") != report.get("mesh_sha256")
+                    or reply.get("compact_sha256") != _sha(path) or reply["audit"]["quality"] != report["quality"]):
+                raise PrepError("candidate_changed", "The generated mesh transfer is incomplete or changed.")
+            check_cancelled(cancel)
+            with np.load(path, allow_pickle=False) as data:
+                arrays = {key: data[key] for key in data.files}
+            for array in arrays.values():
+                array.setflags(write=False)
+            if _sha(path) != reply["compact_sha256"] or package_assets(folder)[2] != assets:
+                raise PrepError("candidate_changed", "The generated mesh changed during preview transfer.")
+            check_cancelled(cancel)
+            return PyramidFreeCandidate(folder, arrays, report, reply["audit"], assets, int(reply["solid_tag"]))
     return load_pyramid_free_candidate(output, cancel=cancel)
 
 

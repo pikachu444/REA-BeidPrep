@@ -1,0 +1,37 @@
+{
+  "cells": 7558560,
+  "seconds": 173.19645144899914,
+  "host_peak_mib": 1993.88671875,
+  "worker_peak_mib": 1249.31640625,
+  "viewport_failed": false,
+  "image": "candidate.png",
+  "quality": {
+    "tet4": {
+      "count": 2267568,
+      "corner_sj": 0.025618155930078032,
+      "minSJ": 0.9999999999999999,
+      "minSICN": 0.08239999999953998,
+      "minDetJac": 5.946884053204889e-09,
+      "volume": 930.1172083841892,
+      "accepted": true
+    },
+    "hex8": {
+      "count": 755856,
+      "corner_sj": 0.02673230179517469,
+      "minSJ": 0.999999999936119,
+      "minSICN": 0.046025813918134977,
+      "minDetJac": 7.433605066337102e-10,
+      "volume": 1860.234416768379,
+      "accepted": true
+    },
+    "wedge6": {
+      "count": 4535136,
+      "corner_sj": 0.025618155930379142,
+      "minSJ": 0.9999999999559794,
+      "minSICN": 0.049866812944294625,
+      "minDetJac": 2.9734420265428666e-09,
+      "volume": 5580.703250305111,
+      "accepted": true
+    }
+  }
+}

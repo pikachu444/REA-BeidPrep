@@ -1,0 +1,1889 @@
+{
+  "input": "source.brep",
+  "source_original_path": "/workspace/scratch/a89b47e29747/hexme-pyramid-free-dec07/i31o_dlr_f6/source.brep",
+  "original_input_paths": [
+    "/workspace/scratch/a89b47e29747/hexme-pyramid-free-dec07/i31o_dlr_f6/source.brep"
+  ],
+  "sha256": "a2ecfefc6b94baf3054cb8dca766e3f6270e103fe92da3c4ddf4a5af8effc371",
+  "gmsh": "4.15.2",
+  "method": "ordered-simplex-thirding",
+  "seed": "Netgen OCC",
+  "stage": "complete",
+  "source_cad": "source.brep",
+  "netgen_size_mm": 88.03427176833378,
+  "seed_attempts": [
+    {
+      "sizing": "stock",
+      "log": "netgen-stock.log",
+      "seconds": 28.707,
+      "exit_code": 0,
+      "timed_out": false,
+      "last_reported_face": {
+        "number": 129,
+        "total": 129,
+        "projection": "parameter space projection"
+      },
+      "surface_error_faces": [],
+      "kernel_message": "ImproveMesh",
+      "quality": {
+        "count": 234410,
+        "min_abs_sicn": 0.03284574101385649,
+        "below_sicn_floor": 42,
+        "min_corner_sj": 0.008938187421748102,
+        "below_sj_floor": 35,
+        "worst_element_tag": 114742,
+        "worst_centroid_mm": [
+          348.76710061143103,
+          -540.4803765558662,
+          47.57384004608804
+        ]
+      }
+    },
+    {
+      "sizing": "tangent",
+      "log": "netgen-tangent.log",
+      "seconds": 46.174,
+      "exit_code": 0,
+      "timed_out": false,
+      "last_reported_face": {
+        "number": 129,
+        "total": 129,
+        "projection": "parameter space projection"
+      },
+      "surface_error_faces": [],
+      "kernel_message": "Completed boundary retry checkpoint: seed-tangent-smoothed.npz",
+      "retry_plan": {
+        "kind": "surface_width",
+        "eligible": true,
+        "diagnosis": {
+          "minimum_sicn": 0.08,
+          "deficient_facets": 33,
+          "minimum_fixed_facet_bound": 0.03770297961635599,
+          "face_ids": [
+            10,
+            37,
+            55
+          ],
+          "edge_ids": [
+            48,
+            50,
+            162,
+            163,
+            165,
+            166,
+            205
+          ],
+          "facets": [
+            {
+              "index": 1433,
+              "face_id": 10,
+              "nodes": [
+                505,
+                506,
+                523
+              ],
+              "sicn_upper_bound": 0.06707472013470717
+            },
+            {
+              "index": 1434,
+              "face_id": 10,
+              "nodes": [
+                506,
+                524,
+                523
+              ],
+              "sicn_upper_bound": 0.06546648512700873
+            },
+            {
+              "index": 3886,
+              "face_id": 37,
+              "nodes": [
+                1034,
+                1042,
+                1043
+              ],
+              "sicn_upper_bound": 0.07621670604005648
+            },
+            {
+              "index": 3887,
+              "face_id": 37,
+              "nodes": [
+                1033,
+                1042,
+                1034
+              ],
+              "sicn_upper_bound": 0.07677573076364541
+            },
+            {
+              "index": 3888,
+              "face_id": 37,
+              "nodes": [
+                1020,
+                1059,
+                1021
+              ],
+              "sicn_upper_bound": 0.07379498828118138
+            },
+            {
+              "index": 3889,
+              "face_id": 37,
+              "nodes": [
+                1021,
+                1059,
+                1060
+              ],
+              "sicn_upper_bound": 0.07031508266770481
+            },
+            {
+              "index": 3891,
+              "face_id": 37,
+              "nodes": [
+                1022,
+                1061,
+                1023
+              ],
+              "sicn_upper_bound": 0.06206042203668077
+            },
+            {
+              "index": 3892,
+              "face_id": 37,
+              "nodes": [
+                1023,
+                1061,
+                1062
+              ],
+              "sicn_upper_bound": 0.061708847151639386
+            },
+            {
+              "index": 3893,
+              "face_id": 37,
+              "nodes": [
+                124,
+                1062,
+                1063
+              ],
+              "sicn_upper_bound": 0.05790103856971115
+            },
+            {
+              "index": 3894,
+              "face_id": 37,
+              "nodes": [
+                1024,
+                1063,
+                1064
+              ],
+              "sicn_upper_bound": 0.05636962751890369
+            },
+            {
+              "index": 3895,
+              "face_id": 37,
+              "nodes": [
+                124,
+                1023,
+                1062
+              ],
+              "sicn_upper_bound": 0.058219246731686
+            },
+            {
+              "index": 3896,
+              "face_id": 37,
+              "nodes": [
+                124,
+                1063,
+                1024
+              ],
+              "sicn_upper_bound": 0.05793367026055581
+            },
+            {
+              "index": 3897,
+              "face_id": 37,
+              "nodes": [
+                1021,
+                1060,
+                1022
+              ],
+              "sicn_upper_bound": 0.05693116692037657
+            },
+            {
+              "index": 3898,
+              "face_id": 37,
+              "nodes": [
+                1022,
+                1060,
+                1061
+              ],
+              "sicn_upper_bound": 0.05592669574908575
+            },
+            {
+              "index": 3899,
+              "face_id": 37,
+              "nodes": [
+                1024,
+                1064,
+                1025
+              ],
+              "sicn_upper_bound": 0.05577022730745072
+            },
+            {
+              "index": 3900,
+              "face_id": 37,
+              "nodes": [
+                1025,
+                1065,
+                1026
+              ],
+              "sicn_upper_bound": 0.05700113502671845
+            },
+            {
+              "index": 3901,
+              "face_id": 37,
+              "nodes": [
+                1025,
+                1064,
+                1065
+              ],
+              "sicn_upper_bound": 0.05390457773322558
+            },
+            {
+              "index": 3902,
+              "face_id": 37,
+              "nodes": [
+                1026,
+                1065,
+                1066
+              ],
+              "sicn_upper_bound": 0.05488411821028772
+            },
+            {
+              "index": 3904,
+              "face_id": 37,
+              "nodes": [
+                1026,
+                1066,
+                1027
+              ],
+              "sicn_upper_bound": 0.0543021785708651
+            },
+            {
+              "index": 3905,
+              "face_id": 37,
+              "nodes": [
+                1033,
+                1041,
+                1042
+              ],
+              "sicn_upper_bound": 0.05119149733110507
+            },
+            {
+              "index": 3906,
+              "face_id": 37,
+              "nodes": [
+                1027,
+                1066,
+                1067
+              ],
+              "sicn_upper_bound": 0.052478965281672105
+            },
+            {
+              "index": 3907,
+              "face_id": 37,
+              "nodes": [
+                1028,
+                1067,
+                1068
+              ],
+              "sicn_upper_bound": 0.049258496238098165
+            },
+            {
+              "index": 3908,
+              "face_id": 37,
+              "nodes": [
+                1027,
+                1067,
+                1028
+              ],
+              "sicn_upper_bound": 0.05138775758718805
+            },
+            {
+              "index": 3909,
+              "face_id": 37,
+              "nodes": [
+                1032,
+                1041,
+                1033
+              ],
+              "sicn_upper_bound": 0.0526145013760965
+            },
+            {
+              "index": 3910,
+              "face_id": 37,
+              "nodes": [
+                1028,
+                1068,
+                1029
+              ],
+              "sicn_upper_bound": 0.04968766281798866
+            },
+            {
+              "index": 3911,
+              "face_id": 37,
+              "nodes": [
+                1029,
+                1068,
+                1069
+              ],
+              "sicn_upper_bound": 0.047727126724407376
+            },
+            {
+              "index": 3912,
+              "face_id": 37,
+              "nodes": [
+                1029,
+                1069,
+                1030
+              ],
+              "sicn_upper_bound": 0.04645833875727517
+            },
+            {
+              "index": 3913,
+              "face_id": 37,
+              "nodes": [
+                1030,
+                1069,
+                1070
+              ],
+              "sicn_upper_bound": 0.04446615986182614
+            },
+            {
+              "index": 3914,
+              "face_id": 37,
+              "nodes": [
+                1030,
+                1070,
+                1031
+              ],
+              "sicn_upper_bound": 0.044051043200183326
+            },
+            {
+              "index": 3915,
+              "face_id": 37,
+              "nodes": [
+                127,
+                1031,
+                1070
+              ],
+              "sicn_upper_bound": 0.04204677811340976
+            },
+            {
+              "index": 3916,
+              "face_id": 37,
+              "nodes": [
+                127,
+                1041,
+                1032
+              ],
+              "sicn_upper_bound": 0.03770297961635599
+            },
+            {
+              "index": 3917,
+              "face_id": 37,
+              "nodes": [
+                127,
+                1032,
+                1031
+              ],
+              "sicn_upper_bound": 0.04105792978813811
+            },
+            {
+              "index": 4894,
+              "face_id": 55,
+              "nodes": [
+                1231,
+                1250,
+                1232
+              ],
+              "sicn_upper_bound": 0.0535678856868744
+            }
+          ],
+          "reason": "Fixed boundary facets preclude the Tet SICN floor"
+        },
+        "maximum_size": 88.03427176833378,
+        "width_factor": 4.0,
+        "maximum_intervals": 4096,
+        "source_boundary_changed": true,
+        "cad_geometry_modified": false,
+        "native_curvature_restrictions_retained": true,
+        "reason": "Diagnosed thin-face width bounds are available; full mesh audit is required",
+        "face_size_bounds": [
+          {
+            "face_id": 10,
+            "original_area": 115.16660448089017,
+            "original_perimeter": 349.1150795852652,
+            "face_width": 0.6597629905743602,
+            "maximum_size": 2.6390519622974407
+          },
+          {
+            "face_id": 37,
+            "original_area": 157.5184899020691,
+            "original_perimeter": 747.6904063344178,
+            "face_width": 0.42134682635373055,
+            "maximum_size": 1.6853873054149222
+          },
+          {
+            "face_id": 55,
+            "original_area": 83.65110239827652,
+            "original_perimeter": 240.40422485526398,
+            "face_width": 0.6959204019699645,
+            "maximum_size": 2.783681607879858
+          }
+        ],
+        "affected_edge_ids": [
+          21,
+          25,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          162,
+          163,
+          164,
+          165,
+          166,
+          205,
+          206
+        ],
+        "edge_size_bounds": {
+          "21": 2.783681607879858,
+          "25": 2.783681607879858,
+          "47": 2.6390519622974407,
+          "48": 2.6390519622974407,
+          "49": 2.6390519622974407,
+          "50": 2.6390519622974407,
+          "51": 1.6853873054149222,
+          "52": 2.6390519622974407,
+          "162": 1.6853873054149222,
+          "163": 1.6853873054149222,
+          "164": 1.6853873054149222,
+          "165": 1.6853873054149222,
+          "166": 1.6853873054149222,
+          "205": 2.783681607879858,
+          "206": 2.783681607879858
+        },
+        "original_edge_lengths": {
+          "47": 0.6092936732406107,
+          "48": 148.6317285732966,
+          "49": 1.009278151823499,
+          "50": 173.46143163458476,
+          "51": 0.5684916843542541,
+          "52": 24.834855867965466,
+          "162": 143.54627447796304,
+          "163": 229.91045299711055,
+          "164": 0.3052303856319827,
+          "165": 61.45362129201971,
+          "166": 311.90633549733826,
+          "21": 0.6999969481308481,
+          "25": 0.6999968815782117,
+          "205": 121.15144167537701,
+          "206": 117.85278935017791
+        },
+        "estimated_intervals": 672,
+        "previous_boundary_diagnosis": {
+          "minimum_sicn": 0.08,
+          "deficient_facets": 33,
+          "minimum_fixed_facet_bound": 0.03770297961635599,
+          "face_ids": [
+            10,
+            37,
+            55
+          ],
+          "edge_ids": [
+            48,
+            50,
+            162,
+            163,
+            165,
+            166,
+            205
+          ],
+          "facets": [
+            {
+              "index": 1433,
+              "face_id": 10,
+              "nodes": [
+                505,
+                506,
+                523
+              ],
+              "sicn_upper_bound": 0.06707472013470717
+            },
+            {
+              "index": 1434,
+              "face_id": 10,
+              "nodes": [
+                506,
+                524,
+                523
+              ],
+              "sicn_upper_bound": 0.06546648512700873
+            },
+            {
+              "index": 3886,
+              "face_id": 37,
+              "nodes": [
+                1034,
+                1042,
+                1043
+              ],
+              "sicn_upper_bound": 0.07621670604005648
+            },
+            {
+              "index": 3887,
+              "face_id": 37,
+              "nodes": [
+                1033,
+                1042,
+                1034
+              ],
+              "sicn_upper_bound": 0.07677573076364541
+            },
+            {
+              "index": 3888,
+              "face_id": 37,
+              "nodes": [
+                1020,
+                1059,
+                1021
+              ],
+              "sicn_upper_bound": 0.07379498828118138
+            },
+            {
+              "index": 3889,
+              "face_id": 37,
+              "nodes": [
+                1021,
+                1059,
+                1060
+              ],
+              "sicn_upper_bound": 0.07031508266770481
+            },
+            {
+              "index": 3891,
+              "face_id": 37,
+              "nodes": [
+                1022,
+                1061,
+                1023
+              ],
+              "sicn_upper_bound": 0.06206042203668077
+            },
+            {
+              "index": 3892,
+              "face_id": 37,
+              "nodes": [
+                1023,
+                1061,
+                1062
+              ],
+              "sicn_upper_bound": 0.061708847151639386
+            },
+            {
+              "index": 3893,
+              "face_id": 37,
+              "nodes": [
+                124,
+                1062,
+                1063
+              ],
+              "sicn_upper_bound": 0.05790103856971115
+            },
+            {
+              "index": 3894,
+              "face_id": 37,
+              "nodes": [
+                1024,
+                1063,
+                1064
+              ],
+              "sicn_upper_bound": 0.05636962751890369
+            },
+            {
+              "index": 3895,
+              "face_id": 37,
+              "nodes": [
+                124,
+                1023,
+                1062
+              ],
+              "sicn_upper_bound": 0.058219246731686
+            },
+            {
+              "index": 3896,
+              "face_id": 37,
+              "nodes": [
+                124,
+                1063,
+                1024
+              ],
+              "sicn_upper_bound": 0.05793367026055581
+            },
+            {
+              "index": 3897,
+              "face_id": 37,
+              "nodes": [
+                1021,
+                1060,
+                1022
+              ],
+              "sicn_upper_bound": 0.05693116692037657
+            },
+            {
+              "index": 3898,
+              "face_id": 37,
+              "nodes": [
+                1022,
+                1060,
+                1061
+              ],
+              "sicn_upper_bound": 0.05592669574908575
+            },
+            {
+              "index": 3899,
+              "face_id": 37,
+              "nodes": [
+                1024,
+                1064,
+                1025
+              ],
+              "sicn_upper_bound": 0.05577022730745072
+            },
+            {
+              "index": 3900,
+              "face_id": 37,
+              "nodes": [
+                1025,
+                1065,
+                1026
+              ],
+              "sicn_upper_bound": 0.05700113502671845
+            },
+            {
+              "index": 3901,
+              "face_id": 37,
+              "nodes": [
+                1025,
+                1064,
+                1065
+              ],
+              "sicn_upper_bound": 0.05390457773322558
+            },
+            {
+              "index": 3902,
+              "face_id": 37,
+              "nodes": [
+                1026,
+                1065,
+                1066
+              ],
+              "sicn_upper_bound": 0.05488411821028772
+            },
+            {
+              "index": 3904,
+              "face_id": 37,
+              "nodes": [
+                1026,
+                1066,
+                1027
+              ],
+              "sicn_upper_bound": 0.0543021785708651
+            },
+            {
+              "index": 3905,
+              "face_id": 37,
+              "nodes": [
+                1033,
+                1041,
+                1042
+              ],
+              "sicn_upper_bound": 0.05119149733110507
+            },
+            {
+              "index": 3906,
+              "face_id": 37,
+              "nodes": [
+                1027,
+                1066,
+                1067
+              ],
+              "sicn_upper_bound": 0.052478965281672105
+            },
+            {
+              "index": 3907,
+              "face_id": 37,
+              "nodes": [
+                1028,
+                1067,
+                1068
+              ],
+              "sicn_upper_bound": 0.049258496238098165
+            },
+            {
+              "index": 3908,
+              "face_id": 37,
+              "nodes": [
+                1027,
+                1067,
+                1028
+              ],
+              "sicn_upper_bound": 0.05138775758718805
+            },
+            {
+              "index": 3909,
+              "face_id": 37,
+              "nodes": [
+                1032,
+                1041,
+                1033
+              ],
+              "sicn_upper_bound": 0.0526145013760965
+            },
+            {
+              "index": 3910,
+              "face_id": 37,
+              "nodes": [
+                1028,
+                1068,
+                1029
+              ],
+              "sicn_upper_bound": 0.04968766281798866
+            },
+            {
+              "index": 3911,
+              "face_id": 37,
+              "nodes": [
+                1029,
+                1068,
+                1069
+              ],
+              "sicn_upper_bound": 0.047727126724407376
+            },
+            {
+              "index": 3912,
+              "face_id": 37,
+              "nodes": [
+                1029,
+                1069,
+                1030
+              ],
+              "sicn_upper_bound": 0.04645833875727517
+            },
+            {
+              "index": 3913,
+              "face_id": 37,
+              "nodes": [
+                1030,
+                1069,
+                1070
+              ],
+              "sicn_upper_bound": 0.04446615986182614
+            },
+            {
+              "index": 3914,
+              "face_id": 37,
+              "nodes": [
+                1030,
+                1070,
+                1031
+              ],
+              "sicn_upper_bound": 0.044051043200183326
+            },
+            {
+              "index": 3915,
+              "face_id": 37,
+              "nodes": [
+                127,
+                1031,
+                1070
+              ],
+              "sicn_upper_bound": 0.04204677811340976
+            },
+            {
+              "index": 3916,
+              "face_id": 37,
+              "nodes": [
+                127,
+                1041,
+                1032
+              ],
+              "sicn_upper_bound": 0.03770297961635599
+            },
+            {
+              "index": 3917,
+              "face_id": 37,
+              "nodes": [
+                127,
+                1032,
+                1031
+              ],
+              "sicn_upper_bound": 0.04105792978813811
+            },
+            {
+              "index": 4894,
+              "face_id": 55,
+              "nodes": [
+                1231,
+                1250,
+                1232
+              ],
+              "sicn_upper_bound": 0.0535678856868744
+            }
+          ],
+          "reason": "The source CAD curve endpoint is absent from the seed chain",
+          "eligible": false,
+          "partitions": {},
+          "junctions": [],
+          "source_boundary_changed": false,
+          "cad_geometry_modified": false,
+          "parameter_backend": "arc_length_quadrature",
+          "user_maximum_size": 88.03427176833378,
+          "native_curvature_partition_preserved": true,
+          "kind": "junction"
+        },
+        "checkpoints": [
+          "seed-tangent-surface-before.npz",
+          "seed-tangent-surface-after.npz",
+          "seed-tangent-volume.npz",
+          "seed-tangent-smoothed.npz"
+        ],
+        "surface_repair": {
+          "method": "UV-convex same-CAD-face diagonal exchange",
+          "changes": [],
+          "deficient_facets_before": 0,
+          "coordinates_unchanged": true,
+          "cad_curve_segments_unchanged": true,
+          "cad_face_ownership_unchanged": true,
+          "maximum_flips": 32,
+          "applied_flips": 0,
+          "affected_cad_faces": [],
+          "deficient_facets_after": 0,
+          "minimum_fixed_facet_bound": 0.2508833087598595,
+          "changed_triangle_rows": 0,
+          "budget_exhausted": false
+        },
+        "actual_curve_discretization": {
+          "21": {
+            "intervals": 1,
+            "maximum_native_chord_mm": 0.6999969482362142,
+            "native_curve_id": 21,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 2.864289338439558e-14,
+            "maximum_chord_mm": 0.699996948130848,
+            "parameter_recovery_error_mm": 1.5978395208136993e-10,
+            "exact_cad_parameter_recovery": true
+          },
+          "25": {
+            "intervals": 1,
+            "maximum_native_chord_mm": 0.6999968815060746,
+            "native_curve_id": 25,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 7.105427357601002e-15,
+            "maximum_chord_mm": 0.6999968815782118,
+            "parameter_recovery_error_mm": 1.2556217597118872e-10,
+            "exact_cad_parameter_recovery": true
+          },
+          "47": {
+            "intervals": 1,
+            "maximum_native_chord_mm": 0.6092937173784578,
+            "native_curve_id": 47,
+            "complete_connected_native_chain": true,
+            "exact_cad_parameter_recovery": false,
+            "parameter_recovery_unavailable_reason": "The source CAD curve endpoint is absent from the seed chain"
+          },
+          "48": {
+            "intervals": 59,
+            "maximum_native_chord_mm": 2.90916331776362,
+            "native_curve_id": 48,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 3.917621331428452e-05,
+            "maximum_chord_mm": 2.90916331776362,
+            "parameter_recovery_error_mm": 5.117895449358092e-11,
+            "exact_cad_parameter_recovery": true
+          },
+          "49": {
+            "intervals": 1,
+            "maximum_native_chord_mm": 1.009270251135256,
+            "native_curve_id": 49,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 0.0017326939907910224,
+            "maximum_chord_mm": 1.0092702511352456,
+            "parameter_recovery_error_mm": 3.182604911552452e-14,
+            "exact_cad_parameter_recovery": true
+          },
+          "50": {
+            "intervals": 73,
+            "maximum_native_chord_mm": 2.8943106303547106,
+            "native_curve_id": 50,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 4.4958332999575335e-05,
+            "maximum_chord_mm": 2.89431063035468,
+            "parameter_recovery_error_mm": 1.3784729786872812e-10,
+            "exact_cad_parameter_recovery": true
+          },
+          "51": {
+            "intervals": 1,
+            "maximum_native_chord_mm": 0.5684916843542541,
+            "native_curve_id": 51,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 9.264743714790855e-11,
+            "maximum_chord_mm": 0.5684916843542541,
+            "parameter_recovery_error_mm": 2.842170943040401e-14,
+            "exact_cad_parameter_recovery": true
+          },
+          "52": {
+            "intervals": 12,
+            "maximum_native_chord_mm": 2.7300891732619412,
+            "native_curve_id": 52,
+            "complete_connected_native_chain": true,
+            "exact_cad_parameter_recovery": false,
+            "parameter_recovery_unavailable_reason": "The source CAD junction vertex is absent from the seed"
+          },
+          "162": {
+            "intervals": 85,
+            "maximum_native_chord_mm": 1.9476552101115976,
+            "native_curve_id": 162,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 4.342306897676007e-05,
+            "maximum_chord_mm": 1.9476552101115963,
+            "parameter_recovery_error_mm": 2.5579538487363607e-13,
+            "exact_cad_parameter_recovery": true
+          },
+          "163": {
+            "intervals": 138,
+            "maximum_native_chord_mm": 1.93831130614668,
+            "native_curve_id": 163,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 2.458632589880063e-05,
+            "maximum_chord_mm": 1.9383113061466608,
+            "parameter_recovery_error_mm": 3.5979010423182454e-13,
+            "exact_cad_parameter_recovery": true
+          },
+          "164": {
+            "intervals": 1,
+            "maximum_native_chord_mm": 0.3051562778426868,
+            "native_curve_id": 164,
+            "complete_connected_native_chain": true,
+            "exact_cad_parameter_recovery": false,
+            "parameter_recovery_unavailable_reason": "The source CAD curve endpoint is absent from the seed chain"
+          },
+          "165": {
+            "intervals": 38,
+            "maximum_native_chord_mm": 1.9382681701581752,
+            "native_curve_id": 165,
+            "complete_connected_native_chain": true,
+            "exact_cad_parameter_recovery": false,
+            "parameter_recovery_unavailable_reason": "The source CAD curve endpoint is absent from the seed chain"
+          },
+          "166": {
+            "intervals": 185,
+            "maximum_native_chord_mm": 1.942895868903189,
+            "native_curve_id": 166,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 3.299419130236707e-05,
+            "maximum_chord_mm": 1.94289586890337,
+            "parameter_recovery_error_mm": 3.074277920629802e-13,
+            "exact_cad_parameter_recovery": true
+          },
+          "205": {
+            "intervals": 47,
+            "maximum_native_chord_mm": 3.016276647068186,
+            "native_curve_id": 205,
+            "complete_connected_native_chain": true,
+            "sampled_maximum_deviation_mm": 0.04427471103234424,
+            "maximum_chord_mm": 3.016276647068186,
+            "parameter_recovery_error_mm": 1.295038989290402e-10,
+            "exact_cad_parameter_recovery": true
+          },
+          "206": {
+            "intervals": 46,
+            "maximum_native_chord_mm": 3.0263377690471196,
+            "native_curve_id": 206,
+            "complete_connected_native_chain": true,
+            "exact_cad_parameter_recovery": false,
+            "parameter_recovery_unavailable_reason": "The source CAD junction vertex is absent from the seed"
+          }
+        },
+        "volume_fill_preservation": {
+          "boundary_coordinates_unchanged": true,
+          "oriented_owned_triangles_unchanged": true,
+          "oriented_curve_segments_unchanged": true,
+          "curve_ownership_unchanged": true
+        },
+        "interior_smoothing": {
+          "method": "bounded constrained single and coupled interior-star smoothing",
+          "below_before": 0,
+          "single_trials": 0,
+          "coupled_trials": [],
+          "changes": [],
+          "time_budget_seconds": 45.0,
+          "max_coupled_nodes": 4,
+          "max_affected_tets": 512,
+          "max_deficient_seeds": 8,
+          "budget_exhausted": false,
+          "below_after": 0,
+          "minimum_sj_before": 0.04805935697421139,
+          "minimum_sicn_before": 0.13348786737467377,
+          "minimum_sj_after": 0.04805935697421139,
+          "minimum_sicn_after": 0.13348786737467377,
+          "changed_interior_nodes": 0,
+          "boundary_coordinates_unchanged": true,
+          "connectivity_unchanged": true,
+          "positive_determinants": true,
+          "volume_before": 622147234.1510162,
+          "volume_after": 622147234.1510162,
+          "seconds": 0.9962807459996839
+        }
+      },
+      "quality": {
+        "count": 276066,
+        "min_abs_sicn": 0.13348786737467339,
+        "below_sicn_floor": 0,
+        "min_corner_sj": 0.048059356974211404,
+        "below_sj_floor": 0,
+        "worst_element_tag": 230187,
+        "worst_centroid_mm": [
+          53.5336888580928,
+          -197.76878246922297,
+          6.229206417708438
+        ]
+      },
+      "selected": true
+    }
+  ],
+  "active_seed_policy": "tangent",
+  "seed_seconds": 75.515,
+  "netgen": "6.2.2608",
+  "cad_domain_selection": {
+    "policy": "original_single_solid",
+    "source_solid_id": 0,
+    "cad_geometry_modified": false,
+    "inventory": {
+      "faces": {
+        "source": 130,
+        "solid_domain": 129
+      },
+      "edges": {
+        "source": 354,
+        "solid_domain": 354
+      },
+      "vertices": {
+        "source": 227,
+        "solid_domain": 227
+      }
+    },
+    "domain_to_source": {
+      "faces": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128
+      ],
+      "edges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353
+      ],
+      "vertices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226
+      ]
+    },
+    "excluded_lower_dimensional_entities": {
+      "faces": [
+        129
+      ],
+      "edges": [],
+      "vertices": []
+    },
+    "all_original_solid_faces_retained": true
+  },
+  "seed_checkpoint": "seed-tangent.npz",
+  "selected_seed_policy": "tangent",
+  "seed_checkpoint_sha256": "2ba4760398f1d01b88f23af860b65567b42bbec7ec154301f621f4ad2e52df5e",
+  "seed_source_binding": {
+    "kind": "npz_source_sha256",
+    "cad_sha256": "a2ecfefc6b94baf3054cb8dca766e3f6270e103fe92da3c4ddf4a5af8effc371",
+    "seed_sha256": "2ba4760398f1d01b88f23af860b65567b42bbec7ec154301f621f4ad2e52df5e"
+  },
+  "reference_cad": {
+    "input": "source.brep",
+    "sha256": "a2ecfefc6b94baf3054cb8dca766e3f6270e103fe92da3c4ddf4a5af8effc371",
+    "volume": 621939707.7526727,
+    "faces": 129
+  },
+  "checkpoint_cad_volume": 621939576.7490882,
+  "seed_tets": 276066,
+  "seed_quality": {
+    "count": 276066,
+    "min_abs_sicn": 0.13348786737467339,
+    "below_sicn_floor": 0,
+    "min_corner_sj": 0.048059356974211404,
+    "below_sj_floor": 0,
+    "worst_element_tag": 230187,
+    "worst_centroid_mm": [
+      53.5336888580928,
+      -197.76878246922297,
+      6.229206417708438
+    ]
+  },
+  "seed_mesh_volume": 622147234.1510162,
+  "estimated_full_model_bytes": 1790613728,
+  "vertex_order": "source",
+  "storage_backend": "gmsh_full_model",
+  "accepted": true,
+  "failed": [],
+  "quality": {
+    "tet4": {
+      "count": 828198,
+      "corner_sj": 0.04805935697420888,
+      "minSJ": 0.9999999999999999,
+      "minSICN": 0.13348786737466756,
+      "minDetJac": 0.0004923103872584024,
+      "volume": 69127470.46122402
+    },
+    "hex8": {
+      "count": 276066,
+      "corner_sj": 0.09266533203354314,
+      "minSJ": 0.999999999995725,
+      "minSICN": 0.10462512209163684,
+      "minDetJac": 6.153879840730298e-05,
+      "volume": 138254940.9224479
+    },
+    "wedge6": {
+      "count": 1656396,
+      "corner_sj": 0.05112155855613631,
+      "minSJ": 0.999999999996349,
+      "minSICN": 0.10140302422859981,
+      "minDetJac": 0.0002461551936291811,
+      "volume": 414764822.7673423
+    }
+  },
+  "topology": {
+    "exterior_3": 82194,
+    "interior_3": 3271695,
+    "wedge6_tet4": 1692042,
+    "exterior_4": 82194,
+    "interior_4": 3271695,
+    "hex8_wedge6": 1460580
+  },
+  "cad_faces": 129,
+  "meshed_cad_curves": 354,
+  "cad_volume": 621939707.7526727,
+  "relative_volume_error": 0.00033367607141765454,
+  "hex_volume_fraction": 0.22222222222222268,
+  "relative_seed_mesh_volume_error": 3.219646771412954e-15,
+  "relative_checkpoint_volume_error": 0.0003338867788595934,
+  "mesh_sha256": "2742cd3674b34d754ca9f03f65e1acfe7d5c66c279400e31607c8ee890449670",
+  "seconds": 133.619
+}

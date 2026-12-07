@@ -12,7 +12,7 @@ from caelab_prep.ui.main_window import MainWindow
 from caelab_prep.ui.pyramid_free_workflow import PyramidFreeMeshDialog
 
 
-def render(package, output):
+def render(package, output, *, timeout=180.):
     output.mkdir(parents=True, exist_ok=True)
     app = QApplication.instance() or QApplication([])
     session = PrepSession()
@@ -26,11 +26,11 @@ def render(package, output):
     started = monotonic()
     dialog.open_saved(package)
     try:
-        while dialog.task is not None and monotonic() - started < 180:
+        while dialog.task is not None and monotonic() - started < timeout:
             app.processEvents()
             sleep(.01)
         if dialog.task is not None:
-            raise TimeoutError('Desktop candidate did not settle in 180 seconds')
+            raise TimeoutError(f'Desktop candidate did not settle in {timeout:g} seconds')
         if dialog.candidate is None or dialog.viewport._render_failed:
             raise ValueError(dialog.status.text())
         for _ in range(10):
@@ -62,5 +62,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('package', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--timeout', type=float, default=180.)
     args = parser.parse_args()
-    print(json.dumps(render(args.package.resolve(), args.output.resolve()), indent=2))
+    print(json.dumps(render(args.package.resolve(), args.output.resolve(), timeout=args.timeout), indent=2))

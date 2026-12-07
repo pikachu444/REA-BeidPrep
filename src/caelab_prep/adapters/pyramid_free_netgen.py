@@ -12,6 +12,10 @@ import numpy as np
 
 from ..reconstruction.cad_mesh_pipeline import CadTopology, read_netgen_mesh
 from ..reconstruction.cad_feature_sizing import preserve_trimmed_features
+from ..reconstruction.cad_solid_domain import select_single_solid_domain, validate_seed_domain
+from ..reconstruction.cad_surface_width import (
+    apply_surface_width_plan, measure_width_retry_curves, plan_surface_width_retry,
+)
 from ..reconstruction.tet_seed_repair import (
     apply_edge_retry_plan, measure_curve_discretization, plan_boundary_edge_retry, plan_tangent_edge_retry,
 )
@@ -71,6 +75,8 @@ def _seed_metadata(arrays, topology, source_sha256, version, plan=None):
                   netgen_version=np.asarray(version), source_sha256=np.asarray(source_sha256),
                   cad_face_areas=np.asarray([face.mass for face in topology.complete.faces]),
                   cad_body_volumes=np.asarray([solid.mass for solid in topology.complete.solids]))
+    if hasattr(topology, "solid_domain_selection"):
+        arrays["cad_domain_selection"] = np.asarray(json.dumps(topology.solid_domain_selection, allow_nan=False))
     if plan is not None:
         arrays["seed_retry_plan"] = np.asarray(json.dumps(plan, allow_nan=False))
     return arrays
@@ -134,7 +140,9 @@ def _junction_seed(topology, destination, size, source_sha256, version, plan):
                                   canonical_oriented_triangles(surface["triangles"], surface["face_ids"]))):
         raise ValueError("Native surface update did not preserve the proposed oriented CAD-owned mesh")
     plan["surface_repair"] = swaps
-    plan["actual_curve_discretization"] = measure_curve_discretization(topology, surface, plan["affected_edge_ids"])
+    plan["actual_curve_discretization"] = (measure_width_retry_curves(topology, surface, plan)
+        if plan.get("kind") == "surface_width" else
+        measure_curve_discretization(topology, surface, plan["affected_edge_ids"]))
     checkpoint("surface-after", surface, surface_uv)
     if swaps["deficient_facets_after"]:
         raise ValueError("The repaired surface still precludes the unchanged Tet SICN floor")
@@ -174,6 +182,17 @@ def write_seed(source, destination, size, *, feature_sizing=False, repair_seed=N
         with np.load(repair_seed, allow_pickle=False) as original:
             if "source_sha256" not in original or str(original["source_sha256"]) != source_sha256:
                 raise ValueError("Retry requires a Tet seed from these exact original CAD bytes")
+    SetNumThreads(1)
+    SetMessageImportance(4)
+    print("Reading CAD topology", flush=True)
+    topology = select_single_solid_domain(CadTopology({"path": str(source), "dimension": 3}))
+    if repair_seed is not None:
+        with np.load(repair_seed, allow_pickle=False) as original:
+            validate_seed_domain(topology, original)
+    excluded = topology.solid_domain_selection["excluded_lower_dimensional_entities"]
+    if any(excluded.values()):
+        print("Selected the original single solid; independent lower-dimensional context retained in provenance: "
+              + json.dumps(excluded, sort_keys=True), flush=True)
     if repair_kind == "cavity":
         from ..reconstruction.tet_topology_repair import repair_three_to_two
 
@@ -192,12 +211,6 @@ def write_seed(source, destination, size, *, feature_sizing=False, repair_seed=N
         _save_seed(destination, arrays)
         print("Published a boundary-preserving three-to-two Tet seed retry", flush=True)
         return
-    SetNumThreads(1)
-    SetMessageImportance(4)
-    print("Reading CAD topology", flush=True)
-    topology = CadTopology({"path": str(source), "dimension": 3})
-    if topology.solid_count != 1:
-        raise ValueError("Select one closed CAD solid")
     if feature_sizing:
         sizing = preserve_trimmed_features(topology, size)
         print(f"Trim sizing applied to {len(sizing['edge_size_bounds'])} CAD edges. "
@@ -207,12 +220,19 @@ def write_seed(source, destination, size, *, feature_sizing=False, repair_seed=N
         with np.load(repair_seed, allow_pickle=False) as original:
             planner = plan_boundary_edge_retry if repair_kind == "boundary" else plan_tangent_edge_retry
             retry_plan = planner(topology, original, size)
+            if repair_kind == "boundary" and not retry_plan.get("eligible"):
+                previous = retry_plan
+                retry_plan = plan_surface_width_retry(topology, original, size)
+                retry_plan["previous_boundary_diagnosis"] = previous
         # Keep the diagnosis even when there is no eligible local retry.
         _save_plan(destination, retry_plan)
         print(retry_plan["reason"], flush=True)
-        apply_edge_retry_plan(topology, retry_plan)
+        if retry_plan.get("kind") == "surface_width":
+            apply_surface_width_plan(topology, retry_plan)
+        else:
+            apply_edge_retry_plan(topology, retry_plan)
     print("Generating Netgen mesh", flush=True)
-    if retry_plan is not None and retry_plan.get("kind") == "junction":
+    if retry_plan is not None and retry_plan.get("kind") in {"junction", "surface_width"}:
         arrays = _junction_seed(topology, destination, size, source_sha256, netgen.__version__, retry_plan)
     else:
         mesh = topology.geometry.GenerateMesh(

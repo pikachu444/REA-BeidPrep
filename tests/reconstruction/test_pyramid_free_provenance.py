@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from caelab_prep.adapters.pyramid_free_provenance import (
-    bind_gmsh_seed, digest, validate_seed_source,
+    bind_gmsh_seed, digest, read_seed_geometry_provenance, validate_seed_source,
 )
 
 
@@ -55,3 +55,23 @@ def test_legacy_record_cannot_override_embedded_mismatch(tmp_path):
                   seed_checkpoint_sha256=digest(seed))
     with pytest.raises(ValueError, match="different original CAD"):
         validate_seed_source(seed, original, record=record)
+
+
+def test_tolerance_provenance_remains_inside_a_moved_bound_seed(tmp_path):
+    source = tmp_path / "source.brep"
+    source.write_bytes(b"original CAD")
+    seed = tmp_path / "seed.msh"
+    seed.write_bytes(b"$MeshFormat\n4.1 1 8\n")
+    geometry = dict(exact_original_geometry=False, requested_tolerance_mm=.005,
+        maximum_boundary_displacement_mm=.0024, changed_boundary_nodes_count=10,
+        maximum_changed_node_curve_distance_mm=.0024,
+        maximum_changed_node_face_distance_mm=.0024, original_cad_vertices_unchanged=True)
+    bind_gmsh_seed(seed, source, geometry_provenance=geometry)
+    moved = tmp_path / "renamed.msh"
+    seed.rename(moved)
+    assert validate_seed_source(moved, source)["kind"] == "msh_source_sha256"
+    assert read_seed_geometry_provenance(moved) == geometry
+    before = moved.read_bytes()
+    with pytest.raises(ValueError, match="exceeds"):
+        bind_gmsh_seed(moved, source, geometry_provenance=dict(geometry, maximum_changed_node_curve_distance_mm=.006))
+    assert moved.read_bytes() == before
