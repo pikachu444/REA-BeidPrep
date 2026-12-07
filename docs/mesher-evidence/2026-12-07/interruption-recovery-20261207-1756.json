@@ -52,18 +52,35 @@
         "minSICN": 0.020263916742,
         "seed_sha256": "3cfea37dc972b1e4bb77fcc2f9b7142290aac4402ebb852b4b2893d417767294",
         "audit_session_id": 35343,
-        "audit_result_not_collected": true
+        "audit_result_not_collected": true,
+        "seed": "s9-repair-next/joint-analytic-v13/seed.msh",
+        "audit_report": "s9-repair-next/joint-analytic-v13-audit/report.json"
       },
       "pending_manifests": [
         {
           "path": "s9-repair-next/s9-analytic-archive-inputs-2.json",
           "sha256": "37ea2171a054822e99721fac5fce2554ee22d217605a83a131ecb652172751a2",
           "file_count": 40,
-          "bytes": 3979094
+          "bytes": 3979094,
+          "covered_through": "audited v9 fixed-skin continuation:98 deficient tetrahedra"
         }
       ],
       "v14_not_written_or_executed": true,
-      "all_original_quality_and_CAD_gates_unchanged": true
+      "all_original_quality_and_CAD_gates_unchanged": true,
+      "tetrahedra": 17339,
+      "not_yet_manifested": [
+        "v11",
+        "v12",
+        "v13"
+      ],
+      "seed": "s9-repair-next/joint-analytic-v12/seed.msh",
+      "full_audit": "s9-repair-next/joint-analytic-v12-audit/report.json",
+      "reference_seed": {
+        "path": "native-surface-recovery-work/s9-best-parameterized/seed.msh",
+        "sha256": "9e16a0890f6f302d9743c0476d4337b450ee3fc0fe243ab6804330965d07195f",
+        "deficient_tetrahedra": 174,
+        "h_mm": 25.17657130801904
+      }
     },
     "mount": {
       "preserved_checkpoint9_candidate": {
@@ -134,7 +151,10 @@
         "nonmanifold": 38,
         "internal_winding_errors": 42,
         "duplicate_tetrahedra": 19,
-        "adopted": false
+        "adopted": false,
+        "duplicate_groups": 19,
+        "duplicate_extra_cells": 19,
+        "copies_in_duplicate_groups": 38
       },
       "topology_diagnostic": {
         "report": "industrial-repair-next/dust-opt010-topology-defects/report.json",
@@ -164,7 +184,9 @@
       "netgen_no_accepted_volume": true,
       "netgen_65_fields_are_not_equivalent_to_Gmsh": true,
       "planned_local_interface_rollback_not_executed": true,
-      "all_native_sessions_collected": true
+      "all_native_sessions_collected": true,
+      "canonical_delta_evidence_index": "cad-incremental9-storage.json",
+      "canonical_delta_durably_preserved": true
     },
     "brush": {
       "candidate_CAD": "brush-tolerance-repair-work/seven-edge-tubes-v3/candidate.brep",
@@ -208,7 +230,10 @@
       "last_probe": {
         "path": "brush-tolerance-repair-work/curve-changes-1761/report.json",
         "session_id": 20049,
-        "result_not_collected": true
+        "result_not_collected": false,
+        "exit_code": 0,
+        "exit_collected_at": "2026-12-07T17:57:54+09:00",
+        "report_contents_not_yet_read": true
       },
       "latest_partial_export": "brush-tolerance-repair-work/surface1772-export",
       "latest_partial_export_start_or_completion_unknown": true,
@@ -247,5 +272,6 @@
     "large model GUI and solver validation",
     "Windows deployment",
     "separate pure Hex and complex CAD midsurface tasks"
-  ]
+  ],
+  "followup_observation": "After the17:56 snapshot the retained Brush probe process exit0 was collected. File access still fails with502; no new native worker started."
 }

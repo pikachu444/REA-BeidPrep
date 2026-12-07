@@ -44,7 +44,7 @@
   ],
   "scope": {
     "mount": "Explicit face211 geometry candidate:1578368 Tri,31 deficient facets,2 opposite normals(face25,37). Saved CAD/mesh, full ownership/normal/closed-skin audit and changed-patch exact intersections retained. Not original-STEP-exact or whole-volume acceptance.",
-    "s9": "Analytic v8:17335 Tet,101 deficient,minSJ .003186334345,minSICN .010196275605. Original CAD/trim/normals/intersections/h/immutable174-reference stations/volume/saved reopen audited. Later98/96 candidates are excluded.",
+    "s9": "Analytic v8:17335 Tet,101 deficient,minSJ .003186334345,minSICN .010196275605. Original CAD/trim/normals/intersections/h/stations against the fixed reference seed with174 deficient tetrahedra/volume/saved reopen audited. Later98/96 candidates are excluded.",
     "dust": "Sliver-v3 delta removes2442 near-flat Tet from checkpoint8 raw, yielding2843487 Tet/187774 below quality and zero internal orientation defects. Numerical zero1/negative1 remain. Actual subsequent native-MSH replay and opt010 are excluded.",
     "brush": "Seven radius.01mm local edge cuts yield valid1900face single-solid candidate. Original12 strict planar line-line corner obstructions removed; all7617 such corners audited with0 below the .025 necessary bound. Sampled bidirectional maximum .010836280871609434mm within.02mm screening; no continuous-distance or full-mesh proof. Frozen1D and128face checkpoint included; later1772faces excluded."
   },
