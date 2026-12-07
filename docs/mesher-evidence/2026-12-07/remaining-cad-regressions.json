@@ -33,5 +33,16 @@
     "tests/reconstruction/test_pyramid_free.py",
     "tests/test_pyramid_free_stream_application.py",
     "tests/test_pyramid_free_ui.py::test_real_menu_file_open_and_all_family_export"
-  ]
+  ],
+  "followup_ci_portability": {
+    "original_remote_commit": "fad438c4578a8de7286d49afc534e47536c66422",
+    "workflow_run": 47742729039,
+    "job_id": 146377470830,
+    "failure": "The real seven-node S9 fixture was rejected at an earlier determinant check on another BLAS; a test incorrectly required one specific rejection key. Product search completed without an exception.",
+    "fix": "Retain real physical-invariant regression; separately inject candidate failure to require continued search and keep initial/final validation exceptions unsuppressed.",
+    "passed": 136,
+    "failed": 0,
+    "elapsed_seconds": 5.49,
+    "product_quality_floors_changed": false
+  }
 }

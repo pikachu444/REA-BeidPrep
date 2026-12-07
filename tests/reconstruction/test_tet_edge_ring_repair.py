@@ -166,9 +166,55 @@ def test_numerically_degenerate_new_cavity_is_rejected_without_aborting_the_sear
     cells = np.array(((5,4,1,2),(0,3,1,4),(6,4,1,5),(6,4,0,1),(1,4,3,2)))
     skin = _skin(points, cells)
     repaired, report = repair_edge_rings(points, cells, skin)
-    assert report['rejected']['invalid_candidate_quality'] > 0
+    # A different BLAS can compute an exact zero determinant and reject the
+    # same candidate earlier. The portable contract is safe continuation and
+    # a valid, non-worsened output, not a particular floating-point branch.
+    assert report['below_after'] <= report['below_before']
     assert report['triangulations_checked'] > 1
     assert np.all(_quality_volume(points, repaired)[:,2] > 0)
     np.testing.assert_array_equal(_skin(points, repaired), skin)
     assert _quality_volume(points,repaired)[:,2].sum() == pytest.approx(
         _quality_volume(points,cells)[:,2].sum(),rel=1e-12)
+
+
+def _two_disjoint_cavities():
+    points = np.vstack((_POINTS, _POINTS+(0.,3.,0.)))
+    cells = np.vstack((_CELLS, _CELLS+len(_POINTS)))
+    return points, cells, _skin(points, cells)
+
+
+def test_candidate_quality_exception_does_not_hide_a_later_valid_cavity(monkeypatch):
+    import caelab_prep.reconstruction.tet_edge_ring_repair as module
+    original = module._quality_and_volume
+    injected = []
+    def quality(points, cells):
+        result = original(points, cells)
+        if len(cells) == 4 and np.all(result[0] > [.025,.08]) and not injected:
+            injected.append(True)
+            raise ValueError('Injected normalized candidate degeneracy')
+        return result
+    monkeypatch.setattr(module, '_quality_and_volume', quality)
+    points, cells, skin = _two_disjoint_cavities()
+    original_cells = cells.copy()
+    repaired, report = repair_edge_rings(points, cells, skin)
+    assert injected and report['rejected']['invalid_candidate_quality'] == 1
+    assert report['accepted'] == 1 and report['below_before'] == 2 and report['below_after'] == 1
+    np.testing.assert_array_equal(cells, original_cells)
+    np.testing.assert_array_equal(_skin(points, repaired), skin)
+    assert np.all(_quality_volume(points, repaired)[:,2] > 0)
+
+
+@pytest.mark.parametrize('failing_global_call', [1,2])
+def test_input_and_final_global_quality_exceptions_are_not_swallowed(monkeypatch, failing_global_call):
+    import caelab_prep.reconstruction.tet_edge_ring_repair as module
+    original = module._quality_and_volume
+    calls = []
+    def quality(points, cells):
+        if len(cells) == 8:
+            calls.append(True)
+            if len(calls) == failing_global_call:
+                raise ValueError('Injected global quality error')
+        return original(points, cells)
+    monkeypatch.setattr(module, '_quality_and_volume', quality)
+    with pytest.raises(ValueError, match='Injected global quality error'):
+        repair_edge_rings(*_two_disjoint_cavities())

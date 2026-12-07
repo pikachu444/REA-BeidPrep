@@ -48,3 +48,7 @@ python -m caelab_prep.adapters.pyramid_free_worker i27o_gc_turbo_vol2.brep turbo
 ```
 
 검증 실행은 별도 native 프로세스 1개, 1 thread, 주소 공간 3 GiB, 전체 프로세스 최대 240초였다. 완료한 seed, 원 CAD, 전체 MSH, 보고서를 함께 보존한다. 다시 열 때는 저장 보고서의 성공값을 신뢰하는 대신 실제 저장 요소 전체를 읽어 검사한다. 원형 Turbo2의 공차 0 경로는 계속 미해결이다.
+
+## 원자료 보존
+
+원 CAD, 최종 전체 MSH, 수리 전후 seed, 독립 검사와 재현 명령을 [후속 원자료 복원 인덱스](remaining-cad-storage.json)에 연결했다. S9·Tire의 완료 단계와 mount의 미해결 진단도 같은 보관분에 포함한다. 모든 압축 항목을 다시 읽어 SHA256을 검증했다. 제품 소스는 해당 Git 커밋에서 복원하며 원자료 묶음에 중복 저장하지 않는다.
