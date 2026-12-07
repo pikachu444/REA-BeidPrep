@@ -1,29 +1,35 @@
 # REA-BeidPrep 개발 인계 · 2026년 12월 7일
 
-## 현재 기준과 진행 작업 · 16:26 KST
+## 현재 기준과 진행 작업 · 17:13 KST
 
-사용자는 알고리즘 개선과 저장소 반영을 계속하고, 중단 예방·중간 저장·복구를 작업자가 관리하도록 지시했다. 복구 파일 이동이나 새 세션 준비를 사용자에게 맡기지 않는다. **PR #19까지 main `4618d6fb54869803d9530919e919e02ea505c8f7`에 병합 완료**했다. 최종 head `b79764d285e34292a421d564bf04209dd8ffd27c`에서 자동 검사 12개가 모두 통과했다(Actions `47764689871`). PR #16의 worker 자체 기한, #17의 면별 저장·재개, #18의 원호 재분할·실제 길이 chart, #19의 주기 곡선 등록 순서 수정이 main에 있다. 이번 후속은 `codex/cad-quality-completion-20261207`이다.
+사용자는 알고리즘 개선과 저장소 반영을 계속하고, 중단 예방·중간 저장·복구를 작업자가 관리하도록 지시했다. 복구 파일 이동이나 새 세션 준비를 사용자에게 맡기지 않는다. **PR #20까지 main `9023cf10579a334e3d19f447044ee7b7b82e9e69`에 병합 완료**했다. 최종 head `255be6d9dda15d125c1a036d31ee8c4deff6f970`에서 자동 검사 12개가 모두 통과했다(Actions `47772118974`). 현재 후속은 `codex/audit-recovery-continuation-20261207`이며 아래 변경을 포함한다.
 
-### Tire 전체 완료와 재개 설정 보존
+### 저장 완료 후 검사 재개와 모서리별 품질 개선
 
-**원 CAD Tire 875,503 Tet → 8,755,030 혼합 요소의 전체 저장 검사와 독립 제품 CLI 재열기가 통과했다.** 기존 source/x/y/z 순서가 모두 실패할 때 전역 절점 순위를 제한적으로 교환하는 변환 보강으로 마지막 자식 품질 문제를 해결했다. 좌표·부모 Tet·품질 기준은 바꾸지 않고 이웃과 전체 부모를 재검사한다. 큰 모델에서 CAD entity마다 전역 lookup을 반복 복사하던 병목도 제거했다. [Tire 완료 범위와 원값](docs/mesher-evidence/2026-12-07/tire-whole-mixed-completion.md)을 따른다.
+대형 MSH를 다 쓴 뒤 검사 중 종료돼도 같은 파일을 검사해 완료할 수 있는 제품 CLI `pyramid_free_resume`를 추가했다. 완료 writer가 원 CAD·seed·MSH와 보고서 정책의 정확한 지문을 먼저 저장한다. 새 프로세스는 실제 seed로 기대 좌표·외피를 다시 만들고, 전체 실제 요소의 품질·유향 접속·CAD 소속·체적을 검사한 뒤에만 완료한다. 원본 변경·불완전 writer·정책 변경은 거절한다. writer anchor 저장 직후, native 검사 도중, MSH 이름 변경 직후의 강제 종료와 재개를 확인했다. 완료 보고서 뒤 보조 진행 기록 실패가 완료 판정을 뒤집지 않도록 했다. [재개 범위](docs/pyramid-free-audit-resume.md)를 따른다.
 
-최초 240초 단계는 전체 메시를 다 쓰고 검사 도중 자체 종료했다. 파일을 보존한 뒤 205.37초 단계에서 전체 검사를 이어 완료했고, 독립 재열기 219.29초도 통과했다. 각 단계 3 GiB/1 thread이며, 이들을 하나의 실행 시간으로 합쳐 표시하지 않는다. `--audit-only`는 모든 검사를 유지하고 파생 preview 복사본만 생략한다. 일반 pending-audit 재개 CLI와 Tire 대형 문서 편집·솔버 검증은 후속 범위다.
+사면체 개선 계산은 최솟값 하나 대신 네 corner SJ를 각각 제약하는 표현으로 바꿨다. 기존 최종 품질·체적·CAD 공차 기준은 유지한다. 실제 제품 adapter에서 Duct 755,856 Tet의 미달6→0(.005mm), Turbo2 폭 보강149,530 Tet의 미달69→0(.02mm)을 확인했다. 새 seed 결과이며 전체 혼합 결과를 다시 센 것이 아니다. [수정 이유와 원값](docs/research/tet-corner-constraints.md)을 따른다.
 
-표면 재개 때 국소 크기장이 사라지던 문제도 수정했다. 원 CAD·domain·전역 옵션에 묶인 점/곡선 거리 규칙을 producer와 함께 저장하고 새 프로세스에서 다시 설치한다. 같은 저장 입력에서 기준/재개 표면 184 Tri의 전체 지문이 같고, field를 빠뜨린 비교는 48 Tri였다. [규칙과 실제 경로](docs/research/size-field-continuation.md)를 따른다. 이 수정과 기존 worker·표면·변환·앱 경로를 합친 **266개 검사 PASS, skip 0, 24.77초**다.
+두 변경을 합친 생성·재개·소속·공차·worker 검사는 **서로 다른142개 PASS**다. 첫 실행141 PASS/1 skip 뒤, 미지정 Netgen 항목만 정확히 재실행해1 PASS를 확인했다. 남은 생략은0개다. 앞선43개·48개와 중복 합산하지 않는다. [통합 원값](docs/mesher-evidence/2026-12-07/smooth-audit-recovery-regressions.json)에 실행별 검사·시간·메모리·제품 파일 SHA가 있다. CI에도 새 재개 검사를 연결했다.
 
-완료 자료의 네 번째 보관본 269개와 다섯 번째 보관본 50개를 모두 파일별 SHA 대조하고 영속 저장했다. [4차 식별자](docs/mesher-evidence/2026-12-07/cad-incremental4-storage.json)는 Tire Tet0/Dust 표면 bound0+joint12/Mount39/Brush 부분 후보, [5차 식별자](docs/mesher-evidence/2026-12-07/cad-incremental5-storage.json)는 **Tire 완성 MSH와 전체·독립 재열기**, S9 101, 설정 재개 원자료를 담는다. 진행 중 파일은 보관하지 않는다.
+### 이미 완료된 Tire와 계산 자료 보존
+
+**원 CAD Tire 875,503 Tet → 8,755,030 혼합 요소의 전체 저장 검사와 독립 제품 CLI 재열기가 통과했다.** PR #20은 마지막 자식 품질 문제를 해결한 전역 순위의 제한 교환, 전역 lookup 복사 병목 제거, 재개 시 CAD 크기장 보존을 포함한다. [Tire 완료 범위](docs/mesher-evidence/2026-12-07/tire-whole-mixed-completion.md)와 [설정 재개](docs/research/size-field-continuation.md)를 따른다. PR #20의 통합 검사는266 PASS/0 skip이었다.
+
+Tire 최초240초 단계는 전체 파일을 다 쓰고 검사 도중 종료했다. 보존된 파일의 전체 검사를205.37초 단계에서 완료했고 독립 재열기219.29초도 통과했다. 각 단계는3 GiB/1 thread이며 하나의 무제한 실행으로 합산하지 않는다. 이 Tire 재개는 당시의 별도 검증 경로였고, 이번 일반 재개 CLI의 대형 실증이라고 소급 표시하지 않는다. 대형 GUI 문서 편집·솔버와 기본 자동 최적화 전체 연결은 후속이다.
+
+원자료는 파일별 SHA 재검산 후 영속 보관했다. [5차](docs/mesher-evidence/2026-12-07/cad-incremental5-storage.json)는 Tire 완성 MSH·전체 검사·독립 재열기, [6차](docs/mesher-evidence/2026-12-07/cad-incremental6-storage.json)는 Dust bound0/joint0 외피와 Mount34, [7차](docs/mesher-evidence/2026-12-07/cad-incremental7-storage.json)는 Mount33·S9 전체 감사 및 열등한 재생성 비교·제품 최적화 seed 회귀, [8차](docs/mesher-evidence/2026-12-07/cad-incremental8-storage.json)는 Dust의 미승인 체적 원본·진단과 일반 검사 재개 실물·통합 검사다. 제품 코드는 Git에만 유지한다. 사용자가 압축 파일을 옮기거나 복구할 필요가 없다.
 
 ### 계속 수리할 입력
 
 | 입력 | 현재 확인한 단계 | 다음 해결 과제 |
 |---|---|---|
-| S9 | 17,335 Tet의 미달103→101, 원 CAD·trim·법선·외피 교차·양수 유향 체적·저장 재열기 통과 | 품질 미달101. 같은 외피에서 새 내부 연결을 만든 후보는 별도 비교하며 최선 저장본을 보존 |
-| Dust | 원890면 생성, fixed-facet SICN 필요 상계 미달0. 이후 joint SJ/SICN 탐색과 곡선 간격·공동 이동으로 재수리 중 | 필요 상계 통과가 체적 합격은 아님. joint 가능성과 전체 Tet·혼합 품질 검사 필요 |
-| Mount | trim 표현 후보 전체1,729면, 폭 기준 원곡선 보강으로 facet 미달55→39 | 원 CAD 대조에서 최소4개 반대 법선 Tri와 원 경계/지지면 불일치. 원 STEP exact 성공으로 세지 않음 |
+| S9 | 17,335 Tet 미달101, SICN 미달46. 원 CAD·trim·법선·외피 교차·양수 유향 체적·저장 재열기 통과. 모든 facet joint witness도 원 하한 이상 | 남은101개. 같은 외피의 HXT 재생성은473개, 후처리390개로 열등해 채택하지 않음. 공동 최적화 수치 미분 보강 중 |
+| Dust | 원890면847,828 Tri의 fixed-facet 필요 상계 미달0, 검사한 낮은2,769 facet의 공동 품질 witness 확보. 고정 외피로2,845,929 Tet 생성·저장 | 실제 Tet 품질 미달190,216, 거의 평면인 내부/경계 요소와 유향 접속 수정 중. 외피의 국소 witness가 전체 양질 Tet망을 보증하지 않음 |
+| Mount | 전체1,729면1,578,282 Tri, facet 미달39→34→33. face30의 반대 법선 Tri 제거, 나머지1,728면·기존 곡선·정점 보존 |25/37/211의 반대 법선과 CAD 경계/지지면 불일치. 현재33은 trim 표현 후보이며 원 STEP exact 성공이 아님.211의 명시 형상 후보는 별도 진행 중 |
 | Brush | 명시 .02mm 후보에서3개 feature 면만 제거, 양수 단일 solid·저장 BREP 확인, 변경 patch 표본 거리 최대 .00788503mm | 원래 급각10개가 남음. 표본 공차 후보이며 전체 메시·연속 거리 보증 아님 |
 
-제품 전체 범위의 자동 알고리즘 연결, 순수 Hex, 복잡 CAD 중립면, 대형 GUI/솔버·Windows 배포 후속도 여전히 남는다. 아래는 순차 개선 당시 기록이며 최신 수치와 혼동하지 않는다.
+제품 전체 범위의 자동 알고리즘 연결, 순수 Hex, 복잡 CAD 중립면, 대형 GUI/솔버·Windows 배포 후속도 남는다. 아래는 순차 개선 당시 기록이며 최신 수치와 혼동하지 않는다.
 
 ### 곡선 보강 뒤의 주기 곡면 오류 수정
 

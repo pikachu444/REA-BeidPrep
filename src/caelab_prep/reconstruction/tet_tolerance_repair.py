@@ -11,7 +11,7 @@ import math
 from time import monotonic
 import numpy as np
 from .meshing_process import check_cancelled
-from .tet_seed_smoothing import tet_quality
+from .tet_seed_smoothing import tet_corner_quality, tet_quality
 from .tet_topology_repair import _complex, _connectivity, _quality_and_volume
 
 
@@ -111,6 +111,7 @@ def repair_tet_boundary_tolerance(points, tetrahedra, triangles, *,
                         else _quality_and_volume(reference, tets)[1])
     _complex(tets, skin)
     floors = np.array((minimum_sj, minimum_sicn))
+    constraint_floors = floors[[0, 0, 0, 0, 1]]
     bad = np.flatnonzero(np.any(initial < floors, axis=1))
     bad = bad[np.argsort((initial[bad] / floors).min(axis=1))]
     xyz = original.copy()
@@ -170,7 +171,7 @@ def repair_tet_boundary_tolerance(points, tetrahedra, triangles, *,
                     check_budget()
                     for mask, point in zip(masks, unpack(flat)):
                         local[mask] = (point - origin) / scale
-                    return tet_quality(local) / floors
+                    return tet_corner_quality(local) / constraint_floors
 
                 x0 = np.vstack(((xyz[interior] - origin) / scale,
                                 (xyz[boundary] - reference[boundary]) / maximum_displacement)).ravel()

@@ -303,6 +303,7 @@ def _finish_stream(output, report, reference, exact, preview_output=None):
     import gc
     from caelab_prep.adapters.pyramid_free_stream import prepare_stream_seed, write_pyramid_free_msh, atomic_json
     from caelab_prep.adapters.pyramid_free_stream_inspect import inspect_stream_mesh
+    from caelab_prep.adapters.pyramid_free_resume import save_completed_stream_checkpoint
 
     prepared = prepare_stream_seed(gmsh.model)
     report.update(vertex_order=prepared.vertex_order, storage_backend="chunked_msh41")
@@ -320,9 +321,12 @@ def _finish_stream(output, report, reference, exact, preview_output=None):
     candidate = output / "mesh-unverified.msh"
     manifest = write_pyramid_free_msh(candidate, prepared.points, prepared.tetrahedra,
         prepared.entity_cells, prepared.entities, progress=progress)
+    # Anchor the complete writer before freeing its arrays or starting a long
+    # native audit. A new process can validate these same bytes after a stop.
+    save_completed_stream_checkpoint(output, report, manifest, checkpoint_cad_volume=exact)
+    manifest = report["stream_manifest"]
     del prepared
     gc.collect()
-    report["stream_manifest"] = manifest
     reference = reference or {"volume": exact, "faces": len(manifest["source_face_counts"])}
     result = inspect_stream_mesh(candidate, manifest, reference, report["seed_mesh_volume"],
                                  output=preview_output, progress=progress)

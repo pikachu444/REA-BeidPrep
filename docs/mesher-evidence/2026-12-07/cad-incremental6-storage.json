@@ -1,0 +1,62 @@
+{
+  "sha256": "7bc4d243df0b5d5c6f11b2fe69620c8776931833d64ab8832decc569ad3a3be8",
+  "size": 111640472,
+  "manifest_sha256": "e47cc70911da048e3d1614505dd6043fd8fcbc196a87e3d82b15b93ca0b3989d",
+  "file_count": 136,
+  "expanded_bytes": 257607313,
+  "unique_bytes": 257607313,
+  "verified_all_files": true,
+  "elapsed_seconds": 6.612431446999835,
+  "library_file_id": "libfile_fde3_f-07788a2e7f708191ac0677f0b2c79621_a55d9dfdc8088191b0af2ce7a63d18f8",
+  "library_version": 0,
+  "archive_filename": "REA_CAD_incremental_checkpoint6_20261207.tar.gz",
+  "manifest_member": "MANIFEST.json",
+  "repository": "https://github.com/pikachu444/REA-BeidPrep",
+  "product_commit": "255be6d9dda15d125c1a036d31ee8c4deff6f970",
+  "product_tree": "f4d696b02a68a4e5980d05b2f58baf00487c9cd4",
+  "prior_archive_dependencies": [
+    {
+      "library_file_id": "libfile_fde3_f-1c967854b24c819184635058ff75cb66_a55d9dfdc8088191b0af2ce7a63d18f8",
+      "archive_filename": "REA_CAD_incremental_checkpoint5_20261207.tar.gz",
+      "sha256": "271a591aecf9239a92b1aeb8dba5b1ceb7ea68af95799d7863f5017fcef01f85",
+      "manifest_sha256": "0fdf1952cd035df7aae3732dd5f203e8a612b3c4519a5246ea208f42aa4489ca"
+    }
+  ],
+  "scope": {
+    "dust": "847828 Tri across890 original faces, closed oriented skin, fixed-facet SICN bound violations0, all2769 low-bound facets have independently rechecked joint cornerSJ/SICN apex witnesses. This is not a conforming Tet construction or full mixed acceptance. Source vertex/curve/UV, complete surface normals, changed-patch SAT and native saved reopen checked. Prior bound0/joint4,65-field lineage and61-field partial retained.",
+    "mount": "Narrow-face source-curve refinement with persistent fields reduces deficient facets39 to34. Selectedfaces302/395/396 all native source normals positive and fixed bound passing; unselected boundaries and faces unchanged, saved reopen matches. Other opposite source normals and geometric inconsistencies remain. Two whole-shape small-face candidates were invalid and not adopted."
+  },
+  "git_commit_alias": {
+    "local_reviewed_commit": "be568d81b0599b1f51479d164a928bb1584284f4",
+    "remote_equivalent_commit": "255be6d9dda15d125c1a036d31ee8c4deff6f970",
+    "same_tree": "f4d696b02a68a4e5980d05b2f58baf00487c9cd4",
+    "note": "The Dust frozen manifest references the reviewed local commit; per-file blob contents equal the published remote tree."
+  },
+  "input_manifest_prefixes": [
+    {
+      "manifest_archive_path": "input-manifests/dust-joint-replay-archive-inputs.json",
+      "files_prefix": "sets/dust-joint-replay/"
+    },
+    {
+      "manifest_archive_path": "input-manifests/root-mount34-inputs-20261207.json",
+      "files_prefix": "sets/mount34/"
+    }
+  ],
+  "persistent_metadata_verified": {
+    "id": "file_00000000aff88206a03bf174f4e59d00",
+    "kind": "file",
+    "name": "REA_CAD_incremental_checkpoint6_20261207.tar.gz",
+    "path": "/REA_CAD_incremental_checkpoint6_20261207.tar.gz",
+    "file_id": "file_00000000aff88206a03bf174f4e59d00",
+    "library_file_id": "libfile_fde3_f-07788a2e7f708191ac0677f0b2c79621_a55d9dfdc8088191b0af2ce7a63d18f8",
+    "library_artifact_type": "other",
+    "version_id": "0",
+    "mime_type": "application/x-tar",
+    "size_bytes": 111640472,
+    "created_at": "2026-12-07T07:36:39.889559+00:00",
+    "modified_at": "2026-12-07T07:36:39.889559+00:00",
+    "model_generated": true,
+    "surface": "library"
+  },
+  "restore": "Agent restores exact bytes and dependencies; no manual user recovery."
+}

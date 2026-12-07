@@ -2,17 +2,19 @@
 
 이 기록은 12월 7일 후속 연구의 실제 완료 단계를 구분한다. 아래 부분 후보를 전체 혼합 메시 합격이나 제품의 기본 자동 동작으로 표시하지 않는다. 완성된 Turbo1·DLR·덕트는 [전체 메시 확인](large-mesh-continuation.md), 명시 공차 Turbo2는 [자동 수리 결과](turbo2-tolerance-continuation.md)를 따른다.
 
-## 최신 완료 단계 · 12월 7일 16:26 KST
+## 최신 완료 단계 · 12월 7일 17:13 KST
 
 | 입력 | 추가 개선 | 현재 판정 |
 |---|---|---|
-| Tire | 원 CAD 위 공동 수리로875,503 Tet 미달0, 전역 순위의 제한 교환으로 전체8,755,030 혼합 요소 검사 및 독립 제품 재열기 통과 | 전체 혼합 메시 합격. 원형 변경 없음, 선형 근사는 변경. GUI 기본 자동 최적화 전체와 대형 솔버는 별도 후속 |
-| S9 | 원곡선·면 공동 이동과 내부 연결 수리로130→103→101.17,335 Tet의 원 CAD/trim/법선/외피 교차/체적과 실제 저장 재열기 통과 | 품질 미달101. 새 내부 연결 후보를 비교 중 |
-| Dust | 전체890면과 fixed-facet 필요 상계 미달0까지 개선. joint SJ/SICN 탐색에서 드러난 곡선 간격·자유 면점 공동을 후속 수리 | 전체 Tet·혼합 합격은 아님. 최선 bound0와 joint 후보를 각각 보존 |
-| Mount | 원호·주기 등록 순서 보강, 전체1,729면, 폭 기반 원곡선 분할로 facet55→39 | 최소4개 원 법선 반대 Tri와 경계/지지면 불일치가 남음. trim 표현 후보이며 원 STEP exact 합격 아님 |
-| Brush | 명시 .02mm 형상 후보에서3개 면 제거, 양수 단일 solid와 실제 BREP 재열기, 변경 patch 표본 최대 .00788503mm |10개 급각이 남음. 전체 메시 합격 아님 |
+| Tire | 원 CAD 위 수리875,503 Tet 미달0, 전체8,755,030 혼합 요소 검사 및 독립 제품 재열기 통과 | 전체 혼합 합격. 원형 변경 없음, 선형 근사 변경. GUI 기본 자동 최적화 전체와 대형 솔버는 후속 |
+| S9 | 원곡선·면 공동 이동과 내부 연결 수리130→103→101.17,335 Tet의 전체 원 CAD·저장 감사 통과, SICN 미달46 | 품질 미달101. 새 내부 연결 후보473/후처리390은 열등해 채택하지 않음 |
+| Dust | 전체890면847,828 Tri의 고정 facet 필요 상계와 낮은 facet 공동 품질 탐색 통과. 같은 외피를 유지한2,845,929 Tet 생성·저장 | 실제 품질 미달190,216. 거의 평면인 경계 공동과 유향 접속 수정 중. 전체 Tet·혼합 미승인 |
+| Mount | 폭 기반 원곡선 분할과 face30 trim 재투영.1,578,282 Tri의 facet 미달39→34→33, face30 반대 법선 제거 |25/37/211 반대 법선과 경계/지지면 문제 남음. trim 표현 후보이며 원 STEP exact 합격 아님 |
+| Brush | 명시 .02mm 후보에서3개 면 제거, 단일 valid solid·BREP 재열기, 변경 patch 표본 최대 .00788503mm |10개 급각이 남음. 전체 메시 합격 아님 |
 
-[Tire 전체 결과](tire-whole-mixed-completion.md), [266개 통합 검사·실제 전체 원값](cad-quality-completion-regressions.json), [재개 시 크기장 보존](../../research/size-field-continuation.md)을 따른다. 완료 원자료는 [4차](cad-incremental4-storage.json)와 [5차](cad-incremental5-storage.json)에 보관했다. 5차에는 Tire 완성 파일과 독립 제품 재열기, S9 101이 있다. 이후 진행 중 후보까지 포함됐다고 표시하지 않는다.
+[Tire 전체 결과](tire-whole-mixed-completion.md)와 [PR #20의266개 통합 검사](cad-quality-completion-regressions.json)는 이미 완료됐다. 후속은 [완료 파일 검사 재개](../../pyramid-free-audit-resume.md)와 [모서리별 품질 조건](../../research/tet-corner-constraints.md)이며, [142개 고유 검사와 실제 seed 원값](smooth-audit-recovery-regressions.json)을 확인했다. Duct6→0·Turbo2 69→0의 새 seed 회귀는 명시 공차를 사용했고 전체 혼합 메시를 다시 생성하지 않았다.
+
+완료 자료는 [6차](cad-incremental6-storage.json)의 Dust joint0 외피·Mount34, [7차](cad-incremental7-storage.json)의 Mount33·S9 감사/대안 비교·최적화 회귀, [8차](cad-incremental8-storage.json)의 Dust 미승인 원 체적·진단·일반 검사 재개 및 통합 검사에 보존했다. [5차](cad-incremental5-storage.json)에 저장한 Tire 완성 파일도 유지한다. 각 보관본 이후 진행 중인 후보를 이미 보관한 것으로 표시하지 않는다.
 
 [곡선 등록 순서의 재현과 수정](../../research/periodic-curve-restart.md), [155개 통합 검사와 실제 모델 원값](periodic-curve-regressions.json)을 함께 따른다. 원곡선 분할을 보강한 뒤 새 점을 뒤에 덧붙이는 방식은 같은 좌표·연결에서도 주기 면 생성에 실패했다. 고유 parameter 순서로 등록하고 원곡선·비대상 면·저장 재열기를 대조해 해소했다.
 
