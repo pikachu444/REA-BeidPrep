@@ -1,0 +1,471 @@
+{
+  "curves": {
+    "source_sha256": "dc6a767962030199feaa1b006b7ab1fea89628674dc064ca6c784c9fa98271b5",
+    "mesh_sha256": "9c2f1bd48e9d178246a283391fe9172c7604a398f045e5d9287bc6e6ea82c524",
+    "source_policy": "original_geometry",
+    "settings": {
+      "Mesh.MeshSizeMax": 25.17657130801904,
+      "Mesh.MeshSizeMin": 0.0,
+      "Mesh.MeshSizeFromCurvature": 12.0,
+      "Mesh.MeshSizeFromPoints": 1.0,
+      "Mesh.MeshSizeExtendFromBoundary": 1.0,
+      "Mesh.Algorithm": 6.0
+    },
+    "gmsh": "4.15.2",
+    "line_elements": 367,
+    "nodes": 342,
+    "full_mesh_accepted": false
+  },
+  "refinement": {
+    "curve": 3,
+    "incident_faces": [
+      1,
+      5
+    ],
+    "added_nodes": 90,
+    "target_mm": 0.02,
+    "sampled_before_mm": 1.499263643281005,
+    "sampled_after_mm": 0.00588993197928872
+  },
+  "first_surface_sha256": "0fa530ceaab14360bd876cb548d378f99acd91bf0f8272ea97513401f34a3a05",
+  "surface_sha256": "16941dd6857f0e59150b8f2df8d33bec785b240257060f824f756ef4cc0ffc61",
+  "faces": [
+    {
+      "face": 1,
+      "triangles": 408,
+      "minimum_normal_alignment": 1.0,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.4161747932615575
+    },
+    {
+      "face": 2,
+      "triangles": 107,
+      "minimum_normal_alignment": 0.9953411871904165,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.8590604264927625
+    },
+    {
+      "face": 3,
+      "triangles": 111,
+      "minimum_normal_alignment": 0.9953411747960093,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.812800048262366
+    },
+    {
+      "face": 4,
+      "triangles": 32,
+      "minimum_normal_alignment": 1.0,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.8566629895885987
+    },
+    {
+      "face": 5,
+      "triangles": 774,
+      "minimum_normal_alignment": 0.9925726655727869,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.2248700195329984
+    },
+    {
+      "face": 6,
+      "triangles": 74,
+      "minimum_normal_alignment": 0.9937724434899587,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.9039306549951924
+    },
+    {
+      "face": 7,
+      "triangles": 74,
+      "minimum_normal_alignment": 1.0,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.4877250821329509
+    },
+    {
+      "face": 8,
+      "triangles": 74,
+      "minimum_normal_alignment": 1.0,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.48772508211678084
+    },
+    {
+      "face": 9,
+      "triangles": 97,
+      "minimum_normal_alignment": 0.9897433470802957,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.8036841409468608
+    },
+    {
+      "face": 10,
+      "triangles": 35,
+      "minimum_normal_alignment": 0.9879474957594762,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.7871114890888249
+    },
+    {
+      "face": 11,
+      "triangles": 35,
+      "minimum_normal_alignment": 0.9878994699801128,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.7858704197953033
+    },
+    {
+      "face": 12,
+      "triangles": 34,
+      "minimum_normal_alignment": 1.0,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.8121833959179182
+    },
+    {
+      "face": 13,
+      "triangles": 78,
+      "minimum_normal_alignment": 0.9932311238282534,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.9138002977019402
+    },
+    {
+      "face": 14,
+      "triangles": 78,
+      "minimum_normal_alignment": 0.993234642692511,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.9138381711579805
+    },
+    {
+      "face": 15,
+      "triangles": 34,
+      "minimum_normal_alignment": 1.0,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.8121833959179172
+    },
+    {
+      "face": 16,
+      "triangles": 56,
+      "minimum_normal_alignment": 1.0,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.7995499324666019
+    },
+    {
+      "face": 17,
+      "triangles": 58,
+      "minimum_normal_alignment": 1.0,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.3215707423656041
+    },
+    {
+      "face": 18,
+      "triangles": 31,
+      "minimum_normal_alignment": 0.9999999999925372,
+      "deficient_fixed_facets": 2,
+      "minimum_fixed_facet_bound": 0.00014867284054931646
+    },
+    {
+      "face": 19,
+      "triangles": 125,
+      "minimum_normal_alignment": 0.9903125541544555,
+      "deficient_fixed_facets": 2,
+      "minimum_fixed_facet_bound": 0.0002622298427917995
+    },
+    {
+      "face": 20,
+      "triangles": 135,
+      "minimum_normal_alignment": 0.9909328464823325,
+      "deficient_fixed_facets": 2,
+      "minimum_fixed_facet_bound": 2.0197354901308413e-07
+    },
+    {
+      "face": 21,
+      "triangles": 48,
+      "minimum_normal_alignment": 1.0,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.906508437755872
+    },
+    {
+      "face": 22,
+      "triangles": 150,
+      "minimum_normal_alignment": 0.9947269908514114,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.9061544648175365
+    },
+    {
+      "face": 23,
+      "triangles": 150,
+      "minimum_normal_alignment": 0.9940344269616448,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.9079884939528791
+    },
+    {
+      "face": 24,
+      "triangles": 58,
+      "minimum_normal_alignment": 1.0,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.3215707423213949
+    },
+    {
+      "face": 25,
+      "triangles": 27,
+      "minimum_normal_alignment": 0.9999919946583778,
+      "deficient_fixed_facets": 2,
+      "minimum_fixed_facet_bound": 1.0309799324198738e-07
+    },
+    {
+      "face": 26,
+      "triangles": 48,
+      "minimum_normal_alignment": 1.0,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.9065084377558735
+    },
+    {
+      "face": 27,
+      "triangles": 33,
+      "minimum_normal_alignment": 0.9999999999999999,
+      "deficient_fixed_facets": 0,
+      "minimum_fixed_facet_bound": 0.8523792445325858
+    }
+  ],
+  "runs": [
+    {
+      "source_sha256": "dc6a767962030199feaa1b006b7ab1fea89628674dc064ca6c784c9fa98271b5",
+      "surface_sha256": "16941dd6857f0e59150b8f2df8d33bec785b240257060f824f756ef4cc0ffc61",
+      "algorithm": "delaunay",
+      "gmsh": "4.15.2",
+      "stage": "partial",
+      "accepted": false,
+      "triangles": 2964,
+      "settings": {
+        "Mesh.MeshSizeMax": 25.17657130801904,
+        "Mesh.MeshSizeMin": 0.0,
+        "Mesh.MeshSizeFromCurvature": 12.0,
+        "Mesh.MeshSizeFromPoints": 1.0,
+        "Mesh.MeshSizeExtendFromBoundary": 1.0,
+        "Mesh.Algorithm": 6.0
+      },
+      "fields": null,
+      "restored_tags": {
+        "restored_original_element_tags": 3421,
+        "reassigned_generated_element_tags": 0
+      },
+      "checkpoint": {
+        "path": "seed.msh",
+        "sha256": "6e39d0b5f20e5b4aac1f4d0aedcc095483933c9bc74a5c8197e1f3596ebafe25",
+        "audit": {
+          "tets": 4827,
+          "below": 11,
+          "components": [
+            6,
+            5
+          ],
+          "below_sj": 11,
+          "below_sicn": 11,
+          "min_sj": 1.1015395165935167e-08,
+          "min_sicn": 5.235078451266238e-08,
+          "min_native_sicn": 5.235078679040461e-08,
+          "volume_error": 0.003935048891786641,
+          "infeasible_fixed_facets": 8
+        }
+      },
+      "prescribed_surface_unchanged": true,
+      "seconds": 0.9137456659809686,
+      "repair_stage": "partial",
+      "repair_seconds": 1.2795865189982578,
+      "repair_results": [
+        [
+          "joint_proposal",
+          11
+        ],
+        [
+          "repair_three_to_two",
+          11
+        ],
+        [
+          "repair_edge_rings",
+          11
+        ],
+        [
+          "repair_two_to_three",
+          11
+        ]
+      ],
+      "repaired": {
+        "path": "initial.msh",
+        "sha256": "6e39d0b5f20e5b4aac1f4d0aedcc095483933c9bc74a5c8197e1f3596ebafe25",
+        "audit": {
+          "tets": 4827,
+          "below": 11,
+          "components": [
+            6,
+            5
+          ],
+          "below_sj": 11,
+          "below_sicn": 11,
+          "min_sj": 1.1015395165935167e-08,
+          "min_sicn": 5.235078451266238e-08,
+          "min_native_sicn": 5.235078679040461e-08,
+          "volume_error": 0.003935048891786641,
+          "infeasible_fixed_facets": 8
+        }
+      }
+    },
+    {
+      "source_sha256": "dc6a767962030199feaa1b006b7ab1fea89628674dc064ca6c784c9fa98271b5",
+      "surface_sha256": "16941dd6857f0e59150b8f2df8d33bec785b240257060f824f756ef4cc0ffc61",
+      "algorithm": "hxt",
+      "gmsh": "4.15.2",
+      "stage": "partial",
+      "accepted": false,
+      "triangles": 2964,
+      "settings": {
+        "Mesh.MeshSizeMax": 25.17657130801904,
+        "Mesh.MeshSizeMin": 0.0,
+        "Mesh.MeshSizeFromCurvature": 12.0,
+        "Mesh.MeshSizeFromPoints": 1.0,
+        "Mesh.MeshSizeExtendFromBoundary": 1.0,
+        "Mesh.Algorithm": 6.0
+      },
+      "fields": null,
+      "restored_tags": {
+        "restored_original_element_tags": 3421,
+        "reassigned_generated_element_tags": 0
+      },
+      "checkpoint": {
+        "path": "seed.msh",
+        "sha256": "99db5ff6d84abf2878b3b230ac5ed9e55e942257763834f9e5aad2af10677061",
+        "audit": {
+          "tets": 4397,
+          "below": 9,
+          "components": [
+            5,
+            4
+          ],
+          "below_sj": 9,
+          "below_sicn": 9,
+          "min_sj": 9.08835135618877e-09,
+          "min_sicn": 6.208092780174876e-08,
+          "min_native_sicn": 6.208092780174876e-08,
+          "volume_error": 0.003935048891786419,
+          "infeasible_fixed_facets": 8
+        }
+      },
+      "prescribed_surface_unchanged": true,
+      "seconds": 0.7612680729944259,
+      "repair_stage": "partial",
+      "repair_seconds": 1.2353814649977721,
+      "repair_results": [
+        [
+          "joint_proposal",
+          9
+        ],
+        [
+          "repair_three_to_two",
+          9
+        ],
+        [
+          "repair_edge_rings",
+          9
+        ],
+        [
+          "repair_two_to_three",
+          9
+        ]
+      ],
+      "repaired": {
+        "path": "initial.msh",
+        "sha256": "99db5ff6d84abf2878b3b230ac5ed9e55e942257763834f9e5aad2af10677061",
+        "audit": {
+          "tets": 4397,
+          "below": 9,
+          "components": [
+            5,
+            4
+          ],
+          "below_sj": 9,
+          "below_sicn": 9,
+          "min_sj": 9.08835135618877e-09,
+          "min_sicn": 6.208092780174876e-08,
+          "min_native_sicn": 6.208092780174876e-08,
+          "volume_error": 0.003935048891786419,
+          "infeasible_fixed_facets": 8
+        }
+      }
+    },
+    {
+      "source_sha256": "dc6a767962030199feaa1b006b7ab1fea89628674dc064ca6c784c9fa98271b5",
+      "surface_sha256": "16941dd6857f0e59150b8f2df8d33bec785b240257060f824f756ef4cc0ffc61",
+      "algorithm": "frontal",
+      "gmsh": "4.15.2",
+      "stage": "partial",
+      "accepted": false,
+      "triangles": 2964,
+      "settings": {
+        "Mesh.MeshSizeMax": 25.17657130801904,
+        "Mesh.MeshSizeMin": 0.0,
+        "Mesh.MeshSizeFromCurvature": 12.0,
+        "Mesh.MeshSizeFromPoints": 1.0,
+        "Mesh.MeshSizeExtendFromBoundary": 1.0,
+        "Mesh.Algorithm": 6.0
+      },
+      "fields": null,
+      "restored_tags": {
+        "restored_original_element_tags": 3421,
+        "reassigned_generated_element_tags": 0
+      },
+      "checkpoint": {
+        "path": "seed.msh",
+        "sha256": "0e4f71197a86f771046429982d65f6a187df75b7fb8376c2a455e35728afbd6a",
+        "audit": {
+          "tets": 8329,
+          "below": 13,
+          "components": [
+            9,
+            4
+          ],
+          "below_sj": 13,
+          "below_sicn": 12,
+          "min_sj": 9.448545558833744e-09,
+          "min_sicn": 8.943644714655812e-08,
+          "min_native_sicn": 8.943644714655812e-08,
+          "volume_error": 0.003935048891786641,
+          "infeasible_fixed_facets": 8
+        }
+      },
+      "prescribed_surface_unchanged": true,
+      "seconds": 6.21263700700365,
+      "repair_stage": "partial",
+      "repair_seconds": 2.1649643779965118,
+      "repair_results": [
+        [
+          "joint_proposal",
+          13
+        ],
+        [
+          "repair_three_to_two",
+          11
+        ],
+        [
+          "repair_edge_rings",
+          10
+        ],
+        [
+          "repair_two_to_three",
+          10
+        ]
+      ],
+      "repaired": {
+        "path": "repair_edge_rings.msh",
+        "sha256": "2004565103209a2c8cf3b46f643827fab91be38a817aff86002eabc124d3222a",
+        "audit": {
+          "tets": 8328,
+          "below": 10,
+          "components": [
+            6,
+            4
+          ],
+          "below_sj": 10,
+          "below_sicn": 10,
+          "min_sj": 9.448545558833744e-09,
+          "min_sicn": 8.943644714655812e-08,
+          "min_native_sicn": 8.943644714655812e-08,
+          "volume_error": 0.003935048891786641,
+          "infeasible_fixed_facets": 8
+        }
+      }
+    }
+  ]
+}

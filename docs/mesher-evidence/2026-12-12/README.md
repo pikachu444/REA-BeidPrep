@@ -133,3 +133,29 @@ Turbo1의 병목은 CAD 매개변수 유효성 확인과 삼각형 법선 평가
 - Dust의 최소 크기 0 실행은 120초에 SIGALRM으로 종료돼 결과를 게시하지 않았다. 초기 1D를 보존하고 새 폴더에서 `--min-mm .3`을 지정해 두 면을 28.36초에 생성·저장·재열기했다.
 
 이 결과는 미완성 면에서의 곡선 재분할과 저장 검증 범위다. 이미 삼각형이 있는 면의 교체, 전체 외피의 교차·폐합, Tet 및 혼합 요소 검사는 남아 있다. 면을 제거하거나 기각 결과를 통과로 집계하지 않았다.
+
+## S9 동일 외피에서 세 가지 체적 생성 비교
+
+[면별 검사와 Tet 저장·수리 측정값](s9-surface.json)은 위의 Gmsh 국소 크기장 실행과 별도다. 원본 STEP에서 새 1D를 생성하고 표본 현 오차가 가장 큰 곡선에 절점 90개를 추가해 1.499264 → 0.005890 mm로 줄였다. 두 공유 면을 먼저 저장하고 나머지를 나누어 재개했다. 27면의 삼각형 2,964개에서 원 CAD 법선을 확인했다. 18·19·20·25번 면에 각각 2개씩 고정 외피 SICN 상한 미달이 남았다.
+
+최초 체적 생성 시도는 경계 삼각형이 2,954개로 바뀌어 기각했다. 새 `fill_gmsh_surface.py`는 솔리드만 표시하고 보이는 영역에 대해서만 체적을 생성한다. Gmsh가 바꾼 요소 번호는 소속과 유향 접속을 대조한 뒤 복원한다. 입력의 모든 0D·1D·2D 절점 번호, 좌표, 매개변수, 요소 번호·연결·소속이 체적 생성 후와 저장본 재열기에서 모두 일치해야 한다.
+
+|방법|초기 Tet|초기 미달|공동 이동 후|3→2 후|모서리 연결 변경 후|2→3 후|생성 / 수리 시간|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Delaunay|4,827|11|11|11|11|11|0.91 / 1.28초|
+|HXT|4,397|9|9|9|9|9|0.76 / 1.24초|
+|Frontal|8,329|13|13|11|10|10|6.21 / 2.16초|
+
+모두 체적 오차 약 0.3935%이며 후속 수리에서 실제 이동한 경계 절점은 0개다. 세 방법 모두 미달이 남아 혼합 분할을 진행하지 않았다. HXT도 최저 SJ 약 9.09e-9다. 이후에는 현 오차가 작은 짧은 모서리 주변에서 길이 차를 줄이는 분할과 국소 면 재삼각화가 필요하다.
+
+```sh
+export PYTHONPATH=src
+python scripts/research/prepare_curve_checkpoint.py source.step curves --size-mm 25.17657130801904
+python scripts/research/gmsh_curve_order.py source.step curves/curves.msh curves/producer.json incident --refine-chord-mm .02
+python scripts/research/gmsh_surface_batches.py init source.step incident/surface.msh surface --record incident/producer-binding.json --batch-size 10 --max-batches 5 --seconds 90
+python scripts/research/gmsh_surface_batches.py export surface exported
+python scripts/research/fill_gmsh_surface.py source.step exported/surface.msh exported/producer-binding.json hxt --algorithm hxt
+python -m caelab_prep.adapters.joint_tet_worker source.step repair --seed hxt/seed.msh --mixed
+```
+
+체적 단계의 종료값 2는 저장 완료·품질 미달이다. 이때 수리 단계에서 입력할 `seed.msh`가 남는다. 생성 방법은 `delaunay`, `hxt`, `frontal`이다. 원본 형상 정책의 완성된 표면만 받는다. 실제 원통 회귀 시험에서는 부분 표면 거절과 완성 외피의 Tet 변환, 독립 worker 재개 및 전체 혼합 저장 검증까지 통과했다.
