@@ -170,3 +170,7 @@ python -m caelab_prep.adapters.joint_tet_worker source.step repair --seed hxt/se
 |Dust|`--size 3 --circle-points 14 --algorithm 6 --retries 6`|890|50,880|80,225|9,339 / 2,486|0.02095%|27.41 / 261344|
 
 전체 CAD 둘레, 체적 접속, 경계 방향과 CAD 법선, 절점 매개변수, 저장 후 재열기를 확인한 수리용 입력이다. 종료값 0도 제품 품질 승인을 뜻하지 않는다. 과거 대형 메시의 수정 전후 통계와 구별한다. 원본 SHA-256과 수치 요약은 [실측 파일](original-solids.json)에 기록했다.
+
+### CAD 표면 생성 호환성
+
+Linux ARM64의 Netgen 6.2.2602에서 이전 geominfo와 edgenr 형식의 면 UV와 곡선 소속을 읽는다. facethreads만 인자 해석 단계에서 거절되면 nthreads로 재시도한다. OCCT의 호 길이 분할 API가 없는 경우 기존 수치 적분을 쓰고 적용한 방법을 edge_seed_backends에 남긴다. API가 있는 빌드와 같은 절점 좌표를 보장하지 않는다. 홀과 굽힘 시편으로 면 생성을 확인했다.

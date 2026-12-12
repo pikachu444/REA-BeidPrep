@@ -9,6 +9,25 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 import numpy as np
+from .structured_surface import native_edge_index
+
+
+def generate_native_mesh(geometry, parameters):
+    """Record the actual kwargs used by a Netgen worker.
+
+    The upstream 6.2.2602 binding accepts nthreads but rejects facethreads
+    while parsing arguments. Only retry that precise pre-meshing error.
+    """
+    try:
+        return geometry.GenerateMesh(**parameters)
+    except Exception as error:
+        rejected = {"facethreads": parameters.get("facethreads")}
+        if "facethreads" not in parameters or str(error).strip() != (
+            f"Not all kwargs given to GenerateMesh could be parsed:{rejected}"
+        ):
+            raise
+        parameters.setdefault("nthreads", parameters.pop("facethreads"))
+        return geometry.GenerateMesh(**parameters)
 
 
 class CadTopology:
@@ -79,6 +98,7 @@ class CadSurfacePlan:
         self.effective_seeds = dict(request.get("edge_seeds", {}))
         self.locked_partitions = {}
         self.native_minimum_counts = {}
+        self.seed_backends = {}
 
     def apply(self):
         from .structured_surface import classify_faces, assign_intervals, native_interval_minima
@@ -117,12 +137,12 @@ class CadSurfacePlan:
                 # native probe. It stops after 1D edges, before any surface mesh.
                 self._apply_partitions()
                 self.topology.set_face_sizes(self.request["face_sizes"])
-                native_edges = self.topology.geometry.GenerateMesh(
+                native_edges = generate_native_mesh(self.topology.geometry, dict(
                     maxh=self.request["size"], grading=self.request["grading"],
                     segmentsperedge=self.request["segmentsperedge"],
                     curvaturesafety=self.request["curvaturesafety"],
                     facethreads=self.request["threads"], perfstepsend=MeshingStep.MESHEDGES,
-                )
+                ))
                 self.native_minimum_counts = native_interval_minima(
                     native_edges, self.topology.edge_map, automatic,
                 )
@@ -141,17 +161,22 @@ class CadSurfacePlan:
         self.topology.set_face_sizes(self.request["face_sizes"])
 
     def _apply_partitions(self):
-        from .surface_geometry import seed_parameters
+        from .structured_surface import seed_parameters
 
         for key, seed in self.effective_seeds.items():
             edge = int(key)
             if edge not in self.topology.edge_map:
                 raise ValueError(f"Edge seed {edge} is outside the selected CAD faces.")
-            self.topology.geometry.edges[self.topology.edge_map.index(edge)].partition = (
-                self.locked_partitions[edge]
-                if edge in self.locked_partitions
-                else seed_parameters(self.topology.complete.edges[edge], seed["n_nodes"], seed["bias"])
-            )
+            if edge in self.locked_partitions:
+                values = self.locked_partitions[edge]
+                self.seed_backends[key] = "locked"
+            else:
+                shape = self.topology.complete.edges[edge]
+                method = "UniformParameters" if abs(seed["bias"] - 1.) < 1e-9 else "ArcLengthParameters"
+                backend = "occt" if callable(getattr(shape, method, None)) else "quadrature"
+                values = seed_parameters(shape, seed["n_nodes"], seed["bias"], backend=backend)
+                self.seed_backends[key] = backend
+            self.topology.geometry.edges[self.topology.edge_map.index(edge)].partition = values
         if self.effective_seeds:
             self.topology.rebuild()
 
@@ -166,7 +191,8 @@ def read_netgen_mesh(mesh, topology):
             raise ValueError("Unexpected surface element topology; no elements were discarded.")
         triangles.append(row)
         faces.append(topology.face_map[int(mesh.FaceDescriptor(element.index).surfnr) - 1])
-        uv_rows.append(element.uv)
+        # Older bindings expose (surface number, u, v) per corner.
+        uv_rows.append(element.uv if hasattr(element, "uv") else [(u, v) for _, u, v in element.geominfo])
     for element in mesh.Elements3D():
         row = [int(v.nr) - 1 for v in element.vertices]
         if len(row) != 4:
@@ -178,7 +204,7 @@ def read_netgen_mesh(mesh, topology):
         if len(row) != 2:
             raise ValueError("Unexpected CAD edge topology.")
         edges.append(row)
-        edge_ids.append(topology.edge_map[int(mesh.EdgeDescriptor(element.index).edgenr) - 1])
+        edge_ids.append(topology.edge_map[native_edge_index(mesh, element)])
     arrays = dict(
         points=points,
         triangles=np.asarray(triangles, np.int64).reshape(-1, 3),
