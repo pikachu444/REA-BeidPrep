@@ -1,4 +1,25 @@
-# REA-BeidPrep 개발 인계 · 2026년 12월 7일
+# REA-BeidPrep 개발 인계
+
+<a id="next-session"></a>
+
+## 새 세션 시작 · 2026-12-12
+
+**새 PC나 새 세션은 이 절부터 읽는다.** 12월 7일 이후 새 계산이나 코드 변경은 없다. PR #22까지 모두 main `66eea0b`에 병합됐고 자동 검사가 통과했다. 작업이 끝난 원격 `codex/*` 브랜치 11개는 2026-12-12에 삭제했으므로, 아래 기록에 나오는 브랜치 이름은 당시 이름이다. 새 작업은 main에서 새 브랜치로 시작한다.
+
+남은 입력의 최신 값은 [복구 기록의 표](docs/mesher-evidence/2026-12-07/interruption-recovery-20261207-1756.md#자료-보존-범위)다. 17:13에 쓴 아래 "계속 수리할 입력" 표보다 나중이다. 이전 실행환경의 로컬 결과는 다른 PC에 없으므로, 표의 왼쪽 열인 9차 보관본부터 이어간다.
+
+**계산 자료 복원:** 보관본은 Git이 아니라 이전 작업에 쓴 ChatGPT 계정의 라이브러리에 있다. `REA_CAD_incremental_checkpoint5_20261207.tar.gz`부터 `checkpoint9`까지 5개가 이어져 있으므로 9차만으로는 부족하다. Dust의 9차 자료는 8차 원본에 대한 차이만 담는다. 파일별 크기·SHA256·앞 보관본은 [5차](docs/mesher-evidence/2026-12-07/cad-incremental5-storage.json)·[6차](docs/mesher-evidence/2026-12-07/cad-incremental6-storage.json)·[7차](docs/mesher-evidence/2026-12-07/cad-incremental7-storage.json)·[8차](docs/mesher-evidence/2026-12-07/cad-incremental8-storage.json)·[9차](docs/mesher-evidence/2026-12-07/cad-incremental9-storage.json) 색인에 있다. 5차보다 앞선 보관본이 더 필요하면 각 색인의 `prior_archive_dependencies`를 따라간다. 받은 파일의 SHA256을 대조한 뒤 저장소 밖의 새 폴더에 푼다. 복원은 작업자가 맡는다. 라이브러리에 접근할 수 없으면 기다리지 말고 공개 입력에서 다시 만들어 새 실행으로 기록하며, 사용자가 파일을 주면 그때 활용한다.
+
+1. **S9:** 보관본의 품질 미달 101개를 이어서 줄인다.
+2. **Mount:** 보관본의 미달 31개와 반대 법선 2개를 해결한다.
+3. **Brush:** 보관본에는 1,900개 면 중 128개만 있다. 1,772개까지 만든 결과는 이전 실행환경에만 있었다. 128개부터 나머지 면을 만들고, 나눈 경계를 모든 인접 면에 함께 반영한다.
+4. **Dust:** 보관본의 미달 187,774개를 줄인다. 내부 연결 오류가 난 172,109개 결과는 쓰지 않는다.
+5. [적응형 Hex의 다음 개발 순서](docs/hex-meshing-next-session.md)를 이어간다.
+6. 기본 자동 경로 연결, 대형 GUI 편집·솔버, 복잡 CAD 중립면, Windows 배포가 남는다.
+
+품질 하한을 낮추지 않고, 공차를 준 후보와 원 CAD 그대로의 합격을 구분한다. 항목을 끝내면 이 절을 같은 PR에서 고친다.
+
+# 2026년 12월 7일 기록
 
 ## 최신 복구 기준 · 17:56 KST
 
