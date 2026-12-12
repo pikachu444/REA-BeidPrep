@@ -1,5 +1,7 @@
 # 현재 사용할 수 있는 기능과 남은 문제
 
+**12월 12일 범용 Mesher 후속** · 기본 Gmsh 생성의 수리 단계로 연결했다. [S25 자동 생성, Qt 저장본 열기와 CalculiX 균일 인장·전단 실측](../mesher-evidence/2026-12-12/README.md)을 확인했다. GUI에서 새로 생성하는 Netgen 경로, 대형 비선형 해석과 Windows 화면 검증은 별도다.
+
 **12월 12일 범용 Mesher** · [원 CAD 공동 수리와 저장 검증](../mesher-evidence/2026-12-12/README.md)에서 M7·S25의 독립 검사 통과와 S9의 부분 개선을 구분했다. 별도 CLI 범위이며 기존 자동 경로의 전수 결과는 유지한다.
 
 **12월 7일 피라미드 없는 혼합 메시.** 원 CAD와 같은 최대 크기를 유지한 누적 합격은 실무 6/10종, 별도 산업형 5/9종입니다. V6·M7에 이어 Turbo1·DLR의 전체 생성·저장·재열기를 확인했습니다. 명시적인 경계 수리 공차를 사용하는 덕트 0.005 mm와 Turbo2 0.02 mm도 전체 메시 검사를 통과했으며, 원형 그대로의 성공 수에는 더하지 않습니다. Turbo2는 원 CAD에서 자동 경로로 시작해 200만 4,090개 혼합 요소를 113.62초·최대 823.3MiB에 만들었습니다. [전체 메시와 데스크톱 확인](../mesher-evidence/2026-12-07/large-mesh-continuation.md) · [Turbo2 공차 수리 범위](../mesher-evidence/2026-12-07/turbo2-tolerance-continuation.md)

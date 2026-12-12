@@ -1,5 +1,7 @@
 # 피라미드 없는 Hex8·Wedge6·Tet4 메시
 
+2026-12-12 · 기본 Gmsh 생성에서 품질 미달 Tet에 대해 원 CAD 제약 공동 수리를 자동으로 시도합니다. [수리 조건과 S25의 실제 Qt·CalculiX 검사](mesher-evidence/2026-12-12/README.md)를 참조하세요. GUI에서 새로 생성할 때 사용하는 Netgen과 기존 체크포인트 재생 동작은 유지합니다.
+
 절점과 면을 공유하는 단일 솔리드용 1차 혼합 메시를 만듭니다. 곡면 근사는 입력 Tet4 메시의 선형 외피를 그대로 따릅니다. 기존 Cartesian/HXT 자동 선택과 독립적으로 실행할 수 있는 Python API와 명령행 경로입니다.
 
 [실무 원 CAD와 보관 Tet4의 결과·단면·CalculiX 입력 덱](mesher-evidence/2026-12-03/pyramid-free/README.md)

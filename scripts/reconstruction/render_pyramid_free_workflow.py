@@ -37,7 +37,9 @@ def render(package, output, *, timeout=180.):
             app.processEvents()
             sleep(.05)
         image = output / 'candidate.png'
-        if not dialog.grab().save(str(image)):
+        # QWidget.grab may miss the separate native VTK OpenGL surface.
+        frame = dialog.screen().grabWindow(dialog.winId())
+        if frame.isNull() or not frame.save(str(image)):
             raise ValueError('Could not save the actual Qt candidate window')
         report = dict(cells=dialog.candidate.element_count, seconds=monotonic()-started,
                       host_peak_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,

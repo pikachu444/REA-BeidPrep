@@ -345,6 +345,36 @@ def _finish_stream(output, report, reference, exact, preview_output=None):
             atomic_json(preview_output / "result.json", result)
 
 
+def _repair_fresh_gmsh(source, output, report):
+    """Recover only a failing fresh seed, without changing caller checkpoints."""
+    from .gmsh_joint_repair import repair_attached
+    from ..reconstruction.worker_limits import environment_deadline
+
+    deadline = monotonic() + 120.
+    inherited = environment_deadline(os.environ)
+    if inherited is not None:
+        deadline = min(deadline, inherited)
+    state = dict(source_sha256=report["sha256"], attempts=[], stage="initializing")
+    report.update(stage="repairing_gmsh_seed", joint_repair=state)
+
+    def publish():
+        if "checkpoint" in state:
+            seed = state["checkpoint"]
+            report.update(seed_checkpoint=seed["path"], seed_checkpoint_sha256=seed["sha256"],
+                          seed_source_binding=validate_seed_source(output / seed["path"], source))
+        save_report(output, report)
+
+    publish()
+    try:
+        repair_attached(gmsh, source, output, state, deadline=deadline, topology=True, publish=publish)
+    finally:
+        gmsh.option.setNumber("Mesh.SaveParametric", 0)
+    publish()
+    if state["stage"] != "seed_quality_passed":
+        report.update(rejected_stage="seed_quality")
+        raise ValueError("Repaired Tet4 checkpoint still fails the required quality floors")
+
+
 def _try_boundary_tolerance(output, report, source_cad, tolerance, seconds):
     from caelab_prep.adapters.pyramid_free_tolerance import repair_boundary_tolerance
     if "seed_checkpoint" not in report:
@@ -477,6 +507,14 @@ def build(source, output, *, reference_cad=None, netgen_size=None, netgen_python
             if reference["faces"] != len(gmsh.model.getEntities(2)):
                 raise ValueError("Face count does not match the supplied original CAD reference")
         seed_quality = inherited_tet_quality(gmsh.model)
+        # Try exact CAD recovery only where the existing parent gate would reject.
+        # Leave successful generation, explicit tolerance, audit and replay unchanged.
+        if (not is_checkpoint and netgen_size is None and not audit_rejected_seed
+                and boundary_tolerance_mm == 0 and (seed_quality["min_abs_sicn"] < MIN_TET_SICN - 1e-10
+                                                    or seed_quality["min_corner_sj"] < .025 - 1e-10)):
+            report.update(seed_quality_before_repair=seed_quality)
+            _repair_fresh_gmsh(source, output, report)
+            seed_quality = inherited_tet_quality(gmsh.model)
         if boundary_tolerance_mm > 0 and (seed_quality["min_abs_sicn"] < MIN_TET_SICN - 1e-10
                                          or seed_quality["min_corner_sj"] < .025 - 1e-10):
             seconds = 180. if seed_timeout is None else min(180., seed_timeout - (monotonic() - start))

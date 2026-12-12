@@ -102,3 +102,88 @@ def test_poles_require_matching_cad_and_restore_model(tmp_path):
             assert not any(name.startswith('pole-reference-') for name in model.list())
     finally:
         gmsh.finalize()
+
+
+def test_automatic_worker_recovers_a_deficient_fresh_interior_star(tmp_path, monkeypatch):
+    import numpy as np
+    from caelab_prep.adapters import pyramid_free_worker as worker
+    from caelab_prep.adapters.pyramid_free_mesh import _indexed_mesh
+
+    source = _box(tmp_path / 'box.brep')
+
+    def distorted_seed(path):
+        model = gmsh.model
+        model.occ.importShapes(str(path))
+        model.occ.synchronize()
+        gmsh.option.setNumber('Mesh.MeshSizeMax', .5)
+        model.mesh.generate(3)
+        solid, = model.getEntities(3)
+        points, blocks = _indexed_mesh(model)
+        ids = np.sort(model.mesh.getNodes()[0])
+        interior = np.searchsorted(ids, model.mesh.getNodes(*solid)[0])
+        node = interior[np.argmin(np.linalg.norm(points[interior] - 1., axis=1))]
+        tets = blocks[solid]
+        star = tets[np.any(tets == node, axis=1)]
+        others = np.unique(star[star != node])
+        target = others[np.argmin(np.linalg.norm(points[others] - points[node], axis=1))]
+        # Follow an edge until just before the first signed volume vanishes.
+        xyz = points[star]
+        before = np.linalg.det(xyz[:, 1:] - xyz[:, :1])
+        xyz[star == node] = points[target]
+        end = np.linalg.det(xyz[:, 1:] - xyz[:, :1])
+        approaching = end < before
+        limit = np.min(before[approaching] / (before - end)[approaching])
+        moved = points[node] + .98 * limit * (points[target] - points[node])
+        model.mesh.setNode(int(ids[node]), moved, [])
+        return model.occ.getMass(*solid)
+
+    monkeypatch.setattr(worker, 'cad_seed', distorted_seed)
+    package = tmp_path / 'automatic'
+    report = worker.build(source, package)
+    assert report['accepted'], report.get('error')
+    state = report['joint_repair']
+    assert state['initial']['audit']['below'] > 0
+    assert state['checkpoint']['audit']['below'] == 0
+    assert state['stage'] == 'seed_quality_passed'
+    assert report['seed_checkpoint_sha256'] == digest(package / report['seed_checkpoint'])
+    assert (package / state['initial']['path']).is_file()
+    # A caller-supplied failing checkpoint must not be silently modified.
+    rejected = worker.build(package / state['initial']['path'], tmp_path / 'replay',
+                            reference_cad=source)
+    assert not rejected['accepted'] and 'joint_repair' not in rejected
+    assert rejected['rejected_stage'] == 'seed_quality'
+
+
+def test_cad_checks_repeat_on_parameter_or_oriented_triangle_change():
+    from types import SimpleNamespace
+    import numpy as np
+
+    calls = []
+    params = np.array([.2, .3])
+    xyz = np.array([.2, .3, 0.])
+
+    def inside(dim, tag, u, parametric):
+        calls.append('trim')
+        return int(u.sum() < 1.)
+
+    def uv(dim, tag, coords):
+        calls.append('normal')
+        return coords[:2]
+
+    model = SimpleNamespace(
+        getEntities=lambda: [(2, 1)],
+        mesh=SimpleNamespace(getNodes=lambda d, t: (np.array([1]), xyz, params)),
+        getValue=lambda d, t, u: np.r_[u, 0.], isInside=inside,
+        getParametrization=uv, getNormal=lambda tag, u: np.array([0., 0., 1.]))
+    cache = {}
+    tri = np.array([[0, 1, 2]])
+    points = np.array([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]])
+    for _ in range(2):
+        repair._native_charts(model, np.array([1]), [], cache)
+        assert repair._normals_match(model, points, {1: tri}, cache)
+    assert calls == ['trim', 'normal']
+    params[0] = xyz[0] = .9
+    with pytest.raises(ValueError, match='outside'):
+        repair._native_charts(model, np.array([1]), [], cache)
+    assert not repair._normals_match(model, points, {1: tri[:, ::-1]}, cache)
+    assert calls == ['trim', 'normal', 'trim', 'normal']

@@ -1,4 +1,5 @@
 """Native single-solid, parametric Gmsh adapter for coupled Tet4 repair."""
+from hashlib import sha256
 from time import monotonic
 
 import numpy as np
@@ -19,18 +20,24 @@ def _chart(model, dim, tag, parameters):
                     evaluate, inside)
 
 
-def _normals_match(model, points, surfaces):
+def _normals_match(model, points, surfaces, cache=None):
     for tag, triangles in surfaces.items():
         tri = points[triangles]
+        if cache is not None:
+            fingerprint = sha256(np.ascontiguousarray(tri)).digest()
+            if cache.get(('normal', tag)) == fingerprint:
+                continue
         cross = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
         uv = model.getParametrization(2, tag, tri.mean(axis=1).ravel())
         normals = model.getNormal(tag, uv).reshape(-1, 3)
         if not np.all(np.sum(normals * cross, axis=1) > 0.):
             return False
+        if cache is not None:
+            cache['normal', tag] = fingerprint
     return True
 
 
-def _native_charts(model, ids, requested):
+def _native_charts(model, ids, requested, cache=None):
     charts, orders = {}, []
     for dim, tag in model.getEntities():
         if dim == 3:
@@ -46,8 +53,13 @@ def _native_charts(model, ids, requested):
             raise ValueError('Stored node does not match its original CAD entity')
         if dim == 0:
             continue
-        if model.isInside(dim, tag, parameters, True) != len(tags):
-            raise ValueError('Boundary node lies outside the original CAD trim')
+        key = ('trim', dim, tag)
+        fingerprint = sha256(parameters).digest() if cache is not None else None
+        if cache is None or cache.get(key) != fingerprint:
+            if model.isInside(dim, tag, parameters, True) != len(tags):
+                raise ValueError('Boundary node lies outside the original CAD trim')
+            if cache is not None:
+                cache[key] = fingerprint
         nodes = np.searchsorted(ids, tags)
         if dim == 1:
             sort = np.argsort(parameters)
@@ -57,7 +69,7 @@ def _native_charts(model, ids, requested):
     return charts, orders
 
 
-def joint_proposal(model, *, max_seconds=45., cancel=None):
+def joint_proposal(model, *, max_seconds=45., cancel=None, _cache=None):
     """Read an attached OCC mesh, returning a proposal without native mutation."""
     start = monotonic()
     solid, = model.getEntities(3)
@@ -70,8 +82,7 @@ def joint_proposal(model, *, max_seconds=45., cancel=None):
     skin = np.vstack(list(surfaces.values()))
     quality, _ = _quality_and_volume(points, tets)
     requested = np.unique(tets[np.any(quality < [.025, .08], axis=1)])
-    charts, orders = _native_charts(model, ids, requested)
-
+    charts, orders = _native_charts(model, ids, requested, _cache)
 
     def validate_skin(proposal, params):
         for chain, values in orders:
@@ -110,7 +121,7 @@ def _snapshot(model):
     return state
 
 
-def _measure(model, *, bad_keys=None):
+def _measure(model, *, bad_keys=None, cache=None):
     from ..reconstruction.tet_joint_repair import deficient_components
     from ..reconstruction.tet_seed_repair import fixed_facet_sicn_bounds
     from ..reconstruction.tet_topology_repair import _complex
@@ -126,11 +137,11 @@ def _measure(model, *, bad_keys=None):
     cad = model.occ.getMass(*solid)
     if not np.isfinite(cad) or cad <= 0 or abs(v.sum() / cad - 1.) > .03:
         raise ValueError('Invalid CAD volume or seed volume error above 3%')
-    if not _normals_match(model, p, surfaces):
+    if not _normals_match(model, p, surfaces, cache):
         raise ValueError('Seed contains a reversed CAD surface triangle')
     tags, connectivity = model.mesh.getElementsByType(4, solid[1])
     ids = np.sort(model.mesh.getNodes()[0])
-    _native_charts(model, ids, np.empty(0, dtype=int))
+    _native_charts(model, ids, np.empty(0, dtype=int), cache)
     boundary_ids = np.concatenate([model.mesh.getNodes(d, tag)[0]
                                    for d, tag in model.getEntities() if d < 3])
     if not np.array_equal(np.sort(boundary_ids), ids[np.unique(skin)]):
@@ -204,17 +215,20 @@ def _generate(gmsh, local_size, size):
     return dict(options, point_fields=len(fields), local_size_mm=local_size, growth=.37)
 
 
-def _save(gmsh, source, destination, expected):
+def _save(gmsh, source, destination, expected, cache):
     """Publish only after an independent CAD import and exact array readback."""
     from .pyramid_free_provenance import bind_gmsh_seed, digest
     pending = destination.with_suffix('.pending.msh')
     snapshot = _snapshot(gmsh.model)
     gmsh.write(str(pending))
     bind_gmsh_seed(pending, source)
+    # No trim or normal result survives a CAD reload. The reopened file
+    # always receives the full independent audit, even for identical nodes.
+    cache.clear()
     actual = _snapshot(_load(gmsh, source, pending))
     if snapshot.keys() != actual.keys() or any(not np.array_equal(snapshot[k], actual[k]) for k in snapshot):
         raise ValueError('Saved mesh changed coordinates, labels, parameters or directed connectivity')
-    if _measure(gmsh.model) != expected:
+    if _measure(gmsh.model, cache=cache) != expected:
         raise ValueError('Reopened Tet diagnostics differ from the proposed mesh')
     import os
     with pending.open('rb+') as saved:
@@ -223,15 +237,70 @@ def _save(gmsh, source, destination, expected):
     return dict(path=destination.name, sha256=digest(destination), audit=expected)
 
 
+def repair_attached(gmsh, source, output, report, *, deadline, topology, publish):
+    """Repair the current disposable OCC model, checkpointing every retained state."""
+    from .pyramid_free_provenance import digest
+    from ..reconstruction.tet_edge_ring_repair import repair_edge_rings
+    from ..reconstruction.tet_face_repair import repair_two_to_three
+    from ..reconstruction.tet_topology_repair import repair_three_to_two
+
+    model = gmsh.model
+    gmsh.option.setNumber('Mesh.SaveParametric', 1)
+    bad = set()
+    before = _measure(model, bad_keys=bad)
+    cache = {}
+    first = _save(gmsh, source, output / 'initial.msh', before, cache)
+    report.update(stage='initial', initial=first, checkpoint=first)
+    publish()
+    current = before
+    for method in [joint_proposal] + ([repair_three_to_two, repair_edge_rings, repair_two_to_three]
+                                      if topology else []):
+        remaining = deadline - monotonic()
+        if not current['below'] or remaining <= 0:
+            break
+        solid, = model.getEntities(3)
+        if method is joint_proposal:
+            new, params, stats = method(model, max_seconds=remaining, _cache=cache)
+            p, blocks = _indexed_mesh(model)
+            ids = np.sort(model.mesh.getNodes()[0])
+            for node in np.flatnonzero(np.any(p != new, axis=1)):
+                model.mesh.setNode(int(ids[node]), new[node], params.get(node, []))
+        else:
+            p, blocks = _indexed_mesh(model)
+            skin = np.vstack([c for (d, _), c in blocks.items() if d == 2])
+            kwargs = {} if method is repair_three_to_two else dict(time_budget_seconds=remaining)
+            cells, stats = method(p, blocks[solid], skin, **kwargs)
+            if stats['below_after'] < stats['below_before']:
+                ids = np.sort(model.mesh.getNodes()[0])
+                model.mesh.removeElements(*solid)
+                model.mesh.addElementsByType(solid[1], 4, [], ids[cells].ravel())
+        modified = stats['below_after'] < stats['below_before']
+        proposed_bad = set()
+        measured = _measure(model, bad_keys=proposed_bad, cache=cache) if modified else current
+        # Independently reject even a single newly failing native cell.
+        improved = measured['below'] < current['below'] and proposed_bad.issubset(bad)
+        report['attempts'].append(dict(method=method.__name__, stats=stats, measured=measured,
+                                       retained=improved))
+        if improved:
+            dest = output / (method.__name__ + '.msh')
+            report['checkpoint'] = _save(gmsh, source, dest, measured, cache)
+            current, bad = measured, proposed_bad
+        elif modified:
+            cache.clear()
+            _load(gmsh, source, output / report['checkpoint']['path'])
+        report['stage'] = method.__name__
+        publish()
+    if digest(source) != report['source_sha256']:
+        raise ValueError('Source CAD changed during repair')
+    report.update(stage='partial' if current['below'] else 'seed_quality_passed')
+
+
 def run(source, output, *, seed=None, size=None, local_size=None, seconds=120., topology=True):
     """Own one disposable Gmsh session. A checkpoint is never a mixed-mesh pass."""
     import shutil
     import gmsh
     from .pyramid_free_provenance import digest
     from .pyramid_free_worker import cad_seed, save_report
-    from ..reconstruction.tet_edge_ring_repair import repair_edge_rings
-    from ..reconstruction.tet_face_repair import repair_two_to_three
-    from ..reconstruction.tet_topology_repair import repair_three_to_two
 
     if seed is not None and (local_size is not None or size is not None):
         raise ValueError('Choose a bound MSH or a fresh local size')
@@ -255,60 +324,16 @@ def run(source, output, *, seed=None, size=None, local_size=None, seconds=120., 
         if seed is None and local_size is None:
             if size is not None:
                 raise ValueError('A custom maximum size requires a local size')
-            model = gmsh.model
             cad_seed(source)
             report['generation'] = dict(policy='cad_seed', MeshSizeMax=gmsh.option.getNumber('Mesh.MeshSizeMax'))
         else:
-            model = _load(gmsh, source, seed)
+            _load(gmsh, source, seed)
         if local_size is not None:
             report['generation'] = _generate(gmsh, local_size, size)
         elif seed is not None:
             report['input_seed_sha256'] = digest(seed)
-        bad = set()
-        before = _measure(model, bad_keys=bad)
-        first = _save(gmsh, source, output / 'initial.msh', before)
-        report.update(stage='initial', initial=first, checkpoint=first)
-        save_report(output, report)
-        current = before
-        for method in [joint_proposal] + ([repair_three_to_two, repair_edge_rings, repair_two_to_three]
-                                          if topology else []):
-            remaining = seconds - (monotonic() - start)
-            if not current['below'] or remaining <= 0:
-                break
-            solid, = model.getEntities(3)
-            if method is joint_proposal:
-                new, params, stats = method(model, max_seconds=remaining)
-                p, blocks = _indexed_mesh(model)
-                ids = np.sort(model.mesh.getNodes()[0])
-                for node in np.flatnonzero(np.any(p != new, axis=1)):
-                    model.mesh.setNode(int(ids[node]), new[node], params.get(node, []))
-            else:
-                p, blocks = _indexed_mesh(model)
-                skin = np.vstack([c for (d, _), c in blocks.items() if d == 2])
-                kwargs = {} if method is repair_three_to_two else dict(time_budget_seconds=remaining)
-                cells, stats = method(p, blocks[solid], skin, **kwargs)
-                if stats['below_after'] < stats['below_before']:
-                    ids = np.sort(model.mesh.getNodes()[0])
-                    model.mesh.removeElements(*solid)
-                    model.mesh.addElementsByType(solid[1], 4, [], ids[cells].ravel())
-            modified = stats['below_after'] < stats['below_before']
-            proposed_bad = set()
-            measured = _measure(model, bad_keys=proposed_bad) if modified else current
-            # Independently reject even a single newly failing native cell.
-            improved = measured['below'] < current['below'] and proposed_bad.issubset(bad)
-            report['attempts'].append(dict(method=method.__name__, stats=stats, measured=measured,
-                                           retained=improved))
-            if improved:
-                dest = output / (method.__name__ + '.msh')
-                report['checkpoint'] = _save(gmsh, source, dest, measured)
-                current, bad = measured, proposed_bad
-            elif modified:
-                _load(gmsh, source, output / report['checkpoint']['path'])
-            report['stage'] = method.__name__
-            save_report(output, report)
-        if digest(source) != report['source_sha256']:
-            raise ValueError('Source CAD changed during repair')
-        report.update(stage='partial' if current['below'] else 'seed_quality_passed')
+        repair_attached(gmsh, source, output, report, deadline=start + seconds,
+                        topology=topology, publish=lambda: save_report(output, report))
     except Exception as exc:
         report.update(stage='failed', error=str(exc))
         raise

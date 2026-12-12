@@ -94,3 +94,24 @@ PYTHONPATH="$REPO/src" python "$REPO/scripts/research/compare_hex_outputs.py" ro
 |S06|3,600|5|0|0|0|
 
 검산 완료 8건 중 품질 합격 2건이다. 고정 모서리가 한계인 경우 현재 선형 CAD 사각형과 연결을 모두 유지한 내부 절점 수리로는 해결할 수 없다. CAD를 재분할하는 별도 생성 과제와 구분한다. 이전 성공 2종을 유지했고 전체 63종 성공 수를 변경하지 않았다. Linux ARM64에서 네이티브 라이브러리 빌드 후 Qt offscreen, 변환·재열기·RAD 내보내기·선형 탄성 패치 등 관련 52개 검사를 통과했다.
+
+## 기존 Gmsh 자동 생성과 실제 S25 솔버 검증
+
+기존 `pyramid_free_worker`에서 새로 생성한 Gmsh Tet가 기존 사전 품질 검사에서 탈락할 때 공동 최적화와 국소 연결 수리를 자동으로 시도한다. 성공한 입력, 사용자가 지정한 MSH/NPZ, 명시적 공차, 불량 입력 감사와 기존 Netgen 경로는 유지했다. 원 CAD에서만 이동하고 변경된 선형 외피에 대한 검사를 수행한다. 원본 CAD, 최초 Tet와 마지막 채택본은 생성 폴더에 남기며 `report.json`의 `joint_repair`와 `seed_checkpoint`에서 진행 상태와 마지막 파일을 찾을 수 있다.
+
+[측정값과 지문](production.json) · [실제 Qt 화면](s25.png)
+
+```sh
+export PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export REA_MESH_MEMORY_LIMIT_MIB=3072
+timeout 240 python -m caelab_prep.adapters.pyramid_free_worker source.step paired-auto
+timeout 240 python -m caelab_prep.adapters.pyramid_free_archive paired-auto paired-auto-audit --audit-only
+xvfb-run -a -s '-screen 0 1600x1000x24' python scripts/reconstruction/render_pyramid_free_workflow.py paired-auto visible
+python scripts/reconstruction/probe_calculix_mixed.py paired-auto /usr/bin/ccx ccx
+```
+
+S25는 최초 최저 SJ 0.022428에서 수리 후 0.028866으로 개선됐다. 자동 저장 5.97초와 독립 재열기 3.17초, 별도 `--storage-mode stream` 6.66초와 재열기 3.15초로 두 경우 모두 전체 76,810개를 승인했다. Linux ARM64의 Xvfb에서 Qt 6.12.1과 VTK 9.7.2로 자동 저장본을 열어 표시했다. 처음에는 QWidget 캡처가 별도 OpenGL 표면을 담지 못해 실제 창 캡처로 수정하고 다시 확인했다. 화면의 5 mm는 새 요청의 입력란 값이며 열린 모델의 생성 설정을 나타내지 않는다. GUI의 신규 생성은 기존 Netgen 경로다.
+
+제품의 CalculiX 내보내기에서 다시 검증한 C3D4·C3D8·C3D6 전체를 사용했다. CalculiX 2.21에 선형 탄성 E=210000, ν=0.3을 적용하고 경계에 균일 인장 및 전단에 해당하는 변위를 주었다. 42,350개 절점 중 27,270개는 자유 내부 절점이다. 두 경우 각각 전 절점 변위와 176,663개 적분점 응력을 확인했다. 최대 변위 오차는 두 경우 모두 5e-9 mm 이하, 최대 상대 응력 오차는 인장 2.79e-13, 전단 2.39e-7 이하였다. 사용한 기존 허용값은 2e-8 mm와 2e-4다. 전체 검사 명령은 32.17초, 최대 RSS 487,056 KiB였다. 이 시험은 선형 균일 변형 패치 범위다.
+
+Turbo1의 병목은 CAD 매개변수 유효성 확인과 삼각형 법선 평가를 위한 투영이었다. 한 번 불러온 CAD 안에서만 동일 엔티티의 매개변수 및 방향을 포함한 삼각형 좌표의 지문이 같을 때 해당 평가를 재사용한다. 매번 CAD를 다시 열 때 기록을 비우며 저장본은 전수 검사한다. 같은 원 CAD·입력 MSH로 최종 MSH SHA-256과 전체 감사 지표가 일치했다. 경과 시간 102.79→83.50초, 사용자 CPU 시간 97.76→70.20초, 최대 RSS 355,052→356,108 KiB였다. 다른 검사와 병행한 단회 비교이며 여전히 미달 33개다.
