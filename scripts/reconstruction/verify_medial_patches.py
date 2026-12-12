@@ -10,6 +10,11 @@ from collections import Counter
 import numpy as np
 
 
+# Independent of both the cubic fit nodes and the refinement stencil.
+PROBES = np.asarray(((1, 4, 6), (6, 1, 4), (4, 6, 1),
+                     (2, 3, 6), (6, 2, 3), (3, 6, 2)))/11.
+
+
 def derivatives(bary, coefficients):
     b, c = bary[1:]
     db = np.array((0, 1, 0, 2*b, c, 0, 3*b*b, 2*b*c, c*c, 0)) @ coefficients
@@ -43,6 +48,9 @@ def verify(folder):
         if args.get('span_boundaries'):
             from caelab_prep.reconstruction.cad.span_boundary_distance import SpanBoundaryFaceDistance
             distance_type = SpanBoundaryFaceDistance
+        if args.get('surface_guard'):
+            from caelab_prep.reconstruction.cad.guarded_surface_distance import GuardedSurfaceDistance
+            distance_type = GuardedSurfaceDistance
         oracle.solver.projectors = tuple(distance_type(group) for group in groups)
     native = read_shape(folder/'medial-patches.brep')
     actual_faces = _faces(native)
@@ -55,7 +63,9 @@ def verify(folder):
             iterator.Next()
             if BRep_Tool.Degenerated(edge):
                 continue
-            key = edge.HashCode(2147483647)
+            # OCCT 8 exposes the shape hash via __hash__ only. IsSame below
+            # still distinguishes collisions and ignores edge orientation.
+            key = edge.HashCode(2147483647) if hasattr(edge, 'HashCode') else hash(edge)
             position = next((i for i in buckets.get(key, ()) if edges[i].IsSame(edge)), None)
             if position is None:
                 position = len(edges)
@@ -111,9 +121,7 @@ def verify(folder):
     centres = []
     # A different degree-11 barycentric stencil avoids interpolation nodes
     # and refinement probes. Every final patch participates.
-    weights = np.asarray(((1/11, 4/11, 6/11), (6/11, 1/11, 4/11),
-                          (4/11, 6/11, 1/11), (2/11, 3/11, 6/11),
-                          (6/11, 2/11, 3/11), (3/11, 6/11, 2/11)))
+    weights = PROBES
     for index, coefficient in enumerate(coefficients):
         expected_positions = monomials(weights) @ coefficient
         surface = surfaces[matched[index]]

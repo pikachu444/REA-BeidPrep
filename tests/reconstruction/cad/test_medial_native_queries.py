@@ -38,7 +38,7 @@ class NativeMedialQueryTests(unittest.TestCase):
         from caelab_prep.reconstruction.cad.midsurface import _faces
         from caelab_prep.reconstruction.cad.parametric_face_distance import ParametricFaceDistance
         query = ParametricFaceDistance(_faces(BRepPrimAPI_MakeSphere(5.).Shape()))
-        points = np.row_stack((np.zeros(3), np.random.default_rng(821).uniform(-8, 8, (50, 3))))
+        points = np.vstack((np.zeros(3), np.random.default_rng(821).uniform(-8, 8, (50, 3))))
         for point in points:
             self.assertAlmostEqual(np.linalg.norm(point-query(point)), abs(np.linalg.norm(point)-5.), delta=1e-7)
 

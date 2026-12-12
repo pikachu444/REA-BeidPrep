@@ -140,7 +140,8 @@ def topology_summary(shape):
     for i,face in enumerate(faces):
         iterator=TopExp_Explorer(face,TopAbs_EDGE)
         while iterator.More():
-            edge=iterator.Current();key=edge.HashCode(2147483647)
+            edge=iterator.Current()
+            key=edge.HashCode(2147483647) if hasattr(edge, "HashCode") else hash(edge)
             index=next((j for j in buckets.get(key,[]) if edges[j].IsSame(edge)),None)
             if index is None:
                 index=len(edges);edges.append(edge);owners.append(set());buckets.setdefault(key,[]).append(index)
