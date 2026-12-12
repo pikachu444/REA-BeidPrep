@@ -552,7 +552,29 @@ class StreamSeed:
     vertex_order: str
 
 
-def prepare_stream_seed(model):
+def _pole_bounds(model, source, missing):
+    """Re-evaluate collapsed curves on the original CAD, keeping every tag."""
+    from uuid import uuid4
+    import gmsh
+    from .hybrid_boundary_sizing import collapsed_pole
+
+    original = model.getCurrent()
+    model.add('pole-reference-' + uuid4().hex)
+    try:
+        model.occ.importShapes(str(source))
+        model.occ.synchronize()
+        for entity, vertex, point in missing:
+            evidence = collapsed_pole(gmsh, entity['tag'])
+            if (not evidence or evidence['vertex'] != vertex
+                    or not np.array_equal(evidence['point'], point)):
+                raise ValueError('Unmeshed curve is not a matching collapsed CAD pole')
+            entity['bbox'] = evidence['curve_bbox']
+    finally:
+        model.remove()
+        model.setCurrent(original)
+
+
+def prepare_stream_seed(model, *, source_cad=None):
     """Capture the existing native Tet seed, then release its model before writing."""
     from .pyramid_free_mesh import _indexed_mesh, _vertex_order
     points, cells = _indexed_mesh(model)
@@ -562,12 +584,24 @@ def prepare_stream_seed(model):
     name, order = _vertex_order(points, cells[solids[0]], .025)
     rank = np.argsort(order)
     prepared = {key: rank[block].astype(np.int32) for key, block in cells.items()}
-    entities = []
+    entities, missing = [], []
     for dim, tag in model.getEntities():
         boundary = model.getBoundary([(dim, tag)], combined=False, oriented=True, recursive=False) if dim else []
-        entities.append(dict(dim=dim, tag=tag, bbox=list(model.getBoundingBox(dim, tag)),
-                             physical_tags=list(map(int, model.getPhysicalGroupsForEntity(dim, tag))),
-                             bounding_entities=[int(t) for _, t in boundary]))
+        entity = dict(dim=dim, tag=tag,
+                      physical_tags=list(map(int, model.getPhysicalGroupsForEntity(dim, tag))),
+                      bounding_entities=[int(t) for _, t in boundary])
+        entities.append(entity)
+        try:
+            entity['bbox'] = list(model.getBoundingBox(dim, tag))
+        except Exception as exc:
+            if (str(exc) != 'Empty bounding box' or source_cad is None or dim != 1
+                    or (dim, tag) in cells or len(model.mesh.getNodes(dim, tag)[0])
+                    or len(boundary) != 2 or boundary[0] != boundary[1]
+                    or boundary[0] not in cells or cells[boundary[0]].shape != (1, 1)):
+                raise
+            missing.append((entity, boundary[0][1], points[cells[boundary[0]][0, 0]]))
+    if missing:
+        _pole_bounds(model, source_cad, missing)
     _complete_discrete_incidence(entities, prepared)
     return StreamSeed(points[order], prepared[solids[0]], prepared, entities, name)
 

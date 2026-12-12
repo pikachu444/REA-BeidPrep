@@ -305,7 +305,7 @@ def _finish_stream(output, report, reference, exact, preview_output=None):
     from caelab_prep.adapters.pyramid_free_stream_inspect import inspect_stream_mesh
     from caelab_prep.adapters.pyramid_free_resume import save_completed_stream_checkpoint
 
-    prepared = prepare_stream_seed(gmsh.model)
+    prepared = prepare_stream_seed(gmsh.model, source_cad=output / report["source_cad"] if reference is not None else None)
     report.update(vertex_order=prepared.vertex_order, storage_backend="chunked_msh41")
     gmsh.finalize()
     last_update, previous_stage = 0., None
