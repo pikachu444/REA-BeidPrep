@@ -1,6 +1,6 @@
 # 현재 구현과 남은 작업
 
-실행 순서는 [단계 계획 앞부분](docs/execution-stages.md#execution-order)을 따릅니다. 첫 코드는 D03 표시 갱신이며 D23/D38의 기존 과업 확인, D24/D25 성능·편집 확대, D26–D31 메시·8제품 후속, D19 재료 적용, D33/D34/D36 실제 환경·전체 인수까지 이어갑니다. 이 문서의 N01–N26 상태와 7/16/3 분류는 유지합니다.
+**현재 상태와 다음 작업은 [HANDOFF](HANDOFF.md#next-session)를 따릅니다(2026-12-12).** 이 문서는 CAELab Prep에서 이어진 기반 기록입니다. 아래 [단계 계획](docs/execution-stages.md#execution-order)의 D 항목 순서는 REA 작업 순서가 아닙니다. N01–N26 상태와 7/16/3 분류는 유지합니다.
 
 <a id="beidprep-morph-20261130"></a>
 
