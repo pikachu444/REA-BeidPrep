@@ -844,8 +844,190 @@ void recut_smooth(QuadMesh &m, double angle, double h) {
     }
   }
 }
+// The CAD front can consume an otherwise matchable strip. Compare against the
+// untouched triangulation using the same smoothing, sizing and projection.
+double corner_jacobian(const QuadMesh &m, const Quad &q) {
+  Vec3 n = unit(cross(m.xyz[q[2]] - m.xyz[q[0]], m.xyz[q[3]] - m.xyz[q[1]]));
+  double minimum = 1;
+  for (int i = 0; i < 4; ++i) {
+    Vec3 a = m.xyz[q[(i + 1) % 4]] - m.xyz[q[i]];
+    Vec3 b = m.xyz[q[(i + 3) % 4]] - m.xyz[q[i]];
+    minimum = std::min(minimum, dot(cross(unit(a), unit(b)), n));
+  }
+  return minimum;
+}
+
+struct SurfaceFloor {
+  double sj = 1, angle = 180, quality = 1;
+};
+SurfaceFloor surface_floor(const QuadMesh &m) {
+  SurfaceFloor score;
+  for (auto &t : m.triangles) {
+    score.quality = std::min(score.quality, element_quality(m, t.data(), 3, false).quality);
+    for (int i = 0; i < 3; ++i) {
+      Vec3 a = m.xyz[t[(i + 1) % 3]] - m.xyz[t[i]];
+      Vec3 b = m.xyz[t[(i + 2) % 3]] - m.xyz[t[i]];
+      score.angle = std::min(score.angle, std::atan2(norm(cross(a, b)), dot(a, b)) * 180 / pi);
+    }
+  }
+  for (auto &q : m.quads) {
+    score.quality = std::min(score.quality, element_quality(m, q.data(), 4, false).quality);
+    score.sj = std::min(score.sj, corner_jacobian(m, q));
+  }
+  return score;
+}
+
+// Roll back only pairings that would lower a measured quality floor.
+// Both diagonals are tested against the current CAD normals.
+void unpair_below_floor(QuadMesh &m, SurfaceFloor floor) {
+  std::vector<Quad> retained;
+  std::set<Edge> occupied;
+  for (const auto &t : m.triangles)
+    for (int i = 0; i < 3; ++i)
+      occupied.insert(edge(t[i], t[(i + 1) % 3]));
+  for (const auto &q : m.quads)
+    for (int i = 0; i < 4; ++i)
+      occupied.insert(edge(q[i], q[(i + 1) % 4]));
+  for (const auto &q : m.quads) {
+    if (corner_jacobian(m, q) >= floor.sj &&
+        element_quality(m, q.data(), 4, false).quality >= floor.quality) {
+      retained.push_back(q);
+      continue;
+    }
+    double best = 0;
+    Tri a{}, b{};
+    for (int j = 0; j < 2; ++j) {
+      if (occupied.count(edge(q[j], q[j + 2])))
+        continue;
+      Tri u{q[j], q[j + 1], q[j + 2]}, v{q[j], q[j + 2], q[(j + 3) % 4]};
+      double quality = std::min(element_quality(m, u.data(), 3, false).quality,
+                                element_quality(m, v.data(), 3, false).quality);
+      if (quality > best && triangle_oriented(m, u) && triangle_oriented(m, v)) {
+        best = quality;
+        a = u;
+        b = v;
+      }
+    }
+    if (best > 0) {
+      occupied.insert(edge(a[0], a[2]));
+      m.triangles.push_back(a);
+      m.triangles.push_back(b);
+    } else {
+      retained.push_back(q);
+    }
+  }
+  m.quads.swap(retained);
+}
+// Remove adjacent residual triangles only when the two interior endpoint
+// stars intersect exactly in their opposite vertices (the link condition).
+// Require quad-only stars elsewhere to avoid conflicts between contractions.
+bool contract_pairs(QuadMesh &m, const QuadOptions &o, SurfaceFloor floor) {
+  Neighborhood nb(m, true);
+  auto owners = tri_edges(m);
+  std::set<int> taken;
+  std::vector<bool> removed(m.triangles.size());
+  for (auto &[e, tris] : owners) {
+    int a = e[0], b = e[1];
+    if (tris.size() != 2 || m.fixed[a] || m.fixed[b] ||
+        taken.count(a) || taken.count(b))
+      continue;
+    // A ring exists only for a closed, consistently oriented fan.
+    // Including the opposite corners of quads prevents pinching a face.
+    std::set<int> star;
+    bool eligible = true;
+    for (int v : e) {
+      for (int k : nb.incidence[v])
+        if (nb.e[k].n == 3 && k != tris[0] && k != tris[1])
+          eligible = false;
+      std::set<int> ring(nb.rings[v].begin(), nb.rings[v].end());
+      if (ring.empty() || ring.size() != nb.rings[v].size())
+        eligible = false;
+      for (int u : ring)
+        if (taken.count(u))
+          eligible = false;
+      star.insert(ring.begin(), ring.end());
+    }
+    if (!eligible || star.size() + 2 != nb.rings[a].size() + nb.rings[b].size())
+      continue;
+    Vec3 origin = m.xyz[a], direction = m.normals[a];
+    if (!m.move(a, (origin + m.xyz[b]) * .5, origin))
+      continue;
+    for (int v : e)
+      for (int k : nb.incidence[v]) {
+        auto cell = nb.e[k];
+        if (cell.n != 4)
+          continue;
+        std::replace(cell.ids.begin(), cell.ids.end(), b, a);
+        if (!quad_metrics(m, cell.ids).valid)
+          eligible = false;
+      }
+    if (!eligible) {
+      m.xyz[a] = origin;
+      m.normals[a] = direction;
+      continue;
+    }
+    for (int k : nb.incidence[b])
+      if (nb.e[k].n == 4) {
+        auto &q = m.quads[k - m.triangles.size()];
+        std::replace(q.begin(), q.end(), b, a);
+      }
+    if (!m.node_sizes.empty())
+      m.node_sizes[a] = std::min(m.node_sizes[a], m.node_sizes[b]);
+    taken.insert(star.begin(), star.end());
+    removed[tris[0]] = removed[tris[1]] = true;
+  }
+  if (taken.empty())
+    return false;
+  std::vector<Tri> retained;
+  for (size_t i = 0; i < m.triangles.size(); ++i)
+    if (!removed[i])
+      retained.push_back(m.triangles[i]);
+  m.triangles.swap(retained);
+  // Request extra max-min smoothing near the angle floor. Use the
+  // geometric mean of the normalized target angle and the ideal score.
+  auto tightened = o;
+  double angle = std::asin(std::clamp(floor.sj, 0., 1.)) * 2 / pi;
+  tightened.maxmin_below = std::max({o.maxmin_below, floor.quality, std::sqrt(angle)});
+  smooth(m, tightened);
+  return true;
+}
 } // namespace
 QuadMesh quad_mesh(QuadMesh m, const QuadOptions &o) {
+  if (o.use_qmorph == QuadOptions::adaptive_front && m.project && o.make_quads) {
+    auto strategy = o;
+    strategy.use_qmorph = 1;
+    auto front = quad_mesh(m, strategy);
+    // For a fixed boundary, parity prevents eliminating a single triangle.
+    if (front.triangles.size() < 2)
+      return front;
+    strategy.use_qmorph = 0;
+    auto before = surface_floor(front);
+    if (front.quads.empty())
+      before.sj = std::sin(o.pair_min_angle * pi / 180);
+    for (bool contract : {false, true}) {
+      auto paired = contract ? front : quad_mesh(m, strategy);
+      if (contract && (o.smooth_iters <= 0 || !contract_pairs(paired, o, before)))
+        continue;
+      // Previously rejected pairs can become admissible after smoothing.
+      // Recompute the graph with the projected positions.
+      pair_triangles(paired, strategy);
+      unpair_below_floor(paired, before);
+      if (paired.triangles.size() >= front.triangles.size() ||
+          paired.quads.size() * front.triangles.size() <=
+          front.quads.size() * paired.triangles.size())
+        continue;
+      auto after = surface_floor(paired);
+      if (after.sj < before.sj || after.angle < before.angle ||
+          after.quality < before.quality)
+        continue;
+      paired.diagnostic += contract ? ". CAD contraction" : ". CAD pairing";
+      paired.diagnostic += " reduced front triangles from " +
+                           std::to_string(front.triangles.size()) + " to " +
+                           std::to_string(paired.triangles.size());
+      return paired;
+    }
+    return front;
+  }
   for (auto &n : m.normals) {
     n = unit(n);
   }

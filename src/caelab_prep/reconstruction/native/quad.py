@@ -123,12 +123,15 @@ def quad_face(
     locked_edges=None,
     node_sizes=None,
     surface_project=None,
+    adaptive_front=False,
 ) -> QuadResult:
     """Convert triangles, optionally evaluating nominated trials on a CAD surface.
 
     ``surface_project(point, origin)`` returns a position and oriented unit
     normal, or ``None`` to reject a trial outside its local surface chart.
     An exception aborts conversion; it never silently disables the constraint.
+    With a CAD projector, adaptive_front also tests a fresh matching and
+    interior contractions against the measured QMorph quality floors.
     """
     x = _arr(xyz, np.float64, (None, 3), "xyz")
     n = _arr(normals, np.float64, x.shape, "normals")
@@ -150,6 +153,10 @@ def quad_face(
     )
     o = options or QuadOptions()
     native = _Options(**vars(o))
+    if adaptive_front:
+        if not (surface_project is not None and o.use_qmorph and o.make_quads):
+            raise ValueError("Adaptive front requires projected quad generation with QMorph.")
+        native.use_qmorph = 2  # QuadOptions::adaptive_front, preserving the C ABI
     handle = C.c_void_p()
     error = C.create_string_buffer(2048)
     lib = _api()

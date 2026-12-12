@@ -326,6 +326,7 @@ jobs:
           tests/reconstruction/test_mesh_generation.py
           tests/reconstruction/native/test_meshing_ui.py
           tests/reconstruction/native/test_quad_cad_projection.py
+          tests/reconstruction/native/test_quad_worker_bindings.py
           tests/reconstruction/test_structured_curved_edges.py
           tests/reconstruction/test_cad_mesh_controls.py
           tests/reconstruction/test_mesh_comparison_report.py

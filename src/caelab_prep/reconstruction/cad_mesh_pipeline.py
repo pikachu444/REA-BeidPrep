@@ -423,6 +423,7 @@ class CadSurfaceConverter:
                     boundary,
                     target_size=request["face_sizes"].get(str(original_face), request["size"]),
                     mode=request["surface_mode"],
+                    adaptive_front=request["surface_mode"] == "quad-only",
                 )
                 global_ids = used.tolist() + list(
                     range(len(out_points), len(out_points) + len(xyz) - len(used))
@@ -456,7 +457,9 @@ class CadSurfaceConverter:
         )
         if request.get("surface_mode", "tri-only") != "tri-only":
             self._validate_face_boundaries(arrays, "surface conversion")
-        if self.plan.candidates:
+        # Mapped grids, advancing fronts and interior contractions can retire
+        # input nodes. Compact all families through the same index map.
+        if self.plan.candidates or request.get("surface_mode") == "quad-only":
             active_mask = np.zeros(len(points), bool)
             for key in ("triangles", "quads", "tetrahedra", "boundary_edges"):
                 active_mask[arrays[key].ravel()] = True

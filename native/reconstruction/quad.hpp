@@ -7,6 +7,7 @@ namespace caelab::reconstruction {
 using Tri = std::array<int32_t, 3>;
 using Quad = std::array<int32_t, 4>;
 struct QuadOptions {
+  static constexpr int32_t adaptive_front = 2;
   int32_t use_qmorph = 0, smooth_iters = 8, make_quads = 1, recut_smooth = 1;
   double min_angle = 25, max_angle = 155, pair_min_angle = 30, target_size = 0,
          sq_weight = 2, relax_floor = .55, resplit_deg = 35, maxmin_below = .55;
