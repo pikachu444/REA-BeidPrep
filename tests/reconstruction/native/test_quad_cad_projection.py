@@ -128,3 +128,70 @@ def test_failed_front_attempts_restore_cad_splits_and_recovery():
     assert len(result.quads) == 0
     np.testing.assert_array_equal(result.xyz,x)
     np.testing.assert_array_equal(result.triangles,t)
+
+
+def test_adaptive_projected_matching_preserves_cylinder_boundary_and_orientation():
+    surface, xyz, triangles, uv, fixed = cylinder_patch()
+    points, remaining, quads, diagnostic = convert_face_quads(
+        xyz, triangles, uv, SimpleNamespace(surf=surface), fixed, target_size=3.,
+        mode='quad-only', adaptive_front=True,
+    )
+    assert 'CAD pairing' in diagnostic
+    assert not len(remaining) and len(quads) * 2 == len(triangles)
+    assert boundary(quads) == boundary(triangles)
+    np.testing.assert_array_equal(points[sorted(fixed)], xyz[sorted(fixed)])
+    np.testing.assert_allclose(np.linalg.norm(points[:, :2], axis=1), 1, rtol=0, atol=1e-12)
+    normals = points.copy()
+    normals[:, 2] = 0
+    cells = points[quads]
+    corners = np.cross(np.roll(cells, -1, axis=1) - cells, np.roll(cells, 1, axis=1) - cells)
+    assert np.all(np.einsum('ijk,ik->ij', corners, normals[quads].sum(axis=1)) > 0)
+
+
+def test_adaptive_front_preserves_locked_diagonal():
+    xyz = np.array([[0., 0, 0], [1., 0, 0], [1., 1, 0], [0., 1, 0]])
+    triangles = np.array([[0, 1, 2], [2, 3, 0]], np.int32)
+    result = quad_face(
+        xyz, np.tile([0., 0, 1], (4, 1)), triangles,
+        locked_edges=np.array([[0, 2]], np.int32), options=QuadOptions(use_qmorph=True),
+        surface_project=lambda p, origin: (p, (0., 0., 1.)), adaptive_front=True,
+    )
+    assert not len(result.quads)
+    np.testing.assert_array_equal(result.triangles, triangles)
+    np.testing.assert_array_equal(result.xyz, xyz)
+
+
+@pytest.mark.parametrize("locked", [False, True])
+def test_projected_contraction_respects_link_boundary_and_edge_lock(locked):
+    # A 2 x 2 patch with its central vertex split into an interior edge.
+    xyz = np.array([
+        [-1., -1, 0], [0., -1, 0], [1., -1, 0], [1., 0, 0],
+        [1., 1, 0], [0., 1, 0], [-1., 1, 0], [-1., 0, 0],
+        [-.2, 0, 0], [.2, 0, 0],
+    ])
+    triangles = [[8, 9, 5], [9, 8, 1]]
+    for a, b, c, d in [(0, 1, 8, 7), (1, 2, 3, 9), (9, 3, 4, 5), (8, 5, 6, 7)]:
+        triangles.extend([[a, b, c], [a, c, d]])
+    result = quad_face(
+        xyz, np.tile([0., 0, 1], (len(xyz), 1)), np.asarray(triangles, np.int32),
+        locked_edges=np.array([[8, 9]], np.int32) if locked else None,
+        options=QuadOptions(use_qmorph=True, target_size=1),
+        surface_project=lambda p, origin: (p, (0., 0., 1.)), adaptive_front=True,
+    )
+    cells = [*result.triangles, *result.quads]
+    assert boundary(cells) == boundary(triangles)
+    np.testing.assert_array_equal(result.xyz[:8], xyz[:8])
+    assert len(result.quads) == 4
+    if locked:
+        assert len(result.triangles) == 2 and all({8, 9} <= set(t) for t in result.triangles)
+        np.testing.assert_array_equal(result.xyz[8:10], xyz[8:10])
+    else:
+        assert 'CAD contraction' in result.diagnostic and not len(result.triangles)
+        assert len(np.unique(result.quads)) == 9
+    area = 0.
+    for cell in cells:
+        p = result.xyz[cell]
+        corners = np.cross(np.roll(p, -1, axis=0) - p, np.roll(p, 1, axis=0) - p)
+        assert np.all(corners[:, 2] > 0)
+        area += np.cross(p, np.roll(p, -1, axis=0))[:, 2].sum() / 2
+    assert area == pytest.approx(4.)

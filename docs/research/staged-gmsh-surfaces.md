@@ -46,3 +46,20 @@ PYTHONPATH=src python scripts/research/gmsh_surface_batches.py export \
 실제 Dust는 강화한 저장·재열기 경로에서 80면을 21.15초·214.75MiB에 만들었다. 이후 face 164가 자체 170초 기한을 넘었을 때 직전 160면은 남았고 다른 면을 선택해 재개했다. 실제 Mount는 처음 64면 25.07초, 다음 실행에서 256면까지 저장했다. source의 두 다른 원호가 같은 한 선분으로 축약돼 face 226에 `[a,a,b]` 퇴화 Tri가 생긴 문제도 검출했다. 원호당 원 CAD 중점 한 개를 추가하고 인접 면 3개만 다시 만들어 정상 면적·경계·저장재열기를 확인했다. 이 Mount는 고친 trim 표현 후보이며 원형이나 전체 메시의 성공으로 세지 않는다. [모델별 범위](../mesher-evidence/2026-12-07/cad-boundary-continuation.md)를 따른다.
 
 Gmsh의 `MeshOnlyVisible`은 공식 문서상 experimental 옵션이므로 그 옵션 자체를 보존 증명으로 쓰지 않는다. 위 독립 비교를 통과한 배치만 저장한다. [Gmsh mesh 옵션](https://gmsh.info/doc/texinfo/#Mesh-options)
+
+## 원 CAD에서 새로 시작하고 현 오차가 큰 구간을 나누기
+
+2026-12-12 · 기존 checkpoint가 없을 때 단일 원본 STEP/BREP에서 1D를 생성하고 별도 CAD 모델에 다시 불러온 뒤 `producer.json`을 기록한다. 기존 1D나 부분 표면이 있으면 첫 단계는 생략한다. 각 단계는 새 출력 폴더에서 실행한다.
+
+```sh
+export PYTHONPATH=src
+python scripts/research/prepare_curve_checkpoint.py source.step initial --size-mm 4
+python scripts/research/gmsh_curve_order.py source.step initial/curves.msh initial/producer.json first --refine-chord-mm .02
+python scripts/research/gmsh_curve_order.py source.step first/surface.msh first/producer-binding.json second --refine-chord-mm .02
+```
+
+`--refine-chord-mm`과 수동 `--faces`는 한 번에 하나만 선택한다. 모든 인접 면이 비어 있는 곡선 중 각 Line2의 매개변수 1/4·1/2·3/4 위치에서 평가한 CAD 점과 유한 선분 사이의 최대 거리가 가장 큰 곡선 하나를 고른다. 목표를 넘는 구간만 매개변수 중간에서 이분한다. 해당 곡선의 모든 표본이 목표에 들어와야 진행한다. 12회 또는 새 절점 256개를 넘겨야 하는 경우와 적합한 곡선이 없는 경우는 게시하지 않는다. 표본 거리는 연속 곡선의 최대 거리나 전체 표면 편차를 보장하지 않는다.
+
+원래 꼭짓점과 곡선 절점의 ID·좌표·매개변수를 유지한다. 분할된 Line2의 ID는 첫 자식이 이어받고 나머지 자식은 새 ID를 얻는다. 대상 곡선을 공유하는 모든 면을 같은 작업에서 생성한다. 이미 삼각형이 있는 면을 지우지 않는다. 부분 표면의 다른 절점과 요소·UV가 달라지거나 선택 면의 외곽선, 내부 방향, CAD 법선 또는 저장본의 재열기 검사가 실패하면 결과를 기각한다. 중단되면 이전 단계의 원본 입력과 producer 기록이 그대로 남는다. [원본 3종의 동일 면 대조 시험](../mesher-evidence/2026-12-12/README.md)을 참조한다.
+
+전체 표면을 내보낸 후 `scripts/research/fill_gmsh_surface.py`로 선형 경계를 유지한 Tet4 체크포인트를 생성할 수 있다. [동일 외피에서 세 방법을 비교한 S9 실행 절차](../mesher-evidence/2026-12-12/README.md)를 따른다. 체적 생성과 Tet 품질 합격, 혼합 메시 승인은 별도 판정이다.

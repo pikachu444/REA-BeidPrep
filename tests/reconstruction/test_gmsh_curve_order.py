@@ -264,3 +264,55 @@ def test_actual_periodic_order_failure_repair_saved_reopen_and_followup(tmp_path
           str(bad_record), str(refused), "--faces", *map(str, fixture_info["curved_faces"]),
           "--seconds", "25"], tmp_path, "wrong-binding", success=False)
     assert not refused.exists()
+
+
+@NATIVE
+def test_sampled_chord_refinement_inserts_and_remeshes_both_uses(tmp_path):
+    fixture = tmp_path / "fixture"
+    _run(["-c", PREPARE, str(SCRIPT), str(fixture), "1"], tmp_path, "prepare")
+    original = {p.name: p.read_bytes() for p in fixture.iterdir() if p.is_file()}
+    source = fixture / "source.brep"
+    output = tmp_path / "refined"
+    command = [str(SCRIPT), str(source), str(fixture / "input.msh"), str(fixture / "producer.json")]
+    _run([*command, str(output), "--refine-chord-mm", ".001", "--seconds", "25"], tmp_path, "split")
+    report = json.loads((output / "report.json").read_text())
+    row = report["refinement"]
+    assert len(row["incident_faces"]) == 2 and row["incident_faces"] == report["selected_faces"]
+    assert row["added_nodes"] > 0 and row["sampled_after_mm"] <= .001 < row["sampled_before_mm"]
+    assert report["serialized_reopen_verified"] and not report["unchanged_prescribed_owned_0D_1D"]
+    assert report["unchanged_original_node_and_element_IDs"]
+    assert all(r["complete"] for r in report["selected_face_completion"].values())
+    assert all(r["minimum_normal_alignment"] > 0 for r in report["source_normal_observations"])
+    assert not report["full_mesh_accepted"]
+    history = json.loads((output / "producer-binding.json").read_text())["history"]
+    assert history[-1]["refinement"] == row
+    refused = tmp_path / "unnecessary"
+    _run([*command, str(refused), "--refine-chord-mm", "5."], tmp_path, "no-change", success=False)
+    assert not (refused / "surface.msh").exists()
+    assert all((fixture / name).read_bytes() == data for name, data in original.items())
+
+
+@NATIVE
+def test_fresh_curve_checkpoint_reopens_and_replays_closed_circular_wire(tmp_path):
+    source = tmp_path / "cylinder.brep"
+    _run(["-c", textwrap.dedent("""
+        import gmsh, sys
+        gmsh.initialize(readConfigFiles=False)
+        gmsh.model.occ.addCylinder(0, 0, 0, 0, 0, 1, 1)
+        gmsh.model.occ.synchronize()
+        gmsh.write(sys.argv[1])
+        gmsh.finalize()
+    """), str(source)], tmp_path, "cad")
+    seed = tmp_path / "seed"
+    _run([str(SCRIPT.with_name("prepare_curve_checkpoint.py")), str(source), str(seed),
+          "--size-mm", ".35", "--seconds", "25"], tmp_path, "curves")
+    producer = json.loads((seed / "producer.json").read_text())
+    assert producer["mesh_sha256"] == sha256((seed / "curves.msh").read_bytes()).hexdigest()
+    assert producer["line_elements"] > 0
+    output = tmp_path / "split"
+    _run([str(SCRIPT), str(source), str(seed / "curves.msh"), str(seed / "producer.json"),
+          str(output), "--refine-chord-mm", ".003", "--seconds", "25"], tmp_path, "circle")
+    result = json.loads((output / "report.json").read_text())
+    assert result["refinement"]["added_nodes"] > 0
+    assert result["serialized_reopen_verified"]
+    assert len(result["selected_faces"]) == 2

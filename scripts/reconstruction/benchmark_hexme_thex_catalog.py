@@ -49,6 +49,14 @@ def run_one(source, vtk, work, independent):
                           cad_quads_digest=arithmetic_hash(a['cad_quads']), cad_skin_coordinates=arithmetic_hash(a['points'][np.unique(a['cad_quads'])]),
                           child_sj=arithmetic_hash(a['quality_minimum_scaled_jacobian']))
         if name == 'adaptive':
+            from caelab_prep.reconstruction.hex_cavity_optimization import fixed_corner_sj_bounds
+            fixed = np.zeros(len(a['points']), bool)
+            fixed[a['cad_quads']] = True
+            poor = np.flatnonzero(a['quality_minimum_scaled_jacobian'] < .1)
+            rows[name]['fixed_cad_corner_below_limit'] = sum(
+                int(np.count_nonzero(fixed_corner_sj_bounds(
+                    a['points'], a['hexahedra'][poor[i:i+4096]], fixed) < .1 - 1e-13))
+                for i in range(0, len(poor), 4096))
             if rows['canonical']['child_sj'] != arithmetic_hash(a['baseline_minimum_scaled_jacobian']):
                 raise ValueError('Adaptive baseline differs from an independent canonical product conversion.')
         del recovered, a

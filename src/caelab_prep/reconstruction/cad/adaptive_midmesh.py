@@ -99,6 +99,10 @@ class AdaptiveMidmesh:
             self.triangle_errors[triangle] = max(errors)
         return self.triangle_errors[triangle]
 
+    def split_parameter(self, edge, owner):
+        """Choose the shared split in source coordinates, once per marked edge."""
+        return (self.uv[edge[0]]+self.uv[edge[1]])/2
+
     def _split(self, triangle, mids):
         a, b, c = triangle
         indices = [mids.get(edge) for edge in self.edges(triangle)]
@@ -170,7 +174,7 @@ class AdaptiveMidmesh:
                 progress(record)
             if not bad.any() or iteration == max_rounds:
                 break
-            marked = set()
+            marked = {}
             for triangle, failed in zip(triangles, bad):
                 if not failed:
                     continue
@@ -179,16 +183,17 @@ class AdaptiveMidmesh:
                 # A centre-only error is refined in all directions. Otherwise
                 # split the bad edges and the longest edge to avoid slivers.
                 if failing:
-                    marked.update(failing)
+                    marked.update(dict.fromkeys(failing, triangle))
                     if getattr(self, 'preserve_element_shape', True):
-                        marked.add(max(edges, key=lambda edge: np.linalg.norm(self.xyz[edge[0]]-self.xyz[edge[1]])))
+                        longest = max(edges, key=lambda edge: np.linalg.norm(self.xyz[edge[0]]-self.xyz[edge[1]]))
+                        marked[longest] = triangle
                 else:
-                    marked.update(edges)
+                    marked.update(dict.fromkeys(edges, triangle))
             counts = [sum(edge in marked for edge in self.edges(triangle)) for triangle in triangles]
             if sum(count+1 for count in counts) > max_triangles:
                 record['stop_reason'] = 'element_budget'
                 break
-            mids = {edge: self.vertex((self.uv[edge[0]]+self.uv[edge[1]])/2) for edge in sorted(marked)}
+            mids = {edge: self.vertex(self.split_parameter(edge, marked[edge])) for edge in sorted(marked)}
             triangles = [child for triangle in triangles for child in self._split(triangle, mids)]
         return MidmeshResult(np.array(self.uv), np.array(self.xyz), np.array(triangles, dtype=np.int64),
                              np.array(self.thickness), errors, not bool(bad.any()), history)

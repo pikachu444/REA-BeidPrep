@@ -25,7 +25,7 @@ def test_crease_is_refined_without_smoothing_or_internal_cracks():
     uv = mesh.parameters[edges[counts == 1]]
     assert np.all(np.any(np.all(uv == 0, axis=1) | np.all(uv == 1, axis=1), axis=1))
     uv = mesh.parameters[tri]
-    areas = np.cross(uv[:, 1]-uv[:, 0], uv[:, 2]-uv[:, 0])/2
+    areas = np.linalg.det(uv[:, 1:]-uv[:, :1])/2
     assert np.all(areas > 0) and areas.sum() == pytest.approx(1.)
 
 

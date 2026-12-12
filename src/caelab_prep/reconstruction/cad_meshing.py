@@ -224,6 +224,7 @@ def _worker(folder):
         CadTopology,
         CadSurfacePlan,
         CadSurfaceConverter,
+        generate_native_mesh,
         read_netgen_mesh,
     )
     from caelab_prep.reconstruction.cad_feature_sizing import preserve_trimmed_features
@@ -268,7 +269,7 @@ def _worker(folder):
             from caelab_prep.reconstruction.cad_wall_sizing import apply_wall_sizes
 
             wall_sizing = apply_wall_sizes(topology, request["size"], request["wall_layers"], request["face_sizes"])
-        generated = pending.mesh if pending is not None else topology.geometry.GenerateMesh(**parameters)
+        generated = pending.mesh if pending is not None else generate_native_mesh(topology.geometry, parameters)
     except Exception as exc:
         failure = _triangulation_failure(exc, topology)
         if failure is not None:
@@ -328,6 +329,7 @@ def _worker(folder):
         "edge_count": len(topology.complete.edges),
         "edge_seeds": request.get("edge_seeds", {}),
         "effective_edge_seeds": plan.effective_seeds,
+        "edge_seed_backends": plan.seed_backends,
         "structured_requested": request.get("structured", True),
         "preserved_edge_partitions": {
             str(edge): values.tolist() for edge, values in plan.locked_partitions.items()

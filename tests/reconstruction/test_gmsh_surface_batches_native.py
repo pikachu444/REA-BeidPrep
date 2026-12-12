@@ -99,3 +99,28 @@ def test_periodic_cylinder_actual_partial_resume_and_immutable_export(tmp_path):
     assert exported["session"]["source_sha256"] == sha256(source.read_bytes()).hexdigest()
     assert exported["full_mesh_accepted"] is False
     assert (destination / "surface.msh").stat().st_mode & 0o222 == 0
+
+    fill = SCRIPT.with_name("fill_gmsh_surface.py")
+    volume = tmp_path / "volume"
+    _run([str(fill), str(source), str(destination / "surface.msh"),
+          str(destination / "producer-binding.json"), str(volume), "--seconds", "25"], tmp_path, "volume")
+    saved = json.loads((volume / "report.json").read_text())
+    assert saved["prescribed_surface_unchanged"] and saved["accepted"] is False
+    assert saved["triangles"] == sum(r["elements"] for r in fingerprints["faces"].values())
+    assert saved["checkpoint"]["audit"]["tets"] > 0
+    assert saved["checkpoint"]["sha256"] == sha256((volume / "seed.msh").read_bytes()).hexdigest()
+    assert saved["stage"] == "seed_quality_passed"
+    _run(["-m", "caelab_prep.adapters.joint_tet_worker", str(source), str(tmp_path / "reopened"),
+          "--seed", str(volume / "seed.msh"), "--mixed"], tmp_path, "verify-mixed")
+    reopened = json.loads((tmp_path / "reopened/report.json").read_text())
+    assert reopened["mixed_stage"] == "verified"
+    assert reopened["initial"]["audit"] == saved["checkpoint"]["audit"]
+
+    rejected = tmp_path / "rejected"
+    attempt = subprocess.run([sys.executable, str(fill), str(source), str(mesh), str(record),
+                              str(rejected), "--seconds", "25"], cwd=ROOT, timeout=35,
+                             env=dict(os.environ, PYTHONPATH=str(ROOT / "src")), capture_output=True)
+    assert attempt.returncode != 0
+    error = json.loads((rejected / "report.json").read_text())
+    assert error["stage"] == "failed" and "incomplete surface" in error["error"]
+    assert not (rejected / "seed.msh").exists()

@@ -40,7 +40,7 @@ def expected_from_saved_seed(seed, source, *, record=None):
         if not np.isfinite(volumes).all() or np.any(volumes == 0):
             raise ValueError("The saved seed has a degenerate Tet volume")
         seed_volume = float(np.abs(volumes).sum())
-        prepared = prepare_stream_seed(gmsh.model)
+        prepared = prepare_stream_seed(gmsh.model, source_cad=source)
     finally:
         gmsh.finalize()
     expected = expected_pyramid_free_manifest(prepared.points, prepared.tetrahedra,

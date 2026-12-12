@@ -138,8 +138,10 @@ jobs:
           python -m pytest -q
           tests/reconstruction/test_cad_surface_quality.py
           tests/reconstruction/test_hex_cavity_optimization.py
+          tests/reconstruction/test_tet_hex_adaptive.py
           tests/reconstruction/test_linear_skin_guard.py
           tests/reconstruction/test_tet_seed_smoothing.py
+          tests/reconstruction/test_tet_joint_repair.py
           tests/reconstruction/test_tet_tolerance_repair.py
           tests/reconstruction/test_tet_face_repair.py
           tests/reconstruction/test_tet_edge_ring_repair.py
@@ -324,6 +326,7 @@ jobs:
           tests/reconstruction/test_mesh_generation.py
           tests/reconstruction/native/test_meshing_ui.py
           tests/reconstruction/native/test_quad_cad_projection.py
+          tests/reconstruction/native/test_quad_worker_bindings.py
           tests/reconstruction/test_structured_curved_edges.py
           tests/reconstruction/test_cad_mesh_controls.py
           tests/reconstruction/test_mesh_comparison_report.py
@@ -437,6 +440,8 @@ jobs:
             tests/reconstruction/test_staged_netgen_research.py \
             tests/reconstruction/test_gmsh_surface_batches.py \
             tests/reconstruction/test_gmsh_surface_batches_native.py \
+            tests/industrial/test_tet.py \
+            tests/reconstruction/test_gmsh_joint_repair.py \
             tests/reconstruction/test_repartition_unmeshed_circle.py \
             tests/reconstruction/test_physical_surface_chart.py \
             tests/reconstruction/test_gmsh_curve_order.py \

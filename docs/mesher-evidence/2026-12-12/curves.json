@@ -1,0 +1,454 @@
+[
+  {
+    "source": "oomwoo_brush_housing",
+    "producer": {
+      "source_sha256": "2e04737e08317097ab320457d52d8927a75d379918f1c1375fc7b4d29775e1fd",
+      "mesh_sha256": "e0186d91c6fd600dbde330dd964fdaef0f665072f7ef03d4de3981dccea258dd",
+      "source_policy": "original_geometry",
+      "settings": {
+        "Mesh.MeshSizeMax": 4.0,
+        "Mesh.MeshSizeMin": 0.0,
+        "Mesh.MeshSizeFromCurvature": 12.0,
+        "Mesh.MeshSizeFromPoints": 1.0,
+        "Mesh.MeshSizeExtendFromBoundary": 1.0,
+        "Mesh.Algorithm": 6.0
+      },
+      "gmsh": "4.15.2",
+      "line_elements": 11238,
+      "nodes": 9400,
+      "full_mesh_accepted": false
+    },
+    "steps": [
+      {
+        "input_mesh_sha256": "e0186d91c6fd600dbde330dd964fdaef0f665072f7ef03d4de3981dccea258dd",
+        "stage": "surface_saved",
+        "selected_faces": [
+          1437,
+          1635
+        ],
+        "refinement": {
+          "curve": 4473,
+          "incident_faces": [
+            1437,
+            1635
+          ],
+          "added_nodes": 9,
+          "target_mm": 0.02,
+          "sampled_before_mm": 0.22383324710712,
+          "sampled_after_mm": 0.014064733245635836
+        },
+        "source_normal_observations": [
+          {
+            "face": 1437,
+            "triangles": 97,
+            "minimum_normal_alignment": 0.9934141598750439,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.6935221594910175
+          },
+          {
+            "face": 1635,
+            "triangles": 30,
+            "minimum_normal_alignment": 0.9999999999999998,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.17215611762453945
+          }
+        ],
+        "output_mesh_sha256": "ff205e052989064ebe8c082809d15581bdcb9f162aa8210c9f92c99c62d227c9",
+        "serialized_reopen_verified": true,
+        "full_mesh_accepted": false,
+        "folder": "refined",
+        "peak_rss_kib": 276228,
+        "wall_time": "0:23.18"
+      },
+      {
+        "input_mesh_sha256": "e0186d91c6fd600dbde330dd964fdaef0f665072f7ef03d4de3981dccea258dd",
+        "stage": "surface_saved",
+        "selected_faces": [
+          1437,
+          1635
+        ],
+        "source_normal_observations": [
+          {
+            "face": 1437,
+            "triangles": 58,
+            "minimum_normal_alignment": 0.996617852784577,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.9458888782039471
+          },
+          {
+            "face": 1635,
+            "triangles": 11,
+            "minimum_normal_alignment": 1.0,
+            "deficient_fixed_facets": 1,
+            "minimum_fixed_facet_bound": 0.0771854327833486
+          }
+        ],
+        "output_mesh_sha256": "782fc895e7f203536dd2ab5f17a9267ddb402a0cb8b72891445a12fda8077468",
+        "serialized_reopen_verified": true,
+        "full_mesh_accepted": false,
+        "folder": "control",
+        "peak_rss_kib": 256212,
+        "wall_time": "0:19.59"
+      },
+      {
+        "input_mesh_sha256": "ff205e052989064ebe8c082809d15581bdcb9f162aa8210c9f92c99c62d227c9",
+        "stage": "surface_saved",
+        "selected_faces": [
+          67,
+          1640
+        ],
+        "refinement": {
+          "curve": 246,
+          "incident_faces": [
+            67,
+            1640
+          ],
+          "added_nodes": 3,
+          "target_mm": 0.02,
+          "sampled_before_mm": 0.1893326476568731,
+          "sampled_after_mm": 0.011880016589914314
+        },
+        "source_normal_observations": [
+          {
+            "face": 67,
+            "triangles": 53,
+            "minimum_normal_alignment": 0.9800251616795382,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.6062843750687693
+          },
+          {
+            "face": 1640,
+            "triangles": 9,
+            "minimum_normal_alignment": 0.9999999999999999,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.38820304470206546
+          }
+        ],
+        "output_mesh_sha256": "e38d53c9bbdd0513b780a8ac6fad14e7bb9fb9ed3edba5356347db0fb51d9215",
+        "serialized_reopen_verified": true,
+        "full_mesh_accepted": false,
+        "folder": "second",
+        "peak_rss_kib": 277028,
+        "wall_time": "0:23.45"
+      },
+      {
+        "input_mesh_sha256": "e38d53c9bbdd0513b780a8ac6fad14e7bb9fb9ed3edba5356347db0fb51d9215",
+        "stage": "surface_saved",
+        "selected_faces": [
+          44,
+          1872
+        ],
+        "refinement": {
+          "curve": 176,
+          "incident_faces": [
+            44,
+            1872
+          ],
+          "added_nodes": 3,
+          "target_mm": 0.02,
+          "sampled_before_mm": 0.1840042948422482,
+          "sampled_after_mm": 0.01153414137588382
+        },
+        "source_normal_observations": [
+          {
+            "face": 44,
+            "triangles": 105,
+            "minimum_normal_alignment": 0.9999999999999998,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.3376916239768236
+          },
+          {
+            "face": 1872,
+            "triangles": 25,
+            "minimum_normal_alignment": 0.33309128660638326,
+            "deficient_fixed_facets": 1,
+            "minimum_fixed_facet_bound": 0.05800826919111131
+          }
+        ],
+        "output_mesh_sha256": "a298b03c06a40e2866aff5dfbcbcfdd113545be2673db1af3ca54855075bd5a1",
+        "serialized_reopen_verified": true,
+        "full_mesh_accepted": false,
+        "folder": "third",
+        "peak_rss_kib": 276316,
+        "wall_time": "0:36.77"
+      }
+    ]
+  },
+  {
+    "source": "oomwoo_dust_bin",
+    "producer": {
+      "source_sha256": "560af6f6f59093afd661523c69440d6d23d5fa0b682a6cbd727bbd0a5d3273b5",
+      "mesh_sha256": "266b1c8dcf5e65a42ad77c9e91610a71e284607efb78be7001ab4386b928750d",
+      "source_policy": "original_geometry",
+      "settings": {
+        "Mesh.MeshSizeMax": 3.0,
+        "Mesh.MeshSizeMin": 0.0,
+        "Mesh.MeshSizeFromCurvature": 12.0,
+        "Mesh.MeshSizeFromPoints": 1.0,
+        "Mesh.MeshSizeExtendFromBoundary": 1.0,
+        "Mesh.Algorithm": 6.0
+      },
+      "gmsh": "4.15.2",
+      "line_elements": 164368,
+      "nodes": 163493,
+      "full_mesh_accepted": false
+    },
+    "steps": [
+      {
+        "input_mesh_sha256": "266b1c8dcf5e65a42ad77c9e91610a71e284607efb78be7001ab4386b928750d",
+        "stage": "native_surface_generation",
+        "selected_faces": [
+          42,
+          887
+        ],
+        "refinement": {
+          "curve": 386,
+          "incident_faces": [
+            42,
+            887
+          ],
+          "added_nodes": 9,
+          "target_mm": 0.02,
+          "sampled_before_mm": 0.08518543427735085,
+          "sampled_after_mm": 0.005352691903514644
+        },
+        "full_mesh_accepted": false,
+        "folder": "refined",
+        "peak_rss_kib": 1950060,
+        "wall_time": "2:00.15",
+        "termination": "SIGALRM"
+      },
+      {
+        "input_mesh_sha256": "8d61028cdb66ab61413c571cea8ba7e988e9978cd78b18790bbadffd9424d42c",
+        "stage": "surface_saved",
+        "selected_faces": [
+          42,
+          887
+        ],
+        "refinement": {
+          "curve": 386,
+          "incident_faces": [
+            42,
+            887
+          ],
+          "added_nodes": 9,
+          "target_mm": 0.02,
+          "sampled_before_mm": 0.08518543427735085,
+          "sampled_after_mm": 0.005352691903514644
+        },
+        "source_normal_observations": [
+          {
+            "face": 42,
+            "triangles": 207901,
+            "minimum_normal_alignment": 0.9999999999999998,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.5791886619047166
+          },
+          {
+            "face": 887,
+            "triangles": 47,
+            "minimum_normal_alignment": 0.9923836724402754,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.7603253918816943
+          }
+        ],
+        "output_mesh_sha256": "9e1128a33633bfc2d176b6560b72dd50a1fcfbc658e73cf0c3e23bac34af8dd2",
+        "serialized_reopen_verified": true,
+        "full_mesh_accepted": false,
+        "folder": "bounded/refined",
+        "peak_rss_kib": 406868,
+        "wall_time": "0:28.36"
+      },
+      {
+        "input_mesh_sha256": "8d61028cdb66ab61413c571cea8ba7e988e9978cd78b18790bbadffd9424d42c",
+        "stage": "surface_saved",
+        "selected_faces": [
+          42,
+          887
+        ],
+        "source_normal_observations": [
+          {
+            "face": 42,
+            "triangles": 206852,
+            "minimum_normal_alignment": 0.9999999999999998,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.5791886619047166
+          },
+          {
+            "face": 887,
+            "triangles": 14,
+            "minimum_normal_alignment": 0.9935981794474058,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.905927394576021
+          }
+        ],
+        "output_mesh_sha256": "436bc8bcf2b6e1ce5cb77e2d810ac554c0075aea2a287109b934f8fd3ffda678",
+        "serialized_reopen_verified": true,
+        "full_mesh_accepted": false,
+        "folder": "bounded/control",
+        "peak_rss_kib": 399404,
+        "wall_time": "0:19.40"
+      }
+    ],
+    "bounded": {
+      "source_sha256": "560af6f6f59093afd661523c69440d6d23d5fa0b682a6cbd727bbd0a5d3273b5",
+      "mesh_sha256": "8d61028cdb66ab61413c571cea8ba7e988e9978cd78b18790bbadffd9424d42c",
+      "source_policy": "original_geometry",
+      "settings": {
+        "Mesh.MeshSizeMax": 3.0,
+        "Mesh.MeshSizeMin": 0.3,
+        "Mesh.MeshSizeFromCurvature": 12.0,
+        "Mesh.MeshSizeFromPoints": 1.0,
+        "Mesh.MeshSizeExtendFromBoundary": 1.0,
+        "Mesh.Algorithm": 6.0
+      }
+    }
+  },
+  {
+    "source": "oomwoo_suction_mount",
+    "producer": {
+      "source_sha256": "f51f540e45af5f6b43ae3406458e35f41655bbe968589af633021daf23b59d48",
+      "mesh_sha256": "976c96f67a190e19c1e636f54c0ebfea88c9ebd69b9d06d61cce5ea694cd8b2f",
+      "source_policy": "original_geometry",
+      "settings": {
+        "Mesh.MeshSizeMax": 3.0,
+        "Mesh.MeshSizeMin": 0.0,
+        "Mesh.MeshSizeFromCurvature": 12.0,
+        "Mesh.MeshSizeFromPoints": 1.0,
+        "Mesh.MeshSizeExtendFromBoundary": 1.0,
+        "Mesh.Algorithm": 6.0
+      },
+      "gmsh": "4.15.2",
+      "line_elements": 139011,
+      "nodes": 137283,
+      "full_mesh_accepted": false
+    },
+    "steps": [
+      {
+        "input_mesh_sha256": "976c96f67a190e19c1e636f54c0ebfea88c9ebd69b9d06d61cce5ea694cd8b2f",
+        "stage": "surface_saved",
+        "selected_faces": [
+          792,
+          837
+        ],
+        "refinement": {
+          "curve": 2396,
+          "incident_faces": [
+            792,
+            837
+          ],
+          "added_nodes": 5,
+          "target_mm": 0.02,
+          "sampled_before_mm": 0.1226432390811688,
+          "sampled_after_mm": 0.01665407115972586
+        },
+        "source_normal_observations": [
+          {
+            "face": 792,
+            "triangles": 3791,
+            "minimum_normal_alignment": 0.9999999999999998,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.38445238589222874
+          },
+          {
+            "face": 837,
+            "triangles": 26,
+            "minimum_normal_alignment": 0.9881445491093844,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.6763972677263655
+          }
+        ],
+        "output_mesh_sha256": "47bc3119c09734d1e16b0a952f8fb79beb343d7b273447c18e0b59399fdaa05b",
+        "serialized_reopen_verified": true,
+        "full_mesh_accepted": false,
+        "folder": "refined",
+        "peak_rss_kib": 279924,
+        "wall_time": "0:24.00"
+      },
+      {
+        "input_mesh_sha256": "a7b3d035b8cee864373d966b95069fed0d4ff1ede20114e38c9a1c7c80bfb866",
+        "stage": "surface_saved",
+        "selected_faces": [
+          792,
+          837
+        ],
+        "refinement": {
+          "curve": 2396,
+          "incident_faces": [
+            792,
+            837
+          ],
+          "added_nodes": 5,
+          "target_mm": 0.02,
+          "sampled_before_mm": 0.1226432390811688,
+          "sampled_after_mm": 0.01665407115972586
+        },
+        "source_normal_observations": [
+          {
+            "face": 792,
+            "triangles": 796,
+            "minimum_normal_alignment": 0.9999999999999998,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.22975507999033443
+          },
+          {
+            "face": 837,
+            "triangles": 26,
+            "minimum_normal_alignment": 0.9881445491093844,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.6763972677263655
+          }
+        ],
+        "output_mesh_sha256": "c4c4df06bdf2cbddb966030c6a7ac0f397293f33cb80d4a186e4377806e9752b",
+        "serialized_reopen_verified": true,
+        "full_mesh_accepted": false,
+        "folder": "bounded/refined",
+        "peak_rss_kib": 246640,
+        "wall_time": "0:28.48"
+      },
+      {
+        "input_mesh_sha256": "a7b3d035b8cee864373d966b95069fed0d4ff1ede20114e38c9a1c7c80bfb866",
+        "stage": "surface_saved",
+        "selected_faces": [
+          792,
+          837
+        ],
+        "source_normal_observations": [
+          {
+            "face": 792,
+            "triangles": 647,
+            "minimum_normal_alignment": 0.9999999999999998,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.22975507999033443
+          },
+          {
+            "face": 837,
+            "triangles": 13,
+            "minimum_normal_alignment": 0.9838577302619618,
+            "deficient_fixed_facets": 0,
+            "minimum_fixed_facet_bound": 0.7336802928899793
+          }
+        ],
+        "output_mesh_sha256": "63448426f109ff58567142c2779f1d94c1a61f2d439749fe0a6b242923f4e86c",
+        "serialized_reopen_verified": true,
+        "full_mesh_accepted": false,
+        "folder": "bounded/control",
+        "peak_rss_kib": 235032,
+        "wall_time": "0:16.04"
+      }
+    ],
+    "bounded": {
+      "source_sha256": "f51f540e45af5f6b43ae3406458e35f41655bbe968589af633021daf23b59d48",
+      "mesh_sha256": "a7b3d035b8cee864373d966b95069fed0d4ff1ede20114e38c9a1c7c80bfb866",
+      "source_policy": "original_geometry",
+      "settings": {
+        "Mesh.MeshSizeMax": 3.0,
+        "Mesh.MeshSizeMin": 0.3,
+        "Mesh.MeshSizeFromCurvature": 12.0,
+        "Mesh.MeshSizeFromPoints": 1.0,
+        "Mesh.MeshSizeExtendFromBoundary": 1.0,
+        "Mesh.Algorithm": 6.0
+      }
+    }
+  }
+]

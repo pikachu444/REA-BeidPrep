@@ -91,7 +91,7 @@ class _CadSurfaceProjector:
         return position,tuple(self.orientation*x/length for x in direction)
 
 
-def convert_face_quads(points, triangles, uv, face, boundary, *, target_size, mode):
+def convert_face_quads(points, triangles, uv, face, boundary, *, target_size, mode, adaptive_front=False):
     """Accept quad moves and splits only after exact CAD evaluation."""
     from .native.quad import quad_face,QuadOptions
     points=np.asarray(points,float);triangles=np.asarray(triangles,np.int32)
@@ -118,7 +118,7 @@ def convert_face_quads(points, triangles, uv, face, boundary, *, target_size, mo
     project=_CadSurfaceProjector(face.surf,points,uv,orientation,max(target_size*1e-9,1e-12))
     result=quad_face(points,normals,triangles,fixed,options=QuadOptions(
         use_qmorph=mode=='quad-only',target_size=target_size),node_sizes=node_sizes,
-        surface_project=project)
+        surface_project=project,adaptive_front=adaptive_front)
     if not np.array_equal(result.xyz[:len(points)][fixed.astype(bool)],points[fixed.astype(bool)]):
         raise ValueError('Quad conversion changed a shared CAD boundary node.')
     output=result.xyz

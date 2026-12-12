@@ -1,6 +1,39 @@
 # REA-BeidPrep 개발 인계 · 2026년 12월 7일
 
-## 최신 복구 기준 · 17:56 KST
+## 2026년 12월 12일 · 범용 Mesher P0
+
+현재 우선순위는 독립적인 범용 메시 알고리즘 개선이다. BeidPrep 전체 제품 개발과 구분한다.
+기준은 PR #22 병합본 `66eea0b1`이다. Linux ARM64에서 Python 3.12와 Gmsh 4.15.2로 기존 9개 파일 162개 검사를 통과했다.
+`repair_joint_stars`에 절점 공유 성분 탐색, 네 corner SJ와 SICN의 해석적 미분, CAD 매개변수와 내부점의 공동 최적화를 구현했다.
+핵심 수리·외피 관련 7개 파일 120개 검사를 통과했다. 두 검사 집합은 중복된다.
+9차 보관본의 S9 v8은 이 환경에서 확보하지 못했다. 공개 원본에서 새로 생성한 결과는 별도로 기록한다.
+[실행과 결과](docs/mesher-evidence/2026-12-12/README.md)에 새 CLI와 체크포인트 복구 방법을 기록했다.
+S25는 미달 2→0, M7은 극점 곡선의 원 CAD 검증 후 두 모델 모두 전체 혼합 메시 독립 검사를 통과했다.
+S9 신규 1 mm는 21→16, 4 mm는 10→9로 미달이다. 다음 과제는 고정 외피의 SICN 제약을 해소하는 재분할이다.
+연관 검사 298개 통과, 별도 Netgen 인터프리터 필요 항목 1개 생략이다. ARM64에서 구한 6.2.2602로는 해당 API가 누락돼 실패했고 CI는 6.2.2608을 사용한다.
+
+CAD 수리 커밋 `25e06f3`은 [원격 검사 12개](https://github.com/pikachu444/REA-BeidPrep/actions/runs/48989374135)를 통과했다.
+적응형 THex 제품 경로에 부모별 국소 공동 수리를 연결했다. [원저자 3종 실측과 HexMe 8종 검산](docs/mesher-evidence/2026-12-12/README.md)을 참조한다.
+CAD1은 이전 적응형 미달 26→0, HexMe N13은 7→4다. Qt offscreen을 포함한 관련 52개 검사를 통과했다.
+현재 머신 저장소 밖 `~/mesher-work/recovery/materials.tar.gz`에 실행 자료 152개를 저장하고 전부 다시 읽어 SHA-256을 확인했다.
+압축본 SHA-256은 `b5edd9989e8526d084ec86403a10471110656cd1794d69ec1b97620bf29636e2`이다. 원격에는 코드·지표·단면이 있고 대형 계산 원본은 로컬에만 있다.
+
+기본 Gmsh 생성에서 수리 가능한 품질 미달에 자동 재시도를 연결했다. [실행 명령과 S25 실측](docs/mesher-evidence/2026-12-12/README.md)을 따른다.
+S25는 두 저장 방식, 독립 재열기, Linux Qt 저장본 표시, CalculiX 2.21 선형 인장·전단을 통과했다. Turbo1은 동일 최종 지문에서 경과 시간 102.79→83.50초로 미달 33개가 남았다.
+최종 통합 검사 375개 통과, 별도 Netgen 6.2.2608 필요 항목 2개 생략이다. 앞의 검사와 중복된다.
+추가 실물 52개도 같은 로컬 복구 디렉터리의 `extra.tar.gz`에서 재검산했다. SHA-256은 `dfd13e53d208f4a17d2f2390848131d3190cae69daaef2da2259af8c7e0a4b4b`이다.
+원래 9차 S9 v8과 Mount·Brush·Dust의 중간본은 복원하지 못했다. 새 실험의 통과와 과거 중간본을 혼합하지 않는다.
+
+Brush·Mount·Dust 공개 원 STEP을 다시 확보하고 [1D 생성과 빈 공유 면 공동 분할](docs/research/staged-gmsh-surfaces.md)을 구현했다.
+[동일 면 대조 결과](docs/mesher-evidence/2026-12-12/README.md)에서 Brush 최초 2면의 고정 외피 상한 미달은 1→0이었다. 세 차례 누적 6면에는 1개가 남았다.
+Mount와 Dust도 각 2면을 저장했다. 원 STEP의 부분 표면이며 9차 변경본의 재개나 전체 형상의 합격은 아니다. 관련 90개 검사를 통과했다.
+복구용 `~/mesher-work/recovery/curves.tar.gz`의 68개 파일을 모두 다시 읽었다. SHA-256은 `8f2f7ea17ad9336af01c9e28c2a6e7bc1b17b9526e62f80e26bb7b69574b8e66`이다.
+
+[S9 새 외피 27면/2,964 Tri의 체적 비교](docs/mesher-evidence/2026-12-12/README.md)에서 동일 경계를 보존했다. Delaunay 11→11, HXT 9→9, Frontal 13→10 미달이다.
+고정 외피의 SICN 상한 미달 8개가 남아 전체 합격으로 집계하지 않았다. 관련 95개 검사를 통과했다. 앞선 90개와 중복된다.
+`~/mesher-work/recovery/skin.tar.gz`에 원본·중간본·체적 시험 자료 50개를 저장하고 각각 다시 읽었다. SHA-256은 `59e91dd2b9e093c80aea45fb8fd4d48d3d897ba6970488c0ec6e4a9df20f007c`이다.
+
+## 12월 7일 복구 기준 · 17:56 KST
 
 **PR #21까지 main `48da6c2be9e041f8bf97ff96326d9e0e36e94aa0`에 병합 완료했고 자동 검사12개가 모두 통과했다.** 마지막 영속 저장본은 [9차 원자료](docs/mesher-evidence/2026-12-07/cad-incremental9-storage.json)다. 실행환경 단절 직전 로컬 결과와 이미 외부에 저장한 결과를 구분한 [복구 기록](docs/mesher-evidence/2026-12-07/interruption-recovery-20261207-1756.md)을 먼저 따른다. 복구와 재개는 작업자가 담당하며 사용자에게 새 세션·파일 이동을 요청하지 않는다. 아래17:13 기록은 이전 단계의 내용이다.
 

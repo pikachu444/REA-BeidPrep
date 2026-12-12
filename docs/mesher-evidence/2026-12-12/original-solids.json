@@ -1,0 +1,82 @@
+{
+  "brush": {
+    "source_policy": "original_geometry",
+    "source_sha256": "2e04737e08317097ab320457d52d8927a75d379918f1c1375fc7b4d29775e1fd",
+    "gmsh_version": "4.15.2",
+    "settings": {
+      "Mesh.MeshSizeMax": 4.0,
+      "Mesh.MeshSizeMin": 0,
+      "Mesh.MeshSizeFromCurvature": 0,
+      "Mesh.MeshSizeFromPoints": 0,
+      "Mesh.MinimumCirclePoints": 20,
+      "Mesh.MinimumCurvePoints": 3,
+      "Mesh.MeshSizeExtendFromBoundary": 1,
+      "Mesh.Algorithm": 5,
+      "Mesh.Algorithm3D": 1,
+      "Mesh.Optimize": 1,
+      "Mesh.MaxRetries": 7,
+      "Mesh.SaveAll": 1,
+      "Mesh.SaveParametric": 1,
+      "Mesh.Binary": 1,
+      "Mesh.MshFileVersion": 4.1
+    },
+    "seed": {
+      "path": "seed.msh",
+      "sha256": "4e10b2ffaaffb77fa05c57efadb087c3366f60d47e0df98291c706b9783343f8",
+      "audit": {
+        "tets": 85791,
+        "below": 5187,
+        "below_sj": 5002,
+        "below_sicn": 3785,
+        "min_sj": 5.334345617637525e-06,
+        "min_sicn": 5.0520439424558966e-05,
+        "min_native_sicn": 5.0520439424558966e-05,
+        "volume_error": 0.0007671693814250702,
+        "infeasible_fixed_facets": 1503
+      }
+    },
+    "faces": 1873,
+    "production_approved": false,
+    "quality_deficits": 5187
+  },
+  "dust": {
+    "source_policy": "original_geometry",
+    "source_sha256": "560af6f6f59093afd661523c69440d6d23d5fa0b682a6cbd727bbd0a5d3273b5",
+    "gmsh_version": "4.15.2",
+    "settings": {
+      "Mesh.MeshSizeMax": 3.0,
+      "Mesh.MeshSizeMin": 0,
+      "Mesh.MeshSizeFromCurvature": 0,
+      "Mesh.MeshSizeFromPoints": 0,
+      "Mesh.MinimumCirclePoints": 14,
+      "Mesh.MinimumCurvePoints": 3,
+      "Mesh.MeshSizeExtendFromBoundary": 1,
+      "Mesh.Algorithm": 6,
+      "Mesh.Algorithm3D": 1,
+      "Mesh.Optimize": 1,
+      "Mesh.MaxRetries": 6,
+      "Mesh.SaveAll": 1,
+      "Mesh.SaveParametric": 1,
+      "Mesh.Binary": 1,
+      "Mesh.MshFileVersion": 4.1
+    },
+    "seed": {
+      "path": "seed.msh",
+      "sha256": "f2c3a7a2281ee58fef34630abe7f158729013a066f520ff67ecc7c460dbc3721",
+      "audit": {
+        "tets": 80225,
+        "below": 9339,
+        "below_sj": 8805,
+        "below_sicn": 6352,
+        "min_sj": 2.1084107961075827e-06,
+        "min_sicn": 1.9166741351631087e-05,
+        "min_native_sicn": 1.91667413522945e-05,
+        "volume_error": 0.00020954433731656952,
+        "infeasible_fixed_facets": 2486
+      }
+    },
+    "faces": 890,
+    "production_approved": false,
+    "quality_deficits": 9339
+  }
+}

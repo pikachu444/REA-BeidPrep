@@ -1,0 +1,1172 @@
+{
+  "platform": "aarch64",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "threads": 1,
+  "limit_mib": 3072,
+  "runs": [
+    {
+      "run": "s9/final",
+      "command": "python -m caelab_prep.adapters.joint_tet_worker source.step final --local-size-mm 1",
+      "elapsed_m_ss": "0:05.35",
+      "peak_rss_kib": "156676",
+      "exit": "2",
+      "source": "source.step",
+      "source_sha256": "dc6a767962030199feaa1b006b7ab1fea89628674dc064ca6c784c9fa98271b5",
+      "gmsh": "4.15.2",
+      "stage": "partial",
+      "attempts": [
+        {
+          "method": "joint_proposal",
+          "stats": {
+            "below_before": 21,
+            "trials": 5,
+            "updates": 3,
+            "expired": false,
+            "below_after": 16,
+            "moved_nodes": 18,
+            "moved_boundary_nodes": 16,
+            "seconds": 1.5258698310353793
+          },
+          "measured": {
+            "tets": 15113,
+            "below": 16,
+            "components": [
+              5,
+              5,
+              3,
+              3
+            ],
+            "below_sj": 14,
+            "below_sicn": 16,
+            "min_sj": 2.934904144051566e-08,
+            "min_sicn": 3.817368189692379e-07,
+            "min_native_sicn": 3.817368365543703e-07,
+            "volume_error": 0.0030679365758654598,
+            "infeasible_fixed_facets": 12
+          },
+          "retained": true
+        },
+        {
+          "method": "repair_three_to_two",
+          "stats": {
+            "below_before": 16,
+            "below_after": 16
+          },
+          "measured": {
+            "tets": 15113,
+            "below": 16,
+            "components": [
+              5,
+              5,
+              3,
+              3
+            ],
+            "below_sj": 14,
+            "below_sicn": 16,
+            "min_sj": 2.934904144051566e-08,
+            "min_sicn": 3.817368189692379e-07,
+            "min_native_sicn": 3.817368365543703e-07,
+            "volume_error": 0.0030679365758654598,
+            "infeasible_fixed_facets": 12
+          },
+          "retained": false
+        },
+        {
+          "method": "repair_edge_rings",
+          "stats": {
+            "below_before": 16,
+            "below_after": 16,
+            "seconds": 0.25686500599840656
+          },
+          "measured": {
+            "tets": 15113,
+            "below": 16,
+            "components": [
+              5,
+              5,
+              3,
+              3
+            ],
+            "below_sj": 14,
+            "below_sicn": 16,
+            "min_sj": 2.934904144051566e-08,
+            "min_sicn": 3.817368189692379e-07,
+            "min_native_sicn": 3.817368365543703e-07,
+            "volume_error": 0.0030679365758654598,
+            "infeasible_fixed_facets": 12
+          },
+          "retained": false
+        },
+        {
+          "method": "repair_two_to_three",
+          "stats": {
+            "below_before": 16,
+            "below_after": 16,
+            "seconds": 0.21399820497026667
+          },
+          "measured": {
+            "tets": 15113,
+            "below": 16,
+            "components": [
+              5,
+              5,
+              3,
+              3
+            ],
+            "below_sj": 14,
+            "below_sicn": 16,
+            "min_sj": 2.934904144051566e-08,
+            "min_sicn": 3.817368189692379e-07,
+            "min_native_sicn": 3.817368365543703e-07,
+            "volume_error": 0.0030679365758654598,
+            "infeasible_fixed_facets": 12
+          },
+          "retained": false
+        }
+      ],
+      "accepted": false,
+      "generation": {
+        "MeshSizeMax": 25.17657130801904,
+        "MeshSizeMin": 0.0,
+        "MeshSizeExtendFromBoundary": 0,
+        "MeshSizeFromCurvature": 32,
+        "Algorithm": 6,
+        "Algorithm3D": 1,
+        "Optimize": 1,
+        "OptimizeNetgen": 0,
+        "MaxRetries": 1,
+        "point_fields": 8,
+        "local_size_mm": 1.0,
+        "growth": 0.37
+      },
+      "initial": {
+        "path": "initial.msh",
+        "sha256": "8861bc75e5cc0a8e62058f51e6b2bbf222cc6ad78eab92fadc83b0fc3f016c2c",
+        "audit": {
+          "tets": 15113,
+          "below": 21,
+          "components": [
+            5,
+            5,
+            5,
+            5,
+            1
+          ],
+          "below_sj": 21,
+          "below_sicn": 21,
+          "min_sj": 2.6682732564625706e-08,
+          "min_sicn": 2.707426564862338e-07,
+          "min_native_sicn": 2.7074266828709863e-07,
+          "volume_error": 0.003067936805443372,
+          "infeasible_fixed_facets": 14
+        }
+      },
+      "checkpoint": {
+        "path": "joint_proposal.msh",
+        "sha256": "04a72353038dca875e2c75b53fe4ab122fc63ddbc2b13ede4addcf468ea4c88d",
+        "audit": {
+          "tets": 15113,
+          "below": 16,
+          "components": [
+            5,
+            5,
+            3,
+            3
+          ],
+          "below_sj": 14,
+          "below_sicn": 16,
+          "min_sj": 2.934904144051566e-08,
+          "min_sicn": 3.817368189692379e-07,
+          "min_native_sicn": 3.817368365543703e-07,
+          "volume_error": 0.0030679365758654598,
+          "infeasible_fixed_facets": 12
+        }
+      },
+      "seconds": 4.930261599016376
+    },
+    {
+      "run": "s9/final4",
+      "command": "python -m caelab_prep.adapters.joint_tet_worker source.step final4 --local-size-mm 4",
+      "elapsed_m_ss": "0:08.43",
+      "peak_rss_kib": "152880",
+      "exit": "2",
+      "source": "source.step",
+      "source_sha256": "dc6a767962030199feaa1b006b7ab1fea89628674dc064ca6c784c9fa98271b5",
+      "gmsh": "4.15.2",
+      "stage": "partial",
+      "attempts": [
+        {
+          "method": "joint_proposal",
+          "stats": {
+            "below_before": 10,
+            "trials": 5,
+            "updates": 1,
+            "expired": false,
+            "below_after": 9,
+            "moved_nodes": 4,
+            "moved_boundary_nodes": 4,
+            "seconds": 1.6326936520054005
+          },
+          "measured": {
+            "tets": 13135,
+            "below": 9,
+            "components": [
+              3,
+              2,
+              2,
+              2
+            ],
+            "below_sj": 9,
+            "below_sicn": 9,
+            "min_sj": 1.52134467095318e-08,
+            "min_sicn": 1.1129239004023082e-07,
+            "min_native_sicn": 1.1129239004023082e-07,
+            "volume_error": 0.0030981857788692224,
+            "infeasible_fixed_facets": 8
+          },
+          "retained": true
+        },
+        {
+          "method": "repair_three_to_two",
+          "stats": {
+            "below_before": 9,
+            "below_after": 9
+          },
+          "measured": {
+            "tets": 13135,
+            "below": 9,
+            "components": [
+              3,
+              2,
+              2,
+              2
+            ],
+            "below_sj": 9,
+            "below_sicn": 9,
+            "min_sj": 1.52134467095318e-08,
+            "min_sicn": 1.1129239004023082e-07,
+            "min_native_sicn": 1.1129239004023082e-07,
+            "volume_error": 0.0030981857788692224,
+            "infeasible_fixed_facets": 8
+          },
+          "retained": false
+        },
+        {
+          "method": "repair_edge_rings",
+          "stats": {
+            "below_before": 9,
+            "below_after": 9,
+            "seconds": 0.46363776503130794
+          },
+          "measured": {
+            "tets": 13135,
+            "below": 9,
+            "components": [
+              3,
+              2,
+              2,
+              2
+            ],
+            "below_sj": 9,
+            "below_sicn": 9,
+            "min_sj": 1.52134467095318e-08,
+            "min_sicn": 1.1129239004023082e-07,
+            "min_native_sicn": 1.1129239004023082e-07,
+            "volume_error": 0.0030981857788692224,
+            "infeasible_fixed_facets": 8
+          },
+          "retained": false
+        },
+        {
+          "method": "repair_two_to_three",
+          "stats": {
+            "below_before": 9,
+            "below_after": 9,
+            "seconds": 0.38152102299500257
+          },
+          "measured": {
+            "tets": 13135,
+            "below": 9,
+            "components": [
+              3,
+              2,
+              2,
+              2
+            ],
+            "below_sj": 9,
+            "below_sicn": 9,
+            "min_sj": 1.52134467095318e-08,
+            "min_sicn": 1.1129239004023082e-07,
+            "min_native_sicn": 1.1129239004023082e-07,
+            "volume_error": 0.0030981857788692224,
+            "infeasible_fixed_facets": 8
+          },
+          "retained": false
+        }
+      ],
+      "accepted": false,
+      "generation": {
+        "MeshSizeMax": 25.17657130801904,
+        "MeshSizeMin": 0.0,
+        "MeshSizeExtendFromBoundary": 0,
+        "MeshSizeFromCurvature": 32,
+        "Algorithm": 6,
+        "Algorithm3D": 1,
+        "Optimize": 1,
+        "OptimizeNetgen": 0,
+        "MaxRetries": 1,
+        "point_fields": 8,
+        "local_size_mm": 4.0,
+        "growth": 0.37
+      },
+      "initial": {
+        "path": "initial.msh",
+        "sha256": "26cf82ef80e4921863cd21da5be14fdc8a20e40a88a3aa26035feb83faadae65",
+        "audit": {
+          "tets": 13135,
+          "below": 10,
+          "components": [
+            3,
+            2,
+            2,
+            2,
+            1
+          ],
+          "below_sj": 10,
+          "below_sicn": 10,
+          "min_sj": 1.52134467095318e-08,
+          "min_sicn": 1.1129239004023082e-07,
+          "min_native_sicn": 1.1129239004023082e-07,
+          "volume_error": 0.0030981857788692224,
+          "infeasible_fixed_facets": 8
+        }
+      },
+      "checkpoint": {
+        "path": "joint_proposal.msh",
+        "sha256": "d28373c2bfc8ccd7c5a3c97c2e3ba21b4ea135f22f85e1b778867cbdebb4e582",
+        "audit": {
+          "tets": 13135,
+          "below": 9,
+          "components": [
+            3,
+            2,
+            2,
+            2
+          ],
+          "below_sj": 9,
+          "below_sicn": 9,
+          "min_sj": 1.52134467095318e-08,
+          "min_sicn": 1.1129239004023082e-07,
+          "min_native_sicn": 1.1129239004023082e-07,
+          "volume_error": 0.0030981857788692224,
+          "infeasible_fixed_facets": 8
+        }
+      },
+      "seconds": 7.527118888043333
+    },
+    {
+      "run": "s9/resumed",
+      "command": "python -m caelab_prep.adapters.joint_tet_worker source.step resumed --seed final/joint_proposal.msh --joint-only",
+      "elapsed_m_ss": "0:05.37",
+      "peak_rss_kib": "148224",
+      "exit": "2",
+      "source": "source.step",
+      "source_sha256": "dc6a767962030199feaa1b006b7ab1fea89628674dc064ca6c784c9fa98271b5",
+      "gmsh": "4.15.2",
+      "stage": "partial",
+      "attempts": [
+        {
+          "method": "joint_proposal",
+          "stats": {
+            "below_before": 16,
+            "trials": 4,
+            "updates": 0,
+            "expired": false,
+            "below_after": 16,
+            "moved_nodes": 0,
+            "moved_boundary_nodes": 0,
+            "seconds": 2.803763509960845
+          },
+          "measured": {
+            "tets": 15113,
+            "below": 16,
+            "components": [
+              5,
+              5,
+              3,
+              3
+            ],
+            "below_sj": 14,
+            "below_sicn": 16,
+            "min_sj": 2.934904144051566e-08,
+            "min_sicn": 3.817368189692379e-07,
+            "min_native_sicn": 3.817368365543703e-07,
+            "volume_error": 0.0030679365758654598,
+            "infeasible_fixed_facets": 12
+          },
+          "retained": false
+        }
+      ],
+      "accepted": false,
+      "input_seed_sha256": "04a72353038dca875e2c75b53fe4ab122fc63ddbc2b13ede4addcf468ea4c88d",
+      "initial": {
+        "path": "initial.msh",
+        "sha256": "04a72353038dca875e2c75b53fe4ab122fc63ddbc2b13ede4addcf468ea4c88d",
+        "audit": {
+          "tets": 15113,
+          "below": 16,
+          "components": [
+            5,
+            5,
+            3,
+            3
+          ],
+          "below_sj": 14,
+          "below_sicn": 16,
+          "min_sj": 2.934904144051566e-08,
+          "min_sicn": 3.817368189692379e-07,
+          "min_native_sicn": 3.817368365543703e-07,
+          "volume_error": 0.0030679365758654598,
+          "infeasible_fixed_facets": 12
+        }
+      },
+      "checkpoint": {
+        "path": "initial.msh",
+        "sha256": "04a72353038dca875e2c75b53fe4ab122fc63ddbc2b13ede4addcf468ea4c88d",
+        "audit": {
+          "tets": 15113,
+          "below": 16,
+          "components": [
+            5,
+            5,
+            3,
+            3
+          ],
+          "below_sj": 14,
+          "below_sicn": 16,
+          "min_sj": 2.934904144051566e-08,
+          "min_sicn": 3.817368189692379e-07,
+          "min_native_sicn": 3.817368365543703e-07,
+          "volume_error": 0.0030679365758654598,
+          "infeasible_fixed_facets": 12
+        }
+      },
+      "seconds": 4.576245587028097
+    },
+    {
+      "run": "industrial/i07o_m7/validated",
+      "command": "python -m caelab_prep.adapters.joint_tet_worker source.step validated --mixed",
+      "elapsed_m_ss": "0:30.69",
+      "peak_rss_kib": "202932",
+      "exit": "0",
+      "source": "source.step",
+      "source_sha256": "3abf099030d5d243c7546b859e904a0a68b7aab3a65baea36e8241847c3cc06b",
+      "gmsh": "4.15.2",
+      "stage": "seed_quality_passed",
+      "attempts": [],
+      "accepted": false,
+      "generation": {
+        "policy": "cad_seed",
+        "MeshSizeMax": 6.408008755668915
+      },
+      "initial": {
+        "path": "initial.msh",
+        "sha256": "3490c90ea8c5c40447424e99e67881c689d4e1cb50ef7f5b0d1b56c588301662",
+        "audit": {
+          "tets": 45594,
+          "below": 0,
+          "components": [],
+          "below_sj": 0,
+          "below_sicn": 0,
+          "min_sj": 0.029782239951578908,
+          "min_sicn": 0.10152644391271995,
+          "min_native_sicn": 0.10152644391271995,
+          "volume_error": 0.00632257543672754,
+          "infeasible_fixed_facets": 0
+        }
+      },
+      "checkpoint": {
+        "path": "initial.msh",
+        "sha256": "3490c90ea8c5c40447424e99e67881c689d4e1cb50ef7f5b0d1b56c588301662",
+        "audit": {
+          "tets": 45594,
+          "below": 0,
+          "components": [],
+          "below_sj": 0,
+          "below_sicn": 0,
+          "min_sj": 0.029782239951578908,
+          "min_sicn": 0.10152644391271995,
+          "min_native_sicn": 0.10152644391271995,
+          "volume_error": 0.00632257543672754,
+          "infeasible_fixed_facets": 0
+        }
+      },
+      "seconds": 9.013802480010781,
+      "mixed_stage": "verified",
+      "mixed_audit": "independent/result.json",
+      "independent": {
+        "ok": true,
+        "audit": {
+          "accepted": true,
+          "failed": [],
+          "quality": {
+            "tet4": {
+              "count": 136782,
+              "corner_sj": 0.02978223995157868,
+              "minSJ": 0.9999999999999999,
+              "minSICN": 0.10152644391271985,
+              "minDetJac": 0.000707076558374097,
+              "volume": 12314.432253946074,
+              "accepted": true
+            },
+            "hex8": {
+              "count": 45594,
+              "corner_sj": 0.05181338768255844,
+              "minSJ": 0.9999999999995358,
+              "minSICN": 0.07365651575160115,
+              "minDetJac": 8.838456979676495e-05,
+              "volume": 24628.86450789212,
+              "accepted": true
+            },
+            "wedge6": {
+              "count": 273564,
+              "corner_sj": 0.032204878011730664,
+              "minSJ": 0.9999999999996554,
+              "minSICN": 0.08413659191069864,
+              "minDetJac": 0.0003535382791870307,
+              "volume": 73886.59352367613,
+              "accepted": true
+            }
+          },
+          "topology": {
+            "exterior_3": 51216,
+            "interior_3": 521520,
+            "wedge6_tet4": 270214,
+            "exterior_4": 51216,
+            "interior_4": 521520,
+            "hex8_wedge6": 234164
+          },
+          "cad_faces": 112,
+          "meshed_cad_curves": 280,
+          "cad_vertices": 183,
+          "cad_volume": 110133.56252831385,
+          "relative_volume_error": 0.006322575436724431,
+          "relative_seed_mesh_volume_error": 2.886579864025407e-15,
+          "hex_volume_fraction": 0.22222222222222268,
+          "boundary": {
+            "cad_faces": 112,
+            "meshed_cad_curves": 280,
+            "cad_vertices": 183,
+            "node_classification_checked": 244466,
+            "signed_incidence_unchanged": true,
+            "discrete_shared_curve_junctions": 0,
+            "oriented_skin_unchanged": true,
+            "oriented_curves_unchanged": true,
+            "original_cad_vertices_unchanged": true
+          },
+          "inspection_method": "MSH 4.1 bytes, all native cell chunks, global facets and bound seed reconstruction",
+          "source_binding": {
+            "kind": "msh_source_sha256",
+            "cad_sha256": "3abf099030d5d243c7546b859e904a0a68b7aab3a65baea36e8241847c3cc06b",
+            "seed_sha256": "3490c90ea8c5c40447424e99e67881c689d4e1cb50ef7f5b0d1b56c588301662"
+          }
+        },
+        "solid_tag": 1,
+        "audit_only": true
+      },
+      "mesh_sha256": "2b8adebd488294f1930ed5e6983c96c6883aac13b8f17d991732864006807ba7"
+    },
+    {
+      "run": "industrial/i20o_s25/full",
+      "command": "python -m caelab_prep.adapters.joint_tet_worker source.step full --mixed",
+      "elapsed_m_ss": "0:06.74",
+      "peak_rss_kib": "143356",
+      "exit": "0",
+      "source": "source.step",
+      "source_sha256": "d71f88fb54e4fe4a109e60e91c712e1218b08b10ffd9d52b41797ff2e01c180b",
+      "gmsh": "4.15.2",
+      "stage": "seed_quality_passed",
+      "attempts": [
+        {
+          "method": "joint_proposal",
+          "stats": {
+            "below_before": 2,
+            "trials": 2,
+            "updates": 2,
+            "expired": false,
+            "below_after": 0,
+            "moved_nodes": 4,
+            "moved_boundary_nodes": 2,
+            "seconds": 0.3383591800229624
+          },
+          "measured": {
+            "tets": 7681,
+            "below": 0,
+            "components": [],
+            "below_sj": 0,
+            "below_sicn": 0,
+            "min_sj": 0.028866044508350508,
+            "min_sicn": 0.08044687493411164,
+            "min_native_sicn": 0.08044687493411164,
+            "volume_error": 0.00018466380401749305,
+            "infeasible_fixed_facets": 0
+          },
+          "retained": true
+        }
+      ],
+      "accepted": false,
+      "generation": {
+        "policy": "cad_seed",
+        "MeshSizeMax": 11.190326316542045
+      },
+      "initial": {
+        "path": "initial.msh",
+        "sha256": "fa8733a22705c27b3757de41e2bc3a8705e67e371c99c266b9c914cfcf9babb2",
+        "audit": {
+          "tets": 7681,
+          "below": 2,
+          "components": [
+            1,
+            1
+          ],
+          "below_sj": 2,
+          "below_sicn": 0,
+          "min_sj": 0.02242844554441071,
+          "min_sicn": 0.08044687493411164,
+          "min_native_sicn": 0.08044687493411164,
+          "volume_error": 0.00018579082641534406,
+          "infeasible_fixed_facets": 0
+        }
+      },
+      "checkpoint": {
+        "path": "joint_proposal.msh",
+        "sha256": "97e343e130e8cdb9ea82ebcfc8a1f28b61fd7939db59d13f1727c695dd5d239c",
+        "audit": {
+          "tets": 7681,
+          "below": 0,
+          "components": [],
+          "below_sj": 0,
+          "below_sicn": 0,
+          "min_sj": 0.028866044508350508,
+          "min_sicn": 0.08044687493411164,
+          "min_native_sicn": 0.08044687493411164,
+          "volume_error": 0.00018466380401749305,
+          "infeasible_fixed_facets": 0
+        }
+      },
+      "seconds": 2.0933336750022136,
+      "mixed_stage": "verified",
+      "mixed_audit": "independent/result.json",
+      "independent": {
+        "ok": true,
+        "audit": {
+          "accepted": true,
+          "failed": [],
+          "quality": {
+            "tet4": {
+              "count": 23043,
+              "corner_sj": 0.028866044508349866,
+              "minSJ": 0.9999999999999999,
+              "minSICN": 0.08044687493410282,
+              "minDetJac": 0.09358737908982505,
+              "volume": 46947.40653251304,
+              "accepted": true
+            },
+            "hex8": {
+              "count": 7681,
+              "corner_sj": 0.03264798758028515,
+              "minSJ": 0.9999999999997703,
+              "minSICN": 0.054099122822755315,
+              "minDetJac": 0.011698422386227852,
+              "volume": 93894.81306502598,
+              "accepted": true
+            },
+            "wedge6": {
+              "count": 46086,
+              "corner_sj": 0.028866044508349866,
+              "minSJ": 0.999999999999841,
+              "minSICN": 0.057940949232161476,
+              "minDetJac": 0.046793689544911025,
+              "volume": 281684.43919507705,
+              "accepted": true
+            }
+          },
+          "topology": {
+            "exterior_3": 10056,
+            "interior_3": 87144,
+            "wedge6_tet4": 46286,
+            "exterior_4": 10056,
+            "interior_4": 87144,
+            "hex8_wedge6": 39898
+          },
+          "cad_faces": 32,
+          "meshed_cad_curves": 88,
+          "cad_vertices": 58,
+          "cad_volume": 422448.6478183092,
+          "relative_volume_error": 0.00018466380401438443,
+          "relative_seed_mesh_volume_error": 2.9976021664879227e-15,
+          "hex_volume_fraction": 0.22222222222222265,
+          "boundary": {
+            "cad_faces": 32,
+            "meshed_cad_curves": 88,
+            "cad_vertices": 58,
+            "node_classification_checked": 42350,
+            "signed_incidence_unchanged": true,
+            "discrete_shared_curve_junctions": 0,
+            "oriented_skin_unchanged": true,
+            "oriented_curves_unchanged": true,
+            "original_cad_vertices_unchanged": true
+          },
+          "inspection_method": "MSH 4.1 bytes, all native cell chunks, global facets and bound seed reconstruction",
+          "source_binding": {
+            "kind": "msh_source_sha256",
+            "cad_sha256": "d71f88fb54e4fe4a109e60e91c712e1218b08b10ffd9d52b41797ff2e01c180b",
+            "seed_sha256": "97e343e130e8cdb9ea82ebcfc8a1f28b61fd7939db59d13f1727c695dd5d239c"
+          }
+        },
+        "solid_tag": 1,
+        "audit_only": true
+      },
+      "mesh_sha256": "511b610f8e2b244935124516fb9c4ecce1536e12c4c874c35a9e3fb0bb5241ba"
+    },
+    {
+      "run": "industrial/i26o_gc_turbo_vol1/final",
+      "command": "python -m caelab_prep.adapters.joint_tet_worker source.brep final --seed stock.msh",
+      "elapsed_m_ss": "1:42.79",
+      "peak_rss_kib": "355052",
+      "exit": "2",
+      "source": "source.brep",
+      "source_sha256": "45efd575f37949f6b878bcee61ccb894ceca75575ae1029a39658eb172edfb32",
+      "gmsh": "4.15.2",
+      "stage": "partial",
+      "attempts": [
+        {
+          "method": "joint_proposal",
+          "stats": {
+            "below_before": 48,
+            "trials": 13,
+            "updates": 6,
+            "expired": false,
+            "below_after": 36,
+            "moved_nodes": 25,
+            "moved_boundary_nodes": 17,
+            "seconds": 10.131809679034632
+          },
+          "measured": {
+            "tets": 75654,
+            "below": 36,
+            "components": [
+              13,
+              12,
+              4,
+              3,
+              2,
+              2
+            ],
+            "below_sj": 32,
+            "below_sicn": 12,
+            "min_sj": 0.004156091899042551,
+            "min_sicn": 0.019148407458926583,
+            "min_native_sicn": 0.019148407458938508,
+            "volume_error": 0.004110377444783486,
+            "infeasible_fixed_facets": 5
+          },
+          "retained": true
+        },
+        {
+          "method": "repair_three_to_two",
+          "stats": {
+            "below_before": 36,
+            "below_after": 36
+          },
+          "measured": {
+            "tets": 75654,
+            "below": 36,
+            "components": [
+              13,
+              12,
+              4,
+              3,
+              2,
+              2
+            ],
+            "below_sj": 32,
+            "below_sicn": 12,
+            "min_sj": 0.004156091899042551,
+            "min_sicn": 0.019148407458926583,
+            "min_native_sicn": 0.019148407458938508,
+            "volume_error": 0.004110377444783486,
+            "infeasible_fixed_facets": 5
+          },
+          "retained": false
+        },
+        {
+          "method": "repair_edge_rings",
+          "stats": {
+            "below_before": 36,
+            "below_after": 33,
+            "seconds": 1.3925701890257187
+          },
+          "measured": {
+            "tets": 75655,
+            "below": 33,
+            "components": [
+              13,
+              11,
+              4,
+              3,
+              2
+            ],
+            "below_sj": 29,
+            "below_sicn": 12,
+            "min_sj": 0.004156091899042551,
+            "min_sicn": 0.019148407458926583,
+            "min_native_sicn": 0.019148407458938508,
+            "volume_error": 0.004110377444783486,
+            "infeasible_fixed_facets": 5
+          },
+          "retained": true
+        },
+        {
+          "method": "repair_two_to_three",
+          "stats": {
+            "below_before": 33,
+            "below_after": 33,
+            "seconds": 1.9107149360352196
+          },
+          "measured": {
+            "tets": 75655,
+            "below": 33,
+            "components": [
+              13,
+              11,
+              4,
+              3,
+              2
+            ],
+            "below_sj": 29,
+            "below_sicn": 12,
+            "min_sj": 0.004156091899042551,
+            "min_sicn": 0.019148407458926583,
+            "min_native_sicn": 0.019148407458938508,
+            "volume_error": 0.004110377444783486,
+            "infeasible_fixed_facets": 5
+          },
+          "retained": false
+        }
+      ],
+      "accepted": false,
+      "input_seed_sha256": "ea0e3d38ac502bac8739c2bbfeffa6ea0ceb052ca786b3d90b66fbb210f84164",
+      "initial": {
+        "path": "initial.msh",
+        "sha256": "ddbe3ec03334d4bb7531feddc54fe029b1852d2c7cfd935ce3f7459911f1e2ae",
+        "audit": {
+          "tets": 75654,
+          "below": 48,
+          "components": [
+            13,
+            13,
+            5,
+            4,
+            3,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "below_sj": 44,
+          "below_sicn": 13,
+          "min_sj": 0.004156091899042551,
+          "min_sicn": 0.019148407458926583,
+          "min_native_sicn": 0.019148407458938508,
+          "volume_error": 0.0041107893001373075,
+          "infeasible_fixed_facets": 5
+        }
+      },
+      "checkpoint": {
+        "path": "repair_edge_rings.msh",
+        "sha256": "e4404781ef93c711979f1f03db3a7ec0686de8dbca4af082ef21c13797935f1c",
+        "audit": {
+          "tets": 75655,
+          "below": 33,
+          "components": [
+            13,
+            11,
+            4,
+            3,
+            2
+          ],
+          "below_sj": 29,
+          "below_sicn": 12,
+          "min_sj": 0.004156091899042551,
+          "min_sicn": 0.019148407458926583,
+          "min_native_sicn": 0.019148407458938508,
+          "volume_error": 0.004110377444783486,
+          "infeasible_fixed_facets": 5
+        }
+      },
+      "seconds": 102.25045040500117
+    },
+    {
+      "run": "industrial/i31o_dlr_f6/final",
+      "command": "python -m caelab_prep.adapters.joint_tet_worker source.brep final --seed stock.msh",
+      "elapsed_m_ss": "0:27.35",
+      "peak_rss_kib": "225188",
+      "exit": "2",
+      "source": "source.brep",
+      "source_sha256": "a2ecfefc6b94baf3054cb8dca766e3f6270e103fe92da3c4ddf4a5af8effc371",
+      "gmsh": "4.15.2",
+      "stage": "partial",
+      "attempts": [
+        {
+          "method": "joint_proposal",
+          "stats": {
+            "below_before": 171,
+            "trials": 27,
+            "updates": 10,
+            "expired": false,
+            "below_after": 144,
+            "moved_nodes": 62,
+            "moved_boundary_nodes": 43,
+            "seconds": 7.924843236047309
+          },
+          "measured": {
+            "tets": 25547,
+            "below": 144,
+            "components": [
+              69,
+              13,
+              10,
+              8,
+              6,
+              6,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              3,
+              3,
+              2
+            ],
+            "below_sj": 133,
+            "below_sicn": 123,
+            "min_sj": 0.00019491371240278432,
+            "min_sicn": 0.0005857524538045094,
+            "min_native_sicn": 0.0005857524538046415,
+            "volume_error": 0.00020361340624530655,
+            "infeasible_fixed_facets": 86
+          },
+          "retained": true
+        },
+        {
+          "method": "repair_three_to_two",
+          "stats": {
+            "below_before": 144,
+            "below_after": 144
+          },
+          "measured": {
+            "tets": 25547,
+            "below": 144,
+            "components": [
+              69,
+              13,
+              10,
+              8,
+              6,
+              6,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              3,
+              3,
+              2
+            ],
+            "below_sj": 133,
+            "below_sicn": 123,
+            "min_sj": 0.00019491371240278432,
+            "min_sicn": 0.0005857524538045094,
+            "min_native_sicn": 0.0005857524538046415,
+            "volume_error": 0.00020361340624530655,
+            "infeasible_fixed_facets": 86
+          },
+          "retained": false
+        },
+        {
+          "method": "repair_edge_rings",
+          "stats": {
+            "below_before": 144,
+            "below_after": 143,
+            "seconds": 0.6892090709879994
+          },
+          "measured": {
+            "tets": 25547,
+            "below": 143,
+            "components": [
+              69,
+              13,
+              8,
+              6,
+              6,
+              6,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              3,
+              3,
+              3,
+              2
+            ],
+            "below_sj": 132,
+            "below_sicn": 122,
+            "min_sj": 0.00019491371240278432,
+            "min_sicn": 0.0005857524538045094,
+            "min_native_sicn": 0.0005857524538046415,
+            "volume_error": 0.0002036134062455286,
+            "infeasible_fixed_facets": 86
+          },
+          "retained": true
+        },
+        {
+          "method": "repair_two_to_three",
+          "stats": {
+            "below_before": 143,
+            "below_after": 143,
+            "seconds": 0.42549330898327753
+          },
+          "measured": {
+            "tets": 25547,
+            "below": 143,
+            "components": [
+              69,
+              13,
+              8,
+              6,
+              6,
+              6,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              3,
+              3,
+              3,
+              2
+            ],
+            "below_sj": 132,
+            "below_sicn": 122,
+            "min_sj": 0.00019491371240278432,
+            "min_sicn": 0.0005857524538045094,
+            "min_native_sicn": 0.0005857524538046415,
+            "volume_error": 0.0002036134062455286,
+            "infeasible_fixed_facets": 86
+          },
+          "retained": false
+        }
+      ],
+      "accepted": false,
+      "input_seed_sha256": "85b71828403907bfbb915531badc0c33b986eca4d2a62bad862a21ca47319db1",
+      "initial": {
+        "path": "initial.msh",
+        "sha256": "331fbd0c0bbece9270af3328d25877cbe074da33717662188d0dc99bc7a79e54",
+        "audit": {
+          "tets": 25547,
+          "below": 171,
+          "components": [
+            69,
+            13,
+            10,
+            8,
+            8,
+            8,
+            6,
+            6,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            2,
+            1
+          ],
+          "below_sj": 157,
+          "below_sicn": 134,
+          "min_sj": 0.00019491371240278432,
+          "min_sicn": 0.0005857524538045094,
+          "min_native_sicn": 0.0005857524538046415,
+          "volume_error": 0.00020407545389167225,
+          "infeasible_fixed_facets": 86
+        }
+      },
+      "checkpoint": {
+        "path": "repair_edge_rings.msh",
+        "sha256": "15ab43a07a20e597ebc3b4ce77f38ab6b856941cad173984f0f46f84ffd39212",
+        "audit": {
+          "tets": 25547,
+          "below": 143,
+          "components": [
+            69,
+            13,
+            8,
+            6,
+            6,
+            6,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2
+          ],
+          "below_sj": 132,
+          "below_sicn": 122,
+          "min_sj": 0.00019491371240278432,
+          "min_sicn": 0.0005857524538045094,
+          "min_native_sicn": 0.0005857524538046415,
+          "volume_error": 0.0002036134062455286,
+          "infeasible_fixed_facets": 86
+        }
+      },
+      "seconds": 26.58981879899511
+    },
+    {
+      "run": "industrial/i30o_9858_screw/run1",
+      "command": "python -m caelab_prep.adapters.joint_tet_worker source.step run1 --seed stock.msh --seconds 60",
+      "elapsed_m_ss": "0:00.95",
+      "peak_rss_kib": "116608",
+      "exit": "1",
+      "source": "source.step",
+      "source_sha256": "51696bdb0827d41158ac68ec9ee9c2b0522484078d6d244f7266ff978c28a147",
+      "gmsh": "4.15.2",
+      "stage": "failed",
+      "attempts": [],
+      "accepted": false,
+      "input_seed_sha256": "0bc8bb51844c4318d41ce673dcf3d13d7f5e3a77312cf01d0c59d68497a47e71",
+      "error": "Seed contains a reversed CAD surface triangle",
+      "seconds": 0.5515193979954347
+    }
+  ]
+}

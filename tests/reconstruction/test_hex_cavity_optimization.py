@@ -95,3 +95,54 @@ def test_duplicate_cells_and_inconsistent_shared_winding_are_not_cavities():
     wrong[1] = wrong[1, [0, 3, 2, 1, 4, 7, 6, 5]]
     with pytest.raises(ValueError, match='opposite winding'):
         optimize_hex_cavity(points, wrong)
+
+
+def test_sibling_repair_includes_neighbours_outside_the_parent():
+    from caelab_prep.reconstruction.hex_cavity_optimization import polish_thex_cavities
+
+    points, cells = cube_grid()
+    points[13] = (1.65, 1.1, 1.05)
+    before = _quality(points, cells, None)
+    original = points.copy()
+    allowed = np.arange(len(points)) == 13
+    repaired, measured = polish_thex_cavities(points, cells, before, allowed, .5)
+    assert measured.minimum_scaled_jacobian.min() >= .5
+    assert np.array_equal(repaired[~allowed], original[~allowed])
+    assert np.array_equal(points, original)
+    actual = _quality(repaired, cells, None)
+    for key in actual.__dataclass_fields__:
+        np.testing.assert_array_equal(getattr(measured, key), getattr(actual, key))
+    assert actual.volume.sum() == pytest.approx(before.volume.sum(), rel=1e-12)
+    assert np.all(jacobian_lower_bounds(repaired[cells]) > 0)
+
+
+def test_sibling_repair_respects_interface_locks_and_cancellation():
+    from threading import Event
+    from caelab_prep.reconstruction.hex_cavity_optimization import polish_thex_cavities
+
+    points, cells = cube_grid()
+    points[13] = (1.65, 1.1, 1.05)
+    before = _quality(points, cells, None)
+    locked = np.zeros(len(points), bool)
+    same, quality = polish_thex_cavities(points, cells, before, locked, .5)
+    assert same is points and quality is before
+    cancel = Event()
+    cancel.set()
+    with pytest.raises(InterruptedError):
+        polish_thex_cavities(points, cells, before, ~locked, .5, cancel)
+
+
+def test_fixed_corner_bound_distinguishes_locked_edges_and_complete_corner():
+    from caelab_prep.reconstruction.hex_cavity_optimization import fixed_corner_sj_bounds
+
+    points, cells = cube_grid()
+    points[3] = [1., .05, 0.]
+    points[9] = [0., 1., 1.]
+    mask = np.zeros(len(points), bool)
+    mask[[0, 1, 3]] = True
+    angle = .05 / np.sqrt(1.0025)
+    assert fixed_corner_sj_bounds(points, cells[:1], mask)[0] == pytest.approx(angle)
+    mask[9] = True
+    assert fixed_corner_sj_bounds(points, cells[:1], mask)[0] == pytest.approx(angle / np.sqrt(2))
+    mask[0] = False
+    assert fixed_corner_sj_bounds(points, cells[:1], mask)[0] == 1.

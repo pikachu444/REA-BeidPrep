@@ -180,6 +180,15 @@ its different contract through this argument; it is never chosen silently.
     return result
 
 
+def native_edge_index(mesh, segment):
+    """Return the CAD edge index from modern descriptors or legacy segments."""
+    owner = mesh.EdgeDescriptor(segment.index) if hasattr(mesh, "EdgeDescriptor") else segment
+    index = int(owner.edgenr) - 1
+    if index < 0:
+        raise ValueError("Native segment has no CAD edge number.")
+    return index
+
+
 def native_interval_minima(mesh, edge_map, lengths):
     """Keep native 1D resolution when coordinating uniform mapped partitions.
 
@@ -195,7 +204,7 @@ def native_interval_minima(mesh, edge_map, lengths):
     points = np.asarray([tuple(point.p) for point in mesh.Points()], dtype=float)
     segments = defaultdict(set)
     for segment in mesh.Elements1D():
-        edge = edge_map[int(mesh.EdgeDescriptor(segment.index).edgenr) - 1]
+        edge = edge_map[native_edge_index(mesh, segment)]
         if edge in lengths:
             # Adjacent face owners can repeat a physical segment. Different CAD
             # edges sharing endpoints must still retain separate identities.

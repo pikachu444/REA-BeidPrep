@@ -19,16 +19,20 @@ class FitBudgetReached(TimeoutError):
 
 
 def compatible_mesh_input(path, current, module_sources):
-    # The two recorded releases used the complete CLI function, including
+    # The recorded releases used the complete CLI function, including
     # its reporting code, in their digest. Their sampling and subdivision
     # rules for the original projector have been retained.
-    if current['points'].get('span_boundaries') or hashlib.sha256(module_sources.encode()).hexdigest() != (
-            '614f8dd9a2f4b2fbf1929846ff6a927f308e6b4b45102ce0fcdfb1d3bd0a7d68'):
+    if current['options'].get('support_splits') or hashlib.sha256(module_sources.encode()).hexdigest() != (
+            '7b2a5fb0c053238df00844e121c533f754c4db5687b15534356066824f3b9609'):
         return current
     with np.load(path, allow_pickle=False) as stored:
         old = json.loads(str(stored['fingerprint']))
     algorithm = old.get('algorithm')
     options = dict(current['options'])
+    if algorithm == '479dfa8d25959cb74e20d6a1a0bcbb85c7432f8795d43b7c9427ea0d805cdef8':
+        return dict(current, algorithm=algorithm)
+    if current['points'].get('span_boundaries'):
+        return current
     if algorithm == '85b7d184eb25c4fc48256acf09936d888a2fd3c78d120ecf4f6a87c7a7b9282b' and not options['seed_rows']:
         del options['seed_rows']
     elif algorithm != '19596f4fa69e0c13d75e1d94968001855411b1df8628394b28345392f439c3c8':
@@ -54,6 +58,10 @@ def run(args):
         raise ValueError('The fit budget must be positive and shorter than the overall timeout')
     if args.span_boundaries and not args.parametric_boundaries:
         raise ValueError('The span search requires original surface pcurve boundaries')
+    if args.surface_guard and not args.span_boundaries:
+        raise ValueError('The surface guard requires the pcurve span search')
+    if args.support_splits and not (args.cubic_patches and args.parametric_boundaries):
+        raise ValueError('Support splits require cubic patches and parametric boundaries')
     folder = Path(args.output)
     folder.mkdir(parents=True, exist_ok=False)
     def save(name, value):
@@ -90,6 +98,9 @@ def run(args):
     if args.span_boundaries:
         from caelab_prep.reconstruction.cad.span_boundary_distance import SpanBoundaryFaceDistance
         distance_type = SpanBoundaryFaceDistance
+    if args.surface_guard:
+        from caelab_prep.reconstruction.cad.guarded_surface_distance import GuardedSurfaceDistance
+        distance_type = GuardedSurfaceDistance
     if args.parametric_boundaries:
         oracle.solver.projectors = tuple(distance_type(group) for group in groups)
     fingerprint = dict(source_sha256=hashlib.sha256(Path(args.source).read_bytes()).hexdigest(),
@@ -107,6 +118,9 @@ def run(args):
     if args.span_boundaries:
         point_modules += ('span_boundary_distance',)
         fingerprint['span_boundaries'] = True
+    if args.surface_guard:
+        point_modules += ('guarded_surface_distance',)
+        fingerprint['surface_guard'] = True
     fingerprint.update(schema=2,
         dependencies={name: hashlib.sha256(inspect.getsource(import_module(
             'caelab_prep.reconstruction.cad.'+name)).encode()).hexdigest() for name in point_modules},
@@ -139,13 +153,19 @@ def run(args):
         point_function = transition.point
     if args.cubic_patches:
         from caelab_prep.reconstruction.cad.adaptive_medial_patches import CubicMedialPatches, monomials
-        mesher = CubicMedialPatches(point_function, oracle.error, tolerance=args.tolerance*.75,
-                                   boundary_tolerance=args.tolerance*.75, check=check)
+        kind, kwargs = CubicMedialPatches, {}
+        if args.support_splits:
+            from caelab_prep.reconstruction.cad.support_aligned_patches import SupportAlignedPatches
+            kind, kwargs = SupportAlignedPatches, dict(projectors=oracle.solver.projectors)
+        mesher = kind(point_function, oracle.error, tolerance=args.tolerance*.75,
+                      boundary_tolerance=args.tolerance*.75, check=check, **kwargs)
     else:
         mesher = AdaptiveMidmesh(point_function, oracle.error, tolerance=args.tolerance*.75, check=check)
     from caelab_prep.reconstruction.cad.adaptive_mesh_checkpoint import AdaptiveMeshCheckpoint
     modules = ('adaptive_midmesh', 'adaptive_medial_patches', 'adaptive_mesh_checkpoint',
                'medial_transition_chart', 'medial_feature_seeds', 'interior_ball_classifier')
+    if args.support_splits:
+        modules += ('support_aligned_patches',)
     module_sources = ''.join(inspect.getsource(import_module(
         'caelab_prep.reconstruction.cad.'+name)) for name in modules)
     mesh_fingerprint = dict(points=fingerprint,
@@ -153,6 +173,8 @@ def run(args):
                    'transition_face', 'feature_seeds', 'cached_containment')},
         algorithm=hashlib.sha256((inspect.getsource(run)+'\n'+module_sources).encode()).hexdigest())
     mesh_fingerprint['options']['seed_rows'] = seed_rows
+    if args.support_splits:
+        mesh_fingerprint['options']['support_splits'] = True
     if args.resume_mesh:
         path = Path(args.resume_mesh)/'mesh-state.npz'
         auxiliary = AdaptiveMeshCheckpoint.restore(mesher, path, compatible_mesh_input(path, mesh_fingerprint, module_sources))
@@ -224,7 +246,7 @@ def run(args):
         report['fit_error'] = fit_error
     tris = result.triangles
     uv = result.parameters[tris]
-    uv_area = np.cross(uv[:, 1]-uv[:, 0], uv[:, 2]-uv[:, 0])/2
+    uv_area = np.linalg.det(uv[:, 1:]-uv[:, :1])/2
     edges = np.sort(np.concatenate((tris[:, :2], tris[:, 1:], tris[:, (2, 0)])), axis=1)
     unique, counts = np.unique(edges, axis=0, return_counts=True)
     boundary = unique[counts == 1]
@@ -370,11 +392,15 @@ if __name__ == '__main__':
     parser.add_argument('--timeout', type=float, default=1800.)
     parser.add_argument('--audit-grid', type=int, default=31)
     parser.add_argument('--cubic-patches', action='store_true')
+    parser.add_argument('--support-splits', action='store_true',
+                        help='Split failed cubic edges near a change of nearest wall face on either side')
     parser.add_argument('--cached-distances', action='store_true')
     parser.add_argument('--cached-containment', action='store_true')
     parser.add_argument('--parametric-boundaries', action='store_true')
     parser.add_argument('--span-boundaries', action='store_true',
                         help='Search curve continuity spans when a nonlinear pcurve returned no stationary point')
+    parser.add_argument('--surface-guard', action='store_true',
+                        help='Check for missing interior minima between the native surface extrema')
     parser.add_argument('--resume-points')
     parser.add_argument('--resume-mesh', help='Folder containing a compatible mesh-state.npz')
     parser.add_argument('--transition-face', type=int)
