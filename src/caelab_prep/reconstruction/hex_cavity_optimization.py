@@ -238,3 +238,124 @@ def optimize_hex_cavity(points, hexahedra, *, minimum_sj=.025,
     moved.flags.writeable = False
     publish('accepted' if accepted else 'not_repaired', accepted=accepted, moved_nodes=len(moved))
     return HexCavityRepair(output, moved, accepted, stats)
+
+
+def fixed_corner_sj_bounds(points, cells, fixed):
+    """Upper bound on minimum corner SJ for the specified immovable nodes.
+
+    Two fixed unit edges constrain the scalar triple product by the norm
+    of their cross product. Three give its exact magnitude. This does not
+    bound a remesh that changes connectivity or moves the locked nodes.
+    """
+    from .tet_hex import _SIGNS
+
+    bounds = np.ones(len(cells))
+    for i, sign in enumerate(_SIGNS):
+        adjacent = np.flatnonzero(np.count_nonzero(_SIGNS != sign, axis=1) == 1)
+        edges = cells[:, adjacent]
+        locked = fixed[edges]
+        use = fixed[cells[:, i]] & (locked.sum(axis=1) >= 2)
+        if not np.any(use):
+            continue
+        vectors = points[edges[use]] - points[cells[use, i], None]
+        vectors /= np.linalg.norm(vectors, axis=2, keepdims=True)
+        normal = np.cross(vectors, np.roll(vectors, -1, axis=1))
+        pairs = locked[use] & np.roll(locked[use], -1, axis=1)
+        pair_bound = np.where(pairs, np.linalg.norm(normal, axis=2), 1.).min(axis=1)
+        triple = np.abs(np.einsum('ij,ij->i', normal[:, 0], vectors[:, 2]))
+        bound = np.where(locked[use].all(axis=1), triple, pair_bound)
+        bounds[use] = np.minimum(bounds[use], bound)
+    return bounds
+
+
+def polish_thex_cavities(points, cells, quality, eligible, floor, cancel=None):
+    """Jointly repair sibling Hex8 cells and every incident neighbour.
+
+    THex stores the four children of each Tet consecutively. The caller
+    authorizes only interior edge and face nodes, excluding tagged interfaces.
+    Keep all other coordinates, even nodes internal to the extracted cavity.
+    """
+    from .tet_hex import Hex8SubdivisionQuality, _readonly
+
+    check_cancelled(cancel)
+    worst = quality.minimum_scaled_jacobian.reshape(-1, 4).min(axis=1)
+    parents = np.flatnonzero(worst < floor)
+    if not len(parents):
+        return points, quality
+
+    from importlib.util import find_spec
+    if find_spec('scipy') is None:
+        return points, quality  # Keep the NumPy-only conversion available.
+
+    deadline = time.monotonic() + 10.
+    ordered = parents[np.argsort(worst[parents], kind='stable')]
+    fixed = ~eligible
+    selected = []
+    for start in range(0, len(ordered), 256):
+        check_cancelled(cancel)
+        batch = ordered[start:start+256]
+        group = cells.reshape(-1, 4, 8)[batch].reshape(-1, 8)
+        bound = fixed_corner_sj_bounds(points, group, fixed).reshape(-1, 4).min(axis=1)
+        selected.extend(batch[bound >= floor - 1e-13])
+        if len(selected) >= 64 or time.monotonic() >= deadline:
+            break
+    if not selected:
+        return points, quality
+    parents = np.array(selected[:64])
+    siblings = cells.reshape(-1, 32)[parents]
+    requested = np.unique(siblings[eligible[siblings]])
+    if not len(requested):
+        return points, quality
+
+    # Store only incidences of requested nodes. Never truncate a star to
+    # meet the cavity budget, even for very high valence interior edges.
+    rings = {node: [] for node in requested}
+    mask = np.zeros(len(points), bool)
+    mask[requested] = True
+    for start in range(0, len(cells), 8192):
+        check_cancelled(cancel)
+        if time.monotonic() >= deadline:
+            return points, quality
+        block = cells[start:start+8192]
+        rows, slots = np.nonzero(mask[block])
+        for node, row in zip(block[rows, slots], rows):
+            if len(rings[node]) <= 512:
+                rings[node].append(start + row)
+
+    working, values = points, None
+    for parent, family in zip(parents, siblings):
+        check_cancelled(cancel)
+        seconds = deadline - time.monotonic()
+        if seconds <= 0:
+            break
+        scores = values['minimum_scaled_jacobian'] if values else quality.minimum_scaled_jacobian
+        if scores[4*parent:4*parent+4].min() >= floor:
+            continue
+        variables = np.unique(family[eligible[family]])
+        if not len(variables):
+            continue
+        rows = np.unique(np.concatenate([rings[v] for v in variables]))
+        if len(rows) > 512:
+            continue
+        nodes, local = np.unique(cells[rows].ravel(), return_inverse=True)
+        patch = local.reshape(-1, 8)
+        locked = np.flatnonzero(~np.isin(nodes, variables))
+        try:
+            result = optimize_hex_cavity(working[nodes], patch, minimum_sj=floor,
+                                         additional_locked_nodes=locked, method='lbfgs',
+                                         max_seconds=seconds, cancel=cancel)
+        except (ValueError, FloatingPointError):
+            # An unusable local proposal must not discard the global first pass.
+            continue
+        if not result.accepted:
+            continue
+        checked = _quality(result.points, patch, cancel)
+        if values is None:
+            working = points.copy()
+            values = {k: getattr(quality, k).copy() for k in Hex8SubdivisionQuality.__dataclass_fields__}
+        working[nodes] = result.points
+        for key, data in values.items():
+            data[rows] = getattr(checked, key)
+    if values is None:
+        return points, quality
+    return _readonly(working), Hex8SubdivisionQuality(**{k: _readonly(v) for k, v in values.items()})

@@ -1,0 +1,15 @@
+{
+  "author_sha256": "93a86c2ddb5c115072365169d948681280accf05f7be675ff8efa1d3a2b64e74",
+  "author": {
+    "nodes": 5060,
+    "hex8": 3712,
+    "min_sj": 0.34429180000699855,
+    "p01_sj": 0.5303931419478484,
+    "median_sj": 0.9522009455082127,
+    "below_01": 0,
+    "nonpositive_corners_cells": 0,
+    "uncertified_bernstein": 0,
+    "volume": 4616.63649842304,
+    "min_gauss_det": 0.02057144821879284
+  }
+}

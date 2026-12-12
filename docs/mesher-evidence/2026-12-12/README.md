@@ -33,3 +33,64 @@ python -m caelab_prep.adapters.joint_tet_worker source.step retry --seed local-r
 [Klingner와 Shewchuk의 국소 최적화·연결 변경 연구](https://people.eecs.berkeley.edu/~jrs/papers/aggress.pdf)와 [Gmsh API](https://gmsh.info/doc/texinfo/gmsh.html)를 참고했다. 절점 공유 성분과 주변 Tet를 함께 고려하고 곡선 매개변수, 면 UV, 내부 좌표를 함께 최적화한다. 원 CAD 꼭짓점을 고정하고 외피 선형 근사는 바뀔 수 있다. 네 코너 SJ ≥ 0.025와 자체 계산·Gmsh SICN 모두 ≥ 0.08, CAD 체적 오차 ≤ 3%를 유지한다. 새 미달 Tet가 생기면 변경을 폐기한다. 파일 재열기에서 좌표·매개변수·유향 접속·품질 지표가 달라지면 저장을 거절한다.
 
 종료값 2와 `partial`은 미달, 0과 `seed_quality_passed`는 Tet 단계 통과다. Tet 보고서의 `accepted`는 항상 false다. `--mixed`를 지정한 경우만 제품 분할·저장과 별도 프로세스의 독립 재열기를 실행한다. `mixed_stage=verified`와 `independent/result.json`의 실제 승인 여부를 확인한다. 저장 완료 후 검사 중 중단은 [기존 검사 재개 절차](../../pyramid-free-audit-resume.md)를 따른다.
+
+## 순수 Hex8 · 같은 Tet 입력에서 원저자 실행과 비교
+
+[MarchingHex 기술 보고서](https://inria.hal.science/hal-04913435v1)와 [고정한 원저자 구현](https://github.com/fprotais/marchinghex/tree/3cb2f3f82bfc15510bf6441604fe9e08c96c978d)을 대조했다. 원저자 C++ 코드로 격자와 Hex를 생성한 뒤 동일한 Medit Tet 입력에서 저장소의 THex를 실행했다. 격자에서 경계를 근사하는 방법과 기존 선형 외피를 분할하는 방법은 요소 수, 경계 자유도, 계산 범위가 다르다. 외부 코드는 설치·배포 대상에 포함하지 않았다.
+
+|입력|원저자 Hex 수 / 최저 corner SJ|THex 수|SJ 0.1 미달 수, 기본 → 기존 적응형 → 공동 수리|수리 후 최저 corner·Gauss SJ|원저자 격자 제외 시간 / 최대 RSS|
+|---|---:|---:|---:|---:|---:|
+|[CAD0](CAD0.json) · [단면](CAD0.png)|6,808 / 0.165854|3,448|0 → 0 → 0|0.121059|3.53초 / 34,528 KiB|
+|[CAD1](CAD1.json) · [단면](CAD1.png)|39,808 / 0.162825|165,048|1,209 → 26 → 0|0.100098|87.25초 / 225,016 KiB|
+|[CAD2](CAD2.json) · [단면](CAD2.png)|24,144 / 0.159440|91,384|2 → 0 → 0|0.106786|43.27초 / 141,656 KiB|
+
+원저자 출력 세 건의 corner SJ 미달은 0개다. 원저자 프로그램의 표본 Hausdorff 거리/대각선 비율은 순서대로 3.5172%, 1.158%, 1.71143%였다. 원 Tet 합산 체적과의 차이는 각각 0.30675%, 0.01350%, 0.29617%다. 양의 Bernstein 하한으로 인증하지 못한 Hex는 각각 0개, 3개, 7개다. 하한만으로 반전 여부를 단정할 수 없다. 공동 수리 후 THex는 세 입력 모두 미인증 0개, Tet 대비 체적 상대 오차 4e-16 이하였다. 이 비교는 기하 검사에 한정한다.
+
+CAD1에서 개별 Hex의 공유 절점만 다루면 미달이 12개 남았다. 부모 Tet별 네 자식의 공유 절점과 해당 절점을 쓰는 모든 이웃을 함께 모아 9개 구역에서 기준을 충족했다. 추가 최적화만 0.415초가 걸렸다. 후보당 512개 Hex와 부모 64개, 추가 탐색 10초를 한도로 둔다. 큰 구역은 일부만 잘라서 적용하지 않는다. 두 고정 단위 모서리의 외적 크기와 세 고정 모서리의 스칼라 삼중곱으로 SJ 상한을 계산해 불가능한 구역을 거른다. 이동은 CAD 태그가 없는 내부 모서리·면 절점에 한정한다. 각 구역의 모든 요소가 요청한 하한, 양의 Bernstein 하한, 상대 체적 오차 1e-10 이내를 충족해야 채택한다.
+
+제품의 적응형 Tet4 → Hex8 변환에 연결했다. SciPy가 없으면 기존 NumPy 단계까지 실행한다. 재열기와 기존 저장 형식은 유지한다. 새 GUI 조작이나 대형 솔버 실증은 이 측정에 포함되지 않는다.
+
+![CAD1 동일 평면의 원저자·기본·수리 후 결과](CAD1.png)
+
+위는 전체 단면, 아래는 기본 THex 최저 SJ 요소 중심 주변 확대다. 선형 Hex 모서리와 평면의 교점을 연결한 그림이므로 휜 면의 절단 곡선은 직선으로 근사한다. 색은 교차 요소의 최소 corner SJ, 제목의 미달 개수는 전체 메시 기준이다.
+
+원저자 저장소에서 하위 모듈까지 받은 뒤 Release로 빌드하고 예제마다 새 디렉터리에서 다음과 같이 실행했다. MH는 외부 원저자 checkout, REPO는 이 저장소의 절대 경로다. CAD0은 scale 2, CAD1과 CAD2는 1을 사용했다.
+
+```sh
+cmake -S "$MH" -B "$MH/build" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$MH/build" --target gridgenerator marchinghex_hexmeshing -j1
+"$MH/build/gridgenerator" "$MH/meshes/CAD1.mesh" grid.mesh 1
+"$MH/build/marchinghex_hexmeshing" grid.mesh "$MH/meshes/CAD1.mesh" hex.mesh
+PYTHONPATH="$REPO/src" python "$REPO/scripts/research/compare_hex_outputs.py" hex.mesh CAD1.json --domain "$MH/meshes/CAD1.mesh" --section CAD1.png
+```
+
+## HexDom 품질 단계의 재현 차이
+
+[CMU HexDom의 원저자 예제](https://github.com/CMU-CBML/HexDom/tree/9f76c4d7ba74c7d4ef714396166a972b61d3dc1d/6-QUALITY/example)를 검사했다. [rockerarm](rockerarm.json)의 제공된 개선본은 3,840 Hex에 최저 corner SJ 0.301346이다. Linux ARM64에서 원저자 6-QUALITY를 빌드하고 제공된 code.txt의 세 명령을 순서대로 실행했다. 입력 디렉터리에 sharp.txt와 같은 파일로 연결되는 역슬래시 접두 파일명을 두어 Windows식 경로를 맞췄다. 재실행은 3회 모두 종료값 0이었지만 같은 연결의 최종 VTK에서 최저 SJ −0.036560, 미달 33개, 비양수 2개를 확인해 기각했다. 원저자 로그도 비양수 2개를 보고했다. 제공본 대비 절점별 최대 변위는 모델 단위 0.026435였다. 불일치의 원인은 확인하지 못했다. [mountwithhole](mountwithhole.json)은 제공 개선본만 측정해 3,712 Hex, 최저 SJ 0.344292였다. 전체 polycube 생성은 실행하지 않았다.
+
+```sh
+g++ -O2 -std=c++17 -include filesystem -I/usr/include/eigen3 -fopenmp src/cpp/*.cpp -o quality
+# 다음 명령들은 rockerarm 예제 디렉터리에서 실행한다.
+ln -s sharp.txt '\sharp.txt'
+../../quality -I rockerarm.vtk --method 0 --number 1 --sharp 2
+../../quality -I rockerarm_lap.vtk --method 2 --parameter 0.1 --number 150 --sharp 2
+../../quality -I rockerarm_lap_smooth.vtk --method 2 --parameter 0.1 --number 23 --sharp 2
+PYTHONPATH="$REPO/src" python "$REPO/scripts/research/compare_hex_outputs.py" rockerarm_improve.vtk replay.json --replay rockerarm_lap_smooth_smooth.vtk
+```
+
+## 공식 HexMe uniform 입력 8종의 제품 경로 재검산
+
+[공식 VTK와 CAD 지문, 전체 측정값](hexme.json)은 [12월 2일 동일 입력 기록](../2026-12-02/independent-hexme/thex-catalog-benchmark.json)과 구분한다. 과거 미달 6종과 통과 2종을 골랐다. 각 입력을 SHA-256으로 확인하고 `scripts/reconstruction/benchmark_hexme_thex_catalog.py`의 `--independent`로 기본·적응형을 저장하고 다시 열었다. 별도 VTK 9.7.2 계산으로 전체 요소의 8개 코너·8개 Gauss 지점, 외피, 태그와 체적을 검사했다. 양쪽 변환의 연결, 부품, CAD 사각형·좌표·태그 지문이 일치했다.
+
+|입력|Hex 수|기본 미달|이전 적응형 미달|현재 미달|그중 CAD 고정 절점만으로 상한 미달 확인|
+|---|---:|---:|---:|---:|---:|
+|M9|152,636|25|1|1|1|
+|S5|248,920|199|142|142|40|
+|S22|349,756|30|24|24|12|
+|S24|175,492|116|99|99|51|
+|N03|39,120|24|6|6|4|
+|N06|1,600|0|0|0|0|
+|N13|6,104|20|7|4|4|
+|S06|3,600|5|0|0|0|
+
+검산 완료 8건 중 품질 합격 2건이다. 고정 모서리가 한계인 경우 현재 선형 CAD 사각형과 연결을 모두 유지한 내부 절점 수리로는 해결할 수 없다. CAD를 재분할하는 별도 생성 과제와 구분한다. 이전 성공 2종을 유지했고 전체 63종 성공 수를 변경하지 않았다. Linux ARM64에서 네이티브 라이브러리 빌드 후 Qt offscreen, 변환·재열기·RAD 내보내기·선형 탄성 패치 등 관련 52개 검사를 통과했다.

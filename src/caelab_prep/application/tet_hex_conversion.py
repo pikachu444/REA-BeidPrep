@@ -334,6 +334,7 @@ def _nonregressing(before, after, floor):
 def _convert_arrays(source, exterior, floor, adaptive):
     from ..reconstruction.tet_hex_optimization import child_volume_fractions, improve_cell_centers, improve_control_points
     from ..reconstruction.tet_hex_relaxation import relax_shared_nodes
+    from ..reconstruction.hex_cavity_optimization import polish_thex_cavities
 
     def subdivide(controls, adjust_centers=False):
         result = kernel.subdivide_tet4(controls, source.tetrahedra, part_ids=source.body_ids,
@@ -348,7 +349,13 @@ def _convert_arrays(source, exterior, floor, adaptive):
             eligible = np.zeros(len(arrays['points']), bool)
             eligible[len(controls):len(arrays['points'])-len(source.tetrahedra)] = True
             eligible[_tagged_cad_arrays(source, arrays)['cad_quads'].ravel()] = False
-            arrays['points'], quality, arrays[_RELAXED] = relax_shared_nodes(arrays['points'], result.hexahedra, quality, eligible, floor)
+            nominal = arrays['points']
+            relaxed, quality, moved = relax_shared_nodes(nominal, result.hexahedra, quality, eligible, floor, current_cancellation())
+            arrays['points'], quality = polish_thex_cavities(
+                relaxed, result.hexahedra, quality, eligible, floor, current_cancellation())
+            if arrays['points'] is not relaxed:
+                moved = np.flatnonzero(np.any(arrays['points'] != nominal, axis=1))
+            arrays[_RELAXED] = moved
         arrays['boundary_parent_triangles'] = exterior[arrays['boundary_parent_triangles']]
         arrays.update({'quality_'+name: getattr(quality, name) for name in _QUALITY})
         return arrays

@@ -1,0 +1,28 @@
+{
+  "author_sha256": "94417a5eaa8939bd4ba5076c0b96c635904b4391b06e74beb835ea1e536c760f",
+  "author": {
+    "nodes": 5110,
+    "hex8": 3840,
+    "min_sj": 0.3013462422020652,
+    "p01_sj": 0.3647672077680355,
+    "median_sj": 0.8980702417429015,
+    "below_01": 0,
+    "nonpositive_corners_cells": 0,
+    "uncertified_bernstein": 0,
+    "volume": 0.04074245585327392,
+    "min_gauss_det": 1.187626534579926e-07
+  },
+  "replay_sha256": "47f811d57ccdbdd4ae0b47c4b5bb5ff1e26293e050357f42135dab365a922dba",
+  "replay": {
+    "nodes": 5110,
+    "hex8": 3840,
+    "min_sj": -0.036560158841542914,
+    "p01_sj": 0.1386248587341213,
+    "median_sj": 0.8941946467218396,
+    "below_01": 33,
+    "nonpositive_corners_cells": 2,
+    "uncertified_bernstein": 2,
+    "sample_failure": "Subdivision has nonpositive or nonfinite Hex8 Jacobian at child 3501"
+  },
+  "same_index_max_displacement": 0.02643483297718372
+}

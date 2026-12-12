@@ -138,6 +138,7 @@ jobs:
           python -m pytest -q
           tests/reconstruction/test_cad_surface_quality.py
           tests/reconstruction/test_hex_cavity_optimization.py
+          tests/reconstruction/test_tet_hex_adaptive.py
           tests/reconstruction/test_linear_skin_guard.py
           tests/reconstruction/test_tet_seed_smoothing.py
           tests/reconstruction/test_tet_joint_repair.py

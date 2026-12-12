@@ -12,6 +12,12 @@ S25는 미달 2→0, M7은 극점 곡선의 원 CAD 검증 후 두 모델 모두
 S9 신규 1 mm는 21→16, 4 mm는 10→9로 미달이다. 다음 과제는 고정 외피의 SICN 제약을 해소하는 재분할이다.
 연관 검사 298개 통과, 별도 Netgen 인터프리터 필요 항목 1개 생략이다. ARM64에서 구한 6.2.2602로는 해당 API가 누락돼 실패했고 CI는 6.2.2608을 사용한다.
 
+CAD 수리 커밋 `25e06f3`은 [원격 검사 12개](https://github.com/pikachu444/REA-BeidPrep/actions/runs/48989374135)를 통과했다.
+적응형 THex 제품 경로에 부모별 국소 공동 수리를 연결했다. [원저자 3종 실측과 HexMe 8종 검산](docs/mesher-evidence/2026-12-12/README.md)을 참조한다.
+CAD1은 이전 적응형 미달 26→0, HexMe N13은 7→4다. Qt offscreen을 포함한 관련 52개 검사를 통과했다.
+현재 머신 저장소 밖 `~/mesher-work/recovery/materials.tar.gz`에 실행 자료 152개를 저장하고 전부 다시 읽어 SHA-256을 확인했다.
+압축본 SHA-256은 `b5edd9989e8526d084ec86403a10471110656cd1794d69ec1b97620bf29636e2`이다. 원격에는 코드·지표·단면이 있고 대형 계산 원본은 로컬에만 있다.
+
 ## 12월 7일 복구 기준 · 17:56 KST
 
 **PR #21까지 main `48da6c2be9e041f8bf97ff96326d9e0e36e94aa0`에 병합 완료했고 자동 검사12개가 모두 통과했다.** 마지막 영속 저장본은 [9차 원자료](docs/mesher-evidence/2026-12-07/cad-incremental9-storage.json)다. 실행환경 단절 직전 로컬 결과와 이미 외부에 저장한 결과를 구분한 [복구 기록](docs/mesher-evidence/2026-12-07/interruption-recovery-20261207-1756.md)을 먼저 따른다. 복구와 재개는 작업자가 담당하며 사용자에게 새 세션·파일 이동을 요청하지 않는다. 아래17:13 기록은 이전 단계의 내용이다.
