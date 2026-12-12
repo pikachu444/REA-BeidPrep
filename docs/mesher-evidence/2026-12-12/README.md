@@ -159,3 +159,14 @@ python -m caelab_prep.adapters.joint_tet_worker source.step repair --seed hxt/se
 ```
 
 체적 단계의 종료값 2는 저장 완료·품질 미달이다. 이때 수리 단계에서 입력할 `seed.msh`가 남는다. 생성 방법은 `delaunay`, `hxt`, `frontal`이다. 원본 형상 정책의 완성된 표면만 받는다. 실제 원통 회귀 시험에서는 부분 표면 거절과 완성 외피의 Tet 변환, 독립 worker 재개 및 전체 혼합 저장 검증까지 통과했다.
+
+## 원본 STEP의 전체 체적 재생성
+
+`PYTHONPATH=src python scripts/research/industrial_tet.py source.step work --size 4` 명령으로 단일 솔리드를 처리한다. 중단 시 같은 입력과 옵션에 `--resume`을 붙인다. 원 STEP, 설정, Gmsh 버전과 MSH 해시를 대조하고 curve, surface, raw 중 마지막으로 기록한 단계에서 이어간다. Gmsh 4.15.2, ARM64에서 2D 알고리즘과 원호 최소 분할을 바꾸고 3D Delaunay로 채웠다. 표의 시간은 재열기까지 포함한다.
+
+|원본|옵션|면|Tri3|Tet4|미달 / 고정 외피로 불가능한 삼각형|체적 오차|초 / 최대 RSS KiB|
+|---|---|---:|---:|---:|---:|---:|---:|
+|Brush|`--size 4`|1873|47,594|85,791|5,187 / 1,503|0.07672%|29.97 / 289884|
+|Dust|`--size 3 --circle-points 14 --algorithm 6 --retries 6`|890|50,880|80,225|9,339 / 2,486|0.02095%|27.41 / 261344|
+
+전체 CAD 둘레, 체적 접속, 경계 방향과 CAD 법선, 절점 매개변수, 저장 후 재열기를 확인한 수리용 입력이다. 종료값 0도 제품 품질 승인을 뜻하지 않는다. 과거 대형 메시의 수정 전후 통계와 구별한다. 원본 SHA-256과 수치 요약은 [실측 파일](original-solids.json)에 기록했다.
