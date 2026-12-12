@@ -24,6 +24,11 @@ S25는 두 저장 방식, 독립 재열기, Linux Qt 저장본 표시, CalculiX 
 추가 실물 52개도 같은 로컬 복구 디렉터리의 `extra.tar.gz`에서 재검산했다. SHA-256은 `dfd13e53d208f4a17d2f2390848131d3190cae69daaef2da2259af8c7e0a4b4b`이다.
 원래 9차 S9 v8과 Mount·Brush·Dust의 중간본은 복원하지 못했다. 새 실험의 통과와 과거 중간본을 혼합하지 않는다.
 
+Brush·Mount·Dust 공개 원 STEP을 다시 확보하고 [1D 생성과 빈 공유 면 공동 분할](docs/research/staged-gmsh-surfaces.md)을 구현했다.
+[동일 면 대조 결과](docs/mesher-evidence/2026-12-12/README.md)에서 Brush 최초 2면의 고정 외피 상한 미달은 1→0이었다. 세 차례 누적 6면에는 1개가 남았다.
+Mount와 Dust도 각 2면을 저장했다. 원 STEP의 부분 표면이며 9차 변경본의 재개나 전체 형상의 합격은 아니다. 관련 90개 검사를 통과했다.
+복구용 `~/mesher-work/recovery/curves.tar.gz`의 68개 파일을 모두 다시 읽었다. SHA-256은 `8f2f7ea17ad9336af01c9e28c2a6e7bc1b17b9526e62f80e26bb7b69574b8e66`이다.
+
 ## 12월 7일 복구 기준 · 17:56 KST
 
 **PR #21까지 main `48da6c2be9e041f8bf97ff96326d9e0e36e94aa0`에 병합 완료했고 자동 검사12개가 모두 통과했다.** 마지막 영속 저장본은 [9차 원자료](docs/mesher-evidence/2026-12-07/cad-incremental9-storage.json)다. 실행환경 단절 직전 로컬 결과와 이미 외부에 저장한 결과를 구분한 [복구 기록](docs/mesher-evidence/2026-12-07/interruption-recovery-20261207-1756.md)을 먼저 따른다. 복구와 재개는 작업자가 담당하며 사용자에게 새 세션·파일 이동을 요청하지 않는다. 아래17:13 기록은 이전 단계의 내용이다.
